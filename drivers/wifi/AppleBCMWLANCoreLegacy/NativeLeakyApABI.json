@@ -1,0 +1,1786 @@
+{
+  "author": "Apple Inc. (original Legacy Leaky AP parser and native IO80211Family callbacks)",
+  "binding": {
+    "symbol": "_n51_wifi_native_leaky_ap_callback",
+    "address": "0xfffffff0064727f8",
+    "evidence": "NativeLeakyApABI.json: actual Core getter255/256 dispatch,two complete native consumers,same40-byte header/24-byte node reads,no pointer retention,original Source rate conversion and signed RSSI; preserve live callback/context and bool bit0 result"
+  },
+  "original_callback": {
+    "entry": "0xfffffff007fb9db8",
+    "bytes": "f44fbea9fd7b01a9fd430091f30301aa080040f908f943f900013fd6800000b4e10313aa0c1d0094e0030032fd7b41a9f44fc2a8c0035fd6"
+  },
+  "native_bodies": [
+    {
+      "name": "callback",
+      "entry": "0xfffffff0064727f8",
+      "bytes": "f657bda9f44f01a9fd7b02a9fd830091f30301aaf50300aa080040f908fd43f900013fd6f40300aaa80240f9080144f9e00315aa00013fd6f40000b4e00314aae10313aafd7b42a9f44f41a9f657c3a837200014c00000b4e10313aafd7b42a9f44f41a9f657c3a8ad5f0014fd7b42a9f44f41a9f657c3a8c0035fd6"
+    },
+    {
+      "name": "primary_consumer",
+      "entry": "0xfffffff00647a924",
+      "bytes": "ff4304d1fc6f0ba9fa670ca9f85f0da9f6570ea9f44f0fa9fd7b10a9fd030491f40301aaf30300aaa85200d0081147f9080140f9a8031af8006841f984c30094601f0036880a40b928030035881640b91f110071cc000054696a41f92809088b094569b929050011094529b9680240f908f540f9e00313aa010080d200013fd6880640b9891640b9e82701a9a8baff9008491591e02300a9a2baff9042881591e00313aa0104e0d2b2f3ff97881640b91f1500718b020054686a41f9090569b929050011090529b9680240f908f540f9e00313aa010080d200013fd6881640b9e80b00f9a8baff9008491591e02300a9a2baff9042e01691e00313aa0104e0d29cf3ff9788024079892640791f01096b80030054881640b91f110071cc000054696a41f92809088b090969b929050011090929b9680240f908f540f9e00313aa010080d200013fd688024079892640798a0640b98b1640b9e82702a9ea2f01a9a8baff9008491591e02300a9a2baff9042c81791e00313aa0104e0d27df3ff97680240f908f540f9e00313aa010080d200013fd688024079892640798a0640b98b1640b9e82702a9ea2f01a9a8baff9008491591e02300a9a2baff9042981991e00313aa0102e0d26af3ff97882641290a0080122901086b6bba89524b0ca272297dab9b29fd66d35591891a890240793f0104710a20805238318a1ae80d0034811640b93f1000718c0d0054991240f9606a41f9e20315aa4dc40094e0020034680240f908f540f9e00313aa010080d200013fd688024079892240798a1640b98bb240298d0e40b9edd703a9e9b302a9eaa301a9a2baff9042f41a91e00300f9a8baff9008491591e8af00a9e00313aa0104e0d23ff3ff97190a00b4f8090034ba7e40933b0080523c008052b6baff90d61a1e912a0740b98b0a40b9696a41f9881640b94b010b6b690300546aba89524a0ca2726a7daa9b4afd66d35f01156b4c0400546b7d05537fc10971a09a537a00d9447aac03005429e119910d0a80520b250d9b6b091a8b6cfd60b98c0500116cfd20b90bc8805208250b9b48230d9b08492a8b09bd41b92905001109bd01b9250000141f1100716c0100542809088b091d69b929050011091d29b9dc0000361c008052093169b929050011093129b9020000141c00805277070051680240f908f540f9e00313aa010080d200013fd6283b8039891640b98aae40298c0e40b92dbb4029eea304a9ecd703a9edaf02a9e9df01a9e00300f9a8baff9008491591e8ab00a9e00313aa0104e0d2e20316aaf4f2ff977f03186b82000054390b40f97b07001119f7ffb598090034951240f9550900b4a50a40b9606a41f9810640b9821640b9830e40b9a43ac03993c4009440080034680240f908f540f9e00313aa010080d200013fd6a83a803989aa40298b0e40b9ac0a40b9eca302a9eaaf01a9a2baff9042d82091e00300f9a8baff9008491591e8a700a92d000014686a41f98930855209696978088169b9e9db0079e86b00b9686a41f9892b85520069e93c892d85520169e93c087d69b9e89300b9e08703ad680240f908f540f9e00313aa010080d200013fd6e8a34139e9a74139eaab4139ebaf4139ecb34139edb74139ee7340b9efc30191ef017eb2b0baff90104a0091df0100710f028f9a90264079910640b9f14305a9ec3703a9ea2f02a9e82701a9a8baff9008491591a2baff9042341391e02300a9ee3f04a9e00313aa0104e0d2a3f2ff97a8035af8a95200d0291147f9290140f93f0108eb4101005420008052fd7b50a9f44f4fa9f6574ea9f85f4da9fa674ca9fc6f4ba9ff430491c0035fd63d0f0194"
+    },
+    {
+      "name": "alternate_consumer",
+      "entry": "0xfffffff00648a714",
+      "bytes": "ff4304d1fc6f0ba9fa670ca9f85f0da9f6570ea9f44f0fa9fd7b10a9fd030491f30301aaf40300aa285200d0081147f9080140f9a8031af8007040f908840094401e0036680a40b9e8020035681640b91f110071cc000054897240f92809088b094569b929050011094529b9880240f908f540f9e00314aa010080d200013fd6680640b9691640b92abaff904a491591e82701a9e02b00a920baff90008815911acf0094681640b91f1500714b020054887240f9090569b929050011090529b9880240f908f540f9e00314aa010080d200013fd6681640b929baff9029491591e9a300a9e00300f920baff9000e0169106cf009468024079692640791f01096b40030054681640b91f110071cc000054897240f92809088b090969b929050011090929b9880240f908f540f9e00314aa010080d200013fd668024079692640796a0640b96b1640b9e82702a928baff9008491591ea2f01a9e02300a920baff9000c81791e9ce0094880240f908f540f9e00314aa010080d200013fd668024079692640796a0640b96b1640b9e82702a928baff9008491591ea2f01a9e02300a920baff9000981991d8ce0094682641290a0080122901086b6bba89524b0ca272297dab9b29fd66d35591891a690240793f0104710a20805238318a1a880d0034611640b93f1000712c0d0054791240f9807240f9e20315aad9840094c0020034880240f908f540f9e00314aa010080d200013fd668024079692240796a1640b96bb240296d0e40b9edd703a9e9b302a9eaa301a928baff9008f51a91e00300f929baff9029491591e9af00a9e00308aaaece0094d90900b4b8090034ba7e40933b0080523c00805236baff90d61a1e912a0740b96b0a40b9897240f9681640b94b010b6b690300546aba89524a0ca2726a7daa9b4afd66d35f01156b4c0400546b7d05537fc10971a09a537a00d9447aac03005429e119910d0a80520b250d9b6b091a8b6cfd60b98c0500116cfd20b90bc8805208250b9b48230d9b08492a8b09bd41b92905001109bd01b9230000141f1100716c0100542809088b091d69b929050011091d29b9dc0000361c008052093169b929050011093129b9020000141c00805277070051880240f908f540f9e00314aa010080d200013fd6283b8039691640b96aae40296c0e40b92dbb4029eea304a9ecd703a9edaf02a9e9df01a9e00300f928baff9008491591e8ab00a9e00316aa65ce00947f03186b82000054390b40f97b07001159f7ffb598090034751240f9550900b4a50a40b9807240f9610640b9621640b9630e40b9a43ac0392285009440080034880240f908f540f9e00314aa010080d200013fd6a83a803969aa40296b0e40b9ac0a40b9eca302a9eaaf01a921baff9021d82091e00300f928baff9008491591e8a700a9e00314aaa5f2ff972e000014887240f98930855209696978088169b9e9db0079e86b00b9887240f9892b85520069e93c892d85520169e93c087d69b9e89300b9e08703ad880240f908f540f9e00314aa010080d200013fd6e8a34139e9a74139eaab4139ebaf4139ecb34139edb74139ee7340b9efc30191ef017eb250baffb0106a0091df0100710f028f9a70264079710640b9f14305a9ec3703a9ea2f02a9e82701a928baff9008491591e02300a920baff9000341391ee3f04a914ce0094a8035af8295200d0291147f9290140f93f0108eb4101005420008052fd7b50a9f44f4fa9f6574ea9f85f4da9fa674ca9fc6f4ba9ff430491c0035fd6cccf0094"
+    },
+    {
+      "name": "validity",
+      "entry": "0xfffffff0064ab770",
+      "bytes": "ffc300d1f44f01a9fd7b02a9fd830091f30300aa285100b0081147f9080140f9e80700f9085c69b91f010071f4079f1ae00b009101008052c20080524f4e0094083085526002088be10b0091c2008052414e00941f000071e8079f1ae90740f92a5100b04a1147f94a0140f95f0109ebc10000548002080afd7b42a9f44f41a9ffc30091c0035fd6d14c0094"
+    },
+    {
+      "name": "rate_update",
+      "entry": "0xfffffff0064abf4c",
+      "bytes": "fd7bbfa9fd0300919f180131ab02005409d469b93f01036b42020054883c85520800088b0a014039ca000034bf180071880100546800094b08d829b90d0000140adc69b95f01056bc90000540ad89852aa05a07229010a8b3f4123eb02010054e10303aae20305aa030080529dffff9700008052fd7bc1a8c0035fd609e069b92905001109e029b905dc29b903d429b9bf180071e8feff542900805209010039f4ffff17"
+    },
+    {
+      "name": "rate_reset",
+      "entry": "0xfffffff0064abe2c",
+      "bytes": "883c85520800088b09014039e907003409e069b9a907003409d869b909040034eacf92520a13a0723f010a6be80000546ad09b526a63a872297d0a9b29fd72d329050011160000140a389c528a1ca0723f010a6b6200005469018052100000148a0180520ba085522b26a072ac0180520d7098522d39a0720ee090526e72a0723f010e6bce018052ce358e1a3f010d6b8c318e1a3f010b6b49318c1a0a44298b0b3285524c696b788c0500114c692b78e3000034e903092a0904098b0a3685522b696a786b0500112b692a78090080d20a3385520a000a8b00e4004f416969fc0010612e292100913f6100f181ffff5400b8b14e0900261e3f2d00716300005449008052098c29b91fe029b902dc29b901d429b91fd829b91f010039c0035fd6"
+    }
+  ],
+  "consumers": [
+    {
+      "name": "old primary",
+      "entry": "0xfffffff007fc120c",
+      "bytes": 1244,
+      "reachable_instructions": 311,
+      "fields": {
+        "header": [
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            4
+          ],
+          [
+            32,
+            8
+          ]
+        ],
+        "node": [
+          [
+            4,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            16,
+            8
+          ]
+        ]
+      },
+      "accesses": [
+        {
+          "pc": "0xfffffff007fc1250",
+          "owner": "header",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x20, #8]"
+        },
+        {
+          "pc": "0xfffffff007fc1258",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff007fc128c",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x20, #4]"
+        },
+        {
+          "pc": "0xfffffff007fc1290",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w9, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff007fc12b8",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff007fc12e8",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff007fc1310",
+          "owner": "header",
+          "offset": 0,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w8, [x20]"
+        },
+        {
+          "pc": "0xfffffff007fc1314",
+          "owner": "header",
+          "offset": 18,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w9, [x20, #0x12]"
+        },
+        {
+          "pc": "0xfffffff007fc1320",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff007fc1354",
+          "owner": "header",
+          "offset": 0,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w8, [x20]"
+        },
+        {
+          "pc": "0xfffffff007fc1358",
+          "owner": "header",
+          "offset": 18,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w9, [x20, #0x12]"
+        },
+        {
+          "pc": "0xfffffff007fc135c",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w10, [x20, #4]"
+        },
+        {
+          "pc": "0xfffffff007fc1360",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w11, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff007fc13a0",
+          "owner": "header",
+          "offset": 0,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w8, [x20]"
+        },
+        {
+          "pc": "0xfffffff007fc13a4",
+          "owner": "header",
+          "offset": 18,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w9, [x20, #0x12]"
+        },
+        {
+          "pc": "0xfffffff007fc13a8",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w10, [x20, #4]"
+        },
+        {
+          "pc": "0xfffffff007fc13ac",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w11, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff007fc13d8",
+          "owner": "header",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w8, w9, [x20, #8]"
+        },
+        {
+          "pc": "0xfffffff007fc13d8",
+          "owner": "header",
+          "offset": 12,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w8, w9, [x20, #8]"
+        },
+        {
+          "pc": "0xfffffff007fc13f8",
+          "owner": "header",
+          "offset": 0,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w9, [x20]"
+        },
+        {
+          "pc": "0xfffffff007fc140c",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w1, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff007fc1418",
+          "owner": "header",
+          "offset": 32,
+          "bytes": 8,
+          "operation": "read",
+          "instruction": "ldr x25, [x20, #0x20]"
+        },
+        {
+          "pc": "0xfffffff007fc1440",
+          "owner": "header",
+          "offset": 0,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w8, [x20]"
+        },
+        {
+          "pc": "0xfffffff007fc1444",
+          "owner": "header",
+          "offset": 16,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w9, [x20, #0x10]"
+        },
+        {
+          "pc": "0xfffffff007fc1448",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w10, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff007fc144c",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w11, w12, [x20, #4]"
+        },
+        {
+          "pc": "0xfffffff007fc144c",
+          "owner": "header",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w11, w12, [x20, #4]"
+        },
+        {
+          "pc": "0xfffffff007fc1450",
+          "owner": "header",
+          "offset": 12,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w13, [x20, #0xc]"
+        },
+        {
+          "pc": "0xfffffff007fc14a0",
+          "owner": "node",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w10, [x25, #4]"
+        },
+        {
+          "pc": "0xfffffff007fc14a4",
+          "owner": "header",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w11, [x20, #8]"
+        },
+        {
+          "pc": "0xfffffff007fc14ac",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff007fc156c",
+          "owner": "node",
+          "offset": 14,
+          "bytes": 1,
+          "operation": "read",
+          "instruction": "ldrsb x8, [x25, #0xe]"
+        },
+        {
+          "pc": "0xfffffff007fc1570",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w9, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff007fc1574",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w10, w11, [x20, #4]"
+        },
+        {
+          "pc": "0xfffffff007fc1574",
+          "owner": "header",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w10, w11, [x20, #4]"
+        },
+        {
+          "pc": "0xfffffff007fc1578",
+          "owner": "header",
+          "offset": 12,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w12, [x20, #0xc]"
+        },
+        {
+          "pc": "0xfffffff007fc157c",
+          "owner": "node",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w13, w14, [x25, #4]"
+        },
+        {
+          "pc": "0xfffffff007fc157c",
+          "owner": "node",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w13, w14, [x25, #4]"
+        },
+        {
+          "pc": "0xfffffff007fc15b0",
+          "owner": "node",
+          "offset": 16,
+          "bytes": 8,
+          "operation": "read",
+          "instruction": "ldr x25, [x25, #0x10]"
+        },
+        {
+          "pc": "0xfffffff007fc15cc",
+          "owner": "header",
+          "offset": 32,
+          "bytes": 8,
+          "operation": "read",
+          "instruction": "ldr x8, [x20, #0x20]"
+        },
+        {
+          "pc": "0xfffffff007fc15d4",
+          "owner": "node",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w5, [x8, #8]"
+        },
+        {
+          "pc": "0xfffffff007fc15dc",
+          "owner": "header",
+          "offset": 12,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w3, [x20, #0xc]"
+        },
+        {
+          "pc": "0xfffffff007fc15e0",
+          "owner": "node",
+          "offset": 14,
+          "bytes": 1,
+          "operation": "read",
+          "instruction": "ldrsb w4, [x8, #0xe]"
+        },
+        {
+          "pc": "0xfffffff007fc166c",
+          "owner": "header",
+          "offset": 18,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w16, [x20, #0x12]"
+        },
+        {
+          "pc": "0xfffffff007fc1670",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w17, [x20, #4]"
+        }
+      ],
+      "source_pointer_stores": [],
+      "unmodeled_source_uses": [],
+      "tagged_call_registers": [
+        {
+          "pc": "0xfffffff007fc1248",
+          "instruction": "bl #0xfffffff007fdce34",
+          "tagged_registers": {
+            "x1": [
+              [
+                "header",
+                0
+              ]
+            ]
+          },
+          "review": "Register liveness only; actual callee argument use must be checked before binding"
+        }
+      ]
+    },
+    {
+      "name": "native primary",
+      "entry": "0xfffffff00647a924",
+      "bytes": 1320,
+      "reachable_instructions": 330,
+      "fields": {
+        "header": [
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            4
+          ],
+          [
+            32,
+            8
+          ]
+        ],
+        "node": [
+          [
+            4,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            16,
+            8
+          ]
+        ]
+      },
+      "accesses": [
+        {
+          "pc": "0xfffffff00647a968",
+          "owner": "header",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x20, #8]"
+        },
+        {
+          "pc": "0xfffffff00647a970",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00647a9a4",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x20, #4]"
+        },
+        {
+          "pc": "0xfffffff00647a9a8",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w9, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00647a9d0",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00647aa00",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00647aa28",
+          "owner": "header",
+          "offset": 0,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w8, [x20]"
+        },
+        {
+          "pc": "0xfffffff00647aa2c",
+          "owner": "header",
+          "offset": 18,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w9, [x20, #0x12]"
+        },
+        {
+          "pc": "0xfffffff00647aa38",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00647aa6c",
+          "owner": "header",
+          "offset": 0,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w8, [x20]"
+        },
+        {
+          "pc": "0xfffffff00647aa70",
+          "owner": "header",
+          "offset": 18,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w9, [x20, #0x12]"
+        },
+        {
+          "pc": "0xfffffff00647aa74",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w10, [x20, #4]"
+        },
+        {
+          "pc": "0xfffffff00647aa78",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w11, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00647aab8",
+          "owner": "header",
+          "offset": 0,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w8, [x20]"
+        },
+        {
+          "pc": "0xfffffff00647aabc",
+          "owner": "header",
+          "offset": 18,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w9, [x20, #0x12]"
+        },
+        {
+          "pc": "0xfffffff00647aac0",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w10, [x20, #4]"
+        },
+        {
+          "pc": "0xfffffff00647aac4",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w11, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00647aaf0",
+          "owner": "header",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w8, w9, [x20, #8]"
+        },
+        {
+          "pc": "0xfffffff00647aaf0",
+          "owner": "header",
+          "offset": 12,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w8, w9, [x20, #8]"
+        },
+        {
+          "pc": "0xfffffff00647ab10",
+          "owner": "header",
+          "offset": 0,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w9, [x20]"
+        },
+        {
+          "pc": "0xfffffff00647ab24",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w1, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00647ab30",
+          "owner": "header",
+          "offset": 32,
+          "bytes": 8,
+          "operation": "read",
+          "instruction": "ldr x25, [x20, #0x20]"
+        },
+        {
+          "pc": "0xfffffff00647ab58",
+          "owner": "header",
+          "offset": 0,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w8, [x20]"
+        },
+        {
+          "pc": "0xfffffff00647ab5c",
+          "owner": "header",
+          "offset": 16,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w9, [x20, #0x10]"
+        },
+        {
+          "pc": "0xfffffff00647ab60",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w10, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00647ab64",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w11, w12, [x20, #4]"
+        },
+        {
+          "pc": "0xfffffff00647ab64",
+          "owner": "header",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w11, w12, [x20, #4]"
+        },
+        {
+          "pc": "0xfffffff00647ab68",
+          "owner": "header",
+          "offset": 12,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w13, [x20, #0xc]"
+        },
+        {
+          "pc": "0xfffffff00647abb8",
+          "owner": "node",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w10, [x25, #4]"
+        },
+        {
+          "pc": "0xfffffff00647abbc",
+          "owner": "header",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w11, [x20, #8]"
+        },
+        {
+          "pc": "0xfffffff00647abc4",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00647ac84",
+          "owner": "node",
+          "offset": 14,
+          "bytes": 1,
+          "operation": "read",
+          "instruction": "ldrsb x8, [x25, #0xe]"
+        },
+        {
+          "pc": "0xfffffff00647ac88",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w9, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00647ac8c",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w10, w11, [x20, #4]"
+        },
+        {
+          "pc": "0xfffffff00647ac8c",
+          "owner": "header",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w10, w11, [x20, #4]"
+        },
+        {
+          "pc": "0xfffffff00647ac90",
+          "owner": "header",
+          "offset": 12,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w12, [x20, #0xc]"
+        },
+        {
+          "pc": "0xfffffff00647ac94",
+          "owner": "node",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w13, w14, [x25, #4]"
+        },
+        {
+          "pc": "0xfffffff00647ac94",
+          "owner": "node",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w13, w14, [x25, #4]"
+        },
+        {
+          "pc": "0xfffffff00647acd0",
+          "owner": "node",
+          "offset": 16,
+          "bytes": 8,
+          "operation": "read",
+          "instruction": "ldr x25, [x25, #0x10]"
+        },
+        {
+          "pc": "0xfffffff00647ace0",
+          "owner": "header",
+          "offset": 32,
+          "bytes": 8,
+          "operation": "read",
+          "instruction": "ldr x21, [x20, #0x20]"
+        },
+        {
+          "pc": "0xfffffff00647ace8",
+          "owner": "node",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w5, [x21, #8]"
+        },
+        {
+          "pc": "0xfffffff00647acf0",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w1, [x20, #4]"
+        },
+        {
+          "pc": "0xfffffff00647acf4",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w2, [x20, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00647acf8",
+          "owner": "header",
+          "offset": 12,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w3, [x20, #0xc]"
+        },
+        {
+          "pc": "0xfffffff00647acfc",
+          "owner": "node",
+          "offset": 14,
+          "bytes": 1,
+          "operation": "read",
+          "instruction": "ldrsb w4, [x21, #0xe]"
+        },
+        {
+          "pc": "0xfffffff00647ad1c",
+          "owner": "node",
+          "offset": 14,
+          "bytes": 1,
+          "operation": "read",
+          "instruction": "ldrsb x8, [x21, #0xe]"
+        },
+        {
+          "pc": "0xfffffff00647ad20",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w9, w10, [x20, #4]"
+        },
+        {
+          "pc": "0xfffffff00647ad20",
+          "owner": "header",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w9, w10, [x20, #4]"
+        },
+        {
+          "pc": "0xfffffff00647ad24",
+          "owner": "header",
+          "offset": 12,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w11, [x20, #0xc]"
+        },
+        {
+          "pc": "0xfffffff00647ad28",
+          "owner": "node",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w12, [x21, #8]"
+        },
+        {
+          "pc": "0xfffffff00647add0",
+          "owner": "header",
+          "offset": 18,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w16, [x20, #0x12]"
+        },
+        {
+          "pc": "0xfffffff00647add4",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w17, [x20, #4]"
+        }
+      ],
+      "source_pointer_stores": [],
+      "unmodeled_source_uses": [],
+      "tagged_call_registers": [
+        {
+          "pc": "0xfffffff00647a960",
+          "instruction": "bl #0xfffffff0064ab770",
+          "tagged_registers": {
+            "x1": [
+              [
+                "header",
+                0
+              ]
+            ]
+          },
+          "review": "Register liveness only; actual callee argument use must be checked before binding"
+        }
+      ]
+    },
+    {
+      "name": "native alternate",
+      "entry": "0xfffffff00648a714",
+      "bytes": 1276,
+      "reachable_instructions": 319,
+      "fields": {
+        "header": [
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            4
+          ],
+          [
+            32,
+            8
+          ]
+        ],
+        "node": [
+          [
+            4,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            16,
+            8
+          ]
+        ]
+      },
+      "accesses": [
+        {
+          "pc": "0xfffffff00648a758",
+          "owner": "header",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x19, #8]"
+        },
+        {
+          "pc": "0xfffffff00648a760",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x19, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00648a794",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x19, #4]"
+        },
+        {
+          "pc": "0xfffffff00648a798",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w9, [x19, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00648a7b8",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x19, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00648a7e8",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x19, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00648a808",
+          "owner": "header",
+          "offset": 0,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w8, [x19]"
+        },
+        {
+          "pc": "0xfffffff00648a80c",
+          "owner": "header",
+          "offset": 18,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w9, [x19, #0x12]"
+        },
+        {
+          "pc": "0xfffffff00648a818",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x19, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00648a84c",
+          "owner": "header",
+          "offset": 0,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w8, [x19]"
+        },
+        {
+          "pc": "0xfffffff00648a850",
+          "owner": "header",
+          "offset": 18,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w9, [x19, #0x12]"
+        },
+        {
+          "pc": "0xfffffff00648a854",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w10, [x19, #4]"
+        },
+        {
+          "pc": "0xfffffff00648a858",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w11, [x19, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00648a890",
+          "owner": "header",
+          "offset": 0,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w8, [x19]"
+        },
+        {
+          "pc": "0xfffffff00648a894",
+          "owner": "header",
+          "offset": 18,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w9, [x19, #0x12]"
+        },
+        {
+          "pc": "0xfffffff00648a898",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w10, [x19, #4]"
+        },
+        {
+          "pc": "0xfffffff00648a89c",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w11, [x19, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00648a8c0",
+          "owner": "header",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w8, w9, [x19, #8]"
+        },
+        {
+          "pc": "0xfffffff00648a8c0",
+          "owner": "header",
+          "offset": 12,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w8, w9, [x19, #8]"
+        },
+        {
+          "pc": "0xfffffff00648a8e0",
+          "owner": "header",
+          "offset": 0,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w9, [x19]"
+        },
+        {
+          "pc": "0xfffffff00648a8f4",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w1, [x19, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00648a900",
+          "owner": "header",
+          "offset": 32,
+          "bytes": 8,
+          "operation": "read",
+          "instruction": "ldr x25, [x19, #0x20]"
+        },
+        {
+          "pc": "0xfffffff00648a928",
+          "owner": "header",
+          "offset": 0,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w8, [x19]"
+        },
+        {
+          "pc": "0xfffffff00648a92c",
+          "owner": "header",
+          "offset": 16,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w9, [x19, #0x10]"
+        },
+        {
+          "pc": "0xfffffff00648a930",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w10, [x19, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00648a934",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w11, w12, [x19, #4]"
+        },
+        {
+          "pc": "0xfffffff00648a934",
+          "owner": "header",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w11, w12, [x19, #4]"
+        },
+        {
+          "pc": "0xfffffff00648a938",
+          "owner": "header",
+          "offset": 12,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w13, [x19, #0xc]"
+        },
+        {
+          "pc": "0xfffffff00648a984",
+          "owner": "node",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w10, [x25, #4]"
+        },
+        {
+          "pc": "0xfffffff00648a988",
+          "owner": "header",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w11, [x19, #8]"
+        },
+        {
+          "pc": "0xfffffff00648a990",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w8, [x19, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00648aa50",
+          "owner": "node",
+          "offset": 14,
+          "bytes": 1,
+          "operation": "read",
+          "instruction": "ldrsb x8, [x25, #0xe]"
+        },
+        {
+          "pc": "0xfffffff00648aa54",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w9, [x19, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00648aa58",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w10, w11, [x19, #4]"
+        },
+        {
+          "pc": "0xfffffff00648aa58",
+          "owner": "header",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w10, w11, [x19, #4]"
+        },
+        {
+          "pc": "0xfffffff00648aa5c",
+          "owner": "header",
+          "offset": 12,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w12, [x19, #0xc]"
+        },
+        {
+          "pc": "0xfffffff00648aa60",
+          "owner": "node",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w13, w14, [x25, #4]"
+        },
+        {
+          "pc": "0xfffffff00648aa60",
+          "owner": "node",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w13, w14, [x25, #4]"
+        },
+        {
+          "pc": "0xfffffff00648aa94",
+          "owner": "node",
+          "offset": 16,
+          "bytes": 8,
+          "operation": "read",
+          "instruction": "ldr x25, [x25, #0x10]"
+        },
+        {
+          "pc": "0xfffffff00648aaa4",
+          "owner": "header",
+          "offset": 32,
+          "bytes": 8,
+          "operation": "read",
+          "instruction": "ldr x21, [x19, #0x20]"
+        },
+        {
+          "pc": "0xfffffff00648aaac",
+          "owner": "node",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w5, [x21, #8]"
+        },
+        {
+          "pc": "0xfffffff00648aab4",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w1, [x19, #4]"
+        },
+        {
+          "pc": "0xfffffff00648aab8",
+          "owner": "header",
+          "offset": 20,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w2, [x19, #0x14]"
+        },
+        {
+          "pc": "0xfffffff00648aabc",
+          "owner": "header",
+          "offset": 12,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w3, [x19, #0xc]"
+        },
+        {
+          "pc": "0xfffffff00648aac0",
+          "owner": "node",
+          "offset": 14,
+          "bytes": 1,
+          "operation": "read",
+          "instruction": "ldrsb w4, [x21, #0xe]"
+        },
+        {
+          "pc": "0xfffffff00648aae0",
+          "owner": "node",
+          "offset": 14,
+          "bytes": 1,
+          "operation": "read",
+          "instruction": "ldrsb x8, [x21, #0xe]"
+        },
+        {
+          "pc": "0xfffffff00648aae4",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w9, w10, [x19, #4]"
+        },
+        {
+          "pc": "0xfffffff00648aae4",
+          "owner": "header",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldp w9, w10, [x19, #4]"
+        },
+        {
+          "pc": "0xfffffff00648aae8",
+          "owner": "header",
+          "offset": 12,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w11, [x19, #0xc]"
+        },
+        {
+          "pc": "0xfffffff00648aaec",
+          "owner": "node",
+          "offset": 8,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w12, [x21, #8]"
+        },
+        {
+          "pc": "0xfffffff00648ab9c",
+          "owner": "header",
+          "offset": 18,
+          "bytes": 2,
+          "operation": "read",
+          "instruction": "ldrh w16, [x19, #0x12]"
+        },
+        {
+          "pc": "0xfffffff00648aba0",
+          "owner": "header",
+          "offset": 4,
+          "bytes": 4,
+          "operation": "read",
+          "instruction": "ldr w17, [x19, #4]"
+        }
+      ],
+      "source_pointer_stores": [],
+      "unmodeled_source_uses": [],
+      "tagged_call_registers": [
+        {
+          "pc": "0xfffffff00648a750",
+          "instruction": "bl #0xfffffff0064ab770",
+          "tagged_registers": {
+            "x1": [
+              [
+                "header",
+                0
+              ]
+            ]
+          },
+          "review": "Register liveness only; actual callee argument use must be checked before binding"
+        }
+      ]
+    }
+  ],
+  "validity_argument_proof": [
+    {
+      "entry": "0xfffffff007fdce34",
+      "bytes": "ffc300d1f44f01a9fd7b02a9fd830091f30300aa084469b91f010071f4079f1ae02b0091e2071f320100805238f2d697082d85526002088be12b0091e2071f3239d3dd971f000071e8079f1a8002080afd7b42a9f44f41a9ffc30091c0035fd6",
+      "incoming_x1_dead_prefix": [
+        {
+          "pc": "0xfffffff007fdce34",
+          "bytes": "ffc300d1",
+          "instruction": "sub sp, sp, #0x30"
+        },
+        {
+          "pc": "0xfffffff007fdce38",
+          "bytes": "f44f01a9",
+          "instruction": "stp x20, x19, [sp, #0x10]"
+        },
+        {
+          "pc": "0xfffffff007fdce3c",
+          "bytes": "fd7b02a9",
+          "instruction": "stp x29, x30, [sp, #0x20]"
+        },
+        {
+          "pc": "0xfffffff007fdce40",
+          "bytes": "fd830091",
+          "instruction": "add x29, sp, #0x20"
+        },
+        {
+          "pc": "0xfffffff007fdce44",
+          "bytes": "f30300aa",
+          "instruction": "mov x19, x0"
+        },
+        {
+          "pc": "0xfffffff007fdce48",
+          "bytes": "084469b9",
+          "instruction": "ldr w8, [x0, #0x2944]"
+        },
+        {
+          "pc": "0xfffffff007fdce4c",
+          "bytes": "1f010071",
+          "instruction": "cmp w8, #0"
+        },
+        {
+          "pc": "0xfffffff007fdce50",
+          "bytes": "f4079f1a",
+          "instruction": "cset w20, ne"
+        },
+        {
+          "pc": "0xfffffff007fdce54",
+          "bytes": "e02b0091",
+          "instruction": "add x0, sp, #0xa"
+        },
+        {
+          "pc": "0xfffffff007fdce58",
+          "bytes": "e2071f32",
+          "instruction": "mov w2, #6"
+        },
+        {
+          "pc": "0xfffffff007fdce5c",
+          "bytes": "01008052",
+          "instruction": "mov w1, #0"
+        }
+      ]
+    },
+    {
+      "entry": "0xfffffff0064ab770",
+      "bytes": "ffc300d1f44f01a9fd7b02a9fd830091f30300aa285100b0081147f9080140f9e80700f9085c69b91f010071f4079f1ae00b009101008052c20080524f4e0094083085526002088be10b0091c2008052414e00941f000071e8079f1ae90740f92a5100b04a1147f94a0140f95f0109ebc10000548002080afd7b42a9f44f41a9ffc30091c0035fd6d14c0094",
+      "incoming_x1_dead_prefix": [
+        {
+          "pc": "0xfffffff0064ab770",
+          "bytes": "ffc300d1",
+          "instruction": "sub sp, sp, #0x30"
+        },
+        {
+          "pc": "0xfffffff0064ab774",
+          "bytes": "f44f01a9",
+          "instruction": "stp x20, x19, [sp, #0x10]"
+        },
+        {
+          "pc": "0xfffffff0064ab778",
+          "bytes": "fd7b02a9",
+          "instruction": "stp x29, x30, [sp, #0x20]"
+        },
+        {
+          "pc": "0xfffffff0064ab77c",
+          "bytes": "fd830091",
+          "instruction": "add x29, sp, #0x20"
+        },
+        {
+          "pc": "0xfffffff0064ab780",
+          "bytes": "f30300aa",
+          "instruction": "mov x19, x0"
+        },
+        {
+          "pc": "0xfffffff0064ab784",
+          "bytes": "285100b0",
+          "instruction": "adrp x8, #0xfffffff006ed0000"
+        },
+        {
+          "pc": "0xfffffff0064ab788",
+          "bytes": "081147f9",
+          "instruction": "ldr x8, [x8, #0xe20]"
+        },
+        {
+          "pc": "0xfffffff0064ab78c",
+          "bytes": "080140f9",
+          "instruction": "ldr x8, [x8]"
+        },
+        {
+          "pc": "0xfffffff0064ab790",
+          "bytes": "e80700f9",
+          "instruction": "str x8, [sp, #8]"
+        },
+        {
+          "pc": "0xfffffff0064ab794",
+          "bytes": "085c69b9",
+          "instruction": "ldr w8, [x0, #0x295c]"
+        },
+        {
+          "pc": "0xfffffff0064ab798",
+          "bytes": "1f010071",
+          "instruction": "cmp w8, #0"
+        },
+        {
+          "pc": "0xfffffff0064ab79c",
+          "bytes": "f4079f1a",
+          "instruction": "cset w20, ne"
+        },
+        {
+          "pc": "0xfffffff0064ab7a0",
+          "bytes": "e00b0091",
+          "instruction": "add x0, sp, #2"
+        },
+        {
+          "pc": "0xfffffff0064ab7a4",
+          "bytes": "01008052",
+          "instruction": "mov w1, #0"
+        }
+      ]
+    }
+  ],
+  "core_getters": [
+    {
+      "slot": 255,
+      "entry": "0xfffffff0064730b8",
+      "bytes": "00e440f9085300d008410b91010140f9ad2d0114",
+      "symbol": "_n51_wifi_core_parent_native_fffffff0064730b8"
+    },
+    {
+      "slot": 256,
+      "entry": "0xfffffff0064730cc",
+      "bytes": "009840f92853009008411291010140f9a82d0114",
+      "symbol": "_n51_wifi_core_parent_native_fffffff0064730cc"
+    }
+  ],
+  "source_functions": [
+    {
+      "entry": "0xfffffff007fe53e4",
+      "words": 100,
+      "name": "printLeakyAPLog"
+    },
+    {
+      "entry": "0xfffffff007fe6110",
+      "words": 79,
+      "name": "sendLeakyApInfo"
+    }
+  ],
+  "original_words": 179,
+  "native_callback_load": {
+    "0xfffffff007fe6160:x8": {
+      "function": "0xfffffff007fe6110",
+      "register": "x8",
+      "owner": "AppleBCMWLANLeakyApParser",
+      "offset": 96,
+      "native_symbol": "_n51_wifi_native_leaky_ap_callback",
+      "original_target": "0xfffffff007fb9db8",
+      "native_target": "0xfffffff0064727f8",
+      "writer_address": "0xfffffff008007660",
+      "writer_store": "0xfffffff008007678",
+      "evidence": "NativeLeakyApABI.json: actual Source Core writer installs the reviewed native callback/context88; preserve mutable field96 load,existing null tests,Source data+24 and two original argument registers"
+    }
+  },
+  "instruction_evidence": [
+    {
+      "entry": "0xfffffff008007660",
+      "bytes": "c13ad9101f2003d5e00313aa020080d26f45ef97683645f9138105a9"
+    },
+    {
+      "entry": "0xfffffff007fe6158",
+      "bytes": "802e40f9000100b4883240f9c80000b48162009100013fd680020036"
+    },
+    {
+      "entry": "0xfffffff007fe5d0c",
+      "bytes": "e0071d328bf2f097f50300aae2071d320100805288ced697881e40f9a80a00f9951e00f9"
+    },
+    {
+      "entry": "0xfffffff007fe5d40",
+      "bytes": "a2220091e00314aa5cfeff97"
+    },
+    {
+      "entry": "0xfffffff007fe5d60",
+      "bytes": "891e40f928010079680e407928050079680a40b9280500b96822407928190079684a403928390039684e4039283d0039"
+    },
+    {
+      "entry": "0xfffffff007fe56f4",
+      "bytes": "487d0153480000b9"
+    }
+  ],
+  "source_parser": {
+    "class": "AppleBCMWLANLeakyApParser",
+    "bytes": 304,
+    "context": 88,
+    "callback": 96,
+    "payload": 24
+  },
+  "source_node": {
+    "bytes": 24,
+    "head_owner": "AppleBCMWLANLeakyApParser",
+    "head_offset": 56,
+    "next_offset": 16,
+    "next_bytes": 8,
+    "producer": "0xfffffff007fe5c08",
+    "allocation": "_IOMalloc(24), followed by original memset24 and prepend to head56",
+    "consumer": "0xfffffff007fe5210",
+    "release": "Read next16, advance head56, _IOFree(node,24), repeat; then original log and memset(this+24,0,40)",
+    "evidence": [
+      {
+        "pc": "0xfffffff007fe5d0c",
+        "mnemonic": "mov",
+        "operands": "w0, #0x18",
+        "bytes": "e0071d32"
+      },
+      {
+        "pc": "0xfffffff007fe5d10",
+        "mnemonic": "bl",
+        "operands": "#0xfffffff007c2273c",
+        "bytes": "8bf2f097"
+      },
+      {
+        "pc": "0xfffffff007fe5d18",
+        "mnemonic": "mov",
+        "operands": "w2, #0x18",
+        "bytes": "e2071d32"
+      },
+      {
+        "pc": "0xfffffff007fe5d20",
+        "mnemonic": "bl",
+        "operands": "#0xfffffff007599740",
+        "bytes": "88ced697"
+      },
+      {
+        "pc": "0xfffffff007fe5d24",
+        "mnemonic": "ldr",
+        "operands": "x8, [x20, #0x38]",
+        "bytes": "881e40f9"
+      },
+      {
+        "pc": "0xfffffff007fe5d28",
+        "mnemonic": "str",
+        "operands": "x8, [x21, #0x10]",
+        "bytes": "a80a00f9"
+      },
+      {
+        "pc": "0xfffffff007fe5d2c",
+        "mnemonic": "str",
+        "operands": "x21, [x20, #0x38]",
+        "bytes": "951e00f9"
+      },
+      {
+        "pc": "0xfffffff007fe5230",
+        "mnemonic": "ldr",
+        "operands": "x8, [x0, #0x10]",
+        "bytes": "080840f9"
+      },
+      {
+        "pc": "0xfffffff007fe5234",
+        "mnemonic": "str",
+        "operands": "x8, [x20, #0x38]",
+        "bytes": "881e00f9"
+      },
+      {
+        "pc": "0xfffffff007fe5238",
+        "mnemonic": "mov",
+        "operands": "w1, #0x18",
+        "bytes": "e1071d32"
+      },
+      {
+        "pc": "0xfffffff007fe523c",
+        "mnemonic": "bl",
+        "operands": "#0xfffffff007c22794",
+        "bytes": "56f5f097"
+      },
+      {
+        "pc": "0xfffffff007fe5268",
+        "mnemonic": "mov",
+        "operands": "w2, #0x28",
+        "bytes": "02058052"
+      }
+    ],
+    "native_layout": "Source-owned raw record; no C++ vptr, native private field or total-size-derived shift",
+    "hardware_verified": false
+  },
+  "contracts": [
+    "The original Core setup passes itself as context88 and registers the actual old callback through the direct member converter. Source send retains both existing null tests,reads the mutable function field96 and passes(context,payload=this+24); it tests only returned bit0. No constant callback substitution or new runtime check",
+    "The actual native callback calls Core slots255 and256,then tail-dispatches to the actual native primary or alternate consumer; both return1 after native processing,or wrapper returns0 when both getters areNULL. The compiled Source Core table retains the exact two native parent getters,including the newly inserted256; no guessed vtable correspondence",
+    "Full original/native consumer CFGs read the same40-byte header fields0/4/8/12/16/18/20/32 and same24-byte node fields4/8/14/16 with identical widths. Neither native consumer writes or retains Source pointers. The sole live Source pointer in call registers is unused incoming x1 at validity(this); its complete prefix overwrites x1 before any read,branch or call",
+    "Source owns parser304 and packet nodes24 over OSObject16. Existing exact allocation,zero24,head56,next16 and free24 are unchanged. Native code owns both interface/monitor layouts,counters,getters and optional alternate interface; no old monitor-private offsets are translated into new objects",
+    "Native added rate/RSSI tracking consumes only scalar UInt32 rate and signed byte RSSI,without decoding vendor bitfields. Source parseRxRate already converts vendor input into the stored scalar at node+8; the basic path shifts the low byte by1,HT/VHT use the existing Source tables. Preserve these values and the original invalid-rate behavior; no scale,clamp or default is inserted",
+    "Preserve the complete original100-word log traversal and79-word send body,logging predicates,packet bounds,all original failures/residual registers and callback success bit. Native rate-update policy and native-private counters remain the selected iOS13 implementation",
+    "Other original unreviewed family APIs and still missing VHT data remain explicit dependencies; this reviewed callback binding is not a claim that the whole WLAN driver is ready"
+  ],
+  "scope": "Native callback/getter/consumer payload ABI and complete Source send/log only; no statistics update,callback,packet parse,heap operation,emulation or driver execution",
+  "hardware_verified": false
+}

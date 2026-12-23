@@ -1,0 +1,256 @@
+{
+  "author": "Apple Inc.",
+  "source_board": "n51ap",
+  "product": "iPhone6,1",
+  "version": "12.5.8",
+  "build": "16H88",
+  "ipsw_url": "https://updates.cdn-apple.com/2026WinterFCS/fullrestores/047-28551/FB7714DB-6E9C-4750-8012-082B09341569/iPhone_4.0_64bit_12.5.8_16H88_Restore.ipsw",
+  "root_filesystem": "038-87199-058.dmg",
+  "shared_cache": {
+    "path": "/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64",
+    "uuid": "ab641c55979330a1bf66f86b951d0a03",
+    "extractor": "DyldExtractor 2.2.2",
+    "verification": "Each stored image matches a fresh extraction byte for byte"
+  },
+  "images": {
+    "AGXCompilerCore": {
+      "install_name": "/System/Library/PrivateFrameworks/AGXCompilerCore.framework/AGXCompilerCore",
+      "uuid": "dba1eec9410138ac93d3e474d0cb5abe",
+      "bytes": 1030198
+    },
+    "libLLVM.dylib": {
+      "install_name": "/usr/lib/libLLVM.dylib",
+      "uuid": "0201d756b30038d7a6c7ee01f92b05a3",
+      "bytes": 22168866
+    },
+    "MTLCompiler": {
+      "install_name": "/System/Library/PrivateFrameworks/MTLCompiler.framework/MTLCompiler",
+      "uuid": "1005a14d93923f32927793ee7efe955a",
+      "bytes": 441320
+    },
+    "libGPUCompiler.dylib": {
+      "install_name": "/System/Library/PrivateFrameworks/GPUCompiler.framework/Libraries/libGPUCompiler.dylib",
+      "uuid": "5b74f2bc86bb39658792d72debaf7133",
+      "bytes": 68720
+    },
+    "libGPUCompilerImpl.dylib": {
+      "install_name": "/System/Library/PrivateFrameworks/GPUCompiler.framework/Libraries/libGPUCompilerImpl.dylib",
+      "uuid": "1e842159e0683c448a46cc07f4061881",
+      "bytes": 993994
+    },
+    "libGPUCompilerImplLazy.dylib": {
+      "install_name": "/System/Library/PrivateFrameworks/GPUCompiler.framework/Libraries/libGPUCompilerImplLazy.dylib",
+      "uuid": "ded6d2e5b8b7314eb8385b0cc3547b23",
+      "bytes": 11204667
+    },
+    "libComposeFilters.dylib": {
+      "install_name": "/System/Library/PrivateFrameworks/GPUCompiler.framework/Libraries/libComposeFilters.dylib",
+      "uuid": "61fdfc7e3f923cb68c2243e479f95525",
+      "bytes": 93126
+    },
+    "libMTLCompilerHelper.dylib": {
+      "install_name": "/System/Library/PrivateFrameworks/MTLCompiler.framework/libMTLCompilerHelper.dylib",
+      "uuid": "95b145ec9fa6398d8ade0cba70a63c77",
+      "bytes": 72623
+    },
+    "libGPUSupportMercury.dylib": {
+      "install_name": "/System/Library/PrivateFrameworks/GPUSupport.framework/libGPUSupportMercury.dylib",
+      "uuid": "994dc419f9973816b7092e83ad2fa556",
+      "bytes": 98343
+    },
+    "libGLVMPlugin.dylib": {
+      "install_name": "/System/Library/Frameworks/OpenGLES.framework/libGLVMPlugin.dylib",
+      "uuid": "186131577f53352fa0fd7d8db3667687",
+      "bytes": 221687
+    }
+  },
+  "clang_resources": {
+    "source_path": "/System/Library/PrivateFrameworks/GPUCompiler.framework/Libraries/lib/clang/902.3",
+    "path": "lib/clang/902.3",
+    "files": {
+      "lib/clang/902.3/include/metal/metal_array": {
+        "bytes": 15049
+      },
+      "lib/clang/902.3/include/metal/metal_assert": {
+        "bytes": 612
+      },
+      "lib/clang/902.3/include/metal/metal_atomic": {
+        "bytes": 11859
+      },
+      "lib/clang/902.3/include/metal/metal_command_buffer": {
+        "bytes": 24112
+      },
+      "lib/clang/902.3/include/metal/metal_common": {
+        "bytes": 2885
+      },
+      "lib/clang/902.3/include/metal/metal_compute": {
+        "bytes": 2356
+      },
+      "lib/clang/902.3/include/metal/metal_config": {
+        "bytes": 8025
+      },
+      "lib/clang/902.3/include/metal/metal_extended_vector": {
+        "bytes": 8991
+      },
+      "lib/clang/902.3/include/metal/metal_functional": {
+        "bytes": 9447
+      },
+      "lib/clang/902.3/include/metal/metal_geometric": {
+        "bytes": 13430
+      },
+      "lib/clang/902.3/include/metal/metal_graphics": {
+        "bytes": 1885
+      },
+      "lib/clang/902.3/include/metal/metal_imageblocks": {
+        "bytes": 10056
+      },
+      "lib/clang/902.3/include/metal/metal_initializer_list": {
+        "bytes": 963
+      },
+      "lib/clang/902.3/include/metal/metal_integer": {
+        "bytes": 8843
+      },
+      "lib/clang/902.3/include/metal/metal_integer_common": {
+        "bytes": 1723
+      },
+      "lib/clang/902.3/include/metal/metal_integer_math": {
+        "bytes": 4968
+      },
+      "lib/clang/902.3/include/metal/metal_integer_math_utils": {
+        "bytes": 6365
+      },
+      "lib/clang/902.3/include/metal/metal_integer_utils": {
+        "bytes": 8016
+      },
+      "lib/clang/902.3/include/metal/metal_limits": {
+        "bytes": 3942
+      },
+      "lib/clang/902.3/include/metal/metal_math": {
+        "bytes": 81132
+      },
+      "lib/clang/902.3/include/metal/metal_math_utils": {
+        "bytes": 9620
+      },
+      "lib/clang/902.3/include/metal/metal_matrix": {
+        "bytes": 85047
+      },
+      "lib/clang/902.3/include/metal/metal_numeric": {
+        "bytes": 562
+      },
+      "lib/clang/902.3/include/metal/metal_pack": {
+        "bytes": 3111
+      },
+      "lib/clang/902.3/include/metal/metal_packed_vector": {
+        "bytes": 9088
+      },
+      "lib/clang/902.3/include/metal/metal_pixel": {
+        "bytes": 22924
+      },
+      "lib/clang/902.3/include/metal/metal_quadgroup": {
+        "bytes": 3647
+      },
+      "lib/clang/902.3/include/metal/metal_relational": {
+        "bytes": 8100
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib": {
+        "bytes": 640
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib.1_1.fast-relaxed-math-32.pch": {
+        "bytes": 1217440
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib.1_1.fast-relaxed-math-64.pch": {
+        "bytes": 1217604
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib.1_1.no-fast-math-32.pch": {
+        "bytes": 1217144
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib.1_1.no-fast-math-64.pch": {
+        "bytes": 1217308
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib.1_2.fast-relaxed-math-32.pch": {
+        "bytes": 1323720
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib.1_2.fast-relaxed-math-64.pch": {
+        "bytes": 1323980
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib.1_2.no-fast-math-32.pch": {
+        "bytes": 1323428
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib.1_2.no-fast-math-64.pch": {
+        "bytes": 1323688
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib.2_0.fast-relaxed-math-32.pch": {
+        "bytes": 2383580
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib.2_0.fast-relaxed-math-64.pch": {
+        "bytes": 2383352
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib.2_0.no-fast-math-32.pch": {
+        "bytes": 2383304
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib.2_0.no-fast-math-64.pch": {
+        "bytes": 2383072
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib.2_1.fast-relaxed-math-32.pch": {
+        "bytes": 2491824
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib.2_1.fast-relaxed-math-64.pch": {
+        "bytes": 2491640
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib.2_1.no-fast-math-32.pch": {
+        "bytes": 2491540
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib.2_1.no-fast-math-64.pch": {
+        "bytes": 2491340
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib.fast-relaxed-math-32.pch": {
+        "bytes": 1202296
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib.fast-relaxed-math-64.pch": {
+        "bytes": 1202456
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib.no-fast-math-32.pch": {
+        "bytes": 1202000
+      },
+      "lib/clang/902.3/include/metal/metal_stdlib.no-fast-math-64.pch": {
+        "bytes": 1202160
+      },
+      "lib/clang/902.3/include/metal/metal_tessellation": {
+        "bytes": 1858
+      },
+      "lib/clang/902.3/include/metal/metal_texture": {
+        "bytes": 286056
+      },
+      "lib/clang/902.3/include/metal/metal_tracing": {
+        "bytes": 20366
+      },
+      "lib/clang/902.3/include/metal/metal_type_traits": {
+        "bytes": 10810
+      },
+      "lib/clang/902.3/include/metal/metal_types": {
+        "bytes": 10605
+      },
+      "lib/clang/902.3/include/metal/metal_types.h": {
+        "bytes": 435
+      },
+      "lib/clang/902.3/include/metal/metal_uniform": {
+        "bytes": 42752
+      },
+      "lib/clang/902.3/include/metal/metal_utility": {
+        "bytes": 798
+      },
+      "lib/clang/902.3/include/metal/simd/matrix_types.h": {
+        "bytes": 2676
+      },
+      "lib/clang/902.3/include/metal/simd/packed.h": {
+        "bytes": 612
+      },
+      "lib/clang/902.3/include/metal/simd/simd.h": {
+        "bytes": 771
+      },
+      "lib/clang/902.3/include/metal/simd/vector_types.h": {
+        "bytes": 410
+      }
+    }
+  }
+}

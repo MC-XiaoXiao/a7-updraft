@@ -1,0 +1,6 @@
+{
+  "codeless": true,
+  "native_libraries": [
+    "com.apple.driver.AppleT7000CLPC"
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "target_build": "17H35",
+  "architecture": "arm64",
+  "hardware_execution": false,
+  "implementation_status": "Concrete6288-byte source GL, B0 factory, owner-produced208-byte normal36-depth/frame runtime and owned stamp allocations/maps. CPU work verified through source parameters/encoders, owned production dispatch/timers/firmware transport. Cold service start/attachment, original plugin and GPU execution incomplete.",
+  "native": {
+    "16H88": {
+      "native_super": {
+        "class": "IOAccelGLContext2",
+        "super": "IOAccelContext2",
+        "instance_size": 4288,
+        "virtual_count": 224,
+        "vtable": "0xfffffff007584d00"
+      },
+      "native_agx": {
+        "class": "AGXGLContext",
+        "instance_size": 6200,
+        "virtual_count": 224,
+        "vtable": "0xfffffff00758bd08",
+        "overrides": {
+          "0": "0xfffffff0087628e4",
+          "1": "0xfffffff0087628e8",
+          "7": "0xfffffff008762900",
+          "181": "0xfffffff00876290c",
+          "185": "0xfffffff008762930",
+          "186": "0xfffffff008762938",
+          "187": "0xfffffff008762940",
+          "189": "0xfffffff008762948",
+          "191": "0xfffffff00876294c",
+          "192": "0xfffffff008762ea0",
+          "193": "0xfffffff008762fa0",
+          "197": "0xfffffff0087631a0",
+          "198": "0xfffffff0087633f0",
+          "199": "0xfffffff00876341c",
+          "200": "0xfffffff008763420",
+          "208": "0xfffffff008763430",
+          "209": "0xfffffff00876352c",
+          "210": "0xfffffff008763540",
+          "211": "0xfffffff008763548",
+          "215": "0xfffffff008763550",
+          "216": "0xfffffff008763554",
+          "217": "0xfffffff00876355c",
+          "218": "0xfffffff008763644",
+          "219": "0xfffffff0087636ac",
+          "220": "0xfffffff0087636b4",
+          "221": "0xfffffff008763784",
+          "222": "0xfffffff0087637a0"
+        }
+      },
+      "functions": {
+        "factory": {
+          "address": "0xfffffff008743bb0",
+          "size": 116
+        },
+        "get_external_method": {
+          "address": "0xfffffff00876290c",
+          "size": 36
+        },
+        "memory_information": {
+          "address": "0xfffffff008762fa0",
+          "size": 512
+        },
+        "gpu_payload": {
+          "address": "0xfffffff0087637bc",
+          "size": 6548
+        }
+      }
+    },
+    "17H35": {
+      "native_super": {
+        "class": "IOAccelGLContext2",
+        "super": "IOAccelContext2",
+        "instance_size": 4360,
+        "virtual_count": 228,
+        "vtable": "0xfffffff006f5b048"
+      },
+      "native_agx": {
+        "class": "AGXGLContext",
+        "instance_size": 6448,
+        "virtual_count": 228,
+        "vtable": "0xfffffff006f64dd0",
+        "overrides": {
+          "0": "0xfffffff00689905c",
+          "1": "0xfffffff006899060",
+          "7": "0xfffffff006899078",
+          "182": "0xfffffff006899084",
+          "186": "0xfffffff0068990a8",
+          "187": "0xfffffff0068990b0",
+          "188": "0xfffffff0068990b8",
+          "190": "0xfffffff0068990c0",
+          "193": "0xfffffff0068990c4",
+          "194": "0xfffffff0068990c8",
+          "195": "0xfffffff0068990d0",
+          "196": "0xfffffff00689961c",
+          "197": "0xfffffff00689971c",
+          "201": "0xfffffff0068998fc",
+          "202": "0xfffffff00689b5ac",
+          "203": "0xfffffff00689b5d4",
+          "204": "0xfffffff00689b5d8",
+          "212": "0xfffffff00689b5e8",
+          "213": "0xfffffff00689b6e4",
+          "214": "0xfffffff00689b6f8",
+          "215": "0xfffffff00689b700",
+          "219": "0xfffffff00689b708",
+          "220": "0xfffffff00689b70c",
+          "221": "0xfffffff00689b714",
+          "222": "0xfffffff00689b7fc",
+          "223": "0xfffffff00689b864",
+          "224": "0xfffffff00689b86c",
+          "225": "0xfffffff00689b93c",
+          "226": "0xfffffff00689b950"
+        }
+      },
+      "functions": {
+        "factory": {
+          "address": "0xfffffff0068767e8",
+          "size": 104
+        },
+        "get_external_method": {
+          "address": "0xfffffff006899084",
+          "size": 36
+        },
+        "memory_information": {
+          "address": "0xfffffff00689971c",
+          "size": 480
+        }
+      }
+    }
+  },
+  "known_slot_correspondence": {
+    "16H88_to_17H35": {
+      "181": 182,
+      "185": 186,
+      "186": 187,
+      "187": 188,
+      "189": 190,
+      "191": 195,
+      "192": 196,
+      "193": 197,
+      "197": 201,
+      "198": 202,
+      "199": 203,
+      "200": 204,
+      "208": 212,
+      "209": 213,
+      "210": 214,
+      "211": 215,
+      "215": 219,
+      "216": 220,
+      "217": 221,
+      "218": 222,
+      "219": 223,
+      "220": 224,
+      "221": 225,
+      "222": 226
+    },
+    "high_only_overrides": [
+      193,
+      194
+    ]
+  },
+  "known_fields": {
+    "16H88": {
+      "accelerator": 1384,
+      "external_method512": 4288,
+      "secondary_vptrs": [
+        4368,
+        5024
+      ],
+      "last_constructor_zero": 6192
+    },
+    "17H35": {
+      "accelerator": 1448,
+      "external_method512": 4360,
+      "secondary_vptrs": [
+        4440,
+        5232
+      ],
+      "last_constructor_zero": 6440
+    }
+  },
+  "external_method": {
+    "recovered_signature": "IOExternalMethod *getTargetAndMethodForIndex(IOService **target, UInt32 index)",
+    "custom_selector": 512,
+    "behavior": "Write target=self; selector512 returns stored AGX table pointer. Other selectors delegate to native submitter/family lookup."
+  },
+  "memory_information": {
+    "result_bytes": 776,
+    "record_count": 11,
+    "capacity": 16,
+    "count_offset": 0,
+    "records_offset": 8,
+    "record_bytes": 48,
+    "input_profile_bytes": 616,
+    "input_profile_record_bytes": 56,
+    "abi": "Return structure uses X8 indirect-result pointer; X0 is context",
+    "format": "Zero776 bytes, write count11; for each of11 input records copy seven-word source as six output words in order[3,1,2,0,4,5], omitting input word6. Remaining five output records stayzero.",
+    "dependency": "Calls actual accelerator profile producer first; debug/resource-cap configuration belongs to that producer and is not inferred from the serializer"
+  },
+  "reuse_status": "Existing A7 userspace retained. Static import/export matches and matching776-byte information layout do not prove plugin load, binary command protocol, IOSurface or rendering compatibility.",
+  "evidence": [
+    "local/gpu/ios12/gl-overrides.decompile.json",
+    "local/gpu/ios13/gl-overrides.decompile.json",
+    "local/gpu/ios12/gl-factory.decompile.json",
+    "local/gpu/ios13/gl-factory.decompile.json"
+  ],
+  "source_gl": "g3-gl-context-abi.json",
+  "command_dispatch": "g3-gl-command-dispatch-abi.json",
+  "main80_formats": {
+    "16H88": {
+      "minimum_words": 12,
+      "payload_offset_word": 10,
+      "payload_offset_bytes": 40,
+      "type_word": 11,
+      "payload_size_word": 9,
+      "allocation_count_word": 4,
+      "allocation_offset_word": 6,
+      "type1": {
+        "payload_bytes": 1480,
+        "allocation_offset": 1520
+      },
+      "type2": {
+        "payload_bytes": 664,
+        "allocation_offset": 704
+      }
+    },
+    "17H35": {
+      "minimum_words": 14,
+      "payload_offset_word": 12,
+      "payload_offset_bytes": 48,
+      "type_word": 13,
+      "payload_size_word": 11,
+      "allocation_count_word": 4,
+      "allocation_offset_word": 6,
+      "type1": {
+        "payload_bytes": 1560,
+        "allocation_offset": 1608
+      },
+      "type2": {
+        "payload_bytes": 696,
+        "allocation_offset": 744
+      }
+    },
+    "common": {
+      "opcode": 128,
+      "allocation_count_limit": 1024,
+      "allocation_entries": "token+8+allocation_offset; count8-byte entries",
+      "minimum_full_words": "((u16(allocation_offset+8*count)+11)>>2)",
+      "skip_or_preflight": "After list init, error!=0 or token[3]!=0 or stream.ready==0 releases current list and skips GPU body",
+      "original_error_detail": {
+        "short_token": 13,
+        "shape_or_count": 14,
+        "payload_offset": 15,
+        "type": 16
+      }
+    }
+  },
+  "userspace_reuse_boundary": "The two kernels accept different main128 hardware-token layouts. Static imports/exports do not establish command compatibility with stock G4P parser. New G3 kernel backend still needs its own A7 payload decoder on higher13 framework ABI; no original A7 userspace edits or execution proof yet.",
+  "gpu_frontend": "g3-gl-gpu-frontend-abi.json",
+  "normal_runtime": "g3-gl-runtime-abi.json"
+}

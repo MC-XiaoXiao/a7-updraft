@@ -1,0 +1,12 @@
+{
+  "abi": "display-transport",
+  "vtable_checks": {
+    "IOService": "IOService",
+    "AppleChestnutDisplayPMU": "IOService",
+    "AppleARMFunction": "AppleARMFunction",
+    "ChestnutLDOFunction": "AppleARMFunction"
+  },
+  "source_units": [
+    "AppleChestnutDisplayPMU.cpp"
+  ]
+}

@@ -1,0 +1,56 @@
+Support donor images without an Objective-C extraction segment.
+Applies to appleiPodTouch4/n61-patcher a17df746, health_toolchain/runtime_libraries.py (GPL-3.0).
+
+--- a/runtime_libraries.py
++++ b/runtime_libraries.py
+@@ -267,9 +267,9 @@
+     root = source_cache.images[image_path]
+     string_pool = bytearray()
+     string_addresses = {}
+-    extra = next(s for s in old if s['name'] == '__EXTRA_OBJC')
+-    extra_index = old.index(extra)
+-    extra_original_size = extra['filesize']
++    extra = next((s for s in old if s['name'] == '__EXTRA_OBJC'), None)
++    extra_index = old.index(extra) if extra else None
++    extra_original_size = extra['filesize'] if extra else 0
+     additional = []
+     unresolved = []
+     for index, segment in enumerate(old):
+@@ -281,6 +281,8 @@
+             if (index, offset) in bound or any(s['vm'] <= value < s['vm'] + s['size'] for s in old if s['name'] != '__LINKEDIT'):
+                 continue
+             if text := source_cache.string_at(value):
++                if extra is None:
++                    raise ValueError(f'{image_path}: extracted image has an external string without a local string pool')
+                 if value not in string_addresses:
+                     string_addresses[value] = extra['vm'] + extra_original_size + len(string_pool)
+                     string_pool.extend(text)
+@@ -316,18 +318,19 @@
+             additional.append({'ordinal': ordinal, 'symbol': name, 'flags': 0, 'type': 1,
+                                'addend': addend, 'segment': index, 'offset': offset})
+     bind_records.extend(additional)
+-    extra_data = original[extra['file']:extra['file'] + extra_original_size] + string_pool
+-    extra['filesize'] = len(extra_data)
+-    extra['size'] = align(len(extra_data))
+     base = next(s['vm'] for s in old if s['name'] == '__TEXT')
+-    extra_relative = extra['vm'] - base
+-    earlier_end = max(s['vm'] - base + s['size'] for s in old
+-                      if s['name'] not in ('__LINKEDIT', '__EXTRA_OBJC'))
+-    extra_new_vm = align(earlier_end)
+-    extra_shift = extra_new_vm - extra_relative
++    extra_data = b''
++    extra_shift = 0
++    if extra:
++        extra_data = original[extra['file']:extra['file'] + extra_original_size] + string_pool
++        extra['filesize'] = len(extra_data)
++        extra['size'] = align(len(extra_data))
++        earlier_end = max(s['vm'] - base + s['size'] for s in old
++                          if s['name'] not in ('__LINKEDIT', '__EXTRA_OBJC'))
++        extra_shift = align(earlier_end) - (extra['vm'] - base)
+ 
+     def move(address):
+-        if extra['vm'] <= address < extra['vm'] + extra['size']:
++        if extra and extra['vm'] <= address < extra['vm'] + extra['size']:
+             return address - base + extra_shift
+         return address - base
+ 

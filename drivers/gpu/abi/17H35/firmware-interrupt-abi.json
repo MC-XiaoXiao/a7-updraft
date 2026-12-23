@@ -1,0 +1,119 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "vtables": {
+    "work_loop": {
+      "vtable_address_point": "0xfffffff0070a4098",
+      "methods": [
+        {
+          "name": "__ZN10IOWorkLoop14addEventSourceEP13IOEventSource",
+          "address": "0xfffffff00762af7c",
+          "virtual_slot": 20
+        },
+        {
+          "name": "__ZN10IOWorkLoop17removeEventSourceEP13IOEventSource",
+          "address": "0xfffffff00762b050",
+          "virtual_slot": 21
+        },
+        {
+          "name": "__ZN10IOWorkLoop19signalWorkAvailableEv",
+          "address": "0xfffffff00762b284",
+          "virtual_slot": 26
+        }
+      ]
+    },
+    "event_source": {
+      "vtable_address_point": "0xfffffff0070a4bd8",
+      "methods": [
+        {
+          "name": "__ZNK8OSObject7releaseEv",
+          "address": "0xfffffff0075ba418",
+          "virtual_slot": 5
+        },
+        {
+          "name": "__ZN22IOInterruptEventSource12checkForWorkEv",
+          "address": "0xfffffff00762c674",
+          "virtual_slot": 16
+        },
+        {
+          "name": "__ZN22IOInterruptEventSource6enableEv",
+          "address": "0xfffffff00762c9cc",
+          "virtual_slot": 22
+        },
+        {
+          "name": "__ZN22IOInterruptEventSource7disableEv",
+          "address": "0xfffffff00762ca10",
+          "virtual_slot": 23
+        },
+        {
+          "name": "__ZN28IOFilterInterruptEventSource23normalInterruptOccurredEPvP9IOServicei",
+          "address": "0xfffffff00762fad0",
+          "virtual_slot": 32
+        },
+        {
+          "name": "__ZN28IOFilterInterruptEventSource24disableInterruptOccurredEPvP9IOServicei",
+          "address": "0xfffffff00762fbe4",
+          "virtual_slot": 33
+        },
+        {
+          "name": "__ZN28IOFilterInterruptEventSource15signalInterruptEv",
+          "address": "0xfffffff00762fd64",
+          "virtual_slot": 35
+        }
+      ]
+    },
+    "provider": {
+      "vtable_address_point": "0xfffffff0070a0c10",
+      "methods": [
+        {
+          "name": "__ZN9IOService15enableInterruptEi",
+          "address": "0xfffffff007605588",
+          "virtual_slot": 128
+        },
+        {
+          "name": "__ZN9IOService16disableInterruptEi",
+          "address": "0xfffffff007605608",
+          "virtual_slot": 129
+        }
+      ]
+    }
+  },
+  "functions": {
+    "__ZN13IOEventSource9setRefconEPv": "0xfffffff00762c4b8",
+    "__ZNK13IOEventSource9getRefconEv": "0xfffffff00762c4c0",
+    "__ZN28IOFilterInterruptEventSource26filterInterruptEventSourceEP8OSObjectPFvS1_P22IOInterruptEventSourceiEPFbS1_PS_EP9IOServicei": "0xfffffff0076302a0"
+  },
+  "interrupt_index": 0,
+  "filter": "G3 stock unconditional true",
+  "action": "Get helper via native IOEventSource refcon; process control event ring under work-loop gate",
+  "native_path": "edge/level ISR -> filter -> signalInterrupt -> producerCount -> IOWorkLoop signal -> checkForWork -> action -> ring -> commandWakeup",
+  "lifecycle": [
+    "factory",
+    "setRefcon",
+    "addEventSource",
+    "enable",
+    "disable",
+    "removeEventSource",
+    "release"
+  ],
+  "native_fields_for_analysis_only": {
+    "owner": 24,
+    "action": 32,
+    "enabled": 40,
+    "work_loop": 48,
+    "refcon": 56,
+    "provider": 72,
+    "interrupt_index": 80,
+    "producer_count": 84,
+    "consumer_count": 88,
+    "auto_disable": 92,
+    "explicit_disable": 93,
+    "expansion_pointer": 96,
+    "filter": 104
+  },
+  "port_uses_native_private_offsets": false,
+  "source": "kernel/AGXG3FirmwareInterrupt.cpp / include/AGXG3FirmwareInterrupt.h",
+  "validation": "tests/test_firmware_interrupt.py executes real mother edge and level ISR, signalInterrupt, checkForWork, enable/disable and refcon access; allocation, registration, provider and scheduling supplied; no hardware execution",
+  "scope": "Control/boot ring only. Source is not yet instantiated by a registered accelerator service; other firmware queues are not handled by this component.",
+  "runtime_integration": "AGXG3FirmwareRuntime instantiates this source using the allocated shared control ring and its native command gate; registered accelerator service and other firmware queues remain incomplete"
+}

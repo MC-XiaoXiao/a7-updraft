@@ -1,0 +1,136 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "class": "AGXG3Resource",
+  "super": "IOAccelResource2",
+  "native_super_instance_size": 304,
+  "instance_size": 456,
+  "virtual_count": 49,
+  "native_base": "ioaccel-resource-abi.json",
+  "overrides": {
+    "14": "void free()",
+    "18": "bool init(IOGraphicsAccelerator2 *, IOAccelShared2 *, UInt32 kind)",
+    "19": "bool initialize(const AGXG3TextureCreateInfo *)",
+    "32..43": "Retained original AGX defaults: original panic/forward/zero/no-op implementations"
+  },
+  "fields": {
+    "own_gpu_page_bytes": 312,
+    "own_reserved": 316,
+    "option13": 320,
+    "wait_list0": 328,
+    "wait_list1": 392,
+    "kernel_mapping": 304
+  },
+  "gpu_page_geometry": "Offset312 belongs to this new class; it is not a claim about the original AGXResource field. The factory owner supplies GPU bytes, separate from CPU PAGE_MASK/PAGE_SHIFT_CONST.",
+  "factories": {
+    "create": "Accelerator219 creates this object; retained accelerator182 invokes virtual init18",
+    "withOptions": "Retained native nine-argument newResourceWithOptions creates allocation, associates resource+128, records accounting/namespace and optional client mapping. initialize19 is a separate caller step.",
+    "mapping": "Retained prepareInTaskWithOption calls actual memory19 lookup, accelerator181/222 construction, derived map init15, VA allocation and native wire19",
+    "newKernelResource": "Same initialize19 -> allocMemory15 -> retained map() order as A7/17H35. Native factory/cache options0x63, mapping mask0xc00010 and u8 region; mappingOptions0x200000 sets source allocation.mode+400 to3 for adjacent alias. Configured cache mode is explicit, not read from original private accelerator+6816."
+  },
+  "initialization": {
+    "family": "Actual native init18/initialize19/free14; native resource logical reference count is +44, not OSObject+8. Namespace handle, kernel264/user32 data records, resource accounting and lists stay native.",
+    "events": "Two original64-byte wait lists initialized through actual event-machine method20, kernel mapping null and option13 clear; retain parent init result after event initialization.",
+    "ordinary": "Kind0 or kind128 without surface: nonzero block size permits texture generation on flags.bit0; original special-request bit27 and request28..29 masks {1,0x110001,0x110003}; request3 logs and uses1; keep oldFlags & 0xfffc, including original upper16 truncation.",
+    "surface": "Kind130 or kind128 with surface: native backing-resource/secondary-before-primary memory selection, surface tiled and per-plane row-byte APIs. CPU PAGE_MASK >>4 alignment, u32 row truncation, row>>8 mapped pages and original16/32 stride selection. Reject original values above32. Non-tiled uses texture control1 or clears mode.",
+    "option13": "create-info+36 bit13 copied to resource+320 when info is present"
+  },
+  "ownership": {
+    "resource_allocation": "Actual ordinary options factory passes null as allocation.resource argument (+56); owning association is resource+128 and native free releases it.",
+    "map_cache": "Actual native mapping registry handles ordinary retain, nested wire and pending-map reactivation from task+512 to task+488.",
+    "retirement": "Native map event waits keep allocation/descriptor pinned; successful final release unmaps pages, returns VA/tables and wire accounting. Resource free then returns allocation, namespace handle/data records and its own counts.",
+    "shared": "Actual native shared factory and184-byte shared namespace/record pools, CPU client-map API request and resource bytes. Resource23 releaseFromShared detaches native handle/list/map before releasing. Native shared free detaches remaining owned resources. See ioaccel-shared-abi.json; real process CPU maps are not yet verified.",
+    "kernel_CPU_mapping": "Source resource+304 caches createMappingInTask(kernel_task,0,cacheMode|1,0,0), returns IOMemoryMap15 address; native free ordering releases CPU mapping before family backing. Descriptor/system mapping absence follows original A7 zero result. This names source-owned storage; original17H35 CPU-map creation use is not asserted."
+  },
+  "source": [
+    "include/IOAccel13Resource.h",
+    "include/AGXG3Resource.h",
+    "kernel/AGXG3Resource.cpp",
+    "tools/export_resource_abi.py"
+  ],
+  "original_evidence": {
+    "functions": {
+      "gpu_init": {
+        "address": "0xfffffff0068a66ec",
+        "size": 108
+      },
+      "gpu_initialize": {
+        "address": "0xfffffff0068a6758",
+        "size": 612
+      },
+      "gpu_free": {
+        "address": "0xfffffff0068a66a8",
+        "size": 68
+      },
+      "page_mask_init": {
+        "address": "0xfffffff006871dd4",
+        "size": 52
+      },
+      "factory182": {
+        "address": "0xfffffff006862000",
+        "size": 120
+      },
+      "new_options": {
+        "address": "0xfffffff006851f30",
+        "size": 1140
+      },
+      "prepare_task": {
+        "address": "0xfffffff00685664c",
+        "size": 376
+      },
+      "memory_mapping_lookup": {
+        "address": "0xfffffff006842774",
+        "size": 568
+      },
+      "mapping_factory181": {
+        "address": "0xfffffff006861e7c",
+        "size": 136
+      },
+      "release_from_shared": {
+        "address": "0xfffffff006851a5c",
+        "size": 232
+      },
+      "kernel_resource": {
+        "address": "0xfffffff0068a6f00",
+        "size": 508
+      },
+      "new_resource_wrapper": {
+        "address": "0xfffffff006851efc",
+        "size": 52
+      },
+      "resource_map": {
+        "address": "0xfffffff006856178",
+        "size": 408
+      }
+    }
+  },
+  "validation": {
+    "test": "tests/test_resource_object.py",
+    "evidence": "local/gpu/tests/resource-object-oracle.json",
+    "hardware_execution": false,
+    "cases": [
+      "Concrete456-byte class, native metaclass/counters/all inherited49-slot layout, actual namespace init/handle allocation/free and kernel/user data records",
+      "Actual native options allocation factory and family metadata, new texture geometry and final allocation/descriptor/resource free",
+      "640 complete GPU initializer comparisons for kinds0/1/10/128/130, both memory pointers, family failure, optional create-info, special requests, surfaces, u32 row truncation and CPU/GPU page combinations",
+      "Actual resource prepare -> memory map registry19 -> accelerator181/222 -> derived init15 -> VA -> native wire; every PTE against original mapper; nested preparation/release, pending-map reactivation and completion-triggered full cleanup"
+    ],
+    "provided": "System heap/descriptors/physical segments, surface API values, ledger/tag/IOReport/trace/registry endpoints and loader/hardware/work-loop inputs. The isolated640 GPU-stage comparisons supply family-stage result/fields and type identity; other tests execute actual family initialization.",
+    "additional_tests": [
+      "tests/test_shared_object.py"
+    ]
+  },
+  "incomplete": [
+    "Concrete service start/stop and remaining hardware/event/profile/GL APIs; source memory factories are implemented in g3-accelerator-abi.json",
+    "Actual IOSurface import and real process CPU mappings; ordinary native CPU client-map request/ownership chain is tested with API providers",
+    "Resource rebind, special-buffer users and accelerator deferred-sweep/cache scheduling",
+    "GPU execution/coherency/invalidation, submission/completion and actual userspace plugins/rendering"
+  ],
+  "accelerator_service": "g3-accelerator-abi.json",
+  "submission_events": {
+    "useEvents": "Source nonvirtual accessor for initialized64-byte list at328",
+    "writeEvents": "Source nonvirtual accessor for initialized64-byte list at392",
+    "semantics": "Original GL type1 render ending records TA stamp into useEvents and, for write buckets, writeEvents after native end30. Original type2 merges collected backing waits before native end30. No additional event owner or reference introduced",
+    "layout": "Instance456 and49 slots unchanged",
+    "validation": "tests/test_gl_resource_dependencies.py,70 original GL instruction-path comparisons with actual native24/29/30 and event merge/include; ordinary resources only"
+  }
+}

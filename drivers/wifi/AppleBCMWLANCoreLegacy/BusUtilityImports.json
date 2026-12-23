@@ -1,0 +1,37 @@
+{
+  "0xfffffff0076312d4": {
+    "symbol": "_kernel_thread_start",
+    "evidence": "Actual old/native kernel-thread start and reference-release bodies and selected exported API. Caller uses opaque thread pointer only; no private thread field access"
+  },
+  "0xfffffff00762d400": {
+    "symbol": "_thread_deallocate",
+    "evidence": "Actual old/native kernel-thread start and reference-release bodies and selected exported API. Caller uses opaque thread pointer only; no private thread field access"
+  },
+  "0xfffffff007c08cdc": {
+    "symbol": "__ZN8OSString11withCStringEPKc",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff007f69b04": {
+    "symbol": "_n51_wifi_user_native_fffffff005f56b58",
+    "address": "0xfffffff005f56b58",
+    "evidence": "CCLogStream variadic wrapper has identical level/category/va_list forwarding and policy pointer offset; native adds a stack canary"
+  },
+  "0xfffffff007f69b6c": {
+    "symbol": "_n51_wifi_provision_native_fffffff005f56c18",
+    "address": "0xfffffff005f56c18",
+    "evidence": "CCLogStream level/category/stack varargs forwarding"
+  },
+  "0xfffffff007f69a00": {
+    "symbol": "_n51_wifi_ioctl_native_fffffff005f56978",
+    "address": "0xfffffff005f56978",
+    "evidence": "Reviewed CCLogStream variadic wrapper"
+  },
+  "0xfffffff0075a7e40": {
+    "symbol": "_strlen",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff0075a7ed0": {
+    "symbol": "_strncmp",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  }
+}

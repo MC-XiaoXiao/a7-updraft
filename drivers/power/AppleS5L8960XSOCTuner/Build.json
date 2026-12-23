@@ -1,0 +1,9 @@
+{
+  "abi": "soc-tuner",
+  "native_libraries": [
+    "com.apple.driver.AppleT7000SOCTuner"
+  ],
+  "source_units": [
+    "AppleS5L8960XSOCTuner.cpp"
+  ]
+}

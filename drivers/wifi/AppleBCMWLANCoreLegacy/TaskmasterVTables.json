@@ -1,0 +1,40 @@
+{
+  "AppleBCMWLANWorkOrder": {
+    "parent": "IOCommand",
+    "instance_bytes": 128,
+    "old_slots": 15,
+    "overrides": {
+      "0": "0xfffffff008062d08",
+      "1": "0xfffffff008062d0c",
+      "7": "0xfffffff008062d24",
+      "13": "0xfffffff008062d30"
+    },
+    "tail": [
+      "0xfffffff008062d40"
+    ],
+    "meta_overrides": {
+      "0": "0xfffffff008062d7c",
+      "1": "0xfffffff008062d80",
+      "13": "0xfffffff008062d84"
+    }
+  },
+  "AppleBCMWLANTaskmaster": {
+    "parent": "OSObject",
+    "instance_bytes": 96,
+    "old_slots": 15,
+    "overrides": {
+      "0": "0xfffffff008062dd4",
+      "1": "0xfffffff008062dd8",
+      "7": "0xfffffff008062df0",
+      "13": "0xfffffff008062dfc"
+    },
+    "tail": [
+      "0xfffffff008062ee8"
+    ],
+    "meta_overrides": {
+      "0": "0xfffffff008063210",
+      "1": "0xfffffff008063214",
+      "13": "0xfffffff008063218"
+    }
+  }
+}

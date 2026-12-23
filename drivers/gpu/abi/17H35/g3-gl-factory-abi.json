@@ -1,0 +1,76 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "class": "AGXG3B0Accelerator",
+  "super": "AGXG3Accelerator",
+  "abstract": false,
+  "instance_size": 5792,
+  "virtual_count": 228,
+  "factory_slot": 213,
+  "family_dispatch_slot": 216,
+  "native_super_instance_size": 4720,
+  "fields": {
+    "owned_channel_dispatch": 4728,
+    "owned_wake_backend": 4800,
+    "owned_memory_profile": 4912,
+    "owned_runtime_pointer": 4720,
+    "owned_GL_service_state": 5528,
+    "owned_stamp_tables": 5736,
+    "borrowed_Metal_configuration": 5784
+  },
+  "configuration": {
+    "bytes": 32,
+    "input": "AGXG3GLServiceInputs; g3-gl-runtime-abi.json",
+    "ownership": "Input consumed; B0 owns stamp mappings, normal runtime/policy/channel configs/counters/statistics/profile/dispatch/wake. Optional lock handles and initialized runtime dependencies remain borrowed."
+  },
+  "native13": {
+    "factory213": {
+      "address": "0xfffffff0068767e8",
+      "size": 104
+    },
+    "newContext216": {
+      "address": "0xfffffff006861f04",
+      "size": 116
+    },
+    "newUserClient141": {
+      "address": "0xfffffff0068616c4",
+      "size": 1360
+    }
+  },
+  "flow": "Retained13 newUserClient(type0) -> retained216 newContext(0) -> source213 newGLContext -> source6288-byte GL with static source IOKit method and owned runtime and owner-generated normal profile -> retained family init/attach/start -> sourceGL195",
+  "normal_service": "B0 owns/produces normal GL runtime/profile, both stamp allocations/maps, dispatch and wake. Hardware/lock/controller/timer dependency creation, cold start/stop/publication and native family attachment remain pending.",
+  "source": [
+    "include/AGXG3B0Accelerator.h",
+    "kernel/AGXG3B0Accelerator.cpp",
+    "include/IOAccel13Accelerator.h"
+  ],
+  "hardware_execution": false,
+  "native12_reference": {
+    "factory_slot": 211,
+    "address": "0xfffffff008743bb0",
+    "size": 116,
+    "allocation_bytes": 6200,
+    "current_allocation_list": 6192,
+    "note": "Mother13 slot213 is used; A7 slot211 is not reused as an ABI entry"
+  },
+  "source_GL_constructor": "Clear source current_allocations4408 like original13 factory6440; work vptrs are replaced by A7 data images and source channel encoders",
+  "verification": {
+    "test": "tests/test_gl_pipeline.py",
+    "evidence": "local/gpu/tests/gl-pipeline.json",
+    "actual": "Concrete5792-byte B0 owner, retained216/source213, actual6288-byte GL and7 children with owner-produced208-byte runtime state, normal36-depth/frames and512-slot parameter pool, source195/201/228/229/196",
+    "provided": "Service startup policy, family attachment, system memory/MMIO/locks and CPU consumption/completion; no actual IOServiceOpen or GPU"
+  },
+  "execution_configuration": "configureExecution copies native-derived wake/dispatch inputs, binds this service and its owned wake, installs its owned production fence endpoint and PM backend; cold runtime/dependency creation and stop/publication still belong to pending startup",
+  "execution_verification": {
+    "test": "tests/test_gl_production_pipeline.py",
+    "evidence": "local/gpu/tests/gl-production-pipeline.json",
+    "actual": "Complete source GL201/228/229 and7 children through B0-owned fence dispatch, real native gate, production runtime transport and native13 timer wrappers; same-state native PM155 -> owned wake and ready221",
+    "provided": "Already booted runtime, system timer scheduling/locks/MMIO, family client state and CPU consumption/completion; no cold boot or real GPU"
+  },
+  "normal_runtime": "g3-gl-runtime-abi.json",
+  "stamp_tables": "g3-stamp-tables-abi.json",
+  "free14": "Stop/release remaining owned stamp maps before common source free; full hardware/workloop/client quiescence is pending cold stop.",
+  "family_startup": "g3-family-startup-abi.json",
+  "cold_firmware_guard": "g3-firmware-guard-abi.json: nonvirtual prepareFirmwareGuardPage/refreshFirmwareGuardPage/completeFirmwareGuardPage on real native global task; no size or vtable changes; main coordinator must arrange original mapping/firmware phases and stop producers before completion.",
+  "Metal_factory_append": "g3-metal-queue-factory-abi.json; borrowed configuration pointer5784, existing fields unchanged"
+}

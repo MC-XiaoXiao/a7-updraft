@@ -1,0 +1,3848 @@
+{
+  "0xfffffff0080b0e64": {
+    "function": "0xfffffff0080b0de0",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 7,
+    "native_slot": 7
+  },
+  "0xfffffff0080b0eb4": {
+    "function": "0xfffffff0080b0de0",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 7,
+    "native_slot": 7
+  },
+  "0xfffffff0080b0f0c": {
+    "function": "0xfffffff0080b0de0",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 7,
+    "native_slot": 7
+  },
+  "0xfffffff0080b0f64": {
+    "function": "0xfffffff0080b0de0",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 7,
+    "native_slot": 7
+  },
+  "0xfffffff0080b0fc4": {
+    "function": "0xfffffff0080b0de0",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 7,
+    "native_slot": 7
+  },
+  "0xfffffff0080b123c": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b1260": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 110,
+    "native_slot": 111
+  },
+  "0xfffffff0080b1270": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "IOWorkLoop",
+    "slot": 19,
+    "native_slot": 20
+  },
+  "0xfffffff0080b12e8": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 110,
+    "native_slot": 111
+  },
+  "0xfffffff0080b12f8": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "IOWorkLoop",
+    "slot": 19,
+    "native_slot": 20
+  },
+  "0xfffffff0080b1308": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "IOInterruptEventSource",
+    "slot": 21,
+    "native_slot": 22
+  },
+  "0xfffffff0080b1348": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 110,
+    "native_slot": 111
+  },
+  "0xfffffff0080b1358": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "IOWorkLoop",
+    "slot": 19,
+    "native_slot": 20
+  },
+  "0xfffffff0080b1368": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "IOInterruptEventSource",
+    "slot": 21,
+    "native_slot": 22
+  },
+  "0xfffffff0080b140c": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "OSDictionary",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b1428": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 143,
+    "native_slot": 144
+  },
+  "0xfffffff0080b143c": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 145,
+    "native_slot": 146
+  },
+  "0xfffffff0080b144c": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 146,
+    "native_slot": 147
+  },
+  "0xfffffff0080b14a0": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 7,
+    "native_slot": 7
+  },
+  "0xfffffff0080b1568": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "OSDictionary",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b160c": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 37,
+    "native_slot": 38
+  },
+  "0xfffffff0080b1640": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "OSData",
+    "slot": 27,
+    "native_slot": 28
+  },
+  "0xfffffff0080b1658": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "OSData",
+    "slot": 27,
+    "native_slot": 28
+  },
+  "0xfffffff0080b1688": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 37,
+    "native_slot": 38
+  },
+  "0xfffffff0080b16b0": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "OSData",
+    "slot": 27,
+    "native_slot": 28
+  },
+  "0xfffffff0080b16c8": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "OSData",
+    "slot": 27,
+    "native_slot": 28
+  },
+  "0xfffffff0080b16f8": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 37,
+    "native_slot": 38
+  },
+  "0xfffffff0080b1720": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "OSData",
+    "slot": 27,
+    "native_slot": 28
+  },
+  "0xfffffff0080b1738": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "OSData",
+    "slot": 27,
+    "native_slot": 28
+  },
+  "0xfffffff0080b17e8": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 37,
+    "native_slot": 38
+  },
+  "0xfffffff0080b1810": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "OSData",
+    "slot": 27,
+    "native_slot": 28
+  },
+  "0xfffffff0080b1828": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "OSData",
+    "slot": 27,
+    "native_slot": 28
+  },
+  "0xfffffff0080b19ec": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 39,
+    "native_slot": 40
+  },
+  "0xfffffff0080b19fc": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 41,
+    "native_slot": 42
+  },
+  "0xfffffff0080b1a1c": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 39,
+    "native_slot": 40
+  },
+  "0xfffffff0080b1a38": {
+    "function": "0xfffffff0080b11cc",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 37,
+    "native_slot": 38
+  },
+  "0xfffffff0080b1bf8": {
+    "function": "0xfffffff0080b1be0",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 144,
+    "native_slot": 145
+  },
+  "0xfffffff0080b1ccc": {
+    "function": "0xfffffff0080b1c28",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 204,
+    "native_slot": 205
+  },
+  "0xfffffff0080b1d88": {
+    "function": "0xfffffff0080b1c28",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b1d9c": {
+    "function": "0xfffffff0080b1c28",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b1dd8": {
+    "function": "0xfffffff0080b1c28",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b1dfc": {
+    "function": "0xfffffff0080b1c28",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b1e24": {
+    "function": "0xfffffff0080b1c28",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 215,
+    "native_slot": 216
+  },
+  "0xfffffff0080b1e84": {
+    "function": "0xfffffff0080b1c28",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080b1edc": {
+    "function": "0xfffffff0080b1c28",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b1ef0": {
+    "function": "0xfffffff0080b1c28",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b1f48": {
+    "function": "0xfffffff0080b1c28",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b1f5c": {
+    "function": "0xfffffff0080b1c28",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b1f94": {
+    "function": "0xfffffff0080b1c28",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b1fa8": {
+    "function": "0xfffffff0080b1c28",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b20c0": {
+    "function": "0xfffffff0080b1c28",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b20d4": {
+    "function": "0xfffffff0080b1c28",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b2168": {
+    "function": "0xfffffff0080b2148",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b21ec": {
+    "function": "0xfffffff0080b2194",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b2210": {
+    "function": "0xfffffff0080b2194",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b2264": {
+    "function": "0xfffffff0080b223c",
+    "owner": "IOInterruptEventSource",
+    "slot": 30,
+    "native_slot": 31
+  },
+  "0xfffffff0080b22c4": {
+    "function": "0xfffffff0080b2294",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 197,
+    "native_slot": 198
+  },
+  "0xfffffff0080b2558": {
+    "function": "0xfffffff0080b24a8",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080b2648": {
+    "function": "0xfffffff0080b24a8",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b26f0": {
+    "function": "0xfffffff0080b24a8",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b27c4": {
+    "function": "0xfffffff0080b24a8",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b2848": {
+    "function": "0xfffffff0080b24a8",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b28f0": {
+    "function": "0xfffffff0080b24a8",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080b29a8": {
+    "function": "0xfffffff0080b2970",
+    "owner": "IOCommandGate",
+    "slot": 32,
+    "native_slot": 33
+  },
+  "0xfffffff0080b2a08": {
+    "function": "0xfffffff0080b2970",
+    "owner": "AppleBCMWLANCore",
+    "slot": 110,
+    "native_slot": 111
+  },
+  "0xfffffff0080b2a18": {
+    "function": "0xfffffff0080b2970",
+    "owner": "IOWorkLoop",
+    "slot": 19,
+    "native_slot": 20
+  },
+  "0xfffffff0080b2a28": {
+    "function": "0xfffffff0080b2970",
+    "owner": "AppleBCMWLANCallbackEventSource",
+    "slot": 21,
+    "native_slot": 22
+  },
+  "0xfffffff0080b2a34": {
+    "function": "0xfffffff0080b2970",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 217,
+    "native_slot": 218
+  },
+  "0xfffffff0080b2aa4": {
+    "function": "0xfffffff0080b2a58",
+    "owner": "AppleBCMWLANCallbackEventSource",
+    "slot": 22,
+    "native_slot": 23
+  },
+  "0xfffffff0080b2ab4": {
+    "function": "0xfffffff0080b2a58",
+    "owner": "AppleBCMWLANCore",
+    "slot": 110,
+    "native_slot": 111
+  },
+  "0xfffffff0080b2ac4": {
+    "function": "0xfffffff0080b2a58",
+    "owner": "IOWorkLoop",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080b2b58": {
+    "function": "0xfffffff0080b2afc",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 41,
+    "native_slot": 42
+  },
+  "0xfffffff0080b2b78": {
+    "function": "0xfffffff0080b2afc",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b2ba0": {
+    "function": "0xfffffff0080b2afc",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b2bd4": {
+    "function": "0xfffffff0080b2afc",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b2d5c": {
+    "function": "0xfffffff0080b2d44",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 181,
+    "native_slot": 182
+  },
+  "0xfffffff0080b2ddc": {
+    "function": "0xfffffff0080b2d78",
+    "owner": "OSData",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b2e08": {
+    "function": "0xfffffff0080b2d78",
+    "owner": "OSData",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b2e30": {
+    "function": "0xfffffff0080b2d78",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b2e78": {
+    "function": "0xfffffff0080b2d78",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 22,
+    "native_slot": 23
+  },
+  "0xfffffff0080b2ea4": {
+    "function": "0xfffffff0080b2d78",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b2f04": {
+    "function": "0xfffffff0080b2ef0",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 181,
+    "native_slot": 182
+  },
+  "0xfffffff0080b2f30": {
+    "function": "0xfffffff0080b2f24",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 181,
+    "native_slot": 182
+  },
+  "0xfffffff0080b2fbc": {
+    "function": "0xfffffff0080b2f78",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080b3060": {
+    "function": "0xfffffff0080b3010",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b3084": {
+    "function": "0xfffffff0080b3010",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b30b0": {
+    "function": "0xfffffff0080b3010",
+    "owner": "IOPacketQueue",
+    "slot": 32,
+    "native_slot": 33
+  },
+  "0xfffffff0080b3114": {
+    "function": "0xfffffff0080b30cc",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b3184": {
+    "function": "0xfffffff0080b30cc",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b31ec": {
+    "function": "0xfffffff0080b30cc",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b32b4": {
+    "function": "0xfffffff0080b3260",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080b3304": {
+    "function": "0xfffffff0080b3260",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080b3348": {
+    "function": "0xfffffff0080b3260",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080b3394": {
+    "function": "0xfffffff0080b338c",
+    "owner": "AppleBCMWLANChipManagerHSIC",
+    "slot": 14,
+    "native_slot": 15
+  },
+  "0xfffffff0080b3428": {
+    "function": "0xfffffff0080b33b4",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 204,
+    "native_slot": 205
+  },
+  "0xfffffff0080b3530": {
+    "function": "0xfffffff0080b350c",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 197,
+    "native_slot": 198
+  },
+  "0xfffffff0080b3564": {
+    "function": "0xfffffff0080b350c",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 196,
+    "native_slot": 197
+  },
+  "0xfffffff0080b35bc": {
+    "function": "0xfffffff0080b350c",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 203,
+    "native_slot": 204
+  },
+  "0xfffffff0080b3754": {
+    "function": "0xfffffff0080b362c",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b3768": {
+    "function": "0xfffffff0080b362c",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b3844": {
+    "function": "0xfffffff0080b362c",
+    "owner": "IOPacketQueue",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080b3858": {
+    "function": "0xfffffff0080b362c",
+    "owner": "IOPacketQueue",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080b3874": {
+    "function": "0xfffffff0080b362c",
+    "owner": "IOPacketQueue",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080b3890": {
+    "function": "0xfffffff0080b362c",
+    "owner": "IOPacketQueue",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080b3b40": {
+    "function": "0xfffffff0080b3b34",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 203,
+    "native_slot": 204
+  },
+  "0xfffffff0080b3bc0": {
+    "function": "0xfffffff0080b3b84",
+    "owner": "OSDictionary",
+    "slot": 18,
+    "native_slot": 19
+  },
+  "0xfffffff0080b3bf8": {
+    "function": "0xfffffff0080b3b84",
+    "owner": "OSDictionary",
+    "slot": 18,
+    "native_slot": 19
+  },
+  "0xfffffff0080b3c4c": {
+    "function": "0xfffffff0080b3b84",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b3c70": {
+    "function": "0xfffffff0080b3b84",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 37,
+    "native_slot": 38
+  },
+  "0xfffffff0080b3cac": {
+    "function": "0xfffffff0080b3b84",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 37,
+    "native_slot": 38
+  },
+  "0xfffffff0080b3cd8": {
+    "function": "0xfffffff0080b3b84",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 34,
+    "native_slot": 35
+  },
+  "0xfffffff0080b3cf4": {
+    "function": "0xfffffff0080b3b84",
+    "owner": "OSDictionary",
+    "slot": 31,
+    "native_slot": 32
+  },
+  "0xfffffff0080b3d10": {
+    "function": "0xfffffff0080b3b84",
+    "owner": "OSDictionary",
+    "slot": 31,
+    "native_slot": 32
+  },
+  "0xfffffff0080b3d30": {
+    "function": "0xfffffff0080b3b84",
+    "owner": "OSDictionary",
+    "slot": 31,
+    "native_slot": 32
+  },
+  "0xfffffff0080b3d4c": {
+    "function": "0xfffffff0080b3b84",
+    "owner": "OSDictionary",
+    "slot": 31,
+    "native_slot": 32
+  },
+  "0xfffffff0080b3d6c": {
+    "function": "0xfffffff0080b3b84",
+    "owner": "OSString",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080b3d80": {
+    "function": "0xfffffff0080b3b84",
+    "owner": "OSString",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080b3d90": {
+    "function": "0xfffffff0080b3b84",
+    "owner": "OSNumber",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080b3da4": {
+    "function": "0xfffffff0080b3b84",
+    "owner": "OSNumber",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080b3f00": {
+    "function": "0xfffffff0080b3b84",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b3f90": {
+    "function": "0xfffffff0080b3f60",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b3fc0": {
+    "function": "0xfffffff0080b3f60",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 167,
+    "native_slot": 168
+  },
+  "0xfffffff0080b402c": {
+    "function": "0xfffffff0080b3f60",
+    "owner": "AppleBCMWLANCore",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b40f0": {
+    "function": "0xfffffff0080b40d8",
+    "owner": "IOCommandGate",
+    "slot": 24,
+    "native_slot": 25
+  },
+  "0xfffffff0080b40fc": {
+    "function": "0xfffffff0080b40d8",
+    "owner": "IOWorkLoop",
+    "slot": 18,
+    "native_slot": 19
+  },
+  "0xfffffff0080b4164": {
+    "function": "0xfffffff0080b40d8",
+    "owner": "IOInterruptEventSource",
+    "slot": 30,
+    "native_slot": 31
+  },
+  "0xfffffff0080b4214": {
+    "function": "0xfffffff0080b41fc",
+    "owner": "AppleBCMWLANCore",
+    "slot": 274,
+    "native_slot": 277
+  },
+  "0xfffffff0080b4234": {
+    "function": "0xfffffff0080b41fc",
+    "owner": "OSMetaClassBase",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b4324": {
+    "function": "0xfffffff0080b424c",
+    "owner": "OSData",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b4388": {
+    "function": "0xfffffff0080b424c",
+    "owner": "OSData",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b43e8": {
+    "function": "0xfffffff0080b424c",
+    "owner": "OSData",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b4600": {
+    "function": "0xfffffff0080b44b4",
+    "owner": "IOPacketQueue",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080b4700": {
+    "function": "0xfffffff0080b44b4",
+    "owner": "IOPacketQueue",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080b4730": {
+    "function": "0xfffffff0080b44b4",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b484c": {
+    "function": "0xfffffff0080b44b4",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b4860": {
+    "function": "0xfffffff0080b44b4",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b4920": {
+    "function": "0xfffffff0080b44b4",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 215,
+    "native_slot": 216
+  },
+  "0xfffffff0080b4970": {
+    "function": "0xfffffff0080b44b4",
+    "owner": "IOPacketQueue",
+    "slot": 30,
+    "native_slot": 31
+  },
+  "0xfffffff0080b4994": {
+    "function": "0xfffffff0080b44b4",
+    "owner": "IOPacketQueue",
+    "slot": 21,
+    "native_slot": 22
+  },
+  "0xfffffff0080b49a8": {
+    "function": "0xfffffff0080b44b4",
+    "owner": "IOPacketQueue",
+    "slot": 21,
+    "native_slot": 22
+  },
+  "0xfffffff0080b49d0": {
+    "function": "0xfffffff0080b44b4",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 215,
+    "native_slot": 216
+  },
+  "0xfffffff0080b4a14": {
+    "function": "0xfffffff0080b44b4",
+    "owner": "IOPacketQueue",
+    "slot": 25,
+    "native_slot": 26
+  },
+  "0xfffffff0080b4a44": {
+    "function": "0xfffffff0080b44b4",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 7,
+    "native_slot": 7
+  },
+  "0xfffffff0080b4a60": {
+    "function": "0xfffffff0080b44b4",
+    "owner": "IOPacketQueue",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080b4aa8": {
+    "function": "0xfffffff0080b44b4",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b4ae8": {
+    "function": "0xfffffff0080b44b4",
+    "owner": "IOPacketQueue",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080b4afc": {
+    "function": "0xfffffff0080b44b4",
+    "owner": "IOPacketQueue",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff0080b4c18": {
+    "function": "0xfffffff0080b44b4",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b4c2c": {
+    "function": "0xfffffff0080b44b4",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b4d74": {
+    "function": "0xfffffff0080b44b4",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b4ee0": {
+    "function": "0xfffffff0080b4e4c",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080b4fac": {
+    "function": "0xfffffff0080b4f88",
+    "owner": "IOPacketQueue",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080b5088": {
+    "function": "0xfffffff0080b4fe4",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 181,
+    "native_slot": 182
+  },
+  "0xfffffff0080b5118": {
+    "function": "0xfffffff0080b4fe4",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 181,
+    "native_slot": 182
+  },
+  "0xfffffff0080b5178": {
+    "function": "0xfffffff0080b4fe4",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b51f4": {
+    "function": "0xfffffff0080b4fe4",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b5284": {
+    "function": "0xfffffff0080b4fe4",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b52cc": {
+    "function": "0xfffffff0080b4fe4",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 181,
+    "native_slot": 182
+  },
+  "0xfffffff0080b53d0": {
+    "function": "0xfffffff0080b4fe4",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b53e4": {
+    "function": "0xfffffff0080b4fe4",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b5618": {
+    "function": "0xfffffff0080b54d4",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b5754": {
+    "function": "0xfffffff0080b54d4",
+    "owner": "AppleBCMWLANHSICMbufAdapter",
+    "slot": 14,
+    "native_slot": 15
+  },
+  "0xfffffff0080b5770": {
+    "function": "0xfffffff0080b54d4",
+    "owner": "AppleBCMWLANHSICMbufAdapter",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080b58bc": {
+    "function": "0xfffffff0080b54d4",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b58f8": {
+    "function": "0xfffffff0080b54d4",
+    "owner": "AppleBCMWLANHSICMbufAdapter",
+    "slot": 16,
+    "native_slot": 17
+  },
+  "0xfffffff0080b59c8": {
+    "function": "0xfffffff0080b54d4",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b5ac8": {
+    "function": "0xfffffff0080b54d4",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b5adc": {
+    "function": "0xfffffff0080b54d4",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b5c5c": {
+    "function": "0xfffffff0080b54d4",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b5c70": {
+    "function": "0xfffffff0080b54d4",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b5d98": {
+    "function": "0xfffffff0080b5d5c",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b5dc8": {
+    "function": "0xfffffff0080b5d5c",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 21,
+    "native_slot": 22
+  },
+  "0xfffffff0080b5e08": {
+    "function": "0xfffffff0080b5d5c",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b5e58": {
+    "function": "0xfffffff0080b5d5c",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 21,
+    "native_slot": 22
+  },
+  "0xfffffff0080b5f84": {
+    "function": "0xfffffff0080b5e94",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b600c": {
+    "function": "0xfffffff0080b5e94",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080b6108": {
+    "function": "0xfffffff0080b5e94",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 167,
+    "native_slot": 168
+  },
+  "0xfffffff0080b6170": {
+    "function": "0xfffffff0080b5e94",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b61cc": {
+    "function": "0xfffffff0080b5e94",
+    "owner": "AppleBCMWLANCore",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b6238": {
+    "function": "0xfffffff0080b5e94",
+    "owner": "AppleBCMWLANCore",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b6298": {
+    "function": "0xfffffff0080b626c",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 110,
+    "native_slot": 111
+  },
+  "0xfffffff0080b62a4": {
+    "function": "0xfffffff0080b626c",
+    "owner": "IOWorkLoop",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff0080b6350": {
+    "function": "0xfffffff0080b626c",
+    "owner": "IOCommandGate",
+    "slot": 33,
+    "native_slot": 34
+  },
+  "0xfffffff0080b64a0": {
+    "function": "0xfffffff0080b6464",
+    "owner": "OSString",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b64b0": {
+    "function": "0xfffffff0080b6464",
+    "owner": "OSObject",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b6624": {
+    "function": "0xfffffff0080b64d4",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 110,
+    "native_slot": 111
+  },
+  "0xfffffff0080b6664": {
+    "function": "0xfffffff0080b64d4",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 177,
+    "native_slot": 178
+  },
+  "0xfffffff0080b669c": {
+    "function": "0xfffffff0080b64d4",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 177,
+    "native_slot": 178
+  },
+  "0xfffffff0080b66f4": {
+    "function": "0xfffffff0080b64d4",
+    "owner": "IOPacketQueue",
+    "slot": 25,
+    "native_slot": 26
+  },
+  "0xfffffff0080b6720": {
+    "function": "0xfffffff0080b64d4",
+    "owner": "IOCommandPool",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff0080b6780": {
+    "function": "0xfffffff0080b64d4",
+    "owner": "IOCommandPool",
+    "slot": 16,
+    "native_slot": 17
+  },
+  "0xfffffff0080b67a0": {
+    "function": "0xfffffff0080b64d4",
+    "owner": "IOPacketQueue",
+    "slot": 27,
+    "native_slot": 28
+  },
+  "0xfffffff0080b68c0": {
+    "function": "0xfffffff0080b64d4",
+    "owner": "AppleBCMWLANHSICMbufWrappingAdapter",
+    "slot": 14,
+    "native_slot": 15
+  },
+  "0xfffffff0080b68e0": {
+    "function": "0xfffffff0080b64d4",
+    "owner": "AppleBCMWLANHSICMbufWrappingAdapter",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080b692c": {
+    "function": "0xfffffff0080b64d4",
+    "owner": "IOGeneralMemoryDescriptor",
+    "slot": 21,
+    "native_slot": 22
+  },
+  "0xfffffff0080b6978": {
+    "function": "0xfffffff0080b64d4",
+    "owner": "IOGeneralMemoryDescriptor",
+    "slot": 21,
+    "native_slot": 22
+  },
+  "0xfffffff0080b6a00": {
+    "function": "0xfffffff0080b64d4",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b6a6c": {
+    "function": "0xfffffff0080b64d4",
+    "owner": "IOCommandPool",
+    "slot": 16,
+    "native_slot": 17
+  },
+  "0xfffffff0080b6a80": {
+    "function": "0xfffffff0080b64d4",
+    "owner": "AppleBCMWLANHSICMbufWrappingAdapter",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b6a94": {
+    "function": "0xfffffff0080b64d4",
+    "owner": "IOPacketQueue",
+    "slot": 27,
+    "native_slot": 28
+  },
+  "0xfffffff0080b6b1c": {
+    "function": "0xfffffff0080b64d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 179,
+    "native_slot": 180
+  },
+  "0xfffffff0080b6b30": {
+    "function": "0xfffffff0080b64d4",
+    "owner": "IOCommandGate",
+    "slot": 33,
+    "native_slot": 34
+  },
+  "0xfffffff0080b6bf8": {
+    "function": "0xfffffff0080b64d4",
+    "owner": "IOPacketQueue",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b6c14": {
+    "function": "0xfffffff0080b64d4",
+    "owner": "IOCommandPool",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b6e94": {
+    "function": "0xfffffff0080b6e58",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b6eb8": {
+    "function": "0xfffffff0080b6e58",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b6efc": {
+    "function": "0xfffffff0080b6e58",
+    "owner": "AppleBCMWLANHSICMbufWrappingAdapter",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080b6f0c": {
+    "function": "0xfffffff0080b6e58",
+    "owner": "IOGeneralMemoryDescriptor",
+    "slot": 21,
+    "native_slot": 22
+  },
+  "0xfffffff0080b6f58": {
+    "function": "0xfffffff0080b6e58",
+    "owner": "AppleBCMWLANHSICMbufWrappingAdapter",
+    "slot": 16,
+    "native_slot": 17
+  },
+  "0xfffffff0080b6f78": {
+    "function": "0xfffffff0080b6e58",
+    "owner": "IOPacketQueue",
+    "slot": 25,
+    "native_slot": 26
+  },
+  "0xfffffff0080b6f8c": {
+    "function": "0xfffffff0080b6e58",
+    "owner": "IOCommandPool",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff0080b6fb8": {
+    "function": "0xfffffff0080b6e58",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b6fd0": {
+    "function": "0xfffffff0080b6e58",
+    "owner": "AppleBCMWLANHSICMbufWrappingAdapter",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080b7054": {
+    "function": "0xfffffff0080b7010",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 176,
+    "native_slot": 177
+  },
+  "0xfffffff0080b7078": {
+    "function": "0xfffffff0080b7010",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 26,
+    "native_slot": 27
+  },
+  "0xfffffff0080b7090": {
+    "function": "0xfffffff0080b7010",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b70c8": {
+    "function": "0xfffffff0080b7010",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 27,
+    "native_slot": 28
+  },
+  "0xfffffff0080b70dc": {
+    "function": "0xfffffff0080b7010",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b7130": {
+    "function": "0xfffffff0080b7010",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b7154": {
+    "function": "0xfffffff0080b7010",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b71ac": {
+    "function": "0xfffffff0080b7010",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b71c4": {
+    "function": "0xfffffff0080b7010",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b7228": {
+    "function": "0xfffffff0080b7010",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b7254": {
+    "function": "0xfffffff0080b7010",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b726c": {
+    "function": "0xfffffff0080b7010",
+    "owner": "OSData",
+    "slot": 24,
+    "native_slot": 25
+  },
+  "0xfffffff0080b7360": {
+    "function": "0xfffffff0080b7010",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b740c": {
+    "function": "0xfffffff0080b73c0",
+    "owner": "IOCommandGate",
+    "slot": 32,
+    "native_slot": 33
+  },
+  "0xfffffff0080b75ec": {
+    "function": "0xfffffff0080b7574",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b760c": {
+    "function": "0xfffffff0080b7574",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b76d8": {
+    "function": "0xfffffff0080b7574",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b7738": {
+    "function": "0xfffffff0080b7574",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 215,
+    "native_slot": 216
+  },
+  "0xfffffff0080b7774": {
+    "function": "0xfffffff0080b7574",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b7874": {
+    "function": "0xfffffff0080b7574",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b7888": {
+    "function": "0xfffffff0080b7574",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b79b8": {
+    "function": "0xfffffff0080b7574",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b79cc": {
+    "function": "0xfffffff0080b7574",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b7a3c": {
+    "function": "0xfffffff0080b7574",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b7b44": {
+    "function": "0xfffffff0080b7574",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b7b58": {
+    "function": "0xfffffff0080b7574",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b7c6c": {
+    "function": "0xfffffff0080b7bd4",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 215,
+    "native_slot": 216
+  },
+  "0xfffffff0080b7e24": {
+    "function": "0xfffffff0080b7bd4",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b7e38": {
+    "function": "0xfffffff0080b7bd4",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b7f58": {
+    "function": "0xfffffff0080b7eb8",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b7fc4": {
+    "function": "0xfffffff0080b7eb8",
+    "owner": "AppleBCMWLANHSICMbufAdapter",
+    "slot": 14,
+    "native_slot": 15
+  },
+  "0xfffffff0080b7fe4": {
+    "function": "0xfffffff0080b7eb8",
+    "owner": "AppleBCMWLANHSICMbufAdapter",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080b80d4": {
+    "function": "0xfffffff0080b7eb8",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b8118": {
+    "function": "0xfffffff0080b7eb8",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b8160": {
+    "function": "0xfffffff0080b7eb8",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 215,
+    "native_slot": 216
+  },
+  "0xfffffff0080b81bc": {
+    "function": "0xfffffff0080b7eb8",
+    "owner": "AppleBCMWLANHSICMbufAdapter",
+    "slot": 16,
+    "native_slot": 17
+  },
+  "0xfffffff0080b8248": {
+    "function": "0xfffffff0080b7eb8",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b8280": {
+    "function": "0xfffffff0080b7eb8",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b8390": {
+    "function": "0xfffffff0080b7eb8",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b83a4": {
+    "function": "0xfffffff0080b7eb8",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b84f8": {
+    "function": "0xfffffff0080b7eb8",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b850c": {
+    "function": "0xfffffff0080b7eb8",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b8690": {
+    "function": "0xfffffff0080b7eb8",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b86a4": {
+    "function": "0xfffffff0080b7eb8",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b8904": {
+    "function": "0xfffffff0080b8890",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b8984": {
+    "function": "0xfffffff0080b8890",
+    "owner": "AppleBCMWLANHSICMbufAdapter",
+    "slot": 14,
+    "native_slot": 15
+  },
+  "0xfffffff0080b89a0": {
+    "function": "0xfffffff0080b8890",
+    "owner": "AppleBCMWLANHSICMbufAdapter",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080b8a14": {
+    "function": "0xfffffff0080b8890",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b8aa8": {
+    "function": "0xfffffff0080b8890",
+    "owner": "AppleBCMWLANHSICMbufAdapter",
+    "slot": 16,
+    "native_slot": 17
+  },
+  "0xfffffff0080b8ae4": {
+    "function": "0xfffffff0080b8890",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b8bec": {
+    "function": "0xfffffff0080b8890",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b8c00": {
+    "function": "0xfffffff0080b8890",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b8d28": {
+    "function": "0xfffffff0080b8c7c",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080b8db0": {
+    "function": "0xfffffff0080b8c7c",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080b8e58": {
+    "function": "0xfffffff0080b8c7c",
+    "owner": "AppleBCMWLANCore",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b8f28": {
+    "function": "0xfffffff0080b8ef8",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b8f4c": {
+    "function": "0xfffffff0080b8ef8",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b8f9c": {
+    "function": "0xfffffff0080b8ef8",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b9000": {
+    "function": "0xfffffff0080b8fd4",
+    "owner": "OSData",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b9018": {
+    "function": "0xfffffff0080b8fd4",
+    "owner": "AppleBCMWLANChipManagerHSIC",
+    "slot": 18,
+    "native_slot": 19
+  },
+  "0xfffffff0080b9064": {
+    "function": "0xfffffff0080b8fd4",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b90a8": {
+    "function": "0xfffffff0080b8fd4",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b90e8": {
+    "function": "0xfffffff0080b8fd4",
+    "owner": "AppleBCMWLANChipManagerHSIC",
+    "slot": 18,
+    "native_slot": 19
+  },
+  "0xfffffff0080b9150": {
+    "function": "0xfffffff0080b8fd4",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b91b8": {
+    "function": "0xfffffff0080b8fd4",
+    "owner": "AppleBCMWLANChipManagerHSIC",
+    "slot": 18,
+    "native_slot": 19
+  },
+  "0xfffffff0080b9228": {
+    "function": "0xfffffff0080b8fd4",
+    "owner": "OSData",
+    "slot": 24,
+    "native_slot": 25
+  },
+  "0xfffffff0080b92a8": {
+    "function": "0xfffffff0080b8fd4",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b92e0": {
+    "function": "0xfffffff0080b8fd4",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b9348": {
+    "function": "0xfffffff0080b9318",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b9374": {
+    "function": "0xfffffff0080b9318",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b9420": {
+    "function": "0xfffffff0080b93a8",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080b946c": {
+    "function": "0xfffffff0080b93a8",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b9488": {
+    "function": "0xfffffff0080b93a8",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b949c": {
+    "function": "0xfffffff0080b93a8",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b94f4": {
+    "function": "0xfffffff0080b93a8",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 22,
+    "native_slot": 23
+  },
+  "0xfffffff0080b9504": {
+    "function": "0xfffffff0080b93a8",
+    "owner": "OSNumber",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b95f8": {
+    "function": "0xfffffff0080b95a8",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b96a4": {
+    "function": "0xfffffff0080b9668",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b96d0": {
+    "function": "0xfffffff0080b9668",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b9750": {
+    "function": "0xfffffff0080b9704",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b977c": {
+    "function": "0xfffffff0080b9704",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b9834": {
+    "function": "0xfffffff0080b97cc",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b9858": {
+    "function": "0xfffffff0080b97cc",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b98e4": {
+    "function": "0xfffffff0080b97cc",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080b98fc": {
+    "function": "0xfffffff0080b97cc",
+    "owner": "IOSubMemoryDescriptor",
+    "slot": 21,
+    "native_slot": 22
+  },
+  "0xfffffff0080b9944": {
+    "function": "0xfffffff0080b97cc",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b9980": {
+    "function": "0xfffffff0080b97cc",
+    "owner": "IOSubMemoryDescriptor",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b99c0": {
+    "function": "0xfffffff0080b97cc",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b9a0c": {
+    "function": "0xfffffff0080b97cc",
+    "owner": "IOSubMemoryDescriptor",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b9a20": {
+    "function": "0xfffffff0080b97cc",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b9ad4": {
+    "function": "0xfffffff0080b97cc",
+    "owner": "IOSubMemoryDescriptor",
+    "slot": 21,
+    "native_slot": 22
+  },
+  "0xfffffff0080b9b04": {
+    "function": "0xfffffff0080b97cc",
+    "owner": "IOSubMemoryDescriptor",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080b9b54": {
+    "function": "0xfffffff0080b97cc",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b9c38": {
+    "function": "0xfffffff0080b97cc",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b9cac": {
+    "function": "0xfffffff0080b97cc",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b9d80": {
+    "function": "0xfffffff0080b97cc",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080b9ea4": {
+    "function": "0xfffffff0080b97cc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080b9eb8": {
+    "function": "0xfffffff0080b97cc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080b9fec": {
+    "function": "0xfffffff0080b9f24",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 181,
+    "native_slot": 182
+  },
+  "0xfffffff0080ba008": {
+    "function": "0xfffffff0080b9f24",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 181,
+    "native_slot": 182
+  },
+  "0xfffffff0080ba024": {
+    "function": "0xfffffff0080b9f24",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 181,
+    "native_slot": 182
+  },
+  "0xfffffff0080ba094": {
+    "function": "0xfffffff0080b9f24",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080ba0b8": {
+    "function": "0xfffffff0080b9f24",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080ba108": {
+    "function": "0xfffffff0080b9f24",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080ba1a0": {
+    "function": "0xfffffff0080b9f24",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 41,
+    "native_slot": 42
+  },
+  "0xfffffff0080ba290": {
+    "function": "0xfffffff0080b9f24",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080ba2a0": {
+    "function": "0xfffffff0080b9f24",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080ba30c": {
+    "function": "0xfffffff0080b9f24",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080ba458": {
+    "function": "0xfffffff0080b9f24",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080ba46c": {
+    "function": "0xfffffff0080b9f24",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080ba584": {
+    "function": "0xfffffff0080ba528",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080ba5b0": {
+    "function": "0xfffffff0080ba528",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080ba664": {
+    "function": "0xfffffff0080ba600",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080ba688": {
+    "function": "0xfffffff0080ba600",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080ba6f8": {
+    "function": "0xfffffff0080ba600",
+    "owner": "IOCommandGate",
+    "slot": 24,
+    "native_slot": 25
+  },
+  "0xfffffff0080ba704": {
+    "function": "0xfffffff0080ba600",
+    "owner": "IOWorkLoop",
+    "slot": 18,
+    "native_slot": 19
+  },
+  "0xfffffff0080ba734": {
+    "function": "0xfffffff0080ba600",
+    "owner": "IOCommandGate",
+    "slot": 33,
+    "native_slot": 34
+  },
+  "0xfffffff0080ba7dc": {
+    "function": "0xfffffff0080ba600",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080ba814": {
+    "function": "0xfffffff0080ba600",
+    "owner": "AppleBCMWLANCore",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080ba900": {
+    "function": "0xfffffff0080ba600",
+    "owner": "AppleBCMWLANCore",
+    "slot": 179,
+    "native_slot": 180
+  },
+  "0xfffffff0080ba910": {
+    "function": "0xfffffff0080ba600",
+    "owner": "IOCommandGate",
+    "slot": 32,
+    "native_slot": 33
+  },
+  "0xfffffff0080ba9b4": {
+    "function": "0xfffffff0080ba968",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 167,
+    "native_slot": 168
+  },
+  "0xfffffff0080baa18": {
+    "function": "0xfffffff0080ba968",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080baa84": {
+    "function": "0xfffffff0080baa50",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 167,
+    "native_slot": 168
+  },
+  "0xfffffff0080baaf8": {
+    "function": "0xfffffff0080baab0",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 41,
+    "native_slot": 42
+  },
+  "0xfffffff0080bab80": {
+    "function": "0xfffffff0080baab0",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 41,
+    "native_slot": 42
+  },
+  "0xfffffff0080baba0": {
+    "function": "0xfffffff0080baab0",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 41,
+    "native_slot": 42
+  },
+  "0xfffffff0080bac44": {
+    "function": "0xfffffff0080baab0",
+    "owner": "AppleBCMWLANChipManagerHSIC",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080bac84": {
+    "function": "0xfffffff0080baab0",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 41,
+    "native_slot": 42
+  },
+  "0xfffffff0080badb4": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IOInterruptEventSource",
+    "slot": 22,
+    "native_slot": 23
+  },
+  "0xfffffff0080badc4": {
+    "function": "0xfffffff0080bad94",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 110,
+    "native_slot": 111
+  },
+  "0xfffffff0080badd4": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IOWorkLoop",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080bade4": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IOInterruptEventSource",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080badfc": {
+    "function": "0xfffffff0080bad94",
+    "owner": "OSData",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bae14": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IOPacketQueue",
+    "slot": 32,
+    "native_slot": 33
+  },
+  "0xfffffff0080bae24": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IOPacketQueue",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bae3c": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IOPacketQueue",
+    "slot": 32,
+    "native_slot": 33
+  },
+  "0xfffffff0080bae4c": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IOPacketQueue",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bae64": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IOPacketQueue",
+    "slot": 32,
+    "native_slot": 33
+  },
+  "0xfffffff0080bae74": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IOPacketQueue",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bae90": {
+    "function": "0xfffffff0080bad94",
+    "owner": "AppleBCMWLANHSICMbufAdapter",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080baeb8": {
+    "function": "0xfffffff0080bad94",
+    "owner": "AppleBCMWLANCommandQueue",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080baed8": {
+    "function": "0xfffffff0080bad94",
+    "owner": "AppleBCMWLANHSICMbufAdapter",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080baf00": {
+    "function": "0xfffffff0080bad94",
+    "owner": "AppleBCMWLANCommandQueue",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080baf1c": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080baf38": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080baf64": {
+    "function": "0xfffffff0080bad94",
+    "owner": "AppleBCMWLANHSICMbufAdapter",
+    "slot": 16,
+    "native_slot": 17
+  },
+  "0xfffffff0080baf78": {
+    "function": "0xfffffff0080bad94",
+    "owner": "AppleBCMWLANHSICMbufAdapter",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bafa4": {
+    "function": "0xfffffff0080bad94",
+    "owner": "AppleBCMWLANCommandQueue",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bafc4": {
+    "function": "0xfffffff0080bad94",
+    "owner": "AppleBCMWLANCommandQueue",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bafe4": {
+    "function": "0xfffffff0080bad94",
+    "owner": "AppleBCMWLANCommandQueue",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080baffc": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IOPacketQueue",
+    "slot": 32,
+    "native_slot": 33
+  },
+  "0xfffffff0080bb00c": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IOPacketQueue",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bb024": {
+    "function": "0xfffffff0080bad94",
+    "owner": "AppleBCMWLANCallbackEventSource",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bb03c": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IONotifier",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080bb04c": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IONotifier",
+    "slot": 14,
+    "native_slot": 15
+  },
+  "0xfffffff0080bb064": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IONotifier",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080bb074": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IONotifier",
+    "slot": 14,
+    "native_slot": 15
+  },
+  "0xfffffff0080bb08c": {
+    "function": "0xfffffff0080bad94",
+    "owner": "AppleBCMWLANChipManagerHSIC",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bb0a8": {
+    "function": "0xfffffff0080bad94",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 110,
+    "native_slot": 111
+  },
+  "0xfffffff0080bb0b8": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IOWorkLoop",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080bb0c8": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IOCommandGate",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bb0f8": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IOInterruptEventSource",
+    "slot": 22,
+    "native_slot": 23
+  },
+  "0xfffffff0080bb108": {
+    "function": "0xfffffff0080bad94",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 110,
+    "native_slot": 111
+  },
+  "0xfffffff0080bb118": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IOWorkLoop",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080bb128": {
+    "function": "0xfffffff0080bad94",
+    "owner": "IOInterruptEventSource",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bb150": {
+    "function": "0xfffffff0080bad94",
+    "owner": "AppleBCMWLANTaskmaster",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bb168": {
+    "function": "0xfffffff0080bad94",
+    "owner": "CCLogStream",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bb180": {
+    "function": "0xfffffff0080bad94",
+    "owner": "CCLogStream",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bb198": {
+    "function": "0xfffffff0080bad94",
+    "owner": "CCLogStream",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bb1b0": {
+    "function": "0xfffffff0080bad94",
+    "owner": "OSMetaClassBase",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bb1c8": {
+    "function": "0xfffffff0080bad94",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bb208": {
+    "function": "0xfffffff0080bb1e4",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080bb240": {
+    "function": "0xfffffff0080bb1e4",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bb314": {
+    "function": "0xfffffff0080bb28c",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080bb364": {
+    "function": "0xfffffff0080bb28c",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080bb424": {
+    "function": "0xfffffff0080bb39c",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080bb474": {
+    "function": "0xfffffff0080bb39c",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080bb4d0": {
+    "function": "0xfffffff0080bb4ac",
+    "owner": "IOPacketQueue",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080bb504": {
+    "function": "0xfffffff0080bb4ac",
+    "owner": "IOPacketQueue",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080bb518": {
+    "function": "0xfffffff0080bb4ac",
+    "owner": "IOPacketQueue",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080bb5a8": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleBCMWLANHSICMbufAdapter",
+    "slot": 16,
+    "native_slot": 17
+  },
+  "0xfffffff0080bb5cc": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080bb5f0": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bb750": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 181,
+    "native_slot": 182
+  },
+  "0xfffffff0080bb774": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "IOPacketQueue",
+    "slot": 25,
+    "native_slot": 26
+  },
+  "0xfffffff0080bb798": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 217,
+    "native_slot": 218
+  },
+  "0xfffffff0080bb84c": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080bb870": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bb8f8": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080bb9c4": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080bbae0": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080bbaf4": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bbd64": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080bbd78": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bbe10": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080bbe24": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bc010": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080bc024": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bc0a4": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080bc0b8": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bc1e8": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080bc1fc": {
+    "function": "0xfffffff0080bb54c",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bc2dc": {
+    "function": "0xfffffff0080bc270",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080bc300": {
+    "function": "0xfffffff0080bc270",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bc49c": {
+    "function": "0xfffffff0080bc270",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080bc4c0": {
+    "function": "0xfffffff0080bc270",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bc56c": {
+    "function": "0xfffffff0080bc270",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080bc6d0": {
+    "function": "0xfffffff0080bc270",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080bc6e4": {
+    "function": "0xfffffff0080bc270",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bc760": {
+    "function": "0xfffffff0080bc270",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080bc968": {
+    "function": "0xfffffff0080bc270",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080bc97c": {
+    "function": "0xfffffff0080bc270",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bca0c": {
+    "function": "0xfffffff0080bc270",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080bca20": {
+    "function": "0xfffffff0080bc270",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bcb54": {
+    "function": "0xfffffff0080bc270",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080bcb68": {
+    "function": "0xfffffff0080bc270",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bcd48": {
+    "function": "0xfffffff0080bc270",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080bcd5c": {
+    "function": "0xfffffff0080bc270",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bcddc": {
+    "function": "0xfffffff0080bc270",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080bcdf0": {
+    "function": "0xfffffff0080bc270",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bce98": {
+    "function": "0xfffffff0080bce58",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080bcebc": {
+    "function": "0xfffffff0080bce58",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bd00c": {
+    "function": "0xfffffff0080bce58",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080bd020": {
+    "function": "0xfffffff0080bce58",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bd350": {
+    "function": "0xfffffff0080bd318",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080bd3a4": {
+    "function": "0xfffffff0080bd318",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080bd414": {
+    "function": "0xfffffff0080bd3dc",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080bd434": {
+    "function": "0xfffffff0080bd3dc",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bd498": {
+    "function": "0xfffffff0080bd3dc",
+    "owner": "OSDictionary",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bd4cc": {
+    "function": "0xfffffff0080bd3dc",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bd500": {
+    "function": "0xfffffff0080bd3dc",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 55,
+    "native_slot": 56
+  },
+  "0xfffffff0080bd520": {
+    "function": "0xfffffff0080bd3dc",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 88,
+    "native_slot": 89
+  },
+  "0xfffffff0080bd538": {
+    "function": "0xfffffff0080bd3dc",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bd58c": {
+    "function": "0xfffffff0080bd3dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080bd5c4": {
+    "function": "0xfffffff0080bd3dc",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 7,
+    "native_slot": 7
+  },
+  "0xfffffff0080bd5e8": {
+    "function": "0xfffffff0080bd3dc",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 7,
+    "native_slot": 7
+  },
+  "0xfffffff0080bd68c": {
+    "function": "0xfffffff0080bd654",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080bd6e0": {
+    "function": "0xfffffff0080bd654",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080bd760": {
+    "function": "0xfffffff0080bd718",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 60,
+    "native_slot": 61
+  },
+  "0xfffffff0080bd774": {
+    "function": "0xfffffff0080bd718",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 109,
+    "native_slot": 110
+  },
+  "0xfffffff0080bd784": {
+    "function": "0xfffffff0080bd718",
+    "owner": "IOService",
+    "slot": 109,
+    "native_slot": 110
+  },
+  "0xfffffff0080bd790": {
+    "function": "0xfffffff0080bd718",
+    "owner": "IOService",
+    "slot": 109,
+    "native_slot": 110
+  },
+  "0xfffffff0080bd79c": {
+    "function": "0xfffffff0080bd718",
+    "owner": "IOService",
+    "slot": 60,
+    "native_slot": 61
+  },
+  "0xfffffff0080bd7b4": {
+    "function": "0xfffffff0080bd718",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 60,
+    "native_slot": 61
+  },
+  "0xfffffff0080bd7fc": {
+    "function": "0xfffffff0080bd718",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080bd80c": {
+    "function": "0xfffffff0080bd718",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 87,
+    "native_slot": 88
+  },
+  "0xfffffff0080bd888": {
+    "function": "0xfffffff0080bd718",
+    "owner": "OSMetaClassBase",
+    "slot": 7,
+    "native_slot": 7
+  },
+  "0xfffffff0080bd960": {
+    "function": "0xfffffff0080bd718",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 54,
+    "native_slot": 55
+  },
+  "0xfffffff0080bd9a8": {
+    "function": "0xfffffff0080bd718",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 7,
+    "native_slot": 7
+  },
+  "0xfffffff0080bd9cc": {
+    "function": "0xfffffff0080bd718",
+    "owner": "OSMetaClassBase",
+    "slot": 7,
+    "native_slot": 7
+  },
+  "0xfffffff0080bdaa4": {
+    "function": "0xfffffff0080bda48",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 197,
+    "native_slot": 198
+  },
+  "0xfffffff0080bdac0": {
+    "function": "0xfffffff0080bda48",
+    "owner": "OSData",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080bdaf4": {
+    "function": "0xfffffff0080bda48",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080bdb20": {
+    "function": "0xfffffff0080bda48",
+    "owner": "OSData",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080bdb54": {
+    "function": "0xfffffff0080bda48",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080bdbd8": {
+    "function": "0xfffffff0080bda48",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 22,
+    "native_slot": 23
+  },
+  "0xfffffff0080bdc90": {
+    "function": "0xfffffff0080bda48",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080bdcf4": {
+    "function": "0xfffffff0080bda48",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080bdd38": {
+    "function": "0xfffffff0080bda48",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080bdd5c": {
+    "function": "0xfffffff0080bda48",
+    "owner": "OSData",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bddfc": {
+    "function": "0xfffffff0080bdda8",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080bde20": {
+    "function": "0xfffffff0080bdda8",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bde70": {
+    "function": "0xfffffff0080bdda8",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080bded4": {
+    "function": "0xfffffff0080bdda8",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 110,
+    "native_slot": 111
+  },
+  "0xfffffff0080bdf7c": {
+    "function": "0xfffffff0080bdda8",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080be004": {
+    "function": "0xfffffff0080bdda8",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 41,
+    "native_slot": 42
+  },
+  "0xfffffff0080be020": {
+    "function": "0xfffffff0080bdda8",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 41,
+    "native_slot": 42
+  },
+  "0xfffffff0080be03c": {
+    "function": "0xfffffff0080bdda8",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 39,
+    "native_slot": 40
+  },
+  "0xfffffff0080be050": {
+    "function": "0xfffffff0080bdda8",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 41,
+    "native_slot": 42
+  },
+  "0xfffffff0080be06c": {
+    "function": "0xfffffff0080bdda8",
+    "owner": "IOBufferMemoryDescriptor",
+    "slot": 39,
+    "native_slot": 40
+  },
+  "0xfffffff0080be10c": {
+    "function": "0xfffffff0080bdda8",
+    "owner": "AppleBCMWLANHSICMbufAdapter",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080be134": {
+    "function": "0xfffffff0080bdda8",
+    "owner": "AppleBCMWLANCommandQueue",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080be204": {
+    "function": "0xfffffff0080bdda8",
+    "owner": "AppleBCMWLANHSICMbufAdapter",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080be22c": {
+    "function": "0xfffffff0080bdda8",
+    "owner": "AppleBCMWLANCommandQueue",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080be2f8": {
+    "function": "0xfffffff0080bdda8",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 7,
+    "native_slot": 7
+  },
+  "0xfffffff0080be368": {
+    "function": "0xfffffff0080bdda8",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 83,
+    "native_slot": 84
+  },
+  "0xfffffff0080be380": {
+    "function": "0xfffffff0080bdda8",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080be42c": {
+    "function": "0xfffffff0080be3d8",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff0080be4cc": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080be4f0": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080be67c": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 215,
+    "native_slot": 216
+  },
+  "0xfffffff0080be6bc": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080be6e0": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080be7c0": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080be8b8": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080be8fc": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080be958": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080bea9c": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080beab0": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080becbc": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080becd0": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bed78": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080bf050": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080bf064": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bf0fc": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080bf110": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bf1a8": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080bf1bc": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bf474": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080bf488": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bf514": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080bf528": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bf5bc": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080bf5d0": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bf748": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080bf75c": {
+    "function": "0xfffffff0080be480",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080bf84c": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080bf870": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080bf88c": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleBCMWLANHSICMbufAdapter",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080bf8a0": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleBCMWLANHSICMbufAdapter",
+    "slot": 16,
+    "native_slot": 17
+  },
+  "0xfffffff0080bfa54": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080bfba4": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "IOPacketQueue",
+    "slot": 25,
+    "native_slot": 26
+  },
+  "0xfffffff0080bfd30": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 215,
+    "native_slot": 216
+  },
+  "0xfffffff0080bff40": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080bff68": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "IOPacketQueue",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080bffb4": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080c00dc": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080c00f0": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080c01fc": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080c0264": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "IOPacketQueue",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080c0278": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "IOPacketQueue",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff0080c037c": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080c0390": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080c05a4": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080c05b8": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080c065c": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080c0670": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080c0890": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080c08a4": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080c0940": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080c0954": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080c0acc": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080c0ae0": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080c0b80": {
+    "function": "0xfffffff0080bf7f0",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080c0c18": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080c0c3c": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080c0c5c": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleBCMWLANHSICMbufAdapter",
+    "slot": 16,
+    "native_slot": 17
+  },
+  "0xfffffff0080c0df8": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080c0e1c": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080c0f50": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080c0fc4": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "IOPacketQueue",
+    "slot": 25,
+    "native_slot": 26
+  },
+  "0xfffffff0080c0ff0": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 7,
+    "native_slot": 7
+  },
+  "0xfffffff0080c100c": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "IOPacketQueue",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080c1110": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 217,
+    "native_slot": 218
+  },
+  "0xfffffff0080c1168": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "IOPacketQueue",
+    "slot": 15,
+    "native_slot": 16
+  },
+  "0xfffffff0080c117c": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "IOPacketQueue",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff0080c11d0": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080c1224": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080c1368": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080c137c": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080c162c": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080c1640": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080c16cc": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080c16e0": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080c1778": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080c178c": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080c1800": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080c1914": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080c1928": {
+    "function": "0xfffffff0080c0bbc",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080c19c8": {
+    "function": "0xfffffff0080c1998",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080c19ec": {
+    "function": "0xfffffff0080c1998",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080c1a3c": {
+    "function": "0xfffffff0080c1998",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080c1a60": {
+    "function": "0xfffffff0080c1998",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080c1bb8": {
+    "function": "0xfffffff0080c1b48",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 179,
+    "native_slot": 180
+  },
+  "0xfffffff0080c1be4": {
+    "function": "0xfffffff0080c1b48",
+    "owner": "OSCollectionIterator",
+    "slot": 16,
+    "native_slot": 17
+  },
+  "0xfffffff0080c1c50": {
+    "function": "0xfffffff0080c1b48",
+    "owner": "OSCollectionIterator",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080c1c90": {
+    "function": "0xfffffff0080c1b48",
+    "owner": "OSString",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080c1cf8": {
+    "function": "0xfffffff0080c1b48",
+    "owner": "OSDictionary",
+    "slot": 37,
+    "native_slot": 38
+  },
+  "0xfffffff0080c1d1c": {
+    "function": "0xfffffff0080c1b48",
+    "owner": "OSDictionary",
+    "slot": 36,
+    "native_slot": 37
+  },
+  "0xfffffff0080c1d38": {
+    "function": "0xfffffff0080c1b48",
+    "owner": "OSDictionary",
+    "slot": 36,
+    "native_slot": 37
+  },
+  "0xfffffff0080c1df4": {
+    "function": "0xfffffff0080c1b48",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff0080c1e1c": {
+    "function": "0xfffffff0080c1b48",
+    "owner": "OSString",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080c1e2c": {
+    "function": "0xfffffff0080c1b48",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 25,
+    "native_slot": 26
+  },
+  "0xfffffff0080c1ea8": {
+    "function": "0xfffffff0080c1b48",
+    "owner": "OSDictionary",
+    "slot": 36,
+    "native_slot": 37
+  },
+  "0xfffffff0080c1ec4": {
+    "function": "0xfffffff0080c1b48",
+    "owner": "OSDictionary",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080c1ed8": {
+    "function": "0xfffffff0080c1b48",
+    "owner": "OSCollectionIterator",
+    "slot": 16,
+    "native_slot": 17
+  },
+  "0xfffffff0080c1ef8": {
+    "function": "0xfffffff0080c1b48",
+    "owner": "OSCollectionIterator",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080c1f48": {
+    "function": "0xfffffff0080c1f0c",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080c1f6c": {
+    "function": "0xfffffff0080c1f0c",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080c1fbc": {
+    "function": "0xfffffff0080c1f0c",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff0080c1fe0": {
+    "function": "0xfffffff0080c1f0c",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 37,
+    "native_slot": 38
+  },
+  "0xfffffff0080c2068": {
+    "function": "0xfffffff0080c1f0c",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 37,
+    "native_slot": 38
+  },
+  "0xfffffff0080c20b0": {
+    "function": "0xfffffff0080c1f0c",
+    "owner": "AppleBCMWLANBusInterfaceHSICShim",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080c215c": {
+    "function": "0xfffffff0080c210c",
+    "owner": "OSSymbol",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080c21c0": {
+    "function": "0xfffffff0080c210c",
+    "owner": "OSSymbol",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080c2220": {
+    "function": "0xfffffff0080c21f4",
+    "owner": "OSString",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff0080c2234": {
+    "function": "0xfffffff0080c21f4",
+    "owner": "OSString",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff0080c2248": {
+    "function": "0xfffffff0080c21f4",
+    "owner": "OSString",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff0080c2264": {
+    "function": "0xfffffff0080c21f4",
+    "owner": "OSString",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff0080c227c": {
+    "function": "0xfffffff0080c21f4",
+    "owner": "OSString",
+    "slot": 18,
+    "native_slot": 19
+  },
+  "0xfffffff0080c2294": {
+    "function": "0xfffffff0080c21f4",
+    "owner": "OSString",
+    "slot": 18,
+    "native_slot": 19
+  },
+  "0xfffffff0080c22b0": {
+    "function": "0xfffffff0080c21f4",
+    "owner": "OSString",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080c22c4": {
+    "function": "0xfffffff0080c21f4",
+    "owner": "OSString",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080c22d8": {
+    "function": "0xfffffff0080c21f4",
+    "owner": "OSString",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff0080c22f4": {
+    "function": "0xfffffff0080c21f4",
+    "owner": "OSString",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff0080c2320": {
+    "function": "0xfffffff0080c21f4",
+    "owner": "OSString",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff0080c2678": {
+    "function": "0xfffffff0080c2354",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080c268c": {
+    "function": "0xfffffff0080c2354",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080c27e0": {
+    "function": "0xfffffff0080c2354",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080c27f4": {
+    "function": "0xfffffff0080c2354",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080c29cc": {
+    "function": "0xfffffff0080c2354",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080c29e0": {
+    "function": "0xfffffff0080c2354",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080c2a5c": {
+    "function": "0xfffffff0080c2354",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 168,
+    "native_slot": 169
+  },
+  "0xfffffff0080c2a70": {
+    "function": "0xfffffff0080c2354",
+    "owner": "AppleUSBHSICDevice",
+    "slot": 169,
+    "native_slot": 170
+  },
+  "0xfffffff0080c2bbc": {
+    "function": "0xfffffff0080c2ad8",
+    "owner": "AppleBCMWLANCore",
+    "slot": 179,
+    "native_slot": 180
+  },
+  "0xfffffff0080c2bcc": {
+    "function": "0xfffffff0080c2ad8",
+    "owner": "IOCommandGate",
+    "slot": 32,
+    "native_slot": 33
+  },
+  "0xfffffff0080c2cf0": {
+    "function": "0xfffffff0080c2ad8",
+    "owner": "AppleBCMWLANBusInterfaceHSIC",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff0080c2dcc": {
+    "function": "0xfffffff0080c2d80",
+    "owner": "OSArray",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff0080c2df4": {
+    "function": "0xfffffff0080c2d80",
+    "owner": "OSArray",
+    "slot": 34,
+    "native_slot": 35
+  },
+  "0xfffffff0080c2e18": {
+    "function": "0xfffffff0080c2d80",
+    "owner": "OSArray",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff0080c2e28": {
+    "function": "0xfffffff0080c2d80",
+    "owner": "OSArray",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff0080c2e44": {
+    "function": "0xfffffff0080c2d80",
+    "owner": "OSArray",
+    "slot": 34,
+    "native_slot": 35
+  },
+  "0xfffffff0080c2e94": {
+    "function": "0xfffffff0080c2d80",
+    "owner": "OSString",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080c2ea8": {
+    "function": "0xfffffff0080c2d80",
+    "owner": "OSString",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080c2ef4": {
+    "function": "0xfffffff0080c2d80",
+    "owner": "OSString",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080c2f10": {
+    "function": "0xfffffff0080c2d80",
+    "owner": "OSString",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080c2f64": {
+    "function": "0xfffffff0080c2d80",
+    "owner": "OSArray",
+    "slot": 34,
+    "native_slot": 35
+  },
+  "0xfffffff0080c2fb4": {
+    "function": "0xfffffff0080c2d80",
+    "owner": "OSArray",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff0080c2fe0": {
+    "function": "0xfffffff0080c2d80",
+    "owner": "OSArray",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff0080c3058": {
+    "function": "0xfffffff0080c2d80",
+    "owner": "OSString",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080c30d8": {
+    "function": "0xfffffff0080c2d80",
+    "owner": "OSString",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080c315c": {
+    "function": "0xfffffff0080c3110",
+    "owner": "OSArray",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff0080c3180": {
+    "function": "0xfffffff0080c3110",
+    "owner": "OSArray",
+    "slot": 34,
+    "native_slot": 35
+  },
+  "0xfffffff0080c31d4": {
+    "function": "0xfffffff0080c3110",
+    "owner": "OSArray",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff0080c31f4": {
+    "function": "0xfffffff0080c3110",
+    "owner": "OSString",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080c3208": {
+    "function": "0xfffffff0080c3110",
+    "owner": "OSString",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff0080c32c0": {
+    "function": "0xfffffff0080c3110",
+    "owner": "OSString",
+    "slot": 20,
+    "native_slot": 21
+  }
+}

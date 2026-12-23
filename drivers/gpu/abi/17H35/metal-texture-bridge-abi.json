@@ -1,0 +1,72 @@
+{
+  "source_builds": {
+    "legacy": "16H88",
+    "native": "17H35"
+  },
+  "descriptor": {
+    "legacy_size": 152,
+    "native_size": 168,
+    "fields": {
+      "swizzle": [
+        88,
+        84
+      ],
+      "resolved_usage": [
+        128,
+        144
+      ],
+      "cpu_cache_mode": [
+        136,
+        152
+      ],
+      "storage_mode": [
+        144,
+        160
+      ]
+    }
+  },
+  "swizzle": {
+    "legacy": {
+      "red": 0,
+      "green": 1,
+      "blue": 2,
+      "alpha": 3,
+      "zero": 4,
+      "one": 5
+    },
+    "native": {
+      "zero": 0,
+      "one": 1,
+      "red": 2,
+      "green": 3,
+      "blue": 4,
+      "alpha": 5
+    },
+    "legacy_identity_key": "0x3210",
+    "native_identity_bytes": "02030405",
+    "packing": "legacy three-bit selectors at nibble boundaries; native four uint8 channels"
+  },
+  "bridge_scope": [
+    "AGXA7Texture initImplWithDevice:Descriptor:iosurface:plane:buffer:bytesPerRow:allowNPOT:sparsePageSize:requiredCompressionMode:",
+    "AGXTextureLayout initWithDevice:descriptor:isHeapOrBufferBacked:",
+    "Legacy texture-view selector aliases and native superclass methods"
+  ],
+  "evidence": {
+    "legacy_swizzle_consumer": "AGXMetalA7 0x1a15c95f4",
+    "legacy_storage_consumer": "AGXMetalA7 0x1a15c98cc",
+    "native_descriptor": "MTLTextureDescriptorInternal private type in Metal-abi.json",
+    "runtime": [
+      "local/gpu/device-runtime/ui-descriptor-coreanimation.log",
+      "local/gpu/device-runtime/ui-ca-swizzle-fixed.log",
+      "local/gpu/device-runtime/ui-ca-texture.png"
+    ]
+  },
+  "verified": {
+    "coreanimation_command_buffer_completed": true,
+    "solid_colors": true,
+    "bitmap_sampling_channels": true,
+    "text_alpha_composition": true,
+    "system_ui_observed": true,
+    "async_override_removed": true
+  }
+}

@@ -1,0 +1,3829 @@
+{
+  "scope": "N51AP display restoration against the selected iOS 13 arm64 provider ABI",
+  "framework_policy": "Reuse compatible hardware-independent iOS 13 framework additions; retain N51 hardware behavior and exclude H7-specific hardware implementations",
+  "original_author": "Apple Inc.",
+  "references": [
+    {
+      "role": "Original N51 hardware behavior",
+      "build": "iPhone 5s, iOS 12.5.8, 16H88",
+      "analysis_image": "local/gpu/ios12/kernelcache.analysis",
+      "components": [
+        "AppleSamsungMIPIDSIController",
+        "AppleDisplayPMU-19.20.1 / AppleChestnutDisplayPMU",
+        "ApplePinotLCD-46.200.1",
+        "IOMobileFramebuffer-166.6.1 / AppleH4DisplayPipe",
+        "ADBE0H6Driver",
+        "IOMFBColorManagerDriverH6"
+      ]
+    },
+    {
+      "role": "Runtime provider and ABI authority",
+      "build": "iPad mini 4, iOS 13.7, 17H35, arm64",
+      "image": "local/gpu/ios13/17H35__iPad5,1/kernelcache.release.iPad5,1_2",
+      "reused_bundles": [
+        "com.apple.driver.AppleARMPlatform",
+        "com.apple.iokit.IOMobileGraphicsFamily",
+        "com.apple.driver.AppleLMBacklight",
+        "com.apple.driver.AppleS5L8940XDWI",
+        "com.apple.driver.AppleH7ADBE0",
+        "com.apple.driver.AppleM2ScalerCSCDriver"
+      ]
+    }
+  ],
+  "h4_restored_functions": {
+    "0xfffffff0081e3448": "Pipe shadow register staging",
+    "0xfffffff0081e338c": "Blend shadow register staging",
+    "0xfffffff0081e34c4": "UI shadow register staging",
+    "0xfffffff0081e3564": "Video shadow register staging",
+    "0xfffffff0081e577c": "Parameter FIFO submission and frame tracking",
+    "0xfffffff0081e98b8": "Inactive controller/display background selection",
+    "0xfffffff0081e7300": "Inactive control value and three disabled blend layers",
+    "0xfffffff0081e777c": "H4 default pipe control value 1",
+    "0xfffffff0081e7120": "Pre-blend color matrix programming",
+    "0xfffffff0081e7220": "Post-blend color matrix programming",
+    "0xfffffff0081e7784": "Width/revision-dependent bus register limits",
+    "0xfffffff0081e1b7c": "Underrun color packing",
+    "0xfffffff0081e35e0": "MMU descriptor, preparation ID, layer and plane cache lookup",
+    "0xfffffff0081e36b4": "MMU cache aging and inactive-list reclamation",
+    "0xfffffff0081e38a0": "UI-layer page-table register programming",
+    "0xfffffff0081e3a1c": "MMU page allocation from the 448-page pool",
+    "0xfffffff0081e3ad0": "MMU 4 KiB physical page encoding and 4 MiB continuation",
+    "0xfffffff0081e3c98": "Video-plane page-table register programming",
+    "0xfffffff0081e3e7c": "Pending/current mapping ownership at swap completion",
+    "0xfffffff0081e1560": "Hard interrupt filtering, acknowledgements, fault capture and vblank sampling",
+    "0xfffffff0081e0d6c": "Gated frame-number checks, callback order and interrupt counters",
+    "0xfffffff0081e23c8": "Underflow register snapshot",
+    "0xfffffff0081e2950": "UI MMU fault register and table snapshot",
+    "0xfffffff0081e2b94": "Video MMU fault register and table snapshot",
+    "0xfffffff0081e3f5c": "Source slot 311: pending/current and inactive frame preparation, output policy/tail, FIFO and continuation retry; current-frame UI0/UI1/NV12 fetch/MMU/DPB joined against stock; DPB receives UI1 only; source service lifecycle connected, production Mobile empty-current lifecycle and visible-frame probe scopes recorded separately",
+    "0xfffffff0081e7c44": "Per-layer prefetch values, shared chip-revision flag, cache-selected layer and 640/641 width boundary",
+    "0xfffffff0081dc244": "UI phase and ratio fixed-point encoding",
+    "0xfffffff0081e5bc4": "Signed filter-kernel interpolation inside the original generator's bounded window",
+    "0xfffffff0081e5cb4": "5/9-tap generation, 16 phases, quantized scaling and mirrored coefficients",
+    "0xfffffff0081e5f90": "Shared horizontal coefficient-table FIFO entries",
+    "0xfffffff0081e6034": "Shared vertical coefficient-table FIFO entries",
+    "0xfffffff0081e622c": "Four video ratio cache entries cleared after hardware reset",
+    "0xfffffff0081e623c": "Vblank mask updates and common framebuffer state clearing",
+    "0xfffffff0081e2270": "Default H4 interrupt mask and gated event-source switching",
+    "0xfffffff0081e6314": "Current surface presence combined with current first-plane MMU mapping",
+    "0xfffffff0081e6448": "Stock thirteen-format capability query, including y420",
+    "0xfffffff0081e3334": "Power-down notification through the generic framebuffer platform method",
+    "0xfffffff0081e6140": "Subscription counters, H6 CRC enable and H4 frame notification register",
+    "0xfffffff0081e222c": "Virtual delegation to the register restoration hook",
+    "0xfffffff0081e30fc": "Register restore order, revision-dependent bus limits and generic cache/idle reset; dirty flushed FIFO preserves software ownership",
+    "0xfffffff0081e2020": "H4 clock-derived downscale limit, without the H7 factor of two",
+    "0xfffffff0081dceb8": "Pending/current video components selected by changed bit 2 and tag zero",
+    "0xfffffff0081ec4e4": "Matrix selection for the six supported video formats",
+    "0xfffffff0081e5460": "Packed video component register",
+    "0xfffffff0081e6354": "Changed UI surface bytes-per-pixel contribution",
+    "0xfffffff0081e66a4": "Video downscale width and bandwidth admission",
+    "0xfffffff0081f63b4": "N51 controller/panel power-state sequencing with concrete source H4/A7 backends, IOAV, panel lookup/native ARM forwarding and compiled Pinot receiver; physical transactions remain unverified",
+    "0xfffffff0081e0174": "Standard H4 init: original source limits with iOS 13 common frame-info index initialization; generic parent initializes software EDR state",
+    "0xfffffff0081e69c8": "H4 verify_swap restored over iOS 13 common validation, with source N51 region/scaling/transform rules and existing source bandwidth hook",
+    "0xfffffff0081f5798": "Mobile frame-timing query restored using source-owned N51 timings and iOS 13 common idle/fixed-point helpers",
+    "0xfffffff0081e7af0": "H4 Y-flip capability publication over iOS 13 slot 353; reached by native common startHardware dispatch",
+    "0xfffffff0081f8f80": "Mobile block-driver query over iOS 13 slot 364, returning borrowed source-owned backends and common parameter-buffer field",
+    "0xfffffff0081e3408": "H4 four-component nondefault-color predicate restored at iOS 13 slot 281; actual common current/pending query dispatch executes the source override",
+    "0xfffffff0081e549c": "Optional IOSurface video dither threshold dictionary and Y/Cr/Cb array parsing",
+    "0xfffffff0081e5680": "Direct H4 video dither threshold packing and MMIO update",
+    "0xfffffff0081e6fb4": "Video dither scalar enable/disable, adapted from original slot 306 to selected iOS 13 slot 266",
+    "0xfffffff0081e70cc": "Powered H4 underrun-color scalar control, adapted from original slot 320 to selected iOS 13 slot 280; original RGB8-to-RGB10 packing and debugger permission retained",
+    "0xfffffff0081f23b0": "Source ADPa function query at iOS 13 slot 337; other tags reuse the common native parent",
+    "0xfffffff0081f32cc": "Standard source AppleARMFunction subclass with compiler-generated 17-slot vtable",
+    "0xfffffff0081f230c": "Source contrast-strength property publication and selected native AAP PreH8 strength backend",
+    "0xfffffff0081f2510": "Source MIE enabled/active state dictionary at iOS 13 slot 284; preserve the common native parent output and source PixelBacklight flags",
+    "0xfffffff0081f60dc": "Mobile request/idle refresh policy at iOS 13 slot 317; source H6 keeps original Unsupported dynamic timing behavior; typed IOAV notification and successful-frequency cache",
+    "0xfffffff0081f6fc4": "Native cached-color application connected at iOS 13 slot 233; distinct from the brightness-correction application at original slot 417",
+    "0xfffffff0081f60c8": "Native cached-color dirty-state clearing connected at iOS 13 slot 256"
+  },
+  "mmu_adaptation": [
+    "J85mAP 16H88 H4 caches page tables and borrows the prepared surface descriptor (0xfffffff0082a3568, 0xfffffff0082a3828, 0xfffffff0082a3c20)",
+    "J96AP 17H35 IOMobileFramebuffer prepares the pending descriptor and completes it on retirement (0xfffffff006682d70, 0xfffffff0066858a0)",
+    "IOKit object sizes and virtual counts are checked against the selected provider",
+    "The descriptor address and preparation ID identify a mapping within a layer and plane. The adapter also compares length, offset and size",
+    "Translation failure rolls back without staging an incomplete mapping",
+    "Active mappings are not reclaimed; pool exhaustion returns an error",
+    "Runtime allocation adapter is included in the normal source framebuffer Kext and concrete Mobile service"
+  ],
+  "interrupt_adaptation": [
+    "Hard IRQs capture/acknowledge MMIO and run native nonblocking Vblank accounting; ordinary client callbacks run on the IOWorkLoop gate",
+    "IRQ state and current table publication share an interrupt-disabled spin lock",
+    "Gated handling consumes/restores pending bits without overwriting interrupts received during callbacks",
+    "Fatal faults flush/mask the pipe and block ordinary frame callbacks until teardown",
+    "Source disable precedes power-off and mappings survive until source removal",
+    "The memory and event components compile against native iOS 13 layouts without new private address bindings"
+  ],
+  "pipeline_resource_lifecycle": {
+    "source": [
+      "Pipeline.h",
+      "Pipeline.cpp",
+      "Memory.cpp",
+      "Events.cpp",
+      "Frames.cpp"
+    ],
+    "test": "drivers/display/tests/test_pipeline_build.py",
+    "compiled_arm64_executions": 146,
+    "startup_and_cleanup_cases": 30,
+    "dma_pages_allocated_zeroed_completed_and_released": 448,
+    "failed_attach_can_reuse_same_instance": true,
+    "source_attach_does_not_write_h4_registers_or_enable_irqs": true,
+    "provider_held_until_irq_source_unregister": true,
+    "late_hard_filter_callbacks_during_unregister": 6,
+    "late_hard_filter_never_accesses_mmio": true,
+    "irq_removed_before_dma_release": true,
+    "native_request_extra_hold_released_without_changing_parent_pending": true,
+    "isolated_operations": [
+      "Public allocators and OSObject lifecycle/reference calls",
+      "Provider mapping and memory descriptor getters/prepare/complete",
+      "Workloop gate/add/remove and IRQ enable/disable",
+      "Locks, memory copies, timestamp and MMIO synchronization"
+    ],
+    "concrete_h4_service_connected": false,
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "ui_scanout_adaptation": [
+    "Independent typed rectangles and plane metadata; no source-kernel object offsets",
+    "Two UI banks, six formats, four clips, minimum fetch windows, Y reflection, fixed-point scale/phase and stride encoding",
+    "Mapping preparation precedes UI shadow mutation while preserving original FIFO command order",
+    "Original ARM64 differential execution isolates MMU, surface metadata, preparation and native callbacks",
+    "Native iOS 13 IOSurface getters and inline metadata fields are recovered from selected provider instructions",
+    "Typed native virtual calls acquire the descriptor and plane metadata without new private symbol aliases",
+    "Native linear/tiled alignment and plane capacity validation uses widened arithmetic against overflow",
+    "prepareUILayer maps the native framebuffer's prepared descriptor and stages UI registers under the caller's swap gate",
+    "Selected iOS 13 swap-prefix decoding and whole-frame transaction are joined by the compiled Frames runtime component",
+    "Native framebuffer-service and completion-callback integration remain pending"
+  ],
+  "ios13_surface_evidence": {
+    "legacy_descriptor_slot": 25,
+    "native_descriptor_slot": 26,
+    "legacy_slot_is_native_cleanup": true,
+    "native_validation_function": "0xfffffff006d7ebf4",
+    "native_getter_executions": 960,
+    "native_layout_executions": 2215,
+    "private_address_aliases_added": 0,
+    "iokit_runtime_verified": false
+  },
+  "ios13_swap_evidence": {
+    "native_producer": "0xfffffff006683b4c",
+    "accessed_prefix_bytes": 612,
+    "native_producer_executions": 96,
+    "native_request_class_replaced": false,
+    "private_address_aliases_added": 0,
+    "iokit_runtime_verified": false,
+    "native_request_retained_while_frame_active": true,
+    "request_reference_methods_verified_against_osobject": true
+  },
+  "frame_adaptation": [
+    "Preparation failure restores all shadow banks and aborts this frame's pending mappings",
+    "FIFO polling is outside spin locks; a fatal-state check and bounded packet writes share the IRQ lock",
+    "Once submitted, mappings cannot be cancelled while hardware may still consume them",
+    "Completion consumes pending ownership once, then publishes current IRQ pointers before allowing reclamation",
+    "A failed publication keeps the transaction closed to new frames and can be retried safely",
+    "Memory/IRQ use public imports; Frames qualified native completion imports the selected parent vtable",
+    "Native active UI/video/background swaps merge pending/current surfaces and geometry, then program all three fetch paths",
+    "Video width/bandwidth admission follows the original instruction order with widened arithmetic",
+    "The original 2048-pixel initial downscale limit can be recomputed by the timing owner",
+    "Native request identity is recorded at preparation and checked before submission/completion",
+    "MMU transfer and IRQ publication precede successful native completion; publication retry does not consume native ownership",
+    "Compiled ARM64 completion bridge clears local context before calling the native parent and rejects duplicate completion",
+    "Active special-mode frames submit an immediate full packet followed by the next-frame control packet",
+    "Once the first packet commits, Primed state retains MMU mappings and retries only the continuation",
+    "Native requests are retained across preparation/submission/publication and released after native completion callbacks return",
+    "Native active preparation checks live controller/display fields independently of the IRQ preparation flag",
+    "Inactive ordinary/special packets preserve default control 1, clear blend fetches and retain current MMU mappings",
+    "Independent power packets accept native pending swaps, preserve ordinary request/DMA holds and never publish ordinary frame completion",
+    "Current-frame restoration decodes the selected native common parent and prepares all three layers without completing a native request",
+    "Restoration reuses current page tables and invalidates all video ratio caches even if cancelled",
+    "Resolved hardware frames program all three layers while the native request keeps its original changed mask",
+    "Pending restoration uses the same filter invalidation as a current-only restoration",
+    "Complete three-layer packets rebuild default control 1 instead of preserving old reserved or enable bits"
+  ],
+  "filter_restoration": {
+    "source": "Filter.cpp and FilterTables.h",
+    "tap_counts": [
+      5,
+      9
+    ],
+    "phases": 16,
+    "quantized_scales": 257,
+    "original_executions": 8098,
+    "shared_table_aliases_preserved": true,
+    "included_in_frame_rollback": true,
+    "video_surface_path_connected": true
+  },
+  "video_restoration": {
+    "formats": [
+      "420f",
+      "420v",
+      "422f",
+      "422v",
+      "yuvf",
+      "yuvs"
+    ],
+    "native_executions": 721,
+    "scanout_cases": 181,
+    "matrix_selection_cases": 60,
+    "admission_cases": 480,
+    "linear_and_tiled_pitch": true,
+    "two_plane_mapping_rollback": true,
+    "nv12_to_packed_chroma_retirement": true,
+    "optional_dither_path_connected": true,
+    "iokit_runtime_verified": false
+  },
+  "ios13_framebuffer_parent_evidence": {
+    "iomfb_instance_size": 3504,
+    "display_pipe_instance_size": 37400,
+    "display_pipe_virtual_count": 367,
+    "display_pipe_c2": "0xfffffff006d77ed0",
+    "display_pipe_d2": "0xfffffff006d77f18",
+    "constructor_private_clear_bytes": 32584,
+    "native_lifecycle_executions": 2,
+    "isolated_calls": [
+      "IOService C2/D2",
+      "internal subobject destructor"
+    ],
+    "private_address_aliases_added": 250,
+    "concrete_framebuffer_service": false,
+    "alias_scope": "Generated bindings to the single selected iOS 13 native parent; no donor image or manually pinned addresses",
+    "compiled_vtable_slots_checked": 367,
+    "runtime_component_private_imports": [
+      "__ZTV20N51NativeDisplayPipe"
+    ],
+    "completion_slot": 249,
+    "native_completion_cases": 32,
+    "native_completion_executions": 64,
+    "compiled_completion_bridge_executions": 102,
+    "compiled_bridge_scope": "Native pending/current-composed, inactive and current-only ordinary/special frames; output-tail finalization, halted request discard, null surfaces, full fetch disable programming, filter-cache invalidation, live power guards and boot framebuffer inheritance into real native slot 253; gate/locks/native callbacks/reference counters/time/barriers and boot object construction/allocation isolated",
+    "cancellation": {
+      "entry_slot": 302,
+      "entry": "0xfffffff0066816d8",
+      "drain": "0xfffffff0066817b8",
+      "waiting_head_field": 2776,
+      "waiting_tail_field": 2784,
+      "request_next_field": 16,
+      "request_previous_field": 24,
+      "diagnostic_queue_field": 2792,
+      "completion_call": "0xfffffff006681828",
+      "completion_success_argument": false,
+      "scope": "Selected common framebuffer queue cancellation; no controller hardware tail"
+    }
+  },
+  "adaptation": "Reconstructed C++ source; no cross-kernel native Kext import. Native provider interfaces are recovered at build time, not pinned to reference addresses.",
+  "h4_framebuffer_source_base": {
+    "source": [
+      "H4DisplayPipe.h",
+      "H4DisplayPipe.cpp",
+      "Startup.cpp",
+      "Initialization.cpp",
+      "SwapValidation.cpp",
+      "Capabilities.cpp"
+    ],
+    "test": "drivers/display/tests/test_pipeline_build.py",
+    "iokit_structors": "OSDeclareAbstractStructors / OSDefineMetaClassAndAbstractStructors",
+    "primary_virtual_slots_checked": 367,
+    "native_parent_bytes": 37400,
+    "source_instance_bytes": 37504,
+    "implemented_slots": [
+      21,
+      232,
+      250,
+      266,
+      280,
+      281,
+      303,
+      306,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      333,
+      334,
+      353,
+      363
+    ],
+    "remaining_pure_slots": [
+      246,
+      247
+    ],
+    "source_arm64_entry_executions": 6346,
+    "source_arm64_entry_scope": "Compiled source bridges, register-power/restore, null-surface hardware programs, real filter/action recovery/completion, callback teardown, eight H4 startup cases and H4/Mobile/native DPB/FIFO joined current frames with visible BGRA UI0/UI1, NV12 video and real source/stock MMU programming",
+    "original_arm64_entry_executions": 1416,
+    "program_hardware_compiled_stock_cases": 240,
+    "program_hardware_native_completions": 52,
+    "program_hardware_fifo_timeout_retry_cases": 3,
+    "program_hardware_guard_cases": 5,
+    "program_hardware_request_ownership_cases": 3,
+    "program_hardware_fixture": "Null-surface baseline; joined visible UI/video and DMA cases reported separately",
+    "program_hardware_exact_stock_mmio_and_native_parent_footprint": true,
+    "program_hardware_primed_retry_never_redecodes_or_resends_first_packet": true,
+    "irq_completion_cases": 8,
+    "irq_native_completions": 4,
+    "irq_completion_publishes_tables_and_clears_context_before_native_callback": true,
+    "irq_completion_uses_observed_snapshot_despite_trace_callback_changes": true,
+    "irq_completion_wrong_token_and_duplicate_preserve_request_ownership": true,
+    "source_consumes_swap_complete_without_forwarding_duplicate_native_completion": true,
+    "irq_common_native_helper_calls": {
+      "schedule": 29,
+      "cache": 29,
+      "idle": 28,
+      "recover": 4,
+      "account": 29,
+      "completion": 12,
+      "frame_start": 29
+    },
+    "irq_common_native_helpers": [
+      "Vblank scheduling predicate",
+      "Memory cache update",
+      "Idle timer update",
+      "Missed packet recovery",
+      "Frame-start idle accounting",
+      "Vblank accounting",
+      "Vblank completion dispatch"
+    ],
+    "irq_native_vblank_async_deliveries": 12,
+    "irq_frame_info_async_deliveries": 4,
+    "irq_frame_info_uses_live_completed_sequence_and_source_h6_crc": true,
+    "irq_main_display_power_update_cases": 2,
+    "irq_program_frame_uses_virtual_begin_swap": true,
+    "irq_completed_frame_field": 3060,
+    "irq_frame_info_callback_queue_field": 2872,
+    "irq_frame_info_slot": 210,
+    "irq_controller_power_update_slot": 252,
+    "irq_program_frame_slot": 248,
+    "irq_frame_sequence_sampled_at_tail_after_all_callbacks": true,
+    "irq_controller_virtuals_isolated_in_probe": true,
+    "irq_vblank_accounting_uses_continuous_time_and_resets_five_idle_counters": true,
+    "irq_completion_observes_queue_published_by_program_frame_callback": true,
+    "irq_vblank_clock_domain": "mach_continuous_time",
+    "irq_vblank_notification_scope": "Native accounting and ordinary callback packaging executed; clock conversion and sendAsyncResult64 endpoint supplied by the fixture; benchmark branch not executed",
+    "irq_reprogram_stock_cases": 4,
+    "irq_reprogram_keeps_native_request_hold_and_pending_context": true,
+    "source_ui_nv12_reprogram_modes": 2,
+    "unsent_replacement_accepts_original_physical_completion": true,
+    "irq_common_helpers_use_selected_ios13_parent_without_h7_hardware": true,
+    "irq_native_completion_component_detach_reentrance_verified": true,
+    "coefficient_virtual_dispatch_cases": 14,
+    "staged_filter_banks": 4,
+    "native_common_io_fields": {
+      "interrupt_mask": 3648,
+      "revision_cache": 3640,
+      "color": 3904,
+      "vblank_clear": 152,
+      "video_clock": 3680,
+      "pixel_clock": 3656,
+      "video_limit": 3652,
+      "frame_width": 3048
+    },
+    "native_request_bandwidth_cases": 480,
+    "bandwidth_failure_counter_increments": 170,
+    "unchanged_video_uses_native_current_state_and_ignores_stale_request_slots": true,
+    "bandwidth_counter_is_source_owned_without_h7_counter_field_aliases": true,
+    "bandwidth_failure_counter_32_bit_wrap_verified": true,
+    "native_register_power_platform_cases": 18,
+    "powerdown_reuses_real_iomfb_slot_287_without_h7_mmio": true,
+    "powerdown_allowed_after_latched_frame_error_and_rejected_off_gate": true,
+    "powerdown_rejects_native_workloop_mismatch": true,
+    "frame_notification_cases": 224,
+    "native_notification_packets": 44,
+    "notification_native_packet_bytes_and_h4_h6_mmio_match": true,
+    "pre_attach_subscriptions_propagate_and_live_policy_survives_frame_submit": true,
+    "reset_virtual_dispatch_cases": 4,
+    "reset_delegates_to_restore_virtual_slot": true,
+    "register_restore_compiled_cases": 136,
+    "register_restore_guard_cases": 2,
+    "register_restore_original_cases": 896,
+    "register_restore_common_cache_and_idle_bodies_executed": true,
+    "register_restore_property_cached_and_balanced": true,
+    "register_restore_color_slot_27_and_error_propagation": true,
+    "register_restore_dirty_fifo_preserves_preparation": true,
+    "register_restore_reuses_primary_subscription_wrapper_with_16_bit_wrap": true,
+    "halted_discard_transaction_phases": [
+      "Idle",
+      "Preparing",
+      "Primed",
+      "Submitted",
+      "Publishing"
+    ],
+    "halted_discard_preserves_current_maps_and_native_pending": true,
+    "halted_discard_sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "surface_format_capability_cases": 171,
+    "video_clock_budget_cases": 86,
+    "h4_clock_budget_does_not_use_h7_factor_of_two": true,
+    "pre_attach_clock_budget_propagates_and_live_updates_preserve_packet": true,
+    "current_surface_and_source_mapping_lookup_cases": 128,
+    "mapping_query_preserves_native_prefix_and_never_touches_mmio": true,
+    "vblank_enabled_after_frame_preparation_survives_fifo_submission": true,
+    "vblank_mask_getter_cases": 6,
+    "vblank_mask_update_cases": 12,
+    "interrupt_switch_cases": 6,
+    "interrupt_switch_exact_native_prefix_and_stock_mmio_verified": true,
+    "latched_frame_error_still_allows_interrupt_shutdown": true,
+    "disable_layers_stages_stock_four_commands_without_mmio": true,
+    "fatal_reenable_rejected_but_poweroff_and_detach_do_not_touch_unpowered_mmio": true,
+    "revision_cache_cases": 3,
+    "revision_exact_native_prefix_write_footprint_verified": true,
+    "h4_crc_register_2054_preserved": true,
+    "controller_crc_calls_source_h6_slot_56_without_register_writes": true,
+    "register_permission_forwards_to_real_native_color_access": true,
+    "unpowered_or_off_gate_hardware_access_never_touches_mmio": true,
+    "profile_exact_native_prefix_write_footprint_verified": true,
+    "uninitialized_and_foreign_profile_rejected": true,
+    "filter_cache_reset_survives_frame_cancel": true,
+    "fifo_exhaustion_and_off_gate_calls_preserve_shadow_state": true,
+    "isolated_operations": [
+      "Native parent constructor",
+      "Public IOKit resource and reference endpoints",
+      "OSMetaClassBase IOSurface type checks",
+      "Typed IOSurface plane dimension getters",
+      "Native IOMFB request reservation/submission endpoints",
+      "Stock H6 register access endpoints",
+      "Native successful-completion endpoint in baseline cases; mixed visible frames execute the real body",
+      "Native completion trace/reporting, descriptor completion and public gate wake endpoints",
+      "Registry/OSData/OSBoolean/debug permission endpoints",
+      "Color reset boundary; actual source color reset tested separately",
+      "Monotonic time conversion and accelerated FIFO timeout sleep",
+      "Public DPB map/gate/workloop/IRQ factories; native DPB constructor/init/free executed",
+      "Public AAP/Dither maps, AAP gate/workloop and Dither array allocation/free; native constructors/init/free executed",
+      "Idle accounting and dark-enhancer property publication in joined AAP activation",
+      "Public controller-provider cast/map/physical-address and native clock/power endpoints",
+      "H6 timing-active hardware acknowledgment during the real block-change wait",
+      "DPB command completion bits; provider modulation/backlight/dark-boot endpoints",
+      "Visible IOSurface construction, descriptor physical translation/preparation ID and absent optional video properties",
+      "Stock H4 MMU publication barrier",
+      "Test-only restore dispatch counter in four reset delegation checks"
+    ],
+    "abstract_metaclass_allocator_returns_null": true,
+    "test_controller_stubs_packaged": false,
+    "concrete_h4_service_connected": false,
+    "hardware_verified": false,
+    "iokit_runtime_verified": false,
+    "irq_power_state_live_updates": 6,
+    "irq_access_revoke_disables_before_publishing_unpowered": true,
+    "irq_wake_publishes_power_before_reenable": true,
+    "irq_unpowered_detach_after_source_access_revoke_has_no_mmio": true,
+    "program_hardware_pixel_callback_order_and_null_surface_arguments_match_original": true,
+    "register_restore_zero_and_masked_dimension_cases": 256,
+    "cold_start_irq_enabled_zero_size_restore_cases": 2,
+    "concrete_probe_base": "N51MobileDisplayPipe",
+    "concrete_probe_instance_bytes": 40848,
+    "h4_pixel_backlight_joined_cases": 163,
+    "h4_pixel_backlight_joined_frames": 80,
+    "h4_pixel_backlight_joined_lut_mmio_writes": 1198,
+    "h4_pixel_backlight_joined_original_executions": 170,
+    "h4_pixel_backlight_joined_source_policy_native_backend_and_fifo_executed": true,
+    "h4_pixel_backlight_joined_state_mmio_and_messages_match_original": true,
+    "h4_pixel_backlight_joined_fixture": "Forced-DPB null frames and visible UI0/UI1/NV12 current and mixed pending/current frames; actual native successful completion and current-state ownership transfer; existing DPB resources, public IOKit, trace/reporting, descriptor completion and hardware completion inputs isolated",
+    "h4_pixel_backlight_joined_visible_frames": 24,
+    "h4_pixel_backlight_joined_page_table_comparisons": 32256,
+    "h4_pixel_backlight_joined_visible_ui_and_nv12_dma_executed": true,
+    "h4_pixel_backlight_joined_surface_preparation_owned_by_parent": true,
+    "h4_pixel_backlight_joined_native_surface_getters_and_stock_mmu_executed": true,
+    "h4_pixel_backlight_joined_video_ui_selector": "UI1 only; UI0 is not an overlay for DPB policy",
+    "h4_pixel_backlight_video_window_v1_noop": {
+      "source_slot": 340,
+      "source_inherits_generic_noop": true,
+      "original_dpb_slot": 31,
+      "selected_dpb_slot": 32,
+      "original_entry": "0xfffffff008207040",
+      "selected_entry": "0xfffffff006d917e0",
+      "both_bodies": "RET"
+    },
+    "h4_pixel_backlight_joined_pending_current_visible_frames": 24,
+    "h4_pixel_backlight_joined_pending_current_publication_and_request_release": true,
+    "h4_pixel_backlight_joined_pending_success_callback_isolated": false,
+    "h4_pixel_backlight_joined_native_current_state_copy_executed": true,
+    "h4_pixel_backlight_joined_after_native_completion_current_frames": 24,
+    "h4_pixel_backlight_joined_native_request_release_before_pending_clear_and_wake": true,
+    "h4_pixel_backlight_joined_native_surface_ownership_balanced": true,
+    "controller_shutdown_joined_native_pending_cleanup_and_source_dma": true,
+    "controller_shutdown_joined_native_h6_wait_before_domains_and_dma_release": true,
+    "controller_shutdown_joined_native_current_surface_hold_survives_source_teardown": true,
+    "controller_shutdown_joined_dma_descriptor_completions": 449,
+    "controller_shutdown_joined_repeat_without_mmio_or_owned_holds": true,
+    "controller_shutdown_joined_fixture": "Source domains/H6 and DPB/AAP/Dither factories/native init, restored dark-enhancer policy and native AAP configure/enable before H4 frames; source IOAV dispatch with native match/termination/re-match and a match queued across stop; source PM registration and native interest notifier remove/empty wait/free/destructor; source iBoot capture through native slot 253, native allocation sizing, reserved-region lookup/allocation; one in-flight video frame and two queued requests; production service stop, physical halt/cancellation/DMA teardown, both native superclass stops, native current/boot cleanup, source stopHardware reentry and native gate/loop teardown; source asynchronous panel search/publish, actual native ARM function forwarding, source controller power-down and persistent completion through the reentrant framebuffer gate executed; compiled Pinot class-2 platform receiver and off sequence executed; DSI nub/reset/LDO/lock/sleep endpoints and full service startup remain isolated; public IOSurface factory, synthetic reserved region and range-allocator endpoint, platform model/page-size inputs, later backing-descriptor materialization/preparation, parent control-service holds, public IOKit factories/maps/references and IOService stop, notification mutex, metaclass instance accounting and zone free, generic scheduler, concrete IOAV interface methods, idle/property endpoints, array allocation/free, native provider clock/power, trace/reporting, native descriptor endpoint and hardware acknowledgments isolated",
+    "controller_shutdown_joined_native_queued_requests_cancelled": 2,
+    "controller_shutdown_joined_native_queue_links_release_order_and_wake_verified": true,
+    "controller_shutdown_joined_native_timing_and_dpb_free_executed": true,
+    "controller_shutdown_joined_native_dpb_irq_gate_loop_references_freed": true,
+    "controller_startup_joined_source_domains_and_native_h6_initialization_executed": true,
+    "controller_startup_joined_iboot_timings_preserved_without_register_write": true,
+    "controller_startup_joined_timing_alias_factory_map_and_reference_release_verified": true,
+    "controller_startup_joined_h6_dpb_block_timing_waits_match_original": 1,
+    "controller_startup_joined_source_dpb_factory_and_native_initialization_executed": true,
+    "controller_startup_joined_dpb_constructor_initialization_mmio_and_state_match_original": true,
+    "controller_startup_joined_dpb_profile_register_bank": 3,
+    "controller_startup_joined_dpb_loop_gate_irq_owned_by_native_initializer": true,
+    "controller_shutdown_joined_native_dpb_mapping_reference_freed": true,
+    "controller_startup_joined_aap_dither_factories_native_constructors_and_init_executed": true,
+    "controller_startup_joined_aap_dither_initialization_matches_original": true,
+    "controller_startup_joined_aap_dither_profile_register_banks": [
+      2,
+      4
+    ],
+    "controller_startup_joined_dither_array_bytes": [
+      12,
+      120
+    ],
+    "controller_shutdown_joined_aap_stop_and_native_aux_free_executed": true,
+    "controller_shutdown_joined_aap_gate_loop_and_aux_maps_freed": true,
+    "controller_shutdown_joined_dither_arrays_freed": true,
+    "controller_startup_joined_dark_enhancer_native_aap_configure_enable_matches_original": true,
+    "controller_startup_joined_h6_aap_block_timing_waits_match_original": 1,
+    "controller_shutdown_joined_active_aap_hardware_stop_before_timings_and_domains": true,
+    "controller_ioav_source_adapter_and_native_shutdown_free_executed": true,
+    "controller_ioav_provider_reference_and_two_notifiers_balanced": true,
+    "controller_ioav_notification_remove_precedes_native_free": true,
+    "controller_ioav_fixture": "Mode mismatch, first-match/termination/re-match and first-match queued across stop; source dispatcher and native interface handling execute; scheduler and public IOKit/concrete interface methods isolated",
+    "controller_ioav_native_match_element_selection_and_termination_executed": true,
+    "controller_ioav_queued_action_retains_handler_and_interface": true,
+    "controller_ioav_late_match_after_controller_stop_cannot_reconnect": true,
+    "controller_ioav_handler_free_deferred_until_queued_action_finishes": true,
+    "controller_pm_source_registration_and_native_notifier_remove_wait_free_joined": true,
+    "controller_pm_owned_notifier_cleared_and_freed_before_backend_halt": true,
+    "controller_shutdown_source_service_stop_and_both_native_superclass_stops_executed": true,
+    "controller_shutdown_native_parent_releases_current_after_source_dma_teardown": true,
+    "controller_shutdown_native_parent_boot_descriptor_complete_and_holds_release_executed": true,
+    "controller_shutdown_native_parent_gate_and_loop_teardown_executed": true,
+    "controller_boot_source_capture_native_initializer_and_reserved_allocation_joined": true,
+    "controller_boot_native_region_lookup_and_allocate_executed": true,
+    "controller_boot_native_surface_allocation_bytes": 2908160,
+    "controller_boot_backing_descriptor_materialization_isolated": true
+  },
+  "frame_output_restoration": {
+    "source": [
+      "FrameOutput.h",
+      "FrameTransaction.h",
+      "Frames.cpp",
+      "H4DisplayPipe.cpp"
+    ],
+    "original_prefetch_function": "0xfffffff0081e7c44",
+    "original_program_function": "0xfffffff0081e3f5c",
+    "original_prefetch_cases": 800,
+    "original_output_tail_cases": 600,
+    "compiled_arm64_cases": 8,
+    "post_blend_then_control_then_prefetch_order_verified": true,
+    "prefetch_uses_one_shared_chip_revision_flag": true,
+    "absent_video_invalidates_four_filter_ratios": true,
+    "tail_capacity_failure_preserves_all_shadows_and_ratios": true,
+    "finalization_closes_staging_and_prevents_duplicate_control": true,
+    "cancel_allows_subsequent_finalization": true,
+    "controller_supplies_typed_policy": true,
+    "native_private_aliases_added": 10,
+    "native_private_alias_scope": "Generic memory-cache layer query, four IRQ policy helpers, Vblank accounting/completion, panel completion, startup video limits and size properties in the single selected provider",
+    "native_output_fields": {
+      "color": 3596,
+      "expanded_range": 3598,
+      "cache_active": 3599,
+      "dual_packet": 3616,
+      "off_color": 3692,
+      "submitted_frame": 3696
+    },
+    "native_cache_layer_cases": 768,
+    "native_cache_layer_owner_write_footprint": 0,
+    "source_sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "isolated_operations": [
+      "Generic cache eligibility and active-layer query",
+      "Replay/register-ready helper",
+      "Controller no-op callbacks",
+      "Diagnostics"
+    ],
+    "concrete_program_hardware_entry_connected": true,
+    "concrete_h4_service_connected": false,
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "panel_function_connection": {
+    "source": [
+      "PanelConnection.h",
+      "PanelConnection.cpp",
+      "../include/AppleDisplay/Functions.h"
+    ],
+    "original_search": "0xfffffff0081f9a58",
+    "original_gated_publication": "0xfffffff0081f9b00",
+    "abi_authority": "iPad5,1 iOS 13.7 17H35 arm64",
+    "required_native_bundle": "com.apple.driver.AppleM2ScalerCSCDriver",
+    "reused_interface": "IOAsynchronousScheduler factory and default-action start",
+    "new_private_provider_aliases": 2,
+    "native_function_key": "function-lcd_enable",
+    "search_powers_panel": false,
+    "publication_uses_framebuffer_command_gate": true,
+    "queued_context_owns_provider_gate_and_workloop": true,
+    "panel_completion_layout_shared_with_pinot": true,
+    "compiled_and_linked_arm64": true,
+    "compiled_source_virtual_count": 15,
+    "compiled_pinot_with_shared_completion_type": true,
+    "runtime_executed": false,
+    "concrete_h4_service_connected": false,
+    "hardware_verified": false
+  },
+  "panel_power_completion": {
+    "source": [
+      "H4DisplayPipe.h",
+      "H4DisplayPipe.cpp"
+    ],
+    "test": "drivers/display/tests/test_panel_completion.py",
+    "original_function": "0xfffffff0081fba78",
+    "selected_common_function": "0xfffffff006d7787c",
+    "native_swap_gate_field": 2936,
+    "native_timing_backend_field": 3984,
+    "native_timing_settings_field": 3664,
+    "native_timings_started_field": 4513,
+    "native_pending_field": 2768,
+    "timing_backend_virtual_slot": 59,
+    "source_program_hardware_virtual_slot": 311,
+    "cases": 32,
+    "source_executions": 32,
+    "original_executions": 32,
+    "source_private_bytes_added": 24,
+    "source_vtable_slots": 367,
+    "completion_storage": "Persistent source H4 member shared with ApplePinotLCD",
+    "scope": "Compiled source gate callback and complete common native panel body compared with original N51 on/off, missing backend, external timing settings and pending frame branches",
+    "isolated_endpoints": [
+      "Command gate action entry",
+      "Timing backend timings virtual",
+      "Generic swap-history recording",
+      "Pending frame programHardware virtual"
+    ],
+    "h7_hardware_or_tail_imported": false,
+    "concrete_h4_service_connected": false,
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "h4_hardware_startup": {
+    "source": [
+      "H4DisplayPipe.h",
+      "Startup.cpp"
+    ],
+    "entry": "N51H4DisplayPipe::startH4Hardware",
+    "original_function": "0xfffffff0081e01dc",
+    "test": "drivers/display/tests/test_pipeline_build.py",
+    "compiled_startup_cases": 8,
+    "cases": [
+      "No inherited iBoot timings",
+      "Inherited timings with no active UI layer",
+      "UI0 framebuffer",
+      "UI1 framebuffer",
+      "Default color absent/present for each branch"
+    ],
+    "native_superclass_before_source_gate": true,
+    "source_resource_and_property_code_executed": true,
+    "source_clears_boot_descriptor_and_dimensions_before_capture": true,
+    "native_common_cache_eligible_field": 3600,
+    "native_common_underflow_panic_field": 3992,
+    "stride_and_plane_alignment_numbers_are_64_bit": true,
+    "layer_count_is_32_bit_three": true,
+    "new_private_provider_aliases": 2,
+    "isolated_policy": [
+      "Native superclass startup",
+      "Common video limit initialization",
+      "Common size property publication"
+    ],
+    "isolated_public_endpoints": [
+      "Command gate entry",
+      "IOKit allocation/reference calls",
+      "Device mapping/IRQ registration",
+      "Registry/OSData/OSDictionary/OSNumber",
+      "Boot argument/debug permission"
+    ],
+    "source_vtable_slots": 367,
+    "concrete_controller_start_hook_connected": false,
+    "h7_hardware_or_tail_imported": false,
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "mobile_frame_backlight": {
+    "source": [
+      "MobileDisplayPipe.h",
+      "MobileDisplayPipe.cpp",
+      "ControllerPower.cpp",
+      "ControllerObjects.cpp",
+      "ControllerBoot.h",
+      "ControllerBoot.cpp",
+      "ControllerRuntime.cpp",
+      "ControllerGamma.cpp",
+      "ControllerStartup.cpp",
+      "ControllerLifecycle.cpp",
+      "ControllerInterrupts.cpp",
+      "ControllerShutdown.cpp",
+      "Initialization.cpp",
+      "PixelBacklight.h",
+      "PixelBacklight.cpp",
+      "ControllerColor.cpp",
+      "ControllerTiming.cpp",
+      "ControllerCapabilities.cpp"
+    ],
+    "abi_generator": "tools/project/analysis/mobile_controller_abi.py",
+    "test": "drivers/display/tests/test_mobile_backlight.py",
+    "original_submission": "0xfffffff0081f5638",
+    "original_backlight": "0xfffffff0081f838c",
+    "original_backlight_lookup": "0xfffffff0081f298c",
+    "scope_evidence": "local/gpu/ios12/DeviceTree.n51ap.bin and .json; disp0 adbe0,s5l8960x",
+    "scope": "Stock N51 internal display; KSF_version and partial-frame functions absent",
+    "selected_common_dark_boot": "0xfffffff006d7ee10",
+    "selected_common_timings": "0xfffffff006d77928",
+    "original_power_hooks": {
+      "idle_condition": "0xfffffff0081f7748",
+      "quiesce_pending": "0xfffffff0081fc110",
+      "defer_power_down": "0xfffffff0081fc144",
+      "timings": "0xfffffff0081fbb24"
+    },
+    "source_power_hook_slots": [
+      286,
+      349,
+      358,
+      362
+    ],
+    "power_hook_cases": 4,
+    "timing_switch_cases": 6,
+    "common_force_field": 3918,
+    "common_dark_boot_field": 4500,
+    "new_private_provider_aliases": 9,
+    "submission_slot": 248,
+    "source_instance_bytes": 40848,
+    "source_vtable_slots": 367,
+    "original_comparison_cases": 13,
+    "source_executions": 759,
+    "original_executions": 56,
+    "native_dark_boot_body_executed": true,
+    "native_timing_switch_body_executed": true,
+    "parent_completion_before_deferred_flag_read": true,
+    "deferred_backlight_requires_current_mapping_then_panel_deadline": true,
+    "backlight_uses_service_message_not_message_client": true,
+    "cached_service_retained_and_released_before_parent_free": true,
+    "isolated_endpoints": [
+      "Generic parent beginSwap",
+      "Backlight/property/iterator/reference IOKit endpoints",
+      "Current frame mapping predicate",
+      "sysctl and clock delay",
+      "Parent free",
+      "Timing backend output-mode and timings virtuals",
+      "Swap-history record and pending-frame programHardware virtual"
+    ],
+    "h7_hardware_or_tail_imported": false,
+    "controller_power_connected": true,
+    "integrated_power_cases": 8,
+    "integrated_original_executions": 8,
+    "power_entry_slot": 252,
+    "panel_crc_brackets_transport_in_command_mode": true,
+    "pending_change_after_restore_callback_verified": true,
+    "power_common_aliases": 7,
+    "power_block_identity": {
+      "original_53504": "DPBDriver",
+      "original_50256": "AAPDriver"
+    },
+    "power_endpoints_isolated_in_offline_comparison": true,
+    "full_h4_power_packet_chain_verified": false,
+    "concrete_h4_service_connected": false,
+    "iokit_runtime_verified": false,
+    "hardware_verified": false,
+    "h4_power_packets_compared_with_stock_mmio": true,
+    "controller_object_cases": 12,
+    "controller_objects_abi_generator": "tools/project/analysis/controller_objects_abi.py",
+    "controller_objects_common_aliases": 12,
+    "native_aap_dpb_dither_factories_and_initializers_executed": true,
+    "native_ioav_subclass_initializer_executed": true,
+    "native_block_access_setter_executed": true,
+    "native_block_enabled_query_executed": true,
+    "bypassed_dpb_and_dither_not_instantiated": true,
+    "controller_forced_block_cases": 3,
+    "source_h6_forced_block_setter_executed": true,
+    "controller_boot_argument_cases": 8,
+    "controller_boot_settings_cases": 14,
+    "controller_boot_connected_object_creation_cases": 1,
+    "controller_boot_invalid_panel_depth_matches_stock_panic": true,
+    "controller_boot_phases_connected_to_native_factory_objects": true,
+    "controller_boot_snapshot_fields_and_mmio_match_stock": true,
+    "controller_boot_snapshot_applied_to_runtime_configuration": false,
+    "controller_boot_snapshot_applied_to_initial_runtime_state": true,
+    "controller_runtime_abi_generator": "tools/project/analysis/controller_runtime_abi.py",
+    "controller_runtime_entry": "N51MobileDisplayPipe::startHardware",
+    "controller_runtime_cases": 9,
+    "controller_runtime_original_executions": 9,
+    "controller_runtime_state_and_registry_match_stock": true,
+    "controller_runtime_gamma_value_read_after_pwm_publication": true,
+    "controller_runtime_gamma_interface_selected_before_publication": true,
+    "controller_runtime_native_publishers_executed": true,
+    "controller_runtime_h4_startup_gate_cases": 4,
+    "controller_runtime_native_publisher_slot": 352,
+    "controller_runtime_additional_private_aliases": 8,
+    "controller_runtime_setter_slot": 335,
+    "controller_runtime_setter_cases": 30,
+    "controller_runtime_setter_original_executions": 30,
+    "controller_runtime_setters_state_call_order_and_mmio_match_stock": true,
+    "controller_runtime_setter_parent_fallback_executions": 2,
+    "controller_runtime_setters_native_dpb_gamma_and_dither_bodies_executed": true,
+    "controller_runtime_setters_source_and_original_h6_block_setters_executed": true,
+    "controller_runtime_setter_scope": [
+      "requestPixelBacklightModulation",
+      "enableGammaCorrection",
+      "enableDither",
+      "enableDarkEnhancer",
+      "enableADBEColorManager",
+      "N51 unsupported enable2DTemperatureCorrection",
+      "Common parent fallback"
+    ],
+    "controller_runtime_setter_isolated_endpoints": [
+      "Idle reset",
+      "IOPM setPowerState",
+      "AAP configure/enable",
+      "Color encoding after native gamma-interface checks",
+      "OSBoolean/Registry insertion",
+      "Original timing block-enabled query/support"
+    ],
+    "h6_color_capability_entries_compared_with_stock": 3,
+    "enabled_h6_color_block_accepted_by_boot_gather": true,
+    "brightness_correction_slot": 204,
+    "brightness_correction_property_id": 12,
+    "brightness_correction_cases": 13,
+    "brightness_correction_original_executions": 13,
+    "brightness_correction_property_dispatch_cases": 1,
+    "brightness_correction_native_h6_gain_cases": 4,
+    "brightness_correction_gate_commit_and_call_order_match_stock": true,
+    "brightness_correction_native_gain_state_matches_stock": true,
+    "brightness_correction_property_dispatch_matches_stock": true,
+    "brightness_correction_request_field_is_source_owned": true,
+    "brightness_correction_public_setter_preserves_request_on_application_error": true,
+    "gamma_table_public_getter_slot": 197,
+    "gamma_table_public_setter_slot": 198,
+    "gamma_table_bytes": 3084,
+    "gamma_table_channels": 3,
+    "gamma_table_samples_per_channel": 257,
+    "gamma_table_cache_is_source_owned": true,
+    "gamma_table_public_cases": 14,
+    "gamma_table_startup_restore_cases": 4,
+    "gamma_table_original_executions": 18,
+    "gamma_table_register_writes": 391,
+    "gamma_table_cache_outputs_and_mmio_match_stock": true,
+    "gamma_table_native_dpb_packing_and_unpacking_executed": true,
+    "gamma_table_startup_restore_connected_after_runtime_initialization": true,
+    "controller_startup_abi_generator": "tools/project/analysis/controller_startup_abi.py",
+    "controller_pm_registration_cases": 4,
+    "controller_pm_registration_original_executions": 4,
+    "controller_pm_registration_order_and_two_state_payload_match_stock": true,
+    "controller_pm_notifier_field": 2960,
+    "controller_pm_ready_field": 3183,
+    "controller_pm_two_state_count": 2,
+    "controller_pm_power_state_bytes": 96,
+    "controller_pm_native_interest_callback": "0xfffffff006684e60",
+    "controller_pm_native_interest_callback_cases": 6,
+    "controller_pm_notifier_cleanup_cases": 3,
+    "controller_pm_registration_connected_after_panel_and_color_restore": true,
+    "controller_post_h4_joined_startup_cases": 1,
+    "controller_scanout_startup_cases": 4,
+    "controller_scanout_startup_original_executions": 4,
+    "controller_scanout_startup_state_call_order_and_mmio_match_stock": true,
+    "controller_scanout_startup_native_h6_output_mode_write_executed": true,
+    "controller_scanout_startup_connected_after_pm_registration": true,
+    "controller_scanout_startup_uses_saved_pre_edt_timing_state": true,
+    "controller_scanout_startup_esd_property_id": 48,
+    "controller_scanout_startup_esd_threshold_ms": 0,
+    "controller_scanout_startup_isolated_endpoints": [
+      "H4 IRQ/restore/timings methods",
+      "AAP configure/enable",
+      "Idle reset and numeric property publication",
+      "Absent partial-update/esd properties and boot arguments"
+    ],
+    "controller_pm_notifier_and_panel_connection_released_before_parent_free": true,
+    "controller_pm_isolated_endpoints": [
+      "Priority-interest registration",
+      "IOService PMinit/join/register",
+      "Notification mutex and OSObject reference decrement; native IOKit remove/wait executes",
+      "Power-state and framework notification targets"
+    ],
+    "gamma_table_isolated_endpoints": [
+      "Command-gate entry",
+      "Idle reset",
+      "Brightness/encoding property publication",
+      "Frame-state notification"
+    ],
+    "brightness_correction_isolated_endpoints": [
+      "Command-gate entry",
+      "Idle reset",
+      "Numeric runtime-property publication",
+      "Encoding publication after native gain update",
+      "Frame-state notification"
+    ],
+    "controller_runtime_called_by_concrete_startup": false,
+    "controller_runtime_isolated_endpoints": [
+      "Block-enabled support state",
+      "OSBoolean factory and IORegistry property insertion",
+      "H4 startup phase and command-gate entry",
+      "Panel connection, color restoration, PM registration and scanout tail in four phase-order cases; source color/PM/tail bodies also execute in one joined post-H4 case"
+    ],
+    "boot_settings_native_getters_executed": true,
+    "original_boot_arguments": "0xfffffff0081f452c",
+    "original_default_panel_depth": "0xfffffff0081f432c",
+    "original_boot_settings": "0xfffffff0081f96c4",
+    "selected_dither_depth": "0xfffffff006d89888",
+    "selected_dpb_pwm": "0xfffffff006d91310",
+    "selected_dpb_gamma": "0xfffffff006d915a8",
+    "boot_settings_isolated_endpoints": [
+      "Selected block-enabled query support state",
+      "Original N51 unsupported cropper profile and missing-driver diagnostic formatting",
+      "IOKit panel-depth property and boot-argument lookup",
+      "Runtime-property publication in old default-values function",
+      "IOLog/panic and old bzero"
+    ],
+    "object_initializer_called_by_concrete_startup": false,
+    "object_release_called_before_native_parent_free": true,
+    "native_object_destructors_executed": false,
+    "controller_objects_isolated_endpoints": [
+      "Common Block mapping initializer",
+      "OSObject allocation/C2 and metaClass instance counter",
+      "Public workloop/command-gate/IRQ/ptmf/array allocation/reference endpoints",
+      "Source IOAV factory redirected to native reference; source stop boundary, base notification registration and factory null-result branch",
+      "Source color startup boundary",
+      "Controller boot-argument and settings phases"
+    ],
+    "controller_provider_binding_cases": 2,
+    "controller_provider_binding_matches_stock": true,
+    "controller_default_state_cases": 1,
+    "controller_default_state_and_publication_order_match_stock": true,
+    "controller_startup_front_cases": 9,
+    "controller_startup_front_joined_post_h4_cases": 3,
+    "controller_startup_front_dimensions_and_iboot_flags_verified": true,
+    "controller_startup_front_failure_resource_cleanup_pending": false,
+    "framework_native_passthrough_cases": 10,
+    "framework_native_passthrough_state_and_publications_match": true,
+    "framework_native_passthrough_properties": {
+      "maxAverageBpp": 31,
+      "maxPeakBpp": 32,
+      "DebugUInt32": 34,
+      "DisableDisplayOptimize": 50,
+      "EnableEven60FPSFrames": 51
+    },
+    "ios13_added_property_cases": 14,
+    "ios13_added_properties_without_selected_common_handler": {
+      "brightnessCorrectionB": 13,
+      "enableLatLeakComp": 28,
+      "enableHighGrayOD": 29,
+      "enableDBMMode": 42,
+      "overdriveCompCutoff": 90,
+      "AOTEnable": 92,
+      "VSHHistVal": 93
+    },
+    "ios13_added_property_result": "kIOReturnNotFound",
+    "framework_property_cases_wrote_no_mmio": true,
+    "controller_startup_front_isolated_endpoints": [
+      "Command-gate entry",
+      "Provider metaClass cast/logging",
+      "Controller timing/domain creation and backend binding",
+      "Block object creation",
+      "H4 startup/access/IRQ/restore/timings",
+      "Panel lookup and IOKit PM resources",
+      "Registry/idle/AAP endpoints"
+    ],
+    "controller_startup_initial_abi": {
+      "provider_binding_entry": "0xfffffff006d6ff68",
+      "provider_field": 2976,
+      "provider_cast_entry": "0xfffffff0075b85f0",
+      "provider_log_entry": "0xfffffff00667feb0",
+      "default_flags_evidence": "0xfffffff006d70140",
+      "geometry_evidence": "0xfffffff006d70a80",
+      "main_display_getter": "0xfffffff0066828bc",
+      "iboot_field": 3180,
+      "startup_event_field": 3108,
+      "main_display_field": 3182,
+      "width_field": 3048,
+      "height_field": 3052
+    },
+    "controller_startup_additional_private_aliases": 1,
+    "controller_startup_front_is_concrete_device_entry": true,
+    "framework_property_dispatch_policy": "Source handles N51 hardware properties and forwards remaining identifiers to the selected AppleDisplayPipe parent; no feature is enabled from a name alone",
+    "native_ioav_factory_executed": true,
+    "controller_boot_arguments_before_timing_domain_creation": true,
+    "controller_ioav_factory": "N51DisplayIOAV::create",
+    "controller_startup_original_phase_order_evidence": {
+      "defaults": "0xfffffff0081f4188",
+      "ioav": "0xfffffff0081f41a0",
+      "boot_arguments": "0xfffffff0081f41a8",
+      "domains": "0xfffffff0081f4200",
+      "timing_factory": "0xfffffff0081f420c"
+    },
+    "controller_ioav_null_factory_result_does_not_abort_startup": true,
+    "controller_panel_depth_before_ioav_creation": true,
+    "controller_start_hardware_slot": 246,
+    "controller_start_hardware_source_callback_table_verified": true,
+    "controller_irq_trace_cases": 8,
+    "controller_irq_trace_arguments_match_stock": true,
+    "controller_irq_counter_property_cases": 5,
+    "controller_irq_underflow_snapshot_words": 57,
+    "controller_irq_underflow_five_layer_payload_verified": true,
+    "controller_irq_fatal_dispatch_cases": 4,
+    "controller_irq_fault_report_dispatch_cases": 3,
+    "controller_irq_fault_snapshot_payload_verified": true,
+    "controller_irq_diagnostic_isolated_endpoints": [
+      "kdebug emission",
+      "OSNumber allocation and Registry insertion/reference endpoints",
+      "IOLog and panic",
+      "Workloop gate predicate and IRQ snapshot lookup; full page-table formatting not executed"
+    ],
+    "controller_irq_common_trace_entries": {
+      "frame_trace_entry": "0xfffffff006d7dcac",
+      "swap_trace_entry": "0xfffffff006d7dd40"
+    },
+    "controller_irq_additional_private_aliases": 2,
+    "controller_framebuffer_class_is_abstract": false,
+    "controller_stop_hardware_is_pure_virtual": false,
+    "controller_runtime_called_by_source_start_hardware_slot_246": true,
+    "object_initializer_called_by_source_start_hardware_slot_246": true,
+    "controller_shutdown_orchestration_cases": 7,
+    "controller_shutdown_native_h6_inactive_handshakes": 4,
+    "controller_shutdown_precedes_native_parent_surface_release": true,
+    "controller_shutdown_failed_resource_stage_retains_later_references": true,
+    "controller_shutdown_repeat_has_no_mmio_or_double_release": true,
+    "controller_startup_failure_cleanup_actions": 5,
+    "controller_shutdown_isolated_endpoints": [
+      "Full controller power sequence in one orchestration case",
+      "Domain/backend release",
+      "H4 IRQ/abort/detach and register-access propagation",
+      "IOKit PMstop, parent stop, block/IOAV stop and reference endpoints"
+    ],
+    "controller_native_parent_post_hardware_start_failure_cleanup_pending": false,
+    "controller_stop_hardware_slot": 247,
+    "controller_service_stop_slot": 87,
+    "controller_service_start_slot": 86,
+    "controller_nominal_frame_interval_slot": 276,
+    "controller_nominal_frame_interval_ns": 16666666,
+    "controller_nominal_frame_interval_vtable_matches_stock_and_ios13_mobile": true,
+    "controller_time_conversion_cases": 8,
+    "controller_time_conversion_slots": [
+      242,
+      243
+    ],
+    "controller_time_conversion_64_bit_arguments_and_outputs_match_ios13_mobile": true,
+    "controller_vblank_accounting_real_source_vtable_cases": 2,
+    "controller_vblank_first_nominal_and_later_elapsed_interval_verified": true,
+    "controller_time_conversion_fixture_timebase_ns_per_tick": [
+      3,
+      2
+    ],
+    "controller_service_start_native_parent_wrapper_executed": true,
+    "controller_service_start_parent_failure_cases": 3,
+    "controller_service_start_parent_failure_scope": [
+      "Before source hardware acquisition",
+      "Native core returns failure after source hardware startup",
+      "Actual native reporter-allocation failure branch"
+    ],
+    "controller_service_start_isolated_endpoints": [
+      "Native IOMFB core orchestration around source startHardware",
+      "IOMFBReporter allocation and native parent stop",
+      "Resource endpoints listed for controller startup and shutdown"
+    ],
+    "controller_service_start_native_evidence": {
+      "native_parent_start": "0xfffffff006d79aec",
+      "native_core_hardware_call": "0xfffffff0066806f8",
+      "native_client_update_lock_failure": "0xfffffff006680718",
+      "native_hdcp_lock_failure": "0xfffffff006680768",
+      "native_reporter_allocation": "0xfffffff006d79b18",
+      "native_nominal_interval": "0xfffffff006d71144",
+      "original_nominal_interval": "0xfffffff0081f54c4"
+    },
+    "controller_init_cases": 4,
+    "controller_init_slot": 21,
+    "controller_init_matches_original_defaults_and_ios13_common_prefix": true,
+    "controller_init_native_edr_body_executed": true,
+    "controller_init_edr_boot_argument": "iomfb_enable_edr_scaling",
+    "controller_init_h7_tail_not_written": true,
+    "controller_init_isolated_endpoints": [
+      "IOService::init(OSDictionary *)",
+      "PE_parse_boot_argn"
+    ],
+    "controller_initialization_evidence": {
+      "original_mobile_init": "0xfffffff0081f1e80",
+      "original_h4_init": "0xfffffff0081e0174",
+      "original_generic_edr_init": "0xfffffff0081d3c34",
+      "selected_mobile_init": "0xfffffff006d6e060",
+      "hardware_init_entry": "0xfffffff006d65430",
+      "native_init_entry": "0xfffffff00667fe0c",
+      "fields": {
+        "source_width_limit": 3672,
+        "source_height_limit": 3620,
+        "frame_info_write": 4052,
+        "frame_info_read": 4048
+      },
+      "source_width_limit": 2048,
+      "source_height_limit": 1536,
+      "edr_enable_field": 3424,
+      "edr_secondary_field": 3425,
+      "edr_scale_field": 3428,
+      "edr_state_field": 3436,
+      "edr_boot_argument": "iomfb_enable_edr_scaling",
+      "edr_native_init_reused": true,
+      "h7_hardware_or_tail_imported": false,
+      "brightness_correction_default": 65536,
+      "edr_already_present_in_original_ios12": true,
+      "panel_hdr_capability_added": false
+    },
+    "pixel_backlight_frame_policy_cases": 19,
+    "pixel_backlight_vblank_cases": 4,
+    "pixel_backlight_parameter_cases": 21,
+    "pixel_backlight_public_request_and_active_query_cases": 2,
+    "pixel_backlight_state_and_endpoint_order_match_original": true,
+    "pixel_backlight_evidence": {
+      "original_apply": "0xfffffff0081f3ee4",
+      "original_transition": "0xfffffff0081f3d30",
+      "original_update": "0xfffffff0081f3e60",
+      "original_vblank": "0xfffffff0081f2d3c",
+      "original_parameters": "0xfffffff0081f2774",
+      "apply_slot": 338,
+      "active_slot": 336,
+      "request_slot": 267,
+      "vblank_slot": 339,
+      "apply_evidence": "0xfffffff006d6de10",
+      "transition_evidence": "0xfffffff006d6dc78",
+      "update_evidence": "0xfffffff006d6dda8",
+      "vblank_evidence": "0xfffffff006d6ef58",
+      "power_transition_field": 3184,
+      "custom_params_bytes": 32,
+      "max_subtitle_regions": 0,
+      "dpb_kind": 1,
+      "entries": {
+        "pixel_control": "0xfffffff006d6ea6c",
+        "dpb_start": "0xfffffff006d82bf8",
+        "dpb_dim": "0xfffffff006d82f6c",
+        "dpb_turn_on": "0xfffffff006d82d70",
+        "dpb_turn_off": "0xfffffff006d82dc0",
+        "dpb_regions": "0xfffffff006d8a264"
+      },
+      "h7_hardware_or_tail_imported": false
+    },
+    "pixel_backlight_additional_private_aliases": 7,
+    "pixel_backlight_real_backend_and_controller_policy_joined_execution_pending": false,
+    "controller_color_api_cases": 47,
+    "controller_color_api_slots": [
+      234,
+      235,
+      236,
+      239,
+      240
+    ],
+    "controller_color_api_state_dispatch_and_publication_match_original": true,
+    "controller_color_api_isolated_endpoints": [
+      "Generic color control/flag/bypass methods",
+      "Native brightness value tracker",
+      "OSNumber/Registry/release",
+      "Command-gate dispatch"
+    ],
+    "controller_color_api_evidence": {
+      "original_control2": "0xfffffff0081f6f7c",
+      "original_control3": "0xfffffff0081f6fa0",
+      "original_brightness": "0xfffffff0081f6ea0",
+      "original_options": "0xfffffff0081f703c",
+      "original_bypass": "0xfffffff0081f71ac",
+      "selected_control2": "0xfffffff006d72c9c",
+      "selected_control3": "0xfffffff006d72cc0",
+      "selected_brightness": "0xfffffff006d72ba4",
+      "selected_options": "0xfffffff006d72d5c",
+      "selected_bypass": "0xfffffff006d72ebc",
+      "native_color_virtual_slots": [
+        33,
+        34,
+        36
+      ],
+      "native_brightness_interface": 112,
+      "native_brightness_tracker": "0xfffffff006d903f4",
+      "additional_private_aliases": 1,
+      "h7_controller_tail_imported": false
+    },
+    "controller_frame_timing_query_cases": 78,
+    "controller_frame_timing_query_slot": 255,
+    "controller_frame_timing_query_matches_stock_and_ios13": true,
+    "controller_frame_timing_native_idle_predicate_and_division_executed": true,
+    "controller_frame_timing_query_isolated_endpoints": [
+      "Idle-blocking client predicate",
+      "Kernel timebase conversion"
+    ],
+    "controller_frame_timing_evidence": {
+      "original_entry": "0xfffffff0081f5798",
+      "slot": 255,
+      "entry": "0xfffffff006d71404",
+      "parent_entry": "0xfffffff006689d04",
+      "output_bytes": 48,
+      "timing_words": 8,
+      "native_timing_evidence_field": 41412,
+      "source_timing_storage": "N51ControllerHardware::timing",
+      "pixel_clock_field": 3656,
+      "idle_detector_index": 1,
+      "idle_enabled_field": 3532,
+      "idle_blocked_entry": "0xfffffff006685c24",
+      "entries": {
+        "idle_detector_enabled": "0xfffffff006d795d0",
+        "fixed_divide": "0xfffffff006355e2c"
+      },
+      "h7_hardware_or_tail_imported": false,
+      "additional_private_aliases": 2
+    },
+    "pixel_backlight_policy_only_backend_endpoints_isolated": true,
+    "pixel_backlight_joined_native_backend_cases": 19,
+    "pixel_backlight_joined_native_irq_cases": 1,
+    "pixel_backlight_joined_lut_mmio_writes": 1198,
+    "pixel_backlight_joined_native_start_turn_on_off_dim_and_irq_executed": true,
+    "pixel_backlight_joined_native_mmio_state_and_messages_match_original": true,
+    "pixel_backlight_joined_isolated_endpoints": [
+      "Existing Block mapping and gate/IRQ resources",
+      "Public allocation/free/OSNumber/OSBoolean/Registry/IOLog",
+      "Gate dispatch and IRQ-source enable/disable",
+      "DPB hardware command completion during IOSleep",
+      "Framebuffer provider modulation control and backlight messaging",
+      "Dark-boot predicate"
+    ],
+    "pixel_backlight_joined_source_executions": 20,
+    "pixel_backlight_joined_original_executions": 20,
+    "pixel_backlight_policy_backend_test_h4_frame_submission_executed": false,
+    "pixel_backlight_h4_frame_submission_connection_test": "drivers/display/tests/test_pipeline_build.py",
+    "pixel_backlight_h4_frame_submission_connection_scope": "Current and mixed pending/current BGRA UI0/UI1/NV12 frames, followed by actual selected iOS 13 successful completion/current ownership transfer and current-only resubmission; source H4/Mobile policy, native DPB, source/stock MMU and FIFO executed; native trace/reporting, descriptor completion, public IOKit and existing DPB resources isolated",
+    "controller_ioav_factory_before_boot_arguments": true,
+    "controller_ioav_native_reference_factory": "0xfffffff00667c200",
+    "controller_pm_notifier_native_iokit_remove_and_empty_wait_executed": true,
+    "controller_pm_notifier_remove_consumes_chain_and_caller_references": true,
+    "controller_pm_notifier_root_reference_preserved": true,
+    "controller_pm_notifier_field_cleared_before_remove": true,
+    "controller_pm_notifier_native_client_extra_release_omitted": true,
+    "controller_pm_notifier_cleanup_isolated_endpoints": [
+      "Notification mutex",
+      "OSObject reference decrement"
+    ]
+  },
+  "pending": [
+    "Real kernel IOKit registration/scheduling, runtime-injected calibration, physical DSI/GPIO/PMU transactions and device scanout are not verified; no device testing was authorized for this task"
+  ],
+  "hardware_verified": false,
+  "power_restoration": {
+    "source": [
+      "Power.h",
+      "NativePower.h"
+    ],
+    "original_function": "0xfffffff0081f63b4",
+    "original_executions": 9252,
+    "native_parent_executions": 3072,
+    "native_view_cases": 9216,
+    "compiled_arm64_executions": 3078,
+    "native_fields": {
+      "ignore": 3193,
+      "changing": 3896,
+      "external": 3189,
+      "queued": 2776,
+      "mode": 3700,
+      "hard": 3076,
+      "soft": 3080,
+      "pending": 2768,
+      "controller": 3084,
+      "display": 3088,
+      "restoring": 4512
+    },
+    "controller_local_state_uses_native_h7_tail": false,
+    "private_address_imports_added": 0,
+    "concrete_hardware_callbacks_connected": false,
+    "scope": "Controller/panel sequencing, common native state and callback order; hardware operations isolated",
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "controller_domains_restoration": {
+    "source": [
+      "Domains.h",
+      "ControllerDomains.h",
+      "ControllerDomains.cpp"
+    ],
+    "original_function": "0xfffffff0081f48e4",
+    "original_executions": 4,
+    "compiled_arm64_executions": 25,
+    "existing_selected_provider_calls": [
+      "n51_display_clock_gate",
+      "n51_display_power_gate"
+    ],
+    "native_aliases_added": 0,
+    "gate_serialization_and_reentrant_callback_guard": true,
+    "partial_failure_reference_ownership_verified": true,
+    "non_arm_device_provider_rejected": true,
+    "source_sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "isolated_operations": [
+      "Native provider clock/power implementation",
+      "Public metaCast",
+      "Workloop gate answer"
+    ],
+    "concrete_h4_service_connected": false,
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "controller_timing_startup": {
+    "source": [
+      "ControllerHardware.h",
+      "ControllerHardware.cpp"
+    ],
+    "original_timing_selection": "0xfffffff0081f4ccc",
+    "scope": "Timing acquisition portion of startWithIBoot plus optional source color startup; does not replace complete superclass/panel startup",
+    "compiled_arm64_cases": 22,
+    "compiled_arm64_executions": 255,
+    "iboot_timings_preserved_without_rewrite": true,
+    "edt_fallback": "display-timing-info, exactly eight uint32 words",
+    "property_reference_held_during_copy": true,
+    "timing_bank_checked_before_domain_enable": true,
+    "domain_errors_prevent_backend_creation_and_mmio": true,
+    "runtime_power_preserves_backend_and_saved_state": true,
+    "partial_shutdown_retains_backend_until_domain_holds_released": true,
+    "new_private_provider_aliases": 0,
+    "isolated_operations": [
+      "Provider clock/power",
+      "Registry and OSData responses",
+      "Workloop gate",
+      "Public allocation/reference calls",
+      "Generic color initializer result and initial permission"
+    ],
+    "concrete_h4_service_connected": false,
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "controller_color_startup": {
+    "source": [
+      "ControllerHardware.h",
+      "ControllerHardware.cpp",
+      "A7Profile.cpp",
+      "ColorDriver.cpp"
+    ],
+    "factory": "N51A7Profile::createInitializedColor",
+    "compiled_arm64_cases": 4,
+    "native_initializer_slot": 46,
+    "native_register_access_slot": 15,
+    "native_register_access_executed": true,
+    "permission_grant_after_domain_power_and_revoke_before_domain_shutdown": true,
+    "color_released_before_borrowed_timing_backend": true,
+    "failed_domain_shutdown_preserves_both_backends": true,
+    "factory_failure_releases_color_without_discarding_timing": true,
+    "initialization_reentrance_blocks_creation_power_change_and_teardown": true,
+    "framebuffer_owner_is_borrowed_and_must_outlive_color": true,
+    "typed_framebuffer_argument_verified_from_native_caller_and_consumer": true,
+    "actual_native_initializer_cases": 2,
+    "actual_native_initializer_covers_enabled_and_disabled_color_block": true,
+    "actual_native_initializer_profile_register_bank": 1,
+    "actual_native_initializer_republishes_source_curves": true,
+    "actual_native_initializer_working_luts_per_backend": 6,
+    "new_private_provider_aliases": 0,
+    "isolated_operations": [
+      "Generic color initDriver result and initial permission in failure-injection cases only",
+      "Public allocator/reference operations",
+      "Provider clock/power",
+      "Workloop gate",
+      "Registry/property query and publication"
+    ],
+    "concrete_h4_service_connected": false,
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "native_backend_bindings": {
+    "source": [
+      "ControllerHardware.h",
+      "ControllerHardware.cpp"
+    ],
+    "generated_header": "NativeFramebufferBackends.h",
+    "source_reference_ownership": "Controller owns factory references; native parent fields borrow them",
+    "common_parent_fields": {
+      "provider": 2976,
+      "profile": 4488,
+      "timing": 3984,
+      "color": 3904
+    },
+    "provider_and_profile_identity_checked": true,
+    "foreign_backend_fields_not_overwritten": true,
+    "native_parent_color_register_access_executed": true,
+    "aliases_cleared_before_color_then_timing_release": true,
+    "reentrant_stop_during_color_release_rejected": true,
+    "mismatched_alias_cleanup_powers_down_and_retains_owned_resources": true,
+    "source_sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "new_private_provider_aliases": 0,
+    "concrete_h4_service_connected": false,
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "boot_framebuffer_restoration": {
+    "source": [
+      "BootFramebuffer.h",
+      "Frames.cpp"
+    ],
+    "original_startup_slice": [
+      "0xfffffff0081e06dc",
+      "0xfffffff0081e0b68"
+    ],
+    "original_cases": 256,
+    "original_executions": 256,
+    "ui0_priority_and_all_format_codes_verified": true,
+    "raw_base_register_preserved": true,
+    "mmio_writes": false,
+    "native_descriptor_bytes": 48,
+    "native_fields": {
+      "descriptor": 3120,
+      "frame_size": 3048,
+      "iboot": 3180,
+      "transition": 3190,
+      "surface": 2952
+    },
+    "native_initializer_slot": 253,
+    "native_fields_recovered_and_cross_checked_at_build_time": true,
+    "native_consumer_executed_with_compiled_inheritance_output": true,
+    "source_sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "new_private_provider_aliases": 0,
+    "isolated_operations": [
+      "Native dictionary/surface constructors",
+      "Native surface allocation helper",
+      "Workloop gate"
+    ],
+    "concrete_h4_service_connected": false,
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "h6_timing_restoration": {
+    "source": [
+      "H6.h",
+      "H6Driver.h",
+      "H6Driver.cpp"
+    ],
+    "original_class": "ADBE0H6Driver",
+    "native_base": "ADBE0Driver_Impl",
+    "native_base_provider": "com.apple.driver.AppleH7ADBE0",
+    "original_executions": 3328,
+    "compiled_arm64_executions": 800,
+    "compiled_lifecycle_executions": 2,
+    "compiled_vtable_slots_checked": 67,
+    "native_inherited_slots": 40,
+    "selected_native_base_aliases": 38,
+    "native_base_bytes": 96,
+    "source_instance_bytes": 144,
+    "saved_state_offset": 96,
+    "h7_hardware_reused": false,
+    "profile_connected": true,
+    "initialized_profile_factory": "N51A7Profile::createInitializedTiming",
+    "native_generic_initialization_executed": true,
+    "native_initialization_arguments": [
+      "provider",
+      "SoC profile"
+    ],
+    "a7_timing_register_bank": 1,
+    "a7_supported_blocks": [
+      6,
+      8,
+      11,
+      13
+    ],
+    "timing_value_bytes": 32,
+    "timing_value_return": "ARM64 X8 indirect result pointer",
+    "compiled_timing_value_cases": 128,
+    "register_access_setter_slot": 15,
+    "compiled_register_access_toggles": 2,
+    "initialization_iokit_runtime_verified": false,
+    "isolated_operations": [
+      "Timing enable callback",
+      "Kernel log",
+      "OSBitOrAtomic",
+      "OSObject C2/D2"
+    ],
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "h6_color_hardware_restoration": {
+    "source": [
+      "ColorH6.h"
+    ],
+    "original_class": "IOMFBColorManagerDriverH6",
+    "original_executions": 71106,
+    "freestanding_arm64_compilation": true,
+    "coverage": {
+      "fixed_point_cases": 69685,
+      "bank_selection_cases": 160,
+      "gamma_upload_cases": 100,
+      "matrix_and_curve_cases": 296,
+      "original_static_initialization": 1,
+      "gated_hardware_cases": 216,
+      "register_layout_cases": 648
+    },
+    "native_color_manager_connected": true,
+    "profile_connected": true,
+    "native_base": "IOMFBColorManagerDriver_Impl",
+    "native_base_bytes": 1120,
+    "original_base_bytes": 1112,
+    "original_hardware_functions": {
+      "0xfffffff0081df57c": "Gamma LUT lookup, output scaling and per-channel upload",
+      "0xfffffff0081df41c": "Gamma bank selection and acknowledgement polling",
+      "0xfffffff00820428c": "Signed fixed-point conversion, rounding and saturation",
+      "0xfffffff0081df7fc": "Gamma channel register layouts with partial descriptor writes",
+      "0xfffffff0081df8fc": "Gamut matrix register layouts",
+      "0xfffffff0081df9d0": "Owner-gated bypass detection and matrix readback"
+    },
+    "isolated_operations": [
+      "OSMetaClass constructor",
+      "Kernel log",
+      "Owner availability",
+      "Gamma table acquisition",
+      "Writable LUT clone and destructor",
+      "LUT allocation",
+      "Selected-location callback"
+    ],
+    "source_only_bounds": [
+      "Finite bank-selection timeout",
+      "Register-span overflow rejection",
+      "LUT pointer and length checks"
+    ],
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "h6_color_native_adapter": {
+    "source": [
+      "ColorDriver.h",
+      "ColorDriver.cpp"
+    ],
+    "abi_generator": "tools/project/analysis/color_abi.py",
+    "native_class": "IOMFBColorManagerDriver_Impl",
+    "native_instance_bytes": 1120,
+    "source_instance_bytes": 1168,
+    "source_owner_offset": 1120,
+    "source_error_offset": 1128,
+    "secondary_gamut_offset": 104,
+    "secondary_gamut_entries": 4,
+    "secondary_gamut_uses_cpp_interface_inheritance": true,
+    "secondary_vtable_and_adjustment_thunks_generated_by_compiler": true,
+    "ordinary_new_preserves_null_checks_with_fcheck_new": true,
+    "timing_owner_block_query_slot": 52,
+    "compiled_main_vtable_slots_checked": 80,
+    "capability_slots_44_45": [
+      1,
+      1
+    ],
+    "original_capability_slots_42_43": [
+      1,
+      1
+    ],
+    "gain_capability_slot_54": 1,
+    "original_gain_capability_slot_52": 1,
+    "capability_comparison_test": "drivers/display/tests/test_mobile_backlight.py",
+    "native_initializer_with_corrected_capabilities_executed": true,
+    "corrected_capabilities_initializer_test": "drivers/display/tests/test_mobile_backlight.py",
+    "corrected_capabilities_initializer_cases": 1,
+    "corrected_capabilities_initializer_final_encoding": [
+      6,
+      0,
+      0
+    ],
+    "corrected_capabilities_initializer_a7_gamma_feature": false,
+    "corrected_capabilities_initializer_scope": "Compiled A7 color factory, source H6 constructor/callbacks, complete selected generic initializer, native Gamma construction and default matrix composition; absent calibration properties; mapping, allocation, OSNumber creation and IORegistry insertion isolated",
+    "native_inherited_slots": 41,
+    "generated_selected_provider_aliases": 49,
+    "compiled_arm64_executions": 110,
+    "native_register_access_cases": 4,
+    "native_register_access_exact_state_footprint_verified": true,
+    "powered_off_access_denied_before_owner_query_or_mmio": true,
+    "powered_off_access_preserves_outputs_and_error_latch": true,
+    "typed_initializer_rejects_null_duplicate_and_reentrant_calls": true,
+    "native_initializer_failure_latches_and_prevents_reinitialization": true,
+    "secondary_gamut_cases": 68,
+    "native_gamma_objects": 4,
+    "reset_register_writes": 1935,
+    "allocation_failure_cases": 2,
+    "curve_preparation_before_native_init": true,
+    "error_latch_verified": true,
+    "profile_connected": true,
+    "h7_hardware_reused": false,
+    "isolated_operations": [
+      "OSObject C2/D2",
+      "Generic initDriver",
+      "OS property publication",
+      "Kernel log",
+      "Operator new and IOMalloc",
+      "Bank acknowledgement and sleep"
+    ],
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "a7_profile_restoration": {
+    "source": [
+      "A7Profile.h",
+      "A7Profile.cpp"
+    ],
+    "abi_generator": "tools/project/analysis/profile_abi.py",
+    "interface_slots": 31,
+    "native_profile_bytes": 36568,
+    "native_override_counter": 36560,
+    "framebuffer_profile_field": 4488,
+    "framebuffer_initializer_slot": 303,
+    "source_factory_slots": [
+      8,
+      13
+    ],
+    "reused_native_factories": {
+      "7": "AAPDriverPreH8",
+      "9": "Plain borrowed FIFO wrapper",
+      "11": "DitherDriverH6",
+      "12": "DPBDriverV1"
+    },
+    "generated_selected_provider_aliases": 4,
+    "added_ios13_null_factory_slot": 20,
+    "a7_routing_slots": [
+      21,
+      22
+    ],
+    "routing_and_feature_cases": 539,
+    "compiled_source_executions": 1078,
+    "original_executions": 797,
+    "source_backend_object_oom_checked": true,
+    "native_timing_initialization_failure_releases_once": true,
+    "native_getter_reads_source_profile": true,
+    "isolated_operations": [
+      "OSObject allocation and C2",
+      "C++ allocation",
+      "OSMetaClass instance counter"
+    ],
+    "concrete_h4_service_connected": false,
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "current_frame_restoration": {
+    "source": [
+      "CurrentFrame.h",
+      "Frames.cpp",
+      "FrameTransaction.h"
+    ],
+    "native_transfer": "0xfffffff0066861ec",
+    "native_cases": 64,
+    "native_executions": 64,
+    "original_composition_cases": 384,
+    "original_composition_executions": 768,
+    "pending_current_selection_verified": true,
+    "pending_restoration_filter_invalidation_verified": true,
+    "native_request_changed_mask_preserved": true,
+    "generated_header": "NativeCurrentFrameABI.h",
+    "minimum_accessed_bytes": 3180,
+    "common_parent_fields_only": true,
+    "source_offsets_cross_checked_with_swap_producer": true,
+    "private_address_aliases_added": 0,
+    "ordinary_and_special_compiled_arm64_paths": true,
+    "compiled_dma_fixture": "Null current surfaces; live mapping reuse and video filter regeneration checked by sanitized transaction tests",
+    "cancelled_restore_keeps_hardware_filter_cache_invalid": true,
+    "concrete_h4_service_connected": false,
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "special_mode_restoration": {
+    "source": [
+      "FrameTransaction.h",
+      "Frames.cpp"
+    ],
+    "native_active_executions": 12,
+    "native_inactive_executions": 108,
+    "native_function": "0xfffffff0081e3f5c",
+    "first_packet": "Full register packet, immediate frame and false FIFO flag",
+    "continuation": "One control write, next 16-bit frame number and original caller flag",
+    "retry_phase": "Primed; non-cancellable and cannot complete before continuation submission",
+    "mapping_ownership": "Held after the first hardware write until final completion or hardware halt",
+    "active_controller_only": false,
+    "frame_transaction_sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "compiled_arm64_fifo_path_verified": true,
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "power_packet_restoration": {
+    "source": [
+      "PowerPacket.h",
+      "Registers.h",
+      "FrameTransaction.h",
+      "Frames.h",
+      "Frames.cpp",
+      "H4DisplayPipe.cpp"
+    ],
+    "original_program": "0xfffffff0081e3f5c",
+    "original_inactive_helper": "0xfffffff0081e98b8",
+    "original_disable_fetch_helper": "0xfffffff0081e7300",
+    "test": "drivers/display/tests/test_pipeline_build.py",
+    "compiled_original_comparison_cases": 6,
+    "ordinary_transaction_states": [
+      "Idle",
+      "Preparing",
+      "Primed",
+      "Submitted"
+    ],
+    "pending_size_uses_selected_ios13_swap_abi": true,
+    "shared_fifo_history_and_frame_counter": true,
+    "native_request_and_current_dma_holds_preserved": true,
+    "power_packets_do_not_publish_ordinary_completion": true,
+    "superseded_ordinary_continuation_requires_full_reprogram": true,
+    "special_power_continuation_retry_preserves_first_packet": true,
+    "consecutive_power_and_active_resume_mmio_match_original": true,
+    "fixture": "Null surfaces with an actual prepared current IOMemoryDescriptor mapping; kernel/IOKit endpoints isolated",
+    "private_provider_aliases_added": 0,
+    "concrete_service_connected": false,
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "native_user_client_reuse": {
+    "provider": "local/gpu/ios13/17H35__iPad5,1/kernelcache.release.iPad5,1_2",
+    "source_parent_chain": [
+      "N51MobileDisplayPipe",
+      "N51H4DisplayPipe",
+      "AppleDisplayPipe",
+      "IOMobileFramebuffer",
+      "IOService"
+    ],
+    "facade_metaclass_binding": "N51NativeDisplayPipe aliases the selected AppleDisplayPipe metaclass",
+    "new_user_client_slot": 141,
+    "new_user_client_entry": "0xfffffff006681088",
+    "allocated_class": "IOMobileFramebufferUserClient",
+    "allocated_metaclass": "0xfffffff00783bfa8",
+    "start_entry": "0xfffffff00667ca64",
+    "owner_cast_class": "IOMobileFramebuffer",
+    "owner_cast_metaclass": "0xfffffff00783d450",
+    "stop_entry": "0xfffffff00667caec",
+    "external_method_entry": "0xfffffff00667d4f0",
+    "external_method_dispatch_table": "0xfffffff006f26e28",
+    "external_method_selector_count": 82,
+    "scope": "Static inspection of native allocation, start owner cast, stop and externalMethod dispatcher; no replacement UserClient required by the start owner type",
+    "full_external_method_call_graph_verified": false,
+    "iokit_runtime_verified": false,
+    "gui_verified": false
+  },
+  "source_framebuffer_registration": {
+    "source": "AppleH4DisplayPipe/Info.plist",
+    "build_manifest": "drivers/Build.json",
+    "collection": "display",
+    "default_collection_enabled": false,
+    "bundle_identifier": "org.n51.driver.AppleH4DisplayPipe",
+    "class": "N51MobileDisplayPipe",
+    "personality": {
+      "CFBundleIdentifier": "org.n51.driver.AppleH4DisplayPipe",
+      "IOClass": "N51MobileDisplayPipe",
+      "IOProviderClass": "AppleARMIODevice",
+      "IONameMatch": "adbe0,s5l8960x",
+      "BacklightMatching": {
+        "IOPropertyMatch": {
+          "backlight-control": true
+        }
+      }
+    },
+    "personality_evidence": {
+      "image": "local/gpu/ios12/kernelcache.release.iphone6.decompressed",
+      "bundle": "com.apple.driver.AppleH6ADBE0",
+      "personality": "AppleADBE0-8960X",
+      "device_tree": "local/gpu/ios12/DeviceTree.n51ap.json"
+    },
+    "direct_libraries": {
+      "com.apple.kpi.iokit": "8.0",
+      "com.apple.kpi.libkern": "8.0",
+      "com.apple.kpi.mach": "8.0",
+      "com.apple.kpi.bsd": "8.0",
+      "com.apple.kpi.unsupported": "8.0",
+      "com.apple.driver.AppleARMPlatform": "1.0.0",
+      "com.apple.iokit.IOMobileGraphicsFamily": "1.0",
+      "com.apple.driver.AppleH7ADBE0": "1.0.0",
+      "com.apple.driver.AppleM2ScalerCSCDriver": "1.0.0"
+    },
+    "async_scheduler_provider": "com.apple.driver.AppleM2ScalerCSCDriver",
+    "kext": "local/display/build/controller-collection/AppleH4DisplayPipe.kext",
+    "kext_bytes": 340608,
+    "compiler_vtable_slots": 367,
+    "standard_compiler_structors_vtables_and_kmod": true,
+    "collection_image": "local/display/build/controller-collection/kernelcache.n51-display",
+    "collection_bytes": 16498688,
+    "collection_kext_count": 43,
+    "collection_verification": "local/display/build/controller-collection/kernelcache.n51-display.verification.json",
+    "offline_structure_status": "passed",
+    "offline_structure_scope": "offline structure and listed invariants; runtime/private ABI/crypto POST are not certified",
+    "embedded_personalities_and_dependencies_match_source": true,
+    "full_service_lifecycle_verified": false,
+    "hardware_verified": false,
+    "gui_verified": false
+  },
+  "swap_validation_restoration": {
+    "source": "AppleH4DisplayPipe/SwapValidation.cpp",
+    "abi_generator": "tools/project/analysis/swap_validation_abi.py",
+    "test": "drivers/display/tests/test_mobile_backlight.py",
+    "original_entry": "0xfffffff0081e69c8",
+    "original_helpers": {
+      "regions": "0xfffffff0081e68a4",
+      "layer_scaling": "0xfffffff0081e65cc",
+      "transforms": "0xfffffff0081e7b50"
+    },
+    "slot": 250,
+    "parent_entry": "0xfffffff006d7eac4",
+    "surface_parameters_slot": 251,
+    "entries": {
+      "swap_layer_active": "0xfffffff006d7ea20",
+      "surface_is_rgb": "0xfffffff006d78300",
+      "surface_layer_format": "0xfffffff006d7e1cc"
+    },
+    "source_rules": [
+      "RGB active-region intersection",
+      "H4 UI no-downscale",
+      "Video minimum source 32x16",
+      "H4 bandwidth",
+      "UI Y-flip/video identity transforms"
+    ],
+    "h7_active_layer_limit_imported": false,
+    "h7_hardware_or_tail_imported": false,
+    "h4_swap_validation_cases": 74,
+    "h4_swap_validation_slot": 250,
+    "h4_swap_validation_regions_outputs_and_order_match_stock": true,
+    "h4_swap_validation_empty_request_executed_native_parents": true,
+    "h4_swap_validation_native_common_helpers_executed": true,
+    "regions_normalized_in_native_request": true,
+    "earlier_region_mutations_preserved_on_later_failure": true,
+    "additional_private_aliases": 3,
+    "full_nonempty_parent_and_h4_bandwidth_joined_execution_verified": true,
+    "iokit_runtime_verified": false,
+    "hardware_verified": false,
+    "production_joint_verification": "local/display/tests/production-swap-validation.json",
+    "original_differential_scenario_isolated_endpoints": [
+      "Generic parent surface validation in nonempty cases",
+      "H4 bandwidth method",
+      "IOKit getName and diagnostic logging"
+    ],
+    "production_joint_verification_scope": "Unmodified production source vtable, source and native generic verifySwap, source bandwidth and plane metadata; explicit IOSurface inputs; before scheduling/DMA"
+  },
+  "controller_capabilities": {
+    "source": [
+      "AppleH4DisplayPipe/Capabilities.cpp",
+      "AppleH4DisplayPipe/ControllerCapabilities.cpp",
+      "AppleH4DisplayPipe/ControllerObjects.cpp"
+    ],
+    "abi_generator": "tools/project/analysis/controller_objects_abi.py",
+    "test": "drivers/display/tests/test_mobile_backlight.py",
+    "original_yflip_publication": "0xfffffff0081e7af0",
+    "original_subtitle_capacity_publication": "0xfffffff0081f2f68",
+    "original_block_query": "0xfffffff0081f8f80",
+    "display_capability_slot": 353,
+    "block_query_slot": 364,
+    "parameter_buffer_common_field": 3968,
+    "published_properties": {
+      "IOMFBSupportsYFlip": true,
+      "MaxSubtitleRegions": 0,
+      "ALSSSupported": false,
+      "SPLCSupported": false
+    },
+    "block_query_objects_borrowed": true,
+    "native_common_start_hardware_fully_executed": true,
+    "controller_block_query_cases": 63,
+    "controller_block_query_slot": 364,
+    "controller_block_query_matches_stock_without_ownership_change": true,
+    "controller_capability_publication_cases": 9,
+    "controller_capability_publications_match_stock": true,
+    "controller_block_startup_capability_publication_cases": 12,
+    "controller_native_startup_capability_virtual_dispatch_executed": true,
+    "controller_native_startup_capability_dispatch_entry": "0xfffffff006d78f80",
+    "controller_capability_isolated_endpoints": [
+      "OSBoolean/OSNumber allocation",
+      "IORegistry insertion",
+      "OSObject release",
+      "Color capability getter in block-query cases"
+    ],
+    "additional_private_aliases": 0,
+    "h7_hardware_or_tail_imported": false,
+    "iokit_runtime_verified": false,
+    "hardware_verified": false,
+    "native_common_start_hardware_scope": "Default A7 profile state; actual common startHardware/stop/free, with public IOKit resources, function-parent registration, object base lifecycle, reporter factory and H4 acquisition/halt isolated"
+  },
+  "native_framework_lifecycle": {
+    "test": "drivers/display/tests/test_mobile_backlight.py",
+    "source_entry_points": [
+      "N51MobileDisplayPipe::init",
+      "N51MobileDisplayPipe::start",
+      "N51MobileDisplayPipe::stop",
+      "N51MobileDisplayPipe::free"
+    ],
+    "native_entry_points": {
+      "iomfb_start": "0xfffffff00667ffc8",
+      "iomfb_stop": "0xfffffff006680c8c",
+      "displaypipe_start": "0xfffffff006d79aec",
+      "displaypipe_stop": "0xfffffff006d79b60",
+      "async_platform_lookup_callback": "0xfffffff00668a3b0",
+      "displaypipe_start_hardware": "0xfffffff006d78880",
+      "displaypipe_free": "0xfffffff006d79988",
+      "caching_filter_destructor": "0xfffffff006d799e8"
+    },
+    "controller_native_core_lifecycle_cases": 1,
+    "controller_native_core_lifecycle_executions": 5,
+    "controller_native_iomfb_start_stop_and_displaypipe_wrappers_executed": true,
+    "controller_native_core_profile_before_hardware_verified": true,
+    "controller_native_core_resource_fields_cleared_after_source_prestop": true,
+    "controller_native_core_isolated_endpoints": [
+      "Public IOKit allocation/reference/Registry/workloop resources",
+      "H4 wrapper to compiled A7 profile installation",
+      "H4 acquisition and filter reset",
+      "H4/domain halt endpoints",
+      "Asynchronous scheduling and absent CLPC function",
+      "Reporter factory",
+      "ARM function-parent registration and OSObject base construction/destruction"
+    ],
+    "hardware_start_entry_isolated": true,
+    "source_prestop_callback_executed": true,
+    "source_domain_and_h4_halt_endpoints_isolated": true,
+    "generic_displaypipe_start_hardware_not_executed": false,
+    "cleared_parent_fields": {
+      "surface_root": 2928,
+      "command_gate": 2936,
+      "workloop": 2944,
+      "power_interrupt": 2968,
+      "swap_expiration_timer": 2984,
+      "client_update_lock": 3296,
+      "hdcp_lock": 3408,
+      "reporter": 37392
+    },
+    "profile_before_hardware_and_registration_after_hardware_verified": true,
+    "successful_start_then_stop_cases": 1,
+    "full_hardware_service_lifecycle_verified": false,
+    "iokit_runtime_verified": false,
+    "hardware_verified": false,
+    "controller_native_generic_start_hardware_and_free_executed": true,
+    "controller_native_generic_caching_resources_persist_until_free": true,
+    "controller_native_generic_caching_resources_released_by_free": true,
+    "controller_native_generic_start_hardware_parent_footprint_verified": true,
+    "controller_native_generic_start_hardware_parent_writes": 50,
+    "hardware_start_entry_replaced_with_native_generic_parent": true,
+    "source_hardware_start_body_executed": false,
+    "generic_software_resource_fields_cleared_by_free": {
+      "caching_input_filter": 3504,
+      "idle_timer": 37376
+    },
+    "scope": "Default A7 profile state; actual common startHardware/stop/free, with public IOKit resources, function-parent registration, object base lifecycle, reporter factory and H4 acquisition/halt isolated",
+    "joined_source_h4_stop_test": "drivers/display/tests/test_pipeline_build.py",
+    "joined_source_h4_and_native_parent_stop_executed": true,
+    "joined_stop_current_surface_release_is_native": true,
+    "joined_stop_full_native_startup_executed": false,
+    "joined_stop_source_capture_and_native_boot_allocation_executed": true,
+    "joined_stop_boot_backing_descriptor_supplied_as_input": true
+  },
+  "h4_video_component_query": {
+    "source": "AppleH4DisplayPipe/Capabilities.cpp",
+    "test": "drivers/display/tests/test_mobile_backlight.py",
+    "original_entry": "0xfffffff0081e3408",
+    "original_slot": 321,
+    "ios13_slot": 281,
+    "components": 4,
+    "component_bits": 16,
+    "default_component_value": 255,
+    "h4_video_component_query_cases": 21,
+    "h4_video_component_query_slot": 281,
+    "h4_video_component_query_matches_stock": true,
+    "h4_video_component_native_selector_cases": 5,
+    "h4_video_component_native_selector_entry": "0xfffffff006689c1c",
+    "h4_video_component_native_selector_and_source_vtable_executed": true,
+    "additional_private_aliases": 0,
+    "h7_hardware_or_tail_imported": false,
+    "hardware_verified": false
+  },
+  "ioav_lifetime_adapter": {
+    "source": [
+      "AppleH4DisplayPipe/IOAV.h",
+      "AppleH4DisplayPipe/IOAV.cpp"
+    ],
+    "abi_generator": "tools/project/analysis/ioav_abi.py",
+    "abi_provider": "iPad5,1 iOS 13.7 17H35 arm64",
+    "native_class": "IOAVHandlerInternalDisplay",
+    "native_prefix_bytes": 80,
+    "source_instance_bytes": 104,
+    "virtual_slots": 22,
+    "native_base_initializer": "0xfffffff00668a828",
+    "native_free": "0xfffffff00668aa54",
+    "native_notification_callback": "0xfffffff00668a9bc",
+    "native_prefix_fields": {
+      "active": 16,
+      "provider": 24,
+      "mode": 56,
+      "gate": 40,
+      "loop": 48,
+      "serializer": 32,
+      "callback": 64,
+      "context": 72
+    },
+    "ownership_evidence": {
+      "provider": "Native initializer stores borrowed provider; native free releases it",
+      "matching_notifications": "Native initializer discards both returned notifiers; callback target is borrowed",
+      "notifier_remove": "kernel/iokit/Kernel/IOService.cpp:6015; remove waits for handlers and consumes caller reference",
+      "event_source_owner": "IOEventSource owner is borrowed; attached gate belongs to workloop",
+      "queued_arguments": "Native notification retains interface but borrows handler; IOAsynchronousScheduler retains itself, not arguments"
+    },
+    "source_ownership": "Retain provider and queued handler/interface; remove notifiers and close under gate at stop; skip late matches; release each task hold after dispatch",
+    "native_reuse": "Interface match/termination, preferred color/timing selection, configuration and cleanup; existing IOAsynchronousScheduler factory/default-action start",
+    "test": "drivers/display/tests/test_pipeline_build.py",
+    "verification": "local/display/tests/native-pipeline/verification.json",
+    "source_adapter_native_shutdown_and_free_executed": true,
+    "provider_and_notifier_references_balanced": true,
+    "notifier_removal_precedes_native_free": true,
+    "fixture": "Mode mismatch, first-match/termination/re-match and first-match queued across stop; source dispatcher and native interface handling execute; scheduler and public IOKit/concrete interface methods isolated",
+    "mobile_orchestration_test_boundary": "Source factory redirects to native reference; source stop is isolated; source adapter executes in pipeline test",
+    "iokit_runtime_verified": false,
+    "hardware_verified": false,
+    "native_scheduler_factory": "0xfffffff00637e364",
+    "scheduler_class": "IOAsynchronousScheduler",
+    "interface_mode_slot": 172,
+    "source_uses_existing_scheduler_bindings": true,
+    "native_notification_callback_reused": false,
+    "offline_native_match_terminate_and_late_task_executed": true,
+    "queued_task_holds_handler_and_interface": true,
+    "stop_prevents_late_match_reconnect": true,
+    "native_free_waits_for_last_queued_task_reference": true,
+    "real_iokit_and_scheduler_threads_verified": false
+  },
+  "controller_pm_notifier_ownership": {
+    "source": "AppleH4DisplayPipe/ControllerStartup.cpp",
+    "abi_generator": "tools/project/analysis/controller_startup_abi.py",
+    "abi_provider": "iPad5,1 iOS 13.7 17H35 arm64",
+    "source_member_cleared_before_remove": true,
+    "source_calls_remove_without_extra_release": true,
+    "native_root_notifier_vptr": "0xfffffff0070b2020",
+    "native_remove": "0xfffffff00760644c",
+    "native_remove_owns_chain_and_caller_release": true,
+    "native_h7_cleanup_extra_release_is_reference_only": true,
+    "source_added_private_provider_aliases": 0,
+    "offline_native_remove_empty_wait_free_and_deleting_destructor_executed": true,
+    "root_extra_reference_preserved_in_mobile_fixture": true,
+    "joined_source_registration_and_controller_shutdown": true,
+    "isolated_endpoints": [
+      "RootDomain registration",
+      "IOService PMinit/join/register",
+      "Notification mutex",
+      "OSObject reference decrement",
+      "OSMetaClass instance accounting",
+      "Zone free"
+    ],
+    "concurrent_kernel_callbacks_verified": false,
+    "hardware_verified": false
+  },
+  "native_framebuffer_stop_connection": {
+    "source_entry": "N51MobileDisplayPipe::stop",
+    "abi_generator": "tools/project/analysis/framebuffer_abi.py",
+    "native_contract": {
+      "pipe_stop": "0xfffffff006d79b60",
+      "framebuffer_stop": "0xfffffff006680c8c",
+      "reporter_field": 37392,
+      "boot_surface_field": 2952,
+      "current_surface_field": 2112,
+      "current_descriptor_field": 2512,
+      "workloop_field": 2944,
+      "command_gate_field": 2936,
+      "retained_provider_field": 2920,
+      "boot_surface_descriptor_field": 56,
+      "hardware_stop_slot": 247,
+      "current_released_before_hardware_stop": true,
+      "current_cleanup_requires_boot_surface_descriptor": true,
+      "source_requires_physical_halt_before_native_stop": true,
+      "private_aliases_added": 0
+    },
+    "test": "drivers/display/tests/test_pipeline_build.py",
+    "verification": "local/display/tests/native-pipeline/verification.json",
+    "source_physical_halt_and_dma_release_before_native_stop": true,
+    "current_reference_preserved_until_native_stop": true,
+    "current_release_by_native_stop_not_fixture": true,
+    "source_stop_hardware_reentry_after_current_release": true,
+    "native_boot_descriptor_completion_and_reference_release": true,
+    "native_gate_workloop_and_control_service_reference_release": true,
+    "late_ioav_task_finishes_after_parent_stop": true,
+    "mmio_after_power_off": false,
+    "runtime_headers_and_symbol_bindings_unchanged": true,
+    "fixture": "Source domains/H6 and DPB/AAP/Dither factories/native init, restored dark-enhancer policy and native AAP configure/enable before H4 frames; source IOAV dispatch with native match/termination/re-match and a match queued across stop; source PM registration and native interest notifier remove/empty wait/free/destructor; source iBoot capture through native slot 253, native allocation sizing, reserved-region lookup/allocation; one in-flight video frame and two queued requests; production service stop, physical halt/cancellation/DMA teardown, both native superclass stops, native current/boot cleanup, source stopHardware reentry and native gate/loop teardown; source asynchronous panel search/publish, actual native ARM function forwarding, source controller power-down and persistent completion through the reentrant framebuffer gate executed; compiled Pinot class-2 platform receiver and off sequence executed; DSI nub/reset/LDO/lock/sleep endpoints and full service startup remain isolated; public IOSurface factory, synthetic reserved region and range-allocator endpoint, platform model/page-size inputs, later backing-descriptor materialization/preparation, parent control-service holds, public IOKit factories/maps/references and IOService stop, notification mutex, metaclass instance accounting and zone free, generic scheduler, concrete IOAV interface methods, idle/property endpoints, array allocation/free, native provider clock/power, trace/reporting, native descriptor endpoint and hardware acknowledgments isolated",
+    "hardware_verified": false,
+    "iokit_runtime_verified": false,
+    "native_framebuffer_start_executed": false,
+    "native_boot_surface_initialization_and_region_allocation_executed": true,
+    "iosurface_root_surface_factory_isolated": true,
+    "backing_descriptor_materialization_isolated": true
+  },
+  "native_boot_region_connection": {
+    "abi_generator": "tools/project/analysis/boot_framebuffer_abi.py",
+    "test": "drivers/display/tests/test_pipeline_build.py",
+    "native_contract": {
+      "root_field": 2928,
+      "cache_field": 3248,
+      "surface_create": "0xfffffff006229d38",
+      "region_lookup": "0xfffffff006229fc0",
+      "region_label": "PurpleGfxMem",
+      "region_lookup_base_class": "IOSurfaceMemoryRegion",
+      "surface_region_field": 48,
+      "surface_descriptor_field": 56,
+      "surface_allocation_size_field": 172,
+      "surface_allocation_offset_field": 168,
+      "region_allocate_slot": 16,
+      "region_length_slot": 22,
+      "region_allocate": "0xfffffff006228274",
+      "root_lock_field": 256,
+      "root_dictionary_field": 264,
+      "root_pending_count_field": 312,
+      "root_ready_count_field": 316,
+      "region_lock_field": 24,
+      "region_allocator_field": 48,
+      "region_length_field": 72,
+      "backing_descriptor_initialized_by_slot_253": false
+    },
+    "source_capture_native_consumer_size_policy_and_region_allocation_executed": true,
+    "source_capture_format_plane_count_bpp_stride_and_dimensions_consumed": true,
+    "fixture_dimensions": [
+      640,
+      1136
+    ],
+    "fixture_format": "BGRA",
+    "fixture_stride_bytes": 2560,
+    "fixture_vm_page_shift": 12,
+    "fixture_region_capacity_bytes": 4194304,
+    "native_allocation_bytes": 2908160,
+    "boot_surface_metadata_published_by_native_code": true,
+    "backing_descriptor_initially_null": true,
+    "later_backing_descriptor_materialization_and_prepare_isolated": true,
+    "public_iosurface_object_factory_and_range_allocator_isolated": true,
+    "platform_model_endpoint": "N51 target-type from original device tree",
+    "device_tree": "local/gpu/ios12/DeviceTree.n51ap.json",
+    "original_vram_node_present": true,
+    "actual_vram_physical_range_available_offline": false,
+    "source_treats_captured_base_as_raw_register_value": true,
+    "runtime_headers_and_symbol_bindings_unchanged": true,
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "video_dither_restoration": {
+    "source": [
+      "AppleH4DisplayPipe/VideoDither.h",
+      "AppleH4DisplayPipe/Surface.cpp",
+      "AppleH4DisplayPipe/Frames.cpp",
+      "AppleH4DisplayPipe/H4DisplayPipe.cpp"
+    ],
+    "original_author": "Apple Inc.",
+    "original_control_slot": 306,
+    "native_control_slot": 266,
+    "original_cstring_property_slot": 85,
+    "selected_symbol_property_slot": 85,
+    "property_lookup_returns_borrowed_value": true,
+    "enabled_by_default": false,
+    "thresholds_per_channel": 6,
+    "threshold_bits_per_channel": 8,
+    "default_packed_thresholds": [
+      0,
+      0,
+      0,
+      16777215,
+      16777215,
+      16777215
+    ],
+    "threshold_registers": [
+      "0x30dc",
+      "0x30e0",
+      "0x30e4",
+      "0x30e8",
+      "0x30ec",
+      "0x30f0"
+    ],
+    "direct_mmio_not_parameter_fifo": true,
+    "separate_from_h6_output_dither": true,
+    "original_arm64_differential_executions": 6,
+    "tests": [
+      "drivers/display/tests/test_original_h4_video.py",
+      "drivers/display/tests/test_pipeline_build.py"
+    ],
+    "connection": {
+      "property_cases": 6,
+      "source_slot": 266,
+      "native_surface_property_lookup_executed": true,
+      "native_userclient_scalar_wrapper_executed": true,
+      "final_nv12_frame_refreshes_thresholds": true,
+      "off_domain_control_returns_no_power_without_mmio": true,
+      "isolated": [
+        "Public OSSymbol creation and reference endpoints",
+        "OSDictionary/OSArray/OSNumber queries and metacast",
+        "Recursive locks"
+      ]
+    },
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "underrun_color_control": {
+    "source": [
+      "AppleH4DisplayPipe/Startup.cpp",
+      "AppleH4DisplayPipe/Registers.h"
+    ],
+    "original_author": "Apple Inc.",
+    "original_slot": 320,
+    "native_slot": 280,
+    "original_entry": "0xfffffff0081e70cc",
+    "original_pack_entry": "0xfffffff0081e1b7c",
+    "native_parent_returns_unsupported": true,
+    "source_uses_existing_h4_register_encoder": true,
+    "register": "0x2064",
+    "debug_permission_endpoint": "PE_i_can_has_debugger",
+    "debug_disallowed_result": "Success with zero register value",
+    "unpowered_result": "kIOReturnNoPower, no MMIO",
+    "test": "drivers/display/tests/test_pipeline_build.py",
+    "evidence": {
+      "cases": 8,
+      "source_slot": 280,
+      "original_slot": 320,
+      "original_control_entry": "0xfffffff0081e70cc",
+      "native_userclient_scalar_wrapper_executed": true,
+      "source_matches_original_mmio": true,
+      "debug_disabled_writes_zero": true,
+      "off_domain_control_returns_no_power_without_mmio": true
+    },
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "native_frequency_owner_connection": {
+    "source": "AppleH4DisplayPipe/Startup.cpp::initializeH4Hardware",
+    "override": "AppleH4DisplayPipe/H4DisplayPipe.cpp::updateDownscaleLimit",
+    "abi_generator": "tools/project/analysis/display_startup_abi.py",
+    "test": "drivers/display/tests/test_pipeline_build.py",
+    "native_contract": {
+      "entry": "0xfffffff006d780a0",
+      "provider_field": 2976,
+      "main_display_field": 3182,
+      "clock_getter_slot": 170,
+      "main_clock_selector": 1,
+      "fallback_clock_selector": 0,
+      "minimum_frequency_property": "minimum-frequency",
+      "minimum_frequency_bytes": 8,
+      "published_properties": {
+        "MaxVideoSrcDownscalingWidth": {
+          "field": 3652,
+          "bits": 32
+        },
+        "VideoClock": {
+          "field": 3656,
+          "bits": 64
+        },
+        "PixelClock": {
+          "field": 3680,
+          "bits": 64
+        }
+      },
+      "h7_multiplier_applied_by_owner": false
+    },
+    "evidence": {
+      "cases": 3,
+      "common_frequency_limits_and_property_bodies_executed": true,
+      "source_slot": 324,
+      "live_frames_budget_updated": true,
+      "minimum_frequency_and_native_fallback_executed": true,
+      "h7_factor_of_two_absent": true,
+      "display_mmio_accesses": 0,
+      "fixture_rates_hz": {
+        "1": 10000000,
+        "0": 20000000
+      },
+      "fixture_rates_are_not_hardware_measurements": true,
+      "isolated": [
+        "Provider clock getter",
+        "IORegistry and OSData endpoints",
+        "OSNumber allocation, publication and reference endpoints"
+      ]
+    },
+    "runtime_headers_and_bindings_unchanged": true,
+    "published_kext_unchanged": true,
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "n51_color_product_connection": {
+    "device_tree": "local/gpu/ios12/DeviceTree.n51ap.json",
+    "original_product_locator": "0xfffffff0081fc7f4",
+    "original_gamut_query": "0xfffffff0081fc8a0",
+    "selected_contract": {
+      "primary_init": "0xfffffff006d8d6a0",
+      "locator": "0xfffffff006d82634",
+      "gamut_entry": "0xfffffff006d826f0",
+      "relative_path": "../../../product",
+      "parent_slot": 47,
+      "child_path_slot": 73,
+      "property_slot": 35,
+      "string_bytes_slot": 21,
+      "primary_field": 560,
+      "gamut_field": 728,
+      "calibration_property": "primary-calibration-matrix",
+      "gamut_property": "artwork-display-gamut"
+    },
+    "test": "drivers/display/tests/test_native_profile_abi.py::test_source_profile_factories_routing_and_attachment",
+    "native_color_initializer_cases": 3,
+    "n51_product": {
+      "gamut": "sRGB",
+      "primary_calibration_blob_present": false,
+      "native_primary_gamut_value": 1,
+      "original_and_selected_product_lookup_match": true,
+      "source_factory_native_initializer_product_path_executed": true,
+      "registry_queries": [
+        [
+          "parent",
+          0
+        ],
+        [
+          "parent",
+          1
+        ],
+        [
+          "parent",
+          2
+        ],
+        [
+          "child",
+          "product"
+        ],
+        [
+          "property",
+          "primary-calibration-matrix"
+        ],
+        [
+          "parent",
+          0
+        ],
+        [
+          "parent",
+          1
+        ],
+        [
+          "parent",
+          2
+        ],
+        [
+          "child",
+          "product"
+        ],
+        [
+          "property",
+          "artwork-display-gamut"
+        ]
+      ],
+      "fixture_registry_operations_are_not_a_live_ioreg_snapshot": true
+    },
+    "runtime_injected_calibration_blob_verified": false,
+    "isolated": [
+      "IORegistry parent/child/property endpoints",
+      "OSString bytes and metacast endpoints",
+      "Existing mapping, allocation, publication and reference endpoints"
+    ],
+    "runtime_headers_and_symbol_bindings_unchanged": true,
+    "published_kext_and_collection_unchanged": true,
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "panel_shutdown_connection": {
+    "sources": [
+      "AppleH4DisplayPipe/PanelConnection.cpp",
+      "AppleH4DisplayPipe/ControllerPower.cpp",
+      "AppleH4DisplayPipe/ControllerShutdown.cpp",
+      "ApplePinotLCD/ApplePinotLCD.cpp",
+      "ApplePinotLCD/Sequence.h"
+    ],
+    "test": "drivers/display/tests/test_pipeline_build.py",
+    "evidence": {
+      "source_search_and_gated_publish_executed": true,
+      "source_pinot_start_and_function_publication_executed": true,
+      "pinot_public_service_registration_endpoint_reached": true,
+      "pinot_startup_sequence": [
+        "parent-start",
+        "provider-type",
+        "panel-id",
+        "lock-allocate",
+        "function-lcd_ldo",
+        "function-reset",
+        "function-gpio",
+        "register-irq",
+        "error-data",
+        "publish-error-count",
+        "enable-irq",
+        "phandle",
+        "publish-function",
+        "register-service"
+      ],
+      "pinot_fixture_panel_id": 8,
+      "pinot_static_device_tree_panel_id": 0,
+      "pinot_phandle": 92,
+      "pinot_function_parent_property": "IOFunctionParent0000005C",
+      "pinot_missing_optional_trace_matches_static_device_tree": true,
+      "pinot_error_count_property_uses_source_counter_storage": true,
+      "pinot_registry_property_references_balanced": true,
+      "source_pinot_platform_receiver_and_class2_power_sequence_executed": true,
+      "pinot_completion_executed_under_pinot_lock_and_framebuffer_gate": true,
+      "pinot_state_disabled_after_return": true,
+      "pinot_class2_is_fixture_input": true,
+      "pinot_sequence": [
+        [
+          "lock"
+        ],
+        [
+          "irq",
+          false
+        ],
+        [
+          "command",
+          40
+        ],
+        [
+          "command",
+          16
+        ],
+        [
+          "sleep",
+          100
+        ],
+        [
+          "sleep",
+          34
+        ],
+        [
+          "high-speed",
+          false
+        ],
+        [
+          "dsi-power",
+          false
+        ],
+        [
+          "reset",
+          1
+        ],
+        [
+          "ldo",
+          0
+        ],
+        [
+          "completion",
+          false
+        ],
+        [
+          "unlock"
+        ]
+      ],
+      "source_controller_power_transition_executed": true,
+      "native_arm_function_call": {
+        "entry": "0xfffffff005fbea8c",
+        "provider_field": 16,
+        "data_field": 24,
+        "name_field": 32,
+        "call_symbol_cell": "0xfffffff0077f03c0",
+        "platform_function_slot": 117
+      },
+      "platform_off_calls": 1,
+      "persistent_completion_and_native_panel_body_executed": true,
+      "framebuffer_gate_reentrant_calls": 1,
+      "framebuffer_gate_restores_prior_state_and_all_arguments": true,
+      "native_disabled_state_records": [
+        12,
+        12
+      ],
+      "native_disabled_record_callers": [
+        "0xfffffff006d778e4",
+        "0xfffffff006d77994"
+      ],
+      "shutdown_sequence": [
+        "aap-off",
+        "settle-17",
+        "ioav-shutdown",
+        "settle-17",
+        "panel-off",
+        "timing-inactive",
+        "power-off",
+        "clock-off",
+        "notify-off"
+      ],
+      "source_connection_and_owned_function_freed": true,
+      "hardware_domains_off_before_dma_release": true,
+      "isolated": [
+        "Generic scheduler creation and queue",
+        "Pinot IOService parent start, public resource/registry/IRQ factories and registerService endpoint",
+        "DSI nub operations, reset/LDO ARM functions, IOLock and sleeps",
+        "Public client reporting and tracing",
+        "Existing IOKit/resource endpoints"
+      ],
+      "full_registered_service_startup_executed": false
+    },
+    "physical_pinot_dsi_pmu_transport_executed": false,
+    "runtime_headers_and_symbol_bindings_unchanged": true,
+    "published_kext_and_collection_unchanged": true,
+    "hardware_verified": false,
+    "iokit_runtime_verified": false,
+    "source_pinot_receiver_and_sequence_executed": true,
+    "physical_dsi_gpio_pmu_transactions_executed": false,
+    "original_lcd_enable_cells": [
+      "0x5c",
+      "0x6c636445"
+    ],
+    "source_pinot_start_executed": true,
+    "pinot_register_service_endpoint_reached": true,
+    "native_iokit_service_registration_executed": false,
+    "startup_firmware_source": "local/gpu/ios12/DeviceTree.n51ap.json: /arm-io/mipi-dsim/lcd",
+    "startup_verification_log": "local/display/tests/pinot-start-connection-build.log",
+    "startup_verification": "local/display/tests/native-pipeline/verification.json"
+  },
+  "contrast_enhancer_strength": {
+    "sources": [
+      "AppleH4DisplayPipe/ControllerCapabilities.cpp",
+      "AppleH4DisplayPipe/ControllerRuntime.cpp",
+      "AppleH4DisplayPipe/ControllerObjects.cpp",
+      "AppleH4DisplayPipe/MobileDisplayPipe.h"
+    ],
+    "abi_generators": [
+      "tools/project/analysis/controller_runtime_abi.py",
+      "tools/project/analysis/framebuffer_abi.py"
+    ],
+    "original_query": "0xfffffff0081f23b0",
+    "original_function": "0xfffffff0081f32cc",
+    "original_setter": "0xfffffff0081f230c",
+    "original_aap_strength": "0xfffffff0082007f0",
+    "test": "drivers/display/tests/test_mobile_backlight.py",
+    "verification": "local/display/tests/mobile-controller/verification.json",
+    "evidence": {
+      "contract": {
+        "query_slot": 337,
+        "query_entry": "0xfffffff006d6e5b8",
+        "tag": 1094996065,
+        "function_entry": "0xfffffff006d6f654",
+        "function_slot": 16,
+        "source_owner_field": 40,
+        "setter_evidence": "0xfffffff006d6e514",
+        "property": 15,
+        "aap_slot": 30,
+        "aap_entry": "0xfffffff006d89e00",
+        "native_clcd_tail_imported": false
+      },
+      "cases": [
+        {
+          "aap": true,
+          "powered": true,
+          "value": 0,
+          "result": 0,
+          "writes": [
+            [
+              2568,
+              4,
+              0
+            ]
+          ],
+          "events": [
+            [
+              "number",
+              0
+            ],
+            [
+              "publish"
+            ],
+            [
+              "number-release"
+            ]
+          ]
+        },
+        {
+          "aap": true,
+          "powered": true,
+          "value": 65280,
+          "result": 0,
+          "writes": [
+            [
+              2568,
+              4,
+              255
+            ]
+          ],
+          "events": [
+            [
+              "number",
+              65280
+            ],
+            [
+              "publish"
+            ],
+            [
+              "number-release"
+            ]
+          ]
+        },
+        {
+          "aap": true,
+          "powered": true,
+          "value": 65535,
+          "result": 0,
+          "writes": [
+            [
+              2568,
+              4,
+              255
+            ]
+          ],
+          "events": [
+            [
+              "number",
+              65535
+            ],
+            [
+              "publish"
+            ],
+            [
+              "number-release"
+            ]
+          ]
+        },
+        {
+          "aap": true,
+          "powered": true,
+          "value": 65536,
+          "result": 3758097126,
+          "writes": [],
+          "events": [
+            [
+              "number",
+              65536
+            ],
+            [
+              "publish"
+            ],
+            [
+              "number-release"
+            ]
+          ]
+        },
+        {
+          "aap": true,
+          "powered": true,
+          "value": 4294967295,
+          "result": 0,
+          "writes": [
+            [
+              2568,
+              4,
+              4294967295
+            ]
+          ],
+          "events": [
+            [
+              "number",
+              4294967295
+            ],
+            [
+              "publish"
+            ],
+            [
+              "number-release"
+            ]
+          ]
+        },
+        {
+          "aap": true,
+          "powered": false,
+          "value": 8192,
+          "result": 3758097123,
+          "writes": [],
+          "events": [
+            [
+              "number",
+              8192
+            ],
+            [
+              "publish"
+            ],
+            [
+              "number-release"
+            ]
+          ]
+        },
+        {
+          "aap": false,
+          "powered": true,
+          "value": 8192,
+          "result": 3758097088,
+          "writes": [],
+          "events": []
+        }
+      ],
+      "source_function_factory_and_borrowed_query_executed": true,
+      "function_bytes": 48,
+      "function_virtual_slots": 17,
+      "original_function_and_native_aap_strength_hardware_bodies_executed": true,
+      "null_argument_returns_bad_argument_without_publication": true,
+      "runtime_property_ids": {
+        "original": 14,
+        "ios13": 15
+      },
+      "runtime_property_dispatch_and_owned_release_executed": true,
+      "isolated": [
+        "OSObject allocation/constructor and metaclass instance accounting",
+        "Public OSNumber/Registry/release and command-gate entry",
+        "Diagnostic output"
+      ]
+    },
+    "standard_compiler_structors_metaclass_and_vtable": true,
+    "creation": "Before source H4 startup",
+    "ownership": "Controller owns factory reference; function borrows controller; query returns borrowed function",
+    "native_common_parent_query_preserved": true,
+    "native_clcd_tail_imported": false,
+    "source_mobile_instance_bytes": 40848,
+    "existing_pipeline_check": "local/display/tests/contrast-strength-pipeline-build.log",
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "clcd_state_query": {
+    "source": "AppleH4DisplayPipe/ControllerCapabilities.cpp",
+    "abi_generators": [
+      "tools/project/analysis/framebuffer_abi.py",
+      "tools/project/analysis/controller_runtime_abi.py"
+    ],
+    "original_function": "0xfffffff0081f2510",
+    "original_slot": 324,
+    "native_slot": 284,
+    "test": "drivers/display/tests/test_mobile_backlight.py",
+    "verification": "local/display/tests/mobile-controller/verification.json",
+    "log": "local/display/tests/clcd-state-build.log",
+    "evidence": {
+      "contract": {
+        "slot": 284,
+        "entry": "0xfffffff006d6e720",
+        "parent_entry": "0xfffffff006d7c25c",
+        "keys": [
+          "enabled",
+          "active",
+          "MIE"
+        ],
+        "dictionary_capacity": 2,
+        "mode_forced_on": 1,
+        "enabled": "mode != 0 && (mode == 1 || request)",
+        "active": "current PixelBacklightState.active",
+        "native_clcd_tail_imported": false
+      },
+      "original_slot": 324,
+      "cases": [
+        {
+          "mode": 0,
+          "request": false,
+          "active": false,
+          "allocation": true,
+          "output": {
+            "seed": 91,
+            "common": 7,
+            "MIE": {
+              "enabled": false,
+              "active": false
+            }
+          },
+          "events": [
+            [
+              "parent"
+            ],
+            [
+              "allocate",
+              2
+            ],
+            [
+              "boolean",
+              false
+            ],
+            [
+              "set",
+              "enabled"
+            ],
+            [
+              "boolean",
+              false
+            ],
+            [
+              "set",
+              "active"
+            ],
+            [
+              "set",
+              "MIE"
+            ],
+            [
+              "release"
+            ]
+          ]
+        },
+        {
+          "mode": 0,
+          "request": false,
+          "active": true,
+          "allocation": true,
+          "output": {
+            "seed": 91,
+            "common": 7,
+            "MIE": {
+              "enabled": false,
+              "active": true
+            }
+          },
+          "events": [
+            [
+              "parent"
+            ],
+            [
+              "allocate",
+              2
+            ],
+            [
+              "boolean",
+              false
+            ],
+            [
+              "set",
+              "enabled"
+            ],
+            [
+              "boolean",
+              true
+            ],
+            [
+              "set",
+              "active"
+            ],
+            [
+              "set",
+              "MIE"
+            ],
+            [
+              "release"
+            ]
+          ]
+        },
+        {
+          "mode": 0,
+          "request": true,
+          "active": false,
+          "allocation": true,
+          "output": {
+            "seed": 91,
+            "common": 7,
+            "MIE": {
+              "enabled": false,
+              "active": false
+            }
+          },
+          "events": [
+            [
+              "parent"
+            ],
+            [
+              "allocate",
+              2
+            ],
+            [
+              "boolean",
+              false
+            ],
+            [
+              "set",
+              "enabled"
+            ],
+            [
+              "boolean",
+              false
+            ],
+            [
+              "set",
+              "active"
+            ],
+            [
+              "set",
+              "MIE"
+            ],
+            [
+              "release"
+            ]
+          ]
+        },
+        {
+          "mode": 0,
+          "request": true,
+          "active": true,
+          "allocation": true,
+          "output": {
+            "seed": 91,
+            "common": 7,
+            "MIE": {
+              "enabled": false,
+              "active": true
+            }
+          },
+          "events": [
+            [
+              "parent"
+            ],
+            [
+              "allocate",
+              2
+            ],
+            [
+              "boolean",
+              false
+            ],
+            [
+              "set",
+              "enabled"
+            ],
+            [
+              "boolean",
+              true
+            ],
+            [
+              "set",
+              "active"
+            ],
+            [
+              "set",
+              "MIE"
+            ],
+            [
+              "release"
+            ]
+          ]
+        },
+        {
+          "mode": 1,
+          "request": false,
+          "active": false,
+          "allocation": true,
+          "output": {
+            "seed": 91,
+            "common": 7,
+            "MIE": {
+              "enabled": true,
+              "active": false
+            }
+          },
+          "events": [
+            [
+              "parent"
+            ],
+            [
+              "allocate",
+              2
+            ],
+            [
+              "boolean",
+              true
+            ],
+            [
+              "set",
+              "enabled"
+            ],
+            [
+              "boolean",
+              false
+            ],
+            [
+              "set",
+              "active"
+            ],
+            [
+              "set",
+              "MIE"
+            ],
+            [
+              "release"
+            ]
+          ]
+        },
+        {
+          "mode": 1,
+          "request": false,
+          "active": true,
+          "allocation": true,
+          "output": {
+            "seed": 91,
+            "common": 7,
+            "MIE": {
+              "enabled": true,
+              "active": true
+            }
+          },
+          "events": [
+            [
+              "parent"
+            ],
+            [
+              "allocate",
+              2
+            ],
+            [
+              "boolean",
+              true
+            ],
+            [
+              "set",
+              "enabled"
+            ],
+            [
+              "boolean",
+              true
+            ],
+            [
+              "set",
+              "active"
+            ],
+            [
+              "set",
+              "MIE"
+            ],
+            [
+              "release"
+            ]
+          ]
+        },
+        {
+          "mode": 1,
+          "request": true,
+          "active": false,
+          "allocation": true,
+          "output": {
+            "seed": 91,
+            "common": 7,
+            "MIE": {
+              "enabled": true,
+              "active": false
+            }
+          },
+          "events": [
+            [
+              "parent"
+            ],
+            [
+              "allocate",
+              2
+            ],
+            [
+              "boolean",
+              true
+            ],
+            [
+              "set",
+              "enabled"
+            ],
+            [
+              "boolean",
+              false
+            ],
+            [
+              "set",
+              "active"
+            ],
+            [
+              "set",
+              "MIE"
+            ],
+            [
+              "release"
+            ]
+          ]
+        },
+        {
+          "mode": 1,
+          "request": true,
+          "active": true,
+          "allocation": true,
+          "output": {
+            "seed": 91,
+            "common": 7,
+            "MIE": {
+              "enabled": true,
+              "active": true
+            }
+          },
+          "events": [
+            [
+              "parent"
+            ],
+            [
+              "allocate",
+              2
+            ],
+            [
+              "boolean",
+              true
+            ],
+            [
+              "set",
+              "enabled"
+            ],
+            [
+              "boolean",
+              true
+            ],
+            [
+              "set",
+              "active"
+            ],
+            [
+              "set",
+              "MIE"
+            ],
+            [
+              "release"
+            ]
+          ]
+        },
+        {
+          "mode": 2,
+          "request": false,
+          "active": false,
+          "allocation": true,
+          "output": {
+            "seed": 91,
+            "common": 7,
+            "MIE": {
+              "enabled": false,
+              "active": false
+            }
+          },
+          "events": [
+            [
+              "parent"
+            ],
+            [
+              "allocate",
+              2
+            ],
+            [
+              "boolean",
+              false
+            ],
+            [
+              "set",
+              "enabled"
+            ],
+            [
+              "boolean",
+              false
+            ],
+            [
+              "set",
+              "active"
+            ],
+            [
+              "set",
+              "MIE"
+            ],
+            [
+              "release"
+            ]
+          ]
+        },
+        {
+          "mode": 2,
+          "request": false,
+          "active": true,
+          "allocation": true,
+          "output": {
+            "seed": 91,
+            "common": 7,
+            "MIE": {
+              "enabled": false,
+              "active": true
+            }
+          },
+          "events": [
+            [
+              "parent"
+            ],
+            [
+              "allocate",
+              2
+            ],
+            [
+              "boolean",
+              false
+            ],
+            [
+              "set",
+              "enabled"
+            ],
+            [
+              "boolean",
+              true
+            ],
+            [
+              "set",
+              "active"
+            ],
+            [
+              "set",
+              "MIE"
+            ],
+            [
+              "release"
+            ]
+          ]
+        },
+        {
+          "mode": 2,
+          "request": true,
+          "active": false,
+          "allocation": true,
+          "output": {
+            "seed": 91,
+            "common": 7,
+            "MIE": {
+              "enabled": true,
+              "active": false
+            }
+          },
+          "events": [
+            [
+              "parent"
+            ],
+            [
+              "allocate",
+              2
+            ],
+            [
+              "boolean",
+              true
+            ],
+            [
+              "set",
+              "enabled"
+            ],
+            [
+              "boolean",
+              false
+            ],
+            [
+              "set",
+              "active"
+            ],
+            [
+              "set",
+              "MIE"
+            ],
+            [
+              "release"
+            ]
+          ]
+        },
+        {
+          "mode": 2,
+          "request": true,
+          "active": true,
+          "allocation": true,
+          "output": {
+            "seed": 91,
+            "common": 7,
+            "MIE": {
+              "enabled": true,
+              "active": true
+            }
+          },
+          "events": [
+            [
+              "parent"
+            ],
+            [
+              "allocate",
+              2
+            ],
+            [
+              "boolean",
+              true
+            ],
+            [
+              "set",
+              "enabled"
+            ],
+            [
+              "boolean",
+              true
+            ],
+            [
+              "set",
+              "active"
+            ],
+            [
+              "set",
+              "MIE"
+            ],
+            [
+              "release"
+            ]
+          ]
+        },
+        {
+          "mode": 255,
+          "request": false,
+          "active": false,
+          "allocation": true,
+          "output": {
+            "seed": 91,
+            "common": 7,
+            "MIE": {
+              "enabled": false,
+              "active": false
+            }
+          },
+          "events": [
+            [
+              "parent"
+            ],
+            [
+              "allocate",
+              2
+            ],
+            [
+              "boolean",
+              false
+            ],
+            [
+              "set",
+              "enabled"
+            ],
+            [
+              "boolean",
+              false
+            ],
+            [
+              "set",
+              "active"
+            ],
+            [
+              "set",
+              "MIE"
+            ],
+            [
+              "release"
+            ]
+          ]
+        },
+        {
+          "mode": 255,
+          "request": false,
+          "active": true,
+          "allocation": true,
+          "output": {
+            "seed": 91,
+            "common": 7,
+            "MIE": {
+              "enabled": false,
+              "active": true
+            }
+          },
+          "events": [
+            [
+              "parent"
+            ],
+            [
+              "allocate",
+              2
+            ],
+            [
+              "boolean",
+              false
+            ],
+            [
+              "set",
+              "enabled"
+            ],
+            [
+              "boolean",
+              true
+            ],
+            [
+              "set",
+              "active"
+            ],
+            [
+              "set",
+              "MIE"
+            ],
+            [
+              "release"
+            ]
+          ]
+        },
+        {
+          "mode": 255,
+          "request": true,
+          "active": false,
+          "allocation": true,
+          "output": {
+            "seed": 91,
+            "common": 7,
+            "MIE": {
+              "enabled": true,
+              "active": false
+            }
+          },
+          "events": [
+            [
+              "parent"
+            ],
+            [
+              "allocate",
+              2
+            ],
+            [
+              "boolean",
+              true
+            ],
+            [
+              "set",
+              "enabled"
+            ],
+            [
+              "boolean",
+              false
+            ],
+            [
+              "set",
+              "active"
+            ],
+            [
+              "set",
+              "MIE"
+            ],
+            [
+              "release"
+            ]
+          ]
+        },
+        {
+          "mode": 255,
+          "request": true,
+          "active": true,
+          "allocation": true,
+          "output": {
+            "seed": 91,
+            "common": 7,
+            "MIE": {
+              "enabled": true,
+              "active": true
+            }
+          },
+          "events": [
+            [
+              "parent"
+            ],
+            [
+              "allocate",
+              2
+            ],
+            [
+              "boolean",
+              true
+            ],
+            [
+              "set",
+              "enabled"
+            ],
+            [
+              "boolean",
+              true
+            ],
+            [
+              "set",
+              "active"
+            ],
+            [
+              "set",
+              "MIE"
+            ],
+            [
+              "release"
+            ]
+          ]
+        },
+        {
+          "mode": 2,
+          "request": true,
+          "active": true,
+          "allocation": false,
+          "output": {
+            "seed": 91,
+            "common": 7
+          },
+          "events": [
+            [
+              "parent"
+            ],
+            [
+              "allocate",
+              2
+            ]
+          ]
+        }
+      ],
+      "original_and_compiled_source_bodies_executed": true,
+      "parent_output_preserved_before_child_allocation": true,
+      "no_display_mmio": true,
+      "nested_dictionary_retained_by_output": true,
+      "isolated": [
+        "Common parent state body",
+        "OSDictionary/OSBoolean factories",
+        "Dictionary insertion and reference operations"
+      ]
+    },
+    "native_clcd_tail_imported": false,
+    "additional_source_object_fields": 0,
+    "source_mobile_instance_bytes": 40848,
+    "compiler_vtable_slots": 367,
+    "hardware_verified": false,
+    "iokit_runtime_verified": false
+  },
+  "production_mobile_lifecycle_connection": {
+    "source": [
+      "AppleH4DisplayPipe/ControllerLifecycle.cpp",
+      "AppleH4DisplayPipe/ControllerRuntime.cpp",
+      "AppleH4DisplayPipe/ControllerObjects.cpp",
+      "AppleH4DisplayPipe/ControllerShutdown.cpp"
+    ],
+    "production_build_entry": "./project.sh build drivers --board n51ap --driver AppleS5L8960XPMGR --driver AppleS5L8960XSOCTuner --driver AppleD2045PMU --driver AppleSamsungMIPIDSI --driver AppleChestnutDisplayPMU --driver ApplePinotLCD --driver AppleH4DisplayPipe",
+    "test_production_compiler": "project.build.drivers.build_sources",
+    "test": "drivers/display/tests/test_pipeline_build.py",
+    "verification": "local/display/tests/native-pipeline/verification.json",
+    "verification_key": "h4_source_service_base.full_mobile_lifecycle",
+    "log": "local/display/tests/full-mobile-lifecycle-build.log",
+    "scope": "Production Mobile constructor, unchanged 367-slot vtable, real source/native start and startHardware, A7 backend factories/initializers, native boot consumer and size policy; gated empty current frame; compiled Pinot class-2 off/completion, source/native stop and free",
+    "production_mobile_vtable_unchanged": true,
+    "all_a7_backends_initialized_by_source_entry": true,
+    "size_policy_and_frame_timing_executed_during_start": true,
+    "native_boot_consumer_executed_during_start": true,
+    "dma_buffers": 448,
+    "source_dma_buffers_completed_and_freed_after_halt": true,
+    "mmio_counts": {
+      "read": 44,
+      "write": 264
+    },
+    "mmio_requires_owned_power_and_clock": true,
+    "panel_shutdown_connected": true,
+    "native_adpi_reference_after_free": 1,
+    "native_function_parent_key_reference_after_free": 1,
+    "native_common_history_records_after_free": 2,
+    "native_borrowed_gamma_parents_after_free": [
+      {
+        "bytes": 292,
+        "refs": 3
+      },
+      {
+        "bytes": 1060,
+        "refs": 3
+      }
+    ],
+    "isolated": [
+      "Public IOKit object, allocation, Registry, mapping, reference and scheduling endpoints",
+      "IOSurface factory, synthetic reserved range and client backing-descriptor preparation/use inputs",
+      "Native IOMFB request reserve/submit endpoints; state producer executed and packet checked",
+      "PM notifier factory/removal, provider clock/power and hardware acknowledgments",
+      "Pinot class-2 panel input; DSI/GPIO, interrupt registration and sleeps are public endpoints"
+    ],
+    "full_real_iokit_lifecycle_verified": false,
+    "hardware_verified": false
+  },
+  "runtime_startup_error_propagation": {
+    "source": "AppleH4DisplayPipe/ControllerRuntime.cpp::startMobileH4Hardware",
+    "consumer": "AppleH4DisplayPipe/ControllerLifecycle.cpp::startHardware",
+    "behavior": "Latch the runtime gate IOReturn before returning false so outer startup cleanup snapshots and restores the first hardware error",
+    "production_build_entry": "./project.sh build drivers --board n51ap --driver AppleS5L8960XPMGR --driver AppleS5L8960XSOCTuner --driver AppleD2045PMU --driver AppleSamsungMIPIDSI --driver AppleChestnutDisplayPMU --driver ApplePinotLCD --driver AppleH4DisplayPipe",
+    "before": "local/display/tests/runtime-startup-error-before.json",
+    "after": "local/display/tests/runtime-startup-error-after.json",
+    "production_kext_entry_executed": true,
+    "gate_errors_preserved_after_cleanup": [
+      "0xe00002d8",
+      "0xe00002bd"
+    ],
+    "earlier_error_preserved": "0xe00002bc",
+    "success_path_still_succeeds": true,
+    "isolated": [
+      "Prepare/runtime phase results and stop-gate successful-detach error reset",
+      "Function/pixel initialization, H4 success, PMstop and generic parent stopHardware endpoints"
+    ],
+    "full_lifecycle_regression": "local/display/tests/full-mobile-lifecycle-build.log",
+    "scope": "Compiled production startup error transfer and cleanup orchestration, plus existing full Mobile lifecycle regression; no device testing"
+  },
+  "production_swap_validation_connection": {
+    "verification": "local/display/tests/production-swap-validation.json",
+    "log": "local/display/tests/production-swap-validation.log",
+    "source": [
+      "AppleH4DisplayPipe/SwapValidation.cpp",
+      "AppleH4DisplayPipe/Surface.cpp"
+    ],
+    "production_build_entry": "./project.sh build drivers --board n51ap --driver AppleS5L8960XPMGR --driver AppleS5L8960XSOCTuner --driver AppleD2045PMU --driver AppleSamsungMIPIDSI --driver AppleChestnutDisplayPMU --driver ApplePinotLCD --driver AppleH4DisplayPipe",
+    "cases": [
+      {
+        "name": "visible-ui",
+        "accepted": true,
+        "source_plane_metadata_result": "0x0",
+        "native_parent_accepted": true,
+        "calls": [
+          "source-verify",
+          "parent",
+          "source-bandwidth"
+        ]
+      },
+      {
+        "name": "ui-downscale",
+        "accepted": false,
+        "source_plane_metadata_result": "0x0",
+        "native_parent_accepted": false,
+        "calls": [
+          "source-verify",
+          "parent"
+        ]
+      },
+      {
+        "name": "visible-ui-and-nv12",
+        "accepted": true,
+        "source_plane_metadata_result": "0x0",
+        "native_parent_accepted": true,
+        "calls": [
+          "source-verify",
+          "parent",
+          "source-bandwidth"
+        ]
+      },
+      {
+        "name": "bad-ui-stride",
+        "accepted": true,
+        "source_plane_metadata_result": "0xe00002c2",
+        "native_parent_accepted": true,
+        "calls": [
+          "source-verify",
+          "parent",
+          "source-bandwidth"
+        ]
+      },
+      {
+        "name": "bad-ui-region",
+        "accepted": false,
+        "source_plane_metadata_result": "0x0",
+        "native_parent_accepted": true,
+        "calls": [
+          "source-verify",
+          "parent"
+        ]
+      }
+    ],
+    "source_vtable_unmodified": true,
+    "no_display_mmio": true,
+    "isolated": [
+      "IOService base constructor/init, OSObject instance accounting, boot args and memory primitives",
+      "Public IOSurface type checks and explicit surface/descriptor inputs; actual native getters execute",
+      "Diagnostic logging"
+    ],
+    "scope": "Production H4 verifySwap plus selected native generic surface validation and source bandwidth, and production plane-metadata validation, before swap scheduling or DMA preparation"
+  },
+  "panel_dsi_teardown_memory_safety": {
+    "source": [
+      "ApplePinotLCD/ApplePinotLCD.cpp",
+      "AppleSamsungMIPIDSI/AppleSamsungMIPIDSI.cpp"
+    ],
+    "pinot": "Serialize stop with panel power operations using the existing lock; retain lock through stop until free; error-count OSData owns its storage so retained property data does not reference a freed driver member",
+    "dsi": "Mark stopping under the existing API lock to drain active transactions; detach SAC timer outside that lock to avoid workloop gate inversion; release frequency arrays and mappings after detachment under the API lock; retain timer and API lock through stop until free",
+    "verification": "Source lifetime and lock-order review plus the normal display collection build; no new test scenarios or device execution",
+    "build_log": "local/display/build/controller-collection-build.log",
+    "build_status": "structurally-verified",
+    "runtime_race_execution_verified": false,
+    "artifacts": {
+      "ApplePinotLCD": {
+        "bytes": 85536
+      },
+      "AppleSamsungMIPIDSI": {
+        "bytes": 95576
+      }
+    }
+  },
+  "mobile_register_sleep_restoration": {
+    "source": [
+      "AppleH4DisplayPipe/ControllerPower.cpp",
+      "AppleH4DisplayPipe/MobileDisplayPipe.h"
+    ],
+    "abi_generator": "tools/project/analysis/controller_objects_abi.py",
+    "original_save_entry": "0xfffffff0081f54d0",
+    "original_save_slot": 359,
+    "original_restore_entry": "0xfffffff0081f5524",
+    "original_restore_slot": 357,
+    "ios13_save_slot": 325,
+    "ios13_restore_slot": 323,
+    "block_save_slot": 18,
+    "block_restore_slot": 19,
+    "behavior": "Save each present block 0..18 before domain shutdown; after H4 reset require stopped timings, restore H6 before all other blocks, then replay cached gamma table/enabled state and active dark enhancer",
+    "power_transition_calls_mobile_reset_override": true,
+    "new_runtime_fields": 0,
+    "new_private_native_aliases": 0,
+    "source_mobile_virtual_slots": 367,
+    "verification": "local/display/tests/production-register-sleep.json",
+    "log": "local/display/tests/production-register-sleep.log",
+    "original_order_matches": true,
+    "production_vtable_unchanged": true,
+    "active_timings_prevent_backend_restore": true,
+    "original_active_timings_assertion_adapted_to_latched_not_ready": true,
+    "isolated": [
+      "Preconstructed Mobile object and explicit optional backend inputs; compiled layout offsets unchanged by method-only edits",
+      "Block lookup and save/restore endpoints; existing H6/Dither component proofs cover their hardware bodies",
+      "H4 register reset and gamma/dark-enhancer methods; this execution verifies controller ordering and virtual dispatch"
+    ],
+    "scope": "Direct normal-build Kext controller save/restore orchestration compared with original N51; no device execution",
+    "hardware_verified": false
+  },
+  "mobile_refresh_policy_restoration": {
+    "sources": [
+      "AppleH4DisplayPipe/ControllerTiming.cpp",
+      "AppleH4DisplayPipe/IOAV.cpp",
+      "AppleH4DisplayPipe/IOAV.h",
+      "AppleH4DisplayPipe/H6Driver.h"
+    ],
+    "abi_generators": [
+      "tools/project/analysis/controller_timing_abi.py",
+      "tools/project/analysis/adbe_abi.py"
+    ],
+    "original_entry": "0xfffffff0081f60dc",
+    "original_slot": 351,
+    "ios13_slot": 317,
+    "behavior": "Apply stock request idle/refresh mode policy, use selected common mode/ratio getters, derive vertical timing from source-owned N51 timing data, dispatch the typed H6 timing method and forward changed successful frequencies through the selected IOAV command gate",
+    "h6_dynamic_timing_result": "Unsupported, as in original H6; latch the error instead of entering the original assertion",
+    "successful_dynamic_timing_test_input_is_h6_capability": false,
+    "ioav_cache": "Source IOAV adapter stores the last successful notification, skips duplicates and retries failed notifications",
+    "source_ioav_instance_bytes": 104,
+    "source_mobile_instance_bytes": 40848,
+    "ioav_cache_uses_existing_tail_padding": true,
+    "native_h7_or_clcd_tail_imported": false,
+    "verification": "local/display/tests/production-refresh-policy.json",
+    "source_vtable_unmodified": true,
+    "actual_source_h6_unsupported_body_executed": true,
+    "isolated": [
+      "Preconstructed framebuffer/backend/IOAV objects and explicit timing/request inputs; unchanged compiled layout offsets",
+      "Enabled/active idle policy endpoints; real selected common mode/ratio getters execute",
+      "Successful dynamic timing endpoint is a protocol input, not an H6 capability; real H6 Unsupported path executes",
+      "Native gated IOAV notification endpoint; source frequency cache executes and retries failed notification"
+    ],
+    "scope": "Normal-build Mobile refresh policy and typed H6/IOAV dispatch compared with stock N51; no hardware execution",
+    "hardware_verified": false
+  },
+  "historical_integration_backlog": {
+    "scope": "Earlier backlog retained for traceability; current source connections and verification limits are assessed in local/docs/DISPLAY_A7_iOS13_COMPLETION.md",
+    "items": [
+      "H4 framebuffer-service integration of MMU and interrupt components",
+      "Full native/source service lifecycle integration of the registered framebuffer device",
+      "Native framebuffer-service wiring of the typed swap decoder and frame transaction",
+      "Full registered-service shutdown with actual DSI/GPIO/PMU transactions and real IOAV services/scheduler; source Pinot receiver/class-2 sequence, controller power-down, panel search/native ARM forwarding/completion and parent stop are joined offline",
+      "Remaining CLCD/mobile runtime query/update APIs and complete startup invocation of restored setters",
+      "Classify and connect hardware-independent iOS 13 framework additions supported by the N51 provider",
+      "Native color initialization with the concrete registered framebuffer service and runtime-injected calibration; original N51 /product sRGB path joined offline",
+      "Concrete H4 service consumption of controller-domain errors and partial resource holds",
+      "Concrete controller handling of latched H4 staging errors and in-flight FIFO continuation",
+      "H4 controller handling of latched color hardware errors",
+      "Concrete controller/reporting exposure of source-owned H4 bandwidth failure count"
+    ]
+  },
+  "delivery_audit": "local/docs/DISPLAY_A7_iOS13_COMPLETION.md",
+  "common_color_state_connection": {
+    "source": "AppleH4DisplayPipe/ControllerColor.cpp",
+    "abi_generators": [
+      "tools/project/analysis/framebuffer_abi.py",
+      "tools/project/analysis/controller_runtime_abi.py"
+    ],
+    "original_entries": {
+      "apply": "0xfffffff0081f6fc4",
+      "clear": "0xfffffff0081f60c8"
+    },
+    "original_slots": {
+      "apply": 274,
+      "clear": 296
+    },
+    "ios13_slots": {
+      "apply": 233,
+      "clear": 256
+    },
+    "behavior": "Reuse selected native cache apply/clear bodies over the common framebuffer prefix; cache virtual application, conditional frame-state 11 and dirty-byte clearing match original N51",
+    "separate_from_brightness_correction_slot_417": true,
+    "common_prefix_fields": {
+      "cache": 4552,
+      "color": 3904
+    },
+    "source_private_bytes_added": 0,
+    "verification": "local/display/tests/production-color-state.json",
+    "native_common_bodies_executed": true,
+    "isolated": [
+      "Explicit cache and color-interface objects; cache virtual apply endpoint",
+      "Native frame-state enqueue endpoint; the native cache apply/clear bodies execute"
+    ],
+    "hardware_verified": false
+  }
+}

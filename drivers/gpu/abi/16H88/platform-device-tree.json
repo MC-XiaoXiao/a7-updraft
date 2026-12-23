@@ -1,0 +1,389 @@
+{
+  "parsed_bytes": 103624,
+  "gpu_path": "/device-tree/arm-io/sgx",
+  "parent_ranges": [
+    {
+      "child": 0,
+      "parent": 8589934592,
+      "size": 4294967296
+    }
+  ],
+  "register_windows": [
+    {
+      "bus_address": 16777216,
+      "physical_address": 8606711808,
+      "size": 1048576
+    },
+    {
+      "bus_address": 31457280,
+      "physical_address": 8621391872,
+      "size": 1048576
+    }
+  ],
+  "interrupts": [
+    84,
+    85,
+    86,
+    87,
+    88
+  ],
+  "properties": {
+    "gpu-pwr-perf-scale2": {
+      "size": 4,
+      "hex": "11e28d3f",
+      "u32_words": [
+        1066263057
+      ]
+    },
+    "gpu-num-perf-states": {
+      "size": 4,
+      "hex": "03000000",
+      "u32_words": [
+        3
+      ]
+    },
+    "gpu-pwr-calc-coeff1": {
+      "size": 4,
+      "hex": "3cb4c240",
+      "u32_words": [
+        1086501948
+      ]
+    },
+    "gpu-pwr-calc-static": {
+      "size": 4,
+      "hex": "e16b0542",
+      "u32_words": [
+        1107651553
+      ]
+    },
+    "gpu-perf-tgt-utilization": {
+      "size": 4,
+      "hex": "5f000000",
+      "u32_words": [
+        95
+      ]
+    },
+    "gpu-pwr-integral-min-clamp": {
+      "size": 4,
+      "hex": "00000000",
+      "u32_words": [
+        0
+      ]
+    },
+    "perf-states": {
+      "size": 128,
+      "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "u32_words": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "gpu-pwr-filter-time-constant": {
+      "size": 4,
+      "hex": "39010000",
+      "u32_words": [
+        313
+      ]
+    },
+    "interrupt-parent": {
+      "size": 4,
+      "hex": "11000000",
+      "u32_words": [
+        17
+      ]
+    },
+    "gpu-pwr-integral-gain": {
+      "size": 4,
+      "hex": "8695a53c",
+      "u32_words": [
+        1017484678
+      ]
+    },
+    "interrupts": {
+      "size": 20,
+      "hex": "5400000055000000560000005700000058000000",
+      "u32_words": [
+        84,
+        85,
+        86,
+        87,
+        88
+      ]
+    },
+    "gpu-perf-filter-drop-threshold": {
+      "size": 4,
+      "hex": "00000000",
+      "u32_words": [
+        0
+      ]
+    },
+    "gpu-power-sample-period": {
+      "size": 4,
+      "hex": "10000000",
+      "u32_words": [
+        16
+      ]
+    },
+    "gpu-pwr-perf-scale0": {
+      "size": 4,
+      "hex": "00000000",
+      "u32_words": [
+        0
+      ]
+    },
+    "meta-sw-interrupt": {
+      "size": 40,
+      "hex": "0840100e020000008840100e02000000000010000840100e020000008840100e0200000000000001",
+      "u32_words": [
+        235945992,
+        2,
+        235946120,
+        2,
+        1048576,
+        235945992,
+        2,
+        235946120,
+        2,
+        16777216
+      ]
+    },
+    "procedural-antialiasing": {
+      "size": 0,
+      "hex": "",
+      "u32_words": []
+    },
+    "gpu-perf-integral-gain": {
+      "size": 4,
+      "hex": "71a9fc3f",
+      "u32_words": [
+        1073523057
+      ]
+    },
+    "clock-gates": {
+      "size": 4,
+      "hex": "7c000000",
+      "u32_words": [
+        124
+      ]
+    },
+    "gpu-perf-integral-min-clamp": {
+      "size": 4,
+      "hex": "00000000",
+      "u32_words": [
+        0
+      ]
+    },
+    "gpu-perf-filter-time-constant2": {
+      "size": 4,
+      "hex": "32000000",
+      "u32_words": [
+        50
+      ]
+    },
+    "gpu-pwr-perf-scale3": {
+      "size": 4,
+      "hex": "fd33c63f",
+      "u32_words": [
+        1069954045
+      ]
+    },
+    "gpu-pwr-calc-coeff2": {
+      "size": 4,
+      "hex": "adb22843",
+      "u32_words": [
+        1126740653
+      ]
+    },
+    "gpu-pwr-min-duty-cycle": {
+      "size": 4,
+      "hex": "28000000",
+      "u32_words": [
+        40
+      ]
+    },
+    "perf-state-count": {
+      "size": 4,
+      "hex": "00000000",
+      "u32_words": [
+        0
+      ]
+    },
+    "gpu-max-power": {
+      "size": 4,
+      "hex": "e60f0000",
+      "u32_words": [
+        4070
+      ]
+    },
+    "AAPL,phandle": {
+      "size": 4,
+      "hex": "69000000",
+      "u32_words": [
+        105
+      ]
+    },
+    "name": {
+      "size": 4,
+      "hex": "73677800",
+      "u32_words": [
+        7890803
+      ]
+    },
+    "opengl-standard": {
+      "size": 4,
+      "hex": "00030000",
+      "u32_words": [
+        768
+      ]
+    },
+    "power-gates": {
+      "size": 4,
+      "hex": "7c000000",
+      "u32_words": [
+        124
+      ]
+    },
+    "enable-duty-management": {
+      "size": 4,
+      "hex": "01000000",
+      "u32_words": [
+        1
+      ]
+    },
+    "gpu-device-max-power": {
+      "size": 4,
+      "hex": "280a0000",
+      "u32_words": [
+        2600
+      ]
+    },
+    "gpu-pwr-perf-scale1": {
+      "size": 4,
+      "hex": "0000803f",
+      "u32_words": [
+        1065353216
+      ]
+    },
+    "gfx-qos": {
+      "size": 8,
+      "hex": "0100000001000000",
+      "u32_words": [
+        1,
+        1
+      ]
+    },
+    "metal-standard": {
+      "size": 4,
+      "hex": "00010000",
+      "u32_words": [
+        256
+      ]
+    },
+    "device_type": {
+      "size": 4,
+      "hex": "73677800",
+      "u32_words": [
+        7890803
+      ]
+    },
+    "gpu-perf-integral-gain2": {
+      "size": 4,
+      "hex": "21214a3e",
+      "u32_words": [
+        1045045537
+      ]
+    },
+    "gpu-pwr-calc-coeff0": {
+      "size": 4,
+      "hex": "c863d741",
+      "u32_words": [
+        1104634824
+      ]
+    },
+    "gpu-perf-proportional-gain2": {
+      "size": 4,
+      "hex": "d053db40",
+      "u32_words": [
+        1088115664
+      ]
+    },
+    "compatible": {
+      "size": 13,
+      "hex": "6770752c73356c383936307800"
+    },
+    "reg": {
+      "size": 32,
+      "hex": "000000010000000000001000000000000000e001000000000000100000000000",
+      "u32_words": [
+        16777216,
+        0,
+        1048576,
+        0,
+        31457280,
+        0,
+        1048576,
+        0
+      ]
+    },
+    "gpu-pwr-proportional-gain": {
+      "size": 4,
+      "hex": "db0fa940",
+      "u32_words": [
+        1084821467
+      ]
+    },
+    "gpu-perf-filter-time-constant": {
+      "size": 4,
+      "hex": "05000000",
+      "u32_words": [
+        5
+      ]
+    },
+    "gpu-perf-proportional-gain": {
+      "size": 4,
+      "hex": "d253db40",
+      "u32_words": [
+        1088115666
+      ]
+    }
+  },
+  "build": "16H88",
+  "board": "n51ap",
+  "im4p_source": {
+    "url": "https://updates.cdn-apple.com/2026WinterFCS/fullrestores/047-28551/FB7714DB-6E9C-4750-8012-082B09341569/iPhone_4.0_64bit_12.5.8_16H88_Restore.ipsw",
+    "member": "Firmware/all_flash/DeviceTree.n51ap.im4p",
+    "bytes_received": 18925
+  },
+  "source": "tools/device_tree.py; raw IMG4 payload, no printable-string conversion",
+  "runtime_perf_states": "Restore tree has zero perf-state-count and a zero-filled 128-byte perf-states property; runtime performance states are still required"
+}

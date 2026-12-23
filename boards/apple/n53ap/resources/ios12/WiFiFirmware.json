@@ -1,0 +1,56 @@
+{
+  "author": "Apple Inc.",
+  "source": {
+    "product": "iPhone6,2 / N53AP",
+    "version": "12.5.8",
+    "build": "16H88",
+    "ipsw": "firmware/iPhone_4.0_64bit_12.5.8_16H88_Restore.ipsw",
+    "rootfs": "038-87199-058.dmg"
+  },
+  "files": [
+    {
+      "path": "/usr/share/firmware/wifi/43342a0/cabernet-m-mt.txt",
+      "bytes": 2401,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "/usr/share/firmware/wifi/43342a0/cabernet-t-kk.txt",
+      "bytes": 2399,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "/usr/share/firmware/wifi/43342a0/cabernet-u-kk.txt",
+      "bytes": 2434,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "/usr/share/firmware/wifi/43342a0/cabernet.trx",
+      "bytes": 458752,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "/usr/share/firmware/wifi/43342a0/cabernet.clm_blob",
+      "bytes": 5041,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "/usr/share/firmware/wifi/43342a0/cabernet.clmb",
+      "bytes": 5041,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    }
+  ],
+  "verification": "Original N53 16H88 files selected by the stock DT cabernet module-instance; source hashes retained from the same-board original snapshot",
+  "hardware_verified": false
+}

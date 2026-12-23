@@ -1,0 +1,241 @@
+{
+  "sources": {
+    "phone": {
+      "type": "ipsw",
+      "path": "{firmware_directory}/{phone_donor_archive}",
+      "board": "{phone_donor_board}",
+      "build": "{build}"
+    },
+    "icons": {
+      "type": "ipsw",
+      "path": "{firmware_directory}/{phone_donor_archive}",
+      "board": "{phone_donor_board}",
+      "build": "{build}"
+    },
+    "wifi-userspace": {
+      "type": "directory",
+      "path": "platforms/{platform}/resources/ios12/wifi-userspace",
+      "build": "{ios12_build}"
+    },
+    "baseband-update": {
+      "type": "directory",
+      "path": "platforms/{platform}/resources/ios12",
+      "build": "{ios12_build}"
+    },
+    "baseband-device": {
+      "type": "directory",
+      "path": "{workspace}/board-rootfs"
+    },
+    "dyld-cache": {
+      "type": "file",
+      "path": "{workspace}/dyld-cache/dyld_shared_cache_arm64"
+    },
+    "gpu-userspace": {
+      "type": "tar",
+      "path": "{platform_workspace}/gpu/userspace/overlay.tar"
+    },
+    "gpu-pipeline-cache": {
+      "type": "directory",
+      "path": "{platform_workspace}/gpu/pipeline-cache/root"
+    }
+  },
+  "groups": {
+    "jetsam": {
+      "changes": [
+        {
+          "type": "plist",
+          "source": "{board_source}",
+          "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{board_code}.plist",
+          "edits": [
+            {
+              "keys": ["Version4", "Daemon", "Override", "com.apple.SpringBoard", "InactiveHardMemoryLimit"],
+              "from": {"source": "phone", "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{phone_donor_code}.plist"}
+            },
+            {
+              "keys": ["Version4", "Daemon", "Override", "com.apple.SpringBoard", "InactiveSoftMemoryLimit"],
+              "from": {"source": "phone", "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{phone_donor_code}.plist"}
+            }
+          ]
+        }
+      ]
+    },
+    "wifi-loader": {
+      "source": "wifi-userspace",
+      "paths": ["usr/libexec/wifiFirmwareLoaderLegacy"],
+      "changes": [
+        {
+          "type": "plist",
+          "source": "target",
+          "path": "{launchd_cache}",
+          "edits": [
+            {
+              "keys": ["LaunchDaemons", "{wifi_loader_job}", "ProgramArguments"],
+              "value": ["/usr/libexec/wifiFirmwareLoaderLegacy"]
+            }
+          ],
+          "emit_jobs": ["{wifi_loader_job}"],
+          "sign": true
+        }
+      ]
+    },
+    "wallpaper": {
+      "source": "phone",
+      "paths": ["Library/Wallpaper/DefaultWallpapers~iphone.plist", "Library/Wallpaper/Wallpapers~iphone.plist"],
+      "directories": ["Library/Wallpaper/Stills/iPhone"]
+    },
+    "icons": {
+      "source": "icons",
+      "manifest": "platforms/{platform}/resources/icon-resources/{major}.json",
+      "manifest_key": "resources"
+    },
+    "carriers": {
+      "source": "phone",
+      "directories": ["System/Library/Carrier Bundles/iPhone"],
+      "preserve_directories": true
+    },
+    "baseband": {
+      "source": "baseband-update",
+      "files": [
+        {
+          "source_path": "Mav7Mav8.Release.bbfw",
+          "path": "usr/standalone/update/Mav7Mav8.Release.bbfw",
+          "mode": "0644",
+          "gid": 20
+        }
+      ],
+      "links": [
+        {
+          "path": "usr/local/standalone/firmware/Baseband/Mav7Mav8",
+          "target": "../Baseband2/Mav7Mav8"
+        }
+      ]
+    },
+    "baseband-device": {
+      "source": "baseband-device",
+      "paths": [
+        "usr/local/standalone/firmware/Baseband2/Mav7Mav8/apps.mbn",
+        "usr/local/standalone/firmware/Baseband2/Mav7Mav8/bbticket.der",
+        "usr/local/standalone/firmware/Baseband2/Mav7Mav8/dsp1.mbn",
+        "usr/local/standalone/firmware/Baseband2/Mav7Mav8/dsp2.mbn",
+        "usr/local/standalone/firmware/Baseband2/Mav7Mav8/dsp3.mbn",
+        "usr/local/standalone/firmware/Baseband2/Mav7Mav8/rpm.mbn",
+        "usr/local/standalone/firmware/Baseband2/Mav7Mav8/sbl1.mbn",
+        "usr/local/standalone/firmware/Baseband2/Mav7Mav8/sbl2.mbn"
+      ]
+    },
+    "watch-gallery": {
+      "changes": [
+        {
+          "type": "watch-gallery",
+          "source": "dyld-cache",
+          "path": "System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64",
+          "profile": "patches/platforms/{platform}/watch-gallery-bgra.json"
+        }
+      ]
+    },
+    "shared-cache": {
+      "source": "dyld-cache",
+      "paths": ["System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64"]
+    },
+    "pride-weave": {
+      "source": "phone",
+      "directories": ["System/Library/NanoTimeKit/FaceBundles/NTKPrideWeaveFaceBundleCompanion.bundle"],
+      "changes": [
+        {
+          "type": "pride-weave",
+          "source": "phone",
+          "path": "System/Library/NanoTimeKit/FaceBundles/NTKPrideWeaveFaceBundleCompanion.bundle/NTKPrideWeaveFaceBundleCompanion",
+          "cache": {"source": "dyld-cache", "path": "System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64"},
+          "helper": "System/Library/NanoTimeKit/FaceBundles/NTKPrideWeaveFaceBundleCompanion.bundle/NTKPrideWeaveA7Compat.dylib",
+          "profile": "patches/platforms/{platform}/pride-weave-draw.json"
+        }
+      ]
+    },
+    "graphics-compression": {
+      "changes": [
+        {
+          "type": "graphics",
+          "source": "dyld-cache",
+          "path": "System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64",
+          "profile": "patches/platforms/{platform}/graphics.json",
+          "patches": ["quartzcore-a7-compression-exclusion"]
+        }
+      ]
+    },
+    "gpu-userspace": {
+      "source": "gpu-userspace",
+      "all": true,
+      "preserve_directories": true
+    },
+    "gpu-pipeline-cache": {
+      "source": "gpu-pipeline-cache",
+      "all": true,
+      "preserve_directories": true
+    },
+    "fairplay": {
+      "source": "phone",
+      "paths": [
+        "usr/sbin/fairplayd.H2",
+        "System/Library/LaunchDaemons/com.apple.fairplayd.H2.plist"
+      ],
+      "changes": [
+        {
+          "type": "plist",
+          "source": "target",
+          "path": "{launchd_cache}",
+          "edits": [
+            {
+              "keys": ["LaunchDaemons", "/System/Library/LaunchDaemons/com.apple.fairplayd.A2.plist"],
+              "remove": true
+            },
+            {
+              "keys": ["LaunchDaemons", "/System/Library/LaunchDaemons/com.apple.fairplayd.H2.plist"],
+              "from": {"source": "phone", "path": "{launchd_cache}"}
+            }
+          ],
+          "sign": true
+        }
+      ]
+    },
+    "health": {
+      "source": "phone",
+      "paths": [
+        "System/Library/LaunchDaemons/com.apple.healthappd.plist"
+      ],
+      "directories": [
+        "Applications/Health.app",
+        "Applications/HealthPrivacyService.app",
+        "System/Library/Health/Assets",
+        "System/Library/Health/FeedItemPlugins",
+        "System/Library/Health/Plugins/ActivitySharingPlugin.bundle",
+        "System/Library/Health/Plugins/CompanionHealthPlugin.bundle",
+        "System/Library/Health/Plugins/HealthAppPlugin.bundle",
+        "System/Library/PrivateFrameworks/CompanionHealthDaemon.framework",
+        "System/Library/PrivateFrameworks/HealthEducationUI.framework",
+        "System/Library/PrivateFrameworks/HealthExperience.framework",
+        "System/Library/PrivateFrameworks/HealthExperienceUI.framework",
+        "System/Library/PrivateFrameworks/HealthExposureNotificationUI.framework",
+        "System/Library/PrivateFrameworks/HealthOntology.framework",
+        "System/Library/PrivateFrameworks/HealthPluginHost.framework",
+        "System/Library/PrivateFrameworks/HealthProfile.framework",
+        "System/Library/PrivateFrameworks/HealthRecordsUI.framework",
+        "System/Library/PrivateFrameworks/HealthToolbox.framework",
+        "System/Library/PrivateFrameworks/HealthVisualization.framework"
+      ],
+      "changes": [
+        {
+          "type": "plist",
+          "source": "target",
+          "path": "{launchd_cache}",
+          "edits": [
+            {
+              "keys": ["LaunchDaemons", "/System/Library/LaunchDaemons/com.apple.healthappd.plist"],
+              "from": {"source": "phone", "path": "{launchd_cache}"}
+            }
+          ],
+          "sign": true
+        }
+      ]
+    }
+  }
+}

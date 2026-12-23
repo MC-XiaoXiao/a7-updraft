@@ -1,0 +1,27 @@
+{
+  "0xfffffff007c2273c": {
+    "symbol": "_IOMalloc",
+    "evidence": "Size-taking IOKit allocator; original kalloc accounting wrapper"
+  },
+  "0xfffffff007c22794": {
+    "symbol": "_IOFree",
+    "evidence": "Pointer/size-taking IOKit free; original accounting wrapper"
+  },
+  "0xfffffff007aeff50": {
+    "symbol": "_vsnprintf",
+    "evidence": "Original formatter receives buffer, capacity, format, va_list and terminates when capacity remains"
+  },
+  "0xfffffff00774a49c": {
+    "symbol": "_copyout",
+    "evidence": "Original kernel-to-user validation/copy path; three arguments"
+  },
+  "0xfffffff007599510": {
+    "symbol": "_memmove",
+    "evidence": "Original memcpy/memmove shared implementation; native aliases share one address"
+  },
+  "0xfffffff007f69ba0": {
+    "symbol": "_n51_wifi_log_native_fffffff005f56df8",
+    "address": "0xfffffff005f56df8",
+    "evidence": "Dynamic-level CCLogStream wrapper forwards stream, level, -1, format and stack va_list to native 5f56594"
+  }
+}

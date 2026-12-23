@@ -1,0 +1,7 @@
+{
+  "abi": "wifi-device",
+  "vtable_checks": {},
+  "source_units": [
+    "AppleBCMWLANHSICDevice.S"
+  ]
+}

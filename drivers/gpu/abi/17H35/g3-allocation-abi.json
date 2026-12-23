@@ -1,0 +1,49 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "class": "AGXG3Allocation",
+  "super": "IOAccelSysMemory",
+  "native_super_instance_size": 400,
+  "instance_size": 464,
+  "virtual_count": 33,
+  "native_base": "ioaccel-memory-abi.json",
+  "geometry": "allocation-layout-abi.json",
+  "native_fields": "Same 64-byte geometry/control/tail extension as 17H35 AGXAllocation; own standard metaclass and structors, default resource mode zero",
+  "factories": {
+    "create": "Accelerator slot217 constructs the concrete object; retained family slot180 performs its native virtual initializer",
+    "withDescriptor": "Retained IOAccelSysMemory::withMemoryDescriptor retains descriptor, binds resource/size, increments native resource accounting and invokes factory180",
+    "withOptions": "Retained IOAccelSysMemory::withOptions invokes actual family buffer factory192, requests descriptor ownership/tag, binds options/task/shared/resource/size, then factory180"
+  },
+  "ownership": {
+    "inherits": "All 33 family slots except own destructor/getMetaClass use native implementations",
+    "wire": "lockMemory invokes native wire on first preparation, preserves capacity/accounting and descriptor prepare(0); map wire owns its native wire count",
+    "unwire": "Final native lock/map-wire completion invokes original descriptor complete(0), returns resident accounting and releases the descriptor at final object free",
+    "events": "Pending map native event stamps preserve its real allocation reference and pinned descriptor until original release checks allow reclamation",
+    "retirement": "Resource owner retains its allocation reference until mapped users retire. Accelerator cache/deferred-sweep orchestration is not implemented by this class"
+  },
+  "source": [
+    "include/IOAccel13Memory.h",
+    "include/AGXG3Allocation.h",
+    "kernel/AGXG3AllocationObject.cpp"
+  ],
+  "validation": {
+    "test": "tests/test_allocation_object.py",
+    "evidence": "local/gpu/tests/allocation-object-oracle.json",
+    "cases": [
+      "Concrete size/metaclass, all inherited slots, actual native init and memory registries; adoption retain, caller reference return and final descriptor/object free",
+      "Real lock/wire and native resident accounting through texture generation, map factory, GPU page table update, pending-event release, complete and final free",
+      "Native ordinary buffer allocation factory192, CPU-page alignment, ledger/tag API requests, object factory180/217, actual native wire/unwire and full reference cleanup"
+    ],
+    "provided": "System heap/physical memory and IOBuffer provider methods, ledger/tag/IOReport endpoints, accelerator budget/loader/work-loop/MMIO and GPU stamp fixture state",
+    "hardware_execution": false
+  },
+  "incomplete": [
+    "Concrete service start/stop and remaining hardware/event/profile/GL APIs; source memory factories are implemented in g3-accelerator-abi.json",
+    "Formal resource/user-client entry points and additional factory paths; ordinary native resource options/prepare chain is in g3-resource-abi.json",
+    "Real process CPU mapping/import execution; ordinary native shared resource CPU-map request chain is tested in test_shared_object.py",
+    "Accelerator cache/deferred resource sweep scheduling",
+    "DART/coherency/invalidation and actual GPU execution/completion/rendering"
+  ],
+  "resource_object": "g3-resource-abi.json",
+  "accelerator_service": "g3-accelerator-abi.json"
+}

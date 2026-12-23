@@ -1,0 +1,26 @@
+{
+  "build": "16H88",
+  "architecture": "arm64",
+  "methods": {
+    "interrupt_filter": {
+      "address": "0xfffffff0087440e0",
+      "size": 8,
+      "virtual_slot": 305
+    },
+    "interrupt_action": {
+      "address": "0xfffffff0087440e8",
+      "size": 148,
+      "virtual_slot": 306
+    },
+    "firmware_interrupt_dispatch": {
+      "address": "0xfffffff008759284",
+      "size": 372,
+      "virtual_slot": 59
+    }
+  },
+  "filter_result": true,
+  "factory": "IOFilterInterruptEventSource::filterInterruptEventSource",
+  "interrupt_action": "Reads sender interrupt index and calls firmware dispatcher; full stock dispatcher consumes multiple firmware rings",
+  "port_scope": "Normal control/boot ring on provider interrupt index 0 only. Other stock firmware rings and debug IRQs remain accelerator work.",
+  "source": "kernel/AGXG3FirmwareInterrupt.cpp; normal native iOS 13 factory/refcon/lifecycle APIs, no old private offsets"
+}

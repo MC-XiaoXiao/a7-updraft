@@ -1,0 +1,53 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "methods": {
+    "gart_publish": {
+      "address": "0xfffffff00688a400",
+      "size": 184,
+      "virtual_slot": 31
+    },
+    "firmware_publish": {
+      "address": "0xfffffff00688fcb0",
+      "size": 208,
+      "virtual_slot": 54
+    }
+  },
+  "gart_fields": {
+    "current_leaf": 880,
+    "current_directory": 884,
+    "current_catalog": 888,
+    "published_leaf": 892,
+    "published_directory": 896,
+    "published_catalog": 900,
+    "generation": 904,
+    "context_ids": [
+      600,
+      604,
+      608,
+      612
+    ]
+  },
+  "gart_result_encoding": "Encoded catalog[31:22], directory[21:12], leaf[11:0]",
+  "firmware_context_encoding": "Encoded catalog[31:22], directory[21:12], leaf[11:0]; identical final words on both versions",
+  "firmware_context_pointer_offset": 984,
+  "device_gart_path": [
+    424,
+    336
+  ],
+  "publication": {
+    "priority": [
+      "catalog",
+      "directory",
+      "leaf"
+    ],
+    "snapshot": "All counters after one highest-level increment",
+    "device_first": true,
+    "return_value": "Only target task changed; device may have changed even when false",
+    "inactive_context": -1
+  },
+  "source": "kernel/AGXG3MMU.c and AGXG3AddressSpace::publishContextTags",
+  "validation": "tests/test_mmu_state.py executes both original GART and complete recursive firmware publication functions; no hardware execution",
+  "integration": "AGXG3Task::publishPageTables -> ContextManager::publishTask -> FirmwareRuntime::publishTask -> AddressSpace::publishContextTags -> actual shared ContextTags",
+  "integration_validation": "tests/test_task.py compares the linked source task entry against complete16H88/17H35 firmware/GART publication for unbound, existing bound ID, device-only/combined changes, no-op and global task sharing device state. PTE edits are real source maps; hardware invalidation remains external."
+}

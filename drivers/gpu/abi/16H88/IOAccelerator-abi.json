@@ -1,0 +1,715 @@
+{
+  "architecture": "arm64",
+  "image": "/System/Library/PrivateFrameworks/IOAccelerator.framework/IOAccelerator",
+  "cache_uuid": "ab641c55979330a1bf66f86b951d0a03",
+  "base": "0x182f9b000",
+  "libraries": [
+    {
+      "path": "/System/Library/Frameworks/Foundation.framework/Foundation",
+      "kind": "0xc",
+      "current_version": 103225088,
+      "compatibility_version": 19660800
+    },
+    {
+      "path": "/System/Library/Frameworks/Security.framework/Security",
+      "kind": "0xc",
+      "current_version": 3819896579,
+      "compatibility_version": 65536
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+      "kind": "0xc",
+      "current_version": 103225088,
+      "compatibility_version": 9830400
+    },
+    {
+      "path": "/System/Library/Frameworks/IOSurface.framework/IOSurface",
+      "kind": "0xc",
+      "current_version": 65536,
+      "compatibility_version": 65536
+    },
+    {
+      "path": "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+      "kind": "0xc",
+      "current_version": 18022400,
+      "compatibility_version": 65536
+    },
+    {
+      "path": "/usr/lib/libSystem.B.dylib",
+      "kind": "0xc",
+      "current_version": 82115073,
+      "compatibility_version": 65536
+    },
+    {
+      "path": "/usr/lib/libobjc.A.dylib",
+      "kind": "0xc",
+      "current_version": 14942208,
+      "compatibility_version": 65536
+    }
+  ],
+  "version": {
+    "path": "/System/Library/PrivateFrameworks/IOAccelerator.framework/IOAccelerator",
+    "kind": "0xd",
+    "current_version": 65536,
+    "compatibility_version": 65536
+  },
+  "required_symbols": [
+    "_CFArrayAppendArray",
+    "_CFArrayCreateMutable",
+    "_CFArrayGetCount",
+    "_CFBooleanGetTypeID",
+    "_CFBooleanGetValue",
+    "_CFGetRetainCount",
+    "_CFGetTypeID",
+    "_CFRelease",
+    "_CFRetain",
+    "_CFStringCreateWithFormat",
+    "_IOConnectAddClient",
+    "_IOConnectCallAsyncScalarMethod",
+    "_IOConnectCallMethod",
+    "_IOConnectCallScalarMethod",
+    "_IOConnectCallStructMethod",
+    "_IOConnectMapMemory",
+    "_IOConnectRelease",
+    "_IONotificationPortCreate",
+    "_IONotificationPortDestroy",
+    "_IONotificationPortGetMachPort",
+    "_IONotificationPortSetDispatchQueue",
+    "_IOServiceOpen",
+    "_IOSurfaceBindAccel",
+    "_IOSurfaceGetGraphicsCommPageAddress",
+    "_OBJC_CLASS_$_NSObject",
+    "_OBJC_METACLASS_$_NSObject",
+    "_SecTaskCopyValueForEntitlement",
+    "_SecTaskCreateWithAuditToken",
+    "__Block_copy",
+    "__Block_release",
+    "__CFRuntimeCreateInstance",
+    "__CFRuntimeRegisterClass",
+    "__CFXPCCreateXPCObjectFromCFObject",
+    "__NSConcreteGlobalBlock",
+    "___CFConstantStringClassReference",
+    "___assert_rtn",
+    "___stack_chk_fail",
+    "___stack_chk_guard",
+    "__objc_empty_cache",
+    "__os_log_default",
+    "__os_log_fault_impl",
+    "__xpc_type_error",
+    "_abort",
+    "_bzero",
+    "_dispatch_async",
+    "_dispatch_get_global_queue",
+    "_dispatch_once",
+    "_dispatch_queue_create",
+    "_dispatch_release",
+    "_dispatch_retain",
+    "_dlsym",
+    "_free",
+    "_kCFAllocatorMallocZone",
+    "_kCFTypeArrayCallBacks",
+    "_kIOMasterPortDefault",
+    "_kdebug_trace",
+    "_kdebug_trace_string",
+    "_mach_task_self_",
+    "_malloc",
+    "_memcpy",
+    "_memset",
+    "_notify_register_dispatch",
+    "_objc_msgSend",
+    "_objc_msgSendSuper2",
+    "_os_log_type_enabled",
+    "_pid_for_task",
+    "_printf",
+    "_proc_pidpath",
+    "_pthread_mutex_init",
+    "_pthread_mutex_lock",
+    "_pthread_mutex_unlock",
+    "_pthread_mutexattr_destroy",
+    "_pthread_mutexattr_init",
+    "_pthread_mutexattr_settype",
+    "_strncpy",
+    "_xpc_connection_cancel",
+    "_xpc_connection_create_mach_service",
+    "_xpc_connection_get_audit_token",
+    "_xpc_connection_resume",
+    "_xpc_connection_send_message",
+    "_xpc_connection_set_event_handler",
+    "_xpc_dictionary_create",
+    "_xpc_dictionary_create_reply",
+    "_xpc_dictionary_get_remote_connection",
+    "_xpc_dictionary_set_bool",
+    "_xpc_dictionary_set_value",
+    "_xpc_get_type",
+    "_xpc_release",
+    "dyld_stub_binder"
+  ],
+  "imports": {
+    "_CFArrayAppendArray": {
+      "ordinal": 3,
+      "weak": false
+    },
+    "_CFArrayCreateMutable": {
+      "ordinal": 3,
+      "weak": false
+    },
+    "_CFArrayGetCount": {
+      "ordinal": 3,
+      "weak": false
+    },
+    "_CFBooleanGetTypeID": {
+      "ordinal": 3,
+      "weak": false
+    },
+    "_CFBooleanGetValue": {
+      "ordinal": 3,
+      "weak": false
+    },
+    "_CFGetRetainCount": {
+      "ordinal": 3,
+      "weak": false
+    },
+    "_CFGetTypeID": {
+      "ordinal": 3,
+      "weak": false
+    },
+    "_CFRelease": {
+      "ordinal": 3,
+      "weak": false
+    },
+    "_CFRetain": {
+      "ordinal": 3,
+      "weak": false
+    },
+    "_CFStringCreateWithFormat": {
+      "ordinal": 3,
+      "weak": false
+    },
+    "_IOConnectAddClient": {
+      "ordinal": 5,
+      "weak": false
+    },
+    "_IOConnectCallAsyncScalarMethod": {
+      "ordinal": 5,
+      "weak": false
+    },
+    "_IOConnectCallMethod": {
+      "ordinal": 5,
+      "weak": false
+    },
+    "_IOConnectCallScalarMethod": {
+      "ordinal": 5,
+      "weak": false
+    },
+    "_IOConnectCallStructMethod": {
+      "ordinal": 5,
+      "weak": false
+    },
+    "_IOConnectMapMemory": {
+      "ordinal": 5,
+      "weak": false
+    },
+    "_IOConnectRelease": {
+      "ordinal": 5,
+      "weak": false
+    },
+    "_IONotificationPortCreate": {
+      "ordinal": 5,
+      "weak": false
+    },
+    "_IONotificationPortDestroy": {
+      "ordinal": 5,
+      "weak": false
+    },
+    "_IONotificationPortGetMachPort": {
+      "ordinal": 5,
+      "weak": false
+    },
+    "_IONotificationPortSetDispatchQueue": {
+      "ordinal": 5,
+      "weak": false
+    },
+    "_IOServiceOpen": {
+      "ordinal": 5,
+      "weak": false
+    },
+    "_IOSurfaceBindAccel": {
+      "ordinal": 4,
+      "weak": false
+    },
+    "_IOSurfaceGetGraphicsCommPageAddress": {
+      "ordinal": 4,
+      "weak": false
+    },
+    "_OBJC_CLASS_$_NSObject": {
+      "ordinal": 7,
+      "weak": false
+    },
+    "_OBJC_METACLASS_$_NSObject": {
+      "ordinal": 7,
+      "weak": false
+    },
+    "_SecTaskCopyValueForEntitlement": {
+      "ordinal": 2,
+      "weak": false
+    },
+    "_SecTaskCreateWithAuditToken": {
+      "ordinal": 2,
+      "weak": false
+    },
+    "__Block_copy": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "__Block_release": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "__CFRuntimeCreateInstance": {
+      "ordinal": 3,
+      "weak": false
+    },
+    "__CFRuntimeRegisterClass": {
+      "ordinal": 3,
+      "weak": false
+    },
+    "__CFXPCCreateXPCObjectFromCFObject": {
+      "ordinal": 3,
+      "weak": false
+    },
+    "__NSConcreteGlobalBlock": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "___CFConstantStringClassReference": {
+      "ordinal": 3,
+      "weak": false
+    },
+    "___assert_rtn": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "___stack_chk_fail": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "___stack_chk_guard": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "__objc_empty_cache": {
+      "ordinal": 7,
+      "weak": false
+    },
+    "__os_log_default": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "__os_log_fault_impl": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "__xpc_type_error": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_abort": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_bzero": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_dispatch_async": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_dispatch_get_global_queue": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_dispatch_once": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_dispatch_queue_create": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_dispatch_release": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_dispatch_retain": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_dlsym": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_free": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_kCFAllocatorMallocZone": {
+      "ordinal": 3,
+      "weak": false
+    },
+    "_kCFTypeArrayCallBacks": {
+      "ordinal": 3,
+      "weak": false
+    },
+    "_kIOMasterPortDefault": {
+      "ordinal": 5,
+      "weak": false
+    },
+    "_kdebug_trace": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_kdebug_trace_string": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_mach_task_self_": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_malloc": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_memcpy": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_memset": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_notify_register_dispatch": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_objc_msgSend": {
+      "ordinal": 7,
+      "weak": false
+    },
+    "_objc_msgSendSuper2": {
+      "ordinal": 7,
+      "weak": false
+    },
+    "_os_log_type_enabled": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_pid_for_task": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_printf": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_proc_pidpath": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_pthread_mutex_init": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_pthread_mutex_lock": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_pthread_mutex_unlock": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_pthread_mutexattr_destroy": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_pthread_mutexattr_init": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_pthread_mutexattr_settype": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_strncpy": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_xpc_connection_cancel": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_xpc_connection_create_mach_service": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_xpc_connection_get_audit_token": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_xpc_connection_resume": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_xpc_connection_send_message": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_xpc_connection_set_event_handler": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_xpc_dictionary_create": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_xpc_dictionary_create_reply": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_xpc_dictionary_get_remote_connection": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_xpc_dictionary_set_bool": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_xpc_dictionary_set_value": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_xpc_get_type": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "_xpc_release": {
+      "ordinal": 6,
+      "weak": false
+    },
+    "dyld_stub_binder": {
+      "ordinal": 6,
+      "weak": false
+    }
+  },
+  "exports": {
+    "_IOAccelCLContextCreate": 6492387560,
+    "_IOAccelCLContextFinish": 6492387588,
+    "_IOAccelCLContextFinishFenceEvent": 6492387620,
+    "_IOAccelCLContextFinishResourceSysMem": 6492387640,
+    "_IOAccelCLContextFlushResourceSysMem": 6492387636,
+    "_IOAccelCLContextGetConnect": 6492387580,
+    "_IOAccelCLContextGetDataBufferClassCount": 6492387592,
+    "_IOAccelCLContextGetDataBufferResource": 6492387608,
+    "_IOAccelCLContextGetFenceBuffer": 6492387628,
+    "_IOAccelCLContextGetSidebandBuffer": 6492387624,
+    "_IOAccelCLContextReclaimResources": 6492387612,
+    "_IOAccelCLContextRelease": 6492387568,
+    "_IOAccelCLContextRequestDataBuffer": 6492387604,
+    "_IOAccelCLContextSetDataBufferClassUsedBytes": 6492387596,
+    "_IOAccelCLContextSetExecutableName": 6492387616,
+    "_IOAccelCLContextSubmitDataBuffers": 6492387600,
+    "_IOAccelCLContextTestResourceSysMem": 6492387632,
+    "_IOAccelCommandQueueCreate": 6492381748,
+    "_IOAccelCommandQueueCreateWithQoS": 6492380872,
+    "_IOAccelCommandQueueGetConnect": 6492381780,
+    "_IOAccelCommandQueueGetGlobalTraceObjectID": 6492382200,
+    "_IOAccelCommandQueueGetTypeID": 6492380772,
+    "_IOAccelCommandQueueRelease": 6492381768,
+    "_IOAccelCommandQueueSetDispatchQueue": 6492381760,
+    "_IOAccelCommandQueueSetPriorityAndBackground": 6492382072,
+    "_IOAccelCommandQueueSetQualityOfService": 6492382136,
+    "_IOAccelCommandQueueSubmitCommandBuffers": 6492381844,
+    "_IOAccelContextAddResource": 6492378996,
+    "_IOAccelContextCreate": 6492377024,
+    "_IOAccelContextEnableBlockFences": 6492379288,
+    "_IOAccelContextFinish": 6492377464,
+    "_IOAccelContextFinishFenceEvent": 6492377596,
+    "_IOAccelContextFinishResourceSysMem": 6492379204,
+    "_IOAccelContextFlushResourceSysMem": 6492379156,
+    "_IOAccelContextGetConnect": 6492377400,
+    "_IOAccelContextGetDataBufferClassCount": 6492378480,
+    "_IOAccelContextGetDataBufferResource": 6492378448,
+    "_IOAccelContextGetFenceBuffer": 6492378744,
+    "_IOAccelContextGetSidebandBuffer": 6492378636,
+    "_IOAccelContextGetTypeID": 6492376924,
+    "_IOAccelContextReclaimResources": 6492378488,
+    "_IOAccelContextRelease": 6492377388,
+    "_IOAccelContextRequestDataBuffer": 6492378196,
+    "_IOAccelContextSetBackgroundRendering": 6492378940,
+    "_IOAccelContextSetBlockFenceOnQueue": 6492379916,
+    "_IOAccelContextSetDataBufferClassUsedBytes": 6492377656,
+    "_IOAccelContextSetExecutableName": 6492378516,
+    "_IOAccelContextSubmitDataBuffers": 6492377680,
+    "_IOAccelContextSubmitDataBuffersExt": 6492378160,
+    "_IOAccelContextSubmitDataBuffersExt2": 6492377724,
+    "_IOAccelContextTestResourceSysMem": 6492379040,
+    "_IOAccelDeviceCreate": 6492373412,
+    "_IOAccelDeviceCreateWithAPIProperty": 6492373420,
+    "_IOAccelDeviceGetConfig": 6492374212,
+    "_IOAccelDeviceGetConfig64": 6492374364,
+    "_IOAccelDeviceGetConnect": 6492374692,
+    "_IOAccelDeviceGetCurrentTraceFilter": 6492375340,
+    "_IOAccelDeviceGetGlobalTraceObjectID": 6492375472,
+    "_IOAccelDeviceGetMaxResourceSize": 6492374604,
+    "_IOAccelDeviceGetName": 6492374756,
+    "_IOAccelDeviceGetNextGlobalTraceID": 6492374948,
+    "_IOAccelDeviceGetResidentSize": 6492375480,
+    "_IOAccelDeviceGetSharedMemorySize": 6492374516,
+    "_IOAccelDeviceGetTypeID": 6492373312,
+    "_IOAccelDeviceRelease": 6492374192,
+    "_IOAccelDeviceTestEvent": 6492374204,
+    "_IOAccelDeviceTestEventFast": 6492384872,
+    "_IOAccelDeviceTraceEvent": 6492375204,
+    "_IOAccelDeviceTraceObjectLabel": 6492375240,
+    "_IOAccelGLContextCreate": 6492382444,
+    "_IOAccelGLContextFinish": 6492382472,
+    "_IOAccelGLContextFinishFenceEvent": 6492382512,
+    "_IOAccelGLContextFinishResourceSysMem": 6492382532,
+    "_IOAccelGLContextFlushResourceSysMem": 6492382528,
+    "_IOAccelGLContextGetConnect": 6492382464,
+    "_IOAccelGLContextGetDataBufferClassCount": 6492382476,
+    "_IOAccelGLContextGetDataBufferResource": 6492382500,
+    "_IOAccelGLContextGetFenceBuffer": 6492382520,
+    "_IOAccelGLContextGetSidebandBuffer": 6492382516,
+    "_IOAccelGLContextReclaimResources": 6492382504,
+    "_IOAccelGLContextRelease": 6492382452,
+    "_IOAccelGLContextRequestDataBuffer": 6492382496,
+    "_IOAccelGLContextSetDataBufferClassUsedBytes": 6492382480,
+    "_IOAccelGLContextSetExecutableName": 6492382508,
+    "_IOAccelGLContextSubmitDataBuffers": 6492382484,
+    "_IOAccelGLContextSubmitDataBuffersExt": 6492382488,
+    "_IOAccelGLContextSubmitDataBuffersExt2": 6492382492,
+    "_IOAccelGLContextTestResourceSysMem": 6492382524,
+    "_IOAccelKillClient_LeakingContext": 6492376764,
+    "_IOAccelLogContextLeak": 6492376776,
+    "_IOAccelMemoryInfoDeregisterAPICollectionBlock": 6492388216,
+    "_IOAccelMemoryInfoRegisterAPICollectionBlock": 6492387728,
+    "_IOAccelResourceCheckSysMem": 6492384388,
+    "_IOAccelResourceClientSharedRetain": 6492383264,
+    "_IOAccelResourceCreate": 6492382636,
+    "_IOAccelResourceCreateAllocationIdentifierSet": 6492384484,
+    "_IOAccelResourceCreateDataBuffer": 6492383292,
+    "_IOAccelResourceFinishEvent": 6492384180,
+    "_IOAccelResourceFinishSysMem": 6492384456,
+    "_IOAccelResourceGetClientShared": 6492383588,
+    "_IOAccelResourceGetClientSharedPrivate": 6492383728,
+    "_IOAccelResourceGetDataBytes": 6492383432,
+    "_IOAccelResourceGetDataSize": 6492383540,
+    "_IOAccelResourceGetGPUVirtualAddress": 6492383556,
+    "_IOAccelResourceGetGlobalTraceObjectID": 6492384504,
+    "_IOAccelResourceGetPrivate": 6492383564,
+    "_IOAccelResourceGetResidentDataSize": 6492383548,
+    "_IOAccelResourceGetTypeID": 6492382536,
+    "_IOAccelResourceListAddResource": 6492385604,
+    "_IOAccelResourceListAddResourceNoThreshold": 6492385152,
+    "_IOAccelResourceListDestroy": 6492385136,
+    "_IOAccelResourceListInit": 6492384976,
+    "_IOAccelResourceListMerge": 6492386048,
+    "_IOAccelResourceListMergeLists": 6492386532,
+    "_IOAccelResourceListReset": 6492386544,
+    "_IOAccelResourceListShowResources": 6492386628,
+    "_IOAccelResourcePageoff": 6492383908,
+    "_IOAccelResourceRelease": 6492383420,
+    "_IOAccelResourceSetPurgeable": 6492383992,
+    "_IOAccelResourceTestEvent": 6492384152,
+    "_IOAccelSharedAllocateFenceMemory": 6492376480,
+    "_IOAccelSharedCreate": 6492375892,
+    "_IOAccelSharedCreateDeviceShmem": 6492376252,
+    "_IOAccelSharedDestroyDeviceShmem": 6492376412,
+    "_IOAccelSharedGetConnect": 6492376188,
+    "_IOAccelSharedGetGlobalTraceObjectID": 6492376472,
+    "_IOAccelSharedGetTypeID": 6492375792,
+    "_IOAccelSharedRelease": 6492376176,
+    "_IOAccelSharedSetWaitForGPUCallback": 6492376136,
+    "_IOAccelVideoContextCreate": 6492387644,
+    "_IOAccelVideoContextFinish": 6492387672,
+    "_IOAccelVideoContextFinishFenceEvent": 6492387704,
+    "_IOAccelVideoContextFinishResourceSysMem": 6492387724,
+    "_IOAccelVideoContextFlushResourceSysMem": 6492387720,
+    "_IOAccelVideoContextGetConnect": 6492387664,
+    "_IOAccelVideoContextGetDataBufferClassCount": 6492387676,
+    "_IOAccelVideoContextGetDataBufferResource": 6492387692,
+    "_IOAccelVideoContextGetFenceBuffer": 6492387712,
+    "_IOAccelVideoContextGetSidebandBuffer": 6492387708,
+    "_IOAccelVideoContextReclaimResources": 6492387696,
+    "_IOAccelVideoContextRelease": 6492387652,
+    "_IOAccelVideoContextRequestDataBuffer": 6492387688,
+    "_IOAccelVideoContextSetDataBufferClassUsedBytes": 6492387680,
+    "_IOAccelVideoContextSetExecutableName": 6492387700,
+    "_IOAccelVideoContextSubmitDataBuffers": 6492387684,
+    "_IOAccelVideoContextTestResourceSysMem": 6492387716,
+    "_OBJC_CLASS_$_IOAccelMTLEvent": 7385937952,
+    "_OBJC_IVAR_$_IOAccelMTLEvent._eventName": 7385937940,
+    "_OBJC_IVAR_$_IOAccelMTLEvent._globalTraceObjectID": 7385937944,
+    "_OBJC_IVAR_$_IOAccelMTLEvent._sharedRef": 7385937936,
+    "_OBJC_METACLASS_$_IOAccelMTLEvent": 7385937992,
+    "___globalCommPage": 7421656112
+  },
+  "classes": {
+    "IOAccelMTLEvent": {
+      "instance_start": 8,
+      "instance_size": 32,
+      "address": "0x1b83c7820",
+      "super_address": "0x1ba50feb0",
+      "isa_address": "0x1b83c7848",
+      "methods": [
+        {
+          "selector": "encodeKernelSignalEventCommandArgs:value:",
+          "types": "I32@0:8^{IOAccelKernelCommandSignalOrWaitEventArgs=IIQ}16Q24",
+          "imp": "0x182f9de2c"
+        },
+        {
+          "selector": "encodeKernelWaitEventCommandArgs:value:",
+          "types": "I32@0:8^{IOAccelKernelCommandSignalOrWaitEventArgs=IIQ}16Q24",
+          "imp": "0x182f9de48"
+        },
+        {
+          "selector": "initWithShared:",
+          "types": "@24@0:8^{__IOAccelShared={__CFRuntimeBase=QAQ}^{__IOAccelDevice}I@?Q{os_unfair_lock_s=I}^{IOAcceldirtyRingRO}^{IOAcceldirtyRingRW}^{IOAccelDirtyResourceCommand}I}16",
+          "imp": "0x182f9dc8c"
+        },
+        {
+          "selector": "dealloc",
+          "types": "v16@0:8",
+          "imp": "0x182f9dd98"
+        }
+      ],
+      "ivars": [
+        {
+          "name": "_sharedRef",
+          "types": "^{__IOAccelShared={__CFRuntimeBase=QAQ}^{__IOAccelDevice}I@?Q{os_unfair_lock_s=I}^{IOAcceldirtyRingRO}^{IOAcceldirtyRingRW}^{IOAccelDirtyResourceCommand}I}",
+          "offset": 8,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_eventName",
+          "types": "I",
+          "offset": 16,
+          "size": 4,
+          "alignment_log2": 2
+        },
+        {
+          "name": "_globalTraceObjectID",
+          "types": "Q",
+          "offset": 24,
+          "size": 8,
+          "alignment_log2": 3
+        }
+      ],
+      "class_methods": [],
+      "super": "NSObject"
+    }
+  }
+}

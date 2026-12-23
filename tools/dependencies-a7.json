@@ -1,0 +1,101 @@
+{
+  "cctools-port": {
+    "ref": "904de2a71d4da6a9b30d2efaf912a10ddc7d9ddb",
+    "url": "https://codeload.github.com/tpoechtrager/cctools-port/tar.gz/904de2a71d4da6a9b30d2efaf912a10ddc7d9ddb",
+    "archive": "cctools-port-904de2a71d4da6a9b30d2efaf912a10ddc7d9ddb.tar.gz"
+  },
+  "host-dispatch": {
+    "ref": "323b9b4e0ca05d6c56a0c2f2d7d8d47363e612b7",
+    "url": "https://codeload.github.com/tpoechtrager/apple-libdispatch/tar.gz/323b9b4e0ca05d6c56a0c2f2d7d8d47363e612b7",
+    "archive": "host-dispatch-323b9b4e0ca05d6c56a0c2f2d7d8d47363e612b7.tar.gz"
+  },
+  "tcsh": {
+    "ref": "f773aba56aa128a38712987b1b8bdbc393d1e4d0",
+    "url": "https://codeload.github.com/tcsh-org/tcsh/tar.gz/f773aba56aa128a38712987b1b8bdbc393d1e4d0",
+    "archive": "tcsh-f773aba56aa128a38712987b1b8bdbc393d1e4d0.tar.gz"
+  },
+  "unifdef": {
+    "ref": "da688503bef95b40c5edcba1a467b27991f0fb97",
+    "version": "unifdef-2.12",
+    "release_date": "2020-02-14",
+    "url": "https://codeload.github.com/fanf2/unifdef/tar.gz/da688503bef95b40c5edcba1a467b27991f0fb97",
+    "archive": "unifdef-da688503bef95b40c5edcba1a467b27991f0fb97.tar.gz"
+  },
+  "bootstrap_cmds": {
+    "ref": "refs/tags/bootstrap_cmds-138",
+    "version": "mig-138",
+    "url": "https://codeload.github.com/apple-oss-distributions/bootstrap_cmds/tar.gz/refs/tags/bootstrap_cmds-138",
+    "archive": "bootstrap_cmds-138.tar.gz"
+  },
+  "AvailabilityVersions": {
+    "ref": "refs/tags/AvailabilityVersions-151",
+    "version": "151",
+    "url": "https://codeload.github.com/apple-oss-distributions/AvailabilityVersions/tar.gz/refs/tags/AvailabilityVersions-151",
+    "archive": "AvailabilityVersions-151.tar.gz"
+  },
+  "compiler-rt": {
+    "ref": "69445f095c22aac2388f939bedebf224a6efcdaf",
+    "url": "https://codeload.github.com/llvm-mirror/compiler-rt/tar.gz/69445f095c22aac2388f939bedebf224a6efcdaf",
+    "archive": "compiler-rt-69445f095c22aac2388f939bedebf224a6efcdaf.tar.gz"
+  },
+  "libdispatch-1173.100.2": {
+    "ref": "refs/tags/libdispatch-1173.100.2",
+    "url": "https://codeload.github.com/apple-oss-distributions/libdispatch/tar.gz/refs/tags/libdispatch-1173.100.2",
+    "archive": "libdispatch-1173.100.2.tar.gz"
+  },
+  "libplatform-220.100.1": {
+    "ref": "refs/tags/libplatform-220.100.1",
+    "url": "https://codeload.github.com/apple-oss-distributions/libplatform/tar.gz/refs/tags/libplatform-220.100.1",
+    "archive": "libplatform-220.100.1.tar.gz"
+  },
+  "libdispatch-1271.120.2": {
+    "ref": "refs/tags/libdispatch-1271.120.2",
+    "url": "https://codeload.github.com/apple-oss-distributions/libdispatch/tar.gz/refs/tags/libdispatch-1271.120.2",
+    "archive": "libdispatch-1271.120.2.tar.gz"
+  },
+  "libplatform-254.80.2": {
+    "ref": "refs/tags/libplatform-254.80.2",
+    "url": "https://codeload.github.com/apple-oss-distributions/libplatform/tar.gz/refs/tags/libplatform-254.80.2",
+    "archive": "libplatform-254.80.2.tar.gz"
+  },
+  "libdispatch-1325.120.2": {
+    "ref": "refs/tags/libdispatch-1325.120.2",
+    "url": "https://codeload.github.com/apple-oss-distributions/libdispatch/tar.gz/refs/tags/libdispatch-1325.120.2",
+    "archive": "libdispatch-1325.120.2.tar.gz"
+  },
+  "libplatform-273.100.5": {
+    "ref": "refs/tags/libplatform-273.100.5",
+    "url": "https://codeload.github.com/apple-oss-distributions/libplatform/tar.gz/refs/tags/libplatform-273.100.5",
+    "archive": "libplatform-273.100.5.tar.gz"
+  },
+  "unixnu-clang-tc-24.04-b6dbb345d9f6236d": {
+    "ref": "refs/tags/tc-24.04-b6dbb345d9f6236d",
+    "url": "https://github.com/ilylty/unixnu-toolchain/releases/download/tc-24.04-b6dbb345d9f6236d/unixnu-linux-toolchain-tc-24.04-b6dbb345d9f6236d.tar.zst",
+    "archive": "unixnu-linux-toolchain-tc-24.04-b6dbb345d9f6236d.tar.zst",
+    "unpack_members": [
+      "unixnu-linux/llvm/bin/clang",
+      "unixnu-linux/llvm/bin/clang-24",
+      "unixnu-linux/llvm/lib/clang/24"
+    ]
+  },
+  "sshrd": {
+    "ref": "d99ec4a19172b87d80fd9dea25eabf39291425a0",
+    "url": "https://codeload.github.com/verygenericname/SSHRD_Script/tar.gz/d99ec4a19172b87d80fd9dea25eabf39291425a0",
+    "archive": "sshrd-d99ec4a19172b87d80fd9dea25eabf39291425a0.tar.gz"
+  },
+  "sshtars": {
+    "ref": "6c05c8a74095c63e1d130ecbf309d77efa6d17d5",
+    "url": "https://codeload.github.com/verygenericname/sshtars/tar.gz/6c05c8a74095c63e1d130ecbf309d77efa6d17d5",
+    "archive": "sshtars-6c05c8a74095c63e1d130ecbf309d77efa6d17d5.tar.gz"
+  },
+  "DyldExtractor": {
+    "ref": "2.2.2",
+    "url": "https://files.pythonhosted.org/packages/11/9d/4d182c9bd393611fb4f81b549e4a03ce964b49d40430713656662abda319/dyldextractor-2.2.2.tar.gz",
+    "archive": "dyldextractor-2.2.2.tar.gz",
+    "python_environment": "dyldextractor",
+    "python_packages": [
+      "setuptools==80.10.2",
+      "numpy==2.4.6"
+    ]
+  }
+}

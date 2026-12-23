@@ -1,0 +1,68 @@
+{
+  "target": "iOS13.7 arm64 / A7 firmware record pools",
+  "class": "AGXG3FirmwareWorkPool",
+  "instance_size": 56,
+  "native16H88": {
+    "43": {
+      "address": "0xfffffff008758234",
+      "size": 556
+    },
+    "47": {
+      "address": "0xfffffff008758ae4",
+      "size": 556
+    },
+    "48": {
+      "address": "0xfffffff008758d10",
+      "size": 556
+    },
+    "49": {
+      "address": "0xfffffff008758f3c",
+      "size": 556
+    },
+    "sizes85": {
+      "address": "0xfffffff00875a604",
+      "size": 56
+    },
+    "44": {
+      "address": "0xfffffff008758460",
+      "size": 556
+    },
+    "45": {
+      "address": "0xfffffff00875868c",
+      "size": 556
+    }
+  },
+  "fields": {
+    "events": 0,
+    "allocation": 8,
+    "mapping": 16,
+    "CPU": 24,
+    "snapshots": 32,
+    "stride": 40,
+    "count": 48,
+    "cursor": 52
+  },
+  "owner_fields": {
+    "class_bytes": 4640,
+    "work_pools": 3760,
+    "prepared_mask": 3984,
+    "shared_TA_stream": 3640,
+    "render_stream": 4200,
+    "render_work_pools": 4312,
+    "render_prepared_mask": 4424,
+    "render_stream_ready": 4428
+  },
+  "record_units": {
+    "TA": 1408,
+    "barrier": 64,
+    "auxiliary5": 64,
+    "auxiliary6": 64,
+    "render": 2240,
+    "standalone_render": 1600,
+    "CL": 704
+  },
+  "init": "CPU-page-round unit*requested; derive count from rounded capacity/unit; native13 kernel-task allocation/cache|22/global-task map70007, descriptor CPU address and initialized64byte snapshots. Native prepare is a separate owner stage.",
+  "take": "First probe tests bit0, later probes test whole return nonzero; advance32bit cursor modulo count, U32 offset=index*U32stride. Retry whole scan, IOSleep1 every8 retry passes; add retry passes to caller64bit counter. No added timeout.",
+  "ownership": "Source accelerator owns4 TA/barrier/aux pools and2 render pools, plus independent TA/render streams. Render initialization prepares2240/1600-byte pools then creates engine0 stream with448-byte units and sum of actual pool counts. Complete prepared refs and free after hardware quiescence before global-task teardown. Source service remains abstract. Compute owns the separate176-byte AGXG3CLWorkStorage, with704-byte records/192-byte engine2 stream; see g3-cl-firmware-work-abi.json.",
+  "ABI": "All IOKit memory/map/event interfaces use17H35. A7 record formats are private firmware data."
+}

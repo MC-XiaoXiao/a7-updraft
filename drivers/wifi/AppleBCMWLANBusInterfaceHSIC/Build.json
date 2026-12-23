@@ -1,0 +1,16 @@
+{
+  "include_dirs": [
+    "../AppleBCMWLANCoreLegacy"
+  ],
+  "abi": "wifi-hsic",
+  "vtable_checks": {},
+  "source_units": [
+    "AppleBCMWLANHSICKernelABI.S",
+    "AppleBCMWLANBusInterfaceHSIC.S",
+    "AppleBCMWLANCallbackEventSource.cpp",
+    "AppleBCMWLANChipManagerHSIC.cpp",
+    "AppleBCMWLANHSICMbufAdapter.cpp",
+    "AppleBCMWLANHSICMbufBouncingAdapter.cpp",
+    "AppleBCMWLANHSICMdWrapper.cpp"
+  ]
+}

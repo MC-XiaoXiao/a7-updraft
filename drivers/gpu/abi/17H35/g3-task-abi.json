@@ -1,0 +1,125 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "class": "AGXG3Task",
+  "super": "IOAccelTask",
+  "native_super_instance_size": 600,
+  "instance_size": 9088,
+  "virtual_count": 25,
+  "source": [
+    "include/AGXG3Task.h",
+    "kernel/AGXG3Task.cpp",
+    "include/IOAccel13Task.h"
+  ],
+  "native_base": "ioaccel-task-abi.json",
+  "profile": {
+    "va_regions": 10,
+    "region_source": "16H88 normal G3 hardware regions",
+    "shared_aperture_base": "0x800000000",
+    "shared_aperture_bytes": "0x400000",
+    "normal_task_ids": 7,
+    "reserved_device_id": 0
+  },
+  "construction": "Native IOAccelTask initialization and prepared dummy descriptor. Ordinary tasks own a private G3 root and VA allocator with shared leaf attachment; the global task borrows the firmware resource root and allocator and uses reserved context ID0 in group3.",
+  "submission": "publishPageTables sends device-first generation publication through the context manager and firmware runtime to live shared tags. It returns only task change. Caller completes invalidation and assigns native channel stamp before acquireContext; acquisition records ID and task wait list only on success.",
+  "free": "Inherited native IOAccelTask release waits on task events. Ordinary tasks release their own page tables, context IDs and VA allocator. Both roles release their dummy descriptor and call native IOAccelTask::free; the global task leaves firmware resources and reserved device context0 alive.",
+  "borrows": [
+    "accelerator",
+    "native event machine",
+    "shared page-table pool",
+    "context manager and firmware dependencies",
+    "global role: firmware resources, including device root and VA allocator"
+  ],
+  "native_task_layout": {
+    "event_list": 32,
+    "event_list_bytes": 64
+  },
+  "original_lifecycle_evidence": {
+    "16H88": {
+      "functions": {
+        "gart_base_init": {
+          "address": "0xfffffff00876f000",
+          "size": 1100
+        },
+        "gart_base_free": {
+          "address": "0xfffffff00876ed88",
+          "size": 304
+        }
+      }
+    },
+    "17H35": {
+      "functions": {
+        "legacy_init": {
+          "address": "0xfffffff00688932c",
+          "size": 1676
+        },
+        "legacy_free": {
+          "address": "0xfffffff006888f34",
+          "size": 68
+        },
+        "gart_base_free": {
+          "address": "0xfffffff0068a34b0",
+          "size": 1112
+        }
+      }
+    }
+  },
+  "validation": {
+    "test": "tests/test_task.py",
+    "evidence": "local/gpu/tests/task-oracle.json",
+    "metaclass": "Actual OSObject and IOAccelTask metaclass constructors plus compiled AGXG3Task module initializer/terminator and actual instance counting; stalled-class buffer and mutex state supplied; no OSKext dictionary publication",
+    "cases": [
+      "Private catalogs and mappings; shared leaves; native VA reservation/return",
+      "Extra native retain and pending final release; real context tables and notifications; completed release and ID reuse",
+      "Seven pending IDs, 500 original sleeps, failed acquire without a task stamp; completed eviction then releasing the old owner preserves replacement root",
+      "Catalog/directory/dummy descriptor allocation and prepare failures; native task release and subsequent construction succeed",
+      "Two resource ranges sharing a leaf table; last return releases backing and VA can be reused; trailing VA guard page receives no table backing",
+      "Native IOAccelMemoryMap address lifecycle via task slots 20/21: ten regions, native list/flag bookkeeping, duplicate allocation, explicit/automatic/pending release, owned-state failure and VA exhaustion",
+      "Global task uses firmware root and VA allocator on 4KB/16KB GPU pages, retains context0 and startup PTEs through two task lifetimes, reuses released ranges, and maps actual work/channel storage into that root"
+    ],
+    "provided": "Physical segments, system heap, MMIO/firmware responses, work-loop scheduling and GPU stamps/quiescence",
+    "global_task_test": "tests/test_accelerator_object.py::test_global_task_shares_reserved_firmware_root_and_ranges and tests/test_firmware_work_pool.py::test_all_owned_pools_PTEs_and_mapped_TA_records"
+  },
+  "incomplete": [
+    "Concrete service start/stop and remaining hardware/event/profile/GL APIs; source memory factories are implemented in g3-accelerator-abi.json",
+    "DART/coherency and hardware invalidation backend",
+    "GPU completion and executable accelerator Kext",
+    "Concrete service/user-client/scheduler connection; source memory factory and resource/shape/map producers are covered in g3-accelerator-abi.json"
+  ],
+  "hardware_execution": false,
+  "normal_resource_ranges": "allocateRange reserves G3 VA plus trailing padding and retains directory/leaf backings for requested bytes. Physical pages map separately; deallocateRange follows completed unmap/fences/invalidation, returns VA then releases backings.",
+  "address_map_callbacks": {
+    "allocate_virtual_slot": 20,
+    "deallocate_virtual_slot": 21,
+    "map_base_size": 264,
+    "state": "One owned sidecar range token per native map; no foreign GPU-specific map fields are overwritten. Native task region capacities and usage are maintained.",
+    "lifetime": "Mapping users and address ownership are released before final task destruction; accelerator completion/invalidation orchestration remains external"
+  },
+  "dummy_page": "Owned IOBufferMemoryDescriptor::withOptions(0,1,1), prepare(0), first byte zeroed, complete/release at task destruction; matching native GART dummy backing request",
+  "physical_map_backend": "g3-memory-map-abi.json",
+  "accelerator_service": "g3-accelerator-abi.json",
+  "global_task": {
+    "borrowed_firmware_resources_offset": 9080,
+    "context_ids": [
+      -1,
+      -1,
+      -1,
+      0
+    ],
+    "address_space": "Same root as FirmwareResources and META catalog slot0",
+    "virtual_addresses": "Same allocator as firmware image, shared groups, MMIO and hardware memory; global maps reserve subsequent free ranges",
+    "lifetime": "Release all global mappings and the task before FirmwareResources; no private root or allocator teardown"
+  },
+  "publication": {
+    "entry": "bool AGXG3Task::publishPageTables()",
+    "flow": [
+      "ContextManager::publishTask(&context)",
+      "FirmwareRuntime::publishTask(owners[0], task)",
+      "AddressSpace::publishContextTags(device space/IDs, task IDs, live firmware ContextTags)"
+    ],
+    "layout_change": false,
+    "hardware_invalidation": false,
+    "registration": "Separate acquireContext binds a new ID with the current published token; existing IDs receive subsequent tag updates without another root notification",
+    "validation": "tests/test_task.py::test_task_publication_to_live_firmware_tags_before_and_after_binding; both complete original firmware functions and GART publishers; 4KB/16KB GPU pages"
+  }
+}

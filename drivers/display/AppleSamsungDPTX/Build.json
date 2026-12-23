@@ -1,0 +1,26 @@
+{
+  "abi_by_ios": {"13": "dptx", "15": "dptx"},
+  "native_libraries": [
+    "com.apple.driver.AppleANXDPTX"
+  ],
+  "match_native_library_versions": true,
+  "vtable_checks": {
+    "AppleANXDPTXController": "AppleANXDPTXController",
+    "AppleSamsungDPTXControllerS5L8960X": "AppleANXDPTXController",
+    "AppleDPTXPHYBase": "AppleDPTXPHYBase",
+    "AppleDPTXPHY": "AppleDPTXPHY",
+    "AppleSamsungDPTXPHYS5L8960X": "AppleDPTXPHY"
+  },
+  "source_units": [
+    "ControllerStartup.cpp",
+    "ControllerHardware.cpp",
+    "ControllerPower.cpp",
+    "ControllerVideo.cpp",
+    "ControllerVideoInput.cpp",
+    "ControllerInterrupt.cpp",
+    "ControllerTransport.cpp",
+    "ControllerLink.cpp",
+    "PHY.cpp",
+    "LinkCalibration.cpp"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "implementation": "Native J96 iOS 13/14/15 AppleT7000CLPC with N51 codeless matching and fail-closed Cyclone hardware profiles; no replacement of the native class ABI or control policy",
+  "intended_inheritance": [
+    "IOService",
+    "AppleCLPC",
+    "AppleT7000CLPC"
+  ],
+  "reference": {
+    "author": "Apple Inc. (original binary implementation)",
+    "product": "iPhone6,1 / N51AP",
+    "version": "12.5.8",
+    "build": "16H88",
+    "initialize": "0xfffffff008550144",
+    "counter_events": "0xfffffff0087f4ec8",
+    "counter_event_count": 32,
+    "counter_record_bytes": 24,
+    "analysis_levels": "0: eight events with three unused slots; 1: eight events with L2 miss events; all other nonzero UInt32 values: four banks of eight events",
+    "event_flags": "Offsets 16/17 distinguish user/kernel events, corroborated by the original *-user and *-kernel entries"
+  },
+  "native_provider": {
+    "bundle": "com.apple.driver.AppleT7000CLPC",
+    "class": "AppleCLPC",
+    "bindings": "tools/project/analysis/clpc_abi.py",
+    "status": "Complete native object graph retained; Cyclone event IDs and N51 normal/analysis AMC differences adapted after prelink"
+  },
+  "hardware_verified": true,
+  "ios15_provider": {
+    "author": "Apple Inc. (original binary implementation)",
+    "product": "iPad5,1 / J96AP",
+    "version": "15.8.8",
+    "build": "19H422",
+    "profile": "patches/platforms/apple/s5l8960x/clpc.json",
+    "counter_events": "0xfffffff007a94de8",
+    "counter_event_count": 32,
+    "counter_record_bytes": 24,
+    "amc_call": "0xfffffff006bef684",
+    "amc_configuration": "0xfffffff007a950e8",
+    "analysis_load": "0xfffffff006bef710: ldr w8, [sp, #0x28]",
+    "gfx_read_call": "0xfffffff006bf004c",
+    "normal_mode_resume": "0xfffffff006bf00ac",
+    "verification": "Named event records and original call setup checked against 19H422; original ARM64 call boundaries plus adapters executed for analysis 0, 1, 2 and UINT32_MAX",
+    "hardware_verified": false
+  },
+  "adaptation": {
+    "profile": "patches/platforms/apple/s5l8960x/clpc.json",
+    "implementation": "tools/project/analysis/clpc.py",
+    "collection": "cpu",
+    "native_graph": "AppleT7000CLPC",
+    "normal_amc_counters": 2,
+    "analysis_amc_counters": 4,
+    "code_adapters_bytes": 52,
+    "boot_requirement": "jtag=0 wfi=0, with the no-monitor gate retaining idle callbacks when WFI is explicitly disabled",
+    "current_verification": "N51 / 17H35 with unified PMU and automatic USB charging: two online CPUs; idle V0P4 55.930%, single/two-worker load V4P0 100%, return-to-idle V0P4 74.272%; CPU counters nonzero; fresh GPU compile/compute/render passed; 240-second monitor without panic, kernel USB error 0. WFI/system sleep remain disabled",
+    "runtime_verification": "build/apple/s5l8960x/cpu-frequency/pmu-integrated/usb-power/runtime-verification.json"
+  }
+}

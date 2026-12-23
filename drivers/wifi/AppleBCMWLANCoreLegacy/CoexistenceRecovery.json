@@ -1,0 +1,49 @@
+{
+  "author": "Apple Inc. (original BTC-v2 producer and native IO80211ControllerMonitor coexistence implementation)",
+  "abi": "NativeCoexistenceABI.json",
+  "status": "Native coexistence callback reused with original BTC-v2 numeric record and ignored return; complete WLAN ABI closure remains unfinished",
+  "function": {
+    "old_entry": "0xfffffff007fb9f04",
+    "native_entry": "0xfffffff006472bc4",
+    "binding": {
+      "symbol": "_n51_wifi_native_coexistence_statistics",
+      "address": "0xfffffff006472bc4",
+      "evidence": "NativeCoexistenceABI.json: actual BTC-v2 producer creates72-byte numeric record; identical old/native read fields and widths,no Source-pointer stores,clock/cast callees and native interface actions reviewed; original Source caller ignores changed native status return"
+    }
+  },
+  "verification": {
+    "status": "compiled-and-statically-verified",
+    "native_callbacks": 1,
+    "images": [
+      {
+        "path": "build/apple/s5l8960x/wifi-core-private/core-private.macho",
+        "native_calls": 1,
+        "original_record_zero_pack_subtraction_and_ignored_return": true,
+        "native_getter_slots_checked": false
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-hsic/hsic-core-partial.macho",
+        "native_calls": 1,
+        "original_record_zero_pack_subtraction_and_ignored_return": true,
+        "native_getter_slots_checked": true
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-kexts/AppleBCMWLANCoreLegacy.kext/AppleBCMWLANCoreLegacy",
+        "native_calls": 1,
+        "original_record_zero_pack_subtraction_and_ignored_return": true,
+        "native_getter_slots_checked": true
+      }
+    ],
+    "source_record_bytes": 72,
+    "source_read_instructions_per_monitor": 11,
+    "scope": "BTC-v2 Source producer72-byte zero/pack/UInt64 subtraction,actual native callback and ignored return,borrowed record read-only CFG,native clock/cast/getter bodies and actual Core getter slots; no BT report,emulation or driver/hardware execution",
+    "tests": 0,
+    "scenarios": 0,
+    "hardware_verified": false
+  },
+  "joint_partial_link": {
+    "objects": 54,
+    "remaining_dependencies": 17
+  },
+  "hardware_verified": false
+}

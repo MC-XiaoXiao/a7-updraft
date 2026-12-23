@@ -1,0 +1,26 @@
+{
+  "implementation": "Reconstructed AppleS5L8960XSOCTuner subclass; original AppleSOCTuner remains an iOS 13 provider",
+  "inheritance": [
+    "IOService",
+    "AppleSOCTuner",
+    "AppleS5L8960XSOCTuner"
+  ],
+  "reference": {
+    "product": "iPhone6,1 / N51AP",
+    "version": "12.5.8",
+    "build": "16H88",
+    "display_state_changed": "0xfffffff00867c104",
+    "evidence": "OSMetaClass registration, virtual method bodies, original IOKit personality"
+  },
+  "native_provider": {
+    "class": "AppleSOCTuner",
+    "bundle": "com.apple.driver.AppleT7000SOCTuner",
+    "library_metadata": "The shared packager explicitly declares this selected native bundle as a private library at its own CFBundleVersion; the source cache lacks OSBundleCompatibleVersion",
+    "bindings": "Recovered from the selected iOS 13 image at build time by tools/project/analysis/native_abi.py",
+    "layout": "Size from OSMetaClass; inherited slots from XNU headers; five added virtual methods verified against the provider"
+  },
+  "validation": {
+    "host": "tools/project/tests/test_platform_tuning.py",
+    "hardware": "Pending driver match and execution verification"
+  }
+}

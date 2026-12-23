@@ -1,0 +1,44 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "class": "AGXG3ParameterBufferPool",
+  "instance_size": 80,
+  "configuration_size": 40,
+  "source": [
+    "include/AGXG3ParameterBufferPool.h",
+    "kernel/AGXG3ParameterBufferPool.cpp"
+  ],
+  "native16H88": {
+    "functions": {
+      "create_block": {
+        "address": "0xfffffff008779538",
+        "size": 452
+      },
+      "destroy_block": {
+        "address": "0xfffffff0087796fc",
+        "size": 72
+      },
+      "return_retired_indices": {
+        "address": "0xfffffff008770948",
+        "size": 296
+      }
+    }
+  },
+  "fields": {
+    "events": 0,
+    "capacity": 8,
+    "cache_mode": 12,
+    "indices": 16,
+    "wait_lists": 24,
+    "descriptors": 32,
+    "read": 40,
+    "write": 44,
+    "descriptor_count": 48,
+    "force_bit31": 52,
+    "stride": 56,
+    "page_lists_cpu": 64,
+    "page_lists_gpu": 72
+  },
+  "contract": "Resolved capacity/page-list storage are borrowed inputs. U32 available-index ring starts0..capacity-1 with initialized64B waits. create requires nonempty and actual13 retireEvents30, creates64B physical block and128KB descriptor(cache|0x63,alignment1), writes native13 block CPU+40/index+32/META+48 metadata, advances read and appends descriptor. destroy releases/clears descriptor and pops last array entry. returnIndex overwrites next slot waits via13 copy34 (A7 copy33), advances write and releases block. No added capacity/ordering checks; original caller list discipline is required.",
+  "scope": "Physical pool primitive composed by the source manager for initial blocks, immediate/adaptive growth/shrink, staged/retired-list ownership and cumulative submission waits. GL lifecycle remains pending."
+}

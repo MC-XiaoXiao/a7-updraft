@@ -1,0 +1,83 @@
+{
+  "description": "Extend the legacy outgoing XPC translation for WPDaemon scalable pipe StateUpdated (4 to 6); retain ATT translation and original dylib ordinals",
+  "append_dylib": "/usr/lib/libN51WirelessProximity.dylib",
+  "entitlements": {
+    "append": {
+      "com.apple.security.exception.mach-lookup.global-name": [
+        "com.apple.server.bluetooth.le.att.xpc",
+        "com.apple.server.bluetooth.le.pipe.xpc"
+      ],
+      "com.apple.private.tcc.allow": [
+        "kTCCServiceBluetoothPeripheral"
+      ]
+    },
+    "set": {
+      "com.apple.bluetooth.internal": true
+    }
+  },
+  "anchors": {
+    "compatibility_code": {
+      "header_padding": 4096
+    },
+    "native_46": {
+      "section": "__TEXT/__text",
+      "fingerprint": "90000008/9f00001f 91000108/ffc003ff f8615900 d65f03c0",
+      "offset": 0,
+      "references": [
+        {
+          "adrp": 0,
+          "add": 4,
+          "pointer": true,
+          "string": "CBLePipeMsgIdInvalidMin"
+        }
+      ]
+    }
+  },
+  "writes": [
+    {
+      "at": "compatibility_code",
+      "offset": 3096,
+      "before": "e1000054",
+      "bytes": "81010054",
+      "relocations": [
+        {
+          "offset": 0,
+          "type": "branch19",
+          "target": "compatibility_code",
+          "addend": 3144
+        }
+      ]
+    },
+    {
+      "at": "compatibility_code",
+      "offset": 3144,
+      "before": "00000000000000000000000000000000000000000000000000000000",
+      "bytes": "295113101f0109eb21ffff541f100071e1feff54c0008052f5ffff17",
+      "relocations": [
+        {
+          "offset": 0,
+          "type": "adr",
+          "target": "native_46"
+        },
+        {
+          "offset": 8,
+          "type": "branch19",
+          "target": "compatibility_code",
+          "addend": 3124
+        },
+        {
+          "offset": 16,
+          "type": "branch19",
+          "target": "compatibility_code",
+          "addend": 3124
+        },
+        {
+          "offset": 24,
+          "type": "branch",
+          "target": "compatibility_code",
+          "addend": 3124
+        }
+      ]
+    }
+  ]
+}

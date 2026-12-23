@@ -1,0 +1,24 @@
+{
+  "mother": {
+    "board": "j96ap",
+    "code": "J96",
+    "archive": "iPad_64bit_TouchID_{version}_{build}_Restore.ipsw"
+  },
+  "donors": {
+    "phone": {
+      "board": "n69ap",
+      "code": "N69",
+      "archive": "iPhone_4.0_64bit_{version}_{build}_Restore.ipsw"
+    },
+    "ios12": {
+      "version": "12.5.8",
+      "build": "16H88",
+      "phone_archive": "iPhone_4.0_64bit_12.5.8_16H88_Restore.ipsw",
+      "firmware_manifest": "platforms/apple/s5l8960x/resources/ios12/Firmware.json"
+    }
+  },
+  "board_registry": "boards/apple/A7.json",
+  "default_board": "n51ap",
+  "patch_dir": "patches/platforms/apple/s5l8960x",
+  "kernel_config": "platforms/apple/s5l8960x/kernel/configs/default.json"
+}

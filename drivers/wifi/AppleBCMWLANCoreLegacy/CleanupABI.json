@@ -1,0 +1,2180 @@
+{
+  "author": "Apple Inc. (original Legacy cleanup bodies)",
+  "status": "Three original cleanup bodies restored through public event-source and preserved prefix contracts",
+  "source": "AppleBCMWLANLegacyCleanup.S",
+  "functions": [
+    {
+      "name": "TestManager",
+      "entry": "0xfffffff00804dbbc",
+      "bytes": 208,
+      "words": 52,
+      "self_delta": 0,
+      "self_fields": [
+        {
+          "pc": "0xfffffff00804dbe0",
+          "old_offset": 56,
+          "source_offset": 56
+        },
+        {
+          "pc": "0xfffffff00804dbe4",
+          "old_offset": 48,
+          "source_offset": 48
+        },
+        {
+          "pc": "0xfffffff00804dbec",
+          "old_offset": 16,
+          "source_offset": 16
+        },
+        {
+          "pc": "0xfffffff00804dbfc",
+          "old_offset": 48,
+          "source_offset": 48
+        },
+        {
+          "pc": "0xfffffff00804dc0c",
+          "old_offset": 48,
+          "source_offset": 48
+        },
+        {
+          "pc": "0xfffffff00804dc1c",
+          "old_offset": 48,
+          "source_offset": 48
+        },
+        {
+          "pc": "0xfffffff00804dc20",
+          "old_offset": 32,
+          "source_offset": 32
+        },
+        {
+          "pc": "0xfffffff00804dc34",
+          "old_offset": 32,
+          "source_offset": 32
+        },
+        {
+          "pc": "0xfffffff00804dc38",
+          "old_offset": 40,
+          "source_offset": 40
+        },
+        {
+          "pc": "0xfffffff00804dc4c",
+          "old_offset": 40,
+          "source_offset": 40
+        },
+        {
+          "pc": "0xfffffff00804dc50",
+          "old_offset": 24,
+          "source_offset": 24
+        },
+        {
+          "pc": "0xfffffff00804dc64",
+          "old_offset": 24,
+          "source_offset": 24
+        },
+        {
+          "pc": "0xfffffff00804dc68",
+          "old_offset": 16,
+          "source_offset": 16
+        },
+        {
+          "pc": "0xfffffff00804dc7c",
+          "old_offset": 16,
+          "source_offset": 16
+        }
+      ],
+      "virtual_loads": [
+        {
+          "pc": "0xfffffff00804dbd8",
+          "old_slot": 5,
+          "source_slot": 5,
+          "contract": "Original prefix dispatch,concrete receiver type left unspecified"
+        },
+        {
+          "pc": "0xfffffff00804dbf4",
+          "old_slot": 110,
+          "source_slot": 111,
+          "contract": "Core/IOService::getWorkLoop()"
+        },
+        {
+          "pc": "0xfffffff00804dc04",
+          "old_slot": 20,
+          "source_slot": 21,
+          "contract": "IOWorkLoop::removeEventSource(IOEventSource*)"
+        },
+        {
+          "pc": "0xfffffff00804dc14",
+          "old_slot": 5,
+          "source_slot": 5,
+          "contract": "Original prefix dispatch,concrete receiver type left unspecified"
+        },
+        {
+          "pc": "0xfffffff00804dc2c",
+          "old_slot": 5,
+          "source_slot": 5,
+          "contract": "Original prefix dispatch,concrete receiver type left unspecified"
+        },
+        {
+          "pc": "0xfffffff00804dc44",
+          "old_slot": 5,
+          "source_slot": 5,
+          "contract": "Original prefix dispatch,concrete receiver type left unspecified"
+        },
+        {
+          "pc": "0xfffffff00804dc5c",
+          "old_slot": 5,
+          "source_slot": 5,
+          "contract": "Original prefix dispatch,concrete receiver type left unspecified"
+        },
+        {
+          "pc": "0xfffffff00804dc74",
+          "old_slot": 5,
+          "source_slot": 5,
+          "contract": "Original prefix dispatch,concrete receiver type left unspecified"
+        }
+      ],
+      "event_source_fields": [
+        48
+      ],
+      "opaque_prefix_fields": [
+        56
+      ],
+      "protocol_call_sites": [
+        {
+          "call_pc": "0xfffffff00804dbdc",
+          "slot": 5,
+          "receiver": [
+            "field",
+            56
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff00804dbf8",
+          "slot": 110,
+          "receiver": [
+            "field",
+            16
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff00804dc08",
+          "slot": 20,
+          "receiver": [
+            "workloop"
+          ],
+          "argument1": [
+            "field",
+            48
+          ]
+        },
+        {
+          "call_pc": "0xfffffff00804dc18",
+          "slot": 5,
+          "receiver": [
+            "field",
+            48
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff00804dc30",
+          "slot": 5,
+          "receiver": [
+            "field",
+            32
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff00804dc48",
+          "slot": 5,
+          "receiver": [
+            "field",
+            40
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff00804dc60",
+          "slot": 5,
+          "receiver": [
+            "field",
+            24
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff00804dc78",
+          "slot": 5,
+          "receiver": [
+            "field",
+            16
+          ],
+          "argument1": null
+        }
+      ],
+      "native_get_workloop_calls": [],
+      "instructions": [
+        {
+          "pc": "0xfffffff00804dbbc",
+          "bytes": "f44fbea9",
+          "instruction": "stp x20, x19, [sp, #-0x20]!",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dbc0",
+          "bytes": "fd7b01a9",
+          "instruction": "stp x29, x30, [sp, #0x10]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dbc4",
+          "bytes": "fd430091",
+          "instruction": "add x29, sp, #0x10",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dbc8",
+          "bytes": "f30300aa",
+          "instruction": "mov x19, x0",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dbcc",
+          "bytes": "001c40f9",
+          "instruction": "ldr x0, [x0, #0x38]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dbd0",
+          "bytes": "a00000b4",
+          "instruction": "cbz x0, #0xfffffff00804dbe4",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dbd4",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dbd8",
+          "bytes": "081540f9",
+          "instruction": "ldr x8, [x8, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dbdc",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dbe0",
+          "bytes": "7f1e00f9",
+          "instruction": "str xzr, [x19, #0x38]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dbe4",
+          "bytes": "681a40f9",
+          "instruction": "ldr x8, [x19, #0x30]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dbe8",
+          "bytes": "c80100b4",
+          "instruction": "cbz x8, #0xfffffff00804dc20",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dbec",
+          "bytes": "600a40f9",
+          "instruction": "ldr x0, [x19, #0x10]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dbf0",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dbf4",
+          "bytes": "08b941f9",
+          "instruction": "ldr x8, [x8, #0x370]",
+          "kind": "native_public_virtual"
+        },
+        {
+          "pc": "0xfffffff00804dbf8",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dbfc",
+          "bytes": "611a40f9",
+          "instruction": "ldr x1, [x19, #0x30]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc00",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc04",
+          "bytes": "085140f9",
+          "instruction": "ldr x8, [x8, #0xa0]",
+          "kind": "native_public_virtual"
+        },
+        {
+          "pc": "0xfffffff00804dc08",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc0c",
+          "bytes": "601a40f9",
+          "instruction": "ldr x0, [x19, #0x30]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc10",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc14",
+          "bytes": "081540f9",
+          "instruction": "ldr x8, [x8, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc18",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc1c",
+          "bytes": "7f1a00f9",
+          "instruction": "str xzr, [x19, #0x30]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc20",
+          "bytes": "601240f9",
+          "instruction": "ldr x0, [x19, #0x20]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc24",
+          "bytes": "800000b4",
+          "instruction": "cbz x0, #0xfffffff00804dc34",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc28",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc2c",
+          "bytes": "081540f9",
+          "instruction": "ldr x8, [x8, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc30",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc34",
+          "bytes": "7f1200f9",
+          "instruction": "str xzr, [x19, #0x20]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc38",
+          "bytes": "601640f9",
+          "instruction": "ldr x0, [x19, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc3c",
+          "bytes": "800000b4",
+          "instruction": "cbz x0, #0xfffffff00804dc4c",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc40",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc44",
+          "bytes": "081540f9",
+          "instruction": "ldr x8, [x8, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc48",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc4c",
+          "bytes": "7f1600f9",
+          "instruction": "str xzr, [x19, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc50",
+          "bytes": "600e40f9",
+          "instruction": "ldr x0, [x19, #0x18]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc54",
+          "bytes": "800000b4",
+          "instruction": "cbz x0, #0xfffffff00804dc64",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc58",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc5c",
+          "bytes": "081540f9",
+          "instruction": "ldr x8, [x8, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc60",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc64",
+          "bytes": "7f0e00f9",
+          "instruction": "str xzr, [x19, #0x18]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc68",
+          "bytes": "600a40f9",
+          "instruction": "ldr x0, [x19, #0x10]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc6c",
+          "bytes": "800000b4",
+          "instruction": "cbz x0, #0xfffffff00804dc7c",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc70",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc74",
+          "bytes": "081540f9",
+          "instruction": "ldr x8, [x8, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc78",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc7c",
+          "bytes": "7f0a00f9",
+          "instruction": "str xzr, [x19, #0x10]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc80",
+          "bytes": "fd7b41a9",
+          "instruction": "ldp x29, x30, [sp, #0x10]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc84",
+          "bytes": "f44fc2a8",
+          "instruction": "ldp x20, x19, [sp], #0x20",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00804dc88",
+          "bytes": "c0035fd6",
+          "instruction": "ret ",
+          "kind": "unchanged"
+        }
+      ]
+    },
+    {
+      "name": "APSTA",
+      "entry": "0xfffffff008061308",
+      "bytes": 208,
+      "words": 52,
+      "self_delta": 8,
+      "self_fields": [
+        {
+          "pc": "0xfffffff00806132c",
+          "old_offset": 568,
+          "source_offset": 576
+        },
+        {
+          "pc": "0xfffffff00806133c",
+          "old_offset": 696,
+          "source_offset": 704
+        },
+        {
+          "pc": "0xfffffff00806134c",
+          "old_offset": 696,
+          "source_offset": 704
+        },
+        {
+          "pc": "0xfffffff00806135c",
+          "old_offset": 696,
+          "source_offset": 704
+        },
+        {
+          "pc": "0xfffffff008061360",
+          "old_offset": 608,
+          "source_offset": 616
+        },
+        {
+          "pc": "0xfffffff008061374",
+          "old_offset": 616,
+          "source_offset": 624
+        },
+        {
+          "pc": "0xfffffff008061388",
+          "old_offset": 624,
+          "source_offset": 632
+        },
+        {
+          "pc": "0xfffffff00806139c",
+          "old_offset": 600,
+          "source_offset": 608
+        },
+        {
+          "pc": "0xfffffff0080613b0",
+          "old_offset": 600,
+          "source_offset": 608
+        },
+        {
+          "pc": "0xfffffff0080613b4",
+          "old_offset": 576,
+          "source_offset": 584
+        },
+        {
+          "pc": "0xfffffff0080613c8",
+          "old_offset": 576,
+          "source_offset": 584
+        }
+      ],
+      "virtual_loads": [
+        {
+          "pc": "0xfffffff008061324",
+          "old_slot": 22,
+          "source_slot": 23,
+          "contract": "IOEventSource::disable() virtual prefix,including overrides"
+        },
+        {
+          "pc": "0xfffffff008061334",
+          "old_slot": 110,
+          "source_slot": 111,
+          "contract": "Core/IOService::getWorkLoop()"
+        },
+        {
+          "pc": "0xfffffff008061344",
+          "old_slot": 20,
+          "source_slot": 21,
+          "contract": "IOWorkLoop::removeEventSource(IOEventSource*)"
+        },
+        {
+          "pc": "0xfffffff008061354",
+          "old_slot": 5,
+          "source_slot": 5,
+          "contract": "Original prefix dispatch,concrete receiver type left unspecified"
+        },
+        {
+          "pc": "0xfffffff00806136c",
+          "old_slot": 5,
+          "source_slot": 5,
+          "contract": "Original prefix dispatch,concrete receiver type left unspecified"
+        },
+        {
+          "pc": "0xfffffff008061380",
+          "old_slot": 5,
+          "source_slot": 5,
+          "contract": "Original prefix dispatch,concrete receiver type left unspecified"
+        },
+        {
+          "pc": "0xfffffff008061394",
+          "old_slot": 5,
+          "source_slot": 5,
+          "contract": "Original prefix dispatch,concrete receiver type left unspecified"
+        },
+        {
+          "pc": "0xfffffff0080613a8",
+          "old_slot": 5,
+          "source_slot": 5,
+          "contract": "Original prefix dispatch,concrete receiver type left unspecified"
+        },
+        {
+          "pc": "0xfffffff0080613c0",
+          "old_slot": 5,
+          "source_slot": 5,
+          "contract": "Original prefix dispatch,concrete receiver type left unspecified"
+        }
+      ],
+      "event_source_fields": [
+        696
+      ],
+      "opaque_prefix_fields": [
+        600
+      ],
+      "protocol_call_sites": [
+        {
+          "call_pc": "0xfffffff008061328",
+          "slot": 22,
+          "receiver": [
+            "field",
+            696
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff008061338",
+          "slot": 110,
+          "receiver": [
+            "field",
+            568
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff008061348",
+          "slot": 20,
+          "receiver": [
+            "workloop"
+          ],
+          "argument1": [
+            "field",
+            696
+          ]
+        },
+        {
+          "call_pc": "0xfffffff008061358",
+          "slot": 5,
+          "receiver": [
+            "field",
+            696
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff008061370",
+          "slot": 5,
+          "receiver": [
+            "field",
+            608
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff008061384",
+          "slot": 5,
+          "receiver": [
+            "field",
+            616
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff008061398",
+          "slot": 5,
+          "receiver": [
+            "field",
+            624
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff0080613ac",
+          "slot": 5,
+          "receiver": [
+            "field",
+            600
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff0080613c4",
+          "slot": 5,
+          "receiver": [
+            "field",
+            576
+          ],
+          "argument1": null
+        }
+      ],
+      "native_get_workloop_calls": [],
+      "instructions": [
+        {
+          "pc": "0xfffffff008061308",
+          "bytes": "f44fbea9",
+          "instruction": "stp x20, x19, [sp, #-0x20]!",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00806130c",
+          "bytes": "fd7b01a9",
+          "instruction": "stp x29, x30, [sp, #0x10]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008061310",
+          "bytes": "fd430091",
+          "instruction": "add x29, sp, #0x10",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008061314",
+          "bytes": "f30300aa",
+          "instruction": "mov x19, x0",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008061318",
+          "bytes": "005c41f9",
+          "instruction": "ldr x0, [x0, #0x2b8]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00806131c",
+          "bytes": "200200b4",
+          "instruction": "cbz x0, #0xfffffff008061360",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008061320",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008061324",
+          "bytes": "085940f9",
+          "instruction": "ldr x8, [x8, #0xb0]",
+          "kind": "native_public_virtual"
+        },
+        {
+          "pc": "0xfffffff008061328",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00806132c",
+          "bytes": "601e41f9",
+          "instruction": "ldr x0, [x19, #0x238]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008061330",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008061334",
+          "bytes": "08b941f9",
+          "instruction": "ldr x8, [x8, #0x370]",
+          "kind": "native_public_virtual"
+        },
+        {
+          "pc": "0xfffffff008061338",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00806133c",
+          "bytes": "615e41f9",
+          "instruction": "ldr x1, [x19, #0x2b8]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008061340",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008061344",
+          "bytes": "085140f9",
+          "instruction": "ldr x8, [x8, #0xa0]",
+          "kind": "native_public_virtual"
+        },
+        {
+          "pc": "0xfffffff008061348",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00806134c",
+          "bytes": "605e41f9",
+          "instruction": "ldr x0, [x19, #0x2b8]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008061350",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008061354",
+          "bytes": "081540f9",
+          "instruction": "ldr x8, [x8, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008061358",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00806135c",
+          "bytes": "7f5e01f9",
+          "instruction": "str xzr, [x19, #0x2b8]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008061360",
+          "bytes": "603241f9",
+          "instruction": "ldr x0, [x19, #0x260]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008061364",
+          "bytes": "800000b4",
+          "instruction": "cbz x0, #0xfffffff008061374",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008061368",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00806136c",
+          "bytes": "081540f9",
+          "instruction": "ldr x8, [x8, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008061370",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008061374",
+          "bytes": "603641f9",
+          "instruction": "ldr x0, [x19, #0x268]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008061378",
+          "bytes": "800000b4",
+          "instruction": "cbz x0, #0xfffffff008061388",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00806137c",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008061380",
+          "bytes": "081540f9",
+          "instruction": "ldr x8, [x8, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008061384",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008061388",
+          "bytes": "603a41f9",
+          "instruction": "ldr x0, [x19, #0x270]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff00806138c",
+          "bytes": "800000b4",
+          "instruction": "cbz x0, #0xfffffff00806139c",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008061390",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008061394",
+          "bytes": "081540f9",
+          "instruction": "ldr x8, [x8, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008061398",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff00806139c",
+          "bytes": "602e41f9",
+          "instruction": "ldr x0, [x19, #0x258]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff0080613a0",
+          "bytes": "800000b4",
+          "instruction": "cbz x0, #0xfffffff0080613b0",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff0080613a4",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff0080613a8",
+          "bytes": "081540f9",
+          "instruction": "ldr x8, [x8, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff0080613ac",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff0080613b0",
+          "bytes": "7f2e01f9",
+          "instruction": "str xzr, [x19, #0x258]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff0080613b4",
+          "bytes": "602241f9",
+          "instruction": "ldr x0, [x19, #0x240]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff0080613b8",
+          "bytes": "800000b4",
+          "instruction": "cbz x0, #0xfffffff0080613c8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff0080613bc",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff0080613c0",
+          "bytes": "081540f9",
+          "instruction": "ldr x8, [x8, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff0080613c4",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff0080613c8",
+          "bytes": "7f2201f9",
+          "instruction": "str xzr, [x19, #0x240]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff0080613cc",
+          "bytes": "fd7b41a9",
+          "instruction": "ldp x29, x30, [sp, #0x10]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff0080613d0",
+          "bytes": "f44fc2a8",
+          "instruction": "ldp x20, x19, [sp], #0x20",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff0080613d4",
+          "bytes": "c0035fd6",
+          "instruction": "ret ",
+          "kind": "unchanged"
+        }
+      ]
+    },
+    {
+      "name": "Proximity",
+      "entry": "0xfffffff008069d7c",
+      "bytes": 416,
+      "words": 104,
+      "self_delta": 8,
+      "self_fields": [
+        {
+          "pc": "0xfffffff008069da8",
+          "old_offset": 712,
+          "source_offset": 720
+        },
+        {
+          "pc": "0xfffffff008069db8",
+          "old_offset": 712,
+          "source_offset": 720
+        },
+        {
+          "pc": "0xfffffff008069dc8",
+          "old_offset": 712,
+          "source_offset": 720
+        },
+        {
+          "pc": "0xfffffff008069dcc",
+          "old_offset": 680,
+          "source_offset": 688
+        },
+        {
+          "pc": "0xfffffff008069de8",
+          "old_offset": 680,
+          "source_offset": 688
+        },
+        {
+          "pc": "0xfffffff008069df8",
+          "old_offset": 680,
+          "source_offset": 688
+        },
+        {
+          "pc": "0xfffffff008069e08",
+          "old_offset": 680,
+          "source_offset": 688
+        },
+        {
+          "pc": "0xfffffff008069e0c",
+          "old_offset": 688,
+          "source_offset": 696
+        },
+        {
+          "pc": "0xfffffff008069e28",
+          "old_offset": 688,
+          "source_offset": 696
+        },
+        {
+          "pc": "0xfffffff008069e38",
+          "old_offset": 688,
+          "source_offset": 696
+        },
+        {
+          "pc": "0xfffffff008069e48",
+          "old_offset": 688,
+          "source_offset": 696
+        },
+        {
+          "pc": "0xfffffff008069e4c",
+          "old_offset": 696,
+          "source_offset": 704
+        },
+        {
+          "pc": "0xfffffff008069e68",
+          "old_offset": 696,
+          "source_offset": 704
+        },
+        {
+          "pc": "0xfffffff008069e78",
+          "old_offset": 696,
+          "source_offset": 704
+        },
+        {
+          "pc": "0xfffffff008069e88",
+          "old_offset": 696,
+          "source_offset": 704
+        },
+        {
+          "pc": "0xfffffff008069e8c",
+          "old_offset": 704,
+          "source_offset": 712
+        },
+        {
+          "pc": "0xfffffff008069ea8",
+          "old_offset": 704,
+          "source_offset": 712
+        },
+        {
+          "pc": "0xfffffff008069eb8",
+          "old_offset": 704,
+          "source_offset": 712
+        },
+        {
+          "pc": "0xfffffff008069ec8",
+          "old_offset": 704,
+          "source_offset": 712
+        },
+        {
+          "pc": "0xfffffff008069ecc",
+          "old_offset": 2536,
+          "source_offset": 2544
+        },
+        {
+          "pc": "0xfffffff008069ee0",
+          "old_offset": 600,
+          "source_offset": 608
+        },
+        {
+          "pc": "0xfffffff008069ef4",
+          "old_offset": 600,
+          "source_offset": 608
+        },
+        {
+          "pc": "0xfffffff008069ef8",
+          "old_offset": 576,
+          "source_offset": 584
+        },
+        {
+          "pc": "0xfffffff008069f0c",
+          "old_offset": 576,
+          "source_offset": 584
+        }
+      ],
+      "virtual_loads": [
+        {
+          "pc": "0xfffffff008069d98",
+          "old_slot": 22,
+          "source_slot": 23,
+          "contract": "IOEventSource::disable() virtual prefix,including overrides"
+        },
+        {
+          "pc": "0xfffffff008069db0",
+          "old_slot": 20,
+          "source_slot": 21,
+          "contract": "IOWorkLoop::removeEventSource(IOEventSource*)"
+        },
+        {
+          "pc": "0xfffffff008069dc0",
+          "old_slot": 5,
+          "source_slot": 5,
+          "contract": "Original prefix dispatch,concrete receiver type left unspecified"
+        },
+        {
+          "pc": "0xfffffff008069dd8",
+          "old_slot": 22,
+          "source_slot": 23,
+          "contract": "IOEventSource::disable() virtual prefix,including overrides"
+        },
+        {
+          "pc": "0xfffffff008069df0",
+          "old_slot": 20,
+          "source_slot": 21,
+          "contract": "IOWorkLoop::removeEventSource(IOEventSource*)"
+        },
+        {
+          "pc": "0xfffffff008069e00",
+          "old_slot": 5,
+          "source_slot": 5,
+          "contract": "Original prefix dispatch,concrete receiver type left unspecified"
+        },
+        {
+          "pc": "0xfffffff008069e18",
+          "old_slot": 22,
+          "source_slot": 23,
+          "contract": "IOEventSource::disable() virtual prefix,including overrides"
+        },
+        {
+          "pc": "0xfffffff008069e30",
+          "old_slot": 20,
+          "source_slot": 21,
+          "contract": "IOWorkLoop::removeEventSource(IOEventSource*)"
+        },
+        {
+          "pc": "0xfffffff008069e40",
+          "old_slot": 5,
+          "source_slot": 5,
+          "contract": "Original prefix dispatch,concrete receiver type left unspecified"
+        },
+        {
+          "pc": "0xfffffff008069e58",
+          "old_slot": 22,
+          "source_slot": 23,
+          "contract": "IOEventSource::disable() virtual prefix,including overrides"
+        },
+        {
+          "pc": "0xfffffff008069e70",
+          "old_slot": 20,
+          "source_slot": 21,
+          "contract": "IOWorkLoop::removeEventSource(IOEventSource*)"
+        },
+        {
+          "pc": "0xfffffff008069e80",
+          "old_slot": 5,
+          "source_slot": 5,
+          "contract": "Original prefix dispatch,concrete receiver type left unspecified"
+        },
+        {
+          "pc": "0xfffffff008069e98",
+          "old_slot": 22,
+          "source_slot": 23,
+          "contract": "IOEventSource::disable() virtual prefix,including overrides"
+        },
+        {
+          "pc": "0xfffffff008069eb0",
+          "old_slot": 20,
+          "source_slot": 21,
+          "contract": "IOWorkLoop::removeEventSource(IOEventSource*)"
+        },
+        {
+          "pc": "0xfffffff008069ec0",
+          "old_slot": 5,
+          "source_slot": 5,
+          "contract": "Original prefix dispatch,concrete receiver type left unspecified"
+        },
+        {
+          "pc": "0xfffffff008069ed8",
+          "old_slot": 5,
+          "source_slot": 5,
+          "contract": "Original prefix dispatch,concrete receiver type left unspecified"
+        },
+        {
+          "pc": "0xfffffff008069eec",
+          "old_slot": 5,
+          "source_slot": 5,
+          "contract": "Original prefix dispatch,concrete receiver type left unspecified"
+        },
+        {
+          "pc": "0xfffffff008069f04",
+          "old_slot": 5,
+          "source_slot": 5,
+          "contract": "Original prefix dispatch,concrete receiver type left unspecified"
+        }
+      ],
+      "event_source_fields": [
+        712,
+        680,
+        688,
+        696,
+        704
+      ],
+      "opaque_prefix_fields": [
+        600
+      ],
+      "protocol_call_sites": [
+        {
+          "call_pc": "0xfffffff008069d9c",
+          "slot": 22,
+          "receiver": [
+            "field",
+            712
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff008069db4",
+          "slot": 20,
+          "receiver": [
+            "workloop"
+          ],
+          "argument1": [
+            "field",
+            712
+          ]
+        },
+        {
+          "call_pc": "0xfffffff008069dc4",
+          "slot": 5,
+          "receiver": [
+            "field",
+            712
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff008069ddc",
+          "slot": 22,
+          "receiver": [
+            "field",
+            680
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff008069df4",
+          "slot": 20,
+          "receiver": [
+            "workloop"
+          ],
+          "argument1": [
+            "field",
+            680
+          ]
+        },
+        {
+          "call_pc": "0xfffffff008069e04",
+          "slot": 5,
+          "receiver": [
+            "field",
+            680
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff008069e1c",
+          "slot": 22,
+          "receiver": [
+            "field",
+            688
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff008069e34",
+          "slot": 20,
+          "receiver": [
+            "workloop"
+          ],
+          "argument1": [
+            "field",
+            688
+          ]
+        },
+        {
+          "call_pc": "0xfffffff008069e44",
+          "slot": 5,
+          "receiver": [
+            "field",
+            688
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff008069e5c",
+          "slot": 22,
+          "receiver": [
+            "field",
+            696
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff008069e74",
+          "slot": 20,
+          "receiver": [
+            "workloop"
+          ],
+          "argument1": [
+            "field",
+            696
+          ]
+        },
+        {
+          "call_pc": "0xfffffff008069e84",
+          "slot": 5,
+          "receiver": [
+            "field",
+            696
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff008069e9c",
+          "slot": 22,
+          "receiver": [
+            "field",
+            704
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff008069eb4",
+          "slot": 20,
+          "receiver": [
+            "workloop"
+          ],
+          "argument1": [
+            "field",
+            704
+          ]
+        },
+        {
+          "call_pc": "0xfffffff008069ec4",
+          "slot": 5,
+          "receiver": [
+            "field",
+            704
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff008069edc",
+          "slot": 5,
+          "receiver": [
+            "field",
+            2536
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff008069ef0",
+          "slot": 5,
+          "receiver": [
+            "field",
+            600
+          ],
+          "argument1": null
+        },
+        {
+          "call_pc": "0xfffffff008069f08",
+          "slot": 5,
+          "receiver": [
+            "field",
+            576
+          ],
+          "argument1": null
+        }
+      ],
+      "native_get_workloop_calls": [
+        "0xfffffff008069da4",
+        "0xfffffff008069de4",
+        "0xfffffff008069e24",
+        "0xfffffff008069e64",
+        "0xfffffff008069ea4"
+      ],
+      "instructions": [
+        {
+          "pc": "0xfffffff008069d7c",
+          "bytes": "f44fbea9",
+          "instruction": "stp x20, x19, [sp, #-0x20]!",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069d80",
+          "bytes": "fd7b01a9",
+          "instruction": "stp x29, x30, [sp, #0x10]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069d84",
+          "bytes": "fd430091",
+          "instruction": "add x29, sp, #0x10",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069d88",
+          "bytes": "f30300aa",
+          "instruction": "mov x19, x0",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069d8c",
+          "bytes": "006441f9",
+          "instruction": "ldr x0, [x0, #0x2c8]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069d90",
+          "bytes": "e00100b4",
+          "instruction": "cbz x0, #0xfffffff008069dcc",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069d94",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069d98",
+          "bytes": "085940f9",
+          "instruction": "ldr x8, [x8, #0xb0]",
+          "kind": "native_public_virtual"
+        },
+        {
+          "pc": "0xfffffff008069d9c",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069da0",
+          "bytes": "e00313aa",
+          "instruction": "mov x0, x19",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069da4",
+          "bytes": "6589fd97",
+          "instruction": "bl #0xfffffff007fcc338",
+          "kind": "native_get_workloop"
+        },
+        {
+          "pc": "0xfffffff008069da8",
+          "bytes": "616641f9",
+          "instruction": "ldr x1, [x19, #0x2c8]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069dac",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069db0",
+          "bytes": "085140f9",
+          "instruction": "ldr x8, [x8, #0xa0]",
+          "kind": "native_public_virtual"
+        },
+        {
+          "pc": "0xfffffff008069db4",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069db8",
+          "bytes": "606641f9",
+          "instruction": "ldr x0, [x19, #0x2c8]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069dbc",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069dc0",
+          "bytes": "081540f9",
+          "instruction": "ldr x8, [x8, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069dc4",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069dc8",
+          "bytes": "7f6601f9",
+          "instruction": "str xzr, [x19, #0x2c8]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069dcc",
+          "bytes": "605641f9",
+          "instruction": "ldr x0, [x19, #0x2a8]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069dd0",
+          "bytes": "e00100b4",
+          "instruction": "cbz x0, #0xfffffff008069e0c",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069dd4",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069dd8",
+          "bytes": "085940f9",
+          "instruction": "ldr x8, [x8, #0xb0]",
+          "kind": "native_public_virtual"
+        },
+        {
+          "pc": "0xfffffff008069ddc",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069de0",
+          "bytes": "e00313aa",
+          "instruction": "mov x0, x19",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069de4",
+          "bytes": "5589fd97",
+          "instruction": "bl #0xfffffff007fcc338",
+          "kind": "native_get_workloop"
+        },
+        {
+          "pc": "0xfffffff008069de8",
+          "bytes": "615641f9",
+          "instruction": "ldr x1, [x19, #0x2a8]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069dec",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069df0",
+          "bytes": "085140f9",
+          "instruction": "ldr x8, [x8, #0xa0]",
+          "kind": "native_public_virtual"
+        },
+        {
+          "pc": "0xfffffff008069df4",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069df8",
+          "bytes": "605641f9",
+          "instruction": "ldr x0, [x19, #0x2a8]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069dfc",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e00",
+          "bytes": "081540f9",
+          "instruction": "ldr x8, [x8, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e04",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e08",
+          "bytes": "7f5601f9",
+          "instruction": "str xzr, [x19, #0x2a8]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069e0c",
+          "bytes": "605a41f9",
+          "instruction": "ldr x0, [x19, #0x2b0]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069e10",
+          "bytes": "e00100b4",
+          "instruction": "cbz x0, #0xfffffff008069e4c",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e14",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e18",
+          "bytes": "085940f9",
+          "instruction": "ldr x8, [x8, #0xb0]",
+          "kind": "native_public_virtual"
+        },
+        {
+          "pc": "0xfffffff008069e1c",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e20",
+          "bytes": "e00313aa",
+          "instruction": "mov x0, x19",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e24",
+          "bytes": "4589fd97",
+          "instruction": "bl #0xfffffff007fcc338",
+          "kind": "native_get_workloop"
+        },
+        {
+          "pc": "0xfffffff008069e28",
+          "bytes": "615a41f9",
+          "instruction": "ldr x1, [x19, #0x2b0]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069e2c",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e30",
+          "bytes": "085140f9",
+          "instruction": "ldr x8, [x8, #0xa0]",
+          "kind": "native_public_virtual"
+        },
+        {
+          "pc": "0xfffffff008069e34",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e38",
+          "bytes": "605a41f9",
+          "instruction": "ldr x0, [x19, #0x2b0]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069e3c",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e40",
+          "bytes": "081540f9",
+          "instruction": "ldr x8, [x8, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e44",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e48",
+          "bytes": "7f5a01f9",
+          "instruction": "str xzr, [x19, #0x2b0]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069e4c",
+          "bytes": "605e41f9",
+          "instruction": "ldr x0, [x19, #0x2b8]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069e50",
+          "bytes": "e00100b4",
+          "instruction": "cbz x0, #0xfffffff008069e8c",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e54",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e58",
+          "bytes": "085940f9",
+          "instruction": "ldr x8, [x8, #0xb0]",
+          "kind": "native_public_virtual"
+        },
+        {
+          "pc": "0xfffffff008069e5c",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e60",
+          "bytes": "e00313aa",
+          "instruction": "mov x0, x19",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e64",
+          "bytes": "3589fd97",
+          "instruction": "bl #0xfffffff007fcc338",
+          "kind": "native_get_workloop"
+        },
+        {
+          "pc": "0xfffffff008069e68",
+          "bytes": "615e41f9",
+          "instruction": "ldr x1, [x19, #0x2b8]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069e6c",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e70",
+          "bytes": "085140f9",
+          "instruction": "ldr x8, [x8, #0xa0]",
+          "kind": "native_public_virtual"
+        },
+        {
+          "pc": "0xfffffff008069e74",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e78",
+          "bytes": "605e41f9",
+          "instruction": "ldr x0, [x19, #0x2b8]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069e7c",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e80",
+          "bytes": "081540f9",
+          "instruction": "ldr x8, [x8, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e84",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e88",
+          "bytes": "7f5e01f9",
+          "instruction": "str xzr, [x19, #0x2b8]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069e8c",
+          "bytes": "606241f9",
+          "instruction": "ldr x0, [x19, #0x2c0]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069e90",
+          "bytes": "e00100b4",
+          "instruction": "cbz x0, #0xfffffff008069ecc",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e94",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069e98",
+          "bytes": "085940f9",
+          "instruction": "ldr x8, [x8, #0xb0]",
+          "kind": "native_public_virtual"
+        },
+        {
+          "pc": "0xfffffff008069e9c",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069ea0",
+          "bytes": "e00313aa",
+          "instruction": "mov x0, x19",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069ea4",
+          "bytes": "2589fd97",
+          "instruction": "bl #0xfffffff007fcc338",
+          "kind": "native_get_workloop"
+        },
+        {
+          "pc": "0xfffffff008069ea8",
+          "bytes": "616241f9",
+          "instruction": "ldr x1, [x19, #0x2c0]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069eac",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069eb0",
+          "bytes": "085140f9",
+          "instruction": "ldr x8, [x8, #0xa0]",
+          "kind": "native_public_virtual"
+        },
+        {
+          "pc": "0xfffffff008069eb4",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069eb8",
+          "bytes": "606241f9",
+          "instruction": "ldr x0, [x19, #0x2c0]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069ebc",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069ec0",
+          "bytes": "081540f9",
+          "instruction": "ldr x8, [x8, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069ec4",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069ec8",
+          "bytes": "7f6201f9",
+          "instruction": "str xzr, [x19, #0x2c0]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069ecc",
+          "bytes": "60f644f9",
+          "instruction": "ldr x0, [x19, #0x9e8]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069ed0",
+          "bytes": "800000b4",
+          "instruction": "cbz x0, #0xfffffff008069ee0",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069ed4",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069ed8",
+          "bytes": "081540f9",
+          "instruction": "ldr x8, [x8, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069edc",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069ee0",
+          "bytes": "602e41f9",
+          "instruction": "ldr x0, [x19, #0x258]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069ee4",
+          "bytes": "800000b4",
+          "instruction": "cbz x0, #0xfffffff008069ef4",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069ee8",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069eec",
+          "bytes": "081540f9",
+          "instruction": "ldr x8, [x8, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069ef0",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069ef4",
+          "bytes": "7f2e01f9",
+          "instruction": "str xzr, [x19, #0x258]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069ef8",
+          "bytes": "602241f9",
+          "instruction": "ldr x0, [x19, #0x240]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069efc",
+          "bytes": "800000b4",
+          "instruction": "cbz x0, #0xfffffff008069f0c",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069f00",
+          "bytes": "080040f9",
+          "instruction": "ldr x8, [x0]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069f04",
+          "bytes": "081540f9",
+          "instruction": "ldr x8, [x8, #0x28]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069f08",
+          "bytes": "00013fd6",
+          "instruction": "blr x8",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069f0c",
+          "bytes": "7f2201f9",
+          "instruction": "str xzr, [x19, #0x240]",
+          "kind": "legacy_owned_field"
+        },
+        {
+          "pc": "0xfffffff008069f10",
+          "bytes": "fd7b41a9",
+          "instruction": "ldp x29, x30, [sp, #0x10]",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069f14",
+          "bytes": "f44fc2a8",
+          "instruction": "ldp x20, x19, [sp], #0x20",
+          "kind": "unchanged"
+        },
+        {
+          "pc": "0xfffffff008069f18",
+          "bytes": "c0035fd6",
+          "instruction": "ret ",
+          "kind": "unchanged"
+        }
+      ]
+    }
+  ],
+  "original_words": 208,
+  "native_class_slots": [
+    {
+      "class": "OSObject",
+      "old_slot": 5,
+      "native_slot": 5,
+      "original_entry": "0xfffffff007bdbbb0",
+      "native_entry": "0xfffffff0075ba418"
+    },
+    {
+      "class": "IOEventSource",
+      "old_slot": 5,
+      "native_slot": 5,
+      "original_entry": "0xfffffff007bdbbb0",
+      "native_entry": "0xfffffff0075ba418"
+    },
+    {
+      "class": "IOEventSource",
+      "old_slot": 22,
+      "native_slot": 23,
+      "original_entry": "0xfffffff007c6d120",
+      "native_entry": "0xfffffff00762bfe4"
+    },
+    {
+      "class": "IOWorkLoop",
+      "old_slot": 20,
+      "native_slot": 21,
+      "original_entry": "0xfffffff007c6b6d0",
+      "native_entry": "0xfffffff00762b050"
+    },
+    {
+      "class": "IOService",
+      "old_slot": 110,
+      "native_slot": 111,
+      "original_entry": "0xfffffff007c34b24",
+      "native_entry": "0xfffffff007604e34"
+    }
+  ],
+  "native_event_source_disable": {
+    "entry": "0xfffffff00762bfe4",
+    "native_bytes": "1fa00039c0035fd6"
+  },
+  "native_get_workloop": {
+    "symbol": "_n51_wifi_virtual_parent_get_workloop",
+    "address": "0xfffffff0064940a0",
+    "evidence": "Both load the native-owned controller192->200 and, if nonnull, tail-call controller getWorkLoop110->111; otherwise return the original null. Same six instructions after the two independently proved load-offset translations",
+    "native_bytes": "006440f9800000b4080040f901bd41f920001fd6c0035fd6"
+  },
+  "type_boundaries": [
+    "Register provenance recovers the same member locations at every disable/remove pair; each member is loaded into x1 for the known IOWorkLoop::removeEventSource(IOEventSource*) call. This supplies the public IOEventSource prefix needed by disable22->23; no concrete timer/gate subclass is assigned to fields696/704",
+    "TestManager field56 and interface field600 keep their original null-guarded vptr+40 dispatch byte-for-byte. Their concrete classes remain unspecified. No receiver field is dereferenced beyond vptr0,and no new virtual method or ownership action is inferred",
+    "TestManager keeps its96-byte Legacy layout over the unchanged16-byte OSObject base. APSTA/Proximity own fields536+ move by8 according to their already verified native P2P prefix/metadata; no nested object fields move",
+    "Preserve every original clear and omission. APSTA fields608/616/624 and Proximity2536 are released without newly clearing them. No parent free,extra release,NULL guard or synthesized return is added"
+  ],
+  "related_proofs": [
+    "CoreVirtualMetadataLayout.json",
+    "CoreVirtualMethodsABIProof.json",
+    "CoreSupportMetadataLayout.json"
+  ],
+  "source_contracts": [
+    "kernel/iokit/IOKit/IOEventSource.h:269",
+    "kernel/iokit/IOKit/IOWorkLoop.h:236"
+  ],
+  "scope": "All208 original instructions,public event-source formal arguments,unchanged opaque prefix dispatches and existing Legacy layout translations only; no disable,removal,release or driver code executed",
+  "hardware_verified": false
+}

@@ -1,0 +1,315 @@
+{
+  "status": "Actual native mbuf scratch export, both complete helpers and original twelve-byte consumer reviewed",
+  "function": {
+    "original_entry": "0xfffffff007ae4a4c",
+    "original_bytes": 88,
+    "symbol": "_mbuf_get_driver_scratch",
+    "native_entry": "0xfffffff0074ee3bc",
+    "native_bytes": "f44fbea9fd7b01a9fd430091e80300aac0028052a80100b4810100b4f30302aa420100b40979403969000837c002805206000014e00308aa1cc600940000805208028052680200f9fd7b41a9f44fc2a8c0035fd6"
+  },
+  "original_helper": {
+    "entry": "0xfffffff007b2b340",
+    "bytes": 824
+  },
+  "native_helper": {
+    "entry": "0xfffffff00751fc64",
+    "native_bytes": "ff4303d1f6570aa9f44f0ba9fd7b0ca9fd030391680e00901f2003d5080140f9a8831df808784039080f0836f30300aa084440b9680f8837f40301aae81100f008a54db9480c0034e81100f0082d71391f890071e10e005481d038d5e81100f00801319109fd5fc8890000b5017d09c8a9ffff35060000145f3f03d5e01100f000003191020080522550f39700008052e10313aaa5caff9708c0403928091036ff4b00f900e4004fe08303ade08302ade08301ade08300ad161040f9760c00b4c86e40f9c87200f988d038d5c86e00f9c0e20591d5e20391e10315aa02108052f355ee97c8e24179c8e60179e0430091011180525a56ee97e0430091210280529560029408040051c8e20179e083c13ce183c23ce283c33ce383c43ca20e01ada106803dc0828f3ce083c53ce183c63ce283c73ce383c83ca20e03ada00602adc8ea40b9c8ee00b9df3f03d528e03bd589d038d5294942f9294140f92801088ba90c00b0290100912a2540290b09ca9a68a10a9bea1100f04ac135910809c99a490940b90801094b69ba8952490ca272087d299b09fd60d308fd7fd30819890bc8ea00b9490140f9690109cb3f0500f18b0000540a7d805228210a1bc8ea00b9e01100f0000031911952f39768620291880200f9a8835df8690e00901f2003d5290140f93f0108ebe100005400028052fd7b4ca9f44f4ba9f6574aa9ff430391c0035fd6fa91ee9760daff900098279141daffd021440391e202845256270694f32300a960daff9000d41f9127260694e81100f008013191e80300f9e0d8ffd0004836912126069460daff900014219141daffd02144039182a4835246270694"
+  },
+  "original_caller": {
+    "entry": "0xfffffff00801f174",
+    "bytes": 224,
+    "calls": [
+      "0xfffffff00801f1ac",
+      "0xfffffff00801f1ec"
+    ]
+  },
+  "contract": {
+    "pointer_bytes": 8,
+    "length_bytes": 8,
+    "scratch_bytes": 16,
+    "copied_bytes": 12,
+    "error": 22,
+    "success": 0,
+    "behavior": "x0=mbuf,x1=UInt8** area,x2=size_t* output length. NULL arguments or missing PKTHDR return EINVAL22 without output writes. Both helpers return mbuf+152 and16 on their sole normal return; native wrapper folds that constant. Guarded module-private access still panics and optional audit/locks remain owned by the native kernel. Source obtains two borrowed scratch pointers and copies only bytes0..11, preserving the flags guard, both errno branches and original0/1 result. No allocations, frees, extra guards, zeroing or private mbuf access are introduced in the driver"
+  },
+  "instruction_evidence": [
+    {
+      "pc": "0xfffffff007b2b360",
+      "bytes": "f30301aa",
+      "instruction": "mov x19, x1",
+      "group": "original_helper"
+    },
+    {
+      "pc": "0xfffffff007b2b364",
+      "bytes": "f40300aa",
+      "instruction": "mov x20, x0",
+      "group": "original_helper"
+    },
+    {
+      "pc": "0xfffffff007b2b378",
+      "bytes": "08784039",
+      "instruction": "ldrb w8, [x0, #0x1e]",
+      "group": "original_helper"
+    },
+    {
+      "pc": "0xfffffff007b2b380",
+      "bytes": "884640b9",
+      "instruction": "ldr w8, [x20, #0x44]",
+      "group": "original_helper"
+    },
+    {
+      "pc": "0xfffffff007b2b384",
+      "bytes": "a8008836",
+      "instruction": "tbz w8, #0x11, #0xfffffff007b2b398",
+      "group": "original_helper"
+    },
+    {
+      "pc": "0xfffffff007b2b5cc",
+      "bytes": "88620291",
+      "instruction": "add x8, x20, #0x98",
+      "group": "original_helper"
+    },
+    {
+      "pc": "0xfffffff007b2b5d0",
+      "bytes": "680200f9",
+      "instruction": "str x8, [x19]",
+      "group": "original_helper"
+    },
+    {
+      "pc": "0xfffffff007b2b5ec",
+      "bytes": "e0031c32",
+      "instruction": "mov w0, #0x10",
+      "group": "original_helper"
+    },
+    {
+      "pc": "0xfffffff007b2b60c",
+      "bytes": "c0035fd6",
+      "instruction": "ret ",
+      "group": "original_helper"
+    },
+    {
+      "pc": "0xfffffff00751fc88",
+      "bytes": "08784039",
+      "instruction": "ldrb w8, [x0, #0x1e]",
+      "group": "native_helper"
+    },
+    {
+      "pc": "0xfffffff00751fc90",
+      "bytes": "f30300aa",
+      "instruction": "mov x19, x0",
+      "group": "native_helper"
+    },
+    {
+      "pc": "0xfffffff00751fc94",
+      "bytes": "084440b9",
+      "instruction": "ldr w8, [x0, #0x44]",
+      "group": "native_helper"
+    },
+    {
+      "pc": "0xfffffff00751fc98",
+      "bytes": "680f8837",
+      "instruction": "tbnz w8, #0x11, #0xfffffff00751fe84",
+      "group": "native_helper"
+    },
+    {
+      "pc": "0xfffffff00751fc9c",
+      "bytes": "f40301aa",
+      "instruction": "mov x20, x1",
+      "group": "native_helper"
+    },
+    {
+      "pc": "0xfffffff00751fe30",
+      "bytes": "68620291",
+      "instruction": "add x8, x19, #0x98",
+      "group": "native_helper"
+    },
+    {
+      "pc": "0xfffffff00751fe34",
+      "bytes": "880200f9",
+      "instruction": "str x8, [x20]",
+      "group": "native_helper"
+    },
+    {
+      "pc": "0xfffffff00751fe50",
+      "bytes": "00028052",
+      "instruction": "mov w0, #0x10",
+      "group": "native_helper"
+    },
+    {
+      "pc": "0xfffffff00751fe64",
+      "bytes": "c0035fd6",
+      "instruction": "ret ",
+      "group": "native_helper"
+    },
+    {
+      "pc": "0xfffffff007ae4a88",
+      "bytes": "e80300aa",
+      "instruction": "mov x8, x0",
+      "group": "original_wrapper"
+    },
+    {
+      "pc": "0xfffffff007ae4a8c",
+      "bytes": "00008052",
+      "instruction": "mov w0, #0",
+      "group": "original_wrapper"
+    },
+    {
+      "pc": "0xfffffff007ae4a90",
+      "bytes": "e803082a",
+      "instruction": "mov w8, w8",
+      "group": "original_wrapper"
+    },
+    {
+      "pc": "0xfffffff007ae4a94",
+      "bytes": "680200f9",
+      "instruction": "str x8, [x19]",
+      "group": "original_wrapper"
+    },
+    {
+      "pc": "0xfffffff0074ee3f8",
+      "bytes": "00008052",
+      "instruction": "mov w0, #0",
+      "group": "native_wrapper"
+    },
+    {
+      "pc": "0xfffffff0074ee3fc",
+      "bytes": "08028052",
+      "instruction": "mov w8, #0x10",
+      "group": "native_wrapper"
+    },
+    {
+      "pc": "0xfffffff0074ee400",
+      "bytes": "680200f9",
+      "instruction": "str x8, [x19]",
+      "group": "native_wrapper"
+    },
+    {
+      "pc": "0xfffffff00801f188",
+      "bytes": "f40302aa",
+      "instruction": "mov x20, x2",
+      "group": "original_caller"
+    },
+    {
+      "pc": "0xfffffff00801f18c",
+      "bytes": "f50301aa",
+      "instruction": "mov x21, x1",
+      "group": "original_caller"
+    },
+    {
+      "pc": "0xfffffff00801f19c",
+      "bytes": "20040836",
+      "instruction": "tbz w0, #1, #0xfffffff00801f220",
+      "group": "original_caller"
+    },
+    {
+      "pc": "0xfffffff00801f1a0",
+      "bytes": "e1a30091",
+      "instruction": "add x1, sp, #0x28",
+      "group": "original_caller"
+    },
+    {
+      "pc": "0xfffffff00801f1a4",
+      "bytes": "e2630091",
+      "instruction": "add x2, sp, #0x18",
+      "group": "original_caller"
+    },
+    {
+      "pc": "0xfffffff00801f1a8",
+      "bytes": "e00315aa",
+      "instruction": "mov x0, x21",
+      "group": "original_caller"
+    },
+    {
+      "pc": "0xfffffff00801f1ac",
+      "bytes": "2816eb97",
+      "instruction": "bl #0xfffffff007ae4a4c",
+      "group": "original_caller"
+    },
+    {
+      "pc": "0xfffffff00801f1b0",
+      "bytes": "80010034",
+      "instruction": "cbz w0, #0xfffffff00801f1e0",
+      "group": "original_caller"
+    },
+    {
+      "pc": "0xfffffff00801f1e0",
+      "bytes": "e1830091",
+      "instruction": "add x1, sp, #0x20",
+      "group": "original_caller"
+    },
+    {
+      "pc": "0xfffffff00801f1e4",
+      "bytes": "e2630091",
+      "instruction": "add x2, sp, #0x18",
+      "group": "original_caller"
+    },
+    {
+      "pc": "0xfffffff00801f1e8",
+      "bytes": "e00314aa",
+      "instruction": "mov x0, x20",
+      "group": "original_caller"
+    },
+    {
+      "pc": "0xfffffff00801f1ec",
+      "bytes": "1816eb97",
+      "instruction": "bl #0xfffffff007ae4a4c",
+      "group": "original_caller"
+    },
+    {
+      "pc": "0xfffffff00801f1f0",
+      "bytes": "40020034",
+      "instruction": "cbz w0, #0xfffffff00801f238",
+      "group": "original_caller"
+    },
+    {
+      "pc": "0xfffffff00801f220",
+      "bytes": "00008052",
+      "instruction": "mov w0, #0",
+      "group": "original_caller"
+    },
+    {
+      "pc": "0xfffffff00801f238",
+      "bytes": "e92342a9",
+      "instruction": "ldp x9, x8, [sp, #0x20]",
+      "group": "original_caller"
+    },
+    {
+      "pc": "0xfffffff00801f23c",
+      "bytes": "0a0140f9",
+      "instruction": "ldr x10, [x8]",
+      "group": "original_caller"
+    },
+    {
+      "pc": "0xfffffff00801f240",
+      "bytes": "080940b9",
+      "instruction": "ldr w8, [x8, #8]",
+      "group": "original_caller"
+    },
+    {
+      "pc": "0xfffffff00801f244",
+      "bytes": "280900b9",
+      "instruction": "str w8, [x9, #8]",
+      "group": "original_caller"
+    },
+    {
+      "pc": "0xfffffff00801f248",
+      "bytes": "2a0100f9",
+      "instruction": "str x10, [x9]",
+      "group": "original_caller"
+    },
+    {
+      "pc": "0xfffffff00801f24c",
+      "bytes": "e0030032",
+      "instruction": "mov w0, #1",
+      "group": "original_caller"
+    }
+  ],
+  "source_contracts": [
+    "kernel/bsd/kern/kpi_mbuf.c:1603",
+    "kernel/bsd/kern/uipc_mbuf.c:8193",
+    "kernel/bsd/sys/kpi_mbuf.h:1722",
+    "https://github.com/apple-oss-distributions/xnu/blob/xnu-6153.141.1/bsd/kern/kpi_mbuf.c"
+  ],
+  "scope": "Static complete wrapper/helper bytes, pointer/length outputs and actual source copy only; no mbuf access, allocation, packet copy or driver code executed",
+  "hardware_verified": false
+}

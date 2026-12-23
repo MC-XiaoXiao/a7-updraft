@@ -1,0 +1,26 @@
+{
+  "0xfffffff007ae2ee4": {
+    "symbol": "_mbuf_len",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff007ae2e98": {
+    "symbol": "_mbuf_next",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff007ae205c": {
+    "symbol": "_mbuf_data",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff007ae2dc4": {
+    "symbol": "_mbuf_copydata",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff007ae30b0": {
+    "symbol": "_mbuf_pkthdr_len",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff007751b58": {
+    "symbol": "_memcmp",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "libdispatch": "libdispatch-1325.120.2",
+  "libplatform": "libplatform-273.100.5",
+  "target_clang": "unixnu-clang-tc-24.04-b6dbb345d9f6236d",
+  "firehose_prepend_includes": [
+    "libkern",
+    "osfmk"
+  ],
+  "verify": {
+    "extra_platform_macros": {
+      "MAX_CPUS": "2",
+      "MAX_CPU_CLUSTERS": "1",
+      "MAX_L2_CLINE": "6",
+      "KERNEL_INTEGRITY_WT": "1"
+    },
+    "extra_forbidden_macros": [
+      "KERNEL_INTEGRITY_KTRR",
+      "KERNEL_INTEGRITY_CTRR"
+    ],
+    "hid1_workaround_hex": "0df138d5ad0168b2ad0167b20df118d5",
+    "extra_required_symbols": [
+      "_cpuid_get_cpufamily",
+      "_mt_early_init",
+      "_mt_cpmu_aic_pmi",
+      "_pmap_bootstrap",
+      "_monitor_call",
+      "_machine_lockdown"
+    ]
+  }
+}

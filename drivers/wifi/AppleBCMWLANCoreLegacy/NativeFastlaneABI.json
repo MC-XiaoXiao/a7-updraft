@@ -1,0 +1,197 @@
+{
+  "status": "Native iOS13 FastLane capability API selected from actual stock WLAN caller and target kernel policy",
+  "function": {
+    "original_entry": "0xfffffff00785beb0",
+    "original_bytes": 156,
+    "symbol": "_ifnet_set_fastlane_capable",
+    "native_entry": "0xfffffff0072fcc4c",
+    "native_bytes": "fd7bbfa9fd030091e00100b43f000071e8079f1a09a840b908a800b93f01086bc000005441008052a2038052030080d2040080522925ff9700008052fd7bc1a8c0035fd6c0028052fd7bc1a8c0035fd6"
+  },
+  "original_caller": {
+    "entry": "0xfffffff00802fbc4",
+    "bytes": 360,
+    "call": "0xfffffff00802fc30",
+    "state_getter": "0xfffffff00802fd2c",
+    "getter_bytes": 212
+  },
+  "stock_ios13_caller": {
+    "entry": "0xfffffff006c0d784",
+    "native_bytes": "ff4301d1f65702a9f44f03a9fd7b04a9fd030191f30300aa001040f9d694ffd0d6820a91e00000b4089c40f9090940b93f1100716b00005408894039a8060837680a40f900d152f9800000b4080040f9082d43f90500001400d552f9600500b4080040f908bd42f900013fd6f50300aae00313aa18010094f40300aae00315aae10314aa7ac80194e80300aa601240f968010034e00200b4089c40f9080940b91f0500716b010054e88d8052f62300a9c194ffd021000b9129000014a00100b4089c40f9080940b91f0500712a030054601240f9e00000b4089c40f9090940b93f1100716b00005408894039c803083700008052fd7b44a9f44f43a9f65742a9ff430191c0035fd6150080d2d9ffff17088c8052f60300f9e8db00a9c294ffb0420c19914100a0527ec50194c5ffff17c894ffd008dd0c91c994ffd029bd0c919f0200712811889a298e8052f62700a9e80b00f9c194ffd021f40b9195c50194dcffff17888e8052f60300f9e8db00a9c294ffb0428019914100a05269c50194dcffff17",
+    "call": "0xfffffff006c0d808",
+    "state_getter": "0xfffffff006c0dc58",
+    "getter_native_bytes": "ff4301d1f65702a9f44f03a9fd7b04a9fd030191f30300aa001040f9d594ffd0b5020d91e00000b4089c40f9090940b93f1100716b0000540889403908030837681a40f900b941f9c00000b4080040f9084541f900013fd6f40300aa0200001414008052601240f9e00000b4089c40f9090940b93f1100716b00005408894039e8010837e00314aafd7b44a9f44f43a9f65742a9ff430191c0035fd6688f8052f50300f9e8d700a9c294ffb0420c19914100a05266c40194e2ffff1768908052f50300f9e8d700a9c294ffb0428019914100a0525ec40194ebffff17",
+    "stub": "0xfffffff006c7f9f0",
+    "stub_bytes": "301a00b0104644f900021fd6",
+    "cell": "0xfffffff006fc4888",
+    "actual_target": "0xfffffff0072fcc4c",
+    "scope": "Only the argument/call-policy correspondence is adopted. No Modern Core or configuration-manager fields, layouts, allocation or vtable entries are used in Legacy Source"
+  },
+  "instruction_evidence": [
+    {
+      "group": "original_call",
+      "pc": "0xfffffff00802fc20",
+      "bytes": "43000094",
+      "instruction": "bl #0xfffffff00802fd2c"
+    },
+    {
+      "group": "original_call",
+      "pc": "0xfffffff00802fc24",
+      "bytes": "f40300aa",
+      "instruction": "mov x20, x0"
+    },
+    {
+      "group": "original_call",
+      "pc": "0xfffffff00802fc28",
+      "bytes": "e10300aa",
+      "instruction": "mov x1, x0"
+    },
+    {
+      "group": "original_call",
+      "pc": "0xfffffff00802fc2c",
+      "bytes": "e00315aa",
+      "instruction": "mov x0, x21"
+    },
+    {
+      "group": "original_call",
+      "pc": "0xfffffff00802fc30",
+      "bytes": "a0b0e097",
+      "instruction": "bl #0xfffffff00785beb0"
+    },
+    {
+      "group": "original_call",
+      "pc": "0xfffffff00802fc34",
+      "bytes": "e80300aa",
+      "instruction": "mov x8, x0"
+    },
+    {
+      "group": "stock_ios13_call",
+      "pc": "0xfffffff006c0d7f8",
+      "bytes": "18010094",
+      "instruction": "bl #0xfffffff006c0dc58"
+    },
+    {
+      "group": "stock_ios13_call",
+      "pc": "0xfffffff006c0d7fc",
+      "bytes": "f40300aa",
+      "instruction": "mov x20, x0"
+    },
+    {
+      "group": "stock_ios13_call",
+      "pc": "0xfffffff006c0d800",
+      "bytes": "e00315aa",
+      "instruction": "mov x0, x21"
+    },
+    {
+      "group": "stock_ios13_call",
+      "pc": "0xfffffff006c0d804",
+      "bytes": "e10314aa",
+      "instruction": "mov x1, x20"
+    },
+    {
+      "group": "stock_ios13_call",
+      "pc": "0xfffffff006c0d808",
+      "bytes": "7ac80194",
+      "instruction": "bl #0xfffffff006c7f9f0"
+    },
+    {
+      "group": "stock_ios13_call",
+      "pc": "0xfffffff006c0d80c",
+      "bytes": "e80300aa",
+      "instruction": "mov x8, x0"
+    },
+    {
+      "group": "native_kernel_operation",
+      "pc": "0xfffffff0072fcc54",
+      "bytes": "e00100b4",
+      "instruction": "cbz x0, #0xfffffff0072fcc90"
+    },
+    {
+      "group": "native_kernel_operation",
+      "pc": "0xfffffff0072fcc58",
+      "bytes": "3f000071",
+      "instruction": "cmp w1, #0"
+    },
+    {
+      "group": "native_kernel_operation",
+      "pc": "0xfffffff0072fcc5c",
+      "bytes": "e8079f1a",
+      "instruction": "cset w8, ne"
+    },
+    {
+      "group": "native_kernel_operation",
+      "pc": "0xfffffff0072fcc60",
+      "bytes": "09a840b9",
+      "instruction": "ldr w9, [x0, #0xa8]"
+    },
+    {
+      "group": "native_kernel_operation",
+      "pc": "0xfffffff0072fcc64",
+      "bytes": "08a800b9",
+      "instruction": "str w8, [x0, #0xa8]"
+    },
+    {
+      "group": "native_kernel_operation",
+      "pc": "0xfffffff0072fcc68",
+      "bytes": "3f01086b",
+      "instruction": "cmp w9, w8"
+    },
+    {
+      "group": "native_kernel_operation",
+      "pc": "0xfffffff0072fcc6c",
+      "bytes": "c0000054",
+      "instruction": "b.eq #0xfffffff0072fcc84"
+    },
+    {
+      "group": "native_kernel_operation",
+      "pc": "0xfffffff0072fcc70",
+      "bytes": "41008052",
+      "instruction": "mov w1, #2"
+    },
+    {
+      "group": "native_kernel_operation",
+      "pc": "0xfffffff0072fcc74",
+      "bytes": "a2038052",
+      "instruction": "mov w2, #0x1d"
+    },
+    {
+      "group": "native_kernel_operation",
+      "pc": "0xfffffff0072fcc78",
+      "bytes": "030080d2",
+      "instruction": "mov x3, #0"
+    },
+    {
+      "group": "native_kernel_operation",
+      "pc": "0xfffffff0072fcc7c",
+      "bytes": "04008052",
+      "instruction": "mov w4, #0"
+    },
+    {
+      "group": "native_kernel_operation",
+      "pc": "0xfffffff0072fcc80",
+      "bytes": "2925ff97",
+      "instruction": "bl #0xfffffff0072c6124"
+    },
+    {
+      "group": "native_kernel_operation",
+      "pc": "0xfffffff0072fcc84",
+      "bytes": "00008052",
+      "instruction": "mov w0, #0"
+    },
+    {
+      "group": "native_kernel_operation",
+      "pc": "0xfffffff0072fcc90",
+      "bytes": "c0028052",
+      "instruction": "mov w0, #0x16"
+    }
+  ],
+  "contract": "Keep the Legacy state getter and actual native ifnet pointer. Forward its original state as boolean_t in w1 to the same public API used by the stock iOS13 WLAN updateQoSFastLaneToNetworkState path. Native kernel normalizes nonzero to FASTLANE1 and zero to NONE0, updates native ifnet mode168, posts KEV_DL_SUBCLASS2/KEV_DL_QOS_MODE_CHANGED29 only when changed, and returns0 or EINVAL22 for NULL ifnet. Legacy continues to inspect/log this actual errno and returns its original manager result",
+  "versioned_policy": "This deliberately follows the proved iOS13 capability contract, not an assertion that old/new kernel bodies are identical. The old implementation also set/cleared eflags0x10 and optionally set0x40000000. iOS13 separates QoS capability mode from SIOCSQOSMARKINGENABLED, and the stock WLAN caller performs the same single capability call without restoring those old flag stores. Do not write either version of native ifnet private fields in Source or add forced-enable policy",
+  "ownership": "All ifnet fields, global policy, event construction and protocol state belong to the native kernel. The source-owned EnterpriseManager and configuration-state getter retain their original layout and behavior",
+  "source_contracts": [
+    "kernel/bsd/net/kpi_interface.c:3305",
+    "kernel/bsd/net/if.c:2317",
+    "kernel/bsd/net/if.c:3948"
+  ],
+  "scope": "Complete native API/stock caller/getter bytes, original Legacy caller bytes, argument register correspondence and actual import chain only; no QoS state changes or driver operations executed",
+  "hardware_verified": false
+}

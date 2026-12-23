@@ -1,0 +1,94 @@
+{
+  "author": "Apple Inc. (native kernel API implementations)",
+  "status": "Five actual native kernel exports bound in the standard Core Kext; complete driver closure remains unfinished",
+  "native_abi": "NativeKernelRuntimeABI.json",
+  "scope": "Static instructions and native API contracts only; no string/atomic calls or driver code executed",
+  "reviewed_apis": {
+    "0xfffffff007751b18": {
+      "symbol": "_bcmp",
+      "native_entry": "0xfffffff0071f2360",
+      "evidence": "Complete16-instruction bodies are byte-identical, including the unusual nonzero remaining-length result and high-word fallback. No substitution with memcmp or Boolean normalization"
+    },
+    "0xfffffff007bd7d24": {
+      "symbol": "_OSCompareAndSwap64",
+      "native_entry": "0xfffffff0075b79d8",
+      "evidence": "All10 instructions have the same operands and relative CFG; only MOV-immediate aliases differ. Same LDAXR/STLXR acquire/release64-bit CAS at x2, returntrue only on successful swap, CLREX and false on mismatching old value"
+    },
+    "0xfffffff007bd7e3c": {
+      "symbol": "_OSTestAndSet",
+      "native_entry": "0xfffffff0075b7b00",
+      "evidence": "Same UInt32 bit address=base+(bit>>3), MSB-first mask=1<<(7-(bit&7)), relaxed LDXRB/STXRB byte update and old-bit Boolean result. Both returnfalse only after successfully committing the set bit and returntrue after observing it set; preserve other bits. Actual native retry scheduling differs; reuse native atomic API internals rather than transplant the old loop"
+    },
+    "0xfffffff00771c734": {
+      "symbol": "___strncpy_chk",
+      "native_entry": "0xfffffff0071cbd20",
+      "evidence": "Same unsigned64-bit capacity<len panic guard and identical panic literal/arguments. Successful path tail-calls the actual strncpy API with the original dst/src/len and returns its pointer. Underlying31-instruction strncpy bodies match after actual strnlen/memcpy/memset call relocation, preserving zero padding. No new validation or truncation"
+    },
+    "0xfffffff00771c794": {
+      "symbol": "___strncat_chk",
+      "native_entry": "0xfffffff0071cbd4c",
+      "evidence": "Entire45-instruction native body matches the corresponding original body under actual x20/x21 register allocation, literal relocation and helper calls; the two original post-panic instructions are absent under the target panic abortlike contract. Same size_t length arithmetic, unsigned capacity guard, source-byte loop, terminator, len0 behavior and dst return; strlen/strnlen complete leaf bodies are byte-identical"
+    }
+  },
+  "verification": {
+    "status": "compiled-and-statically-verified",
+    "api_count": 5,
+    "original_call_sites": {
+      "0xfffffff008001cc0": "_bcmp",
+      "0xfffffff00800d160": "_OSCompareAndSwap64",
+      "0xfffffff00801c5b8": "_OSTestAndSet",
+      "0xfffffff00801da64": "___strncat_chk",
+      "0xfffffff00801dabc": "___strncat_chk",
+      "0xfffffff00801db70": "___strncat_chk",
+      "0xfffffff00801dbc8": "___strncat_chk",
+      "0xfffffff00801dcf4": "___strncat_chk",
+      "0xfffffff00801dd70": "___strncat_chk",
+      "0xfffffff008020784": "___strncpy_chk",
+      "0xfffffff008020800": "___strncpy_chk"
+    },
+    "images": [
+      {
+        "path": "build/apple/s5l8960x/wifi-core-private/core-private.macho",
+        "checked_native_import_calls": {
+          "_bcmp": 1,
+          "_OSCompareAndSwap64": 1,
+          "_OSTestAndSet": 1,
+          "___strncpy_chk": 2,
+          "___strncat_chk": 6
+        },
+        "total_calls": 11
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-hsic/hsic-core-partial.macho",
+        "checked_native_import_calls": {
+          "_bcmp": 1,
+          "_OSCompareAndSwap64": 1,
+          "_OSTestAndSet": 1,
+          "___strncpy_chk": 2,
+          "___strncat_chk": 6
+        },
+        "total_calls": 11
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-kexts/AppleBCMWLANCoreLegacy.kext/AppleBCMWLANCoreLegacy",
+        "checked_native_import_calls": {
+          "_bcmp": 1,
+          "_OSCompareAndSwap64": 1,
+          "_OSTestAndSet": 1,
+          "___strncpy_chk": 2,
+          "___strncat_chk": 6
+        },
+        "total_calls": 11
+      }
+    ],
+    "scope": "Actual original direct-call origins, linked B/BL types, Mach-O import stubs and selected-image binding addresses only; no string/atomic operations or driver code executed",
+    "tests": 0,
+    "scenarios": 0,
+    "hardware_verified": false
+  },
+  "joint_partial_link": {
+    "objects": 54,
+    "remaining_dependencies": 17
+  },
+  "hardware_verified": false
+}

@@ -1,0 +1,12 @@
+{
+  "description": "Keep native PrideWeave shaders and translate zero-base and indirect draw calls for A7",
+  "append_dylib": "@loader_path/NTKPrideWeaveA7Compat.dylib",
+  "patches": [
+    {
+      "section": "__TEXT/__objc_methname",
+      "before": "647261775072696d6974697665733a76657274657853746172743a766572746578436f756e743a696e7374616e6365436f756e743a62617365496e7374616e63653a00",
+      "after": "647261775072696d6974697665733a76657274657853746172743a766572746578436f756e743a696e7374616e6365436f756e743a00617365496e7374616e63653a00",
+      "operation": "Use instanced direct draw when SpiroQuad supplies baseInstance=0"
+    }
+  ]
+}

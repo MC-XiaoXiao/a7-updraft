@@ -1,0 +1,100 @@
+{
+  "reference": {
+    "author": "Apple Inc. (original binary implementation and matching data)",
+    "product": "iPhone6,1 / N51AP",
+    "version": "12.5.8",
+    "build": "16H88"
+  },
+  "native": {
+    "author": "Apple Inc.",
+    "product": "iPad5,1 / J96AP",
+    "version": "13.7",
+    "build": "17H35",
+    "touch_version": "3150.5"
+  },
+  "structure_reference": {
+    "project": "MI6_iOS",
+    "commit": "d37b6bd79d0a23adde25831bc8b53b120a1dbfa9",
+    "paths": [
+      "drivers/input/SynapticsTouch",
+      "drivers/input/SynapticsTouch/Info.plist"
+    ],
+    "scope": "Directory organization and native framework reuse; no Synaptics protocol code copied"
+  },
+  "hardware_verified": true,
+  "implementation": "Restore the exact N51 codeless personality and use native iOS 13 N1/Z2/SPI/user-client code",
+  "native_providers": [
+    "com.apple.driver.AppleMultitouchSPI",
+    "com.apple.driver.AppleSamsungSPI",
+    "com.apple.driver.AppleS5L8920XPWM",
+    "com.apple.iokit.IOHIDFamily",
+    "com.apple.driver.AppleMultitouchDriver"
+  ],
+  "evidence": {
+    "original_request_wakeup": "0xfffffff007dee0cc",
+    "native_request_wakeup": "0xfffffff006175098",
+    "original_z2_wakeup": "0xfffffff007dee164",
+    "native_z2_wakeup": "0xfffffff006175138",
+    "native_power_functions": "0xfffffff006167250",
+    "native_z2_packet_type": "0xfffffff00617409c",
+    "native_z2_firmware": "0xfffffff006174178",
+    "native_z2_version": "0xfffffff0061744e8",
+    "native_n1_property_loader": "0xfffffff0061764f0",
+    "original_n1_calibration": "0xfffffff007def0a0",
+    "native_n1_calibration": "0xfffffff00617621c"
+  },
+  "firmware": {
+    "path": "/usr/share/firmware/multitouch/N51.mtprops",
+    "source": "Existing original 16H81 System resource, recorded in local/fs-install/systemb-board-digest-verification.json",
+    "key": "C1F57,3",
+    "version": "0x0266.bin",
+    "constructed_bytes": 64344
+  },
+  "validation": {
+    "oracle": "drivers/power/AppleD2045PMU/tests/test_original.py",
+    "package": "tools/project/tests/test_touch_package.py",
+    "offline_verifier": "tools/project/analysis/touch.py",
+    "limitations": [
+      "No Clutch/thread-group or full CLPC implementation; unrelated to verified physical touch input",
+      "Latest third image contains one further native START finish-field correction; source/oracle verified, hardware remains on tested second image"
+    ],
+    "clock_power_oracles": [
+      "drivers/power/AppleD2045PMU/tests/test_original.py",
+      "drivers/display/tests/test_original_chestnut.py"
+    ]
+  },
+  "runtime_evidence": {
+    "record": "local/docs/TOUCH_A7_iOS13_RUNTIME.md",
+    "firmware_download_verified": true,
+    "calibration_download_verified": true,
+    "native_backboardd_userclient_verified": true,
+    "physical_input_verified": true,
+    "multitouch_verified": true,
+    "maximum_verified_contacts": 5,
+    "real_digitizer_frames": 471,
+    "suspend_resume_user_verified": true,
+    "report": "local/touch/runtime/touch-runtime-verification.json"
+  },
+  "scan_wait_watchdog": {
+    "source": "patches/platforms/apple/s5l8960x/sources/touch-scan-watchdog.S",
+    "profile": "patches/platforms/apple/s5l8960x/touch-scan-watchdog.json",
+    "builder": "tools/project/build/touch_firmware.py",
+    "tests": "tools/project/tests/test_touch_firmware.py",
+    "hook": "0xa956",
+    "timeout_ticks": 4096,
+    "state_address": "0xfc5c",
+    "status": "Installed on N51AP/17H35; controller code readback verified; one automatic retry observed and scan completions resumed; user confirmed normal physical touch; long-term stability unverified",
+    "hardware_verified": false,
+    "recovery": "Main-loop state 3 to state 2 after stable in-flight scan timeout; retain original completion/error handling; no power cycle",
+    "original_root_trigger_identified": false,
+    "state_bytes": 36,
+    "constructed_bytes": 64656,
+    "instruction_tests": 9,
+    "controller_code_readback_verified": true,
+    "runtime_record": "local/touch/firmware-audit/watchdog-installation.json",
+    "automatic_retry_observed": true,
+    "scan_completions_observed_after_automatic_retry": true,
+    "physical_touch_verified": true,
+    "long_term_stability_verified": false
+  }
+}

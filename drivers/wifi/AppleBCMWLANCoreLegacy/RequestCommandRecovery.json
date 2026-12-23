@@ -1,0 +1,169 @@
+{
+  "author": "Apple Inc. (original request bodies); command bridge supplied by this port",
+  "status": "Both native-family request command bridges and the type 157 payload bridge compile into the standard Core Kext.",
+  "source": "Apple80211IOCtlABI.cpp",
+  "native_abi": "NativeRequestCommandABI.json",
+  "request_entries": {
+    "257": {
+      "native_slot": 260,
+      "symbol": "_n51_wifi_core_request13",
+      "body": "0xfffffff007ffa048",
+      "native_call_load": "0xfffffff0064701a4"
+    },
+    "258": {
+      "native_slot": 261,
+      "symbol": "_n51_wifi_core_virtual_request13",
+      "body": "0xfffffff007ffaa0c",
+      "native_call_load": "0xfffffff00647258c"
+    }
+  },
+  "argument_contract": "Only w1 is translated for the two known native command values. Original command values, unknown commands, all other arguments and the original request return are preserved",
+  "payload_scope": "The two type 157 paths stage the Legacy CoreDbg tail and restore the native request before the corresponding Family fallback.",
+  "debug_type157": {
+    "native_handler": "0xfffffff00646c084",
+    "native_copyin_bytes": 1488,
+    "native_length_check": "0xfffffff00646c0c0",
+    "virtual_dispatch": "0xfffffff00646c100",
+    "old_capacity": [
+      1460,
+      4
+    ],
+    "native_capacity": [
+      1464,
+      8
+    ],
+    "old_buffer": [
+      1464,
+      8
+    ],
+    "native_buffer": [
+      1472,
+      8
+    ],
+    "old_value": [
+      1472,
+      4
+    ],
+    "native_value": [
+      1480,
+      8
+    ],
+    "status": "Both type 157 request entries and their fallbacks passed offline tests.",
+    "round_trip": "NativeRequestCommandABI.json records the staged request ownership, all field widths and the write-before-fallback path.",
+    "test": "tests/test_debug_request.py"
+  },
+  "verification": {
+    "status": "compiled-and-statically-verified",
+    "images": [
+      {
+        "path": "build/apple/s5l8960x/wifi-userclient/core-partial.macho",
+        "entries": [
+          {
+            "symbol": "_n51_wifi_core_request13",
+            "native_slot": 260,
+            "original_body": "0xfffffff007ffa048",
+            "instructions": 13,
+            "written_registers": [
+              "nzcv",
+              "w1",
+              "w10",
+              "w8",
+              "w9"
+            ],
+            "table_and_tail_branch_verified": true
+          },
+          {
+            "symbol": "_n51_wifi_core_virtual_request13",
+            "native_slot": 261,
+            "original_body": "0xfffffff007ffaa0c",
+            "instructions": 13,
+            "written_registers": [
+              "nzcv",
+              "w1",
+              "w10",
+              "w8",
+              "w9"
+            ],
+            "table_and_tail_branch_verified": true
+          }
+        ]
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-hsic/hsic-core-partial.macho",
+        "entries": [
+          {
+            "symbol": "_n51_wifi_core_request13",
+            "native_slot": 260,
+            "original_body": "0xfffffff007ffa048",
+            "instructions": 13,
+            "written_registers": [
+              "nzcv",
+              "w1",
+              "w10",
+              "w8",
+              "w9"
+            ],
+            "table_and_tail_branch_verified": true
+          },
+          {
+            "symbol": "_n51_wifi_core_virtual_request13",
+            "native_slot": 261,
+            "original_body": "0xfffffff007ffaa0c",
+            "instructions": 13,
+            "written_registers": [
+              "nzcv",
+              "w1",
+              "w10",
+              "w8",
+              "w9"
+            ],
+            "table_and_tail_branch_verified": true
+          }
+        ]
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-kexts/AppleBCMWLANCoreLegacy.kext/AppleBCMWLANCoreLegacy",
+        "entries": [
+          {
+            "symbol": "_n51_wifi_core_request13",
+            "native_slot": 260,
+            "original_body": "0xfffffff007ffa048",
+            "instructions": 13,
+            "written_registers": [
+              "nzcv",
+              "w1",
+              "w10",
+              "w8",
+              "w9"
+            ],
+            "table_and_tail_branch_verified": true
+          },
+          {
+            "symbol": "_n51_wifi_core_virtual_request13",
+            "native_slot": 261,
+            "original_body": "0xfffffff007ffaa0c",
+            "instructions": 13,
+            "written_registers": [
+              "nzcv",
+              "w1",
+              "w10",
+              "w8",
+              "w9"
+            ],
+            "table_and_tail_branch_verified": true
+          }
+        ]
+      }
+    ],
+    "scope": "Actual linked instruction effects, immediate constants, table slots and tail destinations only; no driver execution or functional scenarios",
+    "tests": 0,
+    "scenarios": 0,
+    "payload_conversion": false,
+    "hardware_verified": false
+  },
+  "joint_partial_link": {
+    "objects": 54,
+    "remaining_dependencies": 17
+  },
+  "hardware_verified": false
+}

@@ -1,0 +1,96 @@
+{
+  "build": "16H88",
+  "architecture": "arm64",
+  "controller_initialize": {
+    "address": "0xfffffff0087560dc",
+    "size": 4600
+  },
+  "ported_spans": [
+    [
+      "0xfffffff0087560dc",
+      "0xfffffff00875649c"
+    ],
+    [
+      "0xfffffff00875707c",
+      "0xfffffff008757210"
+    ],
+    [
+      "0xfffffff00875721c",
+      "0xfffffff008757264"
+    ]
+  ],
+  "channel_reset_offsets": [
+    [
+      0,
+      16,
+      32
+    ],
+    [
+      0,
+      16,
+      32
+    ],
+    [
+      0,
+      16,
+      32
+    ],
+    [
+      0,
+      16
+    ]
+  ],
+  "event_reset_offsets": {
+    "control": [
+      0,
+      16
+    ],
+    "logs": [
+      0,
+      16,
+      48,
+      64,
+      96,
+      112,
+      144,
+      160
+    ],
+    "auxiliary0": [
+      0,
+      16
+    ],
+    "auxiliary1": [
+      0,
+      16
+    ]
+  },
+  "boot_parameter_tables": {
+    "0..31": "Four channel state/data META-address pairs",
+    "32..63": "Control, log, auxiliary0, auxiliary1 state/data META-address pairs",
+    "136..155": "Opaque1 through Opaque5 META addresses",
+    "156..1135": "Zero",
+    "1136..1155": "Opaque8, Opaque6, META parameters, context-state array, log-text META addresses",
+    "1204..1211": "Zero: G3 HAL slot 326 returns zero",
+    "1212..1215": "Preserved when auxiliary GPU address is zero"
+  },
+  "shared_parameter_tables": {
+    "3342": "Context-tag array META address",
+    "3346": "Catalog-address array META address"
+  },
+  "opaque_self_headers": {
+    "regions": [
+      1,
+      2,
+      3
+    ],
+    "after_zeroing": "u32 words [0, region_META_address, 0, region_META_address + 8]"
+  },
+  "cleared_opaque_regions": [
+    5,
+    8
+  ],
+  "device_catalog": "Raw root physical address in CatalogAddresses[0]; G3 accelerator slot 263 is RET",
+  "host_api": "AGXG3FirmwareSharedMemory::initializeAddressTables, native iOS 13 mapped descriptors; no old host object offsets",
+  "validation": "tests/test_address_tables.py executes original G3 spans and compares every shared region byte from nonzero initial state, four GPU-base/address-flag combinations",
+  "incomplete": "Native accelerator ownership and live platform resource binding remain; complete normal controller serialization is covered separately in firmware-platform-abi.json and firmware-power-abi.json"
+}

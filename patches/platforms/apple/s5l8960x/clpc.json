@@ -1,0 +1,205 @@
+{
+  "reference": "Apple Inc. N51AP 16H88 AppleS5L8960XCLPC",
+  "bundle": "com.apple.driver.AppleT7000CLPC",
+  "patches": [
+    {
+      "segment": "__DATA",
+      "before": "8d000000",
+      "after": "7b000000",
+      "reason": "Cyclone event 5: inst-branch",
+      "offset": 0
+    },
+    {
+      "segment": "__DATA",
+      "before": "9b000000",
+      "after": "89000000",
+      "reason": "Cyclone event 6: inst-lsu-ldst",
+      "offset": 24
+    },
+    {
+      "segment": "__DATA",
+      "before": "9a000000",
+      "after": "88000000",
+      "reason": "Cyclone event 7: inst-neon-arith",
+      "offset": 48
+    },
+    {
+      "segment": "__DATA",
+      "before": "1a000000",
+      "after": "22000000",
+      "reason": "Cyclone event 10: l2c-agent-ld",
+      "offset": 120
+    },
+    {
+      "segment": "__DATA",
+      "before": "1c000000",
+      "after": "24000000",
+      "reason": "Cyclone event 11: l2c-agent-st",
+      "offset": 144
+    },
+    {
+      "segment": "__DATA",
+      "before": "18000000",
+      "after": "20000000",
+      "reason": "Cyclone event 12: l2c-agent-ifetch",
+      "offset": 168
+    },
+    {
+      "segment": "__DATA",
+      "before": "cb000000",
+      "after": "c0000000",
+      "reason": "Cyclone event 13: sync-br-any-misp",
+      "offset": 192
+    },
+    {
+      "segment": "__DATA",
+      "before": "bf000000",
+      "after": "b4000000",
+      "reason": "Cyclone event 14: sync-dc-load-miss",
+      "offset": 216
+    },
+    {
+      "segment": "__DATA",
+      "before": "c0000000",
+      "after": "b5000000",
+      "reason": "Cyclone event 15: sync-dc-store-miss",
+      "offset": 240
+    },
+    {
+      "segment": "__DATA",
+      "before": "ed000000",
+      "after": "e7000000",
+      "reason": "Cyclone event 18: lsu-rply-ld-bank-conflict",
+      "offset": 312
+    },
+    {
+      "segment": "__DATA",
+      "before": "e2000000",
+      "after": "dc000000",
+      "reason": "Cyclone event 19: lsu-redir-st-hit-yngr-ld",
+      "offset": 336
+    },
+    {
+      "segment": "__DATA",
+      "before": "84000000",
+      "after": "6e000000",
+      "reason": "Cyclone event 20: redir-any",
+      "offset": 360
+    },
+    {
+      "segment": "__DATA",
+      "before": "c6000000",
+      "after": "bb000000",
+      "reason": "Cyclone event 21: sync-br-tar-misp",
+      "offset": 384
+    },
+    {
+      "segment": "__DATA",
+      "before": "c1000000",
+      "after": "b6000000",
+      "reason": "Cyclone event 22: sync-dtlb-miss",
+      "offset": 408
+    },
+    {
+      "segment": "__DATA",
+      "before": "c5000000",
+      "after": "ba000000",
+      "reason": "Cyclone event 23: sync-br-dir-misp",
+      "offset": 432
+    },
+    {
+      "segment": "__DATA",
+      "before": "41000000",
+      "after": "45000000",
+      "reason": "Cyclone event 26: cif-barrier-in-cif",
+      "offset": 504
+    },
+    {
+      "segment": "__DATA",
+      "before": "a9000000",
+      "after": "9f000000",
+      "reason": "Cyclone event 27: lsu-hwldp-req",
+      "offset": 528
+    },
+    {
+      "segment": "__DATA",
+      "before": "2d000000",
+      "after": "35000000",
+      "reason": "Cyclone event 28: l2c-victim",
+      "offset": 552
+    },
+    {
+      "segment": "__DATA",
+      "before": "8c000000",
+      "after": "7a000000",
+      "reason": "Cyclone event 29: inst-a64",
+      "offset": 576
+    },
+    {
+      "segment": "__DATA",
+      "before": "8a000000",
+      "after": "7a000000",
+      "reason": "Cyclone event 30: inst-a32",
+      "offset": 600
+    },
+    {
+      "segment": "__DATA",
+      "before": "8b000000",
+      "after": "79000000",
+      "reason": "Cyclone event 31: inst-thumb",
+      "offset": 624
+    },
+    {
+      "segment": "__TEXT_EXEC",
+      "before": "6a038052",
+      "after": "6a048052",
+      "reason": "Cyclone L2 miss event for analysis banks",
+      "offset": 0
+    },
+    {
+      "segment": "__TEXT_EXEC",
+      "before": "ab038052",
+      "after": "ab048052",
+      "reason": "Cyclone L2 miss event for analysis banks",
+      "offset": 28
+    },
+    {
+      "segment": "__TEXT_EXEC",
+      "before": "2b038052",
+      "after": "2b048052",
+      "reason": "Cyclone L2 miss event for analysis banks",
+      "offset": 52
+    },
+    {
+      "segment": "__TEXT",
+      "before": "6766782d72656164",
+      "after": "616e732d72656164",
+      "reason": "Original N51 AMC counter name",
+      "offset": 0
+    },
+    {
+      "segment": "__TEXT",
+      "before": "6766782d7772697465",
+      "after": "616e732d7772697465",
+      "reason": "Original N51 AMC counter name",
+      "offset": 9
+    }
+  ],
+  "preserved": [
+    "Native CLPC class layout, factories, scheduler callbacks, policy, timer, actuator and PM lifecycle",
+    "N51 two-register-banks-per-core mapping and event record ABI identical to native initializer",
+    "AMC count=2 for normal mode, count=4 for analysis; extra AMC metrics only in analysis mode"
+  ],
+  "alternate_match": {
+    "gfx": ["90000001/9f00001f 91000021/ffc003ff aa1303e0 d2800002 94000000/fc000000 aa0003f5 52800002 32001fe3 aa1303e0 aa1503e1"],
+    "amc": ["90000001/9f00001f 91000021/ffc003ff aa1303e0 94000000/fc000000 aa0003f4 52800002 32001fe3 aa1303e0 aa1403e1"],
+    "skip": ["aa1403e0 d2800001 94000000/fc000000 aa0003e1 320003e2 aa1303e0"]
+  },
+  "match": {
+    "l2": "5280036a b900012a 9000000a/9f00001f 9100014a/ffc003ff f900052a 5280202a 7900212a 528003ab b900192b 9000000b/9f00001f 9100016b/ffc003ff f900112b 7900512a 5280032b b900312b",
+    "amc": "90000001/9f00001f 91000021/ffc003ff aa1303e0 94000000/fc000000 aa0003f4 aa1303e0 aa1403e1 52800002 52801fe3",
+    "analysis": "b94003e8/ffc003ff 7100011f 1a9f07e1",
+    "gfx": "90000001/9f00001f 91000021/ffc003ff aa1303e0 d2800002 94000000/fc000000 aa0003f5 aa1303e0 aa1503e1",
+    "skip": "aa1403e0 d2800001 94000000/fc000000 aa0003e1 aa1303e0 52800022"
+  }
+}

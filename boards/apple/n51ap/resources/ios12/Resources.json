@@ -1,0 +1,824 @@
+{
+  "author": "Apple Inc.",
+  "board": "n51ap",
+  "system": {
+    "archive": "System.tar.gz",
+    "source_build": "16H81",
+    "source_evidence": "local/fs-install/board-resource-verification.json",
+    "files": [
+      {
+        "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.N51.plist",
+        "group": "board",
+        "bytes": 42622
+      },
+      {
+        "path": "usr/share/firmware/multitouch/N51.mtprops",
+        "group": "touch",
+        "bytes": 90555
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/ANC/eanc_oversight.plist",
+        "group": "audio",
+        "bytes": 8571
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/ANC/eanc_tuning.plist",
+        "group": "audio",
+        "bytes": 6258
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/AU/n51-aufx-bem2-appl.aupreset",
+        "group": "audio",
+        "bytes": 16013
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/AU/n51-aufx-bm2n-appl.aupreset",
+        "group": "audio",
+        "bytes": 16013
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/AU/n51-aufx-firf-appl.plist",
+        "group": "audio",
+        "bytes": 1128
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/AU/n51-aufx-spp2-appl.plist",
+        "group": "audio",
+        "bytes": 749
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/Sidetone/sidetone_receiver_16000Hz.aupreset",
+        "group": "audio",
+        "bytes": 674
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/Sidetone/sidetone_receiver_8000Hz.aupreset",
+        "group": "audio",
+        "bytes": 673
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VAD/n51_back_mic_general.austrip",
+        "group": "audio",
+        "bytes": 6174
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VAD/n51_back_mic_measurement.austrip",
+        "group": "audio",
+        "bytes": 1174
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VAD/n51_beam_mic_general.austrip",
+        "group": "audio",
+        "bytes": 5836
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VAD/n51_beam_mic_measurement.austrip",
+        "group": "audio",
+        "bytes": 2113
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VAD/n51_beam_mic_video_recording.austrip",
+        "group": "audio",
+        "bytes": 6066
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VAD/n51_beam_mic_voice_messages.austrip",
+        "group": "audio",
+        "bytes": 6742
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VAD/n51_beam_mic_voice_recognition.austrip",
+        "group": "audio",
+        "bytes": 2076
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VAD/n51_bottom_mic_general.austrip",
+        "group": "audio",
+        "bytes": 6174
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VAD/n51_bottom_mic_hearing_accessibility.austrip",
+        "group": "audio",
+        "bytes": 9007
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VAD/n51_bottom_mic_measurement.austrip",
+        "group": "audio",
+        "bytes": 1178
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VAD/n51_bottom_mic_voice_messages.austrip",
+        "group": "audio",
+        "bytes": 5597
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VAD/n51_bottom_mic_voice_recognition.austrip",
+        "group": "audio",
+        "bytes": 2383
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VAD/n51_front_mic_general.austrip",
+        "group": "audio",
+        "bytes": 6177
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VAD/n51_front_mic_measurement.austrip",
+        "group": "audio",
+        "bytes": 1176
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VAD/n51_speaker_general.austrip",
+        "group": "audio",
+        "bytes": 21264
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VAD/n51_speaker_latenight_general.austrip",
+        "group": "audio",
+        "bytes": 21284
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VAD/n51_speaker_latenight_movie.austrip",
+        "group": "audio",
+        "bytes": 21338
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VAD/n51_speaker_measurement.austrip",
+        "group": "audio",
+        "bytes": 8705
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VAD/n51_speaker_movie.austrip",
+        "group": "audio",
+        "bytes": 21318
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VAD/n51_speaker_ringtone.austrip",
+        "group": "audio",
+        "bytes": 17563
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-paps-pmbi-misc-dlnk.austrip",
+        "group": "audio",
+        "bytes": 2137
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-paps-pmbi-misc-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12252
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-paps-pmbi-vo24-dlnk.austrip",
+        "group": "audio",
+        "bytes": 2137
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-paps-pmbi-vo24-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12443
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phac-pmbi-fp08-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20077
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phac-pmbi-fp08-ulnk.austrip",
+        "group": "audio",
+        "bytes": 18589
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phac-pmbi-fp16-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20139
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phac-pmbi-fp16-ulnk.austrip",
+        "group": "audio",
+        "bytes": 18598
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phac-pmbi-fp6a-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20139
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phac-pmbi-fp6a-ulnk.austrip",
+        "group": "audio",
+        "bytes": 18598
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phac-pmbi-fp6e-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20139
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phac-pmbi-fp6e-ulnk.austrip",
+        "group": "audio",
+        "bytes": 18598
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phac-pmbi-fpna-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20077
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phac-pmbi-fpna-ulnk.austrip",
+        "group": "audio",
+        "bytes": 18589
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phac-pmbi-fpoa-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20139
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phac-pmbi-fpoa-ulnk.austrip",
+        "group": "audio",
+        "bytes": 18598
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phac-pmbi-fpoe-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20139
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phac-pmbi-fpoe-ulnk.austrip",
+        "group": "audio",
+        "bytes": 18598
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phac-pmbi-fpwa-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20139
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phac-pmbi-fpwa-ulnk.austrip",
+        "group": "audio",
+        "bytes": 18598
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phac-pmbi-misc-dlnk.austrip",
+        "group": "audio",
+        "bytes": 19127
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phac-pmbi-misc-ulnk.austrip",
+        "group": "audio",
+        "bytes": 16676
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phac-pmbi-vo24-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20140
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phac-pmbi-vo24-ulnk.austrip",
+        "group": "audio",
+        "bytes": 18598
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-fp08-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20034
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-fp08-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12478
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-fp16-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20043
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-fp16-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12456
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-fp6a-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20043
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-fp6a-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12456
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-fp6e-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20065
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-fp6e-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12456
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-fpna-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20034
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-fpna-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12478
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-fpoa-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20043
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-fpoa-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12456
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-fpoe-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20065
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-fpoe-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12456
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-fpwa-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20043
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-fpwa-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12456
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-misc-dlnk.austrip",
+        "group": "audio",
+        "bytes": 19974
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-misc-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12266
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-vi24-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20042
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-vi24-ulnk.austrip",
+        "group": "audio",
+        "bytes": 21743
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-vo24-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20042
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-phpw-pmbi-vo24-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12478
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-fp08-dlnk.austrip",
+        "group": "audio",
+        "bytes": 19829
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-fp08-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12448
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-fp16-dlnk.austrip",
+        "group": "audio",
+        "bytes": 19829
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-fp16-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12439
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-fp6a-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20009
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-fp6a-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12439
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-fp6e-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20009
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-fp6e-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12439
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-fpna-dlnk.austrip",
+        "group": "audio",
+        "bytes": 19829
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-fpna-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12448
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-fpoa-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20009
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-fpoa-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12439
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-fpoe-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20009
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-fpoe-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12439
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-fpwa-dlnk.austrip",
+        "group": "audio",
+        "bytes": 19829
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-fpwa-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12439
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-misc-dlnk.austrip",
+        "group": "audio",
+        "bytes": 19183
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-misc-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12462
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-vi24-dlnk.austrip",
+        "group": "audio",
+        "bytes": 19824
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-vi24-ulnk.austrip",
+        "group": "audio",
+        "bytes": 14188
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-vo24-dlnk.austrip",
+        "group": "audio",
+        "bytes": 19824
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pleo-pmbi-vo24-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12462
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-fp08-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20123
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-fp08-ulnk.austrip",
+        "group": "audio",
+        "bytes": 18601
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-fp16-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20161
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-fp16-ulnk.austrip",
+        "group": "audio",
+        "bytes": 18610
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-fp6a-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20161
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-fp6a-ulnk.austrip",
+        "group": "audio",
+        "bytes": 18610
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-fp6e-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20161
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-fp6e-ulnk.austrip",
+        "group": "audio",
+        "bytes": 18613
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-fpna-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20123
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-fpna-ulnk.austrip",
+        "group": "audio",
+        "bytes": 18601
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-fpne-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20123
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-fpne-ulnk.austrip",
+        "group": "audio",
+        "bytes": 18601
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-fpoa-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20161
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-fpoa-ulnk.austrip",
+        "group": "audio",
+        "bytes": 18610
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-fpoe-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20161
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-fpoe-ulnk.austrip",
+        "group": "audio",
+        "bytes": 18613
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-fpwa-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20161
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-fpwa-ulnk.austrip",
+        "group": "audio",
+        "bytes": 18610
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-misc-dlnk.austrip",
+        "group": "audio",
+        "bytes": 19953
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-misc-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12439
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-vo24-dlnk.austrip",
+        "group": "audio",
+        "bytes": 20166
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-prec-pmbi-vo24-ulnk.austrip",
+        "group": "audio",
+        "bytes": 18610
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-fp08-dlnk.austrip",
+        "group": "audio",
+        "bytes": 22976
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-fp08-ulnk.austrip",
+        "group": "audio",
+        "bytes": 20050
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-fp16-dlnk.austrip",
+        "group": "audio",
+        "bytes": 22971
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-fp16-ulnk.austrip",
+        "group": "audio",
+        "bytes": 20034
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-fp6a-dlnk.austrip",
+        "group": "audio",
+        "bytes": 23091
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-fp6a-ulnk.austrip",
+        "group": "audio",
+        "bytes": 20034
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-fp6e-dlnk.austrip",
+        "group": "audio",
+        "bytes": 22971
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-fp6e-ulnk.austrip",
+        "group": "audio",
+        "bytes": 20034
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-fpna-dlnk.austrip",
+        "group": "audio",
+        "bytes": 22976
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-fpna-ulnk.austrip",
+        "group": "audio",
+        "bytes": 20050
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-fpoa-dlnk.austrip",
+        "group": "audio",
+        "bytes": 23091
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-fpoa-ulnk.austrip",
+        "group": "audio",
+        "bytes": 20034
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-fpoe-dlnk.austrip",
+        "group": "audio",
+        "bytes": 22971
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-fpoe-ulnk.austrip",
+        "group": "audio",
+        "bytes": 20034
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-fpwa-dlnk.austrip",
+        "group": "audio",
+        "bytes": 22971
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-fpwa-ulnk.austrip",
+        "group": "audio",
+        "bytes": 20034
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-misc-dlnk.austrip",
+        "group": "audio",
+        "bytes": 24869
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-misc-ulnk.austrip",
+        "group": "audio",
+        "bytes": 12254
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-vi24-dlnk.austrip",
+        "group": "audio",
+        "bytes": 22969
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-vi24-ulnk.austrip",
+        "group": "audio",
+        "bytes": 21721
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-vo24-dlnk.austrip",
+        "group": "audio",
+        "bytes": 22969
+      },
+      {
+        "path": "Library/Audio/Tunings/N51/VPV2/n51-pspk-pmbi-vo24-ulnk.austrip",
+        "group": "audio",
+        "bytes": 20040
+      },
+      {
+        "path": "System/Library/PrivateFrameworks/ACTFramework.framework/N51/firebreak-Configuration.plist",
+        "group": "board",
+        "bytes": 545
+      },
+      {
+        "path": "System/Library/ProductDocuments/RegulatoryImages/IndiaBISMappings~iphone.plist",
+        "group": "board",
+        "bytes": 11707
+      },
+      {
+        "path": "System/Library/ProductDocuments/RegulatoryImages/IndiaBISMarking@2x~iphone.png",
+        "group": "board",
+        "bytes": 6554
+      },
+      {
+        "path": "System/Library/ProductDocuments/RegulatoryImages/RegulatoryInfo-N51AP-A_2only_@2x~iphone.png",
+        "group": "board",
+        "bytes": 27166
+      },
+      {
+        "path": "System/Library/ProductDocuments/RegulatoryImages/RegulatoryInfo-N51AP-B_2only_@2x~iphone.png",
+        "group": "board",
+        "bytes": 12572
+      },
+      {
+        "path": "System/Library/ProductDocuments/RegulatoryImages/RegulatoryInfo-N53AP-A_2only_@2x~iphone.png",
+        "group": "board",
+        "bytes": 28642
+      },
+      {
+        "path": "System/Library/ProductDocuments/RegulatoryImages/RegulatoryInfo-N53AP-B_2only_@2x~iphone.png",
+        "group": "board",
+        "bytes": 51107
+      },
+      {
+        "path": "System/Library/Watchdog/ThermalMonitor.bundle/N51AP.bundle/Info.plist",
+        "group": "board",
+        "bytes": 17189
+      },
+      {
+        "path": "usr/share/firmware/wifi/43342a0/chardonnay-m-mt.txt",
+        "group": "wifi",
+        "bytes": 2353
+      },
+      {
+        "path": "usr/share/firmware/wifi/43342a0/chardonnay-t-kk.txt",
+        "group": "wifi",
+        "bytes": 2350
+      },
+      {
+        "path": "usr/share/firmware/wifi/43342a0/chardonnay-u-kk.txt",
+        "group": "wifi",
+        "bytes": 2385
+      },
+      {
+        "path": "usr/share/firmware/wifi/43342a0/chardonnay.clm_blob",
+        "group": "wifi",
+        "bytes": 5041
+      },
+      {
+        "path": "usr/share/firmware/wifi/43342a0/chardonnay.clmb",
+        "group": "wifi",
+        "bytes": 5041
+      },
+      {
+        "path": "usr/share/firmware/wifi/43342a0/chardonnay.trx",
+        "group": "wifi",
+        "bytes": 458752
+      }
+    ]
+  },
+  "motion": {
+    "source_build": "16H88",
+    "source_evidence": "drivers/input/AppleOscar/Sources.json",
+    "files": [
+      {
+        "path": "motion/usr/standalone/firmware/oscar/CoreMotionOscarFirmware.image",
+        "bytes": 106612,
+        "uid": 0,
+        "gid": 0,
+        "mode": "0644"
+      }
+    ]
+  },
+  "wifi_userspace": {
+    "source_build": "16H88",
+    "source_evidence": "drivers/wifi/userspace/Sources.json",
+    "files": [
+      {
+        "path": "wifi-userspace/usr/libexec/wifiFirmwareLoaderLegacy",
+        "bytes": 56944,
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o755"
+      },
+      {
+        "path": "wifi-userspace/System/Library/LaunchDaemons/com.apple.wifiFirmwareLoaderLegacy.plist",
+        "bytes": 437,
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o644"
+      }
+    ]
+  }
+}

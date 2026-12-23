@@ -1,0 +1,73 @@
+{
+  "class": "AppleUSBHSICDevice",
+  "parent": "IOService",
+  "instance_bytes": [
+    168,
+    168
+  ],
+  "vtable_slots": [
+    170,
+    171
+  ],
+  "old_class_identity": {
+    "registration": "0xfffffff0080a7930",
+    "get_meta": "0xfffffff0080a6ac4",
+    "meta": "0xfffffff0088e5330",
+    "instance_vtable": "0xfffffff00748fa78",
+    "meta_vtable": "0xfffffff00748ffe0",
+    "meta_allocate": "0xfffffff0080a6ad0",
+    "evidence": "Actual getMeta returns the registration meta object. MetaClass::alloc requests168 bytes, passes that meta to IOService constructor, and installs instance vtable+16"
+  },
+  "reviewed_private_methods": [
+    {
+      "old_slot": 167,
+      "native_slot": 168,
+      "old": "0xfffffff0080a7884",
+      "native": "0xfffffff0063c9ec0",
+      "contract": "UInt32 selector<=3 delegates; selector>3 returns0xe00002c7, missing provider returns0xe00002d8",
+      "provider_slots": [
+        239,
+        241
+      ]
+    },
+    {
+      "old_slot": 168,
+      "native_slot": 169,
+      "old": "0xfffffff0080a78d8",
+      "native": "0xfffffff0063c9f14",
+      "contract": "Passthrough to provider at152; null provider returns0",
+      "provider_slots": [
+        243,
+        245
+      ]
+    },
+    {
+      "old_slot": 169,
+      "native_slot": 170,
+      "old": "0xfffffff0080a78f0",
+      "native": "0xfffffff0063c9f2c",
+      "contract": "Passthrough to provider at152; null provider returns0",
+      "provider_slots": [
+        244,
+        246
+      ]
+    }
+  ],
+  "reuse": "Use selected native USBHSIC driver. Three Legacy virtual calls shift+1; one direct helper binds the reviewed native body. Native bodies handle their provider table+2 differences",
+  "verification": {
+    "instruction_scenarios": 36,
+    "scope": "Actual old/native three virtual and one direct method bodies; high-width arguments, invalid selectors, null providers and delegated result. Provider delegate boundaries intercept hardware execution",
+    "hardware_verified": false
+  },
+  "reviewed_direct_methods": [
+    {
+      "old": "0xfffffff0080a78b8",
+      "native": "0xfffffff0063c9ef4",
+      "contract": "Passthrough arguments to provider at152; null provider returns0xe00002d8",
+      "provider_slots": [
+        240,
+        242
+      ]
+    }
+  ]
+}

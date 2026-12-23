@@ -1,0 +1,147 @@
+{
+  "target": "arm64 iOS13.7 / A7 service power-management request bridge",
+  "source_classes": [
+    "AGXG3Accelerator",
+    "AGXG3Wake"
+  ],
+  "native": {
+    "16H88": {
+      "functions": {
+        "0xfffffff008742708": {
+          "address": "0xfffffff008742708",
+          "size": 392
+        },
+        "0xfffffff008744c50": {
+          "address": "0xfffffff008744c50",
+          "size": 240
+        },
+        "0xfffffff008744d40": {
+          "address": "0xfffffff008744d40",
+          "size": 104
+        },
+        "0xfffffff008731968": {
+          "address": "0xfffffff008731968",
+          "size": 64
+        },
+        "0xfffffff0087319a8": {
+          "address": "0xfffffff0087319a8",
+          "size": 64
+        },
+        "0xfffffff007bd7dc4": {
+          "address": "0xfffffff007bd7dc4",
+          "size": 24
+        },
+        "0xfffffff007bd7ddc": {
+          "address": "0xfffffff007bd7ddc",
+          "size": 24
+        },
+        "0xfffffff007bd8c2c": {
+          "address": "0xfffffff007bd8c2c",
+          "size": 20
+        }
+      }
+    },
+    "17H35": {
+      "functions": {
+        "0xfffffff006874d64": {
+          "address": "0xfffffff006874d64",
+          "size": 400
+        },
+        "0xfffffff006877e40": {
+          "address": "0xfffffff006877e40",
+          "size": 236
+        },
+        "0xfffffff006877f2c": {
+          "address": "0xfffffff006877f2c",
+          "size": 100
+        },
+        "0xfffffff006863d18": {
+          "address": "0xfffffff006863d18",
+          "size": 68
+        },
+        "0xfffffff006863d5c": {
+          "address": "0xfffffff006863d5c",
+          "size": 68
+        },
+        "0xfffffff0075b7a88": {
+          "address": "0xfffffff0075b7a88",
+          "size": 24
+        },
+        "0xfffffff0075b7aa0": {
+          "address": "0xfffffff0075b7aa0",
+          "size": 24
+        }
+      }
+    }
+  },
+  "service": {
+    "native_prefix_bytes": 3344,
+    "instance_bytes": 4640,
+    "virtual_count": 228,
+    "setPowerState_slot": 155,
+    "prototype": "IOReturn setPowerState(unsigned long ordinal, IOService *whatDevice)",
+    "fields": {
+      "borrowed_backend": 4520,
+      "requested_power": 4528,
+      "client_access_enabled": 4529
+    },
+    "native_family_fields": {
+      "IOLock": 136,
+      "atomic_lock_users": 144
+    },
+    "configuration": "configurePowerManagement(backend,initialRequested,initialClientAccess) after family/context/runtime initialization, before PM registration; explicit initial startup state, no invented default or unconfigured fallback"
+  },
+  "request": {
+    "old": "0xfffffff008742708",
+    "mother": "0xfffffff006874d64",
+    "flow": [
+      "Compare full64-bit ordinal with current request byte; same value or idle capability(bit8) absent -> native acknowledge, return0, leave byte unchanged",
+      "Store low8 ordinal before branches. Full ordinal1 -> real native13 gate/wake action then source client-access enable, return0, even when gate returns error",
+      "Other nonzero full64 ordinal logs original unexpected-state diagnostic, returns0; low8 truncation does not select a different branch",
+      "Full ordinal0 -> original warning if configuration bit0 absent; gate action rechecks debug mask, capability and current requested byte then invokes normal idleRequest0 stop; return U32(2000000*live_interval_seconds), ignoring gate result"
+    ],
+    "whatDevice": "Original ignored; source uses same IOService signature and ignores it",
+    "wake_action_result": "Propagate actual wake IOReturn through runAction; outer original ignores it",
+    "off_action_result": "Normal stop helper has heterogeneous unused X0 exits, represented by void work with IOReturn0 gate trampoline; outer ignores it"
+  },
+  "client_access": {
+    "old": "0xfffffff008744c50",
+    "mother": "0xfffffff006877e40",
+    "flow": [
+      "OSIncrementAtomic at retained13 family144",
+      "IOLockLock on retained13 family136",
+      "OSDecrementAtomic at144",
+      "Retained13 family168 tracing hook",
+      "Update owned client byte and source context-manager running policy (replaces firmware reading old owner3547)",
+      "When enabled call native IOLockWakeup(lock,&owned_byte,false)",
+      "Retained13 family169 tracing hook",
+      "IOLockUnlock"
+    ],
+    "trace": "Family trace168/169 remain original native methods, including their normal tracing policy. Optional private power trace(old6964/new7180) disabled in this normal port; no no-op substituted for family hooks."
+  },
+  "completion": "AGXG3Accelerator::completePowerOff runs under the actual runtime gate and reads the service-owned request byte. Normal AGXG3FirmwareInterruptDispatch now calls it after all event/diagnostic drains; registration, initialized PM scheduler, other event/timer handlers remain incomplete.",
+  "headers": [
+    {
+      "path": "build/apple/s5l8960x/headers/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/libkern/OSAtomic.h"
+    },
+    {
+      "path": "build/apple/s5l8960x/headers/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/IOKit/IOLocks.h"
+    }
+  ],
+  "related_ABI": [
+    "g3-wake-abi.json",
+    "g3-accelerator-abi.json",
+    "ioaccel-accelerator-abi.json"
+  ],
+  "validation": {
+    "test": "tests/test_power_management.py",
+    "evidence": "local/gpu/tests/power-management-oracle.json",
+    "both_native_request_cases": 1080,
+    "both_native_client_access_cases": 12,
+    "both_native_completion_guard_cases": 48,
+    "integration": "Source IOService virtual155 -> real native gate PM0 -> native completion stamp rejects stop with no ack -> supplied CPU progress and production gated completion -> actual diagnostic/statistics consumption/META stop/alive clear/sources disable/power0/native acknowledge -> source155 PM1 -> real gate/power1/reset/IRQ new alive/native acknowledge -> outside gate actual source atomic/family locking/client enable and context registration policy update",
+    "provided": "Differential request tests supply gate action result including NotReady, mutex/wakeup/log endpoints; completion guard tests execute actual native13 gate with idle endpoint. Integration supplies mutex/wait queues, CPU completion progress, device register responses, explicit follow-up invocation and new firmware alive. PM acknowledgement executes real uninitialized early return, no initialized PM scheduler or physical GPU."
+  },
+  "incomplete": "PMinit/registerPowerDriver/joinPMtree and initialized asynchronous PM scheduling/acknowledgement; timer and other event/flagged IRQ scheduling, system sleep/client blocking and real user-client waits, optional private power trace, full service/GL lifetime and real device rendering.",
+  "interrupt_dispatch_ABI": "g3-interrupt-dispatch-abi.json"
+}

@@ -1,0 +1,216 @@
+--- a/src/boot/entry.S
++++ b/src/boot/entry.S
+@@ -110,6 +110,22 @@
+     blr x2
+     b .
+ 
++// Preboot-only service. Pongo runs in Secure EL1; CPU reset registers must
++// be programmed in EL3. Keep the ordinary SMC elevation path unchanged.
++.globl _el3_secondary_reset_version
++_el3_secondary_reset_version:
++    mov w0, #2
++    ret
++.globl _el3_configure_secondary_reset
++_el3_configure_secondary_reset:
++    mov x3, x2
++    mov x2, x1
++    mov x1, x0
++    mov w0, #1
++    movk w0, #0xa7c0, lsl #16
++    smc #0
++    ret
++
+ .globl _set_exception_stack_core0
+ _set_exception_stack_core0:
+     msr spsel, #1
+@@ -153,21 +169,162 @@
+ 
+ .balign 128
+     /* Lower EL with Aarch64 */
++    mov w18, #1
++    movk w18, #0xa7c0, lsl #16
++    cmp x0, x18
++    b.eq L_secondary_reset_configure
+     mov x18, #0xc
+     msr spsr_el3, x18
+     eret
+ .balign 128
+     b .
+-.balign 128
+-    b .
+-.balign 128
+-    b .
+-
+-.balign 128
+-    b .
+-.balign 128
+-    b .
+-.balign 128
+-    b .
+-.balign 128
+-    b .
++
++.balign 128
++    b .
++.balign 128
++    b .
++
++.balign 128
++    b .
++.balign 128
++    b .
++.balign 128
++    b .
++.balign 128
++    b .
++
++// Called only from Secure EL1 before handing off to XNU. The caller derives
++// the register from DeviceTree and the entry from the selected Mach-O.
++.balign 128
++L_secondary_reset_configure:
++    mov x8, x3
++    mrs x3, esr_el3
++    lsr x3, x3, #26
++    cmp x3, #0x17
++    b.ne L_secondary_reset_bad_args
++    mrs x3, scr_el3
++    tbnz x3, #0, L_secondary_reset_nonsecure
++    cbz x1, L_secondary_reset_bad_args
++    tst x1, #7
++    b.ne L_secondary_reset_bad_args
++    lsr x3, x1, #36
++    cbnz x3, L_secondary_reset_bad_args
++    cbz x2, L_secondary_reset_bad_args
++    tst x2, #0x7ff
++    b.ne L_secondary_reset_bad_args
++    lsr x3, x2, #36
++    cbnz x3, L_secondary_reset_bad_args
++    // Require a 16KB DRAM static allocation, never SRAM or CPU MMIO.
++    tst x8, #0x3fff
++    b.ne L_secondary_reset_bad_args
++    mov x3, #0x800000000
++    cmp x8, x3
++    b.lo L_secondary_reset_bad_args
++    lsr x3, x8, #36
++    cbnz x3, L_secondary_reset_bad_args
++    mov x4, x8
++    ldr x3, [x1]
++    and x5, x3, #0xffffff800
++    cmp x5, x4
++    b.eq L_secondary_reset_prepare_entry
++    tbnz x3, #0, L_secondary_reset_locked
++L_secondary_reset_prepare_entry:
++    add x6, x8, #(L_secondary_reset_data - _secondary_reset_vector)
++    str x2, [x6]
++    mrs x7, cntfrq_el0
++    str x7, [x6, #8]
++    dc cvac, x6
++    dsb sy
++    cmp x5, x4
++    b.eq L_secondary_reset_success
++    // Upper bits are read-only, low reserved bits and lock remain clear.
++    and x3, x3, #0xfffffff000000000
++    orr x3, x3, x4
++    str x3, [x1]
++    dsb sy
++    ldr x3, [x1]
++    and x3, x3, #0xffffff800
++    cmp x3, x4
++    b.ne L_secondary_reset_readback_failed
++L_secondary_reset_success:
++    mov x0, #0
++    eret
++L_secondary_reset_nonsecure:
++    mov x0, #1
++    eret
++L_secondary_reset_bad_args:
++    mov x0, #2
++    eret
++L_secondary_reset_locked:
++    mov x0, #3
++    eret
++L_secondary_reset_readback_failed:
++    mov x0, #4
++    eret
++
++// Copied into alloc_static DRAM before programming RVBAR. All references
++// are PC-relative within this template. Pongo SRAM may be released at boot.
++.balign 2048
++.globl _secondary_reset_vector
++_secondary_reset_vector:
++    b L_secondary_reset_entry
++    // Self-contained EL3 exception vectors, independent of released SRAM.
++    .rept 15
++    .balign 128
++    b .
++    .endr
++.balign 128
++L_secondary_reset_entry:
++    msr daifset, #15
++    mrs x9, CurrentEL
++    cmp x9, #12
++    b.ne L_secondary_reset_stopped
++    adr x9, _secondary_reset_vector
++    msr vbar_el3, x9
++    mrs x9, s3_0_c15_c1_0
++    orr x9, x9, #4
++    msr s3_0_c15_c1_0, x9
++    isb
++    mov x9, #0x631
++    msr scr_el3, x9
++    mov x9, #0x80000000
++    msr hcr_el2, x9
++    mov x9, #0x800
++    movk x9, #0x30d0, lsl #16
++    msr sctlr_el1, x9
++    msr cptr_el3, xzr
++    mov x9, #0x33ff
++    msr cptr_el2, x9
++    mov x9, #0x300000
++    msr cpacr_el1, x9
++    mov x9, #3
++    msr cnthctl_el2, x9
++    msr cntvoff_el2, xzr
++    adr x9, L_secondary_reset_data
++    ldr x10, [x9]
++    cbz x10, L_secondary_reset_stopped
++    ldr x11, [x9, #8]
++    msr cntfrq_el0, x11
++    tlbi alle1
++    dsb sy
++    isb
++    msr spsel, #1
++    msr elr_el3, x10
++    mov x9, #0x3c4
++    msr spsr_el3, x9
++    msr sp_el1, xzr
++    msr sp_el0, xzr
++    mov x0, #0
++    mov x1, #0
++    mov x2, #0
++    mov x3, #0
++    eret
++L_secondary_reset_stopped:
++    b L_secondary_reset_stopped
++
++.balign 64
++L_secondary_reset_data:
++    .quad 0, 0
++    .space 48
++.globl _secondary_reset_vector_end
++_secondary_reset_vector_end:
+--- a/src/dynamic/modload.c
++++ b/src/dynamic/modload.c
+@@ -654,6 +654,12 @@
+ PONGO_EXPORT(a7_native_kernel_handoff);
+ extern uint32_t a7_native_handoff_abi;
+ PONGO_EXPORT(a7_native_handoff_abi);
++extern uint64_t el3_secondary_reset_version(void);
++PONGO_EXPORT(el3_secondary_reset_version);
++extern uint64_t el3_configure_secondary_reset(uint64_t, uint64_t, uint64_t);
++PONGO_EXPORT(el3_configure_secondary_reset);
++PONGO_EXPORT(secondary_reset_vector);
++PONGO_EXPORT(secondary_reset_vector_end);
+ PONGO_EXPORT(gBootArgs);
+ PONGO_EXPORT(gTopOfKernelData);
+ PONGO_EXPORT(gEntryPoint);

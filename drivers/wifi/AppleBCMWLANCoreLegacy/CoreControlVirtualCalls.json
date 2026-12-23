@@ -1,0 +1,20 @@
+{
+  "0xfffffff007ffb900": {
+    "function": "0xfffffff007ffb8c0",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff00804e60c": {
+    "function": "0xfffffff00804e5c8",
+    "owner": "IOService",
+    "slot": 37,
+    "native_slot": 38
+  },
+  "0xfffffff00804e63c": {
+    "function": "0xfffffff00804e5c8",
+    "owner": "OSData",
+    "slot": 27,
+    "native_slot": 28
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "variables": {"board_source": "ipad"},
+  "sources": {
+    "ipad": {
+      "type": "tar",
+      "path": "boards/apple/{board}/resources/ios12/System.tar.gz",
+      "board": "{board}",
+      "build": "{ios12_build}"
+    }
+  },
+  "default_groups": ["board", "touch", "audio", "wifi", "motion"],
+  "groups": {
+    "board": {
+      "source": "ipad",
+      "paths": [
+        "System/Library/LaunchDaemons/com.apple.jetsamproperties.{board_code}.plist",
+        "System/Library/PrivateFrameworks/ACTFramework.framework/{board_code}/firebreak-Configuration.plist"
+      ],
+      "files": [{
+        "source_path": "System/Library/Watchdog/ThermalMonitor.bundle/{board_code}AP.bundle/Info.plist",
+        "path": "System/Library/ThermalMonitor/{board_code}AP-Info.plist"
+      }]
+    },
+    "touch": {
+      "source": "ipad",
+      "paths": ["usr/share/firmware/multitouch/{board_code}.mtprops"]
+    },
+    "audio": {"source": "ipad", "directories": ["Library/Audio/Tunings/{board_code}"]},
+    "wifi": {
+      "source": "ipad",
+      "manifest": "boards/apple/{board}/resources/ios12/WiFiFirmware.json",
+      "manifest_key": "files"
+    },
+    "motion": {
+      "source": "ipad",
+      "paths": ["usr/standalone/firmware/oscar/CoreMotionOscarFirmware.image"]
+    },
+    "camera": {
+      "source": "ipad",
+      "directories": ["System/Library/Frameworks/MediaToolbox.framework/{board_code}"]
+    },
+    "jetsam": {
+      "changes": [{
+        "type": "plist",
+        "source": "ipad",
+        "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{board_code}.plist",
+        "edits": [
+          {
+            "keys": ["Version4", "Daemon", "Override", "com.apple.SpringBoard", "InactiveHardMemoryLimit"],
+            "from": {"source": "target", "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{mother_code}.plist"}
+          },
+          {
+            "keys": ["Version4", "Daemon", "Override", "com.apple.SpringBoard", "InactiveSoftMemoryLimit"],
+            "from": {"source": "target", "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{mother_code}.plist"}
+          }
+        ]
+      }]
+    }
+  }
+}

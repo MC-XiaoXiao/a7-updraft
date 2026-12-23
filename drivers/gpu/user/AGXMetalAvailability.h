@@ -1,0 +1,5 @@
+#pragma once
+
+/* Public Metal 2.3 declarations are available from iOS 14.0. */
+#define AGX_TARGET_HAS_METAL23 (__ENVIRONMENT_IPHONE_OS_VERSION_MIN_REQUIRED__ >= 140000)
+#define AGX_TARGET_HAS_METAL24 (__ENVIRONMENT_IPHONE_OS_VERSION_MIN_REQUIRED__ >= 150000)

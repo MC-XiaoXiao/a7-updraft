@@ -1,0 +1,149 @@
+{
+  "author": "Apple Inc. (original Legacy ScanManager and PMKSACache comparators)",
+  "functions": [
+    {
+      "entry": "0xfffffff0080341b4",
+      "words": 39,
+      "virtual_loads": {
+        "0xfffffff0080341dc": {
+          "function": "0xfffffff0080341b4",
+          "owner": "AppleBCMWLANBSSBeacon",
+          "slot": 33
+        },
+        "0xfffffff008034208": {
+          "function": "0xfffffff0080341b4",
+          "owner": "AppleBCMWLANBSSBeacon",
+          "slot": 33
+        }
+      }
+    },
+    {
+      "entry": "0xfffffff0080444d8",
+      "words": 33,
+      "virtual_loads": {
+        "0xfffffff0080444f4": {
+          "function": "0xfffffff0080444d8",
+          "owner": "AppleBCMWLANBSSBeacon",
+          "slot": 67
+        },
+        "0xfffffff008044504": {
+          "function": "0xfffffff0080444d8",
+          "owner": "AppleBCMWLANBSSBeacon",
+          "slot": 67
+        },
+        "0xfffffff008044524": {
+          "function": "0xfffffff0080444d8",
+          "owner": "AppleBCMWLANBSSBeacon",
+          "slot": 67
+        },
+        "0xfffffff008044538": {
+          "function": "0xfffffff0080444d8",
+          "owner": "AppleBCMWLANBSSBeacon",
+          "slot": 67
+        }
+      }
+    }
+  ],
+  "original_words": 72,
+  "instruction_evidence": [
+    {
+      "entry": "0xfffffff008033edc",
+      "bytes": "74122291a11600101f2003d5e0031d32e20314aa913cef97602e00f9600800b4c11500101f2003d5e0031d32e20314aa8a3cef97603200f9"
+    },
+    {
+      "entry": "0xfffffff008037998",
+      "bytes": "02102291c140fe101f2003d5e0031d32e32def97f30300aa"
+    },
+    {
+      "entry": "0xfffffff0080379cc",
+      "bytes": "7a4500b05aa32691e02e40f9080040f9089140f9e10319aa00013fd6e1031aaa9584ee97fb0300aa080040f908f140f9e20316aae30315aae40314aae10318aa00013fd6c0000034680240f9086940f9e00313aae1031baa00013fd6"
+    },
+    {
+      "entry": "0xfffffff008035de8",
+      "bytes": "e10302aae20303aae30313aafc100094fa0300aac01240f97a0300b4000200b4089c40f909854039a9013836080940b91f1100716a050054480340f908f940f90400805205008052e0031aaae10318aa020080d2030080d200013fd6c02e40f9080040f9086940f9e1031aaa00013fd6"
+    },
+    {
+      "entry": "0xfffffff008044470",
+      "bytes": "410300101f2003d5e0031c32e20314aa2dfbee97600a00f9"
+    },
+    {
+      "entry": "0xfffffff008041738",
+      "bytes": "600a40f9080040f9086940f9e10314aa00013fd6"
+    },
+    {
+      "entry": "0xfffffff008045848",
+      "bytes": "f7030032f64400f0d6a22691e1060051680240f9089140f9e00313aa00013fd6e10316aaf54cee97a00000b4e10300aae00314aa7befff97"
+    }
+  ],
+  "registrations": [
+    {
+      "address": "0xfffffff008033ee0",
+      "factory_call": "0xfffffff008033ef0",
+      "callback": "0xfffffff0080341b4"
+    },
+    {
+      "address": "0xfffffff008033efc",
+      "factory_call": "0xfffffff008033f0c",
+      "callback": "0xfffffff0080341b4"
+    },
+    {
+      "address": "0xfffffff00803799c",
+      "factory_call": "0xfffffff0080379a8",
+      "callback": "0xfffffff0080341b4"
+    },
+    {
+      "address": "0xfffffff008044470",
+      "factory_call": "0xfffffff008044480",
+      "callback": "0xfffffff0080444d8"
+    }
+  ],
+  "source_getters": [
+    {
+      "old_slot": 33,
+      "source_slot": 34,
+      "entry": "0xfffffff008038614",
+      "bytes": "084049f801c049f8e00308aac0035fd6"
+    },
+    {
+      "old_slot": 67,
+      "source_slot": 68,
+      "entry": "0xfffffff0080390e0",
+      "bytes": "00d444b9c0035fd6"
+    }
+  ],
+  "source_bss": {
+    "class": "AppleBCMWLANBSSBeacon",
+    "bytes": 1488,
+    "meta": "0xfffffff0088e49a8",
+    "rssi_offset": 116,
+    "channel_offset": 148,
+    "expiry_offset": 1236
+  },
+  "native_set_dispatch": {
+    "symbol": "__ZN12OSOrderedSet9setObjectEPK15OSMetaClassBase",
+    "entry": "0xfffffff0075d6278",
+    "native_slot": 27,
+    "bytes": "f657bda9f44f01a9fd7b02a9fd830091f30301aaf40300aa083040b928020034150080d2891240f9c90000b5b5060091bf4228eb82010054891240f989ffffb4880e40f9007975f8821640f9e10313aa20013fd68000f837883240b9f4ffff1715008052880240f9039140f9e00314aae10315aae20313aafd7b42a9f44f41a9"
+  },
+  "native_factory": {
+    "symbol": "__ZN12OSOrderedSet12withCapacityEjPFiPK15OSMetaClassBaseS2_PvES3_",
+    "entry": "0xfffffff0075d6bc8"
+  },
+  "source_contract_headers": [
+    {
+      "path": "kernel/xnu-6153.141.1/libkern/libkern/c++/OSOrderedSet.h"
+    },
+    {
+      "path": "kernel/xnu-6153.141.1/libkern/c++/OSOrderedSet.cpp"
+    }
+  ],
+  "contracts": [
+    "Actual native setObject27 supplies the existing element in x0,candidate in x1,orderingRef in x2 and branches on result bit31. The selected target header declares SInt32(const OSMetaClassBase*,const OSMetaClassBase*,void*); collection factory/init ABI is already proved in NativeKernelFactoriesABI.json",
+    "ScanManager creates both sets with this RSSI comparator. The main scan insertion uses the actual Source BSS factory result; the copied matching set safeMetaCasts cache objects to the same BSS meta before insertion. PMKSACache bulk import safeMetaCasts to that meta and calls the same BSS insertion method. No new type check or null behavior is added",
+    "RSSI116 and Source BSS1488-byte layout are unchanged. Getter33->34 returns the exact16-byte Source value in x0/x1; preserve extraction of high32(x1),band3 predicate,optional context,signed16 threshold/bias,wrapping32-bit addition and signed final comparison",
+    "Expiry getter67->68 remains a Source UInt32 field1236 read. Preserve all four original indirect calls,the conditional second pair,unsigned32 comparisons and exact1/0/-1 results; do not cache either getter or widen the comparisons",
+    "Only Source BSS slots shift over the native OSObject prefix. No native BSS object or copied OSOrderedSet internals are used. Full upper-layer scan/request ABI remains separate unfinished work"
+  ],
+  "scope": "Two complete original callback bodies and actual registration/insertion ABI only; no collection insertion,scan,emulation or driver execution",
+  "hardware_verified": false
+}

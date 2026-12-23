@@ -1,0 +1,38 @@
+{
+  "0xfffffff007c712ec": {
+    "symbol": "__ZN9IOCommandD2Ev",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff007bdc7b0": {
+    "symbol": "__ZN8OSObjectdlEPvm",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff0075996c0": {
+    "symbol": "_bzero",
+    "evidence": "Original body/call contract and selected native exported API; MainRecovery.json records review scope"
+  },
+  "0xfffffff007bd97b4": {
+    "symbol": "__ZN11OSMetaClassD2Ev",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007bdc8a0": {
+    "symbol": "__ZN8OSObjectnwEm",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007c712b4": {
+    "symbol": "__ZN9IOCommandC2EPK11OSMetaClass",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff007bda200": {
+    "symbol": "__ZNK11OSMetaClass19instanceConstructedEv",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007c0af68": {
+    "symbol": "__ZN8OSSymbol17withCStringNoCopyEPKc",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007bd8aac": {
+    "symbol": "__ZN11OSMetaClassC2EPKcPKS_j",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  }
+}

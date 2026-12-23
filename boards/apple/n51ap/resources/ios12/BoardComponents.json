@@ -1,0 +1,33 @@
+{
+  "author": "Apple Inc.",
+  "board": "n51ap",
+  "product": "iPhone6,1",
+  "sources": {
+    "16H88": {
+      "version": "12.5.8"
+    },
+    "16H81": {
+      "version": "12.5.7"
+    }
+  },
+  "files": {
+    "DeviceTree.n51ap": {
+      "build": "16H88",
+      "source_path": "Firmware/all_flash/DeviceTree.n51ap.im4p",
+      "format": "Decoded DeviceTree payload",
+      "bytes": 103624
+    },
+    "Mav7Mav8.Release.bbfw": {
+      "build": "16H88",
+      "source_path": "Firmware/Mav7Mav8-10.80.02.Release.bbfw",
+      "format": "Original baseband update archive",
+      "bytes": 22456008
+    },
+    "bluetoothd": {
+      "build": "16H81",
+      "source_path": "/usr/sbin/bluetoothd",
+      "format": "Original root filesystem executable",
+      "bytes": 4867472
+    }
+  }
+}

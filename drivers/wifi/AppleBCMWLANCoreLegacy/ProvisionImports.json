@@ -1,0 +1,179 @@
+{
+  "0xfffffff007bdc7a4": {
+    "symbol": "__ZN8OSObjectD2Ev",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007bdc7b0": {
+    "symbol": "__ZN8OSObjectdlEPvm",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007ce5ccc": {
+    "symbol": "_PE_parse_boot_argn",
+    "evidence": "Boot-argument parser wrapper forwards name, output, byte count, and internal flag 0"
+  },
+  "0xfffffff007c242e0": {
+    "symbol": "_IOLog",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007f69998": {
+    "symbol": "_n51_wifi_user_native_fffffff005f568b8",
+    "address": "0xfffffff005f568b8",
+    "evidence": "CCLogStream variadic wrapper has identical level/category/va_list forwarding and policy pointer offset; native adds a stack canary"
+  },
+  "0xfffffff007f69b04": {
+    "symbol": "_n51_wifi_ioctl_native_fffffff005f56b58",
+    "address": "0xfffffff005f56b58",
+    "evidence": "Reviewed CCLogStream variadic wrapper"
+  },
+  "0xfffffff007bd97b4": {
+    "symbol": "__ZN11OSMetaClassD2Ev",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007bdc8a0": {
+    "symbol": "__ZN8OSObjectnwEm",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007bdc960": {
+    "symbol": "__ZN8OSObjectC2EPK11OSMetaClass",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007bda200": {
+    "symbol": "__ZNK11OSMetaClass19instanceConstructedEv",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007c0af68": {
+    "symbol": "__ZN8OSSymbol17withCStringNoCopyEPKc",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007bd8aac": {
+    "symbol": "__ZN11OSMetaClassC2EPKcPKS_j",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007c482f4": {
+    "symbol": "__ZN9IOService12nameMatchingEPKcP12OSDictionary",
+    "evidence": "Original sets the name criterion at 0xfffffff0088dd278; the stock 17H35 nameMatching body has the same control flow and writes gIONameMatchKey. The subsequent serviceMatching adds the class criterion."
+  },
+  "0xfffffff007bd8c2c": {
+    "symbol": "__ZN15OSMetaClassBase9_ptmf2ptfEPKS_MS_FvvEm",
+    "evidence": "Original call contract and selected native exported API"
+  },
+  "0xfffffff007c47ddc": {
+    "symbol": "__ZN9IOService23addMatchingNotificationEPK8OSSymbolP12OSDictionaryPFbPvS5_PS_P10IONotifierES5_S5_i",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007f69a00": {
+    "symbol": "_n51_wifi_ioctl_native_fffffff005f56978",
+    "address": "0xfffffff005f56978",
+    "evidence": "Reviewed CCLogStream variadic wrapper"
+  },
+  "0xfffffff007bd8c40": {
+    "symbol": "__ZN15OSMetaClassBase12safeMetaCastEPKS_PK11OSMetaClass",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007751b58": {
+    "symbol": "_memcmp",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007599510": {
+    "symbol": "_memmove",
+    "evidence": "Original memcpy/memmove shared implementation; native aliases share one address"
+  },
+  "0xfffffff007f69ad0": {
+    "symbol": "_n51_wifi_ioctl_native_fffffff005f56af8",
+    "address": "0xfffffff005f56af8",
+    "evidence": "Reviewed CCLogStream variadic wrapper"
+  },
+  "0xfffffff008030fb4": {
+    "symbol": "_n51_wifi_core_code_fffffff008030fb4",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original private Core helper; implementation required"
+  },
+  "0xfffffff00775ecf8": {
+    "symbol": "_mach_absolute_time",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff0075e30e8": {
+    "symbol": "_panic",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff0075a7e40": {
+    "symbol": "_strlen",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff0075a7ed0": {
+    "symbol": "_strncmp",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007c3cd78": {
+    "symbol": "__ZN9IOService22waitForMatchingServiceEP12OSDictionaryy",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007c07540": {
+    "symbol": "__ZN5OSSetC2Ev",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007be0f58": {
+    "symbol": "__ZN20OSCollectionIterator14withCollectionEPK12OSCollection",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff0075a84d0": {
+    "symbol": "___stack_chk_fail",
+    "evidence": "Original call contract and native exported API"
+  },
+  "0xfffffff007c201b4": {
+    "symbol": "_SHA1Init",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007c20290": {
+    "symbol": "_SHA1Update",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007c203e0": {
+    "symbol": "_SHA1Final",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007f69a9c": {
+    "symbol": "_n51_wifi_provision_native_fffffff005f56a98",
+    "address": "0xfffffff005f56a98",
+    "evidence": "CCLogStream level/category/stack varargs forwarding"
+  },
+  "0xfffffff007be2958": {
+    "symbol": "__ZN6OSData9withBytesEPKvj",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007f69a68": {
+    "symbol": "_n51_wifi_provision_native_fffffff005f56a38",
+    "address": "0xfffffff005f56a38",
+    "evidence": "CCLogStream level/category/stack varargs forwarding"
+  },
+  "0xfffffff007f69b6c": {
+    "symbol": "_n51_wifi_provision_native_fffffff005f56c18",
+    "address": "0xfffffff005f56c18",
+    "evidence": "CCLogStream level/category/stack varargs forwarding"
+  },
+  "0xfffffff007aefec4": {
+    "symbol": "_snprintf",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff00771c6d4": {
+    "symbol": "___strlcpy_chk",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007c2273c": {
+    "symbol": "_IOMalloc",
+    "evidence": "Original call contract and native exported API"
+  },
+  "0xfffffff007c22794": {
+    "symbol": "_IOFree",
+    "evidence": "Original call contract and native exported API"
+  },
+  "0xfffffff007599740": {
+    "symbol": "_memset",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007f69ba0": {
+    "symbol": "_n51_wifi_log_native_fffffff005f56df8",
+    "address": "0xfffffff005f56df8",
+    "evidence": "Dynamic-level CCLogStream wrapper forwards stream, level, -1, format and stack va_list to native 5f56594"
+  }
+}

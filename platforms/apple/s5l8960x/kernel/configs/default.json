@@ -1,0 +1,54 @@
+{
+  "make": {
+    "ARCH_CONFIGS": "ARM64",
+    "MACHINE_CONFIGS": "S5L8960X",
+    "ARCH_STRING_FOR_CURRENT_MACHINE_CONFIG": "arm64"
+  },
+  "runtime_cflags_append": [
+    "-mcpu=cyclone"
+  ],
+  "verify": {
+    "reference": "xnu-4903.270.47",
+    "platform_macros": {
+      "ARM_PGSHIFT": "12",
+      "CORE_NCTRS": "8",
+      "CPMU_AIC_PMI": "1",
+      "HAS_EARLY_APPLE_CPMU": "1",
+      "TCR_IPS_VALUE": "TCR_IPS_36BITS",
+      "__ARM64_PMAP_SUBPAGE_L1__": "1",
+      "__ARM_KERNEL_PROTECT__": "1"
+    },
+    "defined_macros": [
+      "APPLECYCLONE"
+    ],
+    "forbidden_macros": [
+      "__ARM_16K_PG__"
+    ],
+    "forbidden_markers": [
+      "A7DebugUSB polled controller ready",
+      "A7DebugUSB-XNU-6153"
+    ],
+    "forbidden_symbols": [
+      "_a7_debug_poll",
+      "_a7_debug_init"
+    ],
+    "required_symbols": [
+      "__start",
+      "_arm_init",
+      "_cpu_idle",
+      "_arm64_prepare_for_sleep",
+      "_typhoon_prepare_for_wfi",
+      "_typhoon_return_from_wfi",
+      "_pe_identify_machine",
+      "_kpc_rawpmu_config_count",
+      "___llvm_profile_write_buffer_internal",
+      "_sched_clutch_dispatch",
+      "_thread_group_init",
+      "_thread_group_set_bank",
+      "_sched_clutch_for_thread",
+      "_sched_clutch_thread_clutch_update",
+      "_machine_thread_group_init",
+      "_task_coalition_thread_group_focal_update"
+    ]
+  }
+}

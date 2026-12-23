@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>org.n51.driver.AppleH4DisplayPipe</string>
+	<key>CFBundleExecutable</key>
+	<string>AppleH4DisplayPipe</string>
+	<key>CFBundleName</key>
+	<string>AppleH4DisplayPipe</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleVersion</key>
+	<string>1.0.0</string>
+	<key>OSBundleCompatibleVersion</key>
+	<string>1.0.0</string>
+	<key>OSBundleRequired</key>
+	<string>Root</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Apple Inc.; reconstructed and adapted for N51AP</string>
+	<key>OSBundleLibraries</key>
+	<dict>
+		<key>com.apple.kpi.iokit</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.libkern</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.mach</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.bsd</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.unsupported</key>
+		<string>8.0</string>
+		<key>com.apple.driver.AppleARMPlatform</key>
+		<string>1.0.0</string>
+		<key>com.apple.iokit.IOMobileGraphicsFamily</key>
+		<string>1.0</string>
+		<key>com.apple.driver.AppleH7ADBE0</key>
+		<string>1.0.0</string>
+		<key>com.apple.driver.AppleM2ScalerCSCDriver</key>
+		<string>1.0.0</string>
+	</dict>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>AppleADBE0-8960X</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>org.n51.driver.AppleH4DisplayPipe</string>
+			<key>IOClass</key>
+			<string>N51MobileDisplayPipe</string>
+			<key>IOProviderClass</key>
+			<string>AppleARMIODevice</string>
+			<key>IONameMatch</key>
+			<string>adbe0,s5l8960x</string>
+			<key>BacklightMatching</key>
+			<dict>
+				<key>IOPropertyMatch</key>
+				<dict>
+					<key>backlight-control</key>
+					<true/>
+				</dict>
+			</dict>
+		</dict>
+	</dict>
+</dict>
+</plist>

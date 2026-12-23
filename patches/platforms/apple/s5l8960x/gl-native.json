@@ -1,0 +1,38 @@
+{
+  "dispatch": "8b0116c8 f9400508 910083e0 d63f0100",
+  "constant_value_tail": "94000000/fc000000 b9413a68 11000509 b9013a69 f940aa69 f8287920",
+  "constant_error_branch": "b9412668 b9412269 6b09011f 54000002/ff00001f",
+  "metadata_capture": {
+    "symbol": "_gldCreateProgram",
+    "fingerprint": "aa0303f3 aa0203f5 aa0103f4 f9400008 f9407500 f9404502",
+    "instruction": 1,
+    "before": "f50302aa",
+    "after": "55400091"
+  },
+  "metadata_flags": [
+    {
+      "fingerprint": "f9400109 39400129 7200013f",
+      "instruction": 1,
+      "before": "29014039",
+      "after": "29015f38"
+    },
+    {
+      "fingerprint": "f94002a9 b9400129 37000009/fff8001f",
+      "instruction": 1,
+      "before": "290140b9",
+      "after": "29015fb8"
+    },
+    {
+      "fingerprint": "f9400109 39400129 721c013f",
+      "instruction": 1,
+      "before": "29014039",
+      "after": "29015f38"
+    },
+    {
+      "fingerprint": "f94002ca 3940014a 3720000a/fff8001f",
+      "instruction": 1,
+      "before": "4a014039",
+      "after": "4a015f38"
+    }
+  ]
+}

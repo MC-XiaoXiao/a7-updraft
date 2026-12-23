@@ -1,0 +1,74 @@
+{
+  "0xfffffff008893080": {
+    "symbol": "___stack_chk_guard",
+    "evidence": "Native kernel stack-canary global; preserve the original value load after materializing its address"
+  },
+  "0xfffffff007fc2c98": {
+    "symbol": "_n51_wifi_family_native_post_wire",
+    "address": "0xfffffff00647e4f8",
+    "evidence": "NativeVirtualEventsABI.json: Five unchanged arguments:16-byte name,UInt32 message,payload pointer,UInt64 length,controller. Both bodies reject nonzero length with null data or length>=2033 with91; build vendor1/class6/subclass1, two unchanged data vectors and enqueue a deep copy"
+  },
+  "0xfffffff007aefec4": {
+    "symbol": "_snprintf",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007ce5ccc": {
+    "symbol": "_PE_parse_boot_argn",
+    "evidence": "Boot-argument parser wrapper forwards name, output, byte count, and internal flag 0"
+  },
+  "0xfffffff0075e30e8": {
+    "symbol": "_panic",
+    "evidence": "Original noreturn kernel panic with a literal string; actual selected XNU export"
+  },
+  "0xfffffff00771bfdc": {
+    "symbol": "_strchr",
+    "evidence": "Search the debug name for its first equals sign using the public kernel string API."
+  },
+  "0xfffffff00771bf88": {
+    "symbol": "_strncmp",
+    "evidence": "Compare the original debug prefix or full name using the public kernel string API."
+  },
+  "0xfffffff0075a7e40": {
+    "symbol": "_strlen",
+    "evidence": "Measure the original debug command and the input name using the public kernel string API."
+  },
+  "0xfffffff007fcab80": {
+    "symbol": "_n51_wifi_family_native_vif_print_entitlements",
+    "address": "0xfffffff0064938a4",
+    "evidence": "NativeVirtualEventsABI.json records the native VIF entitlement logger and its object layout."
+  },
+  "0xfffffff007fa4e70": {
+    "symbol": "_n51_wifi_family_native_debug_append",
+    "address": "0xfffffff0064558d8",
+    "evidence": "NativeVirtualEventsABI.json records the 104-byte debug output context and the original Apple ARM64 variadic call."
+  },
+  "0xfffffff007fb7fa0": {
+    "symbol": "_n51_wifi_family_native_controller_log",
+    "address": "0xfffffff006470fd8",
+    "evidence": "NativeVirtualEventsABI.json: Same controller,format and Apple arm64 variadic stack arguments; forward level0,format,va_list to the native controller log implementation. Native adds a stack canary"
+  },
+  "0xfffffff0075a84d0": {
+    "symbol": "___stack_chk_fail",
+    "evidence": "Original noreturn stack-canary failure; selected native kernel export"
+  },
+  "0xfffffff00771c6d4": {
+    "symbol": "___strlcpy_chk",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007f6a0f4": {
+    "symbol": "_n51_wifi_family_native_log_blob",
+    "address": "0xfffffff005f57580",
+    "evidence": "NativeVirtualEventsABI.json: Same complete seven-argument CCLogStream wrapper: insert category-1, forward the original buffer/offset/length/capacity/metadata arguments and append two zero arguments. Native stream owns all internal state"
+  },
+  "0xfffffff007fd2568": {
+    "symbol": "_n51_wifi_family_native_ranging_auth",
+    "address": "0xfffffff00649957c",
+    "legacy_ranging_notification": true,
+    "evidence": "NativeVirtualEventsABI.json: Message84 supplies the same20-byte authentication event: status4,reason8,MAC12..17. Native owns peers, pending requests and scheduling; the Legacy wrapper ignores this void result"
+  },
+  "0xfffffff007fd1980": {
+    "symbol": "_n51_wifi_family_native_ranging_result",
+    "address": "0xfffffff00649894c",
+    "evidence": "NativeVirtualEventsABI.json: Message85 supplies null or288-byte ranging result. Both consume MAC4..9, eight32-byte samples16..271, flags272,status274,range276,valid282,count283 and copy288 bytes into native-owned result records. Internal native ranging policy and nodes remain native-owned"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "author": "Apple Inc.",
+  "source": {
+    "product": "iPad4,2 / J72AP",
+    "version": "12.5.8",
+    "build": "16H88",
+    "ipsw_url": "https://updates.cdn-apple.com/2026WinterFCS/fullrestores/047-28446/9ED122D9-755C-403E-B95E-7C36998B9838/iPad_64bit_12.5.8_16H88_Restore.ipsw",
+    "rootfs": "038-87004-062.dmg"
+  },
+  "module_instance": "dureza",
+  "files": [
+    {
+      "path": "/usr/share/firmware/wifi/4324b5/dureza-m-mt.txt",
+      "bytes": 2447,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "/usr/share/firmware/wifi/4324b5/dureza-u-kk.txt",
+      "bytes": 2442,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "/usr/share/firmware/wifi/4324b5/dureza.trx",
+      "bytes": 483328,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    }
+  ],
+  "vendor_selection": [
+    "USI",
+    "Murata"
+  ],
+  "hardware_verified": false
+}

@@ -1,0 +1,10 @@
+{
+  "abi": "display-transport",
+  "vtable_checks": {
+    "IOService": "IOService",
+    "ApplePinotLCD": "IOService"
+  },
+  "source_units": [
+    "ApplePinotLCD.cpp"
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "build": "16H88",
+  "architecture": "arm64",
+  "original_instruction_scopes": {
+    "image_mapping_options": {
+      "address": "0xfffffff0087620e4",
+      "size": 32
+    },
+    "meta_initialization_tail": {
+      "address": "0xfffffff00875e240",
+      "size": 204
+    },
+    "create_hardware_mappings": {
+      "address": "0xfffffff00876891c",
+      "size": 436
+    },
+    "create_brn44455": {
+      "address": "0xfffffff0087654c8",
+      "size": 216
+    },
+    "create_border_color": {
+      "address": "0xfffffff0087653d0",
+      "size": 248
+    },
+    "release_hardware_mappings": {
+      "address": "0xfffffff008768ad0",
+      "size": 76
+    },
+    "yuv_start_allocation_map_prepare": {
+      "address": "0xfffffff008740b28",
+      "size": 148
+    },
+    "yuv_default_matrices": {
+      "address": "0xfffffff008768e24",
+      "size": 192
+    },
+    "yuv_pack_csc": {
+      "address": "0xfffffff008768ee4",
+      "size": 588
+    }
+  },
+  "meta_tail_constant": {
+    "address": "0xfffffff00717ac60",
+    "value": "0x700000000"
+  },
+  "allocations": [
+    {
+      "resource": "firmware image",
+      "virtual_context": 5,
+      "page_flags": "0x10",
+      "map_flags": "0x50007"
+    },
+    {
+      "resource": "shared group 0 / boot",
+      "virtual_context": 7,
+      "page_flags": "0x14",
+      "map_flags": "0x70007"
+    },
+    {
+      "resource": "shared group 1 / data",
+      "virtual_context": 6,
+      "page_flags": "0x14",
+      "map_flags": "0x60007"
+    },
+    {
+      "resource": "register mappings",
+      "virtual_context": 8,
+      "page_flags": "0x18",
+      "map_flags": "0x80007"
+    },
+    {
+      "resource": "YUV CSC, BRN44455 and border color",
+      "virtual_context": 4,
+      "page_flags": "0x0",
+      "map_flags": [
+        "0x40005",
+        "0x40007",
+        "0x40005"
+      ]
+    }
+  ],
+  "mapping_alignment_bytes": 16384,
+  "firmware_region_script_context": 7,
+  "register_meta_binding": {
+    "descriptor_offset": 400,
+    "descriptor_stride": 16,
+    "count": 12,
+    "physical_address_offset": 0,
+    "translated_address_offset": 8,
+    "length_offset": 12,
+    "skipped_region": 3,
+    "address_mode": 0,
+    "force_address_bit31": 0
+  },
+  "evidence_references": [
+    "virtual-address-abi.json",
+    "firmware-binding-abi.json",
+    "firmware-shared-memory-abi.json",
+    "register-memory-abi.json"
+  ],
+  "port": "kernel/AGXG3FirmwareResources.cpp / include/AGXG3FirmwareResources.h",
+  "validation": "test_firmware_resources.py executes the entire new ARM64 owner, original G3 allocation policy, full loader, full normal controller initializer and META tail including register address publication",
+  "hardware_execution": false,
+  "hardware_resources": {
+    "owner_fields": {
+      "BRN44455": 6984,
+      "BorderColor": 6992
+    },
+    "virtual_context": 4,
+    "page_flags": "0x0",
+    "brn44455": {
+      "bytes": "1 << runtime CPU page_shift",
+      "map_flags": "0x40007",
+      "initialization": "Zero whole CPU page",
+      "controller_target": "Hardware parameters +0, raw u64 GPU address"
+    },
+    "border_color": {
+      "allocation_bytes": 16384,
+      "table_bytes": 2048,
+      "map_flags": "0x40005",
+      "table_address": "0xfffffff00881df10",
+      "initialization": "Copy original table and zero remaining allocation",
+      "controller_target": "META +392, translated address"
+    },
+    "higher_abi": "New AGXG3HardwareMemory uses native iOS 13 IOBufferMemoryDescriptor prepare/physical-segment/complete/release and shared table pool; old IOAccelSysMemory private layouts occur only in the oracle",
+    "validation": "Actual G3_B0 createHardwareMappings and both helpers execute on poisoned provider storage; all output bytes compare with the compiled owner, shared-aperture PTEs and controller bindings are checked separately",
+    "unresolved": "Owning accelerator, GPU power/clock/coherency and invalidation, full IOAccel frontend and real hardware execution",
+    "yuv_csc": {
+      "owner_mapping_field": 6032,
+      "controller_meta_offset": 48,
+      "virtual_context": 4,
+      "map_flags": "0x40005",
+      "page_flags": "0x0",
+      "allocation_bytes": "1 << runtime CPU page_shift",
+      "allocation_order": "Before BRN44455 and border-color resources in the shared aperture",
+      "default_matrices": {
+        "hal_slot": 340,
+        "entry": "0xfffffff008768e24",
+        "source_constants": "0xfffffff00717b160 + 16*i, five u128 values plus immediate u64 tails",
+        "group_count": 2,
+        "entries_per_group": 7,
+        "entry_bytes": 24,
+        "written_entries_per_group": 5,
+        "group0": "Original G3_B0 defaults",
+        "group1": "First five entries zero",
+        "remaining_entries": "Two per group preserved"
+      },
+      "packed_buffer": {
+        "hal_slot": 341,
+        "entry": "0xfffffff008768ee4",
+        "row_count": 5,
+        "row_stride_bytes": 64,
+        "words_per_row": 6,
+        "source_u16_order": [
+          0,
+          4,
+          8,
+          1,
+          5,
+          9,
+          2,
+          6,
+          10,
+          3,
+          7,
+          11
+        ],
+        "initialization": "Zero full CPU page, then pack five rows of twelve u16 coefficients into u32 words"
+      },
+      "validation": "Actual AGXAccelerator::start allocation/map/prepare instruction range and original G3 HAL 340/341 execute; mapping prepare provider supplied, new native PTEs and lifetimes verified separately; all buffer bytes and two platform matrix groups compared from nonzero seeds",
+      "status": "Implemented in AGXG3HardwareMemory and bound by AGXG3FirmwareResources::configureController"
+    }
+  },
+  "yuv_csc_evidence": {
+    "owner_mapping_field": 6032,
+    "controller_meta_offset": 48,
+    "allocation_instruction": "0xfffffff008740b4c",
+    "map_instruction": "0xfffffff008740b80",
+    "map_flags": "0x40005",
+    "prepare_failure_path": "0xfffffff008742028",
+    "prepare_failure_string": "Failed to prepare YUV ColorSpaceConversion table mapping",
+    "allocation_failure_string": "Failed to allocate YUV CSC buffer",
+    "initialization_hal_slots": [
+      340,
+      341
+    ],
+    "initialization_status": "Ported; original byte and platform-table output verified with YUVOracle"
+  }
+}

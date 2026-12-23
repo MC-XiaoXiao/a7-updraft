@@ -1,0 +1,262 @@
+{
+  "build": "17H35",
+  "class": "IOAccelResource2",
+  "bundle_identifier": "com.apple.iokit.IOAcceleratorFamily2",
+  "instance_size": 304,
+  "virtual_count": 49,
+  "meta_object": "0xfffffff0078c14b8",
+  "vtable": "0xfffffff006f5cb70",
+  "metaclass_constructor": "0xfffffff00685132c",
+  "symbols": {
+    "__ZN16IOAccelResource2C2EPK11OSMetaClass": "0xfffffff0068512f4",
+    "__ZN16IOAccelResource2D2Ev": "0xfffffff006851314",
+    "__ZN16IOAccelResource210gMetaClassE": "0xfffffff0078c14b8",
+    "__ZTV16IOAccelResource2": "0xfffffff006f5cb70",
+    "__ZNK16IOAccelResource214getRetainCountEv": "0xfffffff0068570b0",
+    "__ZNK16IOAccelResource26retainEv": "0xfffffff006856e48",
+    "__ZNK16IOAccelResource27releaseEv": "0xfffffff006856e70",
+    "__ZNK16IOAccelResource212getMetaClassEv": "0xfffffff006851320",
+    "__ZN16IOAccelResource24freeEv": "0xfffffff0068516b4",
+    "__ZN16IOAccelResource211allocMemoryEP14IOAccelShared2": "0xfffffff006852ec4",
+    "__ZN16IOAccelResource221allocDataBufferMemoryEP14IOAccelShared2bj": "0xfffffff006852d8c",
+    "__ZN16IOAccelResource223retainedNativeMethod_17Ev": "0xfffffff006856908",
+    "__ZN16IOAccelResource24initEP22IOGraphicsAccelerator2P14IOAccelShared2j": "0xfffffff006851368",
+    "__ZN16IOAccelResource210initializeEPK22AGXG3TextureCreateInfo": "0xfffffff0068530f4",
+    "__ZN16IOAccelResource223retainedNativeMethod_20Ev": "0xfffffff006851624",
+    "__ZN16IOAccelResource223retainedNativeMethod_21Ev": "0xfffffff0068516b0",
+    "__ZN16IOAccelResource223retainedNativeMethod_22Ev": "0xfffffff006855f7c",
+    "__ZN16IOAccelResource223retainedNativeMethod_27Ev": "0xfffffff006853e2c",
+    "__ZN16IOAccelResource223retainedNativeMethod_28Ev": "0xfffffff0068540bc",
+    "__ZN16IOAccelResource223retainedNativeMethod_31Ev": "0xfffffff00685692c",
+    "__ZN16IOAccelResource223retainedNativeMethod_32Ev": "0xfffffff0068570b8",
+    "__ZN16IOAccelResource223retainedNativeMethod_33Ev": "0xfffffff0068570bc",
+    "__ZN16IOAccelResource223retainedNativeMethod_34Ev": "0xfffffff0068570c8",
+    "__ZN16IOAccelResource223retainedNativeMethod_35Ev": "0xfffffff0068570cc",
+    "__ZN16IOAccelResource223retainedNativeMethod_37Ev": "0xfffffff0068570d8",
+    "__ZN16IOAccelResource223retainedNativeMethod_44Ev": "0xfffffff0068541cc",
+    "__ZN16IOAccelResource223retainedNativeMethod_45Ev": "0xfffffff006856e90",
+    "__ZN16IOAccelResource223retainedNativeMethod_46Ev": "0xfffffff006854750",
+    "__ZN16IOAccelResource223retainedNativeMethod_47Ev": "0xfffffff0068542dc",
+    "__ZN16IOAccelResource223retainedNativeMethod_48Ev": "0xfffffff0068544ec",
+    "__ZN13AGXG3Resource23retainedNativeMethod_32Ev": "0xfffffff0068a69bc",
+    "__ZN13AGXG3Resource23retainedNativeMethod_33Ev": "0xfffffff0068a69d0",
+    "__ZN13AGXG3Resource23retainedNativeMethod_34Ev": "0xfffffff0068a69dc",
+    "__ZN13AGXG3Resource23retainedNativeMethod_35Ev": "0xfffffff0068a69f0",
+    "__ZN13AGXG3Resource23retainedNativeMethod_36Ev": "0xfffffff0068a69fc",
+    "__ZN13AGXG3Resource23retainedNativeMethod_37Ev": "0xfffffff0068a6a10",
+    "__ZN13AGXG3Resource23retainedNativeMethod_38Ev": "0xfffffff0068a6a18",
+    "__ZN13AGXG3Resource23retainedNativeMethod_39Ev": "0xfffffff0068a6a2c",
+    "__ZN13AGXG3Resource23retainedNativeMethod_40Ev": "0xfffffff0068a6a40",
+    "__ZN13AGXG3Resource23retainedNativeMethod_41Ev": "0xfffffff0068a6a54",
+    "__ZN13AGXG3Resource23retainedNativeMethod_42Ev": "0xfffffff0068a6a5c",
+    "__ZN13AGXG3Resource23retainedNativeMethod_43Ev": "0xfffffff0068a6a60",
+    "__ZN16IOAccelResource218getBackingResourceEv": "0xfffffff006853bbc",
+    "_agxg3_native_surface_tiled": "0xfffffff00622629c",
+    "_agxg3_native_surface_row_bytes": "0xfffffff0062231f0",
+    "__ZN16IOAccelResource222newResourceWithOptionsEP22IOGraphicsAccelerator2P14IOAccelShared2jyyjyPyPK22AGXG3TextureCreateInfo": "0xfffffff006851f30",
+    "__ZN16IOAccelResource223prepareInTaskWithOptionEP11IOAccelTaskj": "0xfffffff00685664c",
+    "__ZN16IOAccelResource217releaseFromSharedEP14IOAccelShared2": "0xfffffff006851a5c",
+    "__ZN16IOAccelResource27prepareEv": "0xfffffff006856310",
+    "__ZN16IOAccelResource28completeEv": "0xfffffff00685663c",
+    "__ZN16IOAccelResource222releaseClientReferenceEP14IOAccelShared2": "0xfffffff006855618",
+    "__ZN16IOAccelResource23mapEv": "0xfffffff006856178",
+    "__ZN16IOAccelResource214mappingChangedEv": "0xfffffff00685608c",
+    "__ZN16IOAccelResource215beginChannelUseEP15IOAccelChannel2j": "0xfffffff006853684",
+    "__ZN16IOAccelResource213endChannelUseEP15IOAccelChannel2": "0xfffffff006853458",
+    "__ZN16IOAccelResource210dirtyLevelEjj": "0xfffffff006853990"
+  },
+  "functions": {
+    "C2EPK11OSMetaClass": {
+      "address": "0xfffffff0068512f4",
+      "size": 32
+    },
+    "D2Ev": {
+      "address": "0xfffffff006851314",
+      "size": 4
+    },
+    "gpu_default_32": {
+      "address": "0xfffffff0068a69bc",
+      "size": 20
+    },
+    "gpu_default_33": {
+      "address": "0xfffffff0068a69d0",
+      "size": 12
+    },
+    "gpu_default_34": {
+      "address": "0xfffffff0068a69dc",
+      "size": 20
+    },
+    "gpu_default_35": {
+      "address": "0xfffffff0068a69f0",
+      "size": 12
+    },
+    "gpu_default_36": {
+      "address": "0xfffffff0068a69fc",
+      "size": 20
+    },
+    "gpu_default_37": {
+      "address": "0xfffffff0068a6a10",
+      "size": 8
+    },
+    "gpu_default_38": {
+      "address": "0xfffffff0068a6a18",
+      "size": 20
+    },
+    "gpu_default_39": {
+      "address": "0xfffffff0068a6a2c",
+      "size": 20
+    },
+    "gpu_default_40": {
+      "address": "0xfffffff0068a6a40",
+      "size": 20
+    },
+    "gpu_default_41": {
+      "address": "0xfffffff0068a6a54",
+      "size": 8
+    },
+    "gpu_default_42": {
+      "address": "0xfffffff0068a6a5c",
+      "size": 4
+    },
+    "gpu_default_43": {
+      "address": "0xfffffff0068a6a60",
+      "size": 8
+    },
+    "base_init": {
+      "address": "0xfffffff006851368",
+      "size": 700
+    },
+    "base_initialize": {
+      "address": "0xfffffff0068530f4",
+      "size": 868
+    },
+    "base_free": {
+      "address": "0xfffffff0068516b4",
+      "size": 936
+    },
+    "base_alloc_memory": {
+      "address": "0xfffffff006852ec4",
+      "size": 560
+    },
+    "base_data_memory": {
+      "address": "0xfffffff006852d8c",
+      "size": 312
+    },
+    "get_backing": {
+      "address": "0xfffffff006853bbc",
+      "size": 104
+    },
+    "new_options": {
+      "address": "0xfffffff006851f30",
+      "size": 1140
+    },
+    "gpu_init": {
+      "address": "0xfffffff0068a66ec",
+      "size": 108
+    },
+    "gpu_initialize": {
+      "address": "0xfffffff0068a6758",
+      "size": 612
+    },
+    "gpu_free": {
+      "address": "0xfffffff0068a66a8",
+      "size": 68
+    },
+    "factory182": {
+      "address": "0xfffffff006862000",
+      "size": 120
+    },
+    "base_meta": {
+      "address": "0xfffffff00685132c",
+      "size": 52
+    },
+    "namespace_meta": {
+      "address": "0xfffffff006842ec0",
+      "size": 52
+    },
+    "namespace_create": {
+      "address": "0xfffffff006842ef4",
+      "size": 76
+    },
+    "namespace_handle_alloc": {
+      "address": "0xfffffff00684310c",
+      "size": 216
+    },
+    "namespace_handle_free": {
+      "address": "0xfffffff006843328",
+      "size": 108
+    },
+    "page_mask_init": {
+      "address": "0xfffffff006871dd4",
+      "size": 52
+    },
+    "prepare_task": {
+      "address": "0xfffffff00685664c",
+      "size": 376
+    },
+    "memory_mapping_lookup": {
+      "address": "0xfffffff006842774",
+      "size": 568
+    },
+    "mapping_factory181": {
+      "address": "0xfffffff006861e7c",
+      "size": 136
+    },
+    "release_from_shared": {
+      "address": "0xfffffff006851a5c",
+      "size": 232
+    },
+    "prepare_for_submission": {
+      "address": "0xfffffff006856310",
+      "size": 812
+    },
+    "complete_submission": {
+      "address": "0xfffffff00685663c",
+      "size": 16
+    },
+    "release_client_reference": {
+      "address": "0xfffffff006855618",
+      "size": 80
+    },
+    "map": {
+      "address": "0xfffffff006856178",
+      "size": 408
+    },
+    "mapping_changed": {
+      "address": "0xfffffff00685608c",
+      "size": 236,
+      "source_alias": "mappingChanged;nonvirtual name chosen by this port; original full helper retained"
+    },
+    "dirty_level24": {
+      "address": "0xfffffff006853990",
+      "size": 556
+    },
+    "begin_channel_use29": {
+      "address": "0xfffffff006853684",
+      "size": 540
+    },
+    "end_channel_use30": {
+      "address": "0xfffffff006853458",
+      "size": 436
+    }
+  },
+  "namespace": {
+    "class": "IOAccelNamespace",
+    "instance_size": 48,
+    "meta_object": "0xfffffff0078c1120",
+    "metaclass_constructor": "0xfffffff006842ec0",
+    "create": "0xfffffff006842ef4"
+  },
+  "hardware_execution": false,
+  "known_slots": {
+    "prepare": 25,
+    "complete": 26
+  },
+  "channel_use": {
+    "29": "beginChannelUse(channel,UInt32 usage): increment resource+160, initialize/OR usage+152 and channel+156, retain native surface/cache/trace branches",
+    "30": "endChannelUse(channel): native map/metadata event inclusion, decrement resource+160, original usage reset and native finish branches. Entire family bodies retained."
+  },
+  "dirty_level24": "void dirtyLevel(UInt32 level,UInt32 layer), native6_853990. Symbol recovered from original log signature; used by GL write-resource submission as dirtyLevel(0,0).",
+  "read_dependency_flag": "resource flags12 bit23 (byte14 bit7); GL reads the storage resource flag. Original end30 sets it for writes. No source-side replacement flag.",
+  "get_backing_name": "Source alias getBackingResource binds6_853bbc; original log names this nonvirtual method IOAccelResource2::getStorageResource()"
+}

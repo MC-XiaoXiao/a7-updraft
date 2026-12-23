@@ -1,0 +1,5138 @@
+{
+  "author": "Apple Inc.",
+  "status": "548 source support bodies compiled and jointly linked; complete helper/data/native/family closure remains unfinished",
+  "source": "AppleBCMWLANCoreAuxiliary.S",
+  "source_ranges": [
+    [
+      "0xfffffff007fe5210",
+      "0xfffffff007fe52b0"
+    ],
+    [
+      "0xfffffff007fe5574",
+      "0xfffffff007fe56b8"
+    ],
+    [
+      "0xfffffff007fe56b8",
+      "0xfffffff007fe5b24"
+    ],
+    [
+      "0xfffffff007fe5b24",
+      "0xfffffff007fe5c08"
+    ],
+    [
+      "0xfffffff007fe5c08",
+      "0xfffffff007fe5dc8"
+    ],
+    [
+      "0xfffffff007fe63b4",
+      "0xfffffff007fe6494"
+    ],
+    [
+      "0xfffffff007fe6738",
+      "0xfffffff007fe687c"
+    ],
+    [
+      "0xfffffff007fe687c",
+      "0xfffffff007fe6a78"
+    ],
+    [
+      "0xfffffff007fe6a78",
+      "0xfffffff007fe6c94"
+    ],
+    [
+      "0xfffffff007fe6c94",
+      "0xfffffff007fe6e90"
+    ],
+    [
+      "0xfffffff007fe6e90",
+      "0xfffffff007fe6f98"
+    ],
+    [
+      "0xfffffff007fe6f98",
+      "0xfffffff007fe70a0"
+    ],
+    [
+      "0xfffffff007fe70a0",
+      "0xfffffff007fe71a8"
+    ],
+    [
+      "0xfffffff007fe71a8",
+      "0xfffffff007fe73f8"
+    ],
+    [
+      "0xfffffff007fe73f8",
+      "0xfffffff007fe7800"
+    ],
+    [
+      "0xfffffff007fe7824",
+      "0xfffffff007fe7bc0"
+    ],
+    [
+      "0xfffffff007fe7be4",
+      "0xfffffff007fe7cec"
+    ],
+    [
+      "0xfffffff007fe7cec",
+      "0xfffffff007fe7e0c"
+    ],
+    [
+      "0xfffffff007fe94d0",
+      "0xfffffff007fe9600"
+    ],
+    [
+      "0xfffffff007fe9600",
+      "0xfffffff007fe96d4"
+    ],
+    [
+      "0xfffffff007fe9e8c",
+      "0xfffffff007fe9fb4"
+    ],
+    [
+      "0xfffffff007fe9fb4",
+      "0xfffffff007fea0c8"
+    ],
+    [
+      "0xfffffff007fea0c8",
+      "0xfffffff007fea1ac"
+    ],
+    [
+      "0xfffffff007fea1ac",
+      "0xfffffff007fea284"
+    ],
+    [
+      "0xfffffff007fea284",
+      "0xfffffff007fea344"
+    ],
+    [
+      "0xfffffff007fea344",
+      "0xfffffff007fea4fc"
+    ],
+    [
+      "0xfffffff007fea4fc",
+      "0xfffffff007fea5c0"
+    ],
+    [
+      "0xfffffff007fea5c0",
+      "0xfffffff007fea618"
+    ],
+    [
+      "0xfffffff007feaf00",
+      "0xfffffff007feb32c"
+    ],
+    [
+      "0xfffffff007feb32c",
+      "0xfffffff007feb45c"
+    ],
+    [
+      "0xfffffff007feb45c",
+      "0xfffffff007feb850"
+    ],
+    [
+      "0xfffffff007feba0c",
+      "0xfffffff007febb6c"
+    ],
+    [
+      "0xfffffff007febb6c",
+      "0xfffffff007febc74"
+    ],
+    [
+      "0xfffffff007febf5c",
+      "0xfffffff007fec03c"
+    ],
+    [
+      "0xfffffff007fec064",
+      "0xfffffff007fec0b8"
+    ],
+    [
+      "0xfffffff007fec0b8",
+      "0xfffffff007fec174"
+    ],
+    [
+      "0xfffffff007fec174",
+      "0xfffffff007fec178"
+    ],
+    [
+      "0xfffffff007fec178",
+      "0xfffffff007fec190"
+    ],
+    [
+      "0xfffffff007fec190",
+      "0xfffffff007fec198"
+    ],
+    [
+      "0xfffffff007fec198",
+      "0xfffffff007fec1a0"
+    ],
+    [
+      "0xfffffff007fec1a0",
+      "0xfffffff007fec1a8"
+    ],
+    [
+      "0xfffffff007fec1a8",
+      "0xfffffff007fec1ec"
+    ],
+    [
+      "0xfffffff007fec1ec",
+      "0xfffffff007fec2b4"
+    ],
+    [
+      "0xfffffff007fec2b4",
+      "0xfffffff007fec398"
+    ],
+    [
+      "0xfffffff007fec398",
+      "0xfffffff007fec430"
+    ],
+    [
+      "0xfffffff007fec430",
+      "0xfffffff007fec948"
+    ],
+    [
+      "0xfffffff007fec948",
+      "0xfffffff007fec950"
+    ],
+    [
+      "0xfffffff007fec950",
+      "0xfffffff007fec958"
+    ],
+    [
+      "0xfffffff007fec958",
+      "0xfffffff007fec95c"
+    ],
+    [
+      "0xfffffff007fec95c",
+      "0xfffffff007feca64"
+    ],
+    [
+      "0xfffffff007feca64",
+      "0xfffffff007fecaf0"
+    ],
+    [
+      "0xfffffff007fecaf0",
+      "0xfffffff007fecb68"
+    ],
+    [
+      "0xfffffff007fecb68",
+      "0xfffffff007fecbd0"
+    ],
+    [
+      "0xfffffff007fecc78",
+      "0xfffffff007fecd34"
+    ],
+    [
+      "0xfffffff007fee964",
+      "0xfffffff007feea58"
+    ],
+    [
+      "0xfffffff007feea58",
+      "0xfffffff007feeb68"
+    ],
+    [
+      "0xfffffff007feeb68",
+      "0xfffffff007feed8c"
+    ],
+    [
+      "0xfffffff007fef000",
+      "0xfffffff007fef1cc"
+    ],
+    [
+      "0xfffffff007fef1cc",
+      "0xfffffff007fef448"
+    ],
+    [
+      "0xfffffff007fef448",
+      "0xfffffff007fef5c8"
+    ],
+    [
+      "0xfffffff007fef5c8",
+      "0xfffffff007fefba0"
+    ],
+    [
+      "0xfffffff007fefea8",
+      "0xfffffff007feffe8"
+    ],
+    [
+      "0xfffffff007feffe8",
+      "0xfffffff007ff036c"
+    ],
+    [
+      "0xfffffff007ff174c",
+      "0xfffffff007ff1a10"
+    ],
+    [
+      "0xfffffff007ff1a10",
+      "0xfffffff007ff1b58"
+    ],
+    [
+      "0xfffffff007ff1b58",
+      "0xfffffff007ff1c60"
+    ],
+    [
+      "0xfffffff007ff2308",
+      "0xfffffff007ff242c"
+    ],
+    [
+      "0xfffffff007ff242c",
+      "0xfffffff007ff24f8"
+    ],
+    [
+      "0xfffffff007ff24f8",
+      "0xfffffff007ff2610"
+    ],
+    [
+      "0xfffffff007ff2788",
+      "0xfffffff007ff28c8"
+    ],
+    [
+      "0xfffffff007ff3210",
+      "0xfffffff007ff3508"
+    ],
+    [
+      "0xfffffff007ff3518",
+      "0xfffffff007ff35dc"
+    ],
+    [
+      "0xfffffff007ff35dc",
+      "0xfffffff007ff36bc"
+    ],
+    [
+      "0xfffffff007ff36bc",
+      "0xfffffff007ff38fc"
+    ],
+    [
+      "0xfffffff007ff3d74",
+      "0xfffffff007ff4084"
+    ],
+    [
+      "0xfffffff007ff4084",
+      "0xfffffff007ff419c"
+    ],
+    [
+      "0xfffffff007ff419c",
+      "0xfffffff007ff436c"
+    ],
+    [
+      "0xfffffff007ff46c0",
+      "0xfffffff007ff4924"
+    ],
+    [
+      "0xfffffff007ff4924",
+      "0xfffffff007ff4ab0"
+    ],
+    [
+      "0xfffffff007ff4cc0",
+      "0xfffffff007ff4dbc"
+    ],
+    [
+      "0xfffffff007ff4e8c",
+      "0xfffffff007ff4ef0"
+    ],
+    [
+      "0xfffffff007ff4ef4",
+      "0xfffffff007ff5028"
+    ],
+    [
+      "0xfffffff007ff5028",
+      "0xfffffff007ff5080"
+    ],
+    [
+      "0xfffffff007ff5140",
+      "0xfffffff007ff51d4"
+    ],
+    [
+      "0xfffffff008029aa8",
+      "0xfffffff008029c08"
+    ],
+    [
+      "0xfffffff008029c08",
+      "0xfffffff008029d10"
+    ],
+    [
+      "0xfffffff008029d10",
+      "0xfffffff008029dd8"
+    ],
+    [
+      "0xfffffff008029dd8",
+      "0xfffffff008029e90"
+    ],
+    [
+      "0xfffffff008029e90",
+      "0xfffffff00802a074"
+    ],
+    [
+      "0xfffffff00802a074",
+      "0xfffffff00802a0e4"
+    ],
+    [
+      "0xfffffff00802a0e8",
+      "0xfffffff00802a1c8"
+    ],
+    [
+      "0xfffffff00802a640",
+      "0xfffffff00802a6ac"
+    ],
+    [
+      "0xfffffff00802a6ac",
+      "0xfffffff00802a718"
+    ],
+    [
+      "0xfffffff00802a718",
+      "0xfffffff00802a8b8"
+    ],
+    [
+      "0xfffffff00802a8bc",
+      "0xfffffff00802a99c"
+    ],
+    [
+      "0xfffffff00802a99c",
+      "0xfffffff00802aac0"
+    ],
+    [
+      "0xfffffff00802aac0",
+      "0xfffffff00802ab1c"
+    ],
+    [
+      "0xfffffff00802ad6c",
+      "0xfffffff00802ae58"
+    ],
+    [
+      "0xfffffff00802ae58",
+      "0xfffffff00802aea4"
+    ],
+    [
+      "0xfffffff00802aea8",
+      "0xfffffff00802aec8"
+    ],
+    [
+      "0xfffffff00802b258",
+      "0xfffffff00802b2c8"
+    ],
+    [
+      "0xfffffff00802b2c8",
+      "0xfffffff00802b5fc"
+    ],
+    [
+      "0xfffffff00802b5fc",
+      "0xfffffff00802b668"
+    ],
+    [
+      "0xfffffff00802b9cc",
+      "0xfffffff00802bb14"
+    ],
+    [
+      "0xfffffff00802be74",
+      "0xfffffff00802bf38"
+    ],
+    [
+      "0xfffffff00802bf38",
+      "0xfffffff00802bfd0"
+    ],
+    [
+      "0xfffffff00802bfd4",
+      "0xfffffff00802c19c"
+    ],
+    [
+      "0xfffffff00802c2c0",
+      "0xfffffff00802c3b8"
+    ],
+    [
+      "0xfffffff00802c754",
+      "0xfffffff00802c928"
+    ],
+    [
+      "0xfffffff00802cac0",
+      "0xfffffff00802cbb8"
+    ],
+    [
+      "0xfffffff00802cd7c",
+      "0xfffffff00802cef8"
+    ],
+    [
+      "0xfffffff00802cef8",
+      "0xfffffff00802d12c"
+    ],
+    [
+      "0xfffffff00802d12c",
+      "0xfffffff00802d2ec"
+    ],
+    [
+      "0xfffffff00802d2ec",
+      "0xfffffff00802d4d8"
+    ],
+    [
+      "0xfffffff00802d4d8",
+      "0xfffffff00802d69c"
+    ],
+    [
+      "0xfffffff00802d910",
+      "0xfffffff00802d9e8"
+    ],
+    [
+      "0xfffffff00802d9e8",
+      "0xfffffff00802daf8"
+    ],
+    [
+      "0xfffffff00802daf8",
+      "0xfffffff00802de30"
+    ],
+    [
+      "0xfffffff00802de30",
+      "0xfffffff00802df5c"
+    ],
+    [
+      "0xfffffff00802df5c",
+      "0xfffffff00802e0c4"
+    ],
+    [
+      "0xfffffff00802e0c4",
+      "0xfffffff00802e22c"
+    ],
+    [
+      "0xfffffff00802e5f4",
+      "0xfffffff00802e76c"
+    ],
+    [
+      "0xfffffff00802e76c",
+      "0xfffffff00802e900"
+    ],
+    [
+      "0xfffffff00802e900",
+      "0xfffffff00802ea0c"
+    ],
+    [
+      "0xfffffff00802ea0c",
+      "0xfffffff00802ecb8"
+    ],
+    [
+      "0xfffffff00802ecb8",
+      "0xfffffff00802eea4"
+    ],
+    [
+      "0xfffffff00802fbc4",
+      "0xfffffff00802fd2c"
+    ],
+    [
+      "0xfffffff00802fe00",
+      "0xfffffff008030014"
+    ],
+    [
+      "0xfffffff008030014",
+      "0xfffffff008030124"
+    ],
+    [
+      "0xfffffff0080313cc",
+      "0xfffffff0080314c0"
+    ],
+    [
+      "0xfffffff0080314c4",
+      "0xfffffff0080315e0"
+    ],
+    [
+      "0xfffffff008031a58",
+      "0xfffffff008031e00"
+    ],
+    [
+      "0xfffffff008031e00",
+      "0xfffffff008031f50"
+    ],
+    [
+      "0xfffffff008031f54",
+      "0xfffffff008032244"
+    ],
+    [
+      "0xfffffff00803289c",
+      "0xfffffff00803293c"
+    ],
+    [
+      "0xfffffff0080340b8",
+      "0xfffffff0080341b4"
+    ],
+    [
+      "0xfffffff008034250",
+      "0xfffffff0080344e4"
+    ],
+    [
+      "0xfffffff0080344e4",
+      "0xfffffff0080346a0"
+    ],
+    [
+      "0xfffffff0080346a0",
+      "0xfffffff0080347dc"
+    ],
+    [
+      "0xfffffff0080347dc",
+      "0xfffffff0080348ec"
+    ],
+    [
+      "0xfffffff0080349c0",
+      "0xfffffff008034a34"
+    ],
+    [
+      "0xfffffff008035980",
+      "0xfffffff008035cbc"
+    ],
+    [
+      "0xfffffff008035cbc",
+      "0xfffffff008036008"
+    ],
+    [
+      "0xfffffff008036008",
+      "0xfffffff008036114"
+    ],
+    [
+      "0xfffffff008036114",
+      "0xfffffff0080364cc"
+    ],
+    [
+      "0xfffffff0080364cc",
+      "0xfffffff00803666c"
+    ],
+    [
+      "0xfffffff00803666c",
+      "0xfffffff008036764"
+    ],
+    [
+      "0xfffffff008036764",
+      "0xfffffff008036ae8"
+    ],
+    [
+      "0xfffffff008036ae8",
+      "0xfffffff008036cdc"
+    ],
+    [
+      "0xfffffff008036cdc",
+      "0xfffffff008036ed4"
+    ],
+    [
+      "0xfffffff0080374f4",
+      "0xfffffff0080375cc"
+    ],
+    [
+      "0xfffffff0080375cc",
+      "0xfffffff0080376e4"
+    ],
+    [
+      "0xfffffff0080376e4",
+      "0xfffffff0080377f0"
+    ],
+    [
+      "0xfffffff008037964",
+      "0xfffffff008037aa0"
+    ],
+    [
+      "0xfffffff008037aa0",
+      "0xfffffff008037b78"
+    ],
+    [
+      "0xfffffff008037db8",
+      "0xfffffff008037e74"
+    ],
+    [
+      "0xfffffff008037e74",
+      "0xfffffff008037f38"
+    ],
+    [
+      "0xfffffff008037f38",
+      "0xfffffff008037fac"
+    ],
+    [
+      "0xfffffff008039138",
+      "0xfffffff008039e98"
+    ],
+    [
+      "0xfffffff008039ec8",
+      "0xfffffff00803a09c"
+    ],
+    [
+      "0xfffffff00803a09c",
+      "0xfffffff00803a140"
+    ],
+    [
+      "0xfffffff00803a548",
+      "0xfffffff00803a610"
+    ],
+    [
+      "0xfffffff00803a634",
+      "0xfffffff00803a72c"
+    ],
+    [
+      "0xfffffff00803a788",
+      "0xfffffff00803a7d4"
+    ],
+    [
+      "0xfffffff00803a7d4",
+      "0xfffffff00803a874"
+    ],
+    [
+      "0xfffffff00803ab10",
+      "0xfffffff00803abbc"
+    ],
+    [
+      "0xfffffff00803abbc",
+      "0xfffffff00803add8"
+    ],
+    [
+      "0xfffffff00803add8",
+      "0xfffffff00803aea0"
+    ],
+    [
+      "0xfffffff00803aea0",
+      "0xfffffff00803afd8"
+    ],
+    [
+      "0xfffffff00803afd8",
+      "0xfffffff00803b0c8"
+    ],
+    [
+      "0xfffffff00803b0c8",
+      "0xfffffff00803b120"
+    ],
+    [
+      "0xfffffff00803b1dc",
+      "0xfffffff00803b2b0"
+    ],
+    [
+      "0xfffffff00803c6bc",
+      "0xfffffff00803c7bc"
+    ],
+    [
+      "0xfffffff00803d138",
+      "0xfffffff00803d22c"
+    ],
+    [
+      "0xfffffff00803db54",
+      "0xfffffff00803dbc8"
+    ],
+    [
+      "0xfffffff00803dbcc",
+      "0xfffffff00803dc94"
+    ],
+    [
+      "0xfffffff00803dc94",
+      "0xfffffff00803ddcc"
+    ],
+    [
+      "0xfffffff00803ddcc",
+      "0xfffffff00803ded4"
+    ],
+    [
+      "0xfffffff00803ded4",
+      "0xfffffff00803df54"
+    ],
+    [
+      "0xfffffff00803e034",
+      "0xfffffff00803e0c4"
+    ],
+    [
+      "0xfffffff00803e410",
+      "0xfffffff00803e6cc"
+    ],
+    [
+      "0xfffffff00803e6cc",
+      "0xfffffff00803e7d0"
+    ],
+    [
+      "0xfffffff00803e7d0",
+      "0xfffffff00803e9a8"
+    ],
+    [
+      "0xfffffff00803e9a8",
+      "0xfffffff00803eaa0"
+    ],
+    [
+      "0xfffffff00803f460",
+      "0xfffffff00803f644"
+    ],
+    [
+      "0xfffffff00803f644",
+      "0xfffffff00803f80c"
+    ],
+    [
+      "0xfffffff00803f80c",
+      "0xfffffff00803f884"
+    ],
+    [
+      "0xfffffff00803f884",
+      "0xfffffff00803faf0"
+    ],
+    [
+      "0xfffffff00803faf0",
+      "0xfffffff00803fce4"
+    ],
+    [
+      "0xfffffff00803fce4",
+      "0xfffffff00803ff40"
+    ],
+    [
+      "0xfffffff00803ff40",
+      "0xfffffff00803ffc0"
+    ],
+    [
+      "0xfffffff00803ffc0",
+      "0xfffffff0080400a4"
+    ],
+    [
+      "0xfffffff0080400a4",
+      "0xfffffff008040118"
+    ],
+    [
+      "0xfffffff008040118",
+      "0xfffffff008040404"
+    ],
+    [
+      "0xfffffff008040634",
+      "0xfffffff00804096c"
+    ],
+    [
+      "0xfffffff00804096c",
+      "0xfffffff0080409e0"
+    ],
+    [
+      "0xfffffff0080409e0",
+      "0xfffffff008040b84"
+    ],
+    [
+      "0xfffffff008040b84",
+      "0xfffffff008040c28"
+    ],
+    [
+      "0xfffffff008040c28",
+      "0xfffffff008040d90"
+    ],
+    [
+      "0xfffffff008040d90",
+      "0xfffffff00804123c"
+    ],
+    [
+      "0xfffffff0080413d8",
+      "0xfffffff00804144c"
+    ],
+    [
+      "0xfffffff00804144c",
+      "0xfffffff00804157c"
+    ],
+    [
+      "0xfffffff00804157c",
+      "0xfffffff008041668"
+    ],
+    [
+      "0xfffffff008041668",
+      "0xfffffff0080417bc"
+    ],
+    [
+      "0xfffffff0080417bc",
+      "0xfffffff0080418e8"
+    ],
+    [
+      "0xfffffff0080418e8",
+      "0xfffffff008041ac0"
+    ],
+    [
+      "0xfffffff008041ac0",
+      "0xfffffff008041b34"
+    ],
+    [
+      "0xfffffff008041b34",
+      "0xfffffff008041f90"
+    ],
+    [
+      "0xfffffff008041f90",
+      "0xfffffff0080424e8"
+    ],
+    [
+      "0xfffffff00804278c",
+      "0xfffffff00804314c"
+    ],
+    [
+      "0xfffffff0080436c8",
+      "0xfffffff0080439f4"
+    ],
+    [
+      "0xfffffff0080439f4",
+      "0xfffffff008043b1c"
+    ],
+    [
+      "0xfffffff008043f84",
+      "0xfffffff008044310"
+    ],
+    [
+      "0xfffffff008044c78",
+      "0xfffffff008044d00"
+    ],
+    [
+      "0xfffffff008044d00",
+      "0xfffffff008044fdc"
+    ],
+    [
+      "0xfffffff008044fdc",
+      "0xfffffff0080450cc"
+    ],
+    [
+      "0xfffffff0080450cc",
+      "0xfffffff0080451cc"
+    ],
+    [
+      "0xfffffff0080451cc",
+      "0xfffffff0080452b4"
+    ],
+    [
+      "0xfffffff0080452b4",
+      "0xfffffff008045408"
+    ],
+    [
+      "0xfffffff008045408",
+      "0xfffffff0080455fc"
+    ],
+    [
+      "0xfffffff0080459dc",
+      "0xfffffff008045ac8"
+    ],
+    [
+      "0xfffffff008045f14",
+      "0xfffffff0080463a4"
+    ],
+    [
+      "0xfffffff008046b64",
+      "0xfffffff008046c08"
+    ],
+    [
+      "0xfffffff008047834",
+      "0xfffffff008048008"
+    ],
+    [
+      "0xfffffff008048008",
+      "0xfffffff00804803c"
+    ],
+    [
+      "0xfffffff00804dc8c",
+      "0xfffffff00804dd38"
+    ],
+    [
+      "0xfffffff00804e7a0",
+      "0xfffffff00804e7fc"
+    ],
+    [
+      "0xfffffff00804ef54",
+      "0xfffffff00804eff0"
+    ],
+    [
+      "0xfffffff00804eff0",
+      "0xfffffff00804ff98"
+    ],
+    [
+      "0xfffffff00804ff98",
+      "0xfffffff00805024c"
+    ],
+    [
+      "0xfffffff00805024c",
+      "0xfffffff008050350"
+    ],
+    [
+      "0xfffffff008050350",
+      "0xfffffff0080503e4"
+    ],
+    [
+      "0xfffffff008050824",
+      "0xfffffff008050a28"
+    ],
+    [
+      "0xfffffff008050a2c",
+      "0xfffffff008050b30"
+    ],
+    [
+      "0xfffffff008050d34",
+      "0xfffffff00805159c"
+    ],
+    [
+      "0xfffffff008051950",
+      "0xfffffff008051bd4"
+    ],
+    [
+      "0xfffffff008051bd4",
+      "0xfffffff008052060"
+    ],
+    [
+      "0xfffffff008052060",
+      "0xfffffff0080520ec"
+    ],
+    [
+      "0xfffffff0080520ec",
+      "0xfffffff008052164"
+    ],
+    [
+      "0xfffffff008052164",
+      "0xfffffff0080521dc"
+    ],
+    [
+      "0xfffffff008052358",
+      "0xfffffff008052508"
+    ],
+    [
+      "0xfffffff008052830",
+      "0xfffffff008052868"
+    ],
+    [
+      "0xfffffff008052b64",
+      "0xfffffff008052c30"
+    ],
+    [
+      "0xfffffff00805399c",
+      "0xfffffff008053a10"
+    ],
+    [
+      "0xfffffff0080544d4",
+      "0xfffffff0080544dc"
+    ],
+    [
+      "0xfffffff008054504",
+      "0xfffffff008054548"
+    ],
+    [
+      "0xfffffff00805cb84",
+      "0xfffffff00805cc2c"
+    ],
+    [
+      "0xfffffff008061480",
+      "0xfffffff008061658"
+    ],
+    [
+      "0xfffffff008061658",
+      "0xfffffff008061744"
+    ],
+    [
+      "0xfffffff008061744",
+      "0xfffffff0080617c8"
+    ],
+    [
+      "0xfffffff0080617c8",
+      "0xfffffff0080618a4"
+    ],
+    [
+      "0xfffffff0080618a4",
+      "0xfffffff00806196c"
+    ],
+    [
+      "0xfffffff00806196c",
+      "0xfffffff008061a98"
+    ],
+    [
+      "0xfffffff008061a98",
+      "0xfffffff008061bd8"
+    ],
+    [
+      "0xfffffff008061bd8",
+      "0xfffffff008061c80"
+    ],
+    [
+      "0xfffffff008061c80",
+      "0xfffffff008061df0"
+    ],
+    [
+      "0xfffffff008061df0",
+      "0xfffffff008061f1c"
+    ],
+    [
+      "0xfffffff008061f1c",
+      "0xfffffff008062050"
+    ],
+    [
+      "0xfffffff008062050",
+      "0xfffffff008062098"
+    ],
+    [
+      "0xfffffff008062900",
+      "0xfffffff0080629cc"
+    ],
+    [
+      "0xfffffff0080629cc",
+      "0xfffffff008062ac4"
+    ],
+    [
+      "0xfffffff008062ac4",
+      "0xfffffff008062b7c"
+    ],
+    [
+      "0xfffffff00806371c",
+      "0xfffffff008063a84"
+    ],
+    [
+      "0xfffffff008063a84",
+      "0xfffffff008063af0"
+    ],
+    [
+      "0xfffffff008063af0",
+      "0xfffffff008063b1c"
+    ],
+    [
+      "0xfffffff00806a0e0",
+      "0xfffffff00806a170"
+    ],
+    [
+      "0xfffffff00806a170",
+      "0xfffffff00806a234"
+    ],
+    [
+      "0xfffffff00806a234",
+      "0xfffffff00806a490"
+    ],
+    [
+      "0xfffffff00806a490",
+      "0xfffffff00806a610"
+    ],
+    [
+      "0xfffffff00806a610",
+      "0xfffffff00806a680"
+    ],
+    [
+      "0xfffffff00806a680",
+      "0xfffffff00806a6f4"
+    ],
+    [
+      "0xfffffff00806a6f4",
+      "0xfffffff00806a768"
+    ],
+    [
+      "0xfffffff00806a768",
+      "0xfffffff00806a7dc"
+    ],
+    [
+      "0xfffffff00806a7dc",
+      "0xfffffff00806a83c"
+    ],
+    [
+      "0xfffffff00806a83c",
+      "0xfffffff00806a8a0"
+    ],
+    [
+      "0xfffffff00806a8a0",
+      "0xfffffff00806abc8"
+    ],
+    [
+      "0xfffffff00806abc8",
+      "0xfffffff00806ac8c"
+    ],
+    [
+      "0xfffffff00806ae00",
+      "0xfffffff00806af1c"
+    ],
+    [
+      "0xfffffff00806af1c",
+      "0xfffffff00806b508"
+    ],
+    [
+      "0xfffffff00806b508",
+      "0xfffffff00806b5a0"
+    ],
+    [
+      "0xfffffff00806b5a0",
+      "0xfffffff00806b670"
+    ],
+    [
+      "0xfffffff00806b670",
+      "0xfffffff00806b85c"
+    ],
+    [
+      "0xfffffff00806b85c",
+      "0xfffffff00806b90c"
+    ],
+    [
+      "0xfffffff00806b90c",
+      "0xfffffff00806bb50"
+    ],
+    [
+      "0xfffffff00806bb50",
+      "0xfffffff00806bd10"
+    ],
+    [
+      "0xfffffff00806bd10",
+      "0xfffffff00806bd6c"
+    ],
+    [
+      "0xfffffff00806bd6c",
+      "0xfffffff00806be9c"
+    ],
+    [
+      "0xfffffff00806be9c",
+      "0xfffffff00806bef8"
+    ],
+    [
+      "0xfffffff00806bef8",
+      "0xfffffff00806bf94"
+    ],
+    [
+      "0xfffffff00806bf94",
+      "0xfffffff00806c01c"
+    ],
+    [
+      "0xfffffff00806c01c",
+      "0xfffffff00806c0b8"
+    ],
+    [
+      "0xfffffff00806c0b8",
+      "0xfffffff00806c180"
+    ],
+    [
+      "0xfffffff00806c180",
+      "0xfffffff00806c24c"
+    ],
+    [
+      "0xfffffff00806c24c",
+      "0xfffffff00806c390"
+    ],
+    [
+      "0xfffffff00806c390",
+      "0xfffffff00806c4ac"
+    ],
+    [
+      "0xfffffff00806c4ac",
+      "0xfffffff00806c580"
+    ],
+    [
+      "0xfffffff00806c580",
+      "0xfffffff00806c688"
+    ],
+    [
+      "0xfffffff00806c688",
+      "0xfffffff00806c910"
+    ],
+    [
+      "0xfffffff00806c910",
+      "0xfffffff00806c9b4"
+    ],
+    [
+      "0xfffffff00806c9b4",
+      "0xfffffff00806cbe4"
+    ],
+    [
+      "0xfffffff00806cbe4",
+      "0xfffffff00806cd28"
+    ],
+    [
+      "0xfffffff00806cd28",
+      "0xfffffff00806cdcc"
+    ],
+    [
+      "0xfffffff00806cdcc",
+      "0xfffffff00806cf54"
+    ],
+    [
+      "0xfffffff00806cf54",
+      "0xfffffff00806d05c"
+    ],
+    [
+      "0xfffffff00806d1c0",
+      "0xfffffff00806d270"
+    ],
+    [
+      "0xfffffff00806d274",
+      "0xfffffff00806d348"
+    ],
+    [
+      "0xfffffff00806f15c",
+      "0xfffffff00806f2f8"
+    ],
+    [
+      "0xfffffff00806f34c",
+      "0xfffffff00806f484"
+    ],
+    [
+      "0xfffffff00806f484",
+      "0xfffffff00806f4b0"
+    ],
+    [
+      "0xfffffff00806f4b0",
+      "0xfffffff00806f508"
+    ],
+    [
+      "0xfffffff00806f6f4",
+      "0xfffffff00806fa60"
+    ],
+    [
+      "0xfffffff00806fa60",
+      "0xfffffff00806fadc"
+    ],
+    [
+      "0xfffffff00806fb90",
+      "0xfffffff00806fc28"
+    ],
+    [
+      "0xfffffff00806fc28",
+      "0xfffffff00806fc94"
+    ],
+    [
+      "0xfffffff0080702f4",
+      "0xfffffff00807042c"
+    ],
+    [
+      "0xfffffff008070d1c",
+      "0xfffffff008070f3c"
+    ],
+    [
+      "0xfffffff0080710e0",
+      "0xfffffff008071300"
+    ],
+    [
+      "0xfffffff008075f3c",
+      "0xfffffff008075fe0"
+    ],
+    [
+      "0xfffffff008076138",
+      "0xfffffff0080762ac"
+    ],
+    [
+      "0xfffffff008076780",
+      "0xfffffff0080769d4"
+    ],
+    [
+      "0xfffffff0080769d4",
+      "0xfffffff008076af0"
+    ],
+    [
+      "0xfffffff008078564",
+      "0xfffffff008078654"
+    ],
+    [
+      "0xfffffff007cc04e8",
+      "0xfffffff007cc06a8"
+    ],
+    [
+      "0xfffffff00804e094",
+      "0xfffffff00804e5c8"
+    ],
+    [
+      "0xfffffff007ff036c",
+      "0xfffffff007ff04e4"
+    ],
+    [
+      "0xfffffff008034af0",
+      "0xfffffff008034fac"
+    ],
+    [
+      "0xfffffff00806f2f8",
+      "0xfffffff00806f34c"
+    ],
+    [
+      "0xfffffff008034fac",
+      "0xfffffff00803557c"
+    ],
+    [
+      "0xfffffff00803557c",
+      "0xfffffff00803574c"
+    ],
+    [
+      "0xfffffff00803574c",
+      "0xfffffff0080358e8"
+    ],
+    [
+      "0xfffffff0080358e8",
+      "0xfffffff008035980"
+    ],
+    [
+      "0xfffffff007ff2ab0",
+      "0xfffffff007ff2d78"
+    ],
+    [
+      "0xfffffff00802ab20",
+      "0xfffffff00802ad6c"
+    ],
+    [
+      "0xfffffff00802d69c",
+      "0xfffffff00802d910"
+    ],
+    [
+      "0xfffffff008062098",
+      "0xfffffff008062408"
+    ],
+    [
+      "0xfffffff008062408",
+      "0xfffffff008062900"
+    ],
+    [
+      "0xfffffff00806ac8c",
+      "0xfffffff00806ae00"
+    ],
+    [
+      "0xfffffff008036ed4",
+      "0xfffffff008037380"
+    ],
+    [
+      "0xfffffff00803eaa0",
+      "0xfffffff00803edc8"
+    ],
+    [
+      "0xfffffff008043380",
+      "0xfffffff0080434b4"
+    ],
+    [
+      "0xfffffff0080434b4",
+      "0xfffffff008043654"
+    ],
+    [
+      "0xfffffff008043654",
+      "0xfffffff0080436c8"
+    ],
+    [
+      "0xfffffff007ff3bf0",
+      "0xfffffff007ff3d74"
+    ],
+    [
+      "0xfffffff008043b1c",
+      "0xfffffff008043f84"
+    ],
+    [
+      "0xfffffff00805d050",
+      "0xfffffff00805d180"
+    ],
+    [
+      "0xfffffff0080341b4",
+      "0xfffffff008034250"
+    ],
+    [
+      "0xfffffff0080444d8",
+      "0xfffffff00804455c"
+    ],
+    [
+      "0xfffffff008076af0",
+      "0xfffffff008076fac"
+    ],
+    [
+      "0xfffffff008076fac",
+      "0xfffffff008077020"
+    ],
+    [
+      "0xfffffff008077020",
+      "0xfffffff00807714c"
+    ],
+    [
+      "0xfffffff00807714c",
+      "0xfffffff008077394"
+    ],
+    [
+      "0xfffffff008077394",
+      "0xfffffff008077400"
+    ],
+    [
+      "0xfffffff008077400",
+      "0xfffffff0080779f0"
+    ],
+    [
+      "0xfffffff0080779f0",
+      "0xfffffff008077bb0"
+    ],
+    [
+      "0xfffffff008077bb0",
+      "0xfffffff008077bcc"
+    ],
+    [
+      "0xfffffff008077bcc",
+      "0xfffffff008078248"
+    ],
+    [
+      "0xfffffff008078284",
+      "0xfffffff0080782d4"
+    ],
+    [
+      "0xfffffff00802bb14",
+      "0xfffffff00802be70"
+    ],
+    [
+      "0xfffffff007fe53e4",
+      "0xfffffff007fe5574"
+    ],
+    [
+      "0xfffffff007fe6110",
+      "0xfffffff007fe624c"
+    ],
+    [
+      "0xfffffff0080299e8",
+      "0xfffffff008029aa8"
+    ],
+    [
+      "0xfffffff00803c7bc",
+      "0xfffffff00803ca30"
+    ],
+    [
+      "0xfffffff00803a72c",
+      "0xfffffff00803a788"
+    ],
+    [
+      "0xfffffff00803cb20",
+      "0xfffffff00803cbf4"
+    ],
+    [
+      "0xfffffff00803cf3c",
+      "0xfffffff00803d028"
+    ],
+    [
+      "0xfffffff00803d028",
+      "0xfffffff00803d138"
+    ],
+    [
+      "0xfffffff00803d22c",
+      "0xfffffff00803d2a0"
+    ],
+    [
+      "0xfffffff008032244",
+      "0xfffffff00803237c"
+    ],
+    [
+      "0xfffffff008013740",
+      "0xfffffff008013f28"
+    ],
+    [
+      "0xfffffff008053b60",
+      "0xfffffff008053d58"
+    ],
+    [
+      "0xfffffff00803b2b0",
+      "0xfffffff00803c69c"
+    ],
+    [
+      "0xfffffff007fe81ec",
+      "0xfffffff007fe8368"
+    ],
+    [
+      "0xfffffff008031604",
+      "0xfffffff008031a58"
+    ],
+    [
+      "0xfffffff00803a2c4",
+      "0xfffffff00803a398"
+    ],
+    [
+      "0xfffffff00803a4b8",
+      "0xfffffff00803a548"
+    ],
+    [
+      "0xfffffff00803ca58",
+      "0xfffffff00803cb20"
+    ],
+    [
+      "0xfffffff00803cbf4",
+      "0xfffffff00803ce58"
+    ],
+    [
+      "0xfffffff00803ce58",
+      "0xfffffff00803cec8"
+    ],
+    [
+      "0xfffffff008045690",
+      "0xfffffff008045804"
+    ],
+    [
+      "0xfffffff00803a398",
+      "0xfffffff00803a428"
+    ],
+    [
+      "0xfffffff00803a428",
+      "0xfffffff00803a4b8"
+    ],
+    [
+      "0xfffffff00803cec8",
+      "0xfffffff00803cf3c"
+    ],
+    [
+      "0xfffffff008045804",
+      "0xfffffff0080458c4"
+    ],
+    [
+      "0xfffffff00805cc2c",
+      "0xfffffff00805ce30"
+    ],
+    [
+      "0xfffffff0080545a0",
+      "0xfffffff008054608"
+    ],
+    [
+      "0xfffffff008054608",
+      "0xfffffff008054658"
+    ],
+    [
+      "0xfffffff008054658",
+      "0xfffffff00805469c"
+    ],
+    [
+      "0xfffffff00805469c",
+      "0xfffffff00805490c"
+    ],
+    [
+      "0xfffffff00805490c",
+      "0xfffffff008054b88"
+    ],
+    [
+      "0xfffffff008054b88",
+      "0xfffffff008054c00"
+    ],
+    [
+      "0xfffffff008054c00",
+      "0xfffffff008054d58"
+    ],
+    [
+      "0xfffffff008054d58",
+      "0xfffffff008054dc8"
+    ],
+    [
+      "0xfffffff008054dc8",
+      "0xfffffff008054e1c"
+    ],
+    [
+      "0xfffffff008054e1c",
+      "0xfffffff008054e70"
+    ],
+    [
+      "0xfffffff008054e70",
+      "0xfffffff008054ec4"
+    ],
+    [
+      "0xfffffff008054ec4",
+      "0xfffffff008054f90"
+    ],
+    [
+      "0xfffffff008054f90",
+      "0xfffffff008055000"
+    ],
+    [
+      "0xfffffff008055000",
+      "0xfffffff008055054"
+    ],
+    [
+      "0xfffffff008055054",
+      "0xfffffff008055070"
+    ],
+    [
+      "0xfffffff008055070",
+      "0xfffffff0080550c4"
+    ],
+    [
+      "0xfffffff0080550c4",
+      "0xfffffff0080551f8"
+    ],
+    [
+      "0xfffffff0080551f8",
+      "0xfffffff008055364"
+    ],
+    [
+      "0xfffffff008055364",
+      "0xfffffff0080553bc"
+    ],
+    [
+      "0xfffffff0080553bc",
+      "0xfffffff008055414"
+    ],
+    [
+      "0xfffffff008055414",
+      "0xfffffff00805571c"
+    ],
+    [
+      "0xfffffff00805571c",
+      "0xfffffff0080559fc"
+    ],
+    [
+      "0xfffffff0080559fc",
+      "0xfffffff008055c40"
+    ],
+    [
+      "0xfffffff008055c40",
+      "0xfffffff008055cb0"
+    ],
+    [
+      "0xfffffff008055cb0",
+      "0xfffffff008055eac"
+    ],
+    [
+      "0xfffffff008055eac",
+      "0xfffffff008055f98"
+    ],
+    [
+      "0xfffffff008055f98",
+      "0xfffffff008056010"
+    ],
+    [
+      "0xfffffff008056010",
+      "0xfffffff008056080"
+    ],
+    [
+      "0xfffffff008056080",
+      "0xfffffff008056140"
+    ],
+    [
+      "0xfffffff008056140",
+      "0xfffffff008056200"
+    ],
+    [
+      "0xfffffff008056200",
+      "0xfffffff008056208"
+    ],
+    [
+      "0xfffffff008056208",
+      "0xfffffff008056364"
+    ],
+    [
+      "0xfffffff008056364",
+      "0xfffffff0080564bc"
+    ],
+    [
+      "0xfffffff0080564bc",
+      "0xfffffff008057be8"
+    ],
+    [
+      "0xfffffff008057be8",
+      "0xfffffff008057e90"
+    ],
+    [
+      "0xfffffff008057e90",
+      "0xfffffff008057fe0"
+    ],
+    [
+      "0xfffffff008057fe0",
+      "0xfffffff0080580a0"
+    ],
+    [
+      "0xfffffff0080580a0",
+      "0xfffffff008058160"
+    ],
+    [
+      "0xfffffff008058160",
+      "0xfffffff008058230"
+    ],
+    [
+      "0xfffffff008058230",
+      "0xfffffff0080582f4"
+    ],
+    [
+      "0xfffffff0080582f4",
+      "0xfffffff008058310"
+    ],
+    [
+      "0xfffffff008058310",
+      "0xfffffff008058388"
+    ],
+    [
+      "0xfffffff008058388",
+      "0xfffffff0080583e4"
+    ],
+    [
+      "0xfffffff0080583e4",
+      "0xfffffff00805847c"
+    ],
+    [
+      "0xfffffff00805847c",
+      "0xfffffff0080584e4"
+    ],
+    [
+      "0xfffffff0080584e4",
+      "0xfffffff008058520"
+    ],
+    [
+      "0xfffffff008058520",
+      "0xfffffff0080585e8"
+    ],
+    [
+      "0xfffffff0080585e8",
+      "0xfffffff008058620"
+    ],
+    [
+      "0xfffffff008058620",
+      "0xfffffff008058658"
+    ],
+    [
+      "0xfffffff008058658",
+      "0xfffffff008058704"
+    ],
+    [
+      "0xfffffff008058704",
+      "0xfffffff00805880c"
+    ],
+    [
+      "0xfffffff00805880c",
+      "0xfffffff0080588bc"
+    ],
+    [
+      "0xfffffff0080588bc",
+      "0xfffffff00805897c"
+    ],
+    [
+      "0xfffffff00805897c",
+      "0xfffffff008058a28"
+    ],
+    [
+      "0xfffffff008058a28",
+      "0xfffffff008058b34"
+    ],
+    [
+      "0xfffffff008058b34",
+      "0xfffffff008058b64"
+    ],
+    [
+      "0xfffffff008058b64",
+      "0xfffffff008058c54"
+    ],
+    [
+      "0xfffffff008058c54",
+      "0xfffffff008058cdc"
+    ],
+    [
+      "0xfffffff008058cdc",
+      "0xfffffff008059040"
+    ],
+    [
+      "0xfffffff008059040",
+      "0xfffffff0080590ec"
+    ],
+    [
+      "0xfffffff0080590ec",
+      "0xfffffff008059198"
+    ],
+    [
+      "0xfffffff008059198",
+      "0xfffffff008059244"
+    ],
+    [
+      "0xfffffff008059244",
+      "0xfffffff00805929c"
+    ],
+    [
+      "0xfffffff00805929c",
+      "0xfffffff0080592a4"
+    ],
+    [
+      "0xfffffff0080592a4",
+      "0xfffffff0080592ac"
+    ],
+    [
+      "0xfffffff0080592ac",
+      "0xfffffff0080592b4"
+    ],
+    [
+      "0xfffffff0080592b4",
+      "0xfffffff008059418"
+    ],
+    [
+      "0xfffffff008059418",
+      "0xfffffff008059490"
+    ],
+    [
+      "0xfffffff008059490",
+      "0xfffffff008059804"
+    ],
+    [
+      "0xfffffff008059804",
+      "0xfffffff0080598c8"
+    ],
+    [
+      "0xfffffff0080598c8",
+      "0xfffffff008059914"
+    ],
+    [
+      "0xfffffff008059914",
+      "0xfffffff0080599d8"
+    ],
+    [
+      "0xfffffff0080599d8",
+      "0xfffffff008059a88"
+    ],
+    [
+      "0xfffffff008059a88",
+      "0xfffffff008059b54"
+    ],
+    [
+      "0xfffffff008059b54",
+      "0xfffffff008059c04"
+    ],
+    [
+      "0xfffffff008059c04",
+      "0xfffffff008059cb4"
+    ],
+    [
+      "0xfffffff008059cb4",
+      "0xfffffff008059d4c"
+    ],
+    [
+      "0xfffffff008059d4c",
+      "0xfffffff008059ed0"
+    ],
+    [
+      "0xfffffff008059ed0",
+      "0xfffffff008059f28"
+    ],
+    [
+      "0xfffffff008059f28",
+      "0xfffffff00805a0ac"
+    ],
+    [
+      "0xfffffff00805a0ac",
+      "0xfffffff00805a1c0"
+    ],
+    [
+      "0xfffffff00805a1c0",
+      "0xfffffff00805a5a8"
+    ],
+    [
+      "0xfffffff00805a5a8",
+      "0xfffffff00805a990"
+    ],
+    [
+      "0xfffffff00805a990",
+      "0xfffffff00805aa50"
+    ],
+    [
+      "0xfffffff00805aa50",
+      "0xfffffff00805aaa4"
+    ],
+    [
+      "0xfffffff00805aaa4",
+      "0xfffffff00805ab5c"
+    ],
+    [
+      "0xfffffff00805ab5c",
+      "0xfffffff00805abd0"
+    ],
+    [
+      "0xfffffff00805abd0",
+      "0xfffffff00805ac50"
+    ],
+    [
+      "0xfffffff00805ac50",
+      "0xfffffff00805ad2c"
+    ],
+    [
+      "0xfffffff00805ad2c",
+      "0xfffffff00805aed8"
+    ],
+    [
+      "0xfffffff00805aed8",
+      "0xfffffff00805af20"
+    ],
+    [
+      "0xfffffff00805af20",
+      "0xfffffff00805af58"
+    ],
+    [
+      "0xfffffff00805af58",
+      "0xfffffff00805af90"
+    ],
+    [
+      "0xfffffff00805af90",
+      "0xfffffff00805afc8"
+    ],
+    [
+      "0xfffffff00805afc8",
+      "0xfffffff00805b0c4"
+    ],
+    [
+      "0xfffffff00805b0c4",
+      "0xfffffff00805b1c0"
+    ],
+    [
+      "0xfffffff00805b1c0",
+      "0xfffffff00805b200"
+    ],
+    [
+      "0xfffffff00805b200",
+      "0xfffffff00805b210"
+    ],
+    [
+      "0xfffffff00805b210",
+      "0xfffffff00805b220"
+    ],
+    [
+      "0xfffffff00805b220",
+      "0xfffffff00805b2b0"
+    ],
+    [
+      "0xfffffff00805b2b0",
+      "0xfffffff00805b2e0"
+    ],
+    [
+      "0xfffffff00805b2e0",
+      "0xfffffff00805b330"
+    ],
+    [
+      "0xfffffff00805b330",
+      "0xfffffff00805b3d4"
+    ],
+    [
+      "0xfffffff00805b3d4",
+      "0xfffffff00805bb90"
+    ],
+    [
+      "0xfffffff00805bb90",
+      "0xfffffff00805bbd4"
+    ],
+    [
+      "0xfffffff00805bbd4",
+      "0xfffffff00805bc60"
+    ],
+    [
+      "0xfffffff00805bc60",
+      "0xfffffff00805bf10"
+    ],
+    [
+      "0xfffffff00805bf10",
+      "0xfffffff00805bf44"
+    ],
+    [
+      "0xfffffff00805bf44",
+      "0xfffffff00805bf68"
+    ],
+    [
+      "0xfffffff00805bf68",
+      "0xfffffff00805bfcc"
+    ],
+    [
+      "0xfffffff00805bfcc",
+      "0xfffffff00805c138"
+    ],
+    [
+      "0xfffffff00805c138",
+      "0xfffffff00805c238"
+    ],
+    [
+      "0xfffffff00805c238",
+      "0xfffffff00805c26c"
+    ],
+    [
+      "0xfffffff00805c26c",
+      "0xfffffff00805c2c8"
+    ],
+    [
+      "0xfffffff00805c2c8",
+      "0xfffffff00805c4b0"
+    ],
+    [
+      "0xfffffff00805c4b0",
+      "0xfffffff00805c598"
+    ],
+    [
+      "0xfffffff00805c598",
+      "0xfffffff00805c930"
+    ],
+    [
+      "0xfffffff00805c954",
+      "0xfffffff00805c96c"
+    ],
+    [
+      "0xfffffff007fe847c",
+      "0xfffffff007fe8a14"
+    ],
+    [
+      "0xfffffff007fee588",
+      "0xfffffff007fee5f8"
+    ],
+    [
+      "0xfffffff007ff38fc",
+      "0xfffffff007ff3ad8"
+    ],
+    [
+      "0xfffffff007ff436c",
+      "0xfffffff007ff4440"
+    ],
+    [
+      "0xfffffff007ff4440",
+      "0xfffffff007ff450c"
+    ],
+    [
+      "0xfffffff007ff450c",
+      "0xfffffff007ff45d8"
+    ],
+    [
+      "0xfffffff007ff45d8",
+      "0xfffffff007ff46c0"
+    ],
+    [
+      "0xfffffff00802aecc",
+      "0xfffffff00802b258"
+    ],
+    [
+      "0xfffffff00802b668",
+      "0xfffffff00802b6c0"
+    ],
+    [
+      "0xfffffff00802b6c4",
+      "0xfffffff00802b9cc"
+    ],
+    [
+      "0xfffffff00802c19c",
+      "0xfffffff00802c2c0"
+    ],
+    [
+      "0xfffffff00802c3b8",
+      "0xfffffff00802c4f0"
+    ],
+    [
+      "0xfffffff00802c4f0",
+      "0xfffffff00802c62c"
+    ],
+    [
+      "0xfffffff00802c62c",
+      "0xfffffff00802c750"
+    ],
+    [
+      "0xfffffff00802eea4",
+      "0xfffffff00802f408"
+    ],
+    [
+      "0xfffffff00802f418",
+      "0xfffffff00802fa08"
+    ],
+    [
+      "0xfffffff008030ea8",
+      "0xfffffff008030f50"
+    ],
+    [
+      "0xfffffff00803282c",
+      "0xfffffff00803289c"
+    ],
+    [
+      "0xfffffff008050b30",
+      "0xfffffff008050ba8"
+    ],
+    [
+      "0xfffffff008050ba8",
+      "0xfffffff008050d34"
+    ],
+    [
+      "0xfffffff00805c96c",
+      "0xfffffff00805c9e0"
+    ],
+    [
+      "0xfffffff00805c9e0",
+      "0xfffffff00805ca4c"
+    ],
+    [
+      "0xfffffff00805ca4c",
+      "0xfffffff00805cad8"
+    ],
+    [
+      "0xfffffff00805cad8",
+      "0xfffffff00805cb20"
+    ],
+    [
+      "0xfffffff00806d348",
+      "0xfffffff00806d4bc"
+    ],
+    [
+      "0xfffffff00806d718",
+      "0xfffffff00806d814"
+    ],
+    [
+      "0xfffffff00806d814",
+      "0xfffffff00806db9c"
+    ],
+    [
+      "0xfffffff00806dc40",
+      "0xfffffff00806de58"
+    ],
+    [
+      "0xfffffff00806de58",
+      "0xfffffff00806e24c"
+    ],
+    [
+      "0xfffffff00806fe98",
+      "0xfffffff00806ff9c"
+    ],
+    [
+      "0xfffffff00806ff9c",
+      "0xfffffff0080700b8"
+    ],
+    [
+      "0xfffffff008070f40",
+      "0xfffffff008071004"
+    ],
+    [
+      "0xfffffff008071004",
+      "0xfffffff0080710e0"
+    ],
+    [
+      "0xfffffff0080782d8",
+      "0xfffffff00807833c"
+    ],
+    [
+      "0xfffffff007fe8a14",
+      "0xfffffff007fe8cf4"
+    ],
+    [
+      "0xfffffff007fe8cf4",
+      "0xfffffff007fe8e10"
+    ],
+    [
+      "0xfffffff007fe8e10",
+      "0xfffffff007fe8f2c"
+    ],
+    [
+      "0xfffffff007fe8f2c",
+      "0xfffffff007fe9048"
+    ],
+    [
+      "0xfffffff007fe9048",
+      "0xfffffff007fe917c"
+    ],
+    [
+      "0xfffffff00806d4bc",
+      "0xfffffff00806d718"
+    ],
+    [
+      "0xfffffff00806db9c",
+      "0xfffffff00806dc3c"
+    ],
+    [
+      "0xfffffff0080329ac",
+      "0xfffffff008032a24"
+    ],
+    [
+      "0xfffffff007cc0298",
+      "0xfffffff007cc0454"
+    ],
+    [
+      "0xfffffff007fe917c",
+      "0xfffffff007fe9298"
+    ],
+    [
+      "0xfffffff007fe9298",
+      "0xfffffff007fe93b4"
+    ],
+    [
+      "0xfffffff007fe93b4",
+      "0xfffffff007fe94d0"
+    ],
+    [
+      "0xfffffff007fe7800",
+      "0xfffffff007fe7824"
+    ],
+    [
+      "0xfffffff007fe7bc0",
+      "0xfffffff007fe7be4"
+    ],
+    [
+      "0xfffffff007ff3508",
+      "0xfffffff007ff3518"
+    ],
+    [
+      "0xfffffff0080315e0",
+      "0xfffffff008031604"
+    ],
+    [
+      "0xfffffff008039e98",
+      "0xfffffff008039ec8"
+    ],
+    [
+      "0xfffffff00803a610",
+      "0xfffffff00803a634"
+    ],
+    [
+      "0xfffffff007cc06a8",
+      "0xfffffff007cc073c"
+    ],
+    [
+      "0xfffffff008078248",
+      "0xfffffff008078284"
+    ],
+    [
+      "0xfffffff00803ca30",
+      "0xfffffff00803ca58"
+    ],
+    [
+      "0xfffffff008013f28",
+      "0xfffffff008013f50"
+    ],
+    [
+      "0xfffffff00803c69c",
+      "0xfffffff00803c6bc"
+    ],
+    [
+      "0xfffffff00805c930",
+      "0xfffffff00805c954"
+    ],
+    [
+      "0xfffffff00802f408",
+      "0xfffffff00802f418"
+    ],
+    [
+      "0xfffffff008030f50",
+      "0xfffffff008030f74"
+    ],
+    [
+      "0xfffffff007cc0454",
+      "0xfffffff007cc04e8"
+    ]
+  ],
+  "functions": 548,
+  "switch_tables": 15,
+  "switch_table_words": 191,
+  "original_words": 52764,
+  "page_consumers": 3156,
+  "virtual_loads": 982,
+  "member_virtuals": 0,
+  "field_changes": 1122,
+  "legacy_layout_contracts": {
+    "AppleBCMWLANLeakyApParser": {
+      "reference_instance_bytes": 304,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANPowerManager": {
+      "reference_instance_bytes": 152,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANGASManager": {
+      "reference_instance_bytes": 3808,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANParseRing": {
+      "reference_instance_bytes": 120,
+      "base": "AppleBCMWLANRxByteRing",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANBusInterface": {
+      "reference_instance_bytes": 376,
+      "base": "IOService",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANBGScanManager": {
+      "reference_instance_bytes": 3904,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANChanSpec": {
+      "reference_instance_bytes": 16,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANEnterpriseManager": {
+      "reference_instance_bytes": 56,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANScanManager": {
+      "reference_instance_bytes": 2216,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANBSSBeacon": {
+      "reference_instance_bytes": 1488,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANJoinManager": {
+      "reference_instance_bytes": 456,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANNetManager": {
+      "reference_instance_bytes": 4832,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "PMKSACache": {
+      "reference_instance_bytes": 40,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANTestManager": {
+      "reference_instance_bytes": 96,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANStopwatch": {
+      "reference_instance_bytes": 32,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANConfigManager": {
+      "reference_instance_bytes": 784,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANIOReporting": {
+      "reference_instance_bytes": 80,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANCoreDbg": {
+      "reference_instance_bytes": 24,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANIO80211VirtualInterface": {
+      "reference_instance_bytes": 680,
+      "base": "IO80211P2PInterface",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANIO80211APSTAInterface": {
+      "reference_instance_bytes": 728,
+      "base": "AppleBCMWLANIO80211VirtualInterface",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANChipLogger": {
+      "reference_instance_bytes": 64,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANProximityInterface": {
+      "reference_instance_bytes": 2560,
+      "base": "AppleBCMWLANIO80211VirtualInterface",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANPacketTransmitter": {
+      "reference_instance_bytes": 576,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANCommander": {
+      "reference_instance_bytes": 280,
+      "base": "IOEventSource",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANChipUART": {
+      "reference_instance_bytes": 264,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    }
+  },
+  "constants": {
+    "0xfffffff007043990": {
+      "bytes": 4
+    },
+    "0xfffffff007043998": {
+      "bytes": 16
+    },
+    "0xfffffff007043ec0": {
+      "bytes": 16
+    },
+    "0xfffffff007043c50": {
+      "bytes": 8
+    },
+    "0xfffffff007043da0": {
+      "bytes": 8
+    },
+    "0xfffffff007043da8": {
+      "bytes": 8
+    },
+    "0xfffffff007043dc8": {
+      "bytes": 8
+    },
+    "0xfffffff007043dd0": {
+      "bytes": 8
+    },
+    "0xfffffff007043df0": {
+      "bytes": 8
+    },
+    "0xfffffff007043e08": {
+      "bytes": 8
+    },
+    "0xfffffff007043e10": {
+      "bytes": 8
+    },
+    "0xfffffff007043d68": {
+      "bytes": 8
+    },
+    "0xfffffff007043e18": {
+      "bytes": 8
+    },
+    "0xfffffff007043e20": {
+      "bytes": 8
+    },
+    "0xfffffff007043e28": {
+      "bytes": 8
+    },
+    "0xfffffff007043f60": {
+      "bytes": 16
+    },
+    "0xfffffff007043e30": {
+      "bytes": 8
+    },
+    "0xfffffff00701f570": {
+      "bytes": 16
+    },
+    "0xfffffff007043f80": {
+      "bytes": 16
+    },
+    "0xfffffff0070430c0": {
+      "bytes": 8
+    },
+    "0xfffffff0070430a0": {
+      "bytes": 8
+    },
+    "0xfffffff007043e78": {
+      "bytes": 8
+    },
+    "0xfffffff007043e80": {
+      "bytes": 8
+    },
+    "0xfffffff00701ea28": {
+      "bytes": 8
+    },
+    "0xfffffff007043fe0": {
+      "bytes": 16
+    },
+    "0xfffffff007043db0": {
+      "bytes": 8
+    },
+    "0xfffffff007043db8": {
+      "bytes": 8
+    },
+    "0xfffffff007043e50": {
+      "bytes": 8
+    },
+    "0xfffffff007043dd8": {
+      "bytes": 8
+    },
+    "0xfffffff007043de8": {
+      "bytes": 8
+    },
+    "0xfffffff007043de0": {
+      "bytes": 8
+    },
+    "0xfffffff00704388f": {
+      "bytes": 4
+    },
+    "0xfffffff007043893": {
+      "bytes": 4
+    },
+    "0xfffffff007043897": {
+      "bytes": 4
+    },
+    "0xfffffff00704389b": {
+      "bytes": 4
+    },
+    "0xfffffff00704387f": {
+      "bytes": 4
+    },
+    "0xfffffff007043883": {
+      "bytes": 4
+    },
+    "0xfffffff007043887": {
+      "bytes": 4
+    },
+    "0xfffffff00704388b": {
+      "bytes": 4
+    },
+    "0xfffffff007043e38": {
+      "bytes": 8
+    },
+    "0xfffffff007043e40": {
+      "bytes": 8
+    },
+    "0xfffffff007043f70": {
+      "bytes": 16
+    }
+  },
+  "string_tables": {
+    "0xfffffff007484ec0": 10,
+    "0xfffffff007484e80": 4,
+    "0xfffffff007484ea0": 3
+  },
+  "pending_global_initializers": {
+    "0xfffffff007482468": {
+      "symbol": "_n51_wifi_core_data_fffffff007482468",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043732": {
+      "symbol": "_n51_wifi_core_data_fffffff007043732",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007482450": {
+      "symbol": "_n51_wifi_core_data_fffffff007482450",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070435fe": {
+      "symbol": "_n51_wifi_core_data_fffffff0070435fe",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007482480": {
+      "symbol": "_n51_wifi_core_data_fffffff007482480",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007488150": {
+      "symbol": "_n51_wifi_core_data_fffffff007488150",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007488170": {
+      "symbol": "_n51_wifi_core_data_fffffff007488170",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007488190": {
+      "symbol": "_n51_wifi_core_data_fffffff007488190",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0074881b0": {
+      "symbol": "_n51_wifi_core_data_fffffff0074881b0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4770": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4770",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0074826b8": {
+      "symbol": "_n51_wifi_core_data_fffffff0074826b8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070433c0": {
+      "symbol": "_n51_wifi_core_data_fffffff0070433c0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4818": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4818",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0074838e0": {
+      "symbol": "_n51_wifi_core_data_fffffff0074838e0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0087ca108": {
+      "symbol": "_n51_wifi_core_data_fffffff0087ca108",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__data"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0087ca0c8": {
+      "symbol": "_n51_wifi_core_data_fffffff0087ca0c8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__data"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070433cc": {
+      "symbol": "_n51_wifi_core_data_fffffff0070433cc",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0087ca308": {
+      "symbol": "_n51_wifi_core_data_fffffff0087ca308",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__data"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0087ca310": {
+      "symbol": "_n51_wifi_core_data_fffffff0087ca310",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__data"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0087ca320": {
+      "symbol": "_n51_wifi_core_data_fffffff0087ca320",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__data"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0087ca330": {
+      "symbol": "_n51_wifi_core_data_fffffff0087ca330",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__data"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007485a30": {
+      "symbol": "_n51_wifi_core_data_fffffff007485a30",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007485930": {
+      "symbol": "_n51_wifi_core_data_fffffff007485930",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0074858f0": {
+      "symbol": "_n51_wifi_core_data_fffffff0074858f0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007485800": {
+      "symbol": "_n51_wifi_core_data_fffffff007485800",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e49a8": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e49a8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007485bd0": {
+      "symbol": "_n51_wifi_core_data_fffffff007485bd0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043866": {
+      "symbol": "_n51_wifi_core_data_fffffff007043866",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00704386c": {
+      "symbol": "_n51_wifi_core_data_fffffff00704386c",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043870": {
+      "symbol": "_n51_wifi_core_data_fffffff007043870",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043873": {
+      "symbol": "_n51_wifi_core_data_fffffff007043873",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043876": {
+      "symbol": "_n51_wifi_core_data_fffffff007043876",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043879": {
+      "symbol": "_n51_wifi_core_data_fffffff007043879",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00704387c": {
+      "symbol": "_n51_wifi_core_data_fffffff00704387c",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070438c8": {
+      "symbol": "_n51_wifi_core_data_fffffff0070438c8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00704392e": {
+      "symbol": "_n51_wifi_core_data_fffffff00704392e",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070438da": {
+      "symbol": "_n51_wifi_core_data_fffffff0070438da",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070438ec": {
+      "symbol": "_n51_wifi_core_data_fffffff0070438ec",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043909": {
+      "symbol": "_n51_wifi_core_data_fffffff007043909",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4b38": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4b38",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4b40": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4b40",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4b18": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4b18",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4b10": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4b10",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4b28": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4b28",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4b20": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4b20",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4b30": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4b30",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0087ca548": {
+      "symbol": "_n51_wifi_core_data_fffffff0087ca548",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__data"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4b48": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4b48",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c1f0": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c1f0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c1f8": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c1f8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c200": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c200",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c208": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c208",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c1b8": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c1b8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c1c0": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c1c0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c1c8": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c1c8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c1d0": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c1d0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c1d8": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c1d8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c1e0": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c1e0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c1e8": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c1e8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c218": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c218",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c220": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c220",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4bc8": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4bc8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0074875a8": {
+      "symbol": "_n51_wifi_core_data_fffffff0074875a8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4cb8": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4cb8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c268": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c268",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0074898d0": {
+      "symbol": "_n51_wifi_core_data_fffffff0074898d0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0087ca760": {
+      "symbol": "_n51_wifi_core_data_fffffff0087ca760",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__data"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4d80": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4d80",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043950": {
+      "symbol": "_n51_wifi_core_data_fffffff007043950",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043970": {
+      "symbol": "_n51_wifi_core_data_fffffff007043970",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043ff0": {
+      "symbol": "_n51_wifi_core_data_fffffff007043ff0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043536": {
+      "symbol": "_n51_wifi_core_data_fffffff007043536",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00704353c": {
+      "symbol": "_n51_wifi_core_data_fffffff00704353c",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00704392b": {
+      "symbol": "_n51_wifi_core_data_fffffff00704392b",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043925": {
+      "symbol": "_n51_wifi_core_data_fffffff007043925",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043928": {
+      "symbol": "_n51_wifi_core_data_fffffff007043928",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007485ae0": {
+      "symbol": "_n51_wifi_core_data_fffffff007485ae0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00748a250": {
+      "symbol": "_n51_wifi_core_data_fffffff00748a250",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00748a3b0": {
+      "symbol": "_n51_wifi_core_data_fffffff00748a3b0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070439e0": {
+      "symbol": "_n51_wifi_core_data_fffffff0070439e0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070439f8": {
+      "symbol": "_n51_wifi_core_data_fffffff0070439f8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0074874c8": {
+      "symbol": "_n51_wifi_core_data_fffffff0074874c8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00704389f": {
+      "symbol": "_n51_wifi_core_data_fffffff00704389f",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070438a4": {
+      "symbol": "_n51_wifi_core_data_fffffff0070438a4",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007485280": {
+      "symbol": "_n51_wifi_core_data_fffffff007485280",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c160": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c160",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007483158": {
+      "symbol": "_n51_wifi_core_data_fffffff007483158",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00748a4e8": {
+      "symbol": "_n51_wifi_core_data_fffffff00748a4e8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0087ca1d0": {
+      "symbol": "_n51_wifi_core_data_fffffff0087ca1d0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__data"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007489980": {
+      "symbol": "_n51_wifi_core_data_fffffff007489980",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007489ea0": {
+      "symbol": "_n51_wifi_core_data_fffffff007489ea0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c158": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c158",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    }
+  },
+  "imports": 199,
+  "static_source_callback_table": {
+    "entry": "0xfffffff0074876b0",
+    "records": 169,
+    "unique_targets": 118,
+    "bytes": 2704,
+    "source": "DebugCommandABI.json"
+  },
+  "source_functions": 548,
+  "candidate_scope": {
+    "selection_stage_accumulated_source_entries": 552,
+    "implemented": 548,
+    "excluded": 4,
+    "pending": "CoreAuxiliaryPendingABI.json"
+  },
+  "layout_contract": "Source-owned support layouts are unchanged. Core own944+ translates by32. Concrete VIF own536+ translates by8; native interface ID500 remains500. PMKSACache remains the recovered40-byte source class with16-byte OSObject base",
+  "private_member_addresses": "Concrete VIF immediate ADDs translate by8. Preserve two Core interior SUBs and already-migrated interior indices. Core variable register arithmetic retains its original operand, index and scale; adjust only the private-area origin",
+  "core_indices": "72 root Core indexed accesses proved by finite original CFG; no index, scale or stored value changed",
+  "native_contracts": "Actual35 distinct old/native virtual implementation pairs across43 receiver/slot uses, plus the previously proved native OSObject::init/free. Native CCLogPipe decompilation fails; its complete71-word native body was read directly and agrees with the existing capture-handle proof",
+  "native_leaf_accessors": "NativeVirtualAccessorsABI.json: reuse the exact8-byte native name/ifnet getters with the independently proved field208->216/200->208 translations",
+  "source_callback_loads": "29 live callback/context field loads and27 source callback calls proved by actual writers and original CFG. Ring owner24 is proved by actual old/native IOEventSource init. Readers remain mutable; no callback value is substituted with a constant",
+  "static_page_audit": {
+    "page_definitions": 3154,
+    "unsupported_semantic_reads": {},
+    "possible_call_arguments": {}
+  },
+  "static_indirect_audit": {
+    "indirect_calls": 996,
+    "unreviewed_origins": {}
+  },
+  "verification": {
+    "tests": 0,
+    "scenarios": 0,
+    "status": "compiled-and-statically-verified",
+    "functions": 548,
+    "unchanged_instruction_checks": 35830,
+    "direct_branch_relocations": 8448,
+    "equivalent_mov_immediate_encodings": [
+      "0xfffffff007fe5238",
+      "0xfffffff007fe5694",
+      "0xfffffff007fe56d4",
+      "0xfffffff007fe56e4",
+      "0xfffffff007fe571c",
+      "0xfffffff007fe58a4",
+      "0xfffffff007fe59c4",
+      "0xfffffff007fe5b7c",
+      "0xfffffff007fe5b90",
+      "0xfffffff007fe5b98",
+      "0xfffffff007fe5ba0",
+      "0xfffffff007fe5bf8",
+      "0xfffffff007fe5d0c",
+      "0xfffffff007fe5d18",
+      "0xfffffff007fe645c",
+      "0xfffffff007fe6484",
+      "0xfffffff007fe6788",
+      "0xfffffff007fe67f0",
+      "0xfffffff007fe6834",
+      "0xfffffff007fe68cc",
+      "0xfffffff007fe68d8",
+      "0xfffffff007fe698c",
+      "0xfffffff007fe6a08",
+      "0xfffffff007fe6a30",
+      "0xfffffff007fe6a50",
+      "0xfffffff007fe6ad0",
+      "0xfffffff007fe6b84",
+      "0xfffffff007fe6c60",
+      "0xfffffff007fe6c88",
+      "0xfffffff007fe6cc8",
+      "0xfffffff007fe6cf0",
+      "0xfffffff007fe6da4",
+      "0xfffffff007fe6e20",
+      "0xfffffff007fe6e48",
+      "0xfffffff007fe6f2c",
+      "0xfffffff007fe6f88",
+      "0xfffffff007fe7034",
+      "0xfffffff007fe7090",
+      "0xfffffff007fe713c",
+      "0xfffffff007fe7198",
+      "0xfffffff007fe71e0",
+      "0xfffffff007fe720c",
+      "0xfffffff007fe7210",
+      "0xfffffff007fe7224",
+      "0xfffffff007fe722c",
+      "0xfffffff007fe7238",
+      "0xfffffff007fe7244",
+      "0xfffffff007fe72e8",
+      "0xfffffff007fe7370",
+      "0xfffffff007fe7398",
+      "0xfffffff007fe7418",
+      "0xfffffff007fe7424",
+      "0xfffffff007fe7478",
+      "0xfffffff007fe74cc",
+      "0xfffffff007fe78d0",
+      "0xfffffff007fe7bb4",
+      "0xfffffff007fe7c80",
+      "0xfffffff007fe7cdc",
+      "0xfffffff007fe7d38",
+      "0xfffffff007fe7da0",
+      "0xfffffff007fe7de0",
+      "0xfffffff007fe957c",
+      "0xfffffff007fe95c4",
+      "0xfffffff007fe95e8",
+      "0xfffffff007fe96a0",
+      "0xfffffff007fe96c8",
+      "0xfffffff007fe9f7c",
+      "0xfffffff007fe9fa4",
+      "0xfffffff007fea014",
+      "0xfffffff007fea070",
+      "0xfffffff007fea094",
+      "0xfffffff007fea0bc",
+      "0xfffffff007fea10c",
+      "0xfffffff007fea178",
+      "0xfffffff007fea1a0",
+      "0xfffffff007fea250",
+      "0xfffffff007fea278",
+      "0xfffffff007fea310",
+      "0xfffffff007fea338",
+      "0xfffffff007fea35c",
+      "0xfffffff007fea388",
+      "0xfffffff007fea3a8",
+      "0xfffffff007fea414",
+      "0xfffffff007fea448",
+      "0xfffffff007fea458",
+      "0xfffffff007fea4bc",
+      "0xfffffff007fea4e0",
+      "0xfffffff007fea58c",
+      "0xfffffff007fea5b4",
+      "0xfffffff007fea5f8",
+      "0xfffffff007feaf24",
+      "0xfffffff007feaf98",
+      "0xfffffff007feafbc",
+      "0xfffffff007feb008",
+      "0xfffffff007feb040",
+      "0xfffffff007feb148",
+      "0xfffffff007feb218",
+      "0xfffffff007feb250",
+      "0xfffffff007feb294",
+      "0xfffffff007feb2cc",
+      "0xfffffff007feb31c",
+      "0xfffffff007feb370",
+      "0xfffffff007feb388",
+      "0xfffffff007feb3b4",
+      "0xfffffff007feb3f0",
+      "0xfffffff007feb428",
+      "0xfffffff007feb450",
+      "0xfffffff007feb764",
+      "0xfffffff007feb7cc",
+      "0xfffffff007feb7f8",
+      "0xfffffff007feb844",
+      "0xfffffff007feba4c",
+      "0xfffffff007feba50",
+      "0xfffffff007febb38",
+      "0xfffffff007febb60",
+      "0xfffffff007febc2c",
+      "0xfffffff007febc40",
+      "0xfffffff007febc68",
+      "0xfffffff007fec008",
+      "0xfffffff007fec030",
+      "0xfffffff007fec400",
+      "0xfffffff007fec9cc",
+      "0xfffffff007fec9dc",
+      "0xfffffff007feca78",
+      "0xfffffff007fecca4",
+      "0xfffffff007fef280",
+      "0xfffffff007fef2c8",
+      "0xfffffff007fef394",
+      "0xfffffff007fef540",
+      "0xfffffff007fef618",
+      "0xfffffff007fef85c",
+      "0xfffffff007fef92c",
+      "0xfffffff007fef9c4",
+      "0xfffffff007fefef4",
+      "0xfffffff007ff00d8",
+      "0xfffffff007ff00fc",
+      "0xfffffff007ff0110",
+      "0xfffffff007ff0124",
+      "0xfffffff007ff013c",
+      "0xfffffff007ff014c",
+      "0xfffffff007ff0150",
+      "0xfffffff007ff0168",
+      "0xfffffff007ff01d8",
+      "0xfffffff007ff17ec",
+      "0xfffffff007ff187c",
+      "0xfffffff007ff189c",
+      "0xfffffff007ff1af0",
+      "0xfffffff007ff1bf8",
+      "0xfffffff007ff2494",
+      "0xfffffff007ff3270",
+      "0xfffffff007ff32d4",
+      "0xfffffff007ff3304",
+      "0xfffffff007ff3324",
+      "0xfffffff007ff3340",
+      "0xfffffff007ff3348",
+      "0xfffffff007ff3368",
+      "0xfffffff007ff33b8",
+      "0xfffffff007ff362c",
+      "0xfffffff007ff3714",
+      "0xfffffff007ff37f4",
+      "0xfffffff007ff3df0",
+      "0xfffffff007ff3e04",
+      "0xfffffff007ff3e14",
+      "0xfffffff007ff3ec0",
+      "0xfffffff007ff3eec",
+      "0xfffffff007ff3f10",
+      "0xfffffff007ff4214",
+      "0xfffffff007ff4228",
+      "0xfffffff007ff4238",
+      "0xfffffff007ff47ac",
+      "0xfffffff007ff47c4",
+      "0xfffffff007ff4978",
+      "0xfffffff007ff4998",
+      "0xfffffff007ff4cf4",
+      "0xfffffff007ff4ea0",
+      "0xfffffff007ff4ff4",
+      "0xfffffff007ff515c",
+      "0xfffffff007ff5170",
+      "0xfffffff007ff5174",
+      "0xfffffff007ff5188",
+      "0xfffffff007ff5190",
+      "0xfffffff007ff5194",
+      "0xfffffff007ff51cc",
+      "0xfffffff008029b20",
+      "0xfffffff008029bd4",
+      "0xfffffff008029bfc",
+      "0xfffffff008029cbc",
+      "0xfffffff008029ce4",
+      "0xfffffff008029da4",
+      "0xfffffff008029dcc",
+      "0xfffffff008029e40",
+      "0xfffffff008029e84",
+      "0xfffffff008029f08",
+      "0xfffffff008029f5c",
+      "0xfffffff008029f7c",
+      "0xfffffff00802a004",
+      "0xfffffff00802a02c",
+      "0xfffffff00802a668",
+      "0xfffffff00802a678",
+      "0xfffffff00802a6d4",
+      "0xfffffff00802a75c",
+      "0xfffffff00802a7cc",
+      "0xfffffff00802a920",
+      "0xfffffff00802aa50",
+      "0xfffffff00802aaa0",
+      "0xfffffff00802adb4",
+      "0xfffffff00802adc8",
+      "0xfffffff00802ae10",
+      "0xfffffff00802b30c",
+      "0xfffffff00802b324",
+      "0xfffffff00802b3b8",
+      "0xfffffff00802b3c4",
+      "0xfffffff00802b400",
+      "0xfffffff00802b494",
+      "0xfffffff00802b4a4",
+      "0xfffffff00802b52c",
+      "0xfffffff00802b648",
+      "0xfffffff00802ba2c",
+      "0xfffffff00802ba5c",
+      "0xfffffff00802bedc",
+      "0xfffffff00802bf1c",
+      "0xfffffff00802bf28",
+      "0xfffffff00802bfac",
+      "0xfffffff00802c04c",
+      "0xfffffff00802c06c",
+      "0xfffffff00802c090",
+      "0xfffffff00802c0f0",
+      "0xfffffff00802c18c",
+      "0xfffffff00802c30c",
+      "0xfffffff00802c77c",
+      "0xfffffff00802c7b4",
+      "0xfffffff00802c7e8",
+      "0xfffffff00802c808",
+      "0xfffffff00802c918",
+      "0xfffffff00802cb68",
+      "0xfffffff00802cb7c",
+      "0xfffffff00802cbac",
+      "0xfffffff00802cdc0",
+      "0xfffffff00802cdcc",
+      "0xfffffff00802cdf0",
+      "0xfffffff00802cec4",
+      "0xfffffff00802ceec",
+      "0xfffffff00802cf78",
+      "0xfffffff00802cf88",
+      "0xfffffff00802cf9c",
+      "0xfffffff00802cfbc",
+      "0xfffffff00802d04c",
+      "0xfffffff00802d0d4",
+      "0xfffffff00802d178",
+      "0xfffffff00802d188",
+      "0xfffffff00802d1a8",
+      "0xfffffff00802d290",
+      "0xfffffff00802d2b8",
+      "0xfffffff00802d2dc",
+      "0xfffffff00802d3b0",
+      "0xfffffff00802d3dc",
+      "0xfffffff00802d3fc",
+      "0xfffffff00802d4cc",
+      "0xfffffff00802d648",
+      "0xfffffff00802d690",
+      "0xfffffff00802d9a8",
+      "0xfffffff00802d9d0",
+      "0xfffffff00802dac0",
+      "0xfffffff00802daec",
+      "0xfffffff00802db40",
+      "0xfffffff00802db60",
+      "0xfffffff00802dc28",
+      "0xfffffff00802dc54",
+      "0xfffffff00802ddf8",
+      "0xfffffff00802de24",
+      "0xfffffff00802de64",
+      "0xfffffff00802de70",
+      "0xfffffff00802de88",
+      "0xfffffff00802df28",
+      "0xfffffff00802df50",
+      "0xfffffff00802dfa0",
+      "0xfffffff00802dfc0",
+      "0xfffffff00802e090",
+      "0xfffffff00802e0b8",
+      "0xfffffff00802e108",
+      "0xfffffff00802e128",
+      "0xfffffff00802e1f8",
+      "0xfffffff00802e220",
+      "0xfffffff00802e6a0",
+      "0xfffffff00802e718",
+      "0xfffffff00802e740",
+      "0xfffffff00802e890",
+      "0xfffffff00802e8f4",
+      "0xfffffff00802e930",
+      "0xfffffff00802e940",
+      "0xfffffff00802e960",
+      "0xfffffff00802e9d8",
+      "0xfffffff00802ea00",
+      "0xfffffff00802ea70",
+      "0xfffffff00802eaa4",
+      "0xfffffff00802eaec",
+      "0xfffffff00802eb54",
+      "0xfffffff00802eb74",
+      "0xfffffff00802ec64",
+      "0xfffffff00802ecac",
+      "0xfffffff00802ed40",
+      "0xfffffff00802ed60",
+      "0xfffffff00802ede4",
+      "0xfffffff00802ee48",
+      "0xfffffff00802fcf8",
+      "0xfffffff00802fd20",
+      "0xfffffff00802feb4",
+      "0xfffffff00802fec0",
+      "0xfffffff00802ffa0",
+      "0xfffffff00802ffc8",
+      "0xfffffff0080300ec",
+      "0xfffffff008030118",
+      "0xfffffff0080313f0",
+      "0xfffffff0080313f4",
+      "0xfffffff00803144c",
+      "0xfffffff008031478",
+      "0xfffffff008031a7c",
+      "0xfffffff008031a80",
+      "0xfffffff008031aa4",
+      "0xfffffff008031aa8",
+      "0xfffffff008031ad0",
+      "0xfffffff008031b0c",
+      "0xfffffff008031b90",
+      "0xfffffff008031bb0",
+      "0xfffffff008031be4",
+      "0xfffffff008031c68",
+      "0xfffffff008031ce8",
+      "0xfffffff008031d60",
+      "0xfffffff008031d9c",
+      "0xfffffff008031dd0",
+      "0xfffffff008031e20",
+      "0xfffffff008031e24",
+      "0xfffffff008031e50",
+      "0xfffffff008031e70",
+      "0xfffffff008031ea0",
+      "0xfffffff008031ed0",
+      "0xfffffff008031f08",
+      "0xfffffff008031f78",
+      "0xfffffff008031f7c",
+      "0xfffffff008032000",
+      "0xfffffff008032010",
+      "0xfffffff00803203c",
+      "0xfffffff008032078",
+      "0xfffffff0080320b4",
+      "0xfffffff0080320f0",
+      "0xfffffff00803212c",
+      "0xfffffff008032168",
+      "0xfffffff0080321d0",
+      "0xfffffff008032214",
+      "0xfffffff0080328e4",
+      "0xfffffff0080328f4",
+      "0xfffffff008032904",
+      "0xfffffff00803428c",
+      "0xfffffff008034364",
+      "0xfffffff008034388",
+      "0xfffffff008034500",
+      "0xfffffff008034528",
+      "0xfffffff008034534",
+      "0xfffffff0080346cc",
+      "0xfffffff0080346d4",
+      "0xfffffff008034724",
+      "0xfffffff0080348a0",
+      "0xfffffff008035c8c",
+      "0xfffffff008035c9c",
+      "0xfffffff008035d00",
+      "0xfffffff008035ed4",
+      "0xfffffff008035f40",
+      "0xfffffff008035fdc",
+      "0xfffffff00803613c",
+      "0xfffffff008036140",
+      "0xfffffff008036194",
+      "0xfffffff0080361a8",
+      "0xfffffff0080361d4",
+      "0xfffffff008036284",
+      "0xfffffff0080362d4",
+      "0xfffffff008036338",
+      "0xfffffff008036384",
+      "0xfffffff0080363c4",
+      "0xfffffff008036420",
+      "0xfffffff008036464",
+      "0xfffffff00803653c",
+      "0xfffffff008036718",
+      "0xfffffff008036758",
+      "0xfffffff008036794",
+      "0xfffffff008036820",
+      "0xfffffff008036a64",
+      "0xfffffff008036cd0",
+      "0xfffffff008036e1c",
+      "0xfffffff008036ec8",
+      "0xfffffff0080379a4",
+      "0xfffffff008037e34",
+      "0xfffffff008037edc",
+      "0xfffffff008037ee4",
+      "0xfffffff008039178",
+      "0xfffffff00803920c",
+      "0xfffffff008039298",
+      "0xfffffff00803936c",
+      "0xfffffff0080393b8",
+      "0xfffffff0080393d8",
+      "0xfffffff0080393dc",
+      "0xfffffff008039408",
+      "0xfffffff00803941c",
+      "0xfffffff008039430",
+      "0xfffffff008039498",
+      "0xfffffff0080394e4",
+      "0xfffffff0080394fc",
+      "0xfffffff008039514",
+      "0xfffffff008039564",
+      "0xfffffff00803957c",
+      "0xfffffff008039594",
+      "0xfffffff0080395fc",
+      "0xfffffff00803962c",
+      "0xfffffff008039674",
+      "0xfffffff0080396d8",
+      "0xfffffff0080396f8",
+      "0xfffffff00803971c",
+      "0xfffffff00803973c",
+      "0xfffffff008039824",
+      "0xfffffff008039830",
+      "0xfffffff00803983c",
+      "0xfffffff008039848",
+      "0xfffffff008039888",
+      "0xfffffff0080398a8",
+      "0xfffffff008039920",
+      "0xfffffff008039960",
+      "0xfffffff008039a2c",
+      "0xfffffff008039a68",
+      "0xfffffff008039b24",
+      "0xfffffff008039b28",
+      "0xfffffff008039b50",
+      "0xfffffff008039b54",
+      "0xfffffff008039b80",
+      "0xfffffff008039bb4",
+      "0xfffffff008039bcc",
+      "0xfffffff008039c60",
+      "0xfffffff008039c9c",
+      "0xfffffff008039cd8",
+      "0xfffffff008039d6c",
+      "0xfffffff008039db8",
+      "0xfffffff008039dbc",
+      "0xfffffff008039dd8",
+      "0xfffffff008039e74",
+      "0xfffffff008039e8c",
+      "0xfffffff00803a008",
+      "0xfffffff00803a010",
+      "0xfffffff00803a050",
+      "0xfffffff00803a068",
+      "0xfffffff00803a090",
+      "0xfffffff00803a57c",
+      "0xfffffff00803a5a0",
+      "0xfffffff00803a5dc",
+      "0xfffffff00803a5f4",
+      "0xfffffff00803a5fc",
+      "0xfffffff00803a664",
+      "0xfffffff00803a6fc",
+      "0xfffffff00803a790",
+      "0xfffffff00803a818",
+      "0xfffffff00803a824",
+      "0xfffffff00803ace0",
+      "0xfffffff00803ae5c",
+      "0xfffffff00803ae94",
+      "0xfffffff00803afcc",
+      "0xfffffff00803b010",
+      "0xfffffff00803b028",
+      "0xfffffff00803b238",
+      "0xfffffff00803b26c",
+      "0xfffffff00803b2a4",
+      "0xfffffff00803d194",
+      "0xfffffff00803dc50",
+      "0xfffffff00803dc88",
+      "0xfffffff00803ddc0",
+      "0xfffffff00803de1c",
+      "0xfffffff00803e05c",
+      "0xfffffff00803e08c",
+      "0xfffffff00803e498",
+      "0xfffffff00803e6bc",
+      "0xfffffff00803e7c4",
+      "0xfffffff00803e8a4",
+      "0xfffffff00803e990",
+      "0xfffffff00803f718",
+      "0xfffffff00803f768",
+      "0xfffffff00803f76c",
+      "0xfffffff00803f794",
+      "0xfffffff00803f7d8",
+      "0xfffffff00803f860",
+      "0xfffffff00803f864",
+      "0xfffffff00803f954",
+      "0xfffffff00803f96c",
+      "0xfffffff00803f9bc",
+      "0xfffffff00803f9e8",
+      "0xfffffff00803fa24",
+      "0xfffffff00803fbd8",
+      "0xfffffff00803fc60",
+      "0xfffffff00803fc78",
+      "0xfffffff00803fd2c",
+      "0xfffffff00803fd40",
+      "0xfffffff00803fd50",
+      "0xfffffff00803fd8c",
+      "0xfffffff00803fdf8",
+      "0xfffffff00803fe8c",
+      "0xfffffff00803ff2c",
+      "0xfffffff00803ffec",
+      "0xfffffff00803fff0",
+      "0xfffffff008040280",
+      "0xfffffff008040310",
+      "0xfffffff008040330",
+      "0xfffffff00804036c",
+      "0xfffffff00804067c",
+      "0xfffffff0080406ec",
+      "0xfffffff00804074c",
+      "0xfffffff008040754",
+      "0xfffffff0080407dc",
+      "0xfffffff008040a74",
+      "0xfffffff008040b78",
+      "0xfffffff008040bf0",
+      "0xfffffff008040c5c",
+      "0xfffffff008040c64",
+      "0xfffffff008040c70",
+      "0xfffffff008040c80",
+      "0xfffffff008040c94",
+      "0xfffffff008040ca4",
+      "0xfffffff008040cb8",
+      "0xfffffff008040cc8",
+      "0xfffffff008040dd0",
+      "0xfffffff008040efc",
+      "0xfffffff008040f14",
+      "0xfffffff008040f20",
+      "0xfffffff008040fd8",
+      "0xfffffff008040ff0",
+      "0xfffffff008040ffc",
+      "0xfffffff008041020",
+      "0xfffffff00804102c",
+      "0xfffffff00804110c",
+      "0xfffffff0080414a8",
+      "0xfffffff0080414b4",
+      "0xfffffff0080417a4",
+      "0xfffffff0080417f8",
+      "0xfffffff0080418c4",
+      "0xfffffff0080419e8",
+      "0xfffffff008041ba0",
+      "0xfffffff008041bbc",
+      "0xfffffff008041c38",
+      "0xfffffff008041dac",
+      "0xfffffff008041dd4",
+      "0xfffffff008041e3c",
+      "0xfffffff008041fe8",
+      "0xfffffff008042078",
+      "0xfffffff0080421b4",
+      "0xfffffff0080421d4",
+      "0xfffffff0080422d8",
+      "0xfffffff0080422fc",
+      "0xfffffff008042340",
+      "0xfffffff00804240c",
+      "0xfffffff008042454",
+      "0xfffffff00804247c",
+      "0xfffffff0080424a8",
+      "0xfffffff008042840",
+      "0xfffffff008042850",
+      "0xfffffff00804287c",
+      "0xfffffff00804289c",
+      "0xfffffff008042950",
+      "0xfffffff008042960",
+      "0xfffffff008042984",
+      "0xfffffff008042a04",
+      "0xfffffff008042a24",
+      "0xfffffff008042a94",
+      "0xfffffff008042aa0",
+      "0xfffffff008042ad8",
+      "0xfffffff008042b5c",
+      "0xfffffff008042b74",
+      "0xfffffff008042bec",
+      "0xfffffff008042bf8",
+      "0xfffffff008042c48",
+      "0xfffffff008042c60",
+      "0xfffffff008042cd0",
+      "0xfffffff008042d1c",
+      "0xfffffff008042d3c",
+      "0xfffffff008042ddc",
+      "0xfffffff008042dfc",
+      "0xfffffff0080436fc",
+      "0xfffffff008043704",
+      "0xfffffff008043728",
+      "0xfffffff008043774",
+      "0xfffffff0080437d4",
+      "0xfffffff0080437dc",
+      "0xfffffff008043810",
+      "0xfffffff008043864",
+      "0xfffffff0080440c8",
+      "0xfffffff008044208",
+      "0xfffffff008044228",
+      "0xfffffff008044d88",
+      "0xfffffff008044dc8",
+      "0xfffffff008044e2c",
+      "0xfffffff008044e60",
+      "0xfffffff008044ed4",
+      "0xfffffff00804500c",
+      "0xfffffff00804506c",
+      "0xfffffff008045070",
+      "0xfffffff008045480",
+      "0xfffffff0080454a8",
+      "0xfffffff0080454e0",
+      "0xfffffff0080454e4",
+      "0xfffffff0080454f4",
+      "0xfffffff008045aac",
+      "0xfffffff0080478e8",
+      "0xfffffff008047940",
+      "0xfffffff008047d30",
+      "0xfffffff008047e60",
+      "0xfffffff008047e68",
+      "0xfffffff008047e74",
+      "0xfffffff008047e88",
+      "0xfffffff008047edc",
+      "0xfffffff008047ee4",
+      "0xfffffff00804e7e0",
+      "0xfffffff00804f034",
+      "0xfffffff00804f0b4",
+      "0xfffffff00804f0d4",
+      "0xfffffff00804f0ec",
+      "0xfffffff00804f140",
+      "0xfffffff00804f160",
+      "0xfffffff00804f178",
+      "0xfffffff00804f1d8",
+      "0xfffffff00804f220",
+      "0xfffffff00804f268",
+      "0xfffffff00804f27c",
+      "0xfffffff00804f2b8",
+      "0xfffffff00804f2e0",
+      "0xfffffff00804f2f8",
+      "0xfffffff00804f310",
+      "0xfffffff00804f32c",
+      "0xfffffff00804f378",
+      "0xfffffff00804f418",
+      "0xfffffff00804f460",
+      "0xfffffff00804f4a0",
+      "0xfffffff00804f4e0",
+      "0xfffffff00804f518",
+      "0xfffffff00804f5b8",
+      "0xfffffff00804f600",
+      "0xfffffff00804f640",
+      "0xfffffff00804f680",
+      "0xfffffff00804f6c8",
+      "0xfffffff00804f728",
+      "0xfffffff00804f770",
+      "0xfffffff00804f85c",
+      "0xfffffff00804f90c",
+      "0xfffffff00804f9b0",
+      "0xfffffff00804f9c8",
+      "0xfffffff00804f9e0",
+      "0xfffffff00804fa1c",
+      "0xfffffff00804fa34",
+      "0xfffffff00804fa5c",
+      "0xfffffff00804fa60",
+      "0xfffffff00804fa64",
+      "0xfffffff00804fa68",
+      "0xfffffff00804fae0",
+      "0xfffffff00804fb54",
+      "0xfffffff00804fb7c",
+      "0xfffffff00804fb9c",
+      "0xfffffff00804fbb8",
+      "0xfffffff00804fbec",
+      "0xfffffff00804fc14",
+      "0xfffffff00804fc48",
+      "0xfffffff00804fd64",
+      "0xfffffff00804fd80",
+      "0xfffffff00804fdb4",
+      "0xfffffff00804fdfc",
+      "0xfffffff00804fe2c",
+      "0xfffffff00804fe68",
+      "0xfffffff00804fea8",
+      "0xfffffff00804fee4",
+      "0xfffffff00804ff64",
+      "0xfffffff00804ff8c",
+      "0xfffffff00804ffd4",
+      "0xfffffff00805001c",
+      "0xfffffff008050058",
+      "0xfffffff008050098",
+      "0xfffffff0080500c4",
+      "0xfffffff0080500ec",
+      "0xfffffff00805010c",
+      "0xfffffff008050128",
+      "0xfffffff008050178",
+      "0xfffffff008050218",
+      "0xfffffff008050240",
+      "0xfffffff008050284",
+      "0xfffffff0080502bc",
+      "0xfffffff0080502dc",
+      "0xfffffff008050868",
+      "0xfffffff0080508c4",
+      "0xfffffff0080508d4",
+      "0xfffffff008050968",
+      "0xfffffff008050a6c",
+      "0xfffffff008050a8c",
+      "0xfffffff008050d84",
+      "0xfffffff008050dc8",
+      "0xfffffff008050de8",
+      "0xfffffff008050e58",
+      "0xfffffff008050e78",
+      "0xfffffff008050ee8",
+      "0xfffffff008050f08",
+      "0xfffffff008050f68",
+      "0xfffffff008050f88",
+      "0xfffffff008050ff4",
+      "0xfffffff008051004",
+      "0xfffffff00805101c",
+      "0xfffffff008051070",
+      "0xfffffff008051080",
+      "0xfffffff008051098",
+      "0xfffffff0080510f8",
+      "0xfffffff008051104",
+      "0xfffffff008051114",
+      "0xfffffff00805112c",
+      "0xfffffff008051180",
+      "0xfffffff008051190",
+      "0xfffffff0080511a8",
+      "0xfffffff008051210",
+      "0xfffffff008051220",
+      "0xfffffff008051238",
+      "0xfffffff00805128c",
+      "0xfffffff00805129c",
+      "0xfffffff0080512b4",
+      "0xfffffff008051988",
+      "0xfffffff0080519c4",
+      "0xfffffff0080519dc",
+      "0xfffffff0080519f0",
+      "0xfffffff008051a6c",
+      "0xfffffff008051a8c",
+      "0xfffffff008051bc8",
+      "0xfffffff008051c34",
+      "0xfffffff008051c54",
+      "0xfffffff008051cd0",
+      "0xfffffff008051e54",
+      "0xfffffff008051e5c",
+      "0xfffffff008051e68",
+      "0xfffffff008051e7c",
+      "0xfffffff008051e80",
+      "0xfffffff008051e84",
+      "0xfffffff008051e88",
+      "0xfffffff008051e8c",
+      "0xfffffff008051ea4",
+      "0xfffffff008051f1c",
+      "0xfffffff00805237c",
+      "0xfffffff0080523c0",
+      "0xfffffff0080523d4",
+      "0xfffffff008052450",
+      "0xfffffff00805285c",
+      "0xfffffff008052b98",
+      "0xfffffff008052bb8",
+      "0xfffffff0080539c0",
+      "0xfffffff00805cb98",
+      "0xfffffff008061574",
+      "0xfffffff00806164c",
+      "0xfffffff008061694",
+      "0xfffffff00806176c",
+      "0xfffffff00806177c",
+      "0xfffffff008061794",
+      "0xfffffff0080617a8",
+      "0xfffffff008061824",
+      "0xfffffff0080618f8",
+      "0xfffffff0080619ac",
+      "0xfffffff008061a44",
+      "0xfffffff008061adc",
+      "0xfffffff008061ae0",
+      "0xfffffff008061b24",
+      "0xfffffff008061b40",
+      "0xfffffff008061c0c",
+      "0xfffffff008061c3c",
+      "0xfffffff008061cb8",
+      "0xfffffff008061cd0",
+      "0xfffffff008061d5c",
+      "0xfffffff008061e30",
+      "0xfffffff008061f0c",
+      "0xfffffff008061f50",
+      "0xfffffff008061f70",
+      "0xfffffff008062040",
+      "0xfffffff008062064",
+      "0xfffffff008062070",
+      "0xfffffff00806207c",
+      "0xfffffff008062a44",
+      "0xfffffff0080637f0",
+      "0xfffffff00806380c",
+      "0xfffffff008063820",
+      "0xfffffff008063838",
+      "0xfffffff0080638d8",
+      "0xfffffff008063938",
+      "0xfffffff008063a24",
+      "0xfffffff00806a124",
+      "0xfffffff00806a130",
+      "0xfffffff00806a1c4",
+      "0xfffffff00806a29c",
+      "0xfffffff00806a344",
+      "0xfffffff00806a42c",
+      "0xfffffff00806a480",
+      "0xfffffff00806a6e8",
+      "0xfffffff00806a75c",
+      "0xfffffff00806a7d0",
+      "0xfffffff00806a910",
+      "0xfffffff00806a95c",
+      "0xfffffff00806a960",
+      "0xfffffff00806a9b4",
+      "0xfffffff00806a9c8",
+      "0xfffffff00806aa44",
+      "0xfffffff00806aa70",
+      "0xfffffff00806aa84",
+      "0xfffffff00806aa88",
+      "0xfffffff00806ac10",
+      "0xfffffff00806ac14",
+      "0xfffffff00806ac80",
+      "0xfffffff00806ae48",
+      "0xfffffff00806ae60",
+      "0xfffffff00806ae78",
+      "0xfffffff00806aeb8",
+      "0xfffffff00806aebc",
+      "0xfffffff00806af10",
+      "0xfffffff00806b034",
+      "0xfffffff00806b058",
+      "0xfffffff00806b100",
+      "0xfffffff00806b1a4",
+      "0xfffffff00806b1a8",
+      "0xfffffff00806b2ec",
+      "0xfffffff00806b2f0",
+      "0xfffffff00806b324",
+      "0xfffffff00806b3f4",
+      "0xfffffff00806b3f8",
+      "0xfffffff00806b478",
+      "0xfffffff00806b6a0",
+      "0xfffffff00806b6a4",
+      "0xfffffff00806b6f8",
+      "0xfffffff00806b814",
+      "0xfffffff00806b84c",
+      "0xfffffff00806b8fc",
+      "0xfffffff00806b938",
+      "0xfffffff00806b998",
+      "0xfffffff00806bb14",
+      "0xfffffff00806bb1c",
+      "0xfffffff00806bb78",
+      "0xfffffff00806bbd8",
+      "0xfffffff00806bc9c",
+      "0xfffffff00806bca4",
+      "0xfffffff00806bd2c",
+      "0xfffffff00806bd50",
+      "0xfffffff00806bdac",
+      "0xfffffff00806bdb4",
+      "0xfffffff00806bdbc",
+      "0xfffffff00806bde8",
+      "0xfffffff00806bdf0",
+      "0xfffffff00806beb8",
+      "0xfffffff00806bedc",
+      "0xfffffff00806bf28",
+      "0xfffffff00806bf34",
+      "0xfffffff00806bf40",
+      "0xfffffff00806bf50",
+      "0xfffffff00806bfc4",
+      "0xfffffff00806bfd4",
+      "0xfffffff00806c04c",
+      "0xfffffff00806c058",
+      "0xfffffff00806c064",
+      "0xfffffff00806c074",
+      "0xfffffff00806c174",
+      "0xfffffff00806c2ac",
+      "0xfffffff00806c2b0",
+      "0xfffffff00806c570",
+      "0xfffffff00806c900",
+      "0xfffffff00806ca4c",
+      "0xfffffff00806ccf0",
+      "0xfffffff00806cdb4",
+      "0xfffffff00806ce2c",
+      "0xfffffff00806ce30",
+      "0xfffffff00806d230",
+      "0xfffffff00806d234",
+      "0xfffffff00806d264",
+      "0xfffffff00806d2b0",
+      "0xfffffff00806d314",
+      "0xfffffff00806d318",
+      "0xfffffff00806f22c",
+      "0xfffffff00806f3ac",
+      "0xfffffff00806f3d0",
+      "0xfffffff00806f40c",
+      "0xfffffff00806f448",
+      "0xfffffff00806f7c4",
+      "0xfffffff00806f7d4",
+      "0xfffffff00806f7e4",
+      "0xfffffff00806f7f4",
+      "0xfffffff00806fa88",
+      "0xfffffff0080703d0",
+      "0xfffffff00807041c",
+      "0xfffffff008070d58",
+      "0xfffffff008070d6c",
+      "0xfffffff008070d84",
+      "0xfffffff008070de4",
+      "0xfffffff008070e54",
+      "0xfffffff008070eb8",
+      "0xfffffff008070f08",
+      "0xfffffff008070f18",
+      "0xfffffff008070f28",
+      "0xfffffff00807116c",
+      "0xfffffff008071288",
+      "0xfffffff0080712bc",
+      "0xfffffff0080712c4",
+      "0xfffffff00807617c",
+      "0xfffffff00807618c",
+      "0xfffffff008076200",
+      "0xfffffff00807628c",
+      "0xfffffff0080768e4",
+      "0xfffffff008076a40",
+      "0xfffffff008076a5c",
+      "0xfffffff008076a64",
+      "0xfffffff007cc0528",
+      "0xfffffff007cc055c",
+      "0xfffffff007cc0590",
+      "0xfffffff007cc05b8",
+      "0xfffffff007cc05bc",
+      "0xfffffff007cc0674",
+      "0xfffffff00804e290",
+      "0xfffffff00804e298",
+      "0xfffffff00804e370",
+      "0xfffffff00804e3e8",
+      "0xfffffff008034c04",
+      "0xfffffff008034c08",
+      "0xfffffff008034c58",
+      "0xfffffff008034c5c",
+      "0xfffffff008034c94",
+      "0xfffffff008034cb4",
+      "0xfffffff008034ef4",
+      "0xfffffff008034f18",
+      "0xfffffff008034f44",
+      "0xfffffff008034f74",
+      "0xfffffff008034fa0",
+      "0xfffffff008035014",
+      "0xfffffff00803505c",
+      "0xfffffff0080350c8",
+      "0xfffffff008035120",
+      "0xfffffff00803512c",
+      "0xfffffff008035154",
+      "0xfffffff00803515c",
+      "0xfffffff008035180",
+      "0xfffffff008035188",
+      "0xfffffff008035230",
+      "0xfffffff008035284",
+      "0xfffffff0080352c4",
+      "0xfffffff0080352cc",
+      "0xfffffff008035354",
+      "0xfffffff008035358",
+      "0xfffffff008035380",
+      "0xfffffff008035390",
+      "0xfffffff0080353bc",
+      "0xfffffff008035410",
+      "0xfffffff008035440",
+      "0xfffffff0080354d4",
+      "0xfffffff0080354d8",
+      "0xfffffff008035544",
+      "0xfffffff008035568",
+      "0xfffffff00803563c",
+      "0xfffffff008035740",
+      "0xfffffff0080357a0",
+      "0xfffffff008035800",
+      "0xfffffff0080358dc",
+      "0xfffffff008035934",
+      "0xfffffff008035974",
+      "0xfffffff007ff2b04",
+      "0xfffffff007ff2b10",
+      "0xfffffff007ff2b28",
+      "0xfffffff007ff2b2c",
+      "0xfffffff007ff2be4",
+      "0xfffffff007ff2c68",
+      "0xfffffff007ff2c88",
+      "0xfffffff007ff2c90",
+      "0xfffffff00802ac14",
+      "0xfffffff00802d788",
+      "0xfffffff00802d78c",
+      "0xfffffff00802d7e4",
+      "0xfffffff00802d7fc",
+      "0xfffffff00802d87c",
+      "0xfffffff00802d8d8",
+      "0xfffffff00802d900",
+      "0xfffffff0080621d0",
+      "0xfffffff0080621fc",
+      "0xfffffff008062200",
+      "0xfffffff008062240",
+      "0xfffffff008062544",
+      "0xfffffff008062570",
+      "0xfffffff008062574",
+      "0xfffffff0080625bc",
+      "0xfffffff0080625c8",
+      "0xfffffff0080625cc",
+      "0xfffffff008062604",
+      "0xfffffff00806260c",
+      "0xfffffff008062624",
+      "0xfffffff008062644",
+      "0xfffffff008062648",
+      "0xfffffff008062650",
+      "0xfffffff0080626c4",
+      "0xfffffff0080626d4",
+      "0xfffffff0080626d8",
+      "0xfffffff008062704",
+      "0xfffffff008062728",
+      "0xfffffff0080628cc",
+      "0xfffffff0080628d8",
+      "0xfffffff00806acf0",
+      "0xfffffff00806acf8",
+      "0xfffffff00806acfc",
+      "0xfffffff00806addc",
+      "0xfffffff00806adf4",
+      "0xfffffff008036ff0",
+      "0xfffffff008037028",
+      "0xfffffff008037188",
+      "0xfffffff0080371f4",
+      "0xfffffff0080372bc",
+      "0xfffffff008037320",
+      "0xfffffff008037374",
+      "0xfffffff00803eb00",
+      "0xfffffff00803eb84",
+      "0xfffffff00803ebbc",
+      "0xfffffff00803ec5c",
+      "0xfffffff008043428",
+      "0xfffffff008043440",
+      "0xfffffff00804354c",
+      "0xfffffff008043560",
+      "0xfffffff0080435d4",
+      "0xfffffff008043630",
+      "0xfffffff008043648",
+      "0xfffffff008043c04",
+      "0xfffffff008043c88",
+      "0xfffffff008043d0c",
+      "0xfffffff008043e20",
+      "0xfffffff008043e78",
+      "0xfffffff008043e80",
+      "0xfffffff008043ea0",
+      "0xfffffff008043edc",
+      "0xfffffff008043f20",
+      "0xfffffff008043f6c",
+      "0xfffffff00805d0d4",
+      "0xfffffff008044518",
+      "0xfffffff008076c50",
+      "0xfffffff008076df4",
+      "0xfffffff008076f2c",
+      "0xfffffff008076fd0",
+      "0xfffffff008077138",
+      "0xfffffff0080771bc",
+      "0xfffffff0080773c8",
+      "0xfffffff0080773cc",
+      "0xfffffff008077424",
+      "0xfffffff0080774bc",
+      "0xfffffff008077570",
+      "0xfffffff008077574",
+      "0xfffffff008077584",
+      "0xfffffff0080775ec",
+      "0xfffffff008077604",
+      "0xfffffff00807767c",
+      "0xfffffff008077684",
+      "0xfffffff0080776bc",
+      "0xfffffff008077730",
+      "0xfffffff00807778c",
+      "0xfffffff0080777a0",
+      "0xfffffff008077810",
+      "0xfffffff008077864",
+      "0xfffffff00807788c",
+      "0xfffffff008077af0",
+      "0xfffffff008077b40",
+      "0xfffffff00807823c",
+      "0xfffffff00802bb98",
+      "0xfffffff00802bbd4",
+      "0xfffffff00802bbe4",
+      "0xfffffff00802bbf0",
+      "0xfffffff00802bc74",
+      "0xfffffff00802bd78",
+      "0xfffffff007fe5478",
+      "0xfffffff008029a90",
+      "0xfffffff00803ca20",
+      "0xfffffff00803a75c",
+      "0xfffffff00803cbe8",
+      "0xfffffff00803cf90",
+      "0xfffffff008032264",
+      "0xfffffff008032268",
+      "0xfffffff0080322f0",
+      "0xfffffff0080322f4",
+      "0xfffffff00803234c",
+      "0xfffffff0080137cc",
+      "0xfffffff008013a50",
+      "0xfffffff008013a54",
+      "0xfffffff008013a88",
+      "0xfffffff008013a9c",
+      "0xfffffff008013b64",
+      "0xfffffff008013b78",
+      "0xfffffff008013c14",
+      "0xfffffff008013c28",
+      "0xfffffff008013d0c",
+      "0xfffffff008013d20",
+      "0xfffffff008013de0",
+      "0xfffffff008013df4",
+      "0xfffffff00803b380",
+      "0xfffffff00803b408",
+      "0xfffffff00803b498",
+      "0xfffffff00803b4d8",
+      "0xfffffff00803b5dc",
+      "0xfffffff00803b658",
+      "0xfffffff00803b7a4",
+      "0xfffffff00803b7bc",
+      "0xfffffff00803b8b8",
+      "0xfffffff00803b8d0",
+      "0xfffffff00803b9c4",
+      "0xfffffff00803b9dc",
+      "0xfffffff00803bb3c",
+      "0xfffffff00803bb54",
+      "0xfffffff00803bca8",
+      "0xfffffff00803be84",
+      "0xfffffff00803c0d4",
+      "0xfffffff00803c0f4",
+      "0xfffffff00803c1a4",
+      "0xfffffff00803c208",
+      "0xfffffff00803c24c",
+      "0xfffffff00803c30c",
+      "0xfffffff00803c324",
+      "0xfffffff00803c440",
+      "0xfffffff00803c450",
+      "0xfffffff00803c4b8",
+      "0xfffffff00803c4fc",
+      "0xfffffff007fe826c",
+      "0xfffffff007fe82ec",
+      "0xfffffff007fe8300",
+      "0xfffffff007fe8314",
+      "0xfffffff007fe8338",
+      "0xfffffff007fe835c",
+      "0xfffffff00803162c",
+      "0xfffffff008031630",
+      "0xfffffff008031658",
+      "0xfffffff00803165c",
+      "0xfffffff008031684",
+      "0xfffffff0080316c0",
+      "0xfffffff008031718",
+      "0xfffffff008031774",
+      "0xfffffff0080317e8",
+      "0xfffffff00803181c",
+      "0xfffffff008031834",
+      "0xfffffff008031888",
+      "0xfffffff0080318bc",
+      "0xfffffff0080318f8",
+      "0xfffffff008031934",
+      "0xfffffff00803198c",
+      "0xfffffff0080319c8",
+      "0xfffffff00803a4b8",
+      "0xfffffff00803a4e0",
+      "0xfffffff00803a500",
+      "0xfffffff00803a520",
+      "0xfffffff00803a538",
+      "0xfffffff00803a540",
+      "0xfffffff00803cd70",
+      "0xfffffff00803ce24",
+      "0xfffffff00803ce4c",
+      "0xfffffff00803ce8c",
+      "0xfffffff008045710",
+      "0xfffffff0080457a4",
+      "0xfffffff0080457f8",
+      "0xfffffff00803a3b0",
+      "0xfffffff00803a3c4",
+      "0xfffffff00803a3dc",
+      "0xfffffff00803a3e0",
+      "0xfffffff00803a3f8",
+      "0xfffffff00803a414",
+      "0xfffffff00803a440",
+      "0xfffffff00803a454",
+      "0xfffffff00803a46c",
+      "0xfffffff00803a470",
+      "0xfffffff00803a488",
+      "0xfffffff00803a4a4",
+      "0xfffffff008045848",
+      "0xfffffff00805cc54",
+      "0xfffffff00805cc64",
+      "0xfffffff00805cc78",
+      "0xfffffff00805cce0",
+      "0xfffffff00805ccf8",
+      "0xfffffff00805cd38",
+      "0xfffffff00805cd60",
+      "0xfffffff00805cdb8",
+      "0xfffffff00805cdcc",
+      "0xfffffff008054618",
+      "0xfffffff0080546ec",
+      "0xfffffff00805471c",
+      "0xfffffff008054720",
+      "0xfffffff00805476c",
+      "0xfffffff008054770",
+      "0xfffffff008054794",
+      "0xfffffff0080547a0",
+      "0xfffffff0080547c4",
+      "0xfffffff0080547dc",
+      "0xfffffff0080547f4",
+      "0xfffffff008054820",
+      "0xfffffff0080548ac",
+      "0xfffffff0080548d8",
+      "0xfffffff00805498c",
+      "0xfffffff0080549f8",
+      "0xfffffff008054a28",
+      "0xfffffff008054a58",
+      "0xfffffff008054a8c",
+      "0xfffffff008054ab0",
+      "0xfffffff008054af8",
+      "0xfffffff008054b28",
+      "0xfffffff008054bd8",
+      "0xfffffff008054d0c",
+      "0xfffffff008054da0",
+      "0xfffffff008054f58",
+      "0xfffffff008054fd8",
+      "0xfffffff0080550fc",
+      "0xfffffff00805522c",
+      "0xfffffff0080552e4",
+      "0xfffffff008055310",
+      "0xfffffff008055468",
+      "0xfffffff0080554dc",
+      "0xfffffff0080554fc",
+      "0xfffffff008055518",
+      "0xfffffff00805557c",
+      "0xfffffff0080555ac",
+      "0xfffffff0080555cc",
+      "0xfffffff008055610",
+      "0xfffffff00805567c",
+      "0xfffffff0080556c8",
+      "0xfffffff008055770",
+      "0xfffffff0080557e4",
+      "0xfffffff008055804",
+      "0xfffffff008055820",
+      "0xfffffff008055884",
+      "0xfffffff0080558b4",
+      "0xfffffff008055910",
+      "0xfffffff008055958",
+      "0xfffffff0080559a0",
+      "0xfffffff008055a34",
+      "0xfffffff008055a50",
+      "0xfffffff008055a80",
+      "0xfffffff008055ab0",
+      "0xfffffff008055ad4",
+      "0xfffffff008055b10",
+      "0xfffffff008055b4c",
+      "0xfffffff008055bc0",
+      "0xfffffff008055bf4",
+      "0xfffffff008055c88",
+      "0xfffffff008055d00",
+      "0xfffffff008055d3c",
+      "0xfffffff008055d90",
+      "0xfffffff008055dac",
+      "0xfffffff008055dd0",
+      "0xfffffff008055e68",
+      "0xfffffff008055ef8",
+      "0xfffffff008055f40",
+      "0xfffffff008055fe8",
+      "0xfffffff00805604c",
+      "0xfffffff0080560c8",
+      "0xfffffff008056104",
+      "0xfffffff008056170",
+      "0xfffffff008056188",
+      "0xfffffff0080561c4",
+      "0xfffffff008056268",
+      "0xfffffff008056308",
+      "0xfffffff0080563b8",
+      "0xfffffff008056444",
+      "0xfffffff00805647c",
+      "0xfffffff00805650c",
+      "0xfffffff00805651c",
+      "0xfffffff00805661c",
+      "0xfffffff008056628",
+      "0xfffffff008056668",
+      "0xfffffff008056674",
+      "0xfffffff0080566b4",
+      "0xfffffff0080566c0",
+      "0xfffffff008056700",
+      "0xfffffff00805670c",
+      "0xfffffff00805674c",
+      "0xfffffff008056758",
+      "0xfffffff00805679c",
+      "0xfffffff0080567a8",
+      "0xfffffff008056810",
+      "0xfffffff00805681c",
+      "0xfffffff00805685c",
+      "0xfffffff008056868",
+      "0xfffffff0080568b0",
+      "0xfffffff0080568bc",
+      "0xfffffff008056900",
+      "0xfffffff00805690c",
+      "0xfffffff00805694c",
+      "0xfffffff008056958",
+      "0xfffffff008056998",
+      "0xfffffff0080569a4",
+      "0xfffffff0080569e8",
+      "0xfffffff0080569f4",
+      "0xfffffff008056a34",
+      "0xfffffff008056a40",
+      "0xfffffff008056a80",
+      "0xfffffff008056a8c",
+      "0xfffffff008056acc",
+      "0xfffffff008056ad8",
+      "0xfffffff008056b1c",
+      "0xfffffff008056b28",
+      "0xfffffff008056b6c",
+      "0xfffffff008056b78",
+      "0xfffffff008056bb8",
+      "0xfffffff008056bc4",
+      "0xfffffff008056c04",
+      "0xfffffff008056c10",
+      "0xfffffff008056c50",
+      "0xfffffff008056c5c",
+      "0xfffffff008056c9c",
+      "0xfffffff008056ca8",
+      "0xfffffff008056ce8",
+      "0xfffffff008056cf4",
+      "0xfffffff008056d34",
+      "0xfffffff008056d40",
+      "0xfffffff008056d80",
+      "0xfffffff008056d8c",
+      "0xfffffff008056dcc",
+      "0xfffffff008056dd8",
+      "0xfffffff008056e18",
+      "0xfffffff008056e24",
+      "0xfffffff008056e64",
+      "0xfffffff008056e70",
+      "0xfffffff008056eb0",
+      "0xfffffff008056ebc",
+      "0xfffffff008056efc",
+      "0xfffffff008056f08",
+      "0xfffffff008056f48",
+      "0xfffffff008056f54",
+      "0xfffffff0080570b0",
+      "0xfffffff0080572b4",
+      "0xfffffff008057324",
+      "0xfffffff00805733c",
+      "0xfffffff008057344",
+      "0xfffffff008057390",
+      "0xfffffff0080573a4",
+      "0xfffffff0080573b8",
+      "0xfffffff0080573cc",
+      "0xfffffff0080573e0",
+      "0xfffffff0080573f8",
+      "0xfffffff008057434",
+      "0xfffffff008057460",
+      "0xfffffff00805746c",
+      "0xfffffff008057478",
+      "0xfffffff0080574cc",
+      "0xfffffff008057528",
+      "0xfffffff008057544",
+      "0xfffffff008057558",
+      "0xfffffff008057580",
+      "0xfffffff0080575ac",
+      "0xfffffff0080575d8",
+      "0xfffffff0080575e8",
+      "0xfffffff008057618",
+      "0xfffffff00805762c",
+      "0xfffffff008057640",
+      "0xfffffff008057654",
+      "0xfffffff008057668",
+      "0xfffffff00805767c",
+      "0xfffffff0080576a4",
+      "0xfffffff008057740",
+      "0xfffffff008057754",
+      "0xfffffff008057778",
+      "0xfffffff00805778c",
+      "0xfffffff008057798",
+      "0xfffffff0080577ac",
+      "0xfffffff0080577f0",
+      "0xfffffff008057804",
+      "0xfffffff008057810",
+      "0xfffffff008057824",
+      "0xfffffff008057868",
+      "0xfffffff00805787c",
+      "0xfffffff0080578d8",
+      "0xfffffff0080578ec",
+      "0xfffffff0080578f4",
+      "0xfffffff008057914",
+      "0xfffffff00805795c",
+      "0xfffffff008057970",
+      "0xfffffff008057994",
+      "0xfffffff0080579a8",
+      "0xfffffff0080579fc",
+      "0xfffffff008057a1c",
+      "0xfffffff008057a44",
+      "0xfffffff008057ac0",
+      "0xfffffff008057b14",
+      "0xfffffff008057b38",
+      "0xfffffff008057b58",
+      "0xfffffff008057b90",
+      "0xfffffff008057bb0",
+      "0xfffffff008057c38",
+      "0xfffffff008057c50",
+      "0xfffffff008057c68",
+      "0xfffffff008057c80",
+      "0xfffffff008057cbc",
+      "0xfffffff008057d20",
+      "0xfffffff008057d24",
+      "0xfffffff008057d54",
+      "0xfffffff008057d74",
+      "0xfffffff008057d94",
+      "0xfffffff008057dbc",
+      "0xfffffff008057dd0",
+      "0xfffffff008057dfc",
+      "0xfffffff008057e1c",
+      "0xfffffff008057e3c",
+      "0xfffffff008057ec0",
+      "0xfffffff008057edc",
+      "0xfffffff008057f30",
+      "0xfffffff008057f50",
+      "0xfffffff008057fa4",
+      "0xfffffff008058010",
+      "0xfffffff00805802c",
+      "0xfffffff008058050",
+      "0xfffffff00805806c",
+      "0xfffffff0080580d0",
+      "0xfffffff0080580ec",
+      "0xfffffff008058110",
+      "0xfffffff00805812c",
+      "0xfffffff0080581dc",
+      "0xfffffff008058260",
+      "0xfffffff008058278",
+      "0xfffffff0080582b8",
+      "0xfffffff008058344",
+      "0xfffffff008058354",
+      "0xfffffff00805839c",
+      "0xfffffff0080583b0",
+      "0xfffffff0080583f8",
+      "0xfffffff0080584bc",
+      "0xfffffff0080584f8",
+      "0xfffffff0080585ac",
+      "0xfffffff0080586c8",
+      "0xfffffff00805874c",
+      "0xfffffff008058768",
+      "0xfffffff008058798",
+      "0xfffffff0080587bc",
+      "0xfffffff008058880",
+      "0xfffffff0080588ec",
+      "0xfffffff008058908",
+      "0xfffffff00805892c",
+      "0xfffffff008058948",
+      "0xfffffff0080589ac",
+      "0xfffffff0080589c4",
+      "0xfffffff0080589ec",
+      "0xfffffff008058a7c",
+      "0xfffffff008058ad4",
+      "0xfffffff008058c14",
+      "0xfffffff008058c90",
+      "0xfffffff008058c94",
+      "0xfffffff008058ca8",
+      "0xfffffff008058cac",
+      "0xfffffff008058d70",
+      "0xfffffff008058db8",
+      "0xfffffff008058e24",
+      "0xfffffff008058e74",
+      "0xfffffff008058f10",
+      "0xfffffff008058f54",
+      "0xfffffff008058ff4",
+      "0xfffffff0080590b0",
+      "0xfffffff00805915c",
+      "0xfffffff008059344",
+      "0xfffffff008059364",
+      "0xfffffff008059394",
+      "0xfffffff0080593d8",
+      "0xfffffff00805943c",
+      "0xfffffff008059448",
+      "0xfffffff0080594ec",
+      "0xfffffff008059538",
+      "0xfffffff00805954c",
+      "0xfffffff008059640",
+      "0xfffffff008059678",
+      "0xfffffff0080596d0",
+      "0xfffffff008059704",
+      "0xfffffff00805972c",
+      "0xfffffff0080597c0",
+      "0xfffffff00805988c",
+      "0xfffffff0080598d8",
+      "0xfffffff0080598ec",
+      "0xfffffff008059944",
+      "0xfffffff00805995c",
+      "0xfffffff00805999c",
+      "0xfffffff008059a4c",
+      "0xfffffff008059ad0",
+      "0xfffffff008059b18",
+      "0xfffffff008059bc8",
+      "0xfffffff008059c34",
+      "0xfffffff008059c4c",
+      "0xfffffff008059c78",
+      "0xfffffff008059d10",
+      "0xfffffff008059dac",
+      "0xfffffff008059e94",
+      "0xfffffff008059f8c",
+      "0xfffffff00805a06c",
+      "0xfffffff00805a0f8",
+      "0xfffffff00805a0fc",
+      "0xfffffff00805a118",
+      "0xfffffff00805a16c",
+      "0xfffffff00805a214",
+      "0xfffffff00805a288",
+      "0xfffffff00805a2a8",
+      "0xfffffff00805a2c8",
+      "0xfffffff00805a2cc",
+      "0xfffffff00805a2f4",
+      "0xfffffff00805a330",
+      "0xfffffff00805a360",
+      "0xfffffff00805a374",
+      "0xfffffff00805a380",
+      "0xfffffff00805a3c4",
+      "0xfffffff00805a408",
+      "0xfffffff00805a40c",
+      "0xfffffff00805a424",
+      "0xfffffff00805a474",
+      "0xfffffff00805a4b8",
+      "0xfffffff00805a4bc",
+      "0xfffffff00805a4f0",
+      "0xfffffff00805a508",
+      "0xfffffff00805a554",
+      "0xfffffff00805a5fc",
+      "0xfffffff00805a670",
+      "0xfffffff00805a690",
+      "0xfffffff00805a6b0",
+      "0xfffffff00805a6b4",
+      "0xfffffff00805a6dc",
+      "0xfffffff00805a718",
+      "0xfffffff00805a748",
+      "0xfffffff00805a75c",
+      "0xfffffff00805a768",
+      "0xfffffff00805a7ac",
+      "0xfffffff00805a7f0",
+      "0xfffffff00805a7f4",
+      "0xfffffff00805a80c",
+      "0xfffffff00805a85c",
+      "0xfffffff00805a8a0",
+      "0xfffffff00805a8a4",
+      "0xfffffff00805a8d8",
+      "0xfffffff00805a8f0",
+      "0xfffffff00805a93c",
+      "0xfffffff00805a9c0",
+      "0xfffffff00805a9dc",
+      "0xfffffff00805aa00",
+      "0xfffffff00805aa1c",
+      "0xfffffff00805ab20",
+      "0xfffffff00805ac18",
+      "0xfffffff00805ac8c",
+      "0xfffffff00805ac9c",
+      "0xfffffff00805adf8",
+      "0xfffffff00805ae40",
+      "0xfffffff00805ae80",
+      "0xfffffff00805b060",
+      "0xfffffff00805b15c",
+      "0xfffffff00805b250",
+      "0xfffffff00805b264",
+      "0xfffffff00805b2f4",
+      "0xfffffff00805b39c",
+      "0xfffffff00805b484",
+      "0xfffffff00805b4e4",
+      "0xfffffff00805b528",
+      "0xfffffff00805b56c",
+      "0xfffffff00805b5b8",
+      "0xfffffff00805b624",
+      "0xfffffff00805b644",
+      "0xfffffff00805b674",
+      "0xfffffff00805b6b4",
+      "0xfffffff00805b6d4",
+      "0xfffffff00805b70c",
+      "0xfffffff00805b74c",
+      "0xfffffff00805b76c",
+      "0xfffffff00805b7a4",
+      "0xfffffff00805b7e4",
+      "0xfffffff00805b804",
+      "0xfffffff00805b83c",
+      "0xfffffff00805b8a4",
+      "0xfffffff00805b8f8",
+      "0xfffffff00805b93c",
+      "0xfffffff00805b980",
+      "0xfffffff00805b9cc",
+      "0xfffffff00805ba38",
+      "0xfffffff00805ba58",
+      "0xfffffff00805ba88",
+      "0xfffffff00805bac8",
+      "0xfffffff00805bae8",
+      "0xfffffff00805bb20",
+      "0xfffffff00805bba4",
+      "0xfffffff00805bc28",
+      "0xfffffff00805bc88",
+      "0xfffffff00805bcb8",
+      "0xfffffff00805bd7c",
+      "0xfffffff00805bdb0",
+      "0xfffffff00805be3c",
+      "0xfffffff00805bee8",
+      "0xfffffff00805bf80",
+      "0xfffffff00805bfa4",
+      "0xfffffff00805c020",
+      "0xfffffff00805c0c0",
+      "0xfffffff00805c0f8",
+      "0xfffffff00805c158",
+      "0xfffffff00805c168",
+      "0xfffffff00805c1ac",
+      "0xfffffff00805c200",
+      "0xfffffff00805c46c",
+      "0xfffffff00805c4e0",
+      "0xfffffff00805c4f8",
+      "0xfffffff00805c558",
+      "0xfffffff00805c5d8",
+      "0xfffffff00805c5e4",
+      "0xfffffff00805c5f0",
+      "0xfffffff00805c8e8",
+      "0xfffffff00805c954",
+      "0xfffffff007fe8728",
+      "0xfffffff007fe8780",
+      "0xfffffff007fe87d4",
+      "0xfffffff007fe8858",
+      "0xfffffff007fe886c",
+      "0xfffffff007fe8874",
+      "0xfffffff007fe8884",
+      "0xfffffff007fe8a04",
+      "0xfffffff007ff3958",
+      "0xfffffff00802af14",
+      "0xfffffff00802afac",
+      "0xfffffff00802afdc",
+      "0xfffffff00802afe0",
+      "0xfffffff00802b01c",
+      "0xfffffff00802b108",
+      "0xfffffff00802b168",
+      "0xfffffff00802b17c",
+      "0xfffffff00802b1cc",
+      "0xfffffff00802b690",
+      "0xfffffff00802b718",
+      "0xfffffff00802b720",
+      "0xfffffff00802b7c4",
+      "0xfffffff00802b7e8",
+      "0xfffffff00802b814",
+      "0xfffffff00802b820",
+      "0xfffffff00802b834",
+      "0xfffffff00802b8a4",
+      "0xfffffff00802b8dc",
+      "0xfffffff00802b8e4",
+      "0xfffffff00802b8fc",
+      "0xfffffff00802b96c",
+      "0xfffffff00802c230",
+      "0xfffffff00802c3e4",
+      "0xfffffff00802f314",
+      "0xfffffff00802f33c",
+      "0xfffffff00802f570",
+      "0xfffffff00802f9fc",
+      "0xfffffff008050b80",
+      "0xfffffff008050c4c",
+      "0xfffffff008050cdc",
+      "0xfffffff00805cac8",
+      "0xfffffff00806d3cc",
+      "0xfffffff00806d420",
+      "0xfffffff00806d474",
+      "0xfffffff00806d784",
+      "0xfffffff00806d7dc",
+      "0xfffffff00806d8b0",
+      "0xfffffff00806d8f0",
+      "0xfffffff00806d93c",
+      "0xfffffff00806d9a0",
+      "0xfffffff00806d9a4",
+      "0xfffffff00806d9c4",
+      "0xfffffff00806d9c8",
+      "0xfffffff00806d9f4",
+      "0xfffffff00806da48",
+      "0xfffffff00806da4c",
+      "0xfffffff00806da68",
+      "0xfffffff00806da6c",
+      "0xfffffff00806da88",
+      "0xfffffff00806da8c",
+      "0xfffffff00806daa8",
+      "0xfffffff00806daac",
+      "0xfffffff00806dac8",
+      "0xfffffff00806dacc",
+      "0xfffffff00806daf8",
+      "0xfffffff00806db40",
+      "0xfffffff00806dd60",
+      "0xfffffff00806dd78",
+      "0xfffffff00806de88",
+      "0xfffffff00806de98",
+      "0xfffffff00806df90",
+      "0xfffffff00806e020",
+      "0xfffffff00806e060",
+      "0xfffffff00806e070",
+      "0xfffffff00806e0d8",
+      "0xfffffff00806e0e0",
+      "0xfffffff00806e1b0",
+      "0xfffffff00806e22c",
+      "0xfffffff00806fee4",
+      "0xfffffff00806ffd4",
+      "0xfffffff008070014",
+      "0xfffffff008078314",
+      "0xfffffff007fe8ce8",
+      "0xfffffff007fe8da0",
+      "0xfffffff007fe8e04",
+      "0xfffffff007fe8ebc",
+      "0xfffffff007fe8f20",
+      "0xfffffff007fe8fd8",
+      "0xfffffff007fe903c",
+      "0xfffffff007fe9088",
+      "0xfffffff007fe9148",
+      "0xfffffff007fe9170",
+      "0xfffffff00806d534",
+      "0xfffffff00806d604",
+      "0xfffffff00806d658",
+      "0xfffffff00806d6a8",
+      "0xfffffff00806d6d0",
+      "0xfffffff00806d708",
+      "0xfffffff00806dbb8",
+      "0xfffffff007cc02d8",
+      "0xfffffff007cc030c",
+      "0xfffffff007cc0340",
+      "0xfffffff007cc0368",
+      "0xfffffff007cc036c",
+      "0xfffffff007cc0384",
+      "0xfffffff007cc0428",
+      "0xfffffff007fe9228",
+      "0xfffffff007fe928c",
+      "0xfffffff007fe9344",
+      "0xfffffff007fe93a8",
+      "0xfffffff007fe9460",
+      "0xfffffff007fe94c4"
+    ],
+    "source_callback_loads": 29,
+    "source_callback_calls": 27,
+    "qualified_native_calls": 6,
+    "qualified_native_pointer_cells": 6,
+    "relocated_direct_members": 0,
+    "native_virtual_loads": 982,
+    "fixed_field_offsets": 992,
+    "indexed_private_origins": 72,
+    "unchanged_interior_indices": 3,
+    "migrated_private_pointer_arithmetic": 52,
+    "switch_tables": 15,
+    "switch_entries": 191,
+    "userclient_table_export_resolved": true,
+    "scope": "Compilation, link bytes and source/CFG provenance only. No driver instructions or functional test matrix executed",
+    "hardware_verified": false,
+    "static_source_callback_loads": 1,
+    "static_source_callback_calls": 1,
+    "live_native_callback_loads": 1,
+    "live_native_callback_calls": 1
+  },
+  "joint_partial_link": {
+    "objects": 54,
+    "remaining_dependencies": 17,
+    "classification": {
+      "source_code": 1,
+      "source_data": 2,
+      "unreviewed_native": 12,
+      "family_adapter": 2
+    }
+  },
+  "standard_build": {
+    "report": "build/apple/s5l8960x/wifi-kexts/source-build.json",
+    "status": "source-link-incomplete",
+    "format": "iPhoneOS flat Kext / arm64 MH_KEXT_BUNDLE"
+  },
+  "hardware_verified": false
+}

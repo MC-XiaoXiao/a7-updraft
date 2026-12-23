@@ -1,0 +1,130 @@
+{
+  "virtual_loads": {},
+  "direct_member_targets": {},
+  "source_layout": "Retain original Legacy support layouts; translate only the proved Core and concrete VIF private origins",
+  "qualified_native_targets": {
+    "0xfffffff007fc4194": {
+      "symbol": "_n51_wifi_virtual_parent_free",
+      "native_entry": "0xfffffff0064815d4",
+      "native_slot": 14,
+      "reference_slot": 13,
+      "owner": "IO80211P2PInterface",
+      "evidence": "Actual P2P free bodies test native-owned role184->192 equal4, invoke the role cleanup and tail-call VirtualInterface::free; caller passes only this and never consumes the return. Native parent owns both private layouts"
+    }
+  },
+  "qualified_native_calls": {
+    "0xfffffff00805d04c": {
+      "target": "0xfffffff007fc4194"
+    },
+    "0xfffffff00805d2d0": {
+      "target": "0xfffffff007fc4194"
+    }
+  },
+  "virtual_interface_parent": {
+    "170": {
+      "reference_entry": "0xfffffff007fc94d8",
+      "native_entry": "0xfffffff0064953e8",
+      "native_slot": 171,
+      "contract": "setLinkState(this, int state, int reason) returns1. Both emit48-byte ifnet link events12/13, update state244->252 and log using name208->216; native implementation maintains native-owned interface/capture state. Additional native role5 link-down cleanup retained",
+      "native_side_effect": "Native role5 teardown additionally clears the native parent context when ID232 is not-1; this remains inside the native parent implementation"
+    }
+  },
+  "workloop_getter": {
+    "reference_entry": "0xfffffff007fcc338",
+    "native_entry": "0xfffffff0064940a0",
+    "symbol": "_n51_wifi_virtual_parent_get_workloop",
+    "contract": "Both load the native-owned controller192->200 and, if nonnull, tail-call controller getWorkLoop110->111; otherwise return the original null. Same six instructions after the two independently proved load-offset translations",
+    "reference_bytes": "006040f9800000b4080040f901b941f920001fd6c0035fd6",
+    "native_bytes": "006440f9800000b4080040f901bd41f920001fd6c0035fd6"
+  },
+  "reviewed_direct_targets": {
+    "0xfffffff007fcc338": {
+      "symbol": "_n51_wifi_virtual_parent_get_workloop",
+      "address": "0xfffffff0064940a0",
+      "evidence": "Both load the native-owned controller192->200 and, if nonnull, tail-call controller getWorkLoop110->111; otherwise return the original null. Same six instructions after the two independently proved load-offset translations"
+    },
+    "0xfffffff007fcc8d0": {
+      "symbol": "_n51_wifi_native_vif_stop_queues",
+      "address": "0xfffffff006495800",
+      "evidence": "VIFQueueLifecycleABI.json: actual Source APSTA receiver over native P2P prefix, native-owned IOGatedOutputQueue factory/vtable, full old/native helper and queue-method bodies; both flag paths preserve all operations and final-call result"
+    },
+    "0xfffffff007fcb4f4": {
+      "symbol": "_n51_wifi_native_vif_handle_address",
+      "address": "0xfffffff006494008",
+      "evidence": "NativeInterfaceHelpersABI.json: complete old/native function bodies, actual Source receiver/callers, native parent ownership and exact observed scalar/node fields; no Source private object layout substituted"
+    },
+    "0xfffffff007fcc350": {
+      "symbol": "_n51_wifi_native_vif_scan_state13",
+      "address": "0xfffffff0064940b8",
+      "evidence": "FamilyPacketPathABI.json: virtual_scan_state"
+    }
+  },
+  "native_classes": {
+    "IOWorkLoop": {
+      "reference_instance_bytes": 72,
+      "instance_bytes": 72,
+      "virtual_slots": [
+        34,
+        35
+      ],
+      "field_contract": "Only vptr0 is read"
+    },
+    "IOTimerEventSource": {
+      "reference_instance_bytes": 96,
+      "instance_bytes": 96,
+      "virtual_slots": [
+        42,
+        43
+      ],
+      "field_contract": "Only vptr0 is read"
+    },
+    "CCLogStream": {
+      "reference_instance_bytes": 2944,
+      "instance_bytes": 3072,
+      "virtual_slots": [
+        182,
+        183
+      ],
+      "field_contract": "Both actual old and native log flag setters load policy312; policy level8 and masks16/24/32 retain their offsets. No assumption about other private fields"
+    }
+  },
+  "native_virtuals": {
+    "IOWorkLoop": {
+      "17": {
+        "native_slot": 18,
+        "symbol": "__ZNK10IOWorkLoop8onThreadEv"
+      },
+      "19": {
+        "native_slot": 20,
+        "symbol": "__ZN10IOWorkLoop14addEventSourceEP13IOEventSource"
+      }
+    },
+    "IOTimerEventSource": {
+      "29": {
+        "native_slot": 30,
+        "symbol": "__ZN18IOTimerEventSource12setTimeoutMSEj"
+      },
+      "38": {
+        "native_slot": 39,
+        "symbol": "__ZN18IOTimerEventSource13cancelTimeoutEv"
+      }
+    },
+    "CCLogStream": {
+      "174": {
+        "native_slot": 175,
+        "reference_entry": "0xfffffff007f68c5c",
+        "native_entry": "0xfffffff005f558d4",
+        "contract": "setLogFlag(this, UInt64 mask): OR into policy312+16, refresh combined policy+32, CoreCaptureFlag OSNumber64 and optional callback336(context320,mask). Caller does not consume x0",
+        "native_difference": "Native returns void and releases OSNumber after failed setProperty; retained native ownership behavior"
+      },
+      "180": {
+        "native_slot": 181,
+        "reference_entry": "0xfffffff007f68fc0",
+        "native_entry": "0xfffffff005f55ca8",
+        "contract": "setConsoleLogFlag(this, UInt64 mask): OR into policy312+24, refresh combined policy+32, ConsoleFlag OSNumber64 and optional callback352(context320,mask). Caller does not consume x0",
+        "native_difference": "Native returns void and releases OSNumber after failed setProperty; retained native ownership behavior"
+      }
+    }
+  },
+  "source_fields": "CoreVirtualFieldsEvidence.json"
+}

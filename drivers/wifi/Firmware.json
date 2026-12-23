@@ -1,0 +1,56 @@
+{
+  "author": "Apple Inc.",
+  "source": {
+    "product": "iPhone6,1 / N51AP",
+    "version": "12.5.8",
+    "build": "16H88",
+    "ipsw_url": "https://updates.cdn-apple.com/2026WinterFCS/fullrestores/047-28551/FB7714DB-6E9C-4750-8012-082B09341569/iPhone_4.0_64bit_12.5.8_16H88_Restore.ipsw",
+    "rootfs": "038-87199-058.dmg"
+  },
+  "files": [
+    {
+      "path": "/usr/share/firmware/wifi/43342a0/chardonnay-m-mt.txt",
+      "bytes": 2353,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "/usr/share/firmware/wifi/43342a0/chardonnay-t-kk.txt",
+      "bytes": 2350,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "/usr/share/firmware/wifi/43342a0/chardonnay-u-kk.txt",
+      "bytes": 2385,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "/usr/share/firmware/wifi/43342a0/chardonnay.trx",
+      "bytes": 458752,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "/usr/share/firmware/wifi/43342a0/chardonnay.clm_blob",
+      "bytes": 5041,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "/usr/share/firmware/wifi/43342a0/chardonnay.clmb",
+      "bytes": 5041,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    }
+  ],
+  "verification": "All six files extracted from N51 16H88 rootfs; byte-identical to the existing resource archive",
+  "hardware_verified": false
+}

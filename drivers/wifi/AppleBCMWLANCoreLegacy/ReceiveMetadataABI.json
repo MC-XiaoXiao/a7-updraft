@@ -1,0 +1,404 @@
+{
+  "status": "Verified primary and APSTA/Proximity receive metadata ABI; preserve the original40-byte record and use the individually verified native virtual slots",
+  "core_body": "0xfffffff00802172c",
+  "core_call": "0xfffffff008021dac",
+  "interface": {
+    "old_virtual": 172,
+    "native_virtual": 173,
+    "old_entry": "0xfffffff007fbbaf8",
+    "native_entry": "0xfffffff00647c388",
+    "receiver": "Actual selected native IO80211Interface, created by native Controller factory",
+    "metadata_argument": "x4 points to original40-byte stack record; mbuf/length/options arguments retain their original order"
+  },
+  "direct_access_contract": {
+    "interface": "Read firstUInt16 only for receive counters; counter update prototypes take receiver/mbuf or receiver/UInt16, and do not consume residual x4",
+    "manager": "Read byte3 bit0, copy bytes0..39 for capture and optionally write UInt32 result at36; exact old/native widths and directions match"
+  },
+  "context": {
+    "bytes": 64,
+    "mbuf_offset": 0,
+    "metadata_pointer_offset": 8,
+    "proven_calls": {
+      "old": [
+        "0xfffffff007f9b86c",
+        "0xfffffff007f9b844"
+      ],
+      "native": [
+        "0xfffffff00644de04",
+        "0xfffffff00644dddc"
+      ]
+    },
+    "dispatch": "Both actual base and AWDL PeerManager input paths are included. Each reaches old Peer22/native24 and the same callback mapping; all three native concrete Peer overrides and the AWDL parser are included",
+    "consumer_result": "Default Peer and multicast Peer ignore context metadata. AWDL paths update the same outer context fields without loading the metadata pointer at8"
+  },
+  "capture_record": {
+    "descriptor_bytes": 96,
+    "metadata_pointer_offset": 40,
+    "type": 1,
+    "version": 1,
+    "metadata_bytes": 40,
+    "packed_value": "0x0028000100000001",
+    "old_stores": [
+      "0xfffffff007f9baf4",
+      "0xfffffff007f9bc00"
+    ],
+    "native_stores": [
+      "0xfffffff00644e04c",
+      "0xfffffff00644e150"
+    ],
+    "contract": "Actual old/native PeerManager construct the same type1/version1/40-byte capture record; inline packet captures copy exactly40 bytes after the16-byte capture header. Capture backends own their selected native stream objects"
+  },
+  "functions": {
+    "virtual_interface": {
+      "old": {
+        "entry": "0xfffffff007fc9afc",
+        "bytes": 148,
+        "reachable_words": 37,
+        "accesses": {}
+      },
+      "native": {
+        "entry": "0xfffffff006495bec",
+        "bytes": 192,
+        "reachable_words": 48,
+        "accesses": {}
+      }
+    },
+    "awdl_manager": {
+      "old": {
+        "entry": "0xfffffff007f75fac",
+        "bytes": 268,
+        "reachable_words": 67,
+        "accesses": {}
+      },
+      "native": {
+        "entry": "0xfffffff006431358",
+        "bytes": 460,
+        "reachable_words": 115,
+        "accesses": {}
+      }
+    },
+    "interface": {
+      "old": {
+        "entry": "0xfffffff007fbbaf8",
+        "bytes": 760,
+        "reachable_words": 190,
+        "accesses": {
+          "0xfffffff007fbbb44": {
+            "kind": "meta",
+            "offset": 0,
+            "width": 2,
+            "instruction": "ldrsh x1, [x21]",
+            "write": false
+          }
+        }
+      },
+      "native": {
+        "entry": "0xfffffff00647c388",
+        "bytes": 804,
+        "reachable_words": 201,
+        "accesses": {
+          "0xfffffff00647c3e4": {
+            "kind": "meta",
+            "offset": 0,
+            "width": 2,
+            "instruction": "ldrsh x1, [x21]",
+            "write": false
+          }
+        }
+      }
+    },
+    "manager": {
+      "old": {
+        "entry": "0xfffffff007f9b6a8",
+        "bytes": 2956,
+        "reachable_words": 739,
+        "accesses": {
+          "0xfffffff007f9ba94": {
+            "kind": "meta",
+            "offset": 3,
+            "width": 1,
+            "instruction": "ldrb w12, [x22, #3]",
+            "write": false
+          },
+          "0xfffffff007f9be48": {
+            "kind": "meta",
+            "offset": 0,
+            "width": 32,
+            "instruction": "ldp q0, q1, [x22]",
+            "write": false
+          },
+          "0xfffffff007f9be4c": {
+            "kind": "meta",
+            "offset": 32,
+            "width": 8,
+            "instruction": "ldr x8, [x22, #0x20]",
+            "write": false
+          },
+          "0xfffffff007f9bc0c": {
+            "kind": "meta",
+            "offset": 36,
+            "width": 4,
+            "instruction": "str w8, [x22, #0x24]",
+            "write": true
+          }
+        }
+      },
+      "native": {
+        "entry": "0xfffffff00644dc38",
+        "bytes": 2916,
+        "reachable_words": 729,
+        "accesses": {
+          "0xfffffff00644dff0": {
+            "kind": "meta",
+            "offset": 3,
+            "width": 1,
+            "instruction": "ldrb w12, [x21, #3]",
+            "write": false
+          },
+          "0xfffffff00644e37c": {
+            "kind": "meta",
+            "offset": 0,
+            "width": 32,
+            "instruction": "ldp q0, q1, [x21]",
+            "write": false
+          },
+          "0xfffffff00644e380": {
+            "kind": "meta",
+            "offset": 32,
+            "width": 8,
+            "instruction": "ldr x8, [x21, #0x20]",
+            "write": false
+          },
+          "0xfffffff00644e15c": {
+            "kind": "meta",
+            "offset": 36,
+            "width": 4,
+            "instruction": "str w8, [x21, #0x24]",
+            "write": true
+          }
+        }
+      }
+    },
+    "callback": {
+      "old": {
+        "entry": "0xfffffff007fa06fc",
+        "bytes": 112,
+        "reachable_words": 28,
+        "accesses": {
+          "0xfffffff007fa0714": {
+            "kind": "ctx",
+            "offset": 0,
+            "width": 8,
+            "instruction": "ldr x21, [x2]",
+            "write": false
+          },
+          "0xfffffff007fa0754": {
+            "kind": "ctx",
+            "offset": 16,
+            "width": 1,
+            "instruction": "strb w0, [x19, #0x10]",
+            "write": true
+          }
+        }
+      },
+      "native": {
+        "entry": "0xfffffff00644e79c",
+        "bytes": 112,
+        "reachable_words": 28,
+        "accesses": {
+          "0xfffffff00644e7b4": {
+            "kind": "ctx",
+            "offset": 0,
+            "width": 8,
+            "instruction": "ldr x21, [x2]",
+            "write": false
+          },
+          "0xfffffff00644e7f4": {
+            "kind": "ctx",
+            "offset": 16,
+            "width": 1,
+            "instruction": "strb w0, [x19, #0x10]",
+            "write": true
+          }
+        }
+      }
+    },
+    "peer": {
+      "old": {
+        "entry": "0xfffffff007f95680",
+        "bytes": 156,
+        "reachable_words": 39,
+        "accesses": {}
+      },
+      "native": {
+        "entry": "0xfffffff006441e74",
+        "bytes": 156,
+        "reachable_words": 39,
+        "accesses": {}
+      }
+    },
+    "multicast": {
+      "old": {
+        "entry": "0xfffffff007f6a970",
+        "bytes": 28,
+        "reachable_words": 7,
+        "accesses": {}
+      },
+      "native": {
+        "entry": "0xfffffff006404ae8",
+        "bytes": 8,
+        "reachable_words": 2,
+        "accesses": {}
+      }
+    },
+    "awdl": {
+      "old": {
+        "entry": "0xfffffff007f6be54",
+        "bytes": 300,
+        "reachable_words": 75,
+        "accesses": {
+          "0xfffffff007f6bee8": {
+            "kind": "ctx",
+            "offset": 17,
+            "width": 1,
+            "instruction": "strb w8, [x22, #0x11]",
+            "write": true
+          }
+        }
+      },
+      "native": {
+        "entry": "0xfffffff00640e87c",
+        "bytes": 364,
+        "reachable_words": 91,
+        "accesses": {
+          "0xfffffff00640e910": {
+            "kind": "ctx",
+            "offset": 17,
+            "width": 1,
+            "instruction": "strb w8, [x21, #0x11]",
+            "write": true
+          }
+        }
+      }
+    },
+    "awdl_parser": {
+      "old": {
+        "entry": "0xfffffff007f6d4ac",
+        "bytes": 1120,
+        "reachable_words": 280,
+        "accesses": {
+          "0xfffffff007f6d7d8": {
+            "kind": "ctx",
+            "offset": 20,
+            "width": 4,
+            "instruction": "str w8, [x19, #0x14]",
+            "write": true
+          },
+          "0xfffffff007f6d670": {
+            "kind": "ctx",
+            "offset": 28,
+            "width": 2,
+            "instruction": "strh w10, [x19, #0x1c]",
+            "write": true
+          },
+          "0xfffffff007f6d8c4": {
+            "kind": "ctx",
+            "offset": 34,
+            "width": 2,
+            "instruction": "strh w9, [x19, #0x22]",
+            "write": true
+          },
+          "0xfffffff007f6d8c8": {
+            "kind": "ctx",
+            "offset": 30,
+            "width": 4,
+            "instruction": "stur w8, [x19, #0x1e]",
+            "write": true
+          },
+          "0xfffffff007f6d850": {
+            "kind": "ctx",
+            "offset": 52,
+            "width": 4,
+            "instruction": "ldr w8, [x19, #0x34]",
+            "write": false
+          },
+          "0xfffffff007f6d704": {
+            "kind": "ctx",
+            "offset": 56,
+            "width": 4,
+            "instruction": "str w9, [x19, #0x38]",
+            "write": true
+          }
+        }
+      },
+      "native": {
+        "entry": "0xfffffff00640e420",
+        "bytes": 1116,
+        "reachable_words": 279,
+        "accesses": {
+          "0xfffffff00640e750": {
+            "kind": "ctx",
+            "offset": 20,
+            "width": 4,
+            "instruction": "str w8, [x19, #0x14]",
+            "write": true
+          },
+          "0xfffffff00640e5e8": {
+            "kind": "ctx",
+            "offset": 28,
+            "width": 2,
+            "instruction": "strh w10, [x19, #0x1c]",
+            "write": true
+          },
+          "0xfffffff00640e834": {
+            "kind": "ctx",
+            "offset": 34,
+            "width": 2,
+            "instruction": "strh w9, [x19, #0x22]",
+            "write": true
+          },
+          "0xfffffff00640e838": {
+            "kind": "ctx",
+            "offset": 30,
+            "width": 4,
+            "instruction": "stur w8, [x19, #0x1e]",
+            "write": true
+          },
+          "0xfffffff00640e7bc": {
+            "kind": "ctx",
+            "offset": 52,
+            "width": 4,
+            "instruction": "ldr w8, [x19, #0x34]",
+            "write": false
+          },
+          "0xfffffff00640e6a8": {
+            "kind": "ctx",
+            "offset": 56,
+            "width": 4,
+            "instruction": "str w9, [x19, #0x38]",
+            "write": true
+          }
+        }
+      }
+    }
+  },
+  "audit_scope": "Complete original/native CFG words, metadata/context pointer copies, fixed stack spills and reloads. Variable stack cursors cannot load or store tracked pointers; all such cases would remain unsupported. Residual argument registers are interpreted using actual callee prototypes, not treated as extra parameters",
+  "validation": "Static code/type/dataflow and linked-byte validation only; no packet, driver, timer, thread or hardware execution",
+  "hardware_verified": false,
+  "virtual_interfaces": {
+    "old_virtual": 175,
+    "native_virtual": 176,
+    "old_entry": "0xfffffff007fc9afc",
+    "native_entry": "0xfffffff006495bec",
+    "metadata_argument": "x2; same40-byte record forwarded unchanged",
+    "inheritance": "Actual old APSTA and Proximity tables inherit the old entry; selected native P2P table176 supplies the corresponding native VirtualInterface input method",
+    "ownership": "Both preserve the mbuf out-pointer, drop/free when the peer rejects it and forward accepted packets through their own BSD input helper"
+  },
+  "awdl_manager": {
+    "old_entry": "0xfffffff007f75fac",
+    "native_entry": "0xfffffff006431358",
+    "old_virtual": 35,
+    "native_virtual": 41,
+    "contract": "Both delegate the same metadata argument to the already audited base PeerManager input. No additional metadata/context field read or write in either override"
+  }
+}

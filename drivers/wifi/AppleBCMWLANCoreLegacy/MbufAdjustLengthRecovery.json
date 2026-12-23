@@ -1,0 +1,51 @@
+{
+  "author": "Apple Inc. (XNU mbuf KPI and original Legacy WLAN caller)",
+  "status": "Native mbuf_adjustlen bound after complete CFG equality; full driver closure remains unfinished",
+  "native_abi": "NativeMbufAdjustLengthABI.json",
+  "contract": {
+    "arguments": "x0=borrowed mbuf,x1 signed32-bit amount",
+    "return_values": [
+      0,
+      22
+    ],
+    "updated_field": {
+      "offset": 24,
+      "bytes": 4
+    },
+    "behavior": "Preserve all original modular32-bit arithmetic followed by sign extension,positive external/inline capacity checks,negative/zero amount check and the sole successful length write. No new NULL or range validation; packet-header total and other mbufs remain untouched. Complete typed CFGs normalize register allocation,preindexed length addressing and inverted branch layout; no concrete packet cases or input restrictions are used"
+  },
+  "verification": {
+    "status": "compiled-and-statically-verified",
+    "api_count": 1,
+    "actual_calls": [
+      "0xfffffff00806ba38"
+    ],
+    "images": [
+      {
+        "path": "build/apple/s5l8960x/wifi-core-auxiliary/core-auxiliary.macho",
+        "actual_native_calls": 1,
+        "original_arguments_and_following_flow_preserved": true
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-hsic/hsic-core-partial.macho",
+        "actual_native_calls": 1,
+        "original_arguments_and_following_flow_preserved": true
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-kexts/AppleBCMWLANCoreLegacy.kext/AppleBCMWLANCoreLegacy",
+        "actual_native_calls": 1,
+        "original_arguments_and_following_flow_preserved": true
+      }
+    ],
+    "equivalent_symbolic_paths": 6,
+    "scope": "Complete symbolic return/store equality,actual native body/export and original caller arguments/flow in three images only; no mbuf access,adjustment,instruction emulation or driver code executed",
+    "tests": 0,
+    "scenarios": 0,
+    "hardware_verified": false
+  },
+  "joint_partial_link": {
+    "objects": 54,
+    "remaining_dependencies": 17
+  },
+  "hardware_verified": false
+}

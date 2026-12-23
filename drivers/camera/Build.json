@@ -1,0 +1,46 @@
+{
+  "source_dir": "userspace",
+  "programs": {
+    "N51H6Vendor.dylib": {
+      "sources": [
+        {
+          "source": "N51H6CaptureAdapter.cpp",
+          "cflags": ["-std=c++17", "-fno-exceptions", "-fno-rtti"]
+        },
+        {
+          "source": "N51H6Vendor.m",
+          "cflags": ["-fno-objc-arc"]
+        }
+      ],
+      "include_dirs": ["{source_dir}"],
+      "cflags": ["-fblocks"],
+      "ldflags": [
+        "-dynamiclib",
+        "-Wl,-platform_version,ios,{ios},{sdk},-adhoc_codesign",
+        "-Wl,-install_name,@loader_path/N51H6Vendor.dylib",
+        "-F{sdk_root}/System/Library/PrivateFrameworks",
+        "-framework", "Celestial",
+        "-framework", "Foundation",
+        "-framework", "CoreFoundation",
+        "-framework", "CoreMedia",
+        "-framework", "CoreVideo",
+        "-framework", "CoreGraphics"
+      ]
+    },
+    "camera-source-cache": {
+      "sources": ["camera_source_cache.m"],
+      "cflags": ["-fblocks", "-fobjc-arc"],
+      "ldflags": [
+        "-Wl,-platform_version,ios,{ios},{sdk},-adhoc_codesign",
+        "-framework", "Foundation"
+      ],
+      "entitlements": {
+        "platform-application": true
+      }
+    }
+  },
+  "overlay": {
+    "config": "resources/N51/AVCaptureSession.plist",
+    "config_target": "System/Library/Frameworks/MediaToolbox.framework/N51/AVCaptureSession.plist"
+  }
+}

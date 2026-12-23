@@ -1,0 +1,59 @@
+{
+  "original_author": "Apple Inc.",
+  "original_source": "AppleSamsungDPTX-332.200.4",
+  "donor": {
+    "member": "kernelcache.release.ipad4bm",
+    "identities": [
+      {
+        "board": "j85map",
+        "variant": "Erase"
+      },
+      {
+        "board": "j86map",
+        "variant": "Erase"
+      },
+      {
+        "board": "j87map",
+        "variant": "Erase"
+      },
+      {
+        "board": "j85map",
+        "variant": "Update"
+      },
+      {
+        "board": "j86map",
+        "variant": "Update"
+      },
+      {
+        "board": "j87map",
+        "variant": "Update"
+      }
+    ],
+    "zip_crc32": "12701215",
+    "bytes": 13593843,
+    "bundle_count": 185,
+    "all_member_metadata_from_original": true
+  },
+  "bundle": "com.apple.driver.AppleSamsungDPTX",
+  "original_text_size": 58744,
+  "target": "19H422 J96 native IOAV/IODP/AppleANXDPTX/AppleDPTXPHY",
+  "implementation": "Standard IOKit C++ subclasses and native metaclasses; A7 register/PHY/calibration behavior reconstructed from the original methods",
+  "scope": [
+    "S5L8960X matching only; the old S5L8930X/S5L8940X/S5L8950X personalities are not introduced",
+    "Native common objects preserve their selected 19H422 constructor, virtual dispatch, event sources and private layout",
+    "The original A7 PHY shares the real controller provider register memory; no synthetic hardware DT node",
+    "No hardware success is asserted by the offline build or instruction execution",
+    "Original A7 AUX/I2C/DPCD buffer0x7c0 and interrupt semantics override incompatible native hardware callbacks",
+    "Training, quality, ASSR688bit9 and immediate lane/PLL power sequencing use original A7 behavior",
+    "Native gate availability retains target962 stopping state. New backend-only dynamic update interfaces return native Unsupported before hardware dispatch"
+  ],
+  "evidence": {
+    "original_methods": "local/ipad4-7-ios15/samsung-dptx/original-functions.jsonl",
+    "native_contract": "local/ipad4-7-ios15/samsung-dptx/native-abi-contract.json",
+    "native_startup": "local/ipad4-7-ios15/samsung-dptx/native-startup.json",
+    "full_startup": "local/ipad4-7-ios15/samsung-dptx/native-handleStart-full.json",
+    "mmio_audit": "local/ipad4-7-ios15/samsung-dptx/mmio-reuse-audit.json",
+    "native_update_guard": "local/ipad4-7-ios15/samsung-dptx/native-update-guard-verification.json",
+    "original_link_test": "drivers/display/AppleSamsungDPTX/test_original_link.py"
+  }
+}

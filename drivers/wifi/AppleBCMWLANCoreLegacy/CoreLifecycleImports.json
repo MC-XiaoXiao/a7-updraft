@@ -1,0 +1,65 @@
+{
+  "0xfffffff007fb68c0": {
+    "symbol": "_n51_wifi_core_parent_free",
+    "address": "0xfffffff00646fd54",
+    "evidence": "Actual IO80211Controller parent slot14 in selected native image; original slot13"
+  },
+  "0xfffffff007fb690c": {
+    "symbol": "_n51_wifi_core_parent_init",
+    "address": "0xfffffff00646fc28",
+    "evidence": "Actual IO80211Controller parent slot21 in selected native image; original slot20"
+  },
+  "0xfffffff007ce5ccc": {
+    "symbol": "_PE_parse_boot_argn",
+    "evidence": "Boot-argument parser wrapper forwards name, output, byte count, and internal flag 0"
+  },
+  "0xfffffff007f69ad0": {
+    "symbol": "_n51_wifi_ioctl_native_fffffff005f56af8",
+    "address": "0xfffffff005f56af8",
+    "evidence": "Reviewed CCLogStream variadic wrapper"
+  },
+  "0xfffffff007bd9aa8": {
+    "symbol": "__ZNK11OSMetaClass12getClassNameEv",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007c242e0": {
+    "symbol": "_IOLog",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff00775f250": {
+    "symbol": "_nanoseconds_to_absolutetime",
+    "evidence": "Original two-argument time conversion API; same exported native contract"
+  },
+  "0xfffffff007599740": {
+    "symbol": "_memset",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff00803293c": {
+    "symbol": "_n51_wifi_core_code_fffffff00803293c",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original private Core/CommandQueue helper; source implementation required"
+  },
+  "0xfffffff007f69998": {
+    "symbol": "_n51_wifi_user_native_fffffff005f568b8",
+    "address": "0xfffffff005f568b8",
+    "evidence": "CCLogStream variadic wrapper has identical level/category/va_list forwarding and policy pointer offset; native adds a stack canary"
+  },
+  "0xfffffff007c5b1c0": {
+    "symbol": "__ZN9IOService26deRegisterInterestedDriverEPS_",
+    "evidence": "Original call signature and selected XNU 6153 exported API"
+  },
+  "0xfffffff007fb6e04": {
+    "symbol": "_n51_wifi_core_parent_stop",
+    "address": "0xfffffff00646fda0",
+    "evidence": "Actual IO80211Controller parent slot87 in selected native image; original slot86"
+  },
+  "0xfffffff008075ca8": {
+    "symbol": "_n51_wifi_core_code_fffffff008075ca8",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Core-private source function; body must be supplied by the combined module"
+  },
+  "0xfffffff007c22794": {
+    "symbol": "_IOFree",
+    "evidence": "Original call contract and native exported API"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "structure": "IOAccelDeviceInfo13",
+  "size": 112,
+  "alignment": 8,
+  "source_service_slots": {
+    "getDeviceInfo": 203,
+    "configureDevice": 205
+  },
+  "layout": {
+    "name": 0,
+    "word8": 8,
+    "word16": 16,
+    "event_channels": 24,
+    "word32": 32,
+    "word40": 40,
+    "word48": 48,
+    "word52": 52,
+    "word56": 56,
+    "byte69": 69,
+    "word72": 72,
+    "cpu_page_mask": 76,
+    "word80": 80,
+    "word88": 88,
+    "word92": 92,
+    "word96": 96,
+    "timeout_seconds": 104,
+    "word108": 108
+  },
+  "preserved_ranges": [
+    [
+      20,
+      24
+    ],
+    [
+      28,
+      32
+    ],
+    [
+      60,
+      69
+    ],
+    [
+      70,
+      72
+    ],
+    [
+      100,
+      104
+    ]
+  ],
+  "native": {
+    "16H88": {
+      "wrapper_slot": 201,
+      "wrapper": {
+        "address": "0xfffffff0087429a0",
+        "size": 224
+      },
+      "hardware_tail": {
+        "address": "0xfffffff008768700",
+        "size": 84
+      },
+      "name_getter": {
+        "address": "0xfffffff008767558",
+        "size": 12
+      }
+    },
+    "17H35": {
+      "wrapper_slot": 203,
+      "wrapper": {
+        "address": "0xfffffff006874ffc",
+        "size": 240
+      },
+      "hardware_tail": {
+        "address": "0xfffffff00689eaf0",
+        "size": 84
+      },
+      "name_getter": {
+        "address": "0xfffffff00689d2a8",
+        "size": 12
+      },
+      "info_call_and_ignored_return": {
+        "address": "0xfffffff00685f6ac",
+        "size": 20
+      },
+      "configure_call_and_test_bit0": {
+        "address": "0xfffffff00685f4e8",
+        "size": 20
+      }
+    }
+  },
+  "policy": {
+    "name": "AGXG3_B0",
+    "event_channels": 128,
+    "timeout_seconds": "model-slow ?180:5; high ABI configuration bit0x2000000 selects360; then gpu_timeout_seconds boot argument, or gpu_timeout only if first absent, replaces default when nonzero. Raw32-bit negative values retained.",
+    "page_mask": "CPU PAGE_MASK, not GPU page geometry",
+    "hardware_fields": "Both complete original hardware tails agree except chip name"
+  },
+  "normal_configuration": {
+    "source": "AGXG3PlatformDevice::init(provider), normal A7/B0 flags0x143",
+    "ownership": "Service owns240-byte platform object and two CPU register mappings; source free14 reclaims them before actual native family free",
+    "required_property": "Propagates actual missing meta-sw-interrupt failure and releases acquired maps",
+    "scope": "Normal provider/resource path. Full original private configuration profile, debug boot-argument overrides and optional metrology are not implemented. Source205 does not enable SRT; the info helper retains the higher360-second policy for a supplied flag."
+  },
+  "source": [
+    "include/IOAccel13DeviceInfo.h",
+    "kernel/AGXG3DeviceInfo.cpp",
+    "include/AGXG3Accelerator.h",
+    "kernel/AGXG3Accelerator.cpp"
+  ],
+  "validation": {
+    "test": "tests/test_device_info.py",
+    "evidence": "local/gpu/tests/device-info-oracle.json",
+    "hardware_execution": false,
+    "complete_original_comparisons": {
+      "16H88": 64,
+      "17H35": 192
+    },
+    "scope": "Execute complete original wrapper, hardware tail and name getter; compare all112 bytes except independently checked name pointer. Covers preserved bytes, CPU4K/16K, slow flag, high SRT flag, timeout names/priority/zero/negative values. Source203/205 and service free verify actual map ownership.",
+    "provided": "Boot argument API; provider/descriptor/registry/CPU-map and inherited loader/runtime fixtures. No service start or actual GPU."
+  }
+}

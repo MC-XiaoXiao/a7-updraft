@@ -1,0 +1,82 @@
+{
+  "description": "N53 CoreMotion activity bit 17 compatibility candidate",
+  "hardware_verified": false,
+  "provenance": {
+    "implementation": "local/ios14-install/runtime-system/motion-n53/prepare.py",
+    "candidate": "local/ios14-install/runtime-system/wifi-location14/motion/cache.json"
+  },
+  "patches": [
+    {
+      "type": "arm64-inject",
+      "image": "/System/Library/Frameworks/CoreMotion.framework/CoreMotion",
+      "anchors": {
+        "dispatch": {
+          "fingerprint": "9000000b/9f00001f 9100016b/ffc003ff 1000000c/9f00001f 3874696d 8b0d098c d61f0180 90000008/9f00001f f9400108/ffc003ff b100051f"
+        },
+        "table": {
+          "adrp_add_target": "dispatch"
+        },
+        "entry": {
+          "anchor": "dispatch",
+          "offset": 24
+        },
+        "resume": {
+          "anchor": "entry",
+          "offset": 4
+        },
+        "original_page": {
+          "adrp_target": "entry"
+        },
+        "store": {
+          "fingerprint": "90000008/9f00001f 91000108/ffc003ff b900010a d360fd49 79000909 f9400fe8"
+        },
+        "cave": {
+          "section_end": "__TEXT/__eh_frame",
+          "space": 24
+        }
+      },
+      "expect": [
+        {
+          "at": "table",
+          "offset": 34,
+          "bytes": "00"
+        }
+      ],
+      "writes": [
+        {
+          "at": "entry",
+          "bytes": "00000014",
+          "relocations": [
+            {
+              "offset": 0,
+              "type": "branch",
+              "target": "cave"
+            }
+          ]
+        },
+        {
+          "at": "cave",
+          "before": "000000000000000000000000000000000000000000000000",
+          "bytes": "9f8a0071610000544a00a052000000140800009000000014",
+          "relocations": [
+            {
+              "offset": 12,
+              "type": "branch",
+              "target": "store"
+            },
+            {
+              "offset": 16,
+              "type": "adrp",
+              "target": "original_page"
+            },
+            {
+              "offset": 20,
+              "type": "branch",
+              "target": "resume"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

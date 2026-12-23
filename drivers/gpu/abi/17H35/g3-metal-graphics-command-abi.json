@@ -1,0 +1,104 @@
+{
+  "scope": "Normal Metal combined TA+3D and standalone3D work cores on the source G3 queue; native parent lifecycle, actual resources/parameter IDs/context IDs/FIFO/fence/firmware transport.",
+  "source_queue_size": 4176,
+  "resolved_configuration_bytes": 144,
+  "channel_statistics_bytes": 120,
+  "render_channel_bytes": 464,
+  "render_TA_dependencies_offset": 400,
+  "source": [
+    "include/AGXG3CommandQueue.h",
+    "kernel/AGXG3CommandQueue.cpp",
+    "include/AGXG3SegmentResourceList.h",
+    "kernel/AGXG3SegmentResourceList.cpp",
+    "include/AGXG3WorkChannel.h",
+    "kernel/AGXG3WorkChannel.cpp"
+  ],
+  "native16H88": {
+    "functions": {
+      "private_dispatch": {
+        "address": "0xfffffff00874cc54",
+        "size": 6532
+      },
+      "collect_TA": {
+        "address": "0xfffffff00874eb04",
+        "size": 324
+      },
+      "collect_aliases": {
+        "address": "0xfffffff00874ec48",
+        "size": 500
+      },
+      "collect_TA_tokens": {
+        "address": "0xfffffff00874ee3c",
+        "size": 360
+      },
+      "choose_TA": {
+        "address": "0xfffffff00874efa4",
+        "size": 656
+      },
+      "record_TA": {
+        "address": "0xfffffff00874f234",
+        "size": 740
+      },
+      "collect_render": {
+        "address": "0xfffffff00874f518",
+        "size": 744
+      },
+      "choose_render": {
+        "address": "0xfffffff00874f800",
+        "size": 676
+      },
+      "record_combined": {
+        "address": "0xfffffff00874faa4",
+        "size": 796
+      },
+      "collect_render_tokens": {
+        "address": "0xfffffff00874fdc0",
+        "size": 292
+      },
+      "record_render_only": {
+        "address": "0xfffffff00874fee4",
+        "size": 520
+      },
+      "render_init40": {
+        "address": "0xfffffff008765810",
+        "size": 104
+      },
+      "firmware_META50": {
+        "address": "0xfffffff00875f748",
+        "size": 84
+      }
+    }
+  },
+  "native17H35": {
+    "functions": {
+      "Metal_copy_validate_update_fast_parameters": {
+        "address": "0xfffffff006881c58",
+        "size": 80
+      }
+    }
+  },
+  "state": "Three separate registered IOSimpleReporters with three sets of four IDs, supplied by the service. Shared submission statistics are borrowed from the same accelerator counter as GL. No new policy defaults. TA/compute remain400 bytes; render adds an owned64-byte TA dependency list after its two borrowed pointers. Render init initializes that list even if common init fails and sets preferred dependency127; ordinary common restart reset does not clear the list, as donor.",
+  "combined": "Try both initial TA and render factories independently, including render after a TA failure; fail8 before accounting if either failed. Initialize both work images and account graphics attempt; memoryless mismatch12. Acquire frame262, update PM265, prepare main and selected TA auxiliary266 with exact extra-preparation unwind. Merge queue/frame/resources/PM/optional alias/prior standalone waits and four token lists; choose TA/render, bind actual target/PM state, stamp and record resources/PM/frame/retired state. Register both fence channels; submit3D before TA; attach actual translated3D metadata and first-barrier write to TA. Record both queue events/command-buffer snapshot; complete extra PM/main/aux references. Parent owns resource-list completion.",
+  "standalone": "Copy96 fast parameters before validation using native13 behavior, fail264 preserving encoded state; collect render/backing/token waits, choose/acquire3D, bind work/registers, timestamp/barrier/stamp and token outputs. Merge both current backing and persistent per3D TA dependencies into resource backing-use/write state; native resource begin/end remain real. Merge recent waits, acquire task ID, trace ID and render sequence, submit through actual FIFO/firmware transport.",
+  "token_lists": "Combined counts0 ordinary beforeTA, count1 adjacent beforeTA and ordinary before3D, count2 ordinary afterTA, count3 ordinary after3D and adjacent afterTA. Both beforeTA lists merge into a single temporary before the destination merge. Standalone consumes count1 entries from the start as before3D and count3 entries after them as outputs; invalid/zero IDs skip via native family Shared token table. Caller validates raw packet bounds.",
+  "verification": {
+    "status": "passed",
+    "test": "tests/test_metal_graphics_command.py",
+    "evidence": "local/gpu/tests/metal-graphics-command.json",
+    "log": "local/gpu/tests/metal-graphics-command-final.log",
+    "complete_original_TA_render_selector_cases": 20,
+    "source_graphics_successes": 7,
+    "actual_TA_render_work_bodies": 12,
+    "core_error_cases": 6,
+    "first_use_partial_factory_failure_and_retry": true,
+    "combined_four_token_lists": true,
+    "all_added_queue_resource_and_family_allocations_released": true,
+    "provided": "Inherited system heap/clock/locks/thread endpoints and user-client prefix/reference attachment; reporter endpoint and idle predicate for selection-only differential tests; one state-storage failure and three resource-prepare failures. Normal parent/resource/channel/PM/encoders/FIFO/fence/transport bodies execute. Family token table supplied only after target resources are warm. CPU supplies firmware consumption and GPU completion. Fixture RAM extended for three concurrent live parameter managers.",
+    "original_resource_helpers": "Cached and pinned as code evidence; this test does not claim full old-versus-new resource-helper call-trace comparison. Normal source resource paths execute in the real pipeline.",
+    "synchronous_and_debug_profile_paths_verified": false,
+    "private_packet_envelope_implemented": true,
+    "factory226_rewired": true,
+    "hardware_execution": false
+  },
+  "packet_and_factory": "g3-metal-packet-dispatch-abi.json and g3-metal-queue-factory-abi.json"
+}

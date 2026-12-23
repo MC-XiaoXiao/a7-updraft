@@ -1,0 +1,14 @@
+{
+  "allocation": {
+    "fingerprint": "14000000/fc000000 f900a289 f9400ec0 321c0be2 94000000/fc000000 aa0003f5 9104a297 f9009680 b4000000/ff00001f",
+    "instruction": 4
+  },
+  "suballocator": {
+    "fingerprint": "94000000/fc000000 f9402fe8 f9400d08 b4000008/ff00001f f9402109 b9410129 b9001289 f9401508 f9400689",
+    "instruction": 4
+  },
+  "tile_page": {
+    "fingerprint": "90000008/9f00001f f9400108/ffc003ff f9400100 320003e1 94000000/fc000000 a9147e7f a9137e7f f9009660 b901527b",
+    "instruction": 4
+  }
+}

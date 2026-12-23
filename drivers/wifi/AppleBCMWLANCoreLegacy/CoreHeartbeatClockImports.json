@@ -1,0 +1,15 @@
+{
+  "provider": "Local built A7 XNU Mach-O nlist",
+  "symbols": {
+    "_clock_lock": "Same live spin lock used by the local clock_get_calendar_nanotime.",
+    "_clock_calend": "Same local scale factors at +0/+8/+16, absolute tick base at +24, and wall-clock base bintime at +48.",
+    "_scale_delta": "The local clock calls this with delta, tick_scale_x, s_scale_ns and s_adj_nsx. It returns elapsed binary seconds in x0 and binary fraction in x1.",
+    "_mach_absolute_time": "The local calendar clock reads this same absolute time under the calendar spin lock.",
+    "_lck_spin_lock_grp": "The local clock uses the same named lock entry with LCK_GRP_NULL.",
+    "_lck_spin_unlock": "The local clock releases the same lock, restoring preemption while the IRQ remains masked.",
+    "_get_preemption_level": "The local machine interrupt restore checks this same native per-thread preemption level before processing urgent ASTs.",
+    "_ast_pending": "The local ast_taken_kernel reads the current CPU pending AST word through this name. The donor masks urgent and preemption bits in that same word.",
+    "_thread_block_reason": "The local ast_taken_kernel forwards the real urgent reason here. This function returns the resumed thread wait_result in w0."
+  },
+  "scope": "Resolve by name through the standard source Kext prelink. The 17H35 kernelcache addresses are comparison evidence only."
+}

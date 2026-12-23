@@ -1,0 +1,14 @@
+{
+  "0xfffffff007f69db4": {
+    "owner": "CCLogPipe",
+    "slot": 181,
+    "native_slot": 182,
+    "evidence": "Actual old/native mbuf and raw log bodies dispatch the same six-argument pipe commit at vtable offsets1448/1456"
+  },
+  "0xfffffff007f6a2e4": {
+    "owner": "CCLogPipe",
+    "slot": 181,
+    "native_slot": 182,
+    "evidence": "Actual old/native mbuf and raw log bodies dispatch the same six-argument pipe commit at vtable offsets1448/1456"
+  }
+}

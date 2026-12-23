@@ -1,0 +1,80 @@
+{
+  "target": "iOS13.7 arm64 / G3 shared firmware stream",
+  "source_class": "AGXG3FirmwareCommandStream",
+  "source_instance_bytes": 112,
+  "source_virtual_count": 2,
+  "native16H88": {
+    "init0": {
+      "address": "0xfffffff008779ca0",
+      "size": 16
+    },
+    "free1": {
+      "address": "0xfffffff008779cb0",
+      "size": 124
+    },
+    "allocate": {
+      "address": "0xfffffff008779d2c",
+      "size": 480
+    },
+    "begin": {
+      "address": "0xfffffff008779f0c",
+      "size": 260
+    },
+    "finish": {
+      "address": "0xfffffff00877a010",
+      "size": 212
+    }
+  },
+  "storage": {
+    "stride": "(unitBytes+63)&~63 in64bits",
+    "capacity": "CPU-page-rounded stride*slots; native globalCPU_PAGE_SHIFT read779d6c",
+    "mapping_options": "0x70007",
+    "events_per_slot_bytes": 64,
+    "first_index": "0xffffffff",
+    "clear_CPU_bytes": false
+  },
+  "begin": "Advance32bit index modulo count, test retire low bit, scan until old index, copy input snapshot into selected slot; caller serializes",
+  "finish": "Append40000017, optional64byte-rounded output size, META address of mapped base+current offset",
+  "ownership": "Firmware owner shares stream across TA channels. Accelerator/events borrowed. Stream owns allocation/map/snapshot allocation. Stop hardware users before free; no extra wait inserted into original free.",
+  "source_layout": {
+    "accelerator": 8,
+    "allocation": 16,
+    "mapping": 24,
+    "CPU": 32,
+    "capacity": 40,
+    "events": 48,
+    "snapshots": 56,
+    "stride": 64,
+    "count": 72,
+    "offset": 76,
+    "index": 80,
+    "force_address_bit31": 84,
+    "next": 88,
+    "reserved96": 96,
+    "trace": 104,
+    "engine": 108
+  },
+  "ABI": "Retained17H35 memory factory/global task/map19/GPU getter17/descriptor41/event20,30,34 used. Private A7 stream data is reconstructed, not a donor OSObject class.",
+  "scope": "Mapped stream lifecycle and TA/render production encoding on source13 storage. Scheduler eligibility, power, concrete hardware submit and GPU execution remain incomplete.",
+  "source_owner": {
+    "class": "AGXG3Accelerator",
+    "stream_offset": 3640,
+    "ready_offset": 3752,
+    "class_bytes": 4640
+  },
+  "prepare": "Allocation creates the native map with useCount0; prepare/complete delegate to13 map19/20. Source owner prepares once after allocation and completes before free.",
+  "source_render_owner": {
+    "class": "AGXG3Accelerator",
+    "stream_offset": 4200,
+    "ready_offset": 4428,
+    "class_bytes": 4640,
+    "unit_bytes": 448,
+    "engine": 0,
+    "requested_slots": "Actual normal pool count + actual standalone pool count",
+    "native_init": {
+      "address": "0xfffffff008754f4c",
+      "size": 3724
+    },
+    "evidence": "local/gpu/ios12/render-storage-lifecycle.decompile.json; native init stores TA stream+16/render+128/CL+240 and calls allocate at7558c8/755900/755938"
+  }
+}

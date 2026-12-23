@@ -1,0 +1,467 @@
+{
+  "author": "Apple Inc.",
+  "source": {
+    "product": "iPhone6,1 / N51AP",
+    "version": "12.5.8",
+    "build": "16H88",
+    "ipsw_url": "https://updates.cdn-apple.com/2026WinterFCS/fullrestores/047-28551/FB7714DB-6E9C-4750-8012-082B09341569/iPhone_4.0_64bit_12.5.8_16H88_Restore.ipsw",
+    "rootfs": "038-87199-058.dmg"
+  },
+  "files": [
+    {
+      "path": "/usr/libexec/wifiFirmwareLoaderLegacy",
+      "bytes": 56944,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755"
+    },
+    {
+      "path": "/System/Library/LaunchDaemons/com.apple.wifiFirmwareLoaderLegacy.plist",
+      "bytes": 437,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    }
+  ],
+  "imports": [
+    {
+      "symbol": "_CoreCaptureControlCreate",
+      "module": "/System/Library/PrivateFrameworks/CoreCaptureControl.framework/CoreCaptureControl"
+    },
+    {
+      "symbol": "_CoreCaptureControlStart",
+      "module": "/System/Library/PrivateFrameworks/CoreCaptureControl.framework/CoreCaptureControl"
+    },
+    {
+      "symbol": "_kIOMasterPortDefault",
+      "module": "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+    },
+    {
+      "symbol": "_IOConnectCallMethod",
+      "module": "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+    },
+    {
+      "symbol": "_IOConnectCallScalarMethod",
+      "module": "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+    },
+    {
+      "symbol": "_IOIteratorNext",
+      "module": "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+    },
+    {
+      "symbol": "_IONotificationPortCreate",
+      "module": "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+    },
+    {
+      "symbol": "_IONotificationPortDestroy",
+      "module": "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+    },
+    {
+      "symbol": "_IONotificationPortGetRunLoopSource",
+      "module": "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+    },
+    {
+      "symbol": "_IOObjectCopyBundleIdentifierForClass",
+      "module": "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+    },
+    {
+      "symbol": "_IOObjectCopyClass",
+      "module": "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+    },
+    {
+      "symbol": "_IOObjectRelease",
+      "module": "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+    },
+    {
+      "symbol": "_IORegistryEntryCreateCFProperty",
+      "module": "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+    },
+    {
+      "symbol": "_IOServiceAddMatchingNotification",
+      "module": "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+    },
+    {
+      "symbol": "_IOServiceClose",
+      "module": "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+    },
+    {
+      "symbol": "_IOServiceMatching",
+      "module": "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+    },
+    {
+      "symbol": "_IOServiceOpen",
+      "module": "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+    },
+    {
+      "symbol": "___CFConstantStringClassReference",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_kCFAllocatorDefault",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_kCFBooleanTrue",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_kCFRunLoopDefaultMode",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFAbsoluteTimeGetCurrent",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFArrayGetCount",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFArrayGetValueAtIndex",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFBooleanGetTypeID",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFBooleanGetValue",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFDataGetBytePtr",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFDataGetTypeID",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFDictionaryGetCount",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFDictionaryGetKeysAndValues",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFDictionaryGetValue",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFEqual",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFGetTypeID",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFNumberGetTypeID",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFNumberGetValue",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFRelease",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFRunLoopAddSource",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFRunLoopAddTimer",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFRunLoopGetCurrent",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFRunLoopRemoveSource",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFRunLoopRemoveTimer",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFRunLoopRunInMode",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFRunLoopStop",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFRunLoopTimerCreate",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFStringAppend",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFStringCompare",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFStringCreateFromExternalRepresentation",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFStringCreateMutableCopy",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFStringCreateWithCString",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFStringCreateWithFormat",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFStringGetCStringPtr",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFStringGetIntValue",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_CFStringGetTypeID",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "__CFRuntimeCreateInstance",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "__CFRuntimeRegisterClass",
+      "module": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+    },
+    {
+      "symbol": "_SCPreferencesCreate",
+      "module": "/System/Library/Frameworks/SystemConfiguration.framework/SystemConfiguration"
+    },
+    {
+      "symbol": "_SCPreferencesGetValue",
+      "module": "/System/Library/Frameworks/SystemConfiguration.framework/SystemConfiguration"
+    },
+    {
+      "symbol": "___stack_chk_guard",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "___stderrp",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "___stdoutp",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_mach_task_self_",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_optarg",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "dyld_stub_binder",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "___assert_rtn",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "___error",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "___memcpy_chk",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "___stack_chk_fail",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "___strlcat_chk",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_asl_add_log_file",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_asl_close",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_asl_log",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_asl_open",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_close",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_closedir",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_exit",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_fprintf",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_free",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_fstat",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_fwrite",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_getopt",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_malloc",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_memcpy",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_open",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_opendir",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_printf",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_pthread_create",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_pthread_once",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_read",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_readdir",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_sandbox_free_error",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_sandbox_init",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_signal",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_strcasestr",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_strerror",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_strlen",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_strnlen",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_strstr",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_vproc_transaction_begin",
+      "module": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "symbol": "_vproc_transaction_end",
+      "module": "/usr/lib/libSystem.B.dylib"
+    }
+  ],
+  "provider_filter": {
+    "legacy": {
+      "callback": "0x10000462c",
+      "comparison": "0x1000046ac",
+      "required_bundle": "com.apple.driver.AppleBCMWLANCoreLegacy"
+    },
+    "native_13_7": {
+      "callback": "0x100003394",
+      "comparison": "0x10000341c",
+      "required_bundle": "com.apple.driver.AppleBCMWLANCore"
+    }
+  },
+  "user_client": {
+    "open_type": "0x57694669",
+    "open_call": "0x100004834",
+    "selectors": {
+      "0": "Open",
+      "2": "PrepareMapping",
+      "3": "CompleteMapping",
+      "1": "Close"
+    },
+    "prepare_call": "0x100005338",
+    "prepare_input_bytes": 48,
+    "prepare_output_bytes": 88,
+    "complete_call": "0x100005418",
+    "complete_input_bytes": 88,
+    "close_call": "0x1000060d4",
+    "close_connection_call": "0x1000060e0"
+  },
+  "verification_scope": "Original executable bytes and import closure against the local iOS 13.7 arm64 SDK; no execution or device testing",
+  "sandbox": {
+    "entry": "0x10000599c",
+    "named_profile": "wifiFirmwareLoader",
+    "named_flags": 1,
+    "named_call": "0x1000059d0",
+    "fallback": "Original embedded profile",
+    "fallback_flags": 0,
+    "fallback_call": "0x100005a30",
+    "fallback_iokit_user_client": "AppleBCMWLANUserClient",
+    "fallback_firmware_path": "^/usr/share/firmware/wifi/.*$",
+    "additional_profile_file_required": false,
+    "execution_verified": false
+  }
+}

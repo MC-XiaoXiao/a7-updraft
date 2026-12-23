@@ -1,0 +1,42 @@
+{
+  "abi": "vxe",
+  "vtable_checks": {
+    "IOService": "IOService",
+    "IOUserClient": "IOUserClient",
+    "AppleVXE380Driver": "AppleAVEDriver",
+    "AppleVXE380UserClient": "AppleAVEUserClient"
+  },
+  "source_units": [
+    "Bitstream.cpp",
+    "ClientCommands.cpp",
+    "ClientCompletion.cpp",
+    "ClientResources.cpp",
+    "ClientSessions.cpp",
+    "Commands.cpp",
+    "Context.cpp",
+    "ContextEntry.S",
+    "DPB.cpp",
+    "DPBCommon.cpp",
+    "DPBSoftwareRC.cpp",
+    "Diagnostics.cpp",
+    "Encode.cpp",
+    "Firmware.cpp",
+    "FrameQueue.cpp",
+    "InputMapping.cpp",
+    "Interrupts.cpp",
+    "Lifecycle.cpp",
+    "MMU.cpp",
+    "MMUMap.cpp",
+    "MemoryInfo.cpp",
+    "Power.cpp",
+    "RateControl.cpp",
+    "RateControlSetup.S",
+    "Scheduling.cpp",
+    "Security.cpp",
+    "Start.cpp",
+    "Submit.cpp",
+    "SurfaceBuffer.cpp",
+    "Templates.cpp",
+    "UserMethods.cpp"
+  ]
+}

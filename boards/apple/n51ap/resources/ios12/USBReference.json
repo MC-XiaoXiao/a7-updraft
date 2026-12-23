@@ -1,0 +1,2993 @@
+{
+  "build": "16H88",
+  "image": {
+    "darwin_version": "Darwin Kernel Version 18.7.0: Fri Aug 19 23:28:24 PDT 2022; root:xnu-4903.272.5~1/RELEASE_ARM64_S5L8960X",
+    "size": 26665520,
+    "path": "kernelcache.release.iphone6",
+    "kext_count": 181
+  },
+  "architecture": "arm64",
+  "entries": {
+    "com.apple.driver.AppleARMPlatform": {
+      "CFBundleIdentifier": "com.apple.driver.AppleARMPlatform",
+      "CFBundleVersion": "1.0.2",
+      "CFBundleExecutable": "AppleARMPlatform",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleARMPlatform.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "8.0",
+        "com.apple.kpi.libkern": "8.0",
+        "com.apple.kpi.mach": "8.0",
+        "com.apple.kpi.iokit": "8.0",
+        "com.apple.iokit.IOSlowAdaptiveClockingFamily": "1.0",
+        "com.apple.kpi.unsupported": "8.0",
+        "com.apple.iokit.IOStorageFamily": "1.5",
+        "com.apple.kpi.private": "8.0",
+        "com.apple.iokit.IOReportFamily": "1.0"
+      }
+    },
+    "com.apple.driver.AppleBCMWLANBusInterfaceHSIC": {
+      "CFBundleIdentifier": "com.apple.driver.AppleBCMWLANBusInterfaceHSIC",
+      "CFBundleVersion": "1.0.0d1",
+      "CFBundleExecutable": "AppleBCMWLANBusInterfaceHSIC",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleBCMWLANBusInterfaceHSIC.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "8.0.0",
+        "com.apple.driver.AppleBCMWLANCoreLegacy": "1.0.0",
+        "com.apple.driver.AppleARMPlatform": "1.0.0",
+        "com.apple.driver.AppleUSBHSIC": "1.0.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.0.1",
+        "com.apple.kpi.unsupported": "8.0.0",
+        "com.apple.iokit.IONetworkingFamily": "1.5.0",
+        "com.apple.kpi.iokit": "8.0.0",
+        "com.apple.driver.corecapture": "1.0.0",
+        "com.apple.kpi.mach": "8.0.0",
+        "com.apple.driver.AppleBCMWLANBusInterfaceHSICShim": "1.0.0",
+        "com.apple.kpi.private": "8.0.0",
+        "com.apple.kpi.libkern": "8.0.0"
+      },
+      "IOKitPersonalities": {
+        "Default": {
+          "IOClass": "AppleBCMWLANBusInterfaceHSIC",
+          "IONameMatch": "wlan",
+          "IOProviderClass": "AppleUSBHSICDevice"
+        },
+        "wlan0": {
+          "IOClass": "AppleBCMWLANBusInterfaceHSIC",
+          "IONameMatch": "wlan0",
+          "IOProviderClass": "AppleUSBHSICDevice"
+        },
+        "wlan1": {
+          "IOClass": "AppleBCMWLANBusInterfaceHSIC",
+          "IONameMatch": "wlan1",
+          "IOProviderClass": "AppleUSBHSICDevice"
+        }
+      }
+    },
+    "com.apple.driver.AppleBCMWLANBusInterfaceHSICShim": {
+      "CFBundleIdentifier": "com.apple.driver.AppleBCMWLANBusInterfaceHSICShim",
+      "CFBundleVersion": "1",
+      "CFBundleExecutable": "AppleBCMWLANBusInterfaceHSICShim",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleBCMWLANBusInterfaceHSICShim.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "8.0.0",
+        "com.apple.driver.corecapture": "1.0.0",
+        "com.apple.kpi.libkern": "8.0.0",
+        "com.apple.kpi.mach": "8.0.0",
+        "com.apple.kpi.iokit": "8.0.0",
+        "com.apple.driver.AppleBCMWLANCoreLegacy": "1.0.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.0.1",
+        "com.apple.driver.AppleARMPlatform": "1.0.0",
+        "com.apple.kpi.private": "8.0.0",
+        "com.apple.kpi.unsupported": "8.0.0"
+      },
+      "IOKitPersonalities": {
+        "4330 CPULess": {
+          "IOClass": "AppleBCMWLANBusInterfaceHSICShim",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "43342": {
+          "IOClass": "AppleBCMWLANBusInterfaceHSICShim",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "4334 CPULess": {
+          "IOClass": "AppleBCMWLANBusInterfaceHSICShim",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "43342 CPULess ": {
+          "IOClass": "AppleBCMWLANBusInterfaceHSICShim",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "4330": {
+          "IOClass": "AppleBCMWLANBusInterfaceHSICShim",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "4324 CPULess ": {
+          "IOClass": "AppleBCMWLANBusInterfaceHSICShim",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "4324": {
+          "IOClass": "AppleBCMWLANBusInterfaceHSICShim",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "4334": {
+          "IOClass": "AppleBCMWLANBusInterfaceHSICShim",
+          "IOProviderClass": "IOUSBHostInterface"
+        }
+      }
+    },
+    "com.apple.driver.AppleBCMWLANCoreLegacy": {
+      "CFBundleIdentifier": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "CFBundleVersion": "1.0.0",
+      "CFBundleExecutable": "AppleBCMWLANCoreLegacy",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleBCMWLANCoreLegacy.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "8.0.0",
+        "com.apple.driver.AppleARMPlatform": "1.0.0",
+        "com.apple.kpi.unsupported": "8.0.0",
+        "com.apple.iokit.IONetworkingFamily": "1.5.0",
+        "com.apple.driver.AppleMobileFileIntegrity": "1.0.1",
+        "com.apple.kpi.iokit": "8.0.0",
+        "com.apple.driver.corecapture": "1.0.0",
+        "com.apple.kpi.mach": "8.0.0",
+        "com.apple.driver.AppleOnboardSerial": "1.0",
+        "com.apple.kpi.private": "8.0.0",
+        "com.apple.iokit.IO80211Family": "1.5.0",
+        "com.apple.kpi.libkern": "8.0.0"
+      },
+      "IOKitPersonalities": {
+        "AppleBCMWLAN HSIC": {
+          "IOClass": "AppleBCMWLANCore",
+          "IOProviderClass": "AppleBCMWLANBusInterfaceHSIC"
+        }
+      }
+    },
+    "com.apple.driver.AppleBCMWLANHSICDevice": {
+      "CFBundleIdentifier": "com.apple.driver.AppleBCMWLANHSICDevice",
+      "CFBundleVersion": "1.0.0d1",
+      "CFBundleExecutable": "AppleBCMWLANHSICDevice",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleBCMWLANHSICDevice.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "8.0.0",
+        "com.apple.kpi.libkern": "8.0.0",
+        "com.apple.kpi.mach": "8.0.0",
+        "com.apple.kpi.iokit": "8.0.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.0.1",
+        "com.apple.driver.usb.AppleUSBHostCompositeDevice": "1.0.0",
+        "com.apple.driver.AppleARMPlatform": "1.0.0",
+        "com.apple.kpi.private": "8.0.0",
+        "com.apple.kpi.unsupported": "8.0.0"
+      },
+      "IOKitPersonalities": {
+        "43236": {
+          "IOClass": "AppleBCMWLANHSICDevice",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "43342": {
+          "IOClass": "AppleBCMWLANHSICDevice",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "4330RemoteWakeWA": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBRemoteWakeOverride": true
+          }
+        },
+        "4330 CPULess Mode": {
+          "IOClass": "AppleBCMWLANHSICDevice",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "43342 CPULess Mode": {
+          "IOClass": "AppleBCMWLANHSICDevice",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "4334 CPULess Mode": {
+          "IOClass": "AppleBCMWLANHSICDevice",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "4324": {
+          "IOClass": "AppleBCMWLANHSICDevice",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "4334": {
+          "IOClass": "AppleBCMWLANHSICDevice",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "4330 ": {
+          "IOClass": "AppleBCMWLANHSICDevice",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "4324 CPULess Mode": {
+          "IOClass": "AppleBCMWLANHSICDevice",
+          "IOProviderClass": "IOUSBHostDevice"
+        }
+      }
+    },
+    "com.apple.driver.AppleEmbeddedUSB": {
+      "CFBundleIdentifier": "com.apple.driver.AppleEmbeddedUSB",
+      "CFBundleVersion": "1",
+      "CFBundleExecutable": "AppleEmbeddedUSB",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleEmbeddedUSB.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "8.0.0b2",
+        "com.apple.kpi.libkern": "8.0.0b2",
+        "com.apple.kpi.bsd": "8.0.0b1",
+        "com.apple.kpi.iokit": "8.0.0b2",
+        "com.apple.kpi.unsupported": "8.0",
+        "com.apple.driver.AppleARMPlatform": "1.0.0",
+        "com.apple.kpi.private": "16.5.0"
+      },
+      "IOKitPersonalities": {
+        "AppleEmbeddedUSBArbitrator": {
+          "IOClass": "AppleEmbeddedUSBArbitrator",
+          "IONameMatch": "usb-complex,s5l8900x",
+          "IOProviderClass": "AppleARMIODevice"
+        }
+      }
+    },
+    "com.apple.driver.AppleEmbeddedUSBHost": {
+      "CFBundleIdentifier": "com.apple.driver.AppleEmbeddedUSBHost",
+      "CFBundleVersion": "1",
+      "CFBundleExecutable": "AppleEmbeddedUSBHost",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleEmbeddedUSBHost.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "8.0.0b1",
+        "com.apple.driver.usb.AppleUSBHostCompositeDevice": "1.2",
+        "com.apple.kpi.unsupported": "8.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.2",
+        "com.apple.driver.usb.AppleUSBHub": "1.2",
+        "com.apple.driver.AppleMobileFileIntegrity": "1.0.2",
+        "com.apple.driver.AppleUSBHostMergeProperties": "1.2",
+        "com.apple.kpi.iokit": "8.0.0b2",
+        "com.apple.kpi.mach": "8.0.0b2",
+        "com.apple.kpi.private": "16.5.0",
+        "com.apple.driver.usb.AppleUSBCommon": "1.0",
+        "com.apple.kpi.libkern": "8.0.0b2"
+      },
+      "IOKitPersonalities": {
+        "iOSDFU1-AppleEmbeddedUSBDevice": {
+          "IOClass": "IOService",
+          "IOProviderClass": "AppleEmbeddedUSBDevice"
+        },
+        "AppleEmbeddedUSBDeviceSupport": {
+          "IOClass": "AppleEmbeddedUSBDeviceSupport",
+          "IOProviderClass": "AppleEmbeddedUSBDevice"
+        },
+        "AppleEmbeddedUSBCardReader": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBConfigurationCurrentOverride": 0
+          }
+        },
+        "AppleEmbeddedUSBiPod-AppleEmbeddedUSBDevice": {
+          "IOClass": "AppleEmbeddedUSBiPod",
+          "IOProviderClass": "AppleEmbeddedUSBDevice",
+          "IOProbeScore": 10000
+        },
+        "iOSDFU1-Merge": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBResetDurationOverride": 75,
+            "kUSBConfigurationCurrentOverride": 0,
+            "Authenticated": true
+          }
+        },
+        "iOSRecovery-Merge": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBConfigurationCurrentOverride": 0,
+            "Authenticated": true
+          }
+        },
+        "iOSDFU2-IOUSBHostDevice": {
+          "IOClass": "IOService",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "iOSRecovery-IOUSBHostDevice": {
+          "IOClass": "IOService",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "AppleUSB20CameraKitHub": {
+          "IOClass": "AppleUSB20CameraKitHub",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "AppleEmbeddedUSBCardReaderPrototype": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBConfigurationCurrentOverride": 0
+          }
+        },
+        "iOSDFU0-Merge": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBResetDurationOverride": 75,
+            "kUSBConfigurationCurrentOverride": 0,
+            "Authenticated": true
+          }
+        },
+        "AppleUSB20AccessoryHub0": {
+          "IOClass": "AppleUSB20AccessoryHub",
+          "IOProviderClass": "AppleEmbeddedUSBDevice"
+        },
+        "AppleUSB30AccessoryHub0": {
+          "IOClass": "AppleUSB30AccessoryHub",
+          "IOProviderClass": "AppleEmbeddedUSBDevice"
+        },
+        "iOSDFU3-Merge": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBResetDurationOverride": 75,
+            "kUSBConfigurationCurrentOverride": 0,
+            "Authenticated": true
+          }
+        },
+        "AppleEmbeddedUSBiPod-IOUSBDevice": {
+          "IOClass": "AppleEmbeddedUSBiPod",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProbeScore": 10000
+        },
+        "AppleUSB20AccessoryHub1": {
+          "IOClass": "AppleUSB20AccessoryHub",
+          "IOProviderClass": "AppleEmbeddedUSBDevice"
+        },
+        "AppleUSB30CameraKitHub": {
+          "IOClass": "AppleUSB30CameraKitHub",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "iOSRecovery-AppleEmbeddedUSBDevice": {
+          "IOClass": "IOService",
+          "IOProviderClass": "AppleEmbeddedUSBDevice"
+        },
+        "iOSDFU2-AppleEmbeddedUSBDevice": {
+          "IOClass": "IOService",
+          "IOProviderClass": "AppleEmbeddedUSBDevice"
+        },
+        "iOSDFU3-IOUSBHostDevice": {
+          "IOClass": "IOService",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "AppleUSB30AccessoryHub1": {
+          "IOClass": "AppleUSB30AccessoryHub",
+          "IOProviderClass": "AppleEmbeddedUSBDevice"
+        },
+        "iOSDFU3-AppleEmbeddedUSBDevice": {
+          "IOClass": "IOService",
+          "IOProviderClass": "AppleEmbeddedUSBDevice"
+        },
+        "iOSDFU0-IOUSBHostDevice": {
+          "IOClass": "IOService",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "iOSDFU2-Merge": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBResetDurationOverride": 75,
+            "kUSBConfigurationCurrentOverride": 0,
+            "Authenticated": true
+          }
+        },
+        "iOSDFU0-AppleEmbeddedUSBDevice": {
+          "IOClass": "IOService",
+          "IOProviderClass": "AppleEmbeddedUSBDevice"
+        },
+        "iOSDFU1-IOUSBHostDevice": {
+          "IOClass": "IOService",
+          "IOProviderClass": "IOUSBHostDevice"
+        }
+      }
+    },
+    "com.apple.driver.AppleIDAMInterface": {
+      "CFBundleIdentifier": "com.apple.driver.AppleIDAMInterface",
+      "CFBundleVersion": "1",
+      "CFBundleExecutable": "AppleIDAMInterface",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleIDAMInterface.kext",
+      "OSBundleLibraries": {
+        "com.apple.iokit.IOUSBDeviceFamily": "2.0.0",
+        "com.apple.kpi.libkern": "14.0.0",
+        "com.apple.kpi.mach": "14.0.0",
+        "com.apple.kpi.iokit": "14.0.0",
+        "com.apple.driver.AppleARMPlatform": "1.0.0",
+        "com.apple.kpi.bsd": "14.0.0"
+      },
+      "IOKitPersonalities": {
+        "AppleIDAMInterface": {
+          "IOClass": "AppleIDAMInterface",
+          "IOProviderClass": "IOUSBDeviceInterface",
+          "IOPropertyMatch": {
+            "USBDeviceFunction": "IDAMInterface"
+          }
+        }
+      }
+    },
+    "com.apple.driver.AppleIPAppender": {
+      "CFBundleIdentifier": "com.apple.driver.AppleIPAppender",
+      "CFBundleVersion": "1.0",
+      "CFBundleExecutable": "AppleIPAppender",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleIPAppender.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "8.0",
+        "com.apple.kpi.libkern": "8.0",
+        "com.apple.kpi.bsd": "8.0",
+        "com.apple.kpi.iokit": "8.0",
+        "com.apple.iokit.IOSkywalkFamily": "1.0",
+        "com.apple.kpi.unsupported": "8.0",
+        "com.apple.kpi.private": "8.0",
+        "com.apple.iokit.IONetworkingFamily": "1.4.3"
+      }
+    },
+    "com.apple.driver.AppleMobileFileIntegrity": {
+      "CFBundleIdentifier": "com.apple.driver.AppleMobileFileIntegrity",
+      "CFBundleVersion": "1.0.5",
+      "CFBundleExecutable": "AppleMobileFileIntegrity",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleMobileFileIntegrity.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.dsep": "9.0.0d8",
+        "com.apple.kpi.libkern": "8.0.0",
+        "com.apple.kec.corecrypto": "1.0.0",
+        "com.apple.kpi.bsd": "15.0.0",
+        "com.apple.kpi.iokit": "15.0",
+        "com.apple.kpi.mach": "8.0.0",
+        "com.apple.kext.CoreTrust": "1.0.0",
+        "com.apple.kpi.unsupported": "8.0.0",
+        "com.apple.kpi.private": "8.0.0"
+      }
+    },
+    "com.apple.driver.AppleOnboardSerial": {
+      "CFBundleIdentifier": "com.apple.driver.AppleOnboardSerial",
+      "CFBundleVersion": "1.0",
+      "CFBundleExecutable": "AppleOnboardSerial",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleOnboardSerial.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "8.0",
+        "com.apple.kpi.libkern": "8.0",
+        "com.apple.iokit.IOSerialFamily": "1.0.4",
+        "com.apple.kpi.bsd": "8.0",
+        "com.apple.kpi.iokit": "8.0",
+        "com.apple.iokit.IOSkywalkFamily": "1.0",
+        "com.apple.kpi.unsupported": "8.0"
+      }
+    },
+    "com.apple.driver.AppleS5L8960XUSB": {
+      "CFBundleIdentifier": "com.apple.driver.AppleS5L8960XUSB",
+      "CFBundleVersion": "1",
+      "CFBundleExecutable": "AppleS5L8960XUSB",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleS5L8960XUSB.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "8.0",
+        "com.apple.kpi.libkern": "8.0",
+        "com.apple.kpi.bsd": "8.0",
+        "com.apple.kpi.iokit": "8.0",
+        "com.apple.kpi.unsupported": "8.0",
+        "com.apple.driver.AppleARMPlatform": "1.0.0",
+        "com.apple.kpi.private": "16.5.0",
+        "com.apple.driver.AppleEmbeddedUSB": "1.0.0"
+      },
+      "IOKitPersonalities": {
+        "AppleS5L8960XUSBPhy": {
+          "IOClass": "AppleS5L8960XUSBPhy",
+          "IONameMatch": "otgphyctrl,s5l8960x",
+          "IOProviderClass": "AppleARMIODevice"
+        },
+        "AppleS5L8960XUSBArbitrator": {
+          "IOClass": "AppleS5L8960XUSBArbitrator",
+          "IONameMatch": "usb-complex,s5l8960x",
+          "IOProviderClass": "AppleARMIODevice"
+        }
+      }
+    },
+    "com.apple.driver.AppleSynopsysOTGDevice": {
+      "CFBundleIdentifier": "com.apple.driver.AppleSynopsysOTGDevice",
+      "CFBundleVersion": "1.0.0d1",
+      "CFBundleExecutable": "AppleSynopsysOTGDevice",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleSynopsysOTGDevice.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "8.0.0b1",
+        "com.apple.kpi.libkern": "8.0.0b2",
+        "com.apple.iokit.IOUSBDeviceFamily": "2.0.0",
+        "com.apple.kpi.mach": "8.0.0b2",
+        "com.apple.kpi.iokit": "8.0.0b2",
+        "com.apple.kpi.unsupported": "8.0",
+        "com.apple.driver.AppleARMPlatform": "1.0.0",
+        "com.apple.driver.AppleEmbeddedUSB": "1.0.0"
+      },
+      "IOKitPersonalities": {
+        "AppleSynopsysOTG3Device": {
+          "IOClass": "AppleSynopsysOTG3Device",
+          "IONameMatch": "usb-device,t7000",
+          "IOProviderClass": "AppleEmbeddedUSBNub",
+          "IOProbeScore": 10000
+        },
+        "AppleSynopsysOTG2Device": {
+          "IOClass": "AppleSynopsysOTGDevice",
+          "IONameMatch": "usb-device,s5l8900x",
+          "IOProviderClass": "AppleEmbeddedUSBNub",
+          "IOProbeScore": 9999
+        }
+      }
+    },
+    "com.apple.driver.AppleTriStar": {
+      "CFBundleIdentifier": "com.apple.driver.AppleTriStar",
+      "CFBundleVersion": "1.0.0",
+      "CFBundleExecutable": "AppleTriStar",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleTriStar.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "8.0",
+        "com.apple.kpi.libkern": "8.0",
+        "com.apple.iokit.IOAccessoryManager": "1.0.0",
+        "com.apple.kpi.mach": "8.0",
+        "com.apple.kpi.iokit": "8.0",
+        "com.apple.kpi.unsupported": "8.0",
+        "com.apple.driver.AppleARMPlatform": "1.0.0",
+        "com.apple.kpi.private": "8.0",
+        "com.apple.iokit.IOReportFamily": "1.0"
+      },
+      "IOKitPersonalities": {
+        "AppleTriStar2BuiltIn": {
+          "IOClass": "AppleTriStarBuiltIn",
+          "IONameMatch": [
+            "tristar,cbtl1610"
+          ],
+          "IOProviderClass": "AppleARMIICDevice"
+        },
+        "AppleCBTL1610Companion": {
+          "IOClass": "AppleCBTL1610Companion",
+          "IONameMatch": [
+            "tristar-companion,cbtl1610"
+          ],
+          "IOProviderClass": "AppleARMIICDevice"
+        },
+        "AppleTriStarBuiltIn": {
+          "IOClass": "AppleTriStarBuiltIn",
+          "IONameMatch": [
+            "tristar,ths7383",
+            "tristar,cbtl1608"
+          ],
+          "IOProviderClass": "AppleARMIICDevice"
+        },
+        "AppleHydraBuiltIn": {
+          "IOClass": "AppleHydraBuiltIn",
+          "IONameMatch": [
+            "tristar,cbtl1612"
+          ],
+          "IOProviderClass": "AppleARMIICDevice"
+        }
+      }
+    },
+    "com.apple.driver.AppleUSBAudio": {
+      "CFBundleIdentifier": "com.apple.driver.AppleUSBAudio",
+      "CFBundleVersion": "315.6",
+      "CFBundleExecutable": "AppleUSBAudio",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleUSBAudio.kext",
+      "OSBundleLibraries": {
+        "com.apple.iokit.IOUSBDeviceFamily": "2.0.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.0.1",
+        "com.apple.kpi.bsd": "14.0.0",
+        "com.apple.kpi.libkern": "14.0.0",
+        "com.apple.kpi.iokit": "14.0.0",
+        "com.apple.kpi.mach": "14.0.0",
+        "com.apple.driver.usb.AppleUSBHostCompositeDevice": "1.1",
+        "com.apple.driver.usb.IOUSBHostHIDDevice": "1.2",
+        "com.apple.iokit.IOAudio2Family": "1.0",
+        "com.apple.driver.AppleARMPlatform": "1.0.0",
+        "com.apple.driver.AppleUSBDeviceAudioController": "300.0"
+      },
+      "IOKitPersonalities": {
+        "AppleUSBAudioComposite": {
+          "IOClass": "AppleUSBAudioComposite",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "AppleUSBTrinityAudioControl": {
+          "IOClass": "AppleUSBTrinityAudioDevice",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "InterfaceAssociationClass": {
+          "IOClass": "AppleUSBAudioComposite",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "AppleUSBAudioHID": {
+          "IOClass": "AppleUSBAudioHID",
+          "IOProviderClass": "IOUSBHostHIDDevice"
+        },
+        "AppleUSBDeviceAudioDevice": {
+          "IOClass": "AppleUSBDeviceAudioDevice",
+          "IOProviderClass": "AppleUSBDeviceAudioNub"
+        },
+        "Adapter HID": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostHIDDevice",
+          "IOProviderMergeProperties": {
+            "kUSBHIDDeviceIdlePolicy": 2000
+          }
+        },
+        "AppleUSBAudioControl": {
+          "IOClass": "AppleUSBAudioDevice",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "AppleUSBAudioStream": {
+          "IOClass": "AppleUSBAudioStreamNode",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "InterfaceDriver": {
+          "IOClass": "IOService",
+          "IOProviderClass": "IOUSBHostInterface"
+        }
+      }
+    },
+    "com.apple.driver.AppleUSBCardReader": {
+      "CFBundleIdentifier": "com.apple.driver.AppleUSBCardReader",
+      "CFBundleVersion": "456.260.3",
+      "CFBundleExecutable": "AppleUSBCardReader",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleStorageDrivers.kext/PlugIns/AppleUSBCardReader.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "9.0.0",
+        "com.apple.kpi.libkern": "9.0.0",
+        "com.apple.iokit.IOSCSIBlockCommandsDevice": "2.1.0",
+        "com.apple.kpi.mach": "9.0.0",
+        "com.apple.kpi.iokit": "9.0.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.0.1",
+        "com.apple.iokit.IOStorageFamily": "1.5.6",
+        "com.apple.iokit.IOSCSIArchitectureModelFamily": "2.1.0",
+        "com.apple.iokit.IOUSBMassStorageDriver": "1.0.0"
+      },
+      "IOKitPersonalities": {
+        "AppleSDCardReader": {
+          "IOClass": "com_apple_driver_AppleUSBCardReaderSBC",
+          "IOProviderClass": "IOSCSILogicalUnitNub"
+        },
+        "Apple_Internal_SD_Card_Reader_6_00": {
+          "IOClass": "com_apple_driver_AppleUSBCardReaderUMC",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "Apple_Internal_SD_Card_Reader_6_00_Driver_Nub": {
+          "IOClass": "com_apple_driver_AppleUSBCardReaderDriverNub",
+          "IOProviderClass": "com_apple_driver_AppleUSBCardReaderInterfaceNub"
+        },
+        "Apple_Internal_SD_Card_Reader_5_00": {
+          "IOClass": "com_apple_driver_AppleUSBCardReaderUMC",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "Apple_Internal_SD_Card_Reader_6_00_Interface_Nub": {
+          "IOClass": "com_apple_driver_AppleUSBCardReaderInterfaceNub",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "Apple_Internal_SD_Card_Reader_4_00_Driver_Nub": {
+          "IOClass": "com_apple_driver_AppleUSBCardReaderDriverNub",
+          "IOProviderClass": "com_apple_driver_AppleUSBCardReaderInterfaceNub"
+        },
+        "Apple_Internal_SD_Card_Reader_4_00": {
+          "IOClass": "com_apple_driver_AppleUSBCardReaderUMC",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "Apple_Internal_SD_Card_Reader_5_00_Driver_Nub": {
+          "IOClass": "com_apple_driver_AppleUSBCardReaderDriverNub",
+          "IOProviderClass": "com_apple_driver_AppleUSBCardReaderInterfaceNub"
+        },
+        "Apple_Internal_SD_Card_Reader_5_00_Interface_Nub": {
+          "IOClass": "com_apple_driver_AppleUSBCardReaderInterfaceNub",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "Apple_Internal_SD_Card_Reader_4_00_Interface_Nub ": {
+          "IOClass": "com_apple_driver_AppleUSBCardReaderInterfaceNub",
+          "IOProviderClass": "IOUSBHostInterface"
+        }
+      }
+    },
+    "com.apple.driver.AppleUSBDeviceAudioController": {
+      "CFBundleIdentifier": "com.apple.driver.AppleUSBDeviceAudioController",
+      "CFBundleVersion": "315.6",
+      "CFBundleExecutable": "AppleUSBDeviceAudioController",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleUSBDeviceAudioController.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "14.0.0",
+        "com.apple.iokit.IOUSBDeviceFamily": "2.0.0",
+        "com.apple.kpi.libkern": "14.0.0",
+        "com.apple.kpi.mach": "14.0.0",
+        "com.apple.kpi.iokit": "14.0.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.0.1",
+        "com.apple.driver.AppleARMPlatform": "1.0.0",
+        "com.apple.iokit.IOAudio2Family": "1.0"
+      },
+      "IOKitPersonalities": {
+        "AppleUSBDeviceAudioStreamOUT": {
+          "IOClass": "AppleUSBDeviceAudioController",
+          "IOProviderClass": "IOUSBDeviceInterface",
+          "IOPropertyMatch": {
+            "USBDeviceFunction": "USBAudio2StreamOUT"
+          }
+        },
+        "AppleUSBDeviceAudioControl": {
+          "IOClass": "AppleUSBDeviceAudioController",
+          "IOProviderClass": "IOUSBDeviceInterface",
+          "IOPropertyMatch": {
+            "USBDeviceFunction": "USBAudio2Control"
+          }
+        },
+        "AppleUSBDeviceAudioStreamIN": {
+          "IOClass": "AppleUSBDeviceAudioController",
+          "IOProviderClass": "IOUSBDeviceInterface",
+          "IOPropertyMatch": {
+            "USBDeviceFunction": "USBAudio2StreamIN"
+          }
+        }
+      }
+    },
+    "com.apple.driver.AppleUSBDeviceMux": {
+      "CFBundleIdentifier": "com.apple.driver.AppleUSBDeviceMux",
+      "CFBundleVersion": "1.0.0d1",
+      "CFBundleExecutable": "AppleUSBDeviceMux",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleUSBDeviceMux.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "8.0",
+        "com.apple.kpi.libkern": "8.0",
+        "com.apple.iokit.IOUSBDeviceFamily": "2.0",
+        "com.apple.kpi.bsd": "8.0",
+        "com.apple.kpi.iokit": "8.0",
+        "com.apple.kpi.unsupported": "8.0",
+        "com.apple.kpi.private": "8.0"
+      },
+      "IOKitPersonalities": {
+        "Apple USB Device Multiplexor": {
+          "IOClass": "AppleUSBDeviceMux",
+          "IOProviderClass": "IOUSBDeviceInterface",
+          "IOPropertyMatch": {
+            "USBDeviceFunction": "AppleUSBMux"
+          }
+        }
+      }
+    },
+    "com.apple.driver.AppleUSBDeviceNCM": {
+      "CFBundleIdentifier": "com.apple.driver.AppleUSBDeviceNCM",
+      "CFBundleVersion": "5.0.0",
+      "CFBundleExecutable": "AppleUSBDeviceNCM",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleUSBDeviceNCM.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "14.0.0",
+        "com.apple.driver.usb.networking": "5.0",
+        "com.apple.iokit.IOUSBDeviceFamily": "2.0.0",
+        "com.apple.kpi.libkern": "14.0.0",
+        "com.apple.kpi.iokit": "14.0.0",
+        "com.apple.kpi.mach": "14.0.0",
+        "com.apple.driver.AppleARMPlatform": "1.0.0",
+        "com.apple.kpi.private": "14.0.0",
+        "com.apple.iokit.IONetworkingFamily": "3.3"
+      },
+      "IOKitPersonalities": {
+        "USB Device NCM Data": {
+          "IOClass": "AppleUSBDeviceNCMData",
+          "IOProviderClass": "IOUSBDeviceInterface",
+          "IOPropertyMatch": {
+            "USBDeviceFunction": "AppleUSBNCMData"
+          }
+        },
+        "USB Device NCM Control": {
+          "IOClass": "AppleUSBDeviceNCMControl",
+          "IOProviderClass": "IOUSBDeviceInterface",
+          "IOPropertyMatch": {
+            "USBDeviceFunction": "AppleUSBNCMControl"
+          }
+        },
+        "USB Device NCM Control Direct": {
+          "IOClass": "AppleUSBDeviceNCMControl",
+          "IOProviderClass": "IOUSBDeviceInterface",
+          "IOPropertyMatch": {
+            "USBDeviceFunction": "AppleUSBNCMControlDirect"
+          }
+        }
+      }
+    },
+    "com.apple.driver.AppleUSBEthernetDevice": {
+      "CFBundleIdentifier": "com.apple.driver.AppleUSBEthernetDevice",
+      "CFBundleVersion": "7.0",
+      "CFBundleExecutable": "AppleUSBEthernetDevice",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleUSBEthernetDevice.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "8.0.0b2",
+        "com.apple.kpi.libkern": "8.0",
+        "com.apple.iokit.IOUSBDeviceFamily": "2.0.0",
+        "com.apple.kpi.mach": "8.0.0",
+        "com.apple.kpi.iokit": "8.0.0b2",
+        "com.apple.driver.AppleARMPlatform": "1.0.0",
+        "com.apple.kpi.private": "10.0.0d1",
+        "com.apple.iokit.IONetworkingFamily": "1.7.0"
+      },
+      "IOKitPersonalities": {
+        "USB Device Ethernet": {
+          "IOClass": "AppleUSBEthernetDevice",
+          "IOProviderClass": "IOUSBDeviceInterface",
+          "IOPropertyMatch": {
+            "USBDeviceFunction": "AppleUSBEthernet"
+          }
+        }
+      }
+    },
+    "com.apple.driver.AppleUSBEthernetHost": {
+      "CFBundleIdentifier": "com.apple.driver.AppleUSBEthernetHost",
+      "CFBundleVersion": "8.1.1",
+      "CFBundleExecutable": "AppleUSBEthernetHost",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleUSBEthernetHost.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "8.0.0",
+        "com.apple.iokit.IONetworkingFamily": "3.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.0.1",
+        "com.apple.kpi.iokit": "8.0.0",
+        "com.apple.kpi.libkern": "8.0.0",
+        "com.apple.kpi.bsd": "8.0.0"
+      },
+      "IOKitPersonalities": {
+        "AppleUSBEthernetHost2": {
+          "IOClass": "AppleUSBEthernetHostAQM",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "AppleUSBEthernetHost": {
+          "IOClass": "AppleUSBEthernetHostAQM",
+          "IOProviderClass": "IOUSBHostInterface"
+        }
+      }
+    },
+    "com.apple.driver.AppleUSBHSIC": {
+      "CFBundleIdentifier": "com.apple.driver.AppleUSBHSIC",
+      "CFBundleVersion": "1",
+      "CFBundleExecutable": "AppleUSBHSIC",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleUSBHSIC.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "8.0.0b1",
+        "com.apple.kpi.libkern": "8.0.0b2",
+        "com.apple.kpi.mach": "8.0.0b2",
+        "com.apple.kpi.unsupported": "8.0",
+        "com.apple.driver.usb.AppleUSBEHCI": "1.2",
+        "com.apple.kpi.iokit": "8.0.0b2",
+        "com.apple.iokit.IOUSBHostFamily": "1.2",
+        "com.apple.driver.AppleARMPlatform": "1.0.0",
+        "com.apple.kpi.private": "16.5.0",
+        "com.apple.driver.AppleEmbeddedUSB": "1.0.0",
+        "com.apple.driver.usb.AppleUSBCommon": "1.0"
+      },
+      "IOKitPersonalities": {}
+    },
+    "com.apple.driver.AppleUSBHostMergeProperties": {
+      "CFBundleIdentifier": "com.apple.driver.AppleUSBHostMergeProperties",
+      "CFBundleVersion": "1.2",
+      "CFBundleExecutable": "AppleUSBHostMergeProperties",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IOUSBHostFamily.kext/PlugIns/AppleUSBHostMergeProperties.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.libkern": "16.0.0",
+        "com.apple.kpi.bsd": "16.0.0",
+        "com.apple.kpi.iokit": "16.0.0"
+      },
+      "IOKitPersonalities": {
+        "Linksys USB3GIGV1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBHostDeviceEnableLPM": false
+          }
+        },
+        "Moshi USB 10/100/1000 LAN": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBHostDeviceEnableLPM": false
+          }
+        }
+      }
+    },
+    "com.apple.driver.AppleUSBMike": {
+      "CFBundleIdentifier": "com.apple.driver.AppleUSBMike",
+      "CFBundleVersion": "1.0.0d1",
+      "CFBundleExecutable": "AppleUSBMike",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleUSBMike.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "8.0.0b2",
+        "com.apple.kpi.libkern": "8.0",
+        "com.apple.iokit.IOUSBDeviceFamily": "2.0.0",
+        "com.apple.kpi.mach": "8.0.0",
+        "com.apple.kpi.iokit": "8.0.0b2",
+        "com.apple.driver.AppleARMPlatform": "1.0.0",
+        "com.apple.iokit.IOAudio2Family": "1.0"
+      },
+      "IOKitPersonalities": {
+        "USB Mike Streaming": {
+          "IOClass": "AppleUSBMike",
+          "IOProviderClass": "IOUSBDeviceInterface",
+          "IOPropertyMatch": {
+            "USBDeviceFunction": "USBAudioStreaming"
+          }
+        },
+        "USB Mike": {
+          "IOClass": "AppleUSBMike",
+          "IOProviderClass": "IOUSBDeviceInterface",
+          "IOPropertyMatch": {
+            "USBDeviceFunction": "USBAudioControl"
+          }
+        }
+      }
+    },
+    "com.apple.driver.USBStorageDeviceSpecifics": {
+      "CFBundleIdentifier": "com.apple.driver.USBStorageDeviceSpecifics",
+      "CFBundleVersion": "456.260.3",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "9.0.0",
+        "com.apple.kpi.iokit": "9.0.0",
+        "com.apple.kpi.libkern": "9.0.0",
+        "com.apple.kpi.bsd": "9.0.0"
+      },
+      "IOKitPersonalities": {
+        "AppleTascamDV_RA1000HD_1604_32789": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleSanDiskCruiser21510": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleStorixAxis": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleGenericCFCardReader_25446": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleDazzleUSB20MediaReader": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "ApplePioneer_Inno_GEX_INNO1_315": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleSanDiskImageMate_6_in_1_Reader_1569": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleBuffalo_USB_HS_1041_149": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleAddLogix_25092": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleDigitalConcepts_CR_70R": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleTascam2488mkII_1604_32790": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleBelkin_F5U249": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "ApplePanasonicP2CardReader_1242_10241": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleIPadConnectionKit_2": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleTascamDV_RA1000_1604_32780": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "Optelec_Alva_BC640": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleLacieBigDisk_1317": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleSonyDSCDriver": {
+          "IOClass": "IOUSBMassStorageInterfaceNub",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "AppleTascam2488_1604_32779": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleCasioExlimEx_S500_4099": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "ApplePanasonicUSBSDCameraDriver": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "Apple_Procaster_PVR_6300C": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleIPadConnectionKit_1": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleMagellanMaestro4250_65535": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleSmartDriveHD3_U2": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "StarTech_InfoSafe_9016": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleVosonic_VP3320": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleDrobo_6585_19728": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleADSTechnologies_55349": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleMelcoDUB-P20G": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleSamsungIts80GB_769": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleSonyGPS_CS1KA_7424": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleTascam2488NEO_1604_32795": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "ApplePQIU510_66": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleTascamDP01_1604_32781": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleChieftec_USB4500_17664": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleLacie8In1MediaReader": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleLacieBigDisk": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleSanDiskCruiser21512": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleBuffalo_USB_HS_1041_42": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleMelcoUSB2-SCSI-Bridge": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleHumanwareVictorReaderStream_7281_49153": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleGenericInitioIHDD_5117_1344": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleMacAllyPHR_100AC": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleTascamDP02_1604_32792": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleDazzleUSB20MediaReader2": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleAlcor21In1Reader_1423_25442": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleRiData_1539": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleGB_PicoR_4089_4099": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleSamsungYP_Z5_20545": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "AppleVerbatimPortableUSB30Drive": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        }
+      }
+    },
+    "com.apple.driver.corecapture": {
+      "CFBundleIdentifier": "com.apple.driver.corecapture",
+      "CFBundleVersion": "1.0.4",
+      "CFBundleExecutable": "corecapture",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/corecapture.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "8.0.0",
+        "com.apple.kpi.private": "8.0.0",
+        "com.apple.kpi.unsupported": "8.0.0",
+        "com.apple.kpi.iokit": "8.0.0",
+        "com.apple.kpi.libkern": "8.0.0",
+        "com.apple.kpi.bsd": "8.0.0"
+      }
+    },
+    "com.apple.driver.usb.AppleUSBCommon": {
+      "CFBundleIdentifier": "com.apple.driver.usb.AppleUSBCommon",
+      "CFBundleVersion": "1.0",
+      "CFBundleExecutable": "AppleUSBCommon",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleUSBCommon.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "16.0.0",
+        "com.apple.kpi.iokit": "16.0.0",
+        "com.apple.kpi.libkern": "16.0.0",
+        "com.apple.kpi.bsd": "16.0.0"
+      },
+      "IOKitPersonalities": {}
+    },
+    "com.apple.driver.usb.AppleUSBEHCI": {
+      "CFBundleIdentifier": "com.apple.driver.usb.AppleUSBEHCI",
+      "CFBundleVersion": "1.2",
+      "CFBundleExecutable": "AppleUSBEHCI",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IOUSBHostFamily.kext/PlugIns/AppleUSBEHCI.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "16.0.0",
+        "com.apple.kpi.libkern": "16.0.0",
+        "com.apple.kpi.bsd": "16.0.0",
+        "com.apple.kpi.iokit": "16.0.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.2",
+        "com.apple.kpi.unsupported": "16.0.0",
+        "com.apple.kpi.private": "16.0.0",
+        "com.apple.driver.usb.AppleUSBCommon": "1.0"
+      },
+      "IOKitPersonalities": {}
+    },
+    "com.apple.driver.usb.AppleUSBHostCompositeDevice": {
+      "CFBundleIdentifier": "com.apple.driver.usb.AppleUSBHostCompositeDevice",
+      "CFBundleVersion": "1.2",
+      "CFBundleExecutable": "AppleUSBHostCompositeDevice",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IOUSBHostFamily.kext/PlugIns/AppleUSBHostCompositeDevice.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "16.0.0",
+        "com.apple.kpi.libkern": "16.0.0",
+        "com.apple.kpi.bsd": "16.0.0",
+        "com.apple.kpi.iokit": "16.0.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.2",
+        "com.apple.kpi.private": "16.0.0",
+        "com.apple.driver.usb.AppleUSBCommon": "1.0"
+      },
+      "IOKitPersonalities": {
+        "AppleUSBPrinterDevice0": {
+          "IOClass": "AppleUSBHostCompositeDevice",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "InterfaceAssociationClass": {
+          "IOClass": "AppleUSBHostCompositeDevice",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "AppleUSBPrinterDevice1": {
+          "IOClass": "AppleUSBHostCompositeDevice",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "AppleUSBBillboardDevice": {
+          "IOClass": "AppleUSBHostCompositeDevice",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "IOUSBComposite": {
+          "IOClass": "AppleUSBHostCompositeDevice",
+          "IOProviderClass": "IOUSBHostDevice"
+        }
+      }
+    },
+    "com.apple.driver.usb.AppleUSBHostPacketFilter": {
+      "CFBundleIdentifier": "com.apple.driver.usb.AppleUSBHostPacketFilter",
+      "CFBundleVersion": "1.0",
+      "CFBundleExecutable": "AppleUSBHostPacketFilter",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IOUSBHostFamily.kext/PlugIns/AppleUSBHostPacketFilter.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "16.0.0",
+        "com.apple.kpi.libkern": "16.0.0",
+        "com.apple.kpi.bsd": "16.0.0",
+        "com.apple.kpi.iokit": "16.0.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.2",
+        "com.apple.kpi.unsupported": "16.0.0",
+        "com.apple.kpi.private": "16.0.0",
+        "com.apple.driver.usb.AppleUSBCommon": "1.0"
+      },
+      "IOKitPersonalities": {
+        "AppleUSBHostPacketFilter": {
+          "IOClass": "AppleUSBHostPacketFilterService",
+          "IOProviderClass": "AppleUSBHostResources"
+        }
+      }
+    },
+    "com.apple.driver.usb.AppleUSBHostS5L8960X": {
+      "CFBundleIdentifier": "com.apple.driver.usb.AppleUSBHostS5L8960X",
+      "CFBundleVersion": "1",
+      "CFBundleExecutable": "AppleUSBHostS5L8960X",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleUSBHostS5L8960X.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "15.0",
+        "com.apple.driver.AppleARMPlatform": "1.0.0",
+        "com.apple.kpi.unsupported": "15.0",
+        "com.apple.driver.AppleUSBHSIC": "1.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.2",
+        "com.apple.driver.usb.AppleUSBOHCI": "1.2",
+        "com.apple.kpi.iokit": "15.0",
+        "com.apple.driver.AppleEmbeddedUSB": "1.0",
+        "com.apple.driver.AppleEmbeddedUSBHost": "1.0",
+        "com.apple.kpi.mach": "15.0",
+        "com.apple.driver.usb.AppleUSBCommon": "1.0",
+        "com.apple.driver.usb.AppleUSBEHCI": "1.2",
+        "com.apple.kpi.private": "16.5.0",
+        "com.apple.kpi.libkern": "15.0"
+      },
+      "IOKitPersonalities": {
+        "AppleS5L8960XUSBOHCI": {
+          "IOClass": "AppleS5L8960XUSBOHCI",
+          "IONameMatch": "usb-ohci,s5l8960x",
+          "IOProviderClass": "AppleEmbeddedUSBNub"
+        },
+        "AppleS5L8960XUSBEHCI": {
+          "IOClass": "AppleS5L8960XUSBEHCI",
+          "IONameMatch": "usb-ehci,s5l8960x",
+          "IOProviderClass": "AppleEmbeddedUSBNub"
+        }
+      }
+    },
+    "com.apple.driver.usb.AppleUSBHub": {
+      "CFBundleIdentifier": "com.apple.driver.usb.AppleUSBHub",
+      "CFBundleVersion": "1.2",
+      "CFBundleExecutable": "AppleUSBHub",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IOUSBHostFamily.kext/PlugIns/AppleUSBHub.kext",
+      "OSBundleLibraries": {
+        "com.apple.driver.usb.AppleUSBCommon": "1.0",
+        "com.apple.kpi.mach": "16.0.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.2",
+        "com.apple.kpi.iokit": "16.0.0",
+        "com.apple.kpi.libkern": "16.0.0",
+        "com.apple.kpi.bsd": "16.0.0"
+      },
+      "IOKitPersonalities": {
+        "SMSC2514i": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kIgnoreDisconnectOnWakeup": true
+          }
+        },
+        "GenesysUSB30Hubs": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBHubIdlePolicy": 0
+          }
+        },
+        "AppleUSB31Hub0": {
+          "IOClass": "AppleUSB30Hub",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "Apple DVI to display port hub": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPortCurrentLimit": 500,
+            "kUSBWakePortCurrentLimit": 500
+          }
+        },
+        "AppleUSB31Hub1": {
+          "IOClass": "AppleUSB30Hub",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "LG USBC External Hub": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBWakePortCurrentLimit": 1500,
+            "kUSBSleepPortCurrentLimit": 1500,
+            "kUSBHubPowerSupply": 6000
+          }
+        },
+        "AppleUSBHub37151v1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBConfigurationCurrentOverride": 50,
+            "kUSBHubPowerSupplyType": 1
+          }
+        },
+        "ThunderboltDisplay2011-InternalHub": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleUSB20InternalHub",
+          "IOProviderMergeProperties": {
+            "port-count": {
+              "base64": "BwAAAA=="
+            },
+            "ports": {
+              "PRT4": {
+                "portType": 2,
+                "port": {
+                  "base64": "BAAAAA=="
+                }
+              },
+              "PRT2": {
+                "portType": 0,
+                "port": {
+                  "base64": "AgAAAA=="
+                }
+              },
+              "PRT7": {
+                "portType": 2,
+                "port": {
+                  "base64": "BwAAAA=="
+                }
+              },
+              "PRT5": {
+                "portType": 2,
+                "port": {
+                  "base64": "BQAAAA=="
+                }
+              },
+              "PRT3": {
+                "portType": 0,
+                "port": {
+                  "base64": "AwAAAA=="
+                }
+              },
+              "PRT1": {
+                "portType": 0,
+                "port": {
+                  "base64": "AQAAAA=="
+                }
+              }
+            }
+          }
+        },
+        "AppleUSBHub37143": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kResetOnPowerStatusChange": true,
+            "kUSBHubIdlePolicy": 0,
+            "AAPL,current-available": 1500,
+            "kUSBHubStartupDelay": 200
+          }
+        },
+        "AppleUSB20InternalSMSCHub": {
+          "IOClass": "AppleUSB20InternalSMSCHub",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "Apple USB-C High Speed Multiport Adapter Properties": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBHubIdlePolicy": 500,
+            "kUSBWakePortCurrentLimit": 1100,
+            "kUSBSleepPortCurrentLimit": 1100,
+            "kUSBHubPowerSupply": 1300
+          }
+        },
+        "AppleUSBHub37152v307": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "OverrideConfig0MaxPower": 50
+          }
+        },
+        "AppleUSBHub37149v1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "OverrideConfig0MaxPower": 50
+          }
+        },
+        "AppleUSBHub37144": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBHubIdlePolicy": 0
+          }
+        },
+        "iMac13,1-InternalHub-EHC1-InternalHub": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleUSB20InternalHub",
+          "IOProviderMergeProperties": {
+            "port-count": {
+              "base64": "AQAAAA=="
+            },
+            "ports": {
+              "PRT1": {
+                "portType": 2,
+                "port": {
+                  "base64": "AQAAAA=="
+                }
+              }
+            }
+          }
+        },
+        "ViaVL210Hubs": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBHubIdlePolicy": 0
+          }
+        },
+        "MacPro6,1-InternalHub": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleUSB20InternalIntelHub",
+          "IOProviderMergeProperties": {
+            "port-count": {
+              "base64": "AQAAAA=="
+            },
+            "ports": {
+              "PRT1": {
+                "portType": 2,
+                "port": {
+                  "base64": "AQAAAA=="
+                }
+              }
+            }
+          }
+        },
+        "Apple Aluminium Keyboard": {
+          "IOClass": "AppleUSB20KeyboardHub",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "GenesysUSB30Hub-GL3520": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBHubPowerSupplyType": 1
+          }
+        },
+        "iMac13,2-InternalHub-EHC1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleUSB20InternalIntelHub",
+          "IOProviderMergeProperties": {
+            "port-count": {
+              "base64": "CAAAAA=="
+            },
+            "ports": {
+              "PRT1": {
+                "UsbMux": "XHCA",
+                "portType": 0,
+                "port": {
+                  "base64": "AQAAAA=="
+                }
+              },
+              "PRT3": {
+                "UsbMux": "XHCC",
+                "portType": 0,
+                "port": {
+                  "base64": "AwAAAA=="
+                }
+              },
+              "PRT8": {
+                "portType": 2,
+                "port": {
+                  "base64": "CAAAAA=="
+                }
+              }
+            }
+          }
+        },
+        "AppleUSB20InternalIntelHub": {
+          "IOClass": "AppleUSB20InternalIntelHub",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "Bretford Cart 4-port": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBWakePortCurrentLimit": 2500,
+            "kUSBSleepPortCurrentLimit": 2500,
+            "kUSBHubPowerSupply": 10000
+          }
+        },
+        "AppleUSBHub37174v257": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kIgnoreDisconnectOnWakeup": true
+          }
+        },
+        "AppleUSB20InternalHub0": {
+          "IOClass": "AppleUSB20InternalHub",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "AppleUSB20InternalHub1": {
+          "IOClass": "AppleUSB20InternalHub",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "AppleUSBHub37158": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBWakePortCurrentLimit": 1500,
+            "kUSBHubStartupDelay": 500,
+            "kUSBSleepPortCurrentLimit": 1500,
+            "kUSBHubPowerSupply": 4500
+          }
+        },
+        "AppleUSBHub37159": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBHubStartupDelay": 500
+          }
+        },
+        "Apple USB-C SuperSpeed Multiport Adapter Properties": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBHubIdlePolicy": 500,
+            "kUSBWakePortCurrentLimit": 1100,
+            "kUSBSleepPortCurrentLimit": 1100,
+            "kUSBHubPowerSupply": 1676
+          }
+        },
+        "AppleUSBHub37174": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBWakePortCurrentLimit": 1500,
+            "kUSBSleepPortCurrentLimit": 1500,
+            "kUSBHubPowerSupply": 3300
+          }
+        },
+        "RMH": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "non-removable": true,
+            "RequestExtraCurrentFromParent": true
+          }
+        },
+        "iMac13,1-InternalHub-EHC1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleUSB20InternalIntelHub",
+          "IOProviderMergeProperties": {
+            "port-count": {
+              "base64": "CAAAAA=="
+            },
+            "ports": {
+              "PRT1": {
+                "UsbMux": "XHCA",
+                "portType": 0,
+                "port": {
+                  "base64": "AQAAAA=="
+                }
+              },
+              "PRT3": {
+                "UsbMux": "XHCC",
+                "portType": 0,
+                "port": {
+                  "base64": "AwAAAA=="
+                }
+              },
+              "PRT8": {
+                "portType": 2,
+                "port": {
+                  "base64": "CAAAAA=="
+                }
+              }
+            }
+          }
+        },
+        "MacBookPro9,1-InternalHub-EHC2": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleUSB20InternalHub",
+          "IOProviderMergeProperties": {
+            "port-count": {
+              "base64": "AgAAAA=="
+            },
+            "ports": {
+              "PRT1": {
+                "port": {
+                  "base64": "AQAAAA=="
+                }
+              },
+              "PRT2": {
+                "UsbMux": "XHCB",
+                "port": {
+                  "base64": "AgAAAA=="
+                }
+              }
+            }
+          }
+        },
+        "TIHub": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kAssumePortsAreCaptive": true
+          }
+        },
+        "iMac13,3-InternalHub-EHC1-InternalHub": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleUSB20InternalHub",
+          "IOProviderMergeProperties": {
+            "port-count": {
+              "base64": "AQAAAA=="
+            },
+            "ports": {
+              "PRT1": {
+                "portType": 2,
+                "port": {
+                  "base64": "AQAAAA=="
+                }
+              }
+            }
+          }
+        },
+        "USBHub8193-61699": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBHubIdlePolicy": 0
+          }
+        },
+        "Apple USB-C 3.0 Multiport Adapter": {
+          "IOClass": "AppleUSB30GLHub",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "SMSC2514x": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "MacModel": [
+              "iMac11,1",
+              "iMac11,2",
+              "iMac11,3",
+              "MacBookPro6,1",
+              "MacBookPro6,2"
+            ],
+            "OverrideIfAtLocationID": [
+              4195352576,
+              4245684224
+            ],
+            "RequestExtraCurrentFromParent": true
+          }
+        },
+        "Personality1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "Apple Aluminium Keyboard Properties": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBHubPortSequenceDelay": 350,
+            "kUSBWakePortCurrentLimit": 500,
+            "kUSBSleepPortCurrentLimit": 500,
+            "kUSBConfigurationCurrentOverride": 500
+          }
+        },
+        "Kinesis Keyboard Hub": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBHubPortSequenceDelay": 250
+          }
+        },
+        "Bretford Cart 7-port": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBWakePortCurrentLimit": 2500,
+            "kUSBSleepPortCurrentLimit": 2500,
+            "kUSBHubPowerSupply": 17500
+          }
+        },
+        "VIA Devices": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBHubPortSequenceDelay": 100
+          }
+        },
+        "GLUSB30Hub": {
+          "IOClass": "AppleUSB30GLHub",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "AppleUSB30Hub0": {
+          "IOClass": "AppleUSB30Hub",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "VIA810v3.88": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kIgnoreDisconnectOnWakeup": true
+          }
+        },
+        "VIA810v3.95": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kAssumePortsAreCaptive": true
+          }
+        },
+        "AppleUSB30Hub1": {
+          "IOClass": "AppleUSB30Hub",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "iMac13,2-InternalHub-EHC1-InternalHub": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleUSB20InternalHub",
+          "IOProviderMergeProperties": {
+            "port-count": {
+              "base64": "AQAAAA=="
+            },
+            "ports": {
+              "PRT1": {
+                "portType": 2,
+                "port": {
+                  "base64": "AQAAAA=="
+                }
+              }
+            }
+          }
+        },
+        "VIA810v3.89": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kIgnoreDisconnectOnWakeup": true
+          }
+        },
+        "AppleUSBCameraKitHub": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kUSBWakePortCurrentLimit": 900,
+            "kUSBHubPowerSupply": 900
+          }
+        },
+        "AppleUSB20Hub0": {
+          "IOClass": "AppleUSB20Hub",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "AppleUSB20Hub1": {
+          "IOClass": "AppleUSB20Hub",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "ComfortKbdHub": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProviderMergeProperties": {
+            "kRetryBogusPortStatus": true
+          }
+        },
+        "MS1255USB30Hub": {
+          "IOClass": "AppleUSB30GLHub",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "iMac13,3-InternalHub-EHC1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleUSB20InternalIntelHub",
+          "IOProviderMergeProperties": {
+            "port-count": {
+              "base64": "CAAAAA=="
+            },
+            "ports": {
+              "PRT1": {
+                "UsbMux": "XHCA",
+                "portType": 0,
+                "port": {
+                  "base64": "AQAAAA=="
+                }
+              },
+              "PRT3": {
+                "UsbMux": "XHCC",
+                "portType": 0,
+                "port": {
+                  "base64": "AwAAAA=="
+                }
+              },
+              "PRT8": {
+                "portType": 2,
+                "port": {
+                  "base64": "CAAAAA=="
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "com.apple.driver.usb.AppleUSBOHCI": {
+      "CFBundleIdentifier": "com.apple.driver.usb.AppleUSBOHCI",
+      "CFBundleVersion": "1.2",
+      "CFBundleExecutable": "AppleUSBOHCI",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IOUSBHostFamily.kext/PlugIns/AppleUSBOHCI.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "16.0.0",
+        "com.apple.kpi.libkern": "16.0.0",
+        "com.apple.kpi.mach": "16.0.0",
+        "com.apple.kpi.iokit": "16.0.0",
+        "com.apple.driver.usb.AppleUSBEHCI": "1.2",
+        "com.apple.iokit.IOUSBHostFamily": "1.2",
+        "com.apple.kpi.unsupported": "16.0.0",
+        "com.apple.driver.usb.AppleUSBCommon": "1.0"
+      },
+      "IOKitPersonalities": {}
+    },
+    "com.apple.driver.usb.IOUSBHostHIDDevice": {
+      "CFBundleIdentifier": "com.apple.driver.usb.IOUSBHostHIDDevice",
+      "CFBundleVersion": "1.2",
+      "CFBundleExecutable": "IOUSBHostHIDDevice",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IOUSBHostFamily.kext/PlugIns/IOUSBHostHIDDevice.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "16.0.0",
+        "com.apple.kpi.libkern": "16.0.0",
+        "com.apple.kpi.mach": "16.0.0",
+        "com.apple.iokit.IOHIDFamily": "2.0",
+        "com.apple.kpi.iokit": "16.0.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.2",
+        "com.apple.driver.usb.AppleUSBCommon": "1.0"
+      },
+      "IOKitPersonalities": {
+        "Generic Keyboard": {
+          "IOClass": "IOUSBHostHIDDevice",
+          "IOProviderClass": "IOUSBHostInterface"
+        }
+      }
+    },
+    "com.apple.driver.usb.IOUSBHostHIDDeviceSafeBoot": {
+      "CFBundleIdentifier": "com.apple.driver.usb.IOUSBHostHIDDeviceSafeBoot",
+      "CFBundleVersion": "1.2",
+      "OSBundleLibraries": {
+        "com.apple.driver.usb.IOUSBHostHIDDevice": "1.2",
+        "com.apple.driver.usb.AppleUSBCommon": "1.0"
+      },
+      "IOKitPersonalities": {
+        "SaitekP2500": {
+          "IOClass": "IOUSBHostHIDDevice",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "IOUSBHostHIDDevice0": {
+          "IOClass": "IOUSBHostHIDDevice",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "IOUSBHostHIDDevice1": {
+          "IOClass": "IOUSBHostHIDDevice",
+          "IOProviderClass": "IOUSBHostInterface"
+        }
+      }
+    },
+    "com.apple.driver.usb.cdc": {
+      "CFBundleIdentifier": "com.apple.driver.usb.cdc",
+      "CFBundleVersion": "5.0.0",
+      "CFBundleExecutable": "AppleUSBCDC",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleUSBCDC.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "14.0.0",
+        "com.apple.driver.usb.networking": "5.0",
+        "com.apple.kpi.libkern": "14.0.0",
+        "com.apple.kpi.mach": "14.0.0",
+        "com.apple.kpi.iokit": "14.0.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.0.1",
+        "com.apple.driver.usb.AppleUSBHostCompositeDevice": "1.0"
+      },
+      "IOKitPersonalities": {
+        "CDCCompositeDevice Vendor": {
+          "IOClass": "AppleUSBCDCCompositeDevice",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "CDCCompositeDevice": {
+          "IOClass": "AppleUSBCDCCompositeDevice",
+          "IOProviderClass": "IOUSBHostDevice"
+        },
+        "CDCCompositeDevice Misc": {
+          "IOClass": "AppleUSBCDCCompositeDevice",
+          "IOProviderClass": "IOUSBHostDevice"
+        }
+      }
+    },
+    "com.apple.driver.usb.cdc.ecm": {
+      "CFBundleIdentifier": "com.apple.driver.usb.cdc.ecm",
+      "CFBundleVersion": "5.0.0",
+      "CFBundleExecutable": "AppleUSBECM",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleUSBECM.kext",
+      "OSBundleLibraries": {
+        "com.apple.driver.usb.cdc": "5.0",
+        "com.apple.driver.usb.networking": "5.0",
+        "com.apple.kpi.bsd": "14.0.0",
+        "com.apple.driver.AppleUSBHostMergeProperties": "1.0",
+        "com.apple.kpi.iokit": "14.0.0",
+        "com.apple.kpi.libkern": "14.0.0",
+        "com.apple.kpi.mach": "14.0.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.0.1",
+        "com.apple.iokit.IONetworkingFamily": "3.2"
+      },
+      "IOKitPersonalities": {
+        "AppleUSBECMData6": {
+          "IOClass": "AppleUSBECMDataNC",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "AppleUSBECMControl": {
+          "IOClass": "AppleUSBECMControl",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "AppleUSBECMData0": {
+          "IOClass": "AppleUSBECMData",
+          "IOProviderClass": "IOUSBHostInterface"
+        }
+      }
+    },
+    "com.apple.driver.usb.cdc.ncm": {
+      "CFBundleIdentifier": "com.apple.driver.usb.cdc.ncm",
+      "CFBundleVersion": "5.0.0",
+      "CFBundleExecutable": "AppleUSBNCM",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleUSBNCM.kext",
+      "OSBundleLibraries": {
+        "com.apple.driver.usb.cdc": "5.0",
+        "com.apple.driver.usb.networking": "5.0",
+        "com.apple.iokit.IOReportFamily": "1.0",
+        "com.apple.kpi.bsd": "14.0.0",
+        "com.apple.kpi.iokit": "14.0.0",
+        "com.apple.kpi.libkern": "14.0.0",
+        "com.apple.kpi.mach": "14.0.0",
+        "com.apple.driver.usb.AppleUSBHostCompositeDevice": "1.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.0.1",
+        "com.apple.kpi.private": "14.0.0",
+        "com.apple.iokit.IONetworkingFamily": "3.3"
+      },
+      "IOKitPersonalities": {
+        "AppleUSBNCMData13": {
+          "IOClass": "AppleUSBNCMData",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "AppleUSBNCMControl": {
+          "IOClass": "AppleUSBNCMControl",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "AppleUSBNCMData0": {
+          "IOClass": "AppleUSBNCMData",
+          "IOProviderClass": "IOUSBHostInterface"
+        }
+      }
+    },
+    "com.apple.driver.usb.ethernet.asix": {
+      "CFBundleIdentifier": "com.apple.driver.usb.ethernet.asix",
+      "CFBundleVersion": "5.0.0",
+      "CFBundleExecutable": "AppleUSBEthernet",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleUSBEthernet.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "14.0.0",
+        "com.apple.driver.usb.networking": "5.0",
+        "com.apple.kpi.libkern": "14.0.0",
+        "com.apple.kpi.mach": "14.0.0",
+        "com.apple.kpi.iokit": "14.0.0",
+        "com.apple.driver.usb.AppleUSBHostCompositeDevice": "1.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.0.1",
+        "com.apple.iokit.IONetworkingFamily": "3.2"
+      },
+      "IOKitPersonalities": {
+        "Asix AX88772": {
+          "IOClass": "AppleUSBEthernetControllerAX88772A",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "Buffalo LUA-U2-GT Device": {
+          "IOClass": "AppleUSBHostCompositeDevice",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProbeScore": 11000
+        },
+        "Linksys USB1000 Device": {
+          "IOClass": "AppleUSBHostCompositeDevice",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProbeScore": 11000
+        },
+        "Asix AX88772a Device": {
+          "IOClass": "AppleUSBHostCompositeDevice",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProbeScore": 11000
+        },
+        "Belkin F5D5055 Device": {
+          "IOClass": "AppleUSBHostCompositeDevice",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProbeScore": 11000
+        },
+        "Asix AX88178": {
+          "IOClass": "AppleUSBEthernetControllerAX88178",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "IO-DATA ETG-US2": {
+          "IOClass": "AppleUSBEthernetControllerAX88178",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "Asix AX88772a": {
+          "IOClass": "AppleUSBEthernetControllerAX88772A",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "Linksys USB200M Device": {
+          "IOClass": "AppleUSBHostCompositeDevice",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProbeScore": 11000
+        },
+        "Asix AX88772 Device": {
+          "IOClass": "AppleUSBHostCompositeDevice",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProbeScore": 11000
+        },
+        "Buffalo LUA-U2-GT": {
+          "IOClass": "AppleUSBEthernetControllerAX88178",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "Asix AX88178 Device": {
+          "IOClass": "AppleUSBHostCompositeDevice",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProbeScore": 11000
+        },
+        "Linksys USB200M": {
+          "IOClass": "AppleUSBEthernetControllerAX88772A",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "Belkin F5D5055": {
+          "IOClass": "AppleUSBEthernetControllerAX88178",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "IO-DATA ETG-US2 Device": {
+          "IOClass": "AppleUSBHostCompositeDevice",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProbeScore": 11000
+        },
+        "Linksys USB1000": {
+          "IOClass": "AppleUSBEthernetControllerAX88178",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "Apple AX88772a Device": {
+          "IOClass": "AppleUSBHostCompositeDevice",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProbeScore": 11000
+        },
+        "Apple AX88772a": {
+          "IOClass": "AppleUSBEthernetControllerAX88772A",
+          "IOProviderClass": "IOUSBHostInterface"
+        }
+      }
+    },
+    "com.apple.driver.usb.hsic.cellular": {
+      "CFBundleIdentifier": "com.apple.driver.usb.hsic.cellular",
+      "CFBundleVersion": "5.0.0",
+      "CFBundleExecutable": "AppleUSBHSICCellular",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleUSBHSICCellular.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "14.0.0",
+        "com.apple.driver.usb.AppleUSBHostCompositeDevice": "1.0",
+        "com.apple.driver.AppleARMPlatform": "1.0.0",
+        "com.apple.driver.AppleUSBHSIC": "1.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.0.1",
+        "com.apple.driver.AppleIPAppender": "1.0",
+        "com.apple.iokit.IONetworkingFamily": "3.2",
+        "com.apple.driver.usb.networking": "5.0",
+        "com.apple.kpi.iokit": "14.0.0",
+        "com.apple.kpi.mach": "14.0.0",
+        "com.apple.kpi.private": "14.0.0",
+        "com.apple.kpi.libkern": "14.0.0"
+      },
+      "IOKitPersonalities": {
+        "AppleUSBHSICCellularManager": {
+          "IOClass": "AppleUSBHSICCellularManager",
+          "IONameMatch": "hsic-baseband",
+          "IOProviderClass": "AppleUSBHSICDevice"
+        },
+        "PDPDevice2-3": {
+          "IOClass": "AppleUSBHSICPDP",
+          "IOProviderClass": "IOUSBHostInterface",
+          "IOPropertyMatch": {
+            "USBPortType": 2
+          }
+        },
+        "PDPDevice2-4": {
+          "IOClass": "AppleUSBHSICPDP",
+          "IOProviderClass": "IOUSBHostInterface",
+          "IOPropertyMatch": {
+            "USBPortType": 2
+          }
+        },
+        "Qualcomm-PDP": {
+          "IOClass": "AppleUSBHSICPDP",
+          "IOProviderClass": "IOUSBHostInterface",
+          "IOPropertyMatch": {
+            "USBPortType": 2
+          },
+          "IOProbeScore": 1000
+        },
+        "Qualcomm-Unused": {
+          "IOClass": "IOService",
+          "IOProviderClass": "IOUSBHostInterface",
+          "IOProbeScore": 1000
+        },
+        "Qualcomm-QMAP": {
+          "IOClass": "AppleUSBHSICQMAP",
+          "IOProviderClass": "IOUSBHostInterface",
+          "IOPropertyMatch": {
+            "USBPortType": 2
+          },
+          "IOProbeScore": 1000
+        },
+        "PDPDevice2-0": {
+          "IOClass": "AppleUSBHSICPDP",
+          "IOProviderClass": "IOUSBHostInterface",
+          "IOPropertyMatch": {
+            "USBPortType": 2
+          }
+        },
+        "PDPDevice2-1": {
+          "IOClass": "AppleUSBHSICPDP",
+          "IOProviderClass": "IOUSBHostInterface",
+          "IOPropertyMatch": {
+            "USBPortType": 2
+          }
+        },
+        "PDPDevice2-2": {
+          "IOClass": "AppleUSBHSICPDP",
+          "IOProviderClass": "IOUSBHostInterface",
+          "IOPropertyMatch": {
+            "USBPortType": 2
+          }
+        }
+      }
+    },
+    "com.apple.driver.usb.networking": {
+      "CFBundleIdentifier": "com.apple.driver.usb.networking",
+      "CFBundleVersion": "5.0.0",
+      "CFBundleExecutable": "AppleUSBNetworking",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/AppleUSBNetworking.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "14.0.0",
+        "com.apple.kpi.private": "14.0.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.0.1",
+        "com.apple.kpi.iokit": "14.0.0",
+        "com.apple.kpi.libkern": "14.0.0",
+        "com.apple.kpi.bsd": "14.0.0"
+      },
+      "IOKitPersonalities": {}
+    },
+    "com.apple.iokit.IO80211Family": {
+      "CFBundleIdentifier": "com.apple.iokit.IO80211Family",
+      "CFBundleVersion": "1200.12.2",
+      "CFBundleExecutable": "IO80211Family",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IO80211Family.kext",
+      "OSBundleLibraries": {
+        "com.apple.driver.corecapture": "1.0.0",
+        "com.apple.driver.AppleMobileFileIntegrity": "1.0.1",
+        "com.apple.kec.corecrypto": "1.0",
+        "com.apple.kpi.bsd": "15.0.0",
+        "com.apple.kpi.iokit": "15.0.0",
+        "com.apple.kpi.libkern": "15.0.0",
+        "com.apple.kpi.mach": "15.0.0",
+        "com.apple.kpi.unsupported": "15.0.0",
+        "com.apple.kpi.private": "8.0.0",
+        "com.apple.iokit.IONetworkingFamily": "3.0"
+      }
+    },
+    "com.apple.iokit.IOAccessoryManager": {
+      "CFBundleIdentifier": "com.apple.iokit.IOAccessoryManager",
+      "CFBundleVersion": "1.0.0",
+      "CFBundleExecutable": "IOAccessoryManager",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IOAccessoryManager.kext",
+      "OSBundleLibraries": {
+        "com.apple.iokit.IOUSBDeviceFamily": "2.0.0",
+        "com.apple.iokit.IOSerialFamily": "1.0.4",
+        "com.apple.kpi.libkern": "8.0",
+        "com.apple.iokit.IOHIDFamily": "2.0.0",
+        "com.apple.kpi.iokit": "8.0",
+        "com.apple.kpi.mach": "8.0",
+        "com.apple.driver.AppleOnboardSerial": "1.0",
+        "com.apple.kpi.unsupported": "8.0",
+        "com.apple.driver.AppleARMPlatform": "1.0.0"
+      },
+      "IOKitPersonalities": {
+        "Bulk Data HID": {
+          "IOClass": "IOAccessoryIDBusHIDDevice",
+          "IOProviderClass": "IOAccessoryIDBusBulkDataEndpoint"
+        },
+        "Bulk Data EA": {
+          "IOClass": "IOAccessoryIDBusEA",
+          "IOProviderClass": "IOAccessoryIDBusBulkDataEndpoint"
+        },
+        "Bulk Data PD": {
+          "IOClass": "IOAccessoryIDBusPD",
+          "IOProviderClass": "IOAccessoryIDBusBulkDataEndpoint"
+        },
+        "Bulk Data Proxy PD": {
+          "IOClass": "IOAccessoryIDBusProxyPD",
+          "IOProviderClass": "IOAccessoryIDBusBulkDataEndpoint"
+        },
+        "USB Connect Shim": {
+          "IOClass": "IOAccessoryUSBConnectShim",
+          "IOProviderClass": "IOAccessoryManager",
+          "IOPropertyMatch": [
+            {
+              "IOAccessoryPrimaryDevicePort": 1
+            }
+          ]
+        },
+        "Dock 30-pin": {
+          "IOClass": "IOAccessoryDock30PinBuiltIn",
+          "IONameMatch": [
+            "dock,30pin"
+          ],
+          "IOProviderClass": "IOService"
+        },
+        "VADResourceArbiter": {
+          "IOClass": "VADResourceArbiter",
+          "IOProviderClass": "IOAccessoryManager",
+          "IOPropertyMatch": [
+            {
+              "RequiresEisAfeArbiter": true
+            }
+          ]
+        },
+        "Dock 0-pin": {
+          "IOClass": "IOAccessoryDock0PinBuiltin",
+          "IONameMatch": [
+            "dock,0pin"
+          ],
+          "IOProviderClass": "IOService"
+        },
+        "Bulk Data": {
+          "IOClass": "IOAccessoryIDBusBulkData",
+          "IOProviderClass": "IOAccessoryManagerAID"
+        },
+        "Power Source Detect": {
+          "IOClass": "IOAccessoryUSBPowerSourceDetect",
+          "IOProviderClass": "IOAccessoryManager",
+          "IOPropertyMatch": [
+            {
+              "IOAccessoryUSBModeType": 0
+            },
+            {
+              "IOAccessoryUSBModeType": 1
+            }
+          ]
+        },
+        "Transport Restricted Mode": {
+          "IOClass": "IOAccessoryTRM",
+          "IOProviderClass": "IOAccessoryManager"
+        },
+        "IAP ID Bus": {
+          "IOClass": "IOAccessoryPortIDBus",
+          "IOProviderClass": "IOAccessoryIDBusBulkDataEndpoint"
+        },
+        "Dock USB UFP": {
+          "IOClass": "IOAccessoryDockUSB_UFP",
+          "IONameMatch": [
+            "dock,usb-ufp"
+          ],
+          "IOProviderClass": "IOService"
+        },
+        "IAP USB Port": {
+          "IOClass": "IOAccessoryPortUSB",
+          "IOPropertyMatch": {
+            "USBDeviceFunction": "IapOverUsbHid"
+          },
+          "IOProviderClass": "IOUSBDeviceInterface",
+          "CFBundleIdentifier": "com.apple.iokit.IOAccessoryManager",
+          "IOAccessoryDevicePort": 2
+        },
+        "IAP Serial Port": {
+          "IOClass": "IOAccessoryPortSerialSync",
+          "IONameMatch": "iap",
+          "IOProviderClass": "AppleOnboardSerialSync"
+        }
+      }
+    },
+    "com.apple.iokit.IOAudio2Family": {
+      "CFBundleIdentifier": "com.apple.iokit.IOAudio2Family",
+      "CFBundleVersion": "1.0",
+      "CFBundleExecutable": "IOAudio2Family",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IOAudio2Family.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "8.0",
+        "com.apple.kpi.iokit": "8.0",
+        "com.apple.kpi.libkern": "8.0",
+        "com.apple.kpi.bsd": "8.0"
+      }
+    },
+    "com.apple.iokit.IOHIDFamily": {
+      "CFBundleIdentifier": "com.apple.iokit.IOHIDFamily",
+      "CFBundleVersion": "2.0.0",
+      "CFBundleExecutable": "IOHIDFamily",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IOHIDFamily.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "8.0.0b2",
+        "com.apple.driver.AppleMobileFileIntegrity": "1.0.2",
+        "com.apple.kpi.libkern": "8.0.0b2",
+        "com.apple.kpi.bsd": "8.0.0b2",
+        "com.apple.kpi.iokit": "8.0.0b2",
+        "com.apple.kpi.unsupported": "8.0.0b2",
+        "com.apple.kpi.private": "8.0.0"
+      }
+    },
+    "com.apple.iokit.IONetworkingFamily": {
+      "CFBundleIdentifier": "com.apple.iokit.IONetworkingFamily",
+      "CFBundleVersion": "3.4",
+      "CFBundleExecutable": "IONetworkingFamily",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IONetworkingFamily.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "10.0.0d1",
+        "com.apple.kpi.private": "10.0.0d1",
+        "com.apple.kpi.unsupported": "10.0.0d1",
+        "com.apple.kpi.iokit": "10.0.0d1",
+        "com.apple.kpi.libkern": "10.0.0d1",
+        "com.apple.kpi.bsd": "10.0.0d1"
+      }
+    },
+    "com.apple.iokit.IOReportFamily": {
+      "CFBundleIdentifier": "com.apple.iokit.IOReportFamily",
+      "CFBundleVersion": "47",
+      "CFBundleExecutable": "IOReportFamily",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IOReportFamily.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "8.0",
+        "com.apple.kpi.iokit": "8.0",
+        "com.apple.kpi.libkern": "8.0"
+      }
+    },
+    "com.apple.iokit.IOSCSIArchitectureModelFamily": {
+      "CFBundleIdentifier": "com.apple.iokit.IOSCSIArchitectureModelFamily",
+      "CFBundleVersion": "408.250.3",
+      "CFBundleExecutable": "IOSCSIArchitectureModelFamily",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IOSCSIArchitectureModelFamily.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "8.9.9",
+        "com.apple.kpi.private": "8.9.9",
+        "com.apple.kpi.iokit": "8.9.9",
+        "com.apple.kpi.libkern": "8.9.9",
+        "com.apple.kpi.bsd": "8.9.9"
+      }
+    },
+    "com.apple.iokit.IOSCSIBlockCommandsDevice": {
+      "CFBundleIdentifier": "com.apple.iokit.IOSCSIBlockCommandsDevice",
+      "CFBundleVersion": "408.250.3",
+      "CFBundleExecutable": "IOSCSIBlockCommandsDevice",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IOSCSIArchitectureModelFamily.kext/PlugIns/IOSCSIBlockCommandsDevice.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "8.9.9",
+        "com.apple.kpi.libkern": "8.9.9",
+        "com.apple.kpi.bsd": "8.9.9",
+        "com.apple.kpi.iokit": "8.9.9",
+        "com.apple.iokit.IOStorageFamily": "1.0.0",
+        "com.apple.iokit.IOSCSIArchitectureModelFamily": "1.0.0",
+        "com.apple.kpi.private": "8.9.9"
+      }
+    },
+    "com.apple.iokit.IOSerialFamily": {
+      "CFBundleIdentifier": "com.apple.iokit.IOSerialFamily",
+      "CFBundleVersion": "11",
+      "CFBundleExecutable": "IOSerialFamily",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IOSerialFamily.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "10.0.0d2",
+        "com.apple.kpi.private": "10.0.0d2",
+        "com.apple.kpi.unsupported": "10.0.0d2",
+        "com.apple.kpi.iokit": "10.0.0d2",
+        "com.apple.kpi.libkern": "10.0.0d2",
+        "com.apple.kpi.bsd": "10.0.0d2"
+      }
+    },
+    "com.apple.iokit.IOSkywalkFamily": {
+      "CFBundleIdentifier": "com.apple.iokit.IOSkywalkFamily",
+      "CFBundleVersion": "1",
+      "CFBundleExecutable": "IOSkywalkFamily",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IOSkywalkFamily.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "15.0.0",
+        "com.apple.kpi.private": "15.0.0",
+        "com.apple.iokit.IONetworkingFamily": "3.2",
+        "com.apple.kpi.iokit": "15.0.0",
+        "com.apple.kpi.libkern": "15.0.0",
+        "com.apple.kpi.bsd": "15.0.0"
+      }
+    },
+    "com.apple.iokit.IOSlowAdaptiveClockingFamily": {
+      "CFBundleIdentifier": "com.apple.iokit.IOSlowAdaptiveClockingFamily",
+      "CFBundleVersion": "1.0.0",
+      "CFBundleExecutable": "IOSlowAdaptiveClockingFamily",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IOSlowAdaptiveClockingFamily.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "8.0",
+        "com.apple.kpi.private": "8.0",
+        "com.apple.kpi.unsupported": "8.0",
+        "com.apple.kpi.iokit": "8.0",
+        "com.apple.kpi.libkern": "8.0",
+        "com.apple.kpi.bsd": "8.0"
+      }
+    },
+    "com.apple.iokit.IOStorageFamily": {
+      "CFBundleIdentifier": "com.apple.iokit.IOStorageFamily",
+      "CFBundleVersion": "2.1",
+      "CFBundleExecutable": "IOStorageFamily",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IOStorageFamily.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "8.0",
+        "com.apple.kpi.private": "8.0",
+        "com.apple.kpi.unsupported": "8.0",
+        "com.apple.kpi.iokit": "8.0",
+        "com.apple.kpi.libkern": "8.0",
+        "com.apple.kpi.bsd": "8.0"
+      }
+    },
+    "com.apple.iokit.IOUSBDeviceFamily": {
+      "CFBundleIdentifier": "com.apple.iokit.IOUSBDeviceFamily",
+      "CFBundleVersion": "2.0.0",
+      "CFBundleExecutable": "IOUSBDeviceFamily",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IOUSBDeviceFamily.kext",
+      "OSBundleLibraries": {
+        "com.apple.driver.usb.AppleUSBCommon": "1.0",
+        "com.apple.driver.AppleUSBHostMergeProperties": "1.0",
+        "com.apple.kpi.mach": "8.0.0b2",
+        "com.apple.kpi.iokit": "8.0.0b2",
+        "com.apple.kpi.libkern": "8.0.0b2",
+        "com.apple.kpi.bsd": "8.0.0b1"
+      },
+      "IOKitPersonalities": {
+        "ReservedInterface": {
+          "IOClass": "IOUSBDeviceInterfaceReserved",
+          "IOProviderClass": "IOUSBDeviceInterface",
+          "IOPropertyMatch": {
+            "USBDeviceFunction": "Reserved"
+          }
+        },
+        "Configuration-Bringup": {
+          "IOClass": "IOUSBDeviceConfigurator",
+          "IOProviderClass": "IOUSBDeviceController",
+          "IOPropertyMatch": {
+            "ConfigurationType": "standardBringup"
+          }
+        },
+        "Configuration-iBridgeBringup": {
+          "IOClass": "IOUSBDeviceConfigurator",
+          "IOProviderClass": "IOUSBDeviceController",
+          "IOPropertyMatch": {
+            "ConfigurationType": "iBridgeBringup"
+          }
+        },
+        "IOUSBDeviceInterfaceUserClient": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBDeviceInterface",
+          "IOProviderMergeProperties": {
+            "IOCFPlugInTypes": {
+              "9E72217E-8A60-11DB-BF57-000D936D06D2": "IOUSBDeviceFamily.kext/PlugIns/IOUSBDeviceLib.plugin"
+            },
+            "IOUserClientClass": "IOUSBDeviceInterfaceUserClient"
+          }
+        }
+      }
+    },
+    "com.apple.iokit.IOUSBHostFamily": {
+      "CFBundleIdentifier": "com.apple.iokit.IOUSBHostFamily",
+      "CFBundleVersion": "1.2",
+      "CFBundleExecutable": "IOUSBHostFamily",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IOUSBHostFamily.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "16.0.0",
+        "com.apple.kpi.libkern": "16.0.0",
+        "com.apple.kpi.bsd": "16.0.0",
+        "com.apple.kpi.iokit": "16.0.0",
+        "com.apple.kpi.unsupported": "16.0.0",
+        "com.apple.kpi.private": "16.0.0",
+        "com.apple.driver.usb.AppleUSBCommon": "1.0"
+      },
+      "IOKitPersonalities": {
+        "iMac14,2": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 4700,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 4700
+          }
+        },
+        "MacBookPro11,1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 2600,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 3200
+          }
+        },
+        "MacBookAir6,1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 2600,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 3200
+          }
+        },
+        "MacBookPro10,2": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 2600,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 3200
+          }
+        },
+        "MacBookPro11,5": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 2600,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 3200
+          }
+        },
+        "iMac15,1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 5100,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 5100
+          }
+        },
+        "AppleUSBHostResources": {
+          "IOClass": "AppleUSBHostResources",
+          "IOProviderClass": "IOResources"
+        },
+        "iMac13,2": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 4700,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 4700
+          }
+        },
+        "iMac14,4": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 4700,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 4700
+          }
+        },
+        "MacBookPro9,2": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 2600,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 3200
+          }
+        },
+        "MacBookPro10,1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 2600,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 3200
+          }
+        },
+        "MacBookPro11,4": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 2600,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 3200
+          }
+        },
+        "iMac14,1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 4700,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 4700
+          }
+        },
+        "MacPro5,1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 3000,
+            "kUSBWakePortCurrentLimit": 1500,
+            "kUSBSleepPortCurrentLimit": 1000,
+            "kUSBWakePowerSupply": 3700
+          }
+        },
+        "MacBook5,3": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 1500,
+            "kUSBWakePortCurrentLimit": 1200,
+            "kUSBSleepPortCurrentLimit": 1000,
+            "kUSBWakePowerSupply": 1700
+          }
+        },
+        "MacBook8,1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 1500,
+            "kUSBWakePortCurrentLimit": 1500,
+            "kUSBSleepPortCurrentLimit": 1500,
+            "kUSBWakePowerSupply": 1500
+          }
+        },
+        "Macmini6,1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 3600,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 5200
+          }
+        },
+        "MacBookAir6,2": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 2600,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 3200
+          }
+        },
+        "MacBookAir7,1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 2600,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 3200
+          }
+        },
+        "MacBookAir5,1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 2600,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 3200
+          }
+        },
+        "MacBookPro11,3": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 2600,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 3200
+          }
+        },
+        "iMac13,1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 4700,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 4700
+          }
+        },
+        "AppleUSBHostResourcesClient": {
+          "IOClass": "AppleUSBHostResourcesClient",
+          "IOProviderClass": "AppleUSBHostResources",
+          "IOProbeScore": 1
+        },
+        "iMac14,3": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 4700,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 4700
+          }
+        },
+        "MacPro6,1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 4700,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 4700
+          }
+        },
+        "MacBookPro12,1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 2600,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 3200
+          }
+        },
+        "Macmini7,1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 3600,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 5100
+          }
+        },
+        "iMac15,2": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 5100,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 5100
+          }
+        },
+        "MacBookPro11,2": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 2600,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 3200
+          }
+        },
+        "iMac13,3": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 4700,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 4700
+          }
+        },
+        "Macmini6,2": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 3600,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 5200
+          }
+        },
+        "MacBookPro9,1": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 2600,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 3200
+          }
+        },
+        "MacBookAir7,2": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 2600,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 3200
+          }
+        },
+        "MacBookAir5,2": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "AppleBusPowerController",
+          "IOProviderMergeProperties": {
+            "kUSBSleepPowerSupply": 2600,
+            "kUSBWakePortCurrentLimit": 2100,
+            "kUSBSleepPortCurrentLimit": 2100,
+            "kUSBWakePowerSupply": 3200
+          }
+        }
+      }
+    },
+    "com.apple.iokit.IOUSBMassStorageDriver": {
+      "CFBundleIdentifier": "com.apple.iokit.IOUSBMassStorageDriver",
+      "CFBundleVersion": "145.200.2",
+      "CFBundleExecutable": "IOUSBMassStorageDriver",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/IOUSBMassStorageDriver.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.bsd": "9.0.0",
+        "com.apple.kpi.libkern": "9.0.0",
+        "com.apple.kpi.mach": "9.0.0",
+        "com.apple.kpi.iokit": "9.0.0",
+        "com.apple.iokit.IOUSBHostFamily": "1.0.1",
+        "com.apple.iokit.IOStorageFamily": "1.0.0",
+        "com.apple.iokit.IOSCSIArchitectureModelFamily": "1.0.0",
+        "com.apple.kpi.private": "9.0.0"
+      },
+      "IOKitPersonalities": {
+        "IOUSBMassStorageInterfaceNubMMC": {
+          "IOClass": "IOUSBMassStorageInterfaceNub",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "IOUSBMassStorageInterfaceNubSCSI": {
+          "IOClass": "IOUSBMassStorageInterfaceNub",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "IOUSBMassStorageDriverNub": {
+          "IOClass": "IOUSBMassStorageDriverNub",
+          "IOProviderClass": "IOUSBMassStorageInterfaceNub"
+        },
+        "IOUSBMassStorageUASDriver": {
+          "IOClass": "IOUSBMassStorageUASDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "IOUSBMassStorageDriver": {
+          "IOClass": "IOUSBMassStorageDriver",
+          "IOProviderClass": "IOUSBMassStorageDriverNub"
+        },
+        "IOUSBMassStorageInterfaceNubUFI": {
+          "IOClass": "IOUSBMassStorageInterfaceNub",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "IOUSBMassStorageInterfaceNubQIC-157": {
+          "IOClass": "IOUSBMassStorageInterfaceNub",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "IOUSBMassStorageInterfaceNubSFF-8070i": {
+          "IOClass": "IOUSBMassStorageInterfaceNub",
+          "IOProviderClass": "IOUSBHostInterface"
+        },
+        "IOUSBMassStorageInterfaceNubRBC": {
+          "IOClass": "IOUSBMassStorageInterfaceNub",
+          "IOProviderClass": "IOUSBHostInterface"
+        }
+      }
+    },
+    "com.apple.iokit.usb.AppleUSBHostUserClient": {
+      "CFBundleIdentifier": "com.apple.iokit.usb.AppleUSBHostUserClient",
+      "CFBundleVersion": "1.2",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "16.0.0",
+        "com.apple.driver.AppleUSBHostMergeProperties": "1.0",
+        "com.apple.kpi.libkern": "16.0.0",
+        "com.apple.kpi.bsd": "16.0.0",
+        "com.apple.kpi.iokit": "16.0.0",
+        "com.apple.kpi.unsupported": "16.0.0",
+        "com.apple.driver.usb.AppleUSBCommon": "1.0"
+      },
+      "IOKitPersonalities": {
+        "AppleUSBHostInterfaceUserClient": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostInterface",
+          "IOProbeScore": 9999,
+          "IOProviderMergeProperties": {
+            "IOCFPlugInTypes": {
+              "2d9786c6-9ef3-11d4-ad51-000a27052861": "IOUSBHostFamily.kext/PlugIns/IOUSBLib.bundle"
+            },
+            "IOUserClientClass": "AppleUSBHostInterfaceUserClient"
+          }
+        },
+        "AppleUSBHostDeviceUserClient": {
+          "IOClass": "AppleUSBHostMergeProperties",
+          "IOProviderClass": "IOUSBHostDevice",
+          "IOProbeScore": 9999,
+          "IOProviderMergeProperties": {
+            "IOCFPlugInTypes": {
+              "9dc7b780-9ec0-11d4-a54f-000a27052861": "IOUSBHostFamily.kext/PlugIns/IOUSBLib.bundle"
+            },
+            "IOUserClientClass": "AppleUSBHostDeviceUserClient"
+          }
+        }
+      }
+    },
+    "com.apple.kec.corecrypto": {
+      "CFBundleIdentifier": "com.apple.kec.corecrypto",
+      "CFBundleVersion": "1.0",
+      "CFBundleExecutable": "corecrypto",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/corecrypto.kext",
+      "OSBundleLibraries": {
+        "com.apple.kpi.mach": "11.2",
+        "com.apple.kpi.private": "11.2",
+        "com.apple.kpi.unsupported": "11.2",
+        "com.apple.kpi.iokit": "8.0",
+        "com.apple.kpi.libkern": "11.2",
+        "com.apple.kpi.bsd": "12.0"
+      }
+    },
+    "com.apple.kext.CoreTrust": {
+      "CFBundleIdentifier": "com.apple.kext.CoreTrust",
+      "CFBundleVersion": "1",
+      "CFBundleExecutable": "CoreTrust",
+      "_PrelinkBundlePath": "/BuildRoot/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.5.Internal.sdk/System/Library/Extensions/CoreTrust.kext",
+      "OSBundleLibraries": {
+        "com.apple.kec.corecrypto": "1.0.0",
+        "com.apple.kpi.libkern": "17.5"
+      }
+    },
+    "com.apple.kpi.bsd": {
+      "CFBundleIdentifier": "com.apple.kpi.bsd",
+      "CFBundleVersion": "18.7.0",
+      "CFBundleExecutable": "BSDKernel",
+      "OSBundleLibraries": {}
+    },
+    "com.apple.kpi.dsep": {
+      "CFBundleIdentifier": "com.apple.kpi.dsep",
+      "CFBundleVersion": "18.7.0",
+      "CFBundleExecutable": "MACFramework",
+      "OSBundleLibraries": {}
+    },
+    "com.apple.kpi.iokit": {
+      "CFBundleIdentifier": "com.apple.kpi.iokit",
+      "CFBundleVersion": "18.7.0",
+      "CFBundleExecutable": "IOKit",
+      "OSBundleLibraries": {}
+    },
+    "com.apple.kpi.libkern": {
+      "CFBundleIdentifier": "com.apple.kpi.libkern",
+      "CFBundleVersion": "18.7.0",
+      "CFBundleExecutable": "Libkern",
+      "OSBundleLibraries": {}
+    },
+    "com.apple.kpi.mach": {
+      "CFBundleIdentifier": "com.apple.kpi.mach",
+      "CFBundleVersion": "18.7.0",
+      "CFBundleExecutable": "Mach",
+      "OSBundleLibraries": {}
+    },
+    "com.apple.kpi.private": {
+      "CFBundleIdentifier": "com.apple.kpi.private",
+      "CFBundleVersion": "18.7.0",
+      "CFBundleExecutable": "Private",
+      "OSBundleLibraries": {}
+    },
+    "com.apple.kpi.unsupported": {
+      "CFBundleIdentifier": "com.apple.kpi.unsupported",
+      "CFBundleVersion": "18.7.0",
+      "CFBundleExecutable": "Unsupported",
+      "OSBundleLibraries": {}
+    }
+  }
+}

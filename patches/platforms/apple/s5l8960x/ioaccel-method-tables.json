@@ -1,0 +1,46 @@
+{
+  "queue": [
+    {
+      "fingerprint": "90000008/9f00001f 91000108/ffc003ff 321d07e9 9ba92028 7100003f/ffc003ff 9a833103 9a843004",
+      "reference_instruction": 0,
+      "count_instruction": 4
+    },
+    {
+      "fingerprint": "90000008/9f00001f 91000108/ffc003ff 52800309 9ba92028 7100003f/ffc003ff 9a833103 9a843004",
+      "reference_instruction": 0,
+      "count_instruction": 4
+    }
+  ],
+  "agx": [
+    {
+      "fingerprint": "51002448 7100011f/ffc003ff 54000008/ff00001f 90000009/9f00001f 91000129/ffc003ff 321c07ea 9baa2500 a9427bfd a9414ff4 a8c357f6",
+      "reference_instruction": 3,
+      "first_instruction": 0,
+      "count_instruction": 1
+    },
+    {
+      "fingerprint": "51002448 7100011f/ffc003ff 54000008/ff00001f 90000009/9f00001f 91000129/ffc003ff 5280060a 9baa2500 a9427bfd a9414ff4 a8c357f6",
+      "reference_instruction": 3,
+      "first_instruction": 0,
+      "count_instruction": 1
+    }
+  ],
+  "device": [
+    {
+      "fingerprint": "d63f0100 52800000 a8c17bfd d65f03c0 90000008/9f00001f 91000108/ffc003ff f9000020 321c07e9 9ba92048 7100245f 9a9f3100 d65f03c0 14000000/fc000000 a9bf7bfd 910003fd 90000000/9f00001f",
+      "reference_instruction": 4,
+      "count_instruction": 9
+    },
+    {
+      "fingerprint": "d63f0100 52800000 a8c17bfd d65f03c0 90000008/9f00001f 91000108/ffc003ff f9000020 52800609 9ba92048 7100245f 9a9f3100 d65f03c0 14000000/fc000000 a9bf7bfd 910003fd 90000000/9f00001f",
+      "reference_instruction": 4,
+      "count_instruction": 9
+    }
+  ],
+  "device_instance_offset": [
+    {
+      "fingerprint": "d63f0100 52800000 a8c17bfd d65f03c0 f9000020 7100205f 54000008/ff00001f f9400008/ffc003ff 321c07e9 9ba92040 d65f03c0 d2800000 d65f03c0 14000000/fc000000 a9bf7bfd 910003fd",
+      "field_instruction": 7
+    }
+  ]
+}

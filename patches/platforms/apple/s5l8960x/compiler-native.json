@@ -1,0 +1,8 @@
+{
+  "backend_path": "/System/Library/PrivateFrameworks/AGXCompilerCore.framework/AGXCompilerCore",
+  "backend_load": "90000000/9f00001f 91000000/ffc003ff 528000a1 94000000/fc000000",
+  "compose_path": "/System/Library/PrivateFrameworks/GPUCompiler.framework/",
+  "compose_function": "__Z21openLibComposeFiltersv",
+  "resource_directory": "/System/Library/PrivateFrameworks/GPUCompiler.framework/./Libraries",
+  "reply_error": "34000018/ff00001f 2a1803e2"
+}

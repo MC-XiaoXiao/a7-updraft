@@ -1,0 +1,49 @@
+{
+  "reference": {
+    "author": "Apple Inc.",
+    "product": "iPhone6,1 / N51AP",
+    "version": "12.5.8",
+    "build": "16H88"
+  },
+  "native": {
+    "author": "Apple Inc.",
+    "product": "iPad5,1 / J96AP",
+    "version": "13.7",
+    "build": "17H35"
+  },
+  "instance_size": 168,
+  "parent": "AppleUSBHostCompositeDevice",
+  "instance_overrides": {
+    "0": "0xfffffff008445540",
+    "1": "0xfffffff008445544",
+    "7": "0xfffffff00844555c",
+    "167": "0xfffffff008445568",
+    "169": "0xfffffff008445614",
+    "170": "0xfffffff0084456b8"
+  },
+  "meta_overrides": {
+    "0": "0xfffffff0084456d4",
+    "1": "0xfffffff0084456d8",
+    "12": "0xfffffff0084456dc"
+  },
+  "implementation": {
+    "code_range": [
+      "0xfffffff008445540",
+      "0xfffffff008445778"
+    ],
+    "module_init": "0xfffffff00844572c",
+    "virtual_loads_changed": 6,
+    "virtual_slot_change": "Dispatch at slot 12 shifts following slots by one",
+    "parent_layout": "Provider pointer at byte 136 and object size 168 retained",
+    "behavior": "Original one-configuration requirement and three SetConfiguration attempts retained"
+  },
+  "structure_reference": {
+    "project": "MI6_iOS",
+    "paths": [
+      "drivers/wifi",
+      "tools/project/build/drivers.py"
+    ],
+    "scope": "Directory and shared build entry only"
+  },
+  "hardware_verified": false
+}

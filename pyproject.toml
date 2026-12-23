@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "XNUProject"
+version = "0.1.0"
+description = "Apple A7 kernel build and USB debugging framework"
+requires-python = ">=3.11"
+dependencies = ["pyusb>=1.2"]
+
+[project.optional-dependencies]
+# Dependencies of the pinned DyldExtractor checkout used for donor reconstruction.
+dyld-port = ["capstone==4.0.2", "progressbar2", "setuptools<81"]
+
+[tool.setuptools.packages.find]
+where = ["tools"]
+include = ["project*"]
+

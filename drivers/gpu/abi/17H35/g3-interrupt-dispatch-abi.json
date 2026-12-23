@@ -1,0 +1,171 @@
+{
+  "target": "arm64 iOS13.7 / normal A7 firmware IRQ and completion messages",
+  "source_class": "AGXG3FirmwareInterruptDispatch",
+  "instance_bytes": 72,
+  "inputs_bytes": 72,
+  "fields": {
+    "accelerator": 0,
+    "runtime": 8,
+    "bus": 16,
+    "event_state": 24,
+    "completion_sources": 32,
+    "other_messages": 56
+  },
+  "native": {
+    "16H88": {
+      "functions": {
+        "0xfffffff008759284": {
+          "address": "0xfffffff008759284",
+          "size": 372
+        },
+        "0xfffffff008760ff8": {
+          "address": "0xfffffff008760ff8",
+          "size": 152
+        },
+        "0xfffffff008759d10": {
+          "address": "0xfffffff008759d10",
+          "size": 1356
+        },
+        "0xfffffff00875a284": {
+          "address": "0xfffffff00875a284",
+          "size": 896
+        },
+        "0xfffffff00875a86c": {
+          "address": "0xfffffff00875a86c",
+          "size": 276
+        },
+        "0xfffffff00877c630": {
+          "address": "0xfffffff00877c630",
+          "size": 1888
+        },
+        "0xfffffff0087440e8": {
+          "address": "0xfffffff0087440e8",
+          "size": 148
+        },
+        "0xfffffff008747c34": {
+          "address": "0xfffffff008747c34",
+          "size": 276
+        },
+        "0xfffffff00871fbc8": {
+          "address": "0xfffffff00871fbc8",
+          "size": 196
+        },
+        "0xfffffff008731d34": {
+          "address": "0xfffffff008731d34",
+          "size": 32
+        }
+      }
+    },
+    "17H35": {
+      "functions": {
+        "0xfffffff00684b7ac": {
+          "address": "0xfffffff00684b7ac",
+          "size": 196
+        },
+        "0xfffffff00762bf74": {
+          "address": "0xfffffff00762bf74",
+          "size": 56
+        },
+        "0xfffffff00762bfac": {
+          "address": "0xfffffff00762bfac",
+          "size": 24
+        },
+        "0xfffffff00762c4b8": {
+          "address": "0xfffffff00762c4b8",
+          "size": 8
+        },
+        "0xfffffff00762c4c0": {
+          "address": "0xfffffff00762c4c0",
+          "size": 8
+        },
+        "0xfffffff00762cb9c": {
+          "address": "0xfffffff00762cb9c",
+          "size": 32
+        },
+        "0xfffffff00762cbbc": {
+          "address": "0xfffffff00762cbbc",
+          "size": 116
+        },
+        "0xfffffff00762c674": {
+          "address": "0xfffffff00762c674",
+          "size": 660
+        },
+        "0xfffffff00762fad0": {
+          "address": "0xfffffff00762fad0",
+          "size": 276
+        },
+        "0xfffffff00762fbe4": {
+          "address": "0xfffffff00762fbe4",
+          "size": 316
+        }
+      }
+    }
+  },
+  "headers": [
+    {
+      "path": "build/apple/s5l8960x/headers/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/IOKit/IOEventSource.h"
+    },
+    {
+      "path": "build/apple/s5l8960x/headers/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/IOKit/IOInterruptEventSource.h"
+    }
+  ],
+  "profile": "Normal physical interrupt0, equivalent firmware software interrupt4; optional firmware interface(old+352), flagged source(old owner3625) and private debug capture absent. Bootstrap source remains until configure replaces action/refcon under the real work-loop gate. No new validation or fallback mode added.",
+  "install": "Copies borrowed inputs, then actual IOEventSource setRefcon and setAction via AGXG3FirmwareRuntime/AGXG3FirmwareInterrupt; no source object replacement, extra IRQ or vtable patch. Runtime/interrupt/event objects remain256/24/48 bytes.",
+  "flow": [
+    "When entry policy power1 write GPU0xac8=0, like normal native firmware82",
+    "Snapshot event-ring write, consume old44B records; type0 uses existing real alive handshake; type1 restores completedChannels; other messages use the configured backend",
+    "For any type1, after the entire read snapshot and all DMB/read updates, signal actual IOInterruptEventSource objects in old owner3432, scheduler+48, scheduler+96 order; exactly once each even for zero bitmap or multiple type1 messages",
+    "Drain actual log, trace and copied36B statistics rings in original order",
+    "Invoke concrete accelerator completePowerOff, rechecking live request/debug/capability and source event-ring pending before native META/stamp idle logic"
+  ],
+  "type1": {
+    "native": "0xfffffff008747c34",
+    "wire": "type1 then four little-endian U32 masks at+4/+8/+12/+16",
+    "flow": "Copy all16B bitmap before timestamp/notifications, like native arguments passed by value; write native mach_absolute_time to live event policy last_activity; iterate word0..3 then low-set bits ascending, call actual13 event-machine slot49 notifyChannel(SInt32 channel,UInt32 reason0)",
+    "slot49": "0xfffffff00684b7ac; restored declaration replaces untyped retainedNativeMethod_49 without moving/changing original vtable target; real method wakes channel CPU-stamp address and whole event machine, plus retained native error-source/trace policy",
+    "completion_stamp": "Does not write or synthesize any CPU completion stamp. GPU/firmware producer must have updated real completion storage. Notification alone does not establish completion.",
+    "batch_state": "Per-drain local Messages object and sink; completion_seen never stored in shared dispatcher state, preserving stack-local batch semantics"
+  },
+  "pending_ring_correction": {
+    "native": "0xfffffff008757bf0 firmware29 loads pointer old+816",
+    "actual": "Firmware-to-CPU ControlIndices region11,44B records region15; checked before META query",
+    "distinct": "CPU-to-firmware20B device-control command indices old+784 / region23 / records27 do not supply this predicate",
+    "regression": "48 cases vary real regions11/23 independently; integration publishes a second event during first notification, verifies first read snapshot leaves pending and prevents META/PM acknowledgement until second actual IRQ"
+  },
+  "validation": {
+    "tests": [
+      "tests/test_interrupt_dispatch.py",
+      "tests/test_idle_power.py",
+      "tests/test_firmware_events.py"
+    ],
+    "whole_normal_IRQ_cases": 96,
+    "bitmap_snapshot_mutation": true,
+    "actual_IRQ_kinds": [
+      "edge",
+      "level"
+    ],
+    "integration": "Source IOService155 requests PM0 and waits for native CPU stamp; actual IRQ drains completion while producer adds a late record beyond write snapshot; no META query or PM ack until next actual IRQ. Second IRQ consumes late record/stats and directly completes native idle/stop/power0/ack; PM1 reset waits for new alive IRQ using same installed action; all three completion software sources remain unchanged for pure alive message. No explicit PM follow-up injection.",
+    "provided": "Clock, system thread/work-loop wake endpoints, software event storage, CPU stamp progress, register responses and fresh firmware alive. PM acknowledged via actual uninitialized return branch. Full scheduler, other control-message backend/recovery, PM registration and hardware GPU remain unverified."
+  },
+  "incomplete": "Full control message4/7/8/9 recovery (delegated), completion software-event worker scheduling, PM registration/initialized asynchronous scheduling, optional flagged/interface/capture modes, full service/GL startup/lifetime and real device GPU execution.",
+  "native_method_ABI": {
+    "source_vtable": "0xfffffff0070a4bd8",
+    "methods": [
+      {
+        "name": "__ZN13IOEventSource9setActionEPFvP8OSObjectzE",
+        "address": "0xfffffff00762bf74",
+        "slot": 20
+      },
+      {
+        "name": "__ZNK13IOEventSource9getActionEv",
+        "address": "0xfffffff00762bfac",
+        "slot": 21
+      },
+      {
+        "name": "__ZN22IOInterruptEventSource17interruptOccurredEPvP9IOServicei",
+        "address": "0xfffffff00762cb9c",
+        "slot": 31
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "author": "Apple Inc.",
+  "class": "AppleBCMWLANCommandQueue",
+  "source_range": [
+    "0xfffffff008052d34",
+    "0xfffffff008053784"
+  ],
+  "instructions": 653,
+  "switch": {
+    "table": "0xfffffff008053594",
+    "entries": 7,
+    "encoding": "Rebuilt signed32-bit label differences, not original raw offsets"
+  },
+  "instance_bytes": [
+    88,
+    88
+  ],
+  "vtable_slots": [
+    15,
+    16
+  ],
+  "meta_vtable_slots": [
+    13,
+    14
+  ],
+  "fields": {
+    "12": "Capacity, in OSObject alignment padding",
+    "16": "Count",
+    "24": "Retained IOCommandGate",
+    "32": "Waiter/wakeup flag",
+    "40": "lck_grp_attr_t pointer",
+    "48": "lck_grp_t pointer",
+    "56": "lck_attr_t pointer",
+    "64": "lck_spin_t pointer",
+    "72": "Intrusive head/next sentinel",
+    "80": "Tail/previous sentinel"
+  },
+  "node_links": {
+    "parent": "IOCommand,32 bytes in both kernels",
+    "next": 16,
+    "previous": 24
+  },
+  "base_padding_evidence": "Original and native OSObject C2 constructors write vptr at0 and retainCount at8; OSObject::init returns1. Three actual instruction scenarios preserve offset12 across both calls. XNU OSObject.h declares only mutable int retainCount after the vptr",
+  "lock_evidence": {
+    "old_allocate": "0xfffffff0077521a8",
+    "old_free": "0xfffffff007752260",
+    "old_lock": "0xfffffff007752370",
+    "old_unlock": "0xfffffff0077526fc",
+    "identity": "Original allocation stores spin type17 and records spin-group counters. XNU arm/locks_arm.c lck_spin_alloc_init/free and kern/locks.c resource routines establish the named native APIs. Mutex type34 is distinct",
+    "guard": "Original guard kinds0/2 unlock spin, kind1 unlocks mutex, other kinds do nothing; caller wrappers retain kind2"
+  },
+  "virtual_loads": 13,
+  "instance_field_shift": 0,
+  "preserved_ownership": "Enqueue/head insertion retain. Dequeue releases the queue reference before returning the node. Drain performs the additional original release. Filter moves selected nodes to the supplied list and releases; no cleanup or retain added",
+  "map_actions": {
+    "0": "Continue",
+    "1": "Stop and return null",
+    "2": "Return current node",
+    "3": "Remove/release and continue",
+    "4": "Detach and return node without release",
+    "5": "Move to head and return",
+    "6": "Move to tail and return",
+    "other": "Original panic"
+  },
+  "imports": "QueueImports.json; all24 function imports bind to named native APIs",
+  "verification": {
+    "queue_scenarios": 182,
+    "integration_scenarios": 24,
+    "scope": "Actual queue source, initialization failures, resources/free, intrusive invariants, ordering, capacity, callbacks, filter and guard dispatch; actual Commander/queue linkage across packet handoff and completion",
+    "integration_boundaries": [
+      "USB",
+      "Kernel locks, time, mbuf and formatting/log APIs",
+      "Core idle/watchdog notification",
+      "CoreCapture APIs; separate4 scenarios execute restored capture packing"
+    ],
+    "not_verified": [
+      "Physical USB/HSIC",
+      "Kernel concurrency",
+      "Whole WLAN boot"
+    ],
+    "hardware_verified": false
+  }
+}

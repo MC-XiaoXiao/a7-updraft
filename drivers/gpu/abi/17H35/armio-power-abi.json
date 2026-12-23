@@ -1,0 +1,71 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "provider_class": "AppleARMIODevice",
+  "instance_bytes": 216,
+  "vtable_address_point": "0xfffffff006dcf410",
+  "methods": {
+    "clockGate": {
+      "address": "0xfffffff005fc3db4",
+      "virtual_slot": 173,
+      "size": 172,
+      "trace_id": "0x5070000",
+      "arguments": [
+        "provider",
+        "u32 state",
+        "u32 device-tree clock-gates index"
+      ]
+    },
+    "powerGate": {
+      "address": "0xfffffff005fc3e60",
+      "virtual_slot": 174,
+      "size": 184,
+      "trace_id": "0x5070004",
+      "arguments": [
+        "provider",
+        "u32 state",
+        "u32* previous",
+        "u32 device-tree power-gates index"
+      ]
+    }
+  },
+  "native_parent_dispatch": {
+    "class": "AppleARMIO",
+    "clock_slot": 172,
+    "power_slot": 173
+  },
+  "analysis_only_fields": {
+    "armio_parent": 136,
+    "clock_count": 160,
+    "clock_ids": 168,
+    "power_count": 176,
+    "power_ids": 184
+  },
+  "gate_selection": "Driver passes device-tree gate index 0; native provider resolves its own clock-gates and power-gates arrays. n51ap contains one entry 124 in each. Native return values are forwarded by assembly tail calls.",
+  "source": [
+    "kernel/AGXG3NativePlatform.S",
+    "include/AGXG3NativePlatform.h",
+    "kernel/AGXG3PlatformPower.cpp"
+  ],
+  "hardware_execution": false,
+  "contract": "Native 17H35 vtable dispatch; no copied iOS 12 slots, private object offsets or absolute function addresses in production. Provider initialization and PMGR remain native.",
+  "scope": "Normal G3 firmware-mode platform gates and Fender start/stop; GPU quiescence is required before stop, firmware alive is validated separately by AGXG3FirmwareRuntime. No new timeout, retry or gate-error branch.",
+  "start_delay": {
+    "wrapper": "0xfffffff0075f82fc",
+    "wrapper_bytes": 8,
+    "core": "0xfffffff0070efbc8",
+    "argument": 10,
+    "nanoseconds_per_unit": 1000,
+    "api": "IODelay(10)",
+    "units": "microseconds",
+    "validation": "Both wrappers execute MOV w1,#1000 and branch to the clock-delay primitive; the oracle checks x0=10 and x1=1000 at that primitive"
+  },
+  "validation": {
+    "test": "tests/test_platform_power.py",
+    "original_execution": "G3 ProbeConfig full start and inline stop; original iOS 12 AppleARMIODevice clockGate/powerGate bodies and IODelay unit wrapper",
+    "native_execution": "17H35 AppleARMIODevice gate methods, IODelay wrapper, real IOMemoryMap getter, compiled virtual-slot assembly thunks and AGXG3PlatformPower start/stop",
+    "provided": "Lower AppleARMIO gate dispatch, donor map getter, Fender hardware completion and clock-delay primitive",
+    "cases": "Restored n51ap with immediate/delayed handshake, no-GPC, KF, model-slow, repeated start/stop, original ignored nonzero gate results, native output/status/index validation",
+    "integration": "tests/test_firmware_runtime.py executes platform start before native command-gate firmware boot and stop before resource/map release"
+  }
+}

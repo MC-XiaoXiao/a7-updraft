@@ -1,0 +1,17 @@
+{
+  "source_dir": "userspace",
+  "programs": {
+    "libN51WirelessProximity.dylib": {
+      "sources": ["WirelessProximityHost.m"],
+      "cflags": ["-fobjc-arc", "-Os"],
+      "ldflags": [
+        "-dynamiclib",
+        "-Wl,-platform_version,ios,{ios},{sdk},-adhoc_codesign",
+        "-Wl,-install_name,/usr/lib/libN51WirelessProximity.dylib",
+        "-F{sdk_root}/System/Library/PrivateFrameworks",
+        "-framework", "Foundation",
+        "-framework", "WPDaemon"
+      ]
+    }
+  }
+}

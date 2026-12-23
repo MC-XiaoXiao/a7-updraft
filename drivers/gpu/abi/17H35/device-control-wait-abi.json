@@ -1,0 +1,78 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "helper": {
+    "address": "0xfffffff00689167c",
+    "size": 332
+  },
+  "arguments": [
+    "firmware",
+    "20-byte device-control record",
+    "u32 flags"
+  ],
+  "analysis_only_fields": {
+    "accelerator": 424,
+    "indices": 792,
+    "accelerator_gate": 3360,
+    "accelerator_interval_seconds": 3112
+  },
+  "gate": {
+    "class": "IOCommandGate",
+    "virtual_slot": 29
+  },
+  "policy": {
+    "wait_flag": 2,
+    "submit_error": "Propagate before time conversion or waiting",
+    "time_start": "mach_absolute_time before nanoseconds_to_absolutetime",
+    "time_conversion": "u64(intervalSeconds) * 1000000000 ns",
+    "wait": "Busy poll shared volatile indices; no IODelay or extra gate hold",
+    "error": "0xe00002bc (kIOReturnError), not a newly introduced timeout status",
+    "snapshot": "u32 read index before runAction",
+    "submitted_slot": "u32 output from submitted gate action",
+    "distance": "u32(submittedSlot - initialRead), without an 8-bit mask",
+    "loop_exit": "u32(read - initialRead) > distance, or read == write, or u64(now - start) >= timeout ticks",
+    "final_result": "Fresh read; success iff u32(read - initialRead) > distance, otherwise diagnostic and kIOReturnError even if ring is empty",
+    "boundary": "Read progress at the timeout boundary still determines the final result"
+  },
+  "source": [
+    "kernel/AGXG3DeviceControlWait.cpp",
+    "AGXG3FirmwareRuntime::submitDeviceControlSync",
+    "AGXG3DeviceControl::readIndex"
+  ],
+  "native_policy_used": "17H35",
+  "hardware_execution": false,
+  "command_names_table": {
+    "address": "0xfffffff006f64710",
+    "size": 128
+  },
+  "command_names": [
+    "SubmitTA",
+    "Submit3D",
+    "SubmitCL",
+    "DeviceSetGARTPhysical",
+    "PerfCtrSamplerSetBuffer",
+    "PerfCtrSamplerReset",
+    "PerfCtrSamplerStart",
+    "PerfCtrSamplerStop",
+    "PerfCtrSamplerCommitCounterList",
+    "RDESetBuffer",
+    "RDESetBufferState",
+    "RDECommitCommandTable",
+    "DevicePMAllocation",
+    "AckChannelError",
+    "GPUIdlePowerOff",
+    "Unknown"
+  ],
+  "native_clock_symbols": {
+    "_mach_absolute_time": "0xfffffff0071faf34",
+    "_nanoseconds_to_absolutetime": "0xfffffff0071fb3f0"
+  },
+  "validation": {
+    "test": "tests/test_device_control_wait.py",
+    "original_calls": 329,
+    "wait_component_calls": 322,
+    "scope": "Complete original mother helper, with member-pointer conversion and gate submission endpoint supplied; compiled read snapshot and wait component, with same clock/conversion and firmware progress inputs",
+    "integration": "tests/test_firmware_runtime.py executes compiled sync wrapper, actual native command gate, A7 producer, Fender kick and shared backing; no-wait flags, consumed during gate, later pending work, index wrap, timeout and actual detached-gate NotReady return are checked",
+    "provided": "Clock/timebase conversion, register values, firmware consumption and lower providers; no GPU command execution or completion"
+  }
+}

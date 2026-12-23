@@ -1,0 +1,101 @@
+{
+  "defaults": {
+    "soc": "s5l8960x",
+    "chip_id": "0x8960",
+    "workspace": "build/apple/s5l8960x/{board}",
+    "evidence": "https://github.com/libimobiledevice/libirecovery/blob/1.2.0/src/libirecovery.c"
+  },
+  "boards": {
+    "n51ap": {
+      "product": "iPhone6,1",
+      "model": "iPhone 5s",
+      "board_code": "N51",
+      "family": "iphone-a7",
+      "board_id": "0x00",
+      "capabilities": {"cellular": true},
+      "profile": "n51ap/profile.json"
+    },
+    "n53ap": {
+      "product": "iPhone6,2",
+      "model": "iPhone 5s",
+      "board_code": "N53",
+      "family": "iphone-a7",
+      "board_id": "0x02",
+      "capabilities": {"cellular": true},
+      "profile": "n53ap/profile.json"
+    },
+    "j71ap": {
+      "product": "iPad4,1",
+      "model": "iPad Air",
+      "board_code": "J71",
+      "family": "ipad-air-a7",
+      "board_id": "0x10",
+      "capabilities": {"cellular": false}
+    },
+    "j72ap": {
+      "product": "iPad4,2",
+      "model": "iPad Air",
+      "board_code": "J72",
+      "family": "ipad-air-a7",
+      "board_id": "0x12",
+      "capabilities": {"cellular": true}
+    },
+    "j73ap": {
+      "product": "iPad4,3",
+      "model": "iPad Air",
+      "board_code": "J73",
+      "family": "ipad-air-a7",
+      "board_id": "0x14",
+      "capabilities": {"cellular": true}
+    },
+    "j85ap": {
+      "product": "iPad4,4",
+      "model": "iPad mini 2",
+      "board_code": "J85",
+      "family": "ipad-mini-a7",
+      "board_id": "0x0a",
+      "capabilities": {"cellular": false}
+    },
+    "j86ap": {
+      "product": "iPad4,5",
+      "model": "iPad mini 2",
+      "board_code": "J86",
+      "family": "ipad-mini-a7",
+      "board_id": "0x0c",
+      "capabilities": {"cellular": true}
+    },
+    "j87ap": {
+      "product": "iPad4,6",
+      "model": "iPad mini 2",
+      "board_code": "J87",
+      "family": "ipad-mini-a7",
+      "board_id": "0x0e",
+      "capabilities": {"cellular": true}
+    },
+    "j85map": {
+      "product": "iPad4,7",
+      "model": "iPad mini 3",
+      "board_code": "J85m",
+      "family": "ipad-mini-a7",
+      "board_id": "0x32",
+      "capabilities": {"cellular": false},
+      "profile": "j85map/profile.json"
+    },
+    "j86map": {
+      "product": "iPad4,8",
+      "model": "iPad mini 3",
+      "board_code": "J86m",
+      "family": "ipad-mini-a7",
+      "board_id": "0x34",
+      "capabilities": {"cellular": true}
+    },
+    "j87map": {
+      "product": "iPad4,9",
+      "model": "iPad mini 3",
+      "board_code": "J87m",
+      "family": "ipad-mini-a7",
+      "board_id": "0x36",
+      "capabilities": {"cellular": true}
+    }
+  }
+}

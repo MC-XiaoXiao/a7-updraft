@@ -1,0 +1,70 @@
+{
+  "build": "16H88",
+  "architecture": "arm64",
+  "accelerator_wrapper": {
+    "class_name": "AGXAcceleratorG3_B0",
+    "virtual_slot": 323,
+    "address": "0xfffffff008744994",
+    "size": 88
+  },
+  "firmware_registration": {
+    "class_name": "AGXFirmware",
+    "virtual_slot": 52,
+    "address": "0xfffffff008759230",
+    "size": 72
+  },
+  "gart_catalog": {
+    "class_name": "AGXGartG3ThruG9",
+    "virtual_slot": 34,
+    "address": "0xfffffff00876b418",
+    "size": 8
+  },
+  "analysis_only_fields": {
+    "gart_catalog_descriptor": 728,
+    "accelerator_running": 3547,
+    "firmware_catalog_pointer": 976,
+    "firmware_token_pointer": 960
+  },
+  "shared_data": {
+    "catalog_bytes": 64,
+    "token_bytes": 32,
+    "entry_count": 8,
+    "root": "Raw physical address; no PTE encoding",
+    "token": "Firmware encoded catalog[31:22], directory[21:12], leaf[11:0]"
+  },
+  "flow": [
+    "Resolve raw root, or zero for null space",
+    "Resolve current token according to host version",
+    "Write u64 CatalogAddresses[context], then u32 ContextTags[context]",
+    "If accelerator running: submit type=3/context with flags=1, no consumer wait",
+    "Submission failure does not roll back table writes"
+  ],
+  "host_token_policy": "Caller supplies encoded token; null space sets root zero but token remains caller input",
+  "new_api": "AGXG3FirmwareRuntime::registerContext(context, space, kick, intervalSeconds, running)",
+  "source": [
+    "kernel/AGXG3FirmwareContexts.cpp",
+    "AGXG3FirmwareSharedMemory::setContextCatalog",
+    "AGXG3AddressSpace::generationToken"
+  ],
+  "record": {
+    "bytes": 20,
+    "defined_original_words": {
+      "0": "3 (DeviceSetGARTPhysical)",
+      "1": "context ID"
+    },
+    "tail": "Original caller does not initialize last 12 bytes; new driver zeros its own unused words, no semantic fields assigned"
+  },
+  "contract": "Caller owns valid context ID, serializes registration and retains task/shared mappings. running is accelerator state, separate from alive. Null space is original unbind path. No extra bounds check, wait, rollback or automatic generation publication.",
+  "validation": {
+    "test": "tests/test_firmware_contexts.py",
+    "new_api_comparisons": 30,
+    "original_api_difference_cases_per_version": 20,
+    "original_execution": "Complete accelerator wrapper, GART root/current-generation getter as applicable, firmware registration, submit helper and original ready-state META producer/doorbell",
+    "native_execution": "Compiled register API with actual shared allocations, private task root, shared leaf backing, native command gate, G3 Fender/doorbell and published page-table generations",
+    "provided": "Original physical descriptor getter, member-pointer conversion and gate submission/wake endpoint; new physical pages/provider, register responses and loop locking supplied",
+    "comparison": "Full eight-entry catalog/token arrays and canonical table-store/submit/index/doorbell trace. Only defined first 8 bytes of original record compared; source tail undefined. Actual new detached gate NotReady propagates with writes retained."
+  },
+  "incomplete": "Normal G3 context-ID ownership/eviction and four-ID task storage are now implemented in AGXG3ContextManager with native event-stamp eligibility. Full IOAccel task/service attachment and event-machine creation, fence/invalidation backend, actual GPU completion, recovery and hardware validation remain pending.",
+  "hardware_execution": false,
+  "return_contract": "New typed API returns IOReturnSuccess when no notification is required, otherwise forwards submission status. Original inactive wrapper x0 is not interpreted as an IOReturn."
+}

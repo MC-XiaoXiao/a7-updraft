@@ -1,0 +1,33 @@
+{
+  "native_build": "17H35",
+  "retained_build": "16H88",
+  "request_type": 1,
+  "packed_options": "nonzero and bit1 clear",
+  "retained_reply": {
+    "serializer": "0x1a5e65748..0x1a5e65898",
+    "fields": 6,
+    "encoding": "six uint64 little-endian byte lengths, each followed by its bytes"
+  },
+  "native_reply": {
+    "receiver": "0x19460b858",
+    "fields": 7,
+    "additional_field": "debugInstrumentation",
+    "encoding": "same six fields followed by uint64 zero for absent donor instrumentation"
+  },
+  "translation": {
+    "changes_gpu_code": false,
+    "changes_reflection": false,
+    "checks_all_field_bounds": true,
+    "allows_already_native_reply": true,
+    "maximum_donor_payload_bytes": 33554432,
+    "invalid_reply": "return compiler error before the native parser"
+  },
+  "runtime_evidence": {
+    "before": "agx-pipeline-precompile-2026-11-14-215444.ips",
+    "after": "local/gpu/device-runtime/ui-cache-verify-37.log",
+    "precompiled_render_pipelines": 37,
+    "strict_new_process_verify_passed": 37,
+    "runtime_compilation_disabled": true,
+    "global_cache_disabled": true
+  }
+}

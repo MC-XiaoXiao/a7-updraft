@@ -1,0 +1,35 @@
+{
+  "author": "Apple Inc.",
+  "source_range": [
+    "0xfffffff007fe9868",
+    "0xfffffff007fe9cb0"
+  ],
+  "instructions": 274,
+  "entry": "0xfffffff007fe9868",
+  "udp_helper": "0xfffffff007fe9c14",
+  "arguments": [
+    "32-bit prefix offset",
+    "mbuf chain"
+  ],
+  "hsic_call_offset": 16,
+  "native_imports": "PacketParserImports.json; six reviewed named mbuf/memory APIs, no Core dependency",
+  "constant": {
+    "original": "0xfffffff007044000",
+    "bytes": "001018",
+    "copied_bytes": 3,
+    "evidence": "Original memcmp call compares exactly3 bytes; surrounding original image data is not copied"
+  },
+  "preserved_behavior": [
+    "Sum segment lengths before parsing. Preserve direct-data and mbuf_copydata branches",
+    "Original first-header fallback reads4 bytes from packet offset0; contiguous path reads at the caller offset",
+    "Preserve little-endian leading-field comparisons, later byte swaps, LLC/vendor paths and special marker behavior",
+    "UDP helper returns8 for ordinary ports; for source/destination53,67 or5353 it returns the UDP length field plus8",
+    "Original packet-length comparisons and possible results beyond the supplied logical packet length are not rewritten or guarded"
+  ],
+  "verification": {
+    "tests": 4,
+    "scenarios": 836,
+    "scope": "Actual original/restored parser and UDP helper, fragmented/truncated inputs and explicit mbuf API/memcmp boundaries; no transmission"
+  },
+  "hardware_verified": false
+}

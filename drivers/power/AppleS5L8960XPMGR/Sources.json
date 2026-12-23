@@ -1,0 +1,43 @@
+{
+  "implementation": "Reconstructed N51 hardware subclass; ApplePMGR and AppleARMPlatform remain native iOS 13 providers",
+  "inheritance": [
+    "IOService",
+    "ApplePMGR",
+    "AppleS5L8960XPMGR"
+  ],
+  "reference": {
+    "author": "Apple Inc. (original binary implementation)",
+    "product": "iPhone6,1 / N51AP",
+    "version": "12.5.8",
+    "build": "16H88",
+    "register_mapping": "0xfffffff0084668a4",
+    "offset_mapping": "0xfffffff0084668d8",
+    "driver_initialization": "0xfffffff008466930",
+    "pll4_divisors": [
+      5,
+      7,
+      8,
+      9
+    ],
+    "evidence": "OSMetaClass, inherited virtual table, register accesses, ARM64 arithmetic and original IOKit personality"
+  },
+  "native_provider": {
+    "class": "ApplePMGR",
+    "bundle": "com.apple.driver.ApplePMGR",
+    "bindings": "Recovered from the selected image by tools/project/analysis/pmgr_abi.py",
+    "layout": "OSMetaClass size and recovered virtual count; compiler output checked against the selected provider",
+    "retained_methods": "Opaque generated declarations link to original native bodies; no generic PMGR stubs",
+    "dynamic_contracts": [
+      "native constructor",
+      "private register helpers",
+      "provider clock getter",
+      "CPU domain",
+      "voltage transition feature",
+      "optional power conversion hook"
+    ]
+  },
+  "validation": {
+    "host": "tools/project/tests/test_platform_pmgr.py",
+    "hardware": "initDriver and initHardware completed on ECID 0000040FCB3B43D0; screen IMG_20261112_103143.jpg; later platform actions remain unverified"
+  }
+}

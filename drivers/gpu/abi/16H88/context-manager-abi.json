@@ -1,0 +1,78 @@
+{
+  "build": "16H88",
+  "architecture": "arm64",
+  "profile": {
+    "class": "AGXAcceleratorG3_B0",
+    "getters": {
+      "context_count": {
+        "virtual_slot": 273,
+        "address": "0xfffffff008767a64",
+        "size": 8
+      },
+      "reserved_count": {
+        "virtual_slot": 274,
+        "address": "0xfffffff008767a6c",
+        "size": 8
+      },
+      "grouped_ids": {
+        "virtual_slot": 275,
+        "address": "0xfffffff008767a74",
+        "size": 8
+      }
+    },
+    "context_count": 8,
+    "reserved_count": 1,
+    "grouped_ids": false,
+    "device_context": 0,
+    "device_id_field": 3,
+    "normal_task_id_field": 0
+  },
+  "acquire": {
+    "address": "0xfffffff008746d50",
+    "size": 968
+  },
+  "policy": {
+    "initial_free_stack": [
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "pop_order": "1 through 7",
+    "age": "u32 counter increments on every acquire, including existing bindings",
+    "eligibility": "Retained native IOAccel event-list retire predicate; not timeout-based forced reuse",
+    "choice": "Scan 1..7, compare int32(oldest - age) >= 0, last eligible wins ties; u32 recency wrap retained",
+    "exhaustion": "After each no-candidate scan IOSleep(100); return -1 after the 500th sleep without another scan",
+    "replacement": "Clear previous owner ID[0], assign new owner/ID/group, include channel stamp, touch age/channel map, register once. Other channel mappings are not proactively cleared on replacement, matching normal G3 code.",
+    "release": "Clear owner/group/task ID; clear every matching channel map; push free stack; send null registration. No extra completion wait is added. Caller supplies completed fences/invalidation.",
+    "registration_return": "Ignored by original acquire/release and by new manager; no rollback or alternate successful mapping is invented"
+  },
+  "new_layout": "Driver-owned fixed arrays for the observed eight-context G3 profile, plus one IOMalloc channel map sized by native channel count. No copied donor C++ object layout; observed allocation failure returns false and init-owned memory is released normally after successful init.",
+  "source": [
+    "include/AGXG3ContextManager.h",
+    "kernel/AGXG3ContextManager.cpp",
+    "kernel/AGXG3NativeEvents.S"
+  ],
+  "validation": {
+    "test": "tests/test_context_manager.py",
+    "state_comparisons_per_version": 124,
+    "fields": "All owners, 64 wait-list words, eight ages/groups, seven free-stack entries and top, generation, channel map, four IDs for ten task fixtures",
+    "cases": "Free/reuse/completed eviction, every channel must retire, last-on-tie and generation wrap, ignored registration status, completion after sleep 1/499/500 and no completion, owned allocation failure",
+    "native_event_execution": "Actual two-version count/init/predicate/retire/reset/include bodies, with entry counters recorded; both IOSleep unit wrappers execute and clock-delay primitive is supplied",
+    "integration": "tests/test_firmware_contexts.py connects real task roots/shared leafs, native manager/event methods, root/tag registration, native command gate/Fender/doorbell; eight tasks, one completed eviction and fifteen bind/clear notifications",
+    "provided": "Kernel allocation, clock delay and GPU stamp writes; standalone register endpoint supplied. Integration executes concrete register API but still supplies GPU state and quiescence."
+  },
+  "incomplete": "Native accelerator service/event-machine creation and full IOAccel task attachment, resource fences/invalidation backend, actual GPU completion and recovery remain pending",
+  "hardware_execution": false,
+  "initialize": {
+    "address": "0xfffffff008745134",
+    "size": 656
+  },
+  "release": {
+    "address": "0xfffffff00874711c",
+    "size": 752
+  }
+}

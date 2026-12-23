@@ -1,0 +1,47 @@
+{
+  "author": "Apple Inc. (original channel-load event and native IO80211Controller/monitor implementation)",
+  "abi": "NativeChannelLoadABI.json",
+  "status": "Actual native scalar channel-load callback reused with original Source descriptor and percentage arithmetic; complete WLAN ABI closure remains unfinished",
+  "function": {
+    "old_entry": "0xfffffff007fb9fbc",
+    "native_entry": "0xfffffff006472e70",
+    "binding": {
+      "symbol": "_n51_wifi_native_channel_load",
+      "address": "0xfffffff006472e70",
+      "evidence": "NativeChannelLoadABI.json: exact descriptor8 UInt64/16 UInt32 reads,scalar CCA forwarding and signed32 interface value; Native monitor/interfaces/VIF base records own all private fields; residual Source descriptor is erased by the actual primary getter before tail dispatch"
+    }
+  },
+  "verification": {
+    "status": "compiled-and-statically-verified",
+    "native_callbacks": 1,
+    "images": [
+      {
+        "path": "build/apple/s5l8960x/wifi-core-private/core-private.macho",
+        "native_calls": 1,
+        "source_percentage_and_descriptor_preserved": true,
+        "native_getter_slots_checked": false
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-hsic/hsic-core-partial.macho",
+        "native_calls": 1,
+        "source_percentage_and_descriptor_preserved": true,
+        "native_getter_slots_checked": true
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-kexts/AppleBCMWLANCoreLegacy.kext/AppleBCMWLANCoreLegacy",
+        "native_calls": 1,
+        "source_percentage_and_descriptor_preserved": true,
+        "native_getter_slots_checked": true
+      }
+    ],
+    "scope": "Descriptor8/16,Source percentage arithmetic/call/cleanup,actual native scalar forwarding and signed interface value,native getter destinations and complete frozen native consumers only; no channel event,emulation or hardware execution",
+    "tests": 0,
+    "scenarios": 0,
+    "hardware_verified": false
+  },
+  "joint_partial_link": {
+    "objects": 54,
+    "remaining_dependencies": 17
+  },
+  "hardware_verified": false
+}

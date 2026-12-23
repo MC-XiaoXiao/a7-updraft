@@ -1,0 +1,57 @@
+diff --git a/scripts/pongoterm.c b/scripts/pongoterm.c
+index 5d2c4ba..d0b64ee 100644
+--- a/scripts/pongoterm.c
++++ b/scripts/pongoterm.c
+@@ -171,20 +171,37 @@ static int FoundDevice(libusb_context *ctx, libusb_device *dev, libusb_hotplug_e
+     if(r != LIBUSB_SUCCESS && r != LIBUSB_ERROR_NOT_FOUND)
+     {
+         ERR("libusb_detach_kernel_driver: %s", libusb_error_name(r));
++        libusb_close(handle);
+         return r;
+     }
+ 
+-    r = libusb_set_configuration(handle, 1);
++    // Reapplying the active configuration resets endpoints and transfer state.
++    // Linux normally configures Pongo during enumeration; preserve that state
++    // when reconnecting a client while Pongo is still producing output.
++    int configuration = 0;
++    r = libusb_get_configuration(handle, &configuration);
+     if(r != LIBUSB_SUCCESS)
+     {
+-        ERR("libusb_set_configuration: %s", libusb_error_name(r));
++        ERR("libusb_get_configuration: %s", libusb_error_name(r));
++        libusb_close(handle);
+         return r;
+     }
++    if(configuration != 1)
++    {
++        r = libusb_set_configuration(handle, 1);
++        if(r != LIBUSB_SUCCESS)
++        {
++            ERR("libusb_set_configuration: %s", libusb_error_name(r));
++            libusb_close(handle);
++            return r;
++        }
++    }
+ 
+     r = libusb_claim_interface(handle, 0);
+     if(r != LIBUSB_SUCCESS)
+     {
+         ERR("libusb_claim_interface: %s", libusb_error_name(r));
++        libusb_close(handle);
+         return r;
+     }
+ 
+@@ -607,6 +624,12 @@ static void* io_main(void *arg)
+                         memmove(buf, buf + outpos - 0x1000, 0x1000);
+                         outpos = 0x1000;
+                     }
++                    // Avoid flooding EP0 with ZLP reads during silent commands.
++                    // See checkra1n/PongoOS#204 (A7 console wedge).
++                    if(in_progress && outlen == 0)
++                    {
++                        usleep(50000);
++                    }
+                 }
+             }
+             if(ret != USB_RET_SUCCESS)

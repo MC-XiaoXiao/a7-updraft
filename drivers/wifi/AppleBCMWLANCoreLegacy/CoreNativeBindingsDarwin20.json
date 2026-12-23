@@ -1,0 +1,151 @@
+{
+  "0xfffffff005f4d878": {
+    "instructions": "d10203ff a9026ffc a90367fa a9045ff8 a90557f6 a9064ff4 a9077bfd 9101c3fd aa0503f6 aa0403f5 aa0303f4 aa0203f8 aa0103f7 aa0003f3 90000008/9f00001f f9400108/ffc003ff f9400108 f9000fe8 94000000/fc000000 37000060 3943a268 34000728 5280585a 72bc001a b4000738 f9400308 f9405108 aa1803e0",
+    "evidence": "CCDataStream submission preserves x0..x5 and reads OSData length through slot 20."
+  },
+  "0xfffffff005f4d9f0": {
+    "instructions": "d10203ff a9026ffc a90367fa a9045ff8 a90557f6 a9064ff4 a9077bfd 9101c3fd aa0503f6 aa0403f5 aa0303f4 aa0203f8 aa0103f7 aa0003f3 90000008/9f00001f f9400108/ffc003ff f9400108 f9000fe8 94000000/fc000000 37000060 3943a268 34000728 5280585a 72bc001a b4000738 f9400308 f9404908 aa1803e0",
+    "evidence": "The string overload uses the same six arguments and OSString length slot 18."
+  },
+  "0xfffffff005f4db68": {
+    "instructions": "d10103ff a9024ff4 a9037bfd 9100c3fd aa0103f3 90000008/9f00001f f9400108/ffc003ff f9400108 f9000fe8 b201f3e8 f9000be8 3201f3e8 b9000fe8 910043e0 910033e1 94000000/fc000000 f9400be1 b9400fe2 aa1303e0 94000000/fc000000",
+    "evidence": "Timestamp outputs feed the session creator as x1 and w2 with the original x1 as receiver."
+  },
+  "0xfffffff005f538c0": {
+    "instructions": "b4000301 f9419c09 b40002c9 f940b808 eb01011f 54000148 f940c00a 8b08014b eb01017f 540000c9 d1009029 eb08013f 540001a2 8b0a0129",
+    "evidence": "CoreCapture checks the same candidate pointer, ring extent and 36-byte record header."
+  },
+  "0xfffffff0064558d8": {
+    "vif_debug_list": true,
+    "evidence": "The Family VIF uses its staged capacity and output allocation when constructing the native formatter context."
+  },
+  "0xfffffff006470e60": {
+    "instructions": "d10443ff a90d6ffc a90e57f6 a90f4ff4 a9107bfd 910403fd 90000008/9f00001f f9400108/ffc003ff f9400108 f81c83a8 b4000901 aa0403f5 aa0203f6 aa0103f3 aa0003f4 910043e8",
+    "evidence": "Native WLAN still imports this tracing entry and forwards the packet and trace metadata."
+  },
+  "0xfffffff006472bb0": {
+    "instructions": "f940b400 b4000040 14000000/fc000000 52800020 d65f03c0",
+    "literal": {
+      "branch": 2,
+      "offset": 1264,
+      "text": "MPDU in AMPDU"
+    },
+    "evidence": "The monitor consumer labels the AMPDU histogram. Both wrappers return one if the controller has no monitor."
+  },
+  "0xfffffff006472bc4": {
+    "instructions": "d10143ff a90257f6 a9034ff4 a9047bfd 910103fd aa0203f3 aa0003f4 90000008/9f00001f f9400108/ffc003ff f9400108 f9000fe8 a900ffff 39001fff f940b400 b4000140 aa1303e2 94000000/fc000000 aa0003f5 f940b680 910043e1 910023e2 91001fe3",
+    "evidence": "BTC-v2 keeps the reason in x1 and the 72-byte numeric record in x2. The monitor reads flags at 0/4 and counters at 8/16/24/48/56/64."
+  },
+  "0xfffffff006472e70": {
+    "instructions": "d10203ff a9026ffc a90367fa a9045ff8 a90557f6 a9064ff4 a9077bfd 9101c3fd b40001c1 aa0203f3 aa0003f4 f9400435 d360feba b9401036 f940b400 b4000260 aa1503e1",
+    "evidence": "setChanCCA forwards the descriptor fields at +8 and +16 and the input measurement."
+  },
+  "0xfffffff006472fc4": {
+    "instructions": "d100c3ff a9027bfd 910083fd b4000141 f940b400 b4000240 aa0203e3 f9400428 b9401022 aa0803e1 a9427bfd 9100c3ff 14000000/fc000000",
+    "literal": {
+      "offset": 56,
+      "text": "setChanNoiseFloor"
+    },
+    "evidence": "The valid path forwards the reason pointer at +8, the 32-bit channel at +16, and the original measurement."
+  },
+  "0xfffffff006472fe0": {
+    "instructions": "d100c3ff a9027bfd 910083fd b4000141 f940b400 b4000240 aa0203e3 f9400428 b9401022 aa0803e1 a9427bfd 9100c3ff 14000000/fc000000",
+    "literal": {
+      "offset": 56,
+      "text": "setChanNoiseFloorLTE"
+    },
+    "evidence": "The valid path forwards the reason pointer at +8, the 32-bit channel at +16, and the original measurement."
+  },
+  "0xfffffff006478b4c": {
+    "instructions": "d10243ff a9074ff4 a9087bfd 910203fd aa0003f3 90000008/9f00001f f9400108/ffc003ff f9400108 90000009/9f00001f 91000129/ffc003ff f81e83a8 f9400128 f81d83a8 b9400928 b81e03a8 f9414800 d100a3b4 d100a3a4 528d3921 72b80601 52800122 aa1303e3 94000000/fc000000 340002c0 f9400268",
+    "evidence": "Both query property 9 on the primary controller and publish IO80211BSSID."
+  },
+  "0xfffffff006478c9c": {
+    "instructions": "d101c3ff a9035ff8 a90457f6 a9054ff4 a9067bfd 910183fd aa0303f6 aa0203f5 aa0103f4 aa0003f3 90000008/9f00001f f9400108/ffc003ff f9400108 f90017e8 910043a8 f90013e8 b201f3e8 a90123e8 aa0303e0 94000000/fc000000 8b1506a8",
+    "evidence": "The diagnostic handler takes the same interface, buffer, length and format arguments and formats hexadecimal bytes."
+  },
+  "0xfffffff0064793c4": {
+    "instructions": "d10143ff a9034ff4 a9047bfd 910103fd aa0003f3 90000008/9f00001f f9400108/ffc003ff f9400108 f81e83a8 f90013e1 f9414814 b5000174 52806168 90000009/9f00001f 91000129/ffc003ff",
+    "evidence": "The interface passes the original value on the stack to gate slot 168 and returns whether the action returned nonzero."
+  },
+  "0xfffffff006479518": {
+    "instructions": "d10503ff a9124ff4 a9137bfd 9104c3fd aa0003f3 910163e8 90000009/9f00001f f9400129/ffc003ff f9400129 f81e83a9 f80b411f 4f00e400 3c8a4100 3c894100 3c884100 3c874100 3c864100 3c854100 3c89c3e0 3c88c3e0 3c87c3e0 3c86c3e0 3c85c3e0 52800028 b9005be8 90000009/9f00001f 91000129/ffc003ff 3dc00120 3d8013e0 f9001fe8 90000008/9f00001f 91000108/ffc003ff 3dc00100 3d800be0 f9400008 f941bd08 d63f0100 f9400008 f9404d08 d63f0100 36000560",
+    "evidence": "The native primary interface owns its link-speed query and its stack request records."
+  },
+  "0xfffffff00647b064": {
+    "instructions": "d100c3ff a9027bfd 910083fd b4000080 94000000/fc000000 52800000 14000000/fc000000 52816928 90000009/9f00001f 91000129/ffc003ff 9000000a/9f00001f 9100014a/ffc003ff a900a3e9 f90003ea",
+    "evidence": "The primary updateLinkStatusStatic action calls the receiver with x0 and returns zero. Its gated body writes the (1,112) link-status prefix at +360.",
+    "literal": {
+      "offset": 32,
+      "text": "updateLinkStatusStatic"
+    }
+  },
+  "0xfffffff00647ca64": {
+    "instructions": "b4000040 14000000/fc000000 d100c3ff a9027bfd 910083fd 5281f248 90000009/9f00001f 91000129/ffc003ff 9000000a/9f00001f 9100014a/ffc003ff a900a3e9 f90003ea 90000000/9f00001f 91000000/ffc003ff 94000000/fc000000 a9427bfd 9100c3ff d65f03c0",
+    "evidence": "The primary updateChannelPropertyStatic action forwards the interface to the native property-4 query and publishes the channel properties.",
+    "literal": {
+      "offset": 24,
+      "text": "updateChannelPropertyStatic"
+    }
+  },
+  "0xfffffff00647e4f8": {
+    "instructions": "d10283ff a9097bfd 910243fd 90000008/9f00001f f9400108/ffc003ff f9400108 f81f83a8 b4000324 b4000083 b40004a2 f11fc47f 54000462 4f00e400 ad0103e0 ad0303e0 ad0203e0 90000008/9f00001f fd45c900",
+    "evidence": "The wire-event routine uses the same data, length and owner arguments. Darwin 20 also checks the owner."
+  },
+  "0xfffffff006490008": {
+    "instructions": "d10143ff a9015ff8 a90257f6 a9034ff4 a9047bfd 910103fd aa0103f3 aa0003f4 f9400808 f9400115 b4000275 aa0203f6 9100d277 9101e678 9100d2a0 aa1703e1 528000c2 94000000/fc000000 35000120 3941e2a2 3941e268 6b08005f 540000a1 9101e6a0 aa1803e1",
+    "evidence": "The native scan-cache producer allocates a 192-byte node. Insertion reads its byte at +120 and updates the same three list-link fields."
+  },
+  "0xfffffff006492204": {
+    "instructions": "d10083ff a9017bfd 910043fd 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 f9405c00 b4000060 f94003e3 94000000/fc000000",
+    "evidence": "The VIF TX logger keeps the variadic cursor at frame pointer +16 and passes it in x3."
+  },
+  "0xfffffff0064934b8": {
+    "instructions": "a9bc5ff8 a90157f6 a9024ff4 a9037bfd 9100c3fd aa0103f3 aa0003f4 f9405c00 b40002e0 f9400008 f940e108 aa1303e1 d63f0100 aa0003f5 f9406288 b40002a8",
+    "evidence": "The imported VIF dequeue method retains its 96-byte empty-result path and caller storage."
+  },
+  "0xfffffff0064938a4": {
+    "instructions": "d10183ff a90167fa a9025ff8 a90357f6 a9044ff4 a9057bfd 910143fd aa0003f3 f9406800 b4000180 d2800001 94000000/fc000000 90000008/9f00001f 91000108/ffc003ff 34000120 39482269 9000000a/9f00001f 9100014a/ffc003ff 7100013f 9a8a0108",
+    "evidence": "The native diagnostic reads the same process arguments and formats the unentitled-process name."
+  },
+  "0xfffffff006494008": {
+    "instructions": "a9be4ff4 a9017bfd 910043fd aa0003f3 f9406c00 52800021 52800022 94000000/fc000000 f9406e60 94000000/fc000000 373001a0 f9406a60 f9400008 f9443d08 aa1303e1 d63f0100 aa0003f4 350000e0",
+    "evidence": "Native WLAN imports the address handler, which reads the same ifnet as the selected VIF getter."
+  },
+  "0xfffffff0064940b8": {
+    "instructions": "a9bb67fa a9015ff8 a90257f6 a9034ff4 a9047bfd 910103fd f9406018 b4000618 aa0403f3 aa0303f4 aa0203f5 aa0103f6 aa0003f7 340002e2 b940ef08 b900eb08 f9407319 f9401700",
+    "evidence": "The VIF preserves the four event arguments. Its monitor holds the current and previous scan metrics at the selected offsets."
+  },
+  "0xfffffff006495744": {
+    "instructions": "a9be4ff4 a9017bfd 910043fd aa0003f3 f9409400 f9400008 f9405908 52800401 d63f0100 f9409660 f9400008 f9404908 d63f0100 39452268 340003c8 f9409a60 f9400008 f9405908 52800401 d63f0100 f9409a60",
+    "evidence": "The native queue-start call sequence is retained with the VIF queue fields moved by eight bytes."
+  },
+  "0xfffffff006495800": {
+    "instructions": "a9be4ff4 a9017bfd 910043fd aa0003f3 f9409400 f9400008 f9404d08 d63f0100 f9409660 f9400008 f9405508 d63f0100 f9409660 f9400008 f9405908 52800001 d63f0100 39452268 34000548 f9409a60",
+    "evidence": "The native queue-stop call sequence is retained with the VIF queue fields moved by eight bytes."
+  },
+  "0xfffffff0064a3038": {
+    "instructions": "d10303ff a90a4ff4 a90b7bfd 9102c3fd aa0003f3 90000008/9f00001f f9400108/ffc003ff f9400108 f81e83a8 3201f3e8 b90093e8 4f05e540 ad0383e0 ad0283e0 ad0183e0 ad0083e0 3d8003e0 910003e0 52801281 94000000/fc000000 52800028 b90003e8 b9000bff 79401be8",
+    "evidence": "The association callback submits its own initialized 148-byte request with selector 3."
+  },
+  "0xfffffff00649894c": {
+    "ranging_result": true,
+    "evidence": "Native primary and virtual message-85 dispatches consume the translated 384-byte report synchronously."
+  },
+  "0xfffffff0064a3d20": {
+    "instructions": "a9be4ff4 a9017bfd 910043fd 39400428 f101f91f 54000168 aa0003f3 91000902 91027814 aa1403e0 52801003 94000000/fc000000",
+    "evidence": "The association IE updater reads the input length byte and retains the updateIE diagnostic."
+  },
+  "0xfffffff0064a82a4": {
+    "instructions": "d10143ff a9034ff4 a9047bfd 910103fd 90000008/9f00001f f9400108/ffc003ff f9400108 f81e83a8 b9413808 7100051f 54000521 aa0103f4 aa0003f3 f9400800 94000000/fc000000 90000008/9f00001f 91000108/ffc003ff 90000009/9f00001f 91000129/ffc003ff 7100169f 9a880128 a90023e0",
+    "evidence": "The native MIC event handler reads the same supplicant state and key index and distinguishes Group and Pairwise."
+  },
+  "0xfffffff0064b0d1c": {
+    "instructions": "a9bd57f6 a9014ff4 a9027bfd 910083fd aa0003f3 295d2015 b900e808 f9407014 f9401400 f9400008 f9404d08 52800021 d63f0100 d28c6e81 f2ad6821 f2c98dc1 f2e00cc1",
+    "evidence": "Scan metric restoration keeps the previous/current pair and callback order."
+  },
+  "0xfffffff006490214": {
+    "instructions": "d10243ff a90467fa a9055ff8 a90657f6 a9074ff4 a9087bfd 910203fd aa0103f4 aa0003f3 90000008/9f00001f f9400108/ffc003ff f9400108 f9001fe8 90000008/9f00001f 91000108/ffc003ff 3dc00100 3d800be0 f9400808 f9400117 910083e8 b27d0101 910083e0 94000000/fc000000",
+    "evidence": "Native primary event10/event16 use the 32-byte IO80211ScanManager through its indirect state. The stock method still fetches request11 and copies exactly152 bytes into the same192-byte cache node."
+  }
+}

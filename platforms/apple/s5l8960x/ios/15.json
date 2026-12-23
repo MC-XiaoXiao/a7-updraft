@@ -1,0 +1,65 @@
+{
+  "family_overrides": {
+    "ipad-air-a7": {
+      "drivers": "boards/apple/families/ipad-air-a7/Drivers.json",
+      "device_tree": "boards/apple/{board}/resources/ios12/DeviceTree.{board}",
+      "system_resources": "boards/apple/families/ipad-a7/System.json"
+    },
+    "ipad-mini-a7": {
+      "drivers": "boards/apple/families/ipad-mini-a7/Drivers.json",
+      "device_tree": "boards/apple/{board}/resources/ios12/DeviceTree.{board}",
+      "system_resources": "boards/apple/families/ipad-a7/System.json"
+    }
+  },
+  "board_overrides": {
+    "j85map": {
+      "drivers": "boards/apple/j85map/Drivers.json",
+      "system_resources": "boards/apple/j85map/System.json",
+      "kernel_recipes": [
+        "patches/platforms/apple/s5l8960x/ans-a7-legacy-start.json",
+        "patches/platforms/apple/s5l8960x/sep-art-ready.json",
+        "patches/platforms/apple/s5l8960x/m2-scaler-csc.json"
+      ],
+      "smartio": true,
+      "wifi_firmware_manifest": "boards/apple/j85map/resources/ios12/WiFiFirmware.json"
+    },
+    "n53ap": {
+      "device_tree": "boards/apple/n53ap/resources/ios12/DeviceTree.n53ap",
+      "base_board_drivers": "boards/apple/n51ap/Drivers.json",
+      "matching_reference": "boards/apple/n51ap/resources/ios12/IOKitPersonalities.json",
+      "smartio": true,
+      "wifi_firmware_manifest": "boards/apple/n53ap/resources/ios12/WiFiFirmware.json"
+    }
+  },
+  "wifi_sdk_framework_paths": [
+    "drivers/wifi/userspace/sdk/ios15"
+  ],
+  "native_driver_replacements": {
+    "com.apple.driver.AppleS5L8960XGPIOIC": "com.apple.driver.AppleGPIOICController",
+    "com.apple.driver.AppleS5L8960XWatchDogTimer": "com.apple.driver.AppleARMWatchdogTimer",
+    "com.apple.driver.AppleSamsungPKE": null
+  },
+  "additional_native_drivers": [
+    "com.apple.iokit.AppleSEPGenericTransfer"
+  ],
+  "patches": {
+    "kernel": [
+      "patches/platforms/apple/s5l8960x/kernel.json"
+    ],
+    "device_tree": [
+      "patches/platforms/apple/s5l8960x/device-tree.json",
+      "patches/platforms/apple/s5l8960x/ios15-multitasking.json"
+    ],
+    "system": []
+  },
+  "gpu": {
+    "probe_entitlements": "AGXMetalProbe14.entitlements.plist",
+    "compat_sources": [
+      "A7HomeScreenBlurCompat.m"
+    ],
+    "adapt_gl_protocol": true,
+    "gl_protocol_version": 15,
+    "compiler_reflection": true
+  },
+  "wifi_loader_job": "/System/Library/LaunchDaemons/com.apple.wifiFirmwareLoader.plist"
+}

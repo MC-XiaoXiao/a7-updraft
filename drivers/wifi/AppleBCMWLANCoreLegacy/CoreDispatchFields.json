@@ -1,0 +1,20 @@
+{
+  "0xfffffff007ff89f0": {
+    "function": "0xfffffff007ff89cc",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2576,
+    "index": null,
+    "instruction": "ldr x0, [x0, #0xa10]",
+    "native_displacement": 2608
+  },
+  "0xfffffff007ff8a24": {
+    "function": "0xfffffff007ff8a00",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2576,
+    "index": null,
+    "instruction": "ldr x0, [x0, #0xa10]",
+    "native_displacement": 2608
+  }
+}

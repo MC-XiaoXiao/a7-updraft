@@ -1,0 +1,59 @@
+{
+  "build": "16H88",
+  "architecture": "arm64",
+  "methods": {
+    "register_setup": {
+      "address": "0xfffffff00875dfcc",
+      "size": 600
+    },
+    "register_prepare": {
+      "address": "0xfffffff00876119c",
+      "size": 432
+    },
+    "mapping_prepare": {
+      "address": "0xfffffff008738014",
+      "size": 288
+    },
+    "gpu_linear_map": {
+      "address": "0xfffffff00876ccc8",
+      "size": 1284
+    }
+  },
+  "region_count": 12,
+  "skip": "address == 0, length == 0, or index == 3 (RGX)",
+  "descriptor": {
+    "direction": 3,
+    "length": "Round raw region length up to native CPU page size; raw physical start retained",
+    "factory": "IOMemoryDescriptor::withPhysicalAddress"
+  },
+  "gpu_mapping": {
+    "ioaccel_map_options": "0x80007",
+    "context": 8,
+    "base": "0xe1c4200000",
+    "bytes": "0x400000",
+    "page_flags": "0x18",
+    "linear_map": "For each getPhysicalSegment, emit segment_bytes >> gpu_page_shift pages; retain original sub-page remainder behavior",
+    "context_geometry_table": "0xfffffff00717c920",
+    "physical_segment": "Default options 0; raw unaligned physical addresses pass through hardware PTE encoder"
+  },
+  "cpu_mapping": {
+    "task": "kernel_task",
+    "address": 0,
+    "options": "0x101",
+    "offset": 0,
+    "length": 0,
+    "lifetime": "Retained through prepare/complete; released on free"
+  },
+  "port": "AGXG3RegisterMemory uses native iOS 13 descriptors/maps and AGXG3AddressSpace; accepts caller GPU bases or owns context-8 reservations via initWithAllocator. The accelerator stops GPU users before teardown and handles invalidation before address reuse.",
+  "validation": "tests/test_register_memory.py executes stock register setup, register prepare and real AGXMemoryMap activation/linear mapper with descriptor/resource providers. Compares descriptor/CPU-map requests and new ARM64 page tables; tests native complete/reprepare/free and allocation/prepare failure cleanup.",
+  "oracle_scope": "IOAccel memory wrappers, physical/CPU map allocation, host list insertion and descriptor providers supplied. Stock unmap method not executed; native teardown validated independently. No MMIO register access or hardware GPU execution.",
+  "incomplete": "Firmware/shared-resource allocator ownership, platform resource factory, full accelerator/invalidation integration and hardware execution",
+  "owned_virtual_ranges": {
+    "allocator": "AGXG3VirtualAddressAllocator / native iOS 13 IORangeAllocator",
+    "context": 8,
+    "alignment_bytes": 16384,
+    "alignment_source": "G3 HAL slot 327 at 0xfffffff008768914",
+    "lifetime": "Held across prepare/complete; returned on free or failed initialization",
+    "validation": "test_owned_virtual_ranges_follow_mapping_lifetime"
+  }
+}

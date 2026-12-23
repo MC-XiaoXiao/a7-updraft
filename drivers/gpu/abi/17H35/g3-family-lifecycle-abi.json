@@ -1,0 +1,50 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "native": {
+    "family_start_and_chunks": {
+      "address": "0xfffffff00685f3a8",
+      "size": 3728
+    },
+    "family_stop": {
+      "address": "0xfffffff006860a08",
+      "size": 1244
+    },
+    "family_free": {
+      "address": "0xfffffff00686108c",
+      "size": 152
+    },
+    "reporter_meta": {
+      "address": "0xfffffff00685a9d0",
+      "size": 52
+    },
+    "reporter_free": {
+      "address": "0xfffffff00685ad34",
+      "size": 76
+    },
+    "PM_private_metaclasses": {
+      "address": "0xfffffff00761610c",
+      "size": 240
+    },
+    "PMinit": {
+      "address": "0xfffffff0076161fc",
+      "size": 2004
+    },
+    "perf_init": {
+      "address": "0xfffffff007670a3c",
+      "size": 800
+    },
+    "perf_free_OSObject": {
+      "address": "0xfffffff0075ba660",
+      "size": 96
+    }
+  },
+  "verification": {
+    "test": "tests/test_native_family_lifecycle.py:NativeFamilyLifecycleTests.test_original_family_service_start_stop_free",
+    "evidence": "local/gpu/tests/native-family-lifecycle.json",
+    "status": "Passed full original family lifecycle, exact incremental allocation classification, native retained allocations and separate oracle disposal; final build/hash audit in project document"
+  },
+  "scope": "Original IOGraphicsAccelerator2 lifecycle, source G3 global task and event factory; not full derived AGX startup, actual kernel scheduling, IOServiceOpen or GPU rendering",
+  "preserved_native_lifetime": "IOAccel reporter104 and FenceMachine184 omit OSObject.free; IOPerfControlClient uses OSObject.free without freeing its1025*48-byte work table or16-byte lock. Native state is asserted before explicit oracle disposal. Shared perf registry allocations retain kernel lifetime.",
+  "hardware_execution": false
+}

@@ -1,0 +1,140 @@
+{
+  "reference": {
+    "author": "Apple Inc.",
+    "product": "iPhone6,1 / N51AP",
+    "version": "12.5.8",
+    "build": "16H88"
+  },
+  "native": {
+    "author": "Apple Inc.",
+    "product": "iPad5,1 / J96AP",
+    "version": "13.7",
+    "build": "17H35",
+    "bundle": "com.apple.driver.AppleOscar",
+    "bundle_version": "1",
+    "implementation": "Complete native IOKit C++ Kext; no replacement executable, copied iOS 12 class layout, or new user client"
+  },
+  "device_tree": {
+    "path": "/arm-io/uart2/oscar",
+    "compatible": "oscar1",
+    "transport_compatible": "uart-1,samsung",
+    "power_functions": {
+      "oscar_power1": {
+        "parent_phandle": "0x48",
+        "function": "pmuL",
+        "ldo": 15
+      },
+      "oscar_power2": {
+        "parent_phandle": "0x48",
+        "function": "pmuL",
+        "ldo": 17
+      },
+      "sensor_power": {
+        "parent_phandle": "0x48",
+        "function": "pmuL",
+        "ldo": 3
+      }
+    },
+    "sensors": {
+      "gyro": {
+        "class": "AppleOscarGyro",
+        "usage_page": 65280,
+        "usage": 9,
+        "calibration": "syscfg/GSCl"
+      },
+      "compass": {
+        "class": "AppleOscarCompass",
+        "usage_page": 65280,
+        "usage": 10,
+        "calibration": "syscfg/CPAS"
+      },
+      "accelerometer": {
+        "class": "AppleOscarAccelerometer",
+        "usage_page": 65280,
+        "usage": 3,
+        "calibration": "syscfg/ASCl"
+      }
+    }
+  },
+  "native_classes": {
+    "AppleOscarCPU": {
+      "super": "IOSlaveCPU",
+      "instance_size": 720,
+      "vtable_slots": 184
+    },
+    "AppleOscarProcessor": {
+      "super": "IOSlaveProcessor",
+      "instance_size": 3896,
+      "vtable_slots": 272
+    },
+    "AppleOscarGyro": {
+      "super": "AppleOscarHIDEventService",
+      "instance_size": 304,
+      "vtable_slots": 228
+    },
+    "AppleOscarCompass": {
+      "super": "AppleOscarHIDEventService",
+      "instance_size": 304,
+      "vtable_slots": 228
+    },
+    "AppleOscarHIDEventService": {
+      "super": "AppleEmbeddedHIDEventService",
+      "instance_size": 288,
+      "vtable_slots": 228
+    },
+    "AppleOscarFirmware": {
+      "super": "IOSlaveFirmware",
+      "instance_size": 168,
+      "vtable_slots": 176
+    },
+    "AppleOscarUserClient": {
+      "super": "IOUserClient",
+      "instance_size": 232,
+      "vtable_slots": 186
+    }
+  },
+  "firmware": {
+    "source_build": "16H88",
+    "author": "Apple Inc.",
+    "path": "/usr/standalone/firmware/oscar/CoreMotionOscarFirmware.image",
+    "size": 106612,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0644",
+    "native_loader": "17H35 /usr/libexec/oscard",
+    "native_loader_modified": false,
+    "hardware_verified": true,
+    "before": "absent",
+    "installed_readback_verified": true,
+    "source_url": "https://updates.cdn-apple.com/2026WinterFCS/fullrestores/047-28551/FB7714DB-6E9C-4750-8012-082B09341569/iPhone_4.0_64bit_12.5.8_16H88_Restore.ipsw",
+    "os_dmg": "038-87199-058.dmg",
+    "loader_evidence": {
+      "default_image_cfstring": "0x100004210",
+      "fallback_branch": "0x1000023c0 -> 0x1000023d4",
+      "image_path_construction": "0x1000023e8..0x1000023fc",
+      "scope": "17H35 native oscard falls back to CoreMotionOscarFirmware.image if firmware-image-path is absent; actual load confirmed by N51 runtime build-version"
+    }
+  },
+  "structure_reference": {
+    "project": "MI6_iOS",
+    "paths": [
+      "drivers/input/SPIGyro/SPIGyro.h",
+      "drivers/input/SPIGyro/SPIGyro.cpp"
+    ],
+    "scope": "Standard IOKit lifecycle and CoreMotion sensor purpose; no MI6 SPI hardware code, HID report descriptor or newer OS ABI copied"
+  },
+  "offline_verification": {
+    "verifier": "local/docs/motion/verify_motion.py",
+    "classes": 40,
+    "virtual_entries": 5534,
+    "baseline_components_retained": 108,
+    "baseline_files_identical": 24
+  },
+  "runtime_verification": "local/docs/motion/runtime-verification.json",
+  "hardware_verified": true,
+  "validation_limits": [
+    "Controlled motion/rotation response",
+    "Absolute heading accuracy and compass calibration",
+    "Whole-device sleep/resume and repeated cold boot"
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "source_class": "AGXG3GLContext",
+  "source_entry_slot": 229,
+  "scope": "A7 combined TA/3D and standalone3D work on the13 family ABI; normal profile without native kdebug/event capture",
+  "hardware_execution": false,
+  "native": {
+    "16H88": {
+      "main80": {
+        "address": "0xfffffff0087637bc",
+        "size": 6548
+      }
+    },
+    "17H35": {
+      "main80": {
+        "address": "0xfffffff0068998fc",
+        "size": 7344
+      }
+    }
+  },
+  "native13_ranges": {
+    "task_from_shared88": {
+      "address": "0xfffffff006846d64",
+      "size": 44
+    },
+    "counter_and_serialization_initialization": {
+      "address": "0xfffffff006899384",
+      "size": 16
+    },
+    "fast_target_copy_before_validate": {
+      "address": "0xfffffff00689a218",
+      "size": 88
+    },
+    "register_both_fence_channels": {
+      "address": "0xfffffff00689b2d4",
+      "size": 160
+    },
+    "parameter_completion": {
+      "address": "0xfffffff00689b4c0",
+      "size": 108
+    }
+  },
+  "source_fields": {
+    "TA_work": 4456,
+    "render_work": 5112,
+    "TA_sequence": 6272,
+    "render_sequence": 6276,
+    "serialize_tiling": 6280,
+    "instance_size": 6288
+  },
+  "work_fields": {
+    "family_prefix_bytes": 80,
+    "TA_bytes": 656,
+    "render_bytes": 1160,
+    "TA_stamp_record": 80,
+    "render_stamp_record": 80,
+    "TA_barrier_list": 88,
+    "render_barrier_list": 88,
+    "TA_parameter_id": 536,
+    "render_parameter_id": 1056,
+    "TA_sequence": 632,
+    "render_sequence": 1148,
+    "TA_task_context_id": 636,
+    "render_task_context_id": 1152,
+    "TA_render_metadata_META": 644,
+    "TA_render_first_barrier_write": 648
+  },
+  "runtime_configuration": {
+    "bytes": 88,
+    "statistics_pointer": 72,
+    "synchronous_submission": 80,
+    "statistics_bytes": 16,
+    "statistics_lock": 0,
+    "statistics_submitted": 8,
+    "producer": "Pending service startup; no default policy or fake completion"
+  },
+  "retained_data_bindings": {
+    "_agxg3_ioaccel_submission_id": "0xfffffff0078c1010",
+    "_agxg3_ioaccel_gpu_submissions": "0xfffffff0078c2f70"
+  },
+  "combined_flow": [
+    "A7 minimum382 words, persistent work initialization and13 submitted-statistics counter",
+    "Both family descriptors: task from retained187/shared.task88, context, A7 byte counts, current command-buffer completion addresses",
+    "Render target reset/acquire/auxiliary0, parameter advance/update, allocation-list prepare, main/auxiliary prepare",
+    "TA acquire and resource dependencies; shared/RT/parameter waits; TA load/bind/barriers/advance/stamp; end uses and retired indices;13 didSubmit",
+    "3D acquire/resources/parameter frame waits plus TA event;3D load/bind/preferred TA/barriers/advance/stamp; resource event writeback",
+    "Parameter hardware ID; per-lane GART context IDs; render then TA native atomic trace IDs and sequences",
+    "Pre-register TA then3D in current IOSurface fence batch; submit3D; bind3D metadata/first barrier to TA; submitTA",
+    "Context/current command-buffer/frame event snapshots; list complete; parameter mapping and3 per-submission resources complete under mutex; target/auxiliary complete",
+    "Configured synchronous wait, then increment retained13 successful GPU submission counter"
+  ],
+  "standalone_flow": [
+    "A7 minimum178 words; render initialize/statistics/prefix/completion/sequence",
+    "13 FastRenderTarget copy96 before validation/update; allocation-list prepare",
+    "Acquire3D, separate command and backing waits, A7 load/bind, barriers/advance/stamp",
+    "Merge backing waits into shared248 and resource328/392, end resource use; acquire task context and submit3D",
+    "Context/current command-buffer events; list complete; configured synchronous wait and successful counter"
+  ],
+  "failure_behavior": {
+    "short_token": 13,
+    "combined_missing_target": 8,
+    "combined_frame_or_auxiliary": 9,
+    "combined_parameter_update": 10,
+    "list_prepare": 11,
+    "RT_prepare": 12,
+    "standalone_fast_target": "Mother13 writes only error=-1 and preserves detail; invalid parameters have already been copied",
+    "auxiliary_prepare": "Preserves mother13 clear/release list then continue into TA resource path; no invented early return or null skip"
+  },
+  "no_per_work_command_complete": "Command-buffer memory stays prepared from initialization until final cleanup",
+  "source": [
+    "include/AGXG3GLContext.h",
+    "kernel/AGXG3GLContext.cpp",
+    "include/AGXG3Shared.h",
+    "include/AGXG3RenderTargetMemory.h",
+    "kernel/AGXG3ParameterManagement.cpp",
+    "kernel/AGXG3Fence.cpp",
+    "kernel/AGXG3FastRenderTarget.cpp"
+  ],
+  "verification": {
+    "composition": {
+      "test": "tests/test_gl_work.py",
+      "evidence": "local/gpu/tests/gl-work-composition.json",
+      "actual": "Source GL229, real source targets/command buffer/empty allocation list/G3 channels/task/GART and native13 FIFO/events",
+      "provided": "Parameter manager operations, channel hardware encoder endpoint, initialized family-context state and CPU completion stamps"
+    },
+    "parameter_completion": {
+      "test": "tests/test_parameter_management.py::test_GL13_parameter_completion_lock_order_and_original_use_count_guards",
+      "native_range": "689b4c0..689b52c",
+      "actual": "Source512-byte parameter manager, resources and aggregate mapping; complete native13 GL tail, use-count guards, Lookup/PageLists/FrameBacking order, mutex and persistent FrameState"
+    },
+    "fence_registration": {
+      "test": "tests/test_fence.py::test_GL_combined_registration_and_single_surface_blocks_both_channels",
+      "native_range": "689b2d4..689b374",
+      "actual": "Full496-byte batch comparison for4 channel membership orders; one TA surface fence blocks both3D andTA"
+    },
+    "fast_target": {
+      "test": "tests/test_fast_render_target.py::test_13_GL_copy_before_validate_with_A7_payload_and_render_work",
+      "actual": "160 native13 caller-fragment comparisons, including invalid rectangles; A7 parameters560 remapped to native13 parameters592; full source register binding and A7 work comparison"
+    },
+    "pipeline": {
+      "test": "tests/test_gl_pipeline.py",
+      "evidence": "local/gpu/tests/gl-pipeline.json",
+      "actual": "Native216/source213 factory, all7 real GL children, complete source parameter lifecycle and ID management,128-channel source events/live GART context table, native FIFO, real A7 encoders/pools/streams/rings, application resource handle/refcount/resource usage and actual firmware transport",
+      "provided": "Initialized native family client state, supplied GL payload/client refs, physical memory/MMIO/locks/clock, CPU firmware consumption and GPU completion stamps; dispatch fixture invokes the real transport directly"
+    },
+    "production_pipeline": {
+      "test": "tests/test_gl_production_pipeline.py",
+      "evidence": "local/gpu/tests/gl-production-pipeline.json",
+      "actual": "B0-owned production dispatch/wake, first idle cancellation and single statistics1000ms arm, native gate and firmware transport; CFN fixture endpoint never called; full source GL parameter/resource/encoding path",
+      "provided": "Already booted runtime and active power state, external thread-call endpoint, family client prefix, input payload/client references and CPU consumption/GPU stamps"
+    }
+  },
+  "remaining": [
+    "Cold PM/wake and initialized timer/source callbacks plus native user-client open/attachment",
+    "Native diagnostic/event capture profile",
+    "Cold service input/dependency creation, startup and publication; normal GL runtime is B0-owned",
+    "Native userspace plugin load and actual A7 GPU submit/complete/render"
+  ],
+  "normal_runtime": "g3-gl-runtime-abi.json"
+}

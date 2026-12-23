@@ -1,0 +1,16 @@
+{
+  "0xfffffff007d0f700": {
+    "symbol": "_n51_wifi_core_parent_method190",
+    "address": "0xfffffff005f1c9d8",
+    "old_parent_slot": 190,
+    "native_parent_slot": 191,
+    "evidence": "Actual original/native IO80211Controller table entry, using verified Controller slot correspondence"
+  },
+  "0xfffffff007fb76dc": {
+    "symbol": "_n51_wifi_core_parent_method264",
+    "address": "0xfffffff006474174",
+    "old_parent_slot": 264,
+    "native_parent_slot": 268,
+    "evidence": "Actual original/native IO80211Controller table entry, using verified Controller slot correspondence"
+  }
+}

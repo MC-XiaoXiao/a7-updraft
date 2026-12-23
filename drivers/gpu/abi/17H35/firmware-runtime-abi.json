@@ -1,0 +1,170 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "port_class": "AGXG3FirmwareRuntime",
+  "source": "kernel/AGXG3FirmwareRuntime.cpp / include/AGXG3FirmwareRuntime.h",
+  "vtables": {
+    "IOCommandGate": {
+      "vtable_address_point": "0xfffffff0070a45a8",
+      "methods": [
+        {
+          "name": "__ZN13IOCommandGate4initEP8OSObjectPFiS1_PvS2_S2_S2_E",
+          "address": "0xfffffff00762d6d4",
+          "virtual_slot": 27,
+          "entry_size": 16
+        },
+        {
+          "name": "__ZN13IOCommandGate9runActionEPFiP8OSObjectPvS2_S2_S2_ES2_S2_S2_S2_",
+          "address": "0xfffffff00762d6f8",
+          "virtual_slot": 29,
+          "entry_size": 16
+        },
+        {
+          "name": "__ZN13IOCommandGate13commandWakeupEPvb",
+          "address": "0xfffffff00762da10",
+          "virtual_slot": 33,
+          "entry_size": 16
+        },
+        {
+          "name": "__ZN13IOCommandGate12commandSleepEPvyj",
+          "address": "0xfffffff00762da20",
+          "virtual_slot": 34,
+          "entry_size": 16
+        },
+        {
+          "name": "__ZN13IOCommandGate4freeEv",
+          "address": "0xfffffff00762d4e8",
+          "virtual_slot": 14,
+          "entry_size": 16
+        }
+      ]
+    },
+    "IOWorkLoop": {
+      "vtable_address_point": "0xfffffff0070a4098",
+      "methods": [
+        {
+          "name": "__ZNK10IOWorkLoop8onThreadEv",
+          "address": "0xfffffff00762af50",
+          "virtual_slot": 18,
+          "entry_size": 16
+        },
+        {
+          "name": "__ZNK10IOWorkLoop6inGateEv",
+          "address": "0xfffffff00762af64",
+          "virtual_slot": 19,
+          "entry_size": 16
+        },
+        {
+          "name": "__ZN10IOWorkLoop14addEventSourceEP13IOEventSource",
+          "address": "0xfffffff00762af7c",
+          "virtual_slot": 20,
+          "entry_size": 16
+        },
+        {
+          "name": "__ZN10IOWorkLoop17removeEventSourceEP13IOEventSource",
+          "address": "0xfffffff00762b050",
+          "virtual_slot": 21,
+          "entry_size": 16
+        },
+        {
+          "name": "__ZN10IOWorkLoop8openGateEv",
+          "address": "0xfffffff00762b334",
+          "virtual_slot": 27,
+          "entry_size": 16
+        },
+        {
+          "name": "__ZN10IOWorkLoop9closeGateEv",
+          "address": "0xfffffff00762b354",
+          "virtual_slot": 28,
+          "entry_size": 16
+        },
+        {
+          "name": "__ZN10IOWorkLoop10wakeupGateEPvb",
+          "address": "0xfffffff00762b3c4",
+          "virtual_slot": 31,
+          "entry_size": 16
+        },
+        {
+          "name": "__ZN10IOWorkLoop9sleepGateEPvyj",
+          "address": "0xfffffff00762b618",
+          "virtual_slot": 34,
+          "entry_size": 16
+        }
+      ]
+    }
+  },
+  "factory": {
+    "name": "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E",
+    "address": "0xfffffff00762df88"
+  },
+  "borrowed": [
+    "OSObject owner",
+    "IOService interrupt provider",
+    "IOWorkLoop",
+    "initialized and configured AGXG3FirmwareResources",
+    "event sink and powered/quiesced MMIO bus"
+  ],
+  "owned": [
+    "native IOCommandGate",
+    "AGXG3FirmwareEvents state",
+    "AGXG3FirmwareInterrupt control-ring source",
+    "AGXG3DeviceControl producer state borrowing shared Channel3 storage"
+  ],
+  "lifecycle": [
+    "commandGate factory and addEventSource",
+    "bind event ring from actual shared memory",
+    "initialize and enable control interrupt 0",
+    "runAction: reset hardware and bind actual root, then release reset and wait for firmware alive",
+    "commandSleep opens work-loop gate so IRQ/control messages can wake the waiter",
+    "only first type-0 message sets alive; other messages go to supplied backend",
+    "after successful boot, enqueueDeviceControl runs the native slot-returning producer under the same command gate; full submit also waits for alive and performs G3 Fender/doorbell when flags & 3; sync entry additionally uses native slot-consumption waiting after runAction; GPU command execution/completion remains external",
+    "caller stops firmware/IRQ users",
+    "disable/remove/release interrupt source, remove/release native command gate"
+  ],
+  "validation": {
+    "test": "tests/test_firmware_runtime.py",
+    "native_execution": [
+      "IOCommandGate factory/init/runAction/wakeup/sleep/free and release",
+      "iOS 13 IOMemoryMap virtual getter and compiled 32/64-bit MMIO",
+      "edge and level filter ISR/checkForWork",
+      "all new resource allocation/mapping/controller preparation and compiled bootstrap actions"
+    ],
+    "provided": [
+      "kernel heap and physical memory",
+      "work-loop scheduling/lock primitives, onThread/inGate responses and sleep delivery",
+      "IRQ source allocation/provider registration and interrupt enable/disable",
+      "IOService registry/device-memory/CPU-map allocation endpoints; provider descriptors remain borrowed",
+      "Live Fender register values, IOLog and panic endpoints; complete accelerator restart backend remains external",
+      "Consumer-index progress and kernel clock/conversion endpoints; actual GPU consumption/execution remains unverified"
+    ],
+    "cases": [
+      "edge IRQ alive plus forwarded backend event",
+      "level IRQ alive plus forwarded backend event",
+      "ten timeouts",
+      "interrupted wait",
+      "gate allocation failure",
+      "gate add failure",
+      "IRQ allocation failure",
+      "IRQ add failure",
+      "edge/level device control with flags 0/4/1/2/3",
+      "submit after delayed alive",
+      "submit failure panic before enqueue, slot output or doorbell",
+      "sync no-wait flags",
+      "consumed during gate action",
+      "target consumed with later work pending",
+      "consumer index wrap",
+      "consumer timeout",
+      "actual native detached-gate NotReady propagation"
+    ],
+    "platform_integration": "Compiled AGXG3PlatformDevice consumes restored n51ap properties/provider device-memory endpoints; RGX MMIO bus and META register descriptor requests are checked through resource initialization and bootstrap",
+    "platform_power": "Integration fixture invokes AGXG3PlatformPower before boot and before resource release, executes native AppleARMIODevice gates and IODelay wrapper, supplies lower ARMIO gates and hardware completion/quiescence",
+    "device_control": "Native runAction publishes records into actual Channel3 backing and returns slots. Full submit checks live state, performs Fender flush/status protocol then RGX MTS_SCHEDULE, or returns without kick when flags & 3 is zero. Delayed alive delivery and failure panic before publication are checked; no consumption/completion. Optional sync entry captures read before runAction and uses the higher iOS 13 consumer progress policy after return.",
+    "consumer_wait": "Compiled complete sync wrapper with actual native gate, producer, Fender/MMIO and real shared backing; no-wait flags, consumption during gate action, target consumption with later work pending, wrap and timeout; clock calls assert gate depth zero. Detached native gate returns NotReady before publication and wait.",
+    "context_registration": "tests/test_firmware_contexts.py binds actual task-root descriptors and current encoded generation into all task slots 1..7, compares two original wrappers/firmware registration paths and defined record bytes, checks running/idle, clear and native gate error with no table rollback. Context-ID policy, fences/invalidation and actual firmware processing are not supplied as success.",
+    "context_manager": "tests/test_firmware_contexts.py uses the compiled eight-context manager, actual native event methods and initialized private task roots/shared leaves through concrete registerContext, native gate/Fender/doorbell: seven free IDs, oldest completed eviction for task eight, fifteen bind/clear notifications; GPU stamps and quiescence supplied, no actual invalidation completion inferred.",
+    "work_channels": "tests/test_firmware_work_queues.py: all three actual A7 shared work transport rings through native13 gate/alive/IRQ and G3 kick, record/index before doorbell, full producer ring IODelay under gate, late alive/failure and detached gate. Original producers432 comparisons; scheduler eligibility/pending fences and real GPU execution remain incomplete."
+  },
+  "scope": "Cold bootstrap, firmware transport and diagnostic stages; normal firmware IRQ/controller completion is in AGXG3FirmwareInterruptDispatch. Caller coordinates platform power and actual service/scheduler lifetime. Other control recovery, DVFS policy, registered accelerator/PM and hardware GPU execution remain incomplete.",
+  "hardware_execution": false,
+  "normal_interrupt_ABI": "g3-interrupt-dispatch-abi.json"
+}

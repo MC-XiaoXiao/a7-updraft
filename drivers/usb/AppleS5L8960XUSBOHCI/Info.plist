@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>com.apple.driver.usb.AppleUSBHostS5L8960X</string>
+    <key>CFBundleExecutable</key>
+    <string>AppleUSBHostS5L8960X</string>
+    <key>CFBundleName</key>
+    <string>AppleUSBHostS5L8960X</string>
+    <key>CFBundlePackageType</key>
+    <string>KEXT</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>OSBundleLibraries</key>
+    <dict>
+        <key>com.apple.driver.AppleEmbeddedUSB</key>
+        <string>1.0</string>
+        <key>com.apple.driver.usb.AppleUSBHostT7000</key>
+        <string>1</string>
+        <key>com.apple.driver.usb.AppleUSBOHCI</key>
+        <string>1.2</string>
+        <key>com.apple.iokit.IOUSBHostFamily</key>
+        <string>1.2</string>
+        <key>com.apple.kpi.bsd</key>
+        <string>15.0</string>
+        <key>com.apple.kpi.iokit</key>
+        <string>15.0</string>
+        <key>com.apple.kpi.libkern</key>
+        <string>15.0</string>
+        <key>com.apple.kpi.mach</key>
+        <string>15.0</string>
+        <key>com.apple.kpi.private</key>
+        <string>16.5.0</string>
+        <key>com.apple.kpi.unsupported</key>
+        <string>15.0</string>
+    </dict>
+    <key>IOKitPersonalities</key>
+    <dict>
+        <key>AppleS5L8960XUSBOHCI</key>
+        <dict>
+            <key>CFBundleIdentifier</key>
+            <string>com.apple.driver.usb.AppleUSBHostS5L8960X</string>
+            <key>IOClass</key>
+            <string>AppleS5L8960XUSBOHCI</string>
+            <key>IONameMatch</key>
+            <string>usb-ohci,s5l8960x</string>
+            <key>IOProviderClass</key>
+            <string>AppleEmbeddedUSBNub</string>
+        </dict>
+    </dict>
+</dict>
+</plist>

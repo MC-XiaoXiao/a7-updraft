@@ -1,0 +1,12 @@
+{
+  "0xfffffff007ffcb80": {
+    "cell": "0xfffffff0087ca140",
+    "target": "0xfffffff00723caf0",
+    "symbol": "L_n51_core_service_string_fffffff00723caf0"
+  },
+  "0xfffffff007ffcb88": {
+    "cell": "0xfffffff0087ca148",
+    "target": "0xfffffff00723cb03",
+    "symbol": "L_n51_core_service_string_fffffff00723cb03"
+  }
+}

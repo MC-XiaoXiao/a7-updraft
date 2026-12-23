@@ -1,0 +1,30 @@
+{
+  "source": {
+    "author": "Apple Inc.",
+    "version": "12.5.8",
+    "build": "16H88",
+    "board": "n51ap",
+    "product": "iPhone6,1",
+    "ipsw": "iPhone_4.0_64bit_12.5.8_16H88_Restore.ipsw",
+    "kernelcache_member": "kernelcache.release.iphone6",
+    "kernelcache_format": "decompressed ARM64 Mach-O",
+    "darwin_version": "Darwin Kernel Version 18.7.0: Fri Aug 19 23:28:24 PDT 2022; root:xnu-4903.272.5~1/RELEASE_ARM64_S5L8960X"
+  },
+  "components": {
+    "AGXFirmwareKextG3": {
+      "file": "AGXG3Firmware",
+      "bundle_identifier": "com.apple.AGXFirmwareKextG3",
+      "getter_address": "0xfffffff0086d6588",
+      "source_address": "0xfffffff00715c370",
+      "size": 117784,
+      "evidence": "getter stores the ADRP/ADD address at *x1 and the MOVZ/MOVK length at *x2, then returns true"
+    },
+    "AppleS5L8960XSmartIO": {
+      "file": "AppleS5L8960XSmartIO",
+      "bundle_identifier": "com.apple.driver.AppleS5L8960XSmartIO",
+      "source_address": "0xfffffff008821000",
+      "section": "__DATA,__firmware",
+      "size": 464208
+    }
+  }
+}

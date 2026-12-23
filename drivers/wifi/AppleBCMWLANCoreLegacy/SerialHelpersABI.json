@@ -1,0 +1,495 @@
+{
+  "author": "Apple Inc. (original Legacy serial report,configuration,thread,event and data callbacks)",
+  "functions": [
+    {
+      "entry": "0xfffffff008076fac",
+      "words": 29,
+      "name": "createUARTReportSet"
+    },
+    {
+      "entry": "0xfffffff008077020",
+      "words": 75,
+      "name": "createUARTReportersAndLegend"
+    },
+    {
+      "entry": "0xfffffff00807714c",
+      "words": 146,
+      "name": "setupSerialPort"
+    },
+    {
+      "entry": "0xfffffff008077394",
+      "words": 27,
+      "name": "serialTimeout"
+    },
+    {
+      "entry": "0xfffffff008077400",
+      "words": 380,
+      "name": "serialThread"
+    },
+    {
+      "entry": "0xfffffff0080779f0",
+      "words": 112,
+      "name": "serialRead"
+    },
+    {
+      "entry": "0xfffffff008077bb0",
+      "words": 7,
+      "name": "flushSerialRing"
+    },
+    {
+      "entry": "0xfffffff008077bcc",
+      "words": 415,
+      "name": "receiveSerialEvent"
+    },
+    {
+      "entry": "0xfffffff008078284",
+      "words": 20,
+      "name": "receiveSerialData"
+    }
+  ],
+  "original_words": 1211,
+  "native_serial_methods": {
+    "167": {
+      "name": "acquirePort",
+      "signature": "IOReturn(bool sleep)",
+      "reference_entry": "0xfffffff007eaeb9c",
+      "native_entry": "0xfffffff0060e0198",
+      "native_slot": 168,
+      "reference_bytes": "088848a9090140f9239d42f9e00308aa60001fd6",
+      "native_bytes": "088848a9090140f923a142f9e00308aa60001fd6",
+      "contract": "Actual five-instruction old/native acquirePort wrappers preserve all argument/return registers and append the same native-owned refCon144; provider136 is accessed only by native code. Only underlying slot167->168 changes. Public IOSerialFamily source corroborates the scalar/buffer prototype; no source object or native private struct is copied"
+    },
+    "169": {
+      "name": "setState",
+      "signature": "IOReturn(UInt32 state,UInt32 mask)",
+      "reference_entry": "0xfffffff007eaebc4",
+      "native_entry": "0xfffffff0060e01c0",
+      "native_slot": 170,
+      "reference_bytes": "088c48a9090140f924a542f9e00308aa80001fd6",
+      "native_bytes": "088c48a9090140f924a942f9e00308aa80001fd6",
+      "contract": "Actual five-instruction old/native setState wrappers preserve all argument/return registers and append the same native-owned refCon144; provider136 is accessed only by native code. Only underlying slot169->170 changes. Public IOSerialFamily source corroborates the scalar/buffer prototype; no source object or native private struct is copied"
+    },
+    "171": {
+      "name": "watchState",
+      "signature": "IOReturn(UInt32 *state,UInt32 mask)",
+      "reference_entry": "0xfffffff007eaebec",
+      "native_entry": "0xfffffff0060e01e8",
+      "native_slot": 172,
+      "reference_bytes": "088c48a9090140f924ad42f9e00308aa80001fd6",
+      "native_bytes": "088c48a9090140f924b142f9e00308aa80001fd6",
+      "contract": "Actual five-instruction old/native watchState wrappers preserve all argument/return registers and append the same native-owned refCon144; provider136 is accessed only by native code. Only underlying slot171->172 changes. Public IOSerialFamily source corroborates the scalar/buffer prototype; no source object or native private struct is copied"
+    },
+    "172": {
+      "name": "nextEvent",
+      "signature": "UInt32()",
+      "reference_entry": "0xfffffff007eaec00",
+      "native_entry": "0xfffffff0060e01fc",
+      "native_slot": 173,
+      "reference_bytes": "088448a9090140f922b142f9e00308aa40001fd6",
+      "native_bytes": "088448a9090140f922b542f9e00308aa40001fd6",
+      "contract": "Actual five-instruction old/native nextEvent wrappers preserve all argument/return registers and append the same native-owned refCon144; provider136 is accessed only by native code. Only underlying slot172->173 changes. Public IOSerialFamily source corroborates the scalar/buffer prototype; no source object or native private struct is copied"
+    },
+    "176": {
+      "name": "dequeueEvent",
+      "signature": "IOReturn(UInt32 *event,UInt32 *data,bool sleep)",
+      "reference_entry": "0xfffffff007eaec50",
+      "native_entry": "0xfffffff0060e024c",
+      "native_slot": 177,
+      "reference_bytes": "089048a9090140f925c142f9e00308aaa0001fd6",
+      "native_bytes": "089048a9090140f925c542f9e00308aaa0001fd6",
+      "contract": "Actual five-instruction old/native dequeueEvent wrappers preserve all argument/return registers and append the same native-owned refCon144; provider136 is accessed only by native code. Only underlying slot176->177 changes. Public IOSerialFamily source corroborates the scalar/buffer prototype; no source object or native private struct is copied"
+    },
+    "178": {
+      "name": "dequeueData",
+      "signature": "IOReturn(UInt8 *buffer,UInt32 size,UInt32 *count,UInt32 min)",
+      "reference_entry": "0xfffffff007eaec78",
+      "native_entry": "0xfffffff0060e0274",
+      "native_slot": 179,
+      "reference_bytes": "089448a9090140f926c942f9e00308aac0001fd6",
+      "native_bytes": "089448a9090140f926cd42f9e00308aac0001fd6",
+      "contract": "Actual five-instruction old/native dequeueData wrappers preserve all argument/return registers and append the same native-owned refCon144; provider136 is accessed only by native code. Only underlying slot178->179 changes. Public IOSerialFamily source corroborates the scalar/buffer prototype; no source object or native private struct is copied"
+    }
+  },
+  "virtual_loads": {
+    "0xfffffff008077058": {
+      "function": "0xfffffff008077020",
+      "owner": "OSSet",
+      "slot": 29
+    },
+    "0xfffffff008077068": {
+      "function": "0xfffffff008077020",
+      "owner": "IOSimpleReporter",
+      "slot": 5
+    },
+    "0xfffffff0080770dc": {
+      "function": "0xfffffff008077020",
+      "owner": "OSSet",
+      "slot": 29
+    },
+    "0xfffffff0080770ec": {
+      "function": "0xfffffff008077020",
+      "owner": "IOSimpleReporter",
+      "slot": 5
+    },
+    "0xfffffff008077178": {
+      "function": "0xfffffff00807714c",
+      "owner": "AppleOnboardSerialSync",
+      "slot": 167
+    },
+    "0xfffffff0080771dc": {
+      "function": "0xfffffff00807714c",
+      "owner": "AppleOnboardSerialSync",
+      "slot": 173
+    },
+    "0xfffffff008077200": {
+      "function": "0xfffffff00807714c",
+      "owner": "AppleOnboardSerialSync",
+      "slot": 169
+    },
+    "0xfffffff008077268": {
+      "function": "0xfffffff00807714c",
+      "owner": "AppleOnboardSerialSync",
+      "slot": 173
+    },
+    "0xfffffff008077298": {
+      "function": "0xfffffff00807714c",
+      "owner": "AppleOnboardSerialSync",
+      "slot": 173
+    },
+    "0xfffffff0080772fc": {
+      "function": "0xfffffff00807714c",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff00807734c": {
+      "function": "0xfffffff00807714c",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff0080773c4": {
+      "function": "0xfffffff008077394",
+      "owner": "AppleOnboardSerialSync",
+      "slot": 169
+    },
+    "0xfffffff008077434": {
+      "function": "0xfffffff008077400",
+      "owner": "AppleBCMWLANChipUART",
+      "slot": 4
+    },
+    "0xfffffff008077444": {
+      "function": "0xfffffff008077400",
+      "owner": "AppleOnboardSerialSync",
+      "slot": 4
+    },
+    "0xfffffff008077454": {
+      "function": "0xfffffff008077400",
+      "owner": "IOCommandGate",
+      "slot": 4
+    },
+    "0xfffffff008077900": {
+      "function": "0xfffffff008077400",
+      "owner": "IOCommandGate",
+      "slot": 5
+    },
+    "0xfffffff008077910": {
+      "function": "0xfffffff008077400",
+      "owner": "AppleOnboardSerialSync",
+      "slot": 5
+    },
+    "0xfffffff00807791c": {
+      "function": "0xfffffff008077400",
+      "owner": "AppleBCMWLANChipUART",
+      "slot": 5
+    },
+    "0xfffffff008077558": {
+      "function": "0xfffffff008077400",
+      "owner": "AppleOnboardSerialSync",
+      "slot": 172
+    },
+    "0xfffffff00807756c": {
+      "function": "0xfffffff008077400",
+      "owner": "AppleOnboardSerialSync",
+      "slot": 169
+    },
+    "0xfffffff0080779bc": {
+      "function": "0xfffffff008077400",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff008077980": {
+      "function": "0xfffffff008077400",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff008077600": {
+      "function": "0xfffffff008077400",
+      "owner": "AppleOnboardSerialSync",
+      "slot": 176
+    },
+    "0xfffffff0080775b4": {
+      "function": "0xfffffff008077400",
+      "owner": "AppleBCMWLANParseRing",
+      "slot": 39
+    },
+    "0xfffffff008077638": {
+      "function": "0xfffffff008077400",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff0080778d4": {
+      "function": "0xfffffff008077400",
+      "owner": "IOCommandGate",
+      "slot": 28
+    },
+    "0xfffffff008077694": {
+      "function": "0xfffffff008077400",
+      "owner": "AppleOnboardSerialSync",
+      "slot": 171
+    },
+    "0xfffffff00807779c": {
+      "function": "0xfffffff008077400",
+      "owner": "AppleOnboardSerialSync",
+      "slot": 176
+    },
+    "0xfffffff008077758": {
+      "function": "0xfffffff008077400",
+      "owner": "IOCommandGate",
+      "slot": 28
+    },
+    "0xfffffff0080776b8": {
+      "function": "0xfffffff008077400",
+      "owner": "AppleOnboardSerialSync",
+      "slot": 169
+    },
+    "0xfffffff008077888": {
+      "function": "0xfffffff008077400",
+      "owner": "AppleOnboardSerialSync",
+      "slot": 176
+    },
+    "0xfffffff0080774dc": {
+      "function": "0xfffffff008077400",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff0080777d4": {
+      "function": "0xfffffff008077400",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff008077518": {
+      "function": "0xfffffff008077400",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff008077a14": {
+      "function": "0xfffffff0080779f0",
+      "owner": "AppleBCMWLANParseRing",
+      "slot": 27
+    },
+    "0xfffffff008077a28": {
+      "function": "0xfffffff0080779f0",
+      "owner": "AppleBCMWLANParseRing",
+      "slot": 32
+    },
+    "0xfffffff008077ad8": {
+      "function": "0xfffffff0080779f0",
+      "owner": "AppleBCMWLANParseRing",
+      "slot": 30
+    },
+    "0xfffffff008077aec": {
+      "function": "0xfffffff0080779f0",
+      "owner": "AppleOnboardSerialSync",
+      "slot": 178
+    },
+    "0xfffffff008077a5c": {
+      "function": "0xfffffff0080779f0",
+      "owner": "IOCommandGate",
+      "slot": 28
+    },
+    "0xfffffff008077a80": {
+      "function": "0xfffffff0080779f0",
+      "owner": "AppleBCMWLANParseRing",
+      "slot": 32
+    },
+    "0xfffffff008077b68": {
+      "function": "0xfffffff0080779f0",
+      "owner": "IOCommandGate",
+      "slot": 28
+    },
+    "0xfffffff008077bbc": {
+      "function": "0xfffffff008077bb0",
+      "owner": "AppleBCMWLANParseRing",
+      "slot": 35
+    },
+    "0xfffffff0080782a8": {
+      "function": "0xfffffff008078284",
+      "owner": "AppleBCMWLANParseRing",
+      "slot": 28
+    }
+  },
+  "switch": {
+    "function": "0xfffffff008077bcc",
+    "instruction": "0xfffffff008077c08",
+    "table": "0xfffffff008078248",
+    "count": 15,
+    "width": 4,
+    "flags": 8663556,
+    "shift": 0,
+    "has_elbase": true,
+    "elbase": "0xfffffff008078248",
+    "lowcase": 83,
+    "indirect": false,
+    "sparse": false,
+    "custom": false,
+    "subtract": false,
+    "values": "0x53",
+    "jcases": 0,
+    "default": "0xfffffff008077d74",
+    "start": "0xfffffff008077bec",
+    "bytes": "48fdffff0cfdffff0cfdffff0cfdffff0cfdffff0cfdfffff0fdffff0cfdffff0cfdffffc4f9ffffc4f9ffff0cfdffff0cfdffff64fcffff64fcffff",
+    "case_groups": [
+      {
+        "values": [
+          92,
+          93
+        ],
+        "target": "0xfffffff008077c0c"
+      },
+      {
+        "values": [
+          96,
+          97
+        ],
+        "target": "0xfffffff008077eac"
+      },
+      {
+        "values": [
+          84,
+          85,
+          86,
+          87,
+          88,
+          90,
+          91,
+          94,
+          95
+        ],
+        "target": "0xfffffff008077f54"
+      },
+      {
+        "values": [
+          83
+        ],
+        "target": "0xfffffff008077f90"
+      },
+      {
+        "values": [
+          89
+        ],
+        "target": "0xfffffff008078038"
+      }
+    ],
+    "targets": [
+      "0xfffffff008077f90",
+      "0xfffffff008077f54",
+      "0xfffffff008077f54",
+      "0xfffffff008077f54",
+      "0xfffffff008077f54",
+      "0xfffffff008077f54",
+      "0xfffffff008078038",
+      "0xfffffff008077f54",
+      "0xfffffff008077f54",
+      "0xfffffff008077c0c",
+      "0xfffffff008077c0c",
+      "0xfffffff008077f54",
+      "0xfffffff008077f54",
+      "0xfffffff008077eac",
+      "0xfffffff008077eac"
+    ],
+    "evidence": "Original unsigned32(event-83)<=14 guard before signed32 relative table read; preserve all15 entries and default path"
+  },
+  "instruction_evidence": [
+    {
+      "entry": "0xfffffff008077070",
+      "bytes": "140080d295a0fff0b5420991604240f9a802148b010940a96f08f197944200919f8205f141ffff54"
+    },
+    {
+      "entry": "0xfffffff0080770f4",
+      "bytes": "140080d295a0fff0b5c20e91604640f9a802148b010940a94e08f197944200919f8200f141ffff54"
+    },
+    {
+      "entry": "0xfffffff0080771bc",
+      "bytes": "f403003274820139687eff900881279116110091600a40f9c18a7f29080040f908b542f900013fd61f000071820a43fa94060091d6220091e3feff54"
+    },
+    {
+      "entry": "0xfffffff00807724c",
+      "bytes": "180080d2687eff9008e1279119110091600a40f936df7f29080040f908b542f9e10316aae20317aa00013fd62003003518070091392300911f1700f1a9feff54"
+    },
+    {
+      "entry": "0xfffffff008077bec",
+      "bytes": "094d01513f390071080c00548a3200101f2003d54979a9b829010a8b20011fd6"
+    },
+    {
+      "entry": "0xfffffff008077adc",
+      "bytes": "00013fd681c2208b600a40f9080040f908c942f9e4030032e3730091e20315aa00013fd6f40300aa"
+    },
+    {
+      "entry": "0xfffffff008078290",
+      "bytes": "132840f9280040b9696640b92801080b686600b9680240f9087140f9e00313aa00013fd6686680b90909c09a28a1001b686600b9"
+    }
+  ],
+  "configuration_records": [
+    {
+      "entry": "0xfffffff0070439e0",
+      "count": 3,
+      "stride": 8,
+      "bytes": 24
+    },
+    {
+      "entry": "0xfffffff0070439f8",
+      "count": 6,
+      "stride": 8,
+      "bytes": 48
+    }
+  ],
+  "report_records": [
+    {
+      "entry": "0xfffffff00748a250",
+      "count": 22,
+      "stride": 16,
+      "bytes": 352,
+      "pointer_offset": 8
+    },
+    {
+      "entry": "0xfffffff00748a3b0",
+      "count": 2,
+      "stride": 16,
+      "bytes": 32,
+      "pointer_offset": 8
+    }
+  ],
+  "corroborating_public_source": [
+    {
+      "url": "https://github.com/apple-oss-distributions/IOSerialFamily/blob/main/IOSerialFamily.kmodproj/IOSerialDriverSync.h",
+      "upstream_path": "IOSerialFamily.kmodproj/IOSerialDriverSync.h"
+    },
+    {
+      "url": "https://github.com/apple-oss-distributions/IOSerialFamily/blob/main/IOSerialFamily.kmodproj/IOSerialStreamSync.cpp",
+      "upstream_path": "IOSerialFamily.kmodproj/IOSerialStreamSync.cpp"
+    },
+    {
+      "url": "https://github.com/apple-oss-distributions/IOSerialFamily/blob/main/IOSerialFamily.kmodproj/IOSerialStreamSync.h",
+      "upstream_path": "IOSerialFamily.kmodproj/IOSerialStreamSync.h"
+    }
+  ],
+  "contracts": [
+    "Preserve all nine complete original bodies,actual attach/timer/thread/gate registrations,retain/release order,error branches,residual return registers and original stop flag72/thread-active flag256. No shortened path,default callback or defensive check is introduced",
+    "Reporter loops start at0 and advance16 until352/32: exactly22/2 UInt64 channel-id plus string-pointer records. Setup loops consume exactly3/6 original pairs of32-bit event/data values; the original early failure behavior and final wrapping32-bit baud*2 event remain unchanged",
+    "Serial methods remain native-owned. Actual old/native wrappers have identical provider136/refCon144/register forwarding; only the invoked provider slot increases by1. Source only accesses serial vptr0. UInt32 state,event,data,count and raw byte buffers use the original ABI; no native serial-private layout is copied",
+    "Read path preserves signed ring-capacity thresholds80/39,32-bit count output,min1 dequeueData,original no-space/zero-data statuses and synchronous gate actions. Receive-data preserves the original signed count remainder against ring capacity and Source ring field100",
+    "Event callback preserves all original counters,Source Stopwatch fields16/24 and repeated time reads,5-second threshold,equality condition,logging predicates and residual returns. Its15-entry relative switch retains the exact unsigned event-83 guard and all targets",
+    "The original Source thread continues to hold its three references,process serial state/events,flush or read the Source ring and invoke the original gate callbacks. Full frame parsing and any independently missing WLAN request ABI are not replaced by success stubs"
+  ],
+  "scope": "Complete original helper chain,native serial wrapper ABI and bounded Source data only; no report creation,serial operation,thread,gate action,emulation or driver execution",
+  "hardware_verified": false
+}

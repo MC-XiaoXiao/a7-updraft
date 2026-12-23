@@ -1,0 +1,331 @@
+{
+  "0xfffffff008032e68": {
+    "function": "0xfffffff008032e20",
+    "owner": "AppleBCMWLANCore",
+    "slot": 4,
+    "native_slot": 4,
+    "instruction": "ldr x8, [x8, #0x20]"
+  },
+  "0xfffffff008032e84": {
+    "function": "0xfffffff008032e20",
+    "owner": "CCLogStream",
+    "slot": 4,
+    "native_slot": 4,
+    "instruction": "ldr x8, [x8, #0x20]"
+  },
+  "0xfffffff008032e90": {
+    "function": "0xfffffff008032e20",
+    "owner": "AppleBCMWLANUserClient",
+    "slot": 110,
+    "native_slot": 111,
+    "instruction": "ldr x8, [x8, #0x370]"
+  },
+  "0xfffffff008032ea8": {
+    "function": "0xfffffff008032e20",
+    "owner": "IOWorkLoop",
+    "slot": 4,
+    "native_slot": 4,
+    "instruction": "ldr x8, [x8, #0x20]"
+  },
+  "0xfffffff008032ed0": {
+    "function": "0xfffffff008032e20",
+    "owner": "IOWorkLoop",
+    "slot": 19,
+    "native_slot": 20,
+    "instruction": "ldr x8, [x8, #0x98]"
+  },
+  "0xfffffff008032f00": {
+    "function": "0xfffffff008032e20",
+    "owner": "AppleBCMWLANUserClient",
+    "slot": 7,
+    "native_slot": 7,
+    "instruction": "ldr x8, [x8, #0x38]"
+  },
+  "0xfffffff008032f2c": {
+    "function": "0xfffffff008032e20",
+    "owner": "AppleBCMWLANUserClient",
+    "slot": 7,
+    "native_slot": 7,
+    "instruction": "ldr x8, [x8, #0x38]"
+  },
+  "0xfffffff008032f74": {
+    "function": "0xfffffff008032e20",
+    "owner": "AppleBCMWLANUserClient",
+    "slot": 7,
+    "native_slot": 7,
+    "instruction": "ldr x8, [x8, #0x38]"
+  },
+  "0xfffffff008033064": {
+    "function": "0xfffffff008033028",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29,
+    "instruction": "ldr x8, [x8, #0xe0]"
+  },
+  "0xfffffff00803310c": {
+    "function": "0xfffffff008033090",
+    "owner": "OSBoolean",
+    "slot": 16,
+    "native_slot": 17,
+    "instruction": "ldr x8, [x8, #0x80]"
+  },
+  "0xfffffff00803311c": {
+    "function": "0xfffffff008033090",
+    "owner": "OSObject",
+    "slot": 5,
+    "native_slot": 5,
+    "instruction": "ldr x8, [x8, #0x28]"
+  },
+  "0xfffffff00803313c": {
+    "function": "0xfffffff008033090",
+    "owner": "OSObject",
+    "slot": 5,
+    "native_slot": 5,
+    "instruction": "ldr x8, [x8, #0x28]"
+  },
+  "0xfffffff0080332e8": {
+    "function": "0xfffffff008033210",
+    "owner": "AppleBCMWLANChipImage",
+    "slot": 5,
+    "native_slot": 5,
+    "instruction": "ldr x8, [x8, #0x28]"
+  },
+  "0xfffffff00803337c": {
+    "function": "0xfffffff008033210",
+    "owner": "AppleBCMWLANChipImage",
+    "slot": 5,
+    "native_slot": 5,
+    "instruction": "ldr x8, [x8, #0x28]"
+  },
+  "0xfffffff0080333b8": {
+    "function": "0xfffffff008033210",
+    "owner": "AppleBCMWLANChipImage",
+    "slot": 5,
+    "native_slot": 5,
+    "instruction": "ldr x8, [x8, #0x28]"
+  },
+  "0xfffffff0080333d4": {
+    "function": "0xfffffff008033210",
+    "owner": "AppleBCMWLANCoreFirmwareLoader",
+    "slot": 93,
+    "native_slot": 94,
+    "instruction": "ldr x8, [x8, #0x2e8]"
+  },
+  "0xfffffff0080333e8": {
+    "function": "0xfffffff008033210",
+    "owner": "AppleBCMWLANCoreFirmwareLoader",
+    "slot": 5,
+    "native_slot": 5,
+    "instruction": "ldr x8, [x8, #0x28]"
+  },
+  "0xfffffff0080333fc": {
+    "function": "0xfffffff008033210",
+    "owner": "AppleBCMWLANCore",
+    "slot": 26,
+    "native_slot": 27,
+    "instruction": "ldr x8, [x8, #0xd0]"
+  },
+  "0xfffffff0080335d4": {
+    "function": "0xfffffff0080334a8",
+    "owner": "AppleBCMWLANBusInterface",
+    "slot": 220,
+    "native_slot": 221,
+    "instruction": "ldr x8, [x8, #0x6e0]"
+  },
+  "0xfffffff008033658": {
+    "function": "0xfffffff0080334a8",
+    "owner": "AppleBCMWLANCore",
+    "slot": 141,
+    "native_slot": 142,
+    "instruction": "ldr x8, [x8, #0x468]"
+  },
+  "0xfffffff0080336d4": {
+    "function": "0xfffffff0080334a8",
+    "owner": "AppleBCMWLANChipImage",
+    "slot": 5,
+    "native_slot": 5,
+    "instruction": "ldr x8, [x8, #0x28]"
+  },
+  "0xfffffff008033774": {
+    "function": "0xfffffff0080334a8",
+    "owner": "AppleBCMWLANChipImage",
+    "slot": 5,
+    "native_slot": 5,
+    "instruction": "ldr x8, [x8, #0x28]"
+  },
+  "0xfffffff008033864": {
+    "function": "0xfffffff008033824",
+    "owner": "AppleBCMWLANUserClient",
+    "slot": 108,
+    "native_slot": 109,
+    "instruction": "ldr x8, [x8, #0x360]"
+  },
+  "0xfffffff008033930": {
+    "function": "0xfffffff0080338a8",
+    "owner": "IORegistryEntry",
+    "slot": 34,
+    "native_slot": 35,
+    "instruction": "ldr x8, [x8, #0x110]"
+  },
+  "0xfffffff008033960": {
+    "function": "0xfffffff0080338a8",
+    "owner": "OSData",
+    "slot": 26,
+    "native_slot": 27,
+    "instruction": "ldr x8, [x8, #0xd0]"
+  },
+  "0xfffffff008033974": {
+    "function": "0xfffffff0080338a8",
+    "owner": "OSData",
+    "slot": 19,
+    "native_slot": 20,
+    "instruction": "ldr x8, [x8, #0x98]"
+  },
+  "0xfffffff008033994": {
+    "function": "0xfffffff0080338a8",
+    "owner": "OSData",
+    "slot": 31,
+    "native_slot": 32,
+    "instruction": "ldr x8, [x8, #0xf8]"
+  },
+  "0xfffffff0080339a8": {
+    "function": "0xfffffff0080338a8",
+    "owner": "IORegistryEntry",
+    "slot": 34,
+    "native_slot": 35,
+    "instruction": "ldr x8, [x8, #0x110]"
+  },
+  "0xfffffff0080339d0": {
+    "function": "0xfffffff0080338a8",
+    "owner": "OSData",
+    "slot": 26,
+    "native_slot": 27,
+    "instruction": "ldr x8, [x8, #0xd0]"
+  },
+  "0xfffffff0080339e4": {
+    "function": "0xfffffff0080338a8",
+    "owner": "OSData",
+    "slot": 19,
+    "native_slot": 20,
+    "instruction": "ldr x8, [x8, #0x98]"
+  },
+  "0xfffffff008033a04": {
+    "function": "0xfffffff0080338a8",
+    "owner": "OSData",
+    "slot": 31,
+    "native_slot": 32,
+    "instruction": "ldr x8, [x8, #0xf8]"
+  },
+  "0xfffffff008033a34": {
+    "function": "0xfffffff0080338a8",
+    "owner": "OSDictionary",
+    "slot": 31,
+    "native_slot": 32,
+    "instruction": "ldr x8, [x8, #0xf8]"
+  },
+  "0xfffffff008033a68": {
+    "function": "0xfffffff0080338a8",
+    "owner": "OSDictionary",
+    "slot": 31,
+    "native_slot": 32,
+    "instruction": "ldr x8, [x8, #0xf8]"
+  },
+  "0xfffffff008033a9c": {
+    "function": "0xfffffff0080338a8",
+    "owner": "AppleBCMWLANCore",
+    "slot": 24,
+    "native_slot": 25,
+    "instruction": "ldr x8, [x8, #0xc0]"
+  },
+  "0xfffffff008033ab4": {
+    "function": "0xfffffff0080338a8",
+    "owner": "OSDictionary",
+    "slot": 5,
+    "native_slot": 5,
+    "instruction": "ldr x8, [x8, #0x28]"
+  },
+  "0xfffffff008033ac8": {
+    "function": "0xfffffff0080338a8",
+    "owner": "OSData",
+    "slot": 5,
+    "native_slot": 5,
+    "instruction": "ldr x8, [x8, #0x28]"
+  },
+  "0xfffffff008033adc": {
+    "function": "0xfffffff0080338a8",
+    "owner": "OSData",
+    "slot": 5,
+    "native_slot": 5,
+    "instruction": "ldr x8, [x8, #0x28]"
+  },
+  "0xfffffff008033aec": {
+    "function": "0xfffffff0080338a8",
+    "owner": "IORegistryEntry",
+    "slot": 5,
+    "native_slot": 5,
+    "instruction": "ldr x8, [x8, #0x28]"
+  },
+  "0xfffffff008033b7c": {
+    "function": "0xfffffff0080338a8",
+    "owner": "OSData",
+    "slot": 26,
+    "native_slot": 27,
+    "instruction": "ldr x8, [x8, #0xd0]"
+  },
+  "0xfffffff008033bb8": {
+    "function": "0xfffffff0080338a8",
+    "owner": "OSData",
+    "slot": 26,
+    "native_slot": 27,
+    "instruction": "ldr x8, [x8, #0xd0]"
+  },
+  "0xfffffff008033c08": {
+    "function": "0xfffffff008033bec",
+    "owner": "AppleBCMWLANChipImage",
+    "slot": 5,
+    "native_slot": 5,
+    "instruction": "ldr x8, [x8, #0x28]"
+  },
+  "0xfffffff008033c28": {
+    "function": "0xfffffff008033bec",
+    "owner": "IOWorkLoop",
+    "slot": 20,
+    "native_slot": 21,
+    "instruction": "ldr x8, [x8, #0xa0]"
+  },
+  "0xfffffff008033c38": {
+    "function": "0xfffffff008033bec",
+    "owner": "IOCommandGate",
+    "slot": 5,
+    "native_slot": 5,
+    "instruction": "ldr x8, [x8, #0x28]"
+  },
+  "0xfffffff008033c54": {
+    "function": "0xfffffff008033bec",
+    "owner": "IOWorkLoop",
+    "slot": 5,
+    "native_slot": 5,
+    "instruction": "ldr x8, [x8, #0x28]"
+  },
+  "0xfffffff008033c6c": {
+    "function": "0xfffffff008033bec",
+    "owner": "CCLogStream",
+    "slot": 5,
+    "native_slot": 5,
+    "instruction": "ldr x8, [x8, #0x28]"
+  },
+  "0xfffffff008033c84": {
+    "function": "0xfffffff008033bec",
+    "owner": "AppleBCMWLANUserClient",
+    "slot": 108,
+    "native_slot": 109,
+    "instruction": "ldr x8, [x8, #0x360]"
+  },
+  "0xfffffff008033c98": {
+    "function": "0xfffffff008033bec",
+    "owner": "AppleBCMWLANCore",
+    "slot": 5,
+    "native_slot": 5,
+    "instruction": "ldr x8, [x8, #0x28]"
+  }
+}

@@ -1,0 +1,412 @@
+diff --git a/src/boot/jump_to_image.S b/src/boot/jump_to_image.S
+index 0ea8711..4123886 100644
+--- a/src/boot/jump_to_image.S
++++ b/src/boot/jump_to_image.S
+@@ -26,6 +26,33 @@
+  */
+ .text
+ .align 2
++// Second trace row: orange cells below the existing top-row markers.
++// Use x9..x14 as scratch. x16/x17 retain the prevalidated framebuffer/stride.
++// Do not dereference boot_args here: argument corruption must remain observable.
++// These sites run with the MMU and data cache off. NZCV is scratch here.
++.macro A7_JUMP_MARK cell
++    cbz x16, L_a7_jump_done\@
++    mov x9, x16
++    mov x10, x17
++    add x9, x9, x10, lsl 3
++    add x9, x9, (\cell * 128)
++    mov w13, 0x8000
++    movk w13, 0xff, lsl 16
++    mov w14, 8
++L_a7_jump_row\@:
++    mov x11, x9
++    mov w12, 28
++L_a7_jump_pixel\@:
++    str w13, [x11], 4
++    subs w12, w12, 1
++    b.ne L_a7_jump_pixel\@
++    add x9, x9, x10
++    subs w14, w14, 1
++    b.ne L_a7_jump_row\@
++    dsb sy
++L_a7_jump_done\@:
++.endm
++
+ .global _jump_to_image_extended
+ .global _jump_to_image
+ _jump_to_image_extended:
+@@ -33,6 +60,25 @@ _jump_to_image_extended:
+ _jump_to_image:
+     mov x30, x0
+     mov x0, x1
++    // x18 retains the optional A7 handoff mode across the copied trampoline.
++    mov x18, 0
++    adrp x9, _socnum@PAGE
++    ldr w9, [x9, _socnum@PAGEOFF]
++    mov w10, 0x8960
++    cmp w9, w10
++    b.ne L_a7_handoff_mode_done
++    adrp x9, _a7_native_kernel_handoff@PAGE
++    ldr w18, [x9, _a7_native_kernel_handoff@PAGEOFF]
++L_a7_handoff_mode_done:
++    mov x16, 0
++    mov x17, 0
++    cbz x0, L_a7_jump_context_done
++    adrp x9, _a7_trace_video_pa@PAGE
++    ldr x16, [x9, _a7_trace_video_pa@PAGEOFF]
++    adrp x9, _a7_trace_video_stride@PAGE
++    ldr x17, [x9, _a7_trace_video_stride@PAGEOFF]
++L_a7_jump_context_done:
++    A7_JUMP_MARK 0
+     // If we were passed no tramp page, then oh well.
+     // You better not be booting any kernel here.
+     cbz x2, L_jump_to_image_raw
+@@ -40,6 +86,7 @@ _jump_to_image:
+     // If we have EL3, that means SRAM is the L3 cache.
+     // If we don't have EL3, that means SRAM is the L2 cache.
+     mrs x1, id_aa64pfr0_el1
++    A7_JUMP_MARK 1
+     tst w1, 0xf000
+     // If we have no EL3, then we always need to release SRAM.
+     b.eq L_jump_to_image_by_tramp
+@@ -50,6 +97,7 @@ _jump_to_image:
+     b.eq L_jump_to_image_by_tramp
+     // If SRAM is good in its current state, then we can just go.
+ L_jump_to_image_raw:
++    A7_JUMP_MARK 2
+     dsb sy
+     isb
+     ic iallu
+@@ -57,6 +105,7 @@ L_jump_to_image_raw:
+     b L_jump_to_image_epilogue
+ 
+ L_jump_to_image_by_tramp:
++    A7_JUMP_MARK 3
+     adrp x7, _socnum@PAGE
+     ldr w7, [x7, _socnum@PAGEOFF]
+     adr x3, L_jump_to_image_tramp
+@@ -73,6 +122,7 @@ L_jump_to_image_copy:
+     str w6, [x5], 4
+     cmp x3, x4
+     b.lo L_jump_to_image_copy
++    A7_JUMP_MARK 4
+     dsb sy
+     isb
+     ic iallu
+@@ -80,21 +130,25 @@ L_jump_to_image_copy:
+     br x2
+ 
+ L_jump_to_image_tramp:
++    A7_JUMP_MARK 5
+     tst w1, 0xf000
+     b.eq L_jump_to_image_release_L2
+ L_jump_to_image_release_L3:
+     // L3 is convoluted
+     mov x1, 0x200000000
+     movk x1, 0x780
++    A7_JUMP_MARK 6
+     ldr w2, [x1]
+     and w2, w2, 0xfffffffd
+     str w2, [x1]
++    A7_JUMP_MARK 7
+     ldr w2, [x1]
+     orr w2, w2, 0x10000
+     str w2, [x1]
+     ldr w2, [x1, 0x14]
+     orr w2, w2, 1
+     str w2, [x1, 0x14]
++    A7_JUMP_MARK 8
+     mov w6, 0x8001
+     cmp w7, w6
+     b.ne L_jump_to_image_epilogue
+@@ -112,14 +166,90 @@ L_jump_to_image_release_L3:
+     b L_jump_to_image_epilogue
+ L_jump_to_image_release_L2:
+     // L2 is easy
++    A7_JUMP_MARK 9
+     mrs x2, s3_3_c15_c7_0
+     and x2, x2, 0xffffffffffffffc0
+     msr s3_3_c15_c7_0, x2
++    A7_JUMP_MARK 10
+ L_jump_to_image_release_L2_wait:
+     mrs x2, s3_3_c15_c7_0
+     tbnz x2, 63, L_jump_to_image_release_L2_wait
++    A7_JUMP_MARK 11
+ 
+ L_jump_to_image_epilogue:
++    A7_JUMP_MARK 12
++    // A7 trace cell 6, immediately before entering the selected image.
++    // x0 is boot_args; x30 retains the destination entry address.
++    cbz x0, L_a7_trace_done
++    ldrb w9, [x0, 15]
++    cbz w9, L_a7_trace_done
++    ldr x9, [x0, 40]
++    and x9, x9, 0xfffffffffffffffc
++    ldr x10, [x0, 56]
++    add x9, x9, 1792
++    mov w13, 0xffff
++    mov w14, 8
++L_a7_trace_row:
++    mov x11, x9
++    mov w12, 32
++L_a7_trace_pixel:
++    str w13, [x11], 4
++    subs w12, w12, 1
++    b.ne L_a7_trace_pixel
++    add x9, x9, x10
++    subs w14, w14, 1
++    b.ne L_a7_trace_row
++    dsb sy
++L_a7_trace_done:
++    cmp w18, 2
++    b.ne L_a7_legacy_ret
++    mrs x9, CurrentEL
++    cmp x9, 12
++    b.ne L_a7_bad_el
++    A7_JUMP_MARK 13
++    // Match the stock wrapper's A7 HID1 setup before leaving EL3.
++    mrs x9, s3_0_c15_c1_0
++    orr x9, x9, 4
++    msr s3_0_c15_c1_0, x9
++    isb
++    // Stock wrapper SCR=0x631: AArch64 Non-secure EL1. No stock ABI/copy path.
++    mov x9, 0x631
++    msr scr_el3, x9
++    mov x9, 0x80000000
++    msr hcr_el2, x9
++    // Prepare the NS EL1 entry contract independently of inherited bank state.
++    mov x9, 0x800
++    movk x9, 0x30d0, lsl 16
++    msr sctlr_el1, x9
++    msr cptr_el3, xzr
++    mov x9, 0x33ff
++    msr cptr_el2, x9
++    mov x9, 0x300000
++    msr cpacr_el1, x9
++    mov x9, 3
++    msr cnthctl_el2, x9
++    msr cntvoff_el2, xzr
++    tlbi alle1
++    dsb sy
++    isb
++    A7_JUMP_MARK 14
++    // The monitor elevated us to EL3t. Direct SP_EL0 access requires SPsel=1.
++    msr spsel, 1
++    and sp, xzr, 1
++    msr elr_el3, x30
++    mov x9, 0x3c4
++    msr spsr_el3, x9
++    msr sp_el1, xzr
++    msr sp_el0, xzr
++    mov x1, 0
++    mov x2, 0
++    mov x3, 0
++    A7_JUMP_MARK 16
++    eret
++L_a7_bad_el:
++    A7_JUMP_MARK 15
++    b .
++L_a7_legacy_ret:
+     msr spsel, 1
+     and sp, xzr, 1
+     msr sp_el0, xzr
+@@ -127,8 +257,18 @@ L_jump_to_image_epilogue:
+     mov x2, 0
+     mov x3, 0
+     ret
++
+ L_jump_to_image_tramp_end:
+ 
++// USB-alive positive control of the exact macro used by the exit path.
++// x0 is the current framebuffer alias; x1 is its stride. No privileged ops.
++.global _a7_jump_probe
++_a7_jump_probe:
++    mov x16, x0
++    mov x17, x1
++    A7_JUMP_MARK 19
++    ret
++
+ .data
+ .global _need_to_release_L3_SRAM
+ _need_to_release_L3_SRAM:
+diff --git a/src/boot/stage3.c b/src/boot/stage3.c
+index c68534e..6b59e4f 100644
+--- a/src/boot/stage3.c
++++ b/src/boot/stage3.c
+@@ -29,6 +29,7 @@
+ #include <stdint.h>
+ #include <pongo.h>
+ 
++extern void a7_exit_mark(unsigned);
+ extern _Noreturn void jump_to_image(uint64_t image, uint64_t args, uint64_t tramp);
+ extern _Noreturn void setup_el1(uint64_t, uint64_t, void * entryp);
+ extern _Noreturn void main(void* boot_image, void* boot_args);
+@@ -156,9 +157,17 @@ fail:;
+ /* BSS is cleaned on _start, so we cannot rely on it. */
+ void* gboot_entry_point = (void*)0xddeeaaddbbeeeeff;
+ void* gboot_args = (void*)0xddeeaaddbbeeeeff;
++/* Set by the project loader only. Its XNU image has no stock EL3-wrapper ABI. */
++uint32_t a7_native_kernel_handoff;
++/* ABI 2 adds an opt-in Non-secure EL1 ERET path (mode 2). */
++uint32_t a7_native_handoff_abi = 2;
+ 
+ _Noreturn void stage3_exit_to_el1_image(void *boot_args, void *boot_entry_point, void *trampoline) {
+-    if (*(uint8_t*)(gboot_args + 8 + 7)) {
++    if ((a7_native_kernel_handoff && socnum == 0x8960) ||
++        *(uint8_t*)(gboot_args + 8 + 7)) {
++        if (a7_native_kernel_handoff == 2 && socnum == 0x8960) {
++            __asm__ volatile("smc 0"); // Pongo monitor returns in EL3t, MMU already off
++        }
+         // kernel
+         gboot_args = boot_args;
+         gboot_entry_point = boot_entry_point;
+@@ -168,7 +177,11 @@ _Noreturn void stage3_exit_to_el1_image(void *boot_args, void *boot_entry_point,
+         *(void**)(gboot_args + 0x28) = boot_entry_point;
+         __asm__ volatile("smc 0"); // elevate to EL3
+     }
+-    jump_to_image((uint64_t)gboot_entry_point, (uint64_t)gboot_args, (uint64_t)trampoline);
++    a7_exit_mark(5);
++    uint64_t next_entry = (uint64_t)gboot_entry_point;
++    uint64_t next_args = (uint64_t)gboot_args;
++    a7_exit_mark(6); /* Both argument globals loaded, and mark 5 returned. */
++    jump_to_image(next_entry, next_args, (uint64_t)trampoline);
+ }
+ 
+ _Noreturn void trampoline_entry(void* boot_image, void* boot_args)
+diff --git a/src/drivers/sep/sep.c b/src/drivers/sep/sep.c
+index 6c7f599..b40333a 100644
+--- a/src/drivers/sep/sep.c
++++ b/src/drivers/sep/sep.c
+@@ -1179,6 +1179,15 @@ void sep_cmd(const char* cmd, char* args) {
+ 
+ void sep_setup(void)
+ {
++    /* A7 AppleA7IOPV1 places its mailbox at SEP + 0x1000, and its receive
++     * FIFO at +0x1038. The generic SEP interface below uses +0x4000 and
++     * +0x4034. sep_auto already excludes A7; also avoid configuring the
++     * wrong registers and binding an IRQ consumer with the wrong layout.
++     * Leave the native iBoot SEP state to XNU's A7-capable IOP provider.
++     */
++    if (socnum == 0x8960) {
++        return;
++    }
+     gSEPDev = dt_get("/arm-io/sep");
+ 
+     size_t len = 0;
+@@ -1232,6 +1241,19 @@ void sep_setup(void)
+ }
+ 
+ void sep_teardown(void) {
++    if (socnum == 0x8960) {
++        /* fuse_jump deliberately skips iBoot's shadow-fuse lock. A7 SEPROM
++         * acknowledges BootTz0 before checking this lock, then spins forever
++         * if it is unset. sep_auto skips A7, so restore the native boot
++         * contract here without using the unsupported generic mailbox.
++         */
++        fuse_lock();
++        __asm__ volatile("dsb sy" ::: "memory");
++        if (!fuse_is_locked()) {
++            panic("A7 SEP requires the shadow-fuse lock before handoff");
++        }
++        return;
++    }
+     if (is_sep64) {
+         mailboxregs64->dis_int = 0x1000;
+     } else {
+diff --git a/src/dynamic/modload.c b/src/dynamic/modload.c
+index e2a16a6..f63ff0c 100644
+--- a/src/dynamic/modload.c
++++ b/src/dynamic/modload.c
+@@ -646,6 +646,14 @@ PONGO_EXPORT(serial_enable_rx);
+ //PONGO_EXPORT(__memset_chk);
+ //PONGO_EXPORT(__memcpy_chk);
+ PONGO_EXPORT(resize_loader_xfer_data);
++extern void a7_exit_mark(unsigned);
++PONGO_EXPORT(a7_exit_mark);
++extern void a7_jump_probe(void *, uint64_t);
++PONGO_EXPORT(a7_jump_probe);
++extern uint32_t a7_native_kernel_handoff;
++PONGO_EXPORT(a7_native_kernel_handoff);
++extern uint32_t a7_native_handoff_abi;
++PONGO_EXPORT(a7_native_handoff_abi);
+ PONGO_EXPORT(gBootArgs);
+ PONGO_EXPORT(gTopOfKernelData);
+ PONGO_EXPORT(gEntryPoint);
+diff --git a/src/kernel/entry.c b/src/kernel/entry.c
+index cfafa10..a2a3981 100644
+--- a/src/kernel/entry.c
++++ b/src/kernel/entry.c
+@@ -127,6 +127,36 @@ char soc_name[9] = {};
+ uint32_t socnum = 0x0;
+ void (*sep_boot_hook)(void);
+ 
++
++/* A7 handoff trace: cells 0..5 begin at framebuffer x=256. */
++static uintptr_t a7_trace_framebuffer;
++uint64_t a7_trace_video_pa;
++uint64_t a7_trace_video_stride;
++void a7_exit_mark(unsigned step)
++{
++    if (socnum != 0x8960) return;
++    uint64_t ctl;
++    __asm__ volatile("mrs %0, sctlr_el1" : "=r"(ctl));
++    if (ctl & 1) {
++        a7_trace_video_pa = gBootArgs->Video.v_baseAddr & ~3ULL;
++        a7_trace_video_stride = gBootArgs->Video.v_rowBytes;
++    }
++    if ((ctl & 1) && !a7_trace_framebuffer)
++        a7_trace_framebuffer = (uintptr_t)gFramebuffer;
++    uintptr_t base = (ctl & 1) ? a7_trace_framebuffer :
++        (gBootArgs->Video.v_baseAddr & ~3ULL);
++    for (unsigned y = 0; y < 8; ++y) {
++        uintptr_t line = base + y * gBootArgs->Video.v_rowBytes + (256 + step * 32) * 4;
++        for (unsigned x = 0; x < 28; ++x)
++            ((volatile uint32_t *)line)[x] = 0x00ffff00;
++        if (ctl & 4) {
++            for (unsigned x = 0; x < 128; x += 64)
++                __asm__ volatile("dc cvac, %0" :: "r"(line + x) : "memory");
++        }
++    }
++    __asm__ volatile("dsb sy" ::: "memory");
++}
++
+ __attribute__((noinline)) void pongo_entry_cached(void)
+ {
+     extern char preemption_over;
+@@ -258,6 +288,7 @@ __attribute__((noinline)) void pongo_entry_cached(void)
+             // Hook for kernel patching here
+             screen_puts("Invoking preboot hook");
+             xnu_hook();
++            a7_exit_mark(0);
+             // Fall through
+         case BOOT_FLAG_HARD: // 1
+         case BOOT_FLAG_DEFAULT: // 0
+@@ -269,6 +300,7 @@ __attribute__((noinline)) void pongo_entry_cached(void)
+             break;
+     }
+ 
++    a7_exit_mark(1);
+     sep_teardown();
+ 
+     // Flush changes to IORVBAR and the AES engine to recfg as late as possible.
+@@ -315,8 +347,10 @@ _Noreturn void pongo_entry(uint64_t *kernel_args, void *entryp, void (*exit_to_e
+     lowlevel_set_identity();
+     rebase_pc(-gPongoSlide);
+     set_exception_stack_core0();
+-    gFramebuffer = (uint32_t*)gBootArgs->Video.v_baseAddr;
++    gFramebuffer = (uint32_t*)(gBootArgs->Video.v_baseAddr & ~3ULL);
++    a7_exit_mark(2);
+     lowlevel_cleanup();
++    a7_exit_mark(3);
+     gBootArgs->topOfKernelData = gTopOfKernelData;
+ 
+     // Unused space above kernel static area
+@@ -343,6 +377,7 @@ _Noreturn void pongo_entry(uint64_t *kernel_args, void *entryp, void (*exit_to_e
+     else
+     {
+         xnu_boot();
++        a7_exit_mark(4);
+         exit_to_el1_image(gBootArgs, gEntryPoint, boot_tramp);
+     }
+ 

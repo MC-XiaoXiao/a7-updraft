@@ -1,0 +1,9 @@
+{
+  "workspace": "build/apple/s5l8960x",
+  "matching_reference": "boards/apple/n51ap/resources/ios12/IOKitPersonalities.json",
+  "device_tree": "boards/apple/n51ap/resources/ios12/DeviceTree.n51ap",
+  "evidence": "boards/apple/n51ap/resources/ios12/BoardComponents.json",
+  "system_resources": "boards/apple/n51ap/System.json",
+  "drivers": "boards/apple/n51ap/Drivers.json",
+  "smartio": true
+}

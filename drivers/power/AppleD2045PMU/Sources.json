@@ -1,0 +1,235 @@
+{
+  "implementation": "Unified standard IOKit Kext: D2045 PMU, ARMFunctions, charger, native-framework RTC and vibration PWM",
+  "inheritance": [
+    "IOService",
+    "IOInterruptController",
+    "AppleDialogPMU",
+    "AppleD2045PMU"
+  ],
+  "reference": {
+    "author": "Apple Inc. (original binary implementation)",
+    "product": "iPhone6,1 / N51AP",
+    "version": "12.5.8",
+    "build": "16H88",
+    "component": "AppleDialogPMU-884.260.9 / AppleD2045PMU",
+    "start": "0xfffffff00843cdf0",
+    "set_properties": "0xfffffff00843f7c8",
+    "interrupt_action": "0xfffffff00843d7f8",
+    "gpio_defaults": "0xfffffff00843da88",
+    "platform_actions": "0xfffffff00843e788",
+    "read_adc": "0xfffffff0084401f0",
+    "shutdown": "0xfffffff008442044",
+    "restart": "0xfffffff008442560",
+    "calibration": "Calibration.h contains the original fixed-point tables",
+    "gpio_function_init": "0xfffffff008443060",
+    "gpio_function_call": "0xfffffff008442f08",
+    "gpio_configure": "0xfffffff008441ce8",
+    "gpio_write": "0xfffffff008441e18",
+    "gpio_read": "0xfffffff008441f80",
+    "ldo_table": "0xfffffff0070aa494",
+    "set_ldo": "0xfffffff008441950",
+    "function_factory": "0xfffffff00843e788",
+    "gpio_config_function": "0xfffffff008443170",
+    "stat_function": "0xfffffff008442d4c",
+    "scaled_adc_functions": [
+      "0xfffffff008442978",
+      "0xfffffff00843c1d0",
+      "0xfffffff00843c268",
+      "0xfffffff00843c300"
+    ],
+    "register_function": "0xfffffff008443298"
+  },
+  "native_provider": {
+    "build": "17H35",
+    "bundle": "com.apple.driver.AppleDialogPMU",
+    "class_size": 264,
+    "virtual_count": 201,
+    "subclass_virtual_count": 202,
+    "bindings": "tools/project/analysis/d2045_pmu_abi.py plus arm_function_abi.py, rtc_abi.py, pwm_abi.py and battery_abi.py; all native addresses are derived from the selected provider",
+    "retained": [
+      "I2C transport",
+      "register locking",
+      "command gate",
+      "work loop",
+      "public property dispatch",
+      "power-state dispatch",
+      "halt/restart hook",
+      "AppleARMRTC calendar, wake settings and IORTC publication",
+      "AppleARMPWM child nubs and native PWM consumers"
+    ],
+    "checks": "Compile-time field offsets, object sizes and virtual counts; exact set of inherited native overrides checked for AppleDialogPMU, AppleARMFunction, AppleARMRTC and AppleARMPWM, including PWM callPlatformFunction/configureReport/updateReport",
+    "additional_classes": {
+      "AppleARMFunction": {
+        "size": 40,
+        "virtual_count": 17
+      },
+      "AppleARMRTC": {
+        "size": 232,
+        "virtual_count": 177
+      },
+      "AppleARMPWM": {
+        "size": 136,
+        "virtual_count": 182
+      }
+    }
+  },
+  "restored": [
+    "Chip initialization and boot-state registers at 0x4000",
+    "Real IOPMU resource and interrupt-controller registration",
+    "96 interrupt vectors and 12-byte event/mask banks",
+    "16 GPIO defaults and interrupt trigger types",
+    "Normal and BIST ADC, original calibration tables and conversions",
+    "RTC alarm, sleep/wake/quiesce I2C polling, shutdown and restart",
+    "Boot error fields, UPO counters, application hash and debug dumps",
+    "IOFunctionParent property and newAppleARMFunction GPIO factory using native 16H88 register transactions",
+    "AppleD2045PMUPowerSource inside the same PMU Kext: chrg factory, original current calibration/quantization/ramp, status, EOC, event callbacks, gated ADC forwarding and debug properties",
+    "All original factory tags: GPIO, GPIc, pmuL, pmuA, adcI/T/V, STAT, pmuR, chrg and original nonfunctional UART helper",
+    "Full 19-entry LDO table, original voltage quantization, sleep control and N51 touch LDO15 through the same implementation",
+    "RTC child on AppleD2045PMU, compiled into the same Kext, sharing the native PMU I2C transport and register lock",
+    "Vibration PWM at 0x580/0x581, native AppleARMPWM child enumeration and original function-enable callback",
+    "Resource cleanup for partial starts, event-source removal, vector lock disposal, PMstop and interrupt-controller deregistration"
+  ],
+  "scope": {
+    "watchdog": "Reuse the native iOS 13 AppleS5L8960XWatchDogTimer and IOWatchdogUserClient without transplanting the iOS 12 watchdog ABI",
+    "pmgr": "AppleS5L8960XPMGR remains the separate SoC clock/power controller",
+    "rtc": "AppleD2045PMURTC : AppleARMRTC, matched on AppleD2045PMU inside this bundle; no separate I2C service",
+    "not_restored": [],
+    "runtime_unverified": [
+      "Cable removal/reinsertion and end-of-charge transitions",
+      "RTC wake alarms and system sleep/wake",
+      "General LDO consumers, wake-button snapshots, raw-register functions and vibration output",
+      "Failure cleanup under injected hardware faults"
+    ],
+    "original_stubs": [
+      "UART function initialization returns false; calls return Unsupported, as in 16H88",
+      "PMU test mode returns Unsupported, as in 16H88; test-mode raw-register functions retain the original return/panic behavior"
+    ],
+    "historical_runtime": "ECID 0000040FCB3B43D0: chip 0x1802, actual IOPMU, boot stage ff written and read back; 180-second USB observation with wdt=24, watchdogd PID 49 unchanged, native check-ins 2 to 20, hardware counter reset 36 times; user manually entered DFU afterwards; sixteenth software-rendering boot: IOFunctionParent00000048 published, native BTReset completed and bluetooth AppleSimpleUARTSync matched/busy0 with real MAC retained; GPIO8 power-enable client verified",
+    "runtime": "Unified PMU 1.1.0 verified on N51 / 17H35: chip 0x1802, stage ff, RTC/PWM registered; native battery/charger and AppleTriStar instantiated; automatic USB host budget 500 mA -> PMU 490 mA; steady net battery +81 mA and capacity 51% -> 53%; configuration 0 disables charging, configuration 1 restores it. Display/touch confirmed on the preceding candidate with unchanged PMU/display/touch sources."
+  },
+  "host_validation": {
+    "instructions": "README.md",
+    "tests": "tests/test_backend.py, test_functions.py, test_rtc_runtime.py, test_ticks.py, test_original.py; project.tests.test_d2045_gpio/test_d2045_pmu/test_touch_package/test_ios13_boot",
+    "scope": "Production helper and dispatch source compared with unchanged 16H88 ARM64 under a mocked transport; native IOKit scheduling is not emulated; compiler layout/vtable, source linkage and final kernelcache structure are checked",
+    "hardware_verified": false
+  },
+  "battery": {
+    "original_author": "Apple Inc.",
+    "original_class": "AppleD2045PMUPowerSource",
+    "original_class_size": 104,
+    "original_vtable": "0xfffffff007535fe0",
+    "original_virtual_count": 45,
+    "original_methods": {
+      "startCharger": "0xfffffff0084438c4",
+      "interrupt": "0xfffffff008443a5c",
+      "setInputCurrent": "0xfffffff008443db4",
+      "inputCode": "0xfffffff008443e44",
+      "chargeEnableBit": "0xfffffff008443ef8",
+      "inputCurrentSetting": "0xfffffff008443f88",
+      "rampInputCurrent": "0xfffffff008444030",
+      "calibratedCurrent": "0xfffffff00844411c",
+      "setChargeCurrentLimit": "0xfffffff008443c80",
+      "getChargerStatus": "0xfffffff0084443bc",
+      "resetCharger": "0xfffffff0084444a0",
+      "resetEndOfCharge": "0xfffffff008444524"
+    },
+    "native_reuse": [
+      "com.apple.driver.AppleARMPMU",
+      "com.apple.driver.AppleHDQGasGaugeControl",
+      "com.apple.driver.AppleSamsungSerial",
+      "com.apple.driver.AppleOnboardSerial",
+      "com.apple.driver.AppleDialogPMU"
+    ],
+    "native_parent": {
+      "class": "AppleARMFunctionCharger",
+      "size": 64,
+      "virtual_count": 46,
+      "state_callback_target_offsets": [
+        40,
+        48,
+        56
+      ]
+    },
+    "native_state_notification_evidence": "17H35 0xfffffff00650a3c4 writes state+20 then invokes callback(target,this,2)",
+    "factory_contract": "16H88 0xfffffff00843f188 / 0xfffffff00843f46c; N51 function-set_charger=4800000067726863",
+    "adapter_symbols": "16H88 0xfffffff0083e6284 initializes the original USB and FireWire OSSymbols",
+    "event_masks": {
+      "error": "00000000000000000000000000",
+      "wake": "00000000000000000000000000",
+      "status": "01000000000000000000000000",
+      "charging": "00000300000000000000000000"
+    },
+    "source_files": [
+      "PowerSource.h",
+      "PowerSource.cpp",
+      "ChargerEvents.cpp"
+    ],
+    "validation": "Native battery/gas-gauge reports and charger state verified with automatic host budget on N51; adapter 500 mA, PMU 490 mA, steady net battery +81 mA. USB unconfigure/reconfigure revokes/restores charging; physical cable/EOC transitions remain unverified",
+    "hardware_verified": true,
+    "runtime_evidence": "build/apple/s5l8960x/cpu-frequency/pmu-integrated/usb-power/runtime-verification.json"
+  },
+  "rtc": {
+    "author": "Apple Inc. (original binary implementation)",
+    "product": "iPhone6,1 / N51AP",
+    "version": "12.5.8",
+    "build": "16H88",
+    "rtc_handle_start": "0xfffffff008444688",
+    "rtc_get_utc": "0xfffffff008444b58",
+    "rtc_set_utc": "0xfffffff008444bb4",
+    "rtc_write_offset": "0xfffffff008444a1c",
+    "pmu_read_counter": "0xfffffff00843f620",
+    "pmu_read_registers": "0xfffffff00843bb9c",
+    "pmu_write_registers": "0xfffffff00843b988",
+    "pmu_configuration": "0xfffffff0087f2c50"
+  },
+  "pwm": {
+    "original_author": "Apple Inc.",
+    "original_class": "AppleD2045PMUPWM",
+    "original_size": 160,
+    "native_parent": "AppleARMPWM",
+    "start": "0xfffffff0084450c4",
+    "start_pwm": "0xfffffff008445164",
+    "stop_pwm": "0xfffffff008445260",
+    "enable_pwm": "0xfffffff0084452d4",
+    "device_tree": "/arm-io/i2c0/pmu/vib-pwm",
+    "hardware_verified": false
+  },
+  "integration": {
+    "retired_bundles": [
+      "com.apple.driver.AppleD2045RTC",
+      "org.n51.driver.AppleD2045TouchPower"
+    ],
+    "single_i2c_personality": "PMU -> AppleARMIICDevice / pmu,d2045",
+    "rtc_personality": "RTC -> AppleD2045PMU",
+    "device_tree_descriptors_verified": 20,
+    "hardware_verified": true,
+    "runtime_roots": [
+      "com.apple.driver.AppleTriStar"
+    ],
+    "runtime_verification": {
+      "boot": "tools/a7-boot/logs/20261115T120016.273980Z",
+      "version": "1.1.0",
+      "chip_id": "0x1802",
+      "boot_stage": 255,
+      "pmu_registered": true,
+      "rtc_registered": true,
+      "pwm_registered": true,
+      "touch_prior_user_verified": true,
+      "gpu_compute_render_verified": true,
+      "charging_verified": true,
+      "automatic_usb_budget_verified": true,
+      "proof": "build/apple/s5l8960x/cpu-frequency/pmu-integrated/usb-power/runtime-verification.json"
+    },
+    "charging_verified": true,
+    "manual_charging_verification": {
+      "boot": "tools/a7-boot/logs/20261115T113912.653693Z",
+      "evidence": "local/cpu-frequency/usb-current-long-late-runtime.log",
+      "adapter_current_ma": 500,
+      "pmu_current_ma": 490,
+      "net_battery_current_ma": 457,
+      "external_connected": true,
+      "is_charging": true
+    },
+    "verification_scope": "Startup, chip/stage, native RTC/PWM registration, battery gauge, charger and native USB input-current budget; sleep/wake, alarms, physical cable/EOC and vibration output not verified"
+  }
+}

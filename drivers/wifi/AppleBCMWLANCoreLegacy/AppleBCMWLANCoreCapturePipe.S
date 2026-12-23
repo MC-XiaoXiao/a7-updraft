@@ -1,0 +1,223 @@
+// Original author: Apple Inc.
+// Recovered Legacy CCPipe traversal. Preserve its unchecked receiver,
+// low32-bit time predicate, residual return register and leak paths.
+.section __TEXT,__text,regular,pure_instructions
+.p2align 2
+.globl _n51_wifi_core_capture_pipe_all12
+_n51_wifi_core_capture_pipe_all12:
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d76c
+_n51_wifi_core_capture_pipe_code_fffffff007f5d76c:
+L_n51_capture_pipe_fffffff007f5d76c:
+.long 0xd10103ff // sub sp, sp, #0x40
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d770
+_n51_wifi_core_capture_pipe_code_fffffff007f5d770:
+L_n51_capture_pipe_fffffff007f5d770:
+.long 0xa90157f6 // stp x22, x21, [sp, #0x10]
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d774
+_n51_wifi_core_capture_pipe_code_fffffff007f5d774:
+L_n51_capture_pipe_fffffff007f5d774:
+.long 0xa9024ff4 // stp x20, x19, [sp, #0x20]
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d778
+_n51_wifi_core_capture_pipe_code_fffffff007f5d778:
+L_n51_capture_pipe_fffffff007f5d778:
+.long 0xa9037bfd // stp x29, x30, [sp, #0x30]
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d77c
+_n51_wifi_core_capture_pipe_code_fffffff007f5d77c:
+L_n51_capture_pipe_fffffff007f5d77c:
+.long 0x9100c3fd // add x29, sp, #0x30
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d780
+_n51_wifi_core_capture_pipe_code_fffffff007f5d780:
+L_n51_capture_pipe_fffffff007f5d780:
+.long 0xaa0303f3 // mov x19, x3
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d784
+_n51_wifi_core_capture_pipe_code_fffffff007f5d784:
+L_n51_capture_pipe_fffffff007f5d784:
+.long 0xaa0203f5 // mov x21, x2
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d788
+_n51_wifi_core_capture_pipe_code_fffffff007f5d788:
+L_n51_capture_pipe_fffffff007f5d788:
+.long 0xaa0103f6 // mov x22, x1
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d78c
+_n51_wifi_core_capture_pipe_code_fffffff007f5d78c:
+L_n51_capture_pipe_fffffff007f5d78c:
+.long 0xa9000be1 // stp x1, x2, [sp]
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d790
+_n51_wifi_core_capture_pipe_code_fffffff007f5d790:
+L_n51_capture_pipe_fffffff007f5d790:
+adrp x0, L_n51_capture_pipe_class@PAGE
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d794
+_n51_wifi_core_capture_pipe_code_fffffff007f5d794:
+L_n51_capture_pipe_fffffff007f5d794:
+add x0, x0, L_n51_capture_pipe_class@PAGEOFF
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d798
+_n51_wifi_core_capture_pipe_code_fffffff007f5d798:
+L_n51_capture_pipe_fffffff007f5d798:
+.long 0xd2800001 // mov x1, #0
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d79c
+_n51_wifi_core_capture_pipe_code_fffffff007f5d79c:
+L_n51_capture_pipe_fffffff007f5d79c:
+bl __ZN9IOService15serviceMatchingEPKcP12OSDictionary
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7a0
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7a0:
+L_n51_capture_pipe_fffffff007f5d7a0:
+cbz x0, L_n51_capture_pipe_fffffff007f5d82c
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7a4
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7a4:
+L_n51_capture_pipe_fffffff007f5d7a4:
+.long 0xaa0003f4 // mov x20, x0
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7a8
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7a8:
+L_n51_capture_pipe_fffffff007f5d7a8:
+cbnz x22, L_n51_capture_pipe_fffffff007f5d7c0
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7ac
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7ac:
+L_n51_capture_pipe_fffffff007f5d7ac:
+cbnz w21, L_n51_capture_pipe_fffffff007f5d7c0
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7b0
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7b0:
+L_n51_capture_pipe_fffffff007f5d7b0:
+.long 0x910003e8 // mov x8, sp
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7b4
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7b4:
+L_n51_capture_pipe_fffffff007f5d7b4:
+.long 0x91002101 // add x1, x8, #8
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7b8
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7b8:
+L_n51_capture_pipe_fffffff007f5d7b8:
+.long 0x910003e0 // mov x0, sp
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7bc
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7bc:
+L_n51_capture_pipe_fffffff007f5d7bc:
+bl _clock_get_calendar_microtime
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7c0
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7c0:
+L_n51_capture_pipe_fffffff007f5d7c0:
+.long 0xaa1403e0 // mov x0, x20
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7c4
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7c4:
+L_n51_capture_pipe_fffffff007f5d7c4:
+bl __ZN9IOService19getMatchingServicesEP12OSDictionary
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7c8
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7c8:
+L_n51_capture_pipe_fffffff007f5d7c8:
+cbz x0, L_n51_capture_pipe_fffffff007f5d82c
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7cc
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7cc:
+L_n51_capture_pipe_fffffff007f5d7cc:
+.long 0xaa0003f5 // mov x21, x0
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7d0
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7d0:
+L_n51_capture_pipe_fffffff007f5d7d0:
+.long 0xf9400008 // ldr x8, [x0]
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7d4
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7d4:
+L_n51_capture_pipe_fffffff007f5d7d4:
+ldr x8, [x8, #128]
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7d8
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7d8:
+L_n51_capture_pipe_fffffff007f5d7d8:
+.long 0xd63f0100 // blr x8
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7dc
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7dc:
+L_n51_capture_pipe_fffffff007f5d7dc:
+cbnz w0, L_n51_capture_pipe_fffffff007f5d7f8
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7e0
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7e0:
+L_n51_capture_pipe_fffffff007f5d7e0:
+b L_n51_capture_pipe_fffffff007f5d82c
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7e4
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7e4:
+L_n51_capture_pipe_fffffff007f5d7e4:
+.long 0xa9400be1 // ldp x1, x2, [sp]
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7e8
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7e8:
+L_n51_capture_pipe_fffffff007f5d7e8:
+.long 0xf9400008 // ldr x8, [x0]
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7ec
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7ec:
+L_n51_capture_pipe_fffffff007f5d7ec:
+ldr x8, [x8, #1416]
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7f0
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7f0:
+L_n51_capture_pipe_fffffff007f5d7f0:
+.long 0xaa1303e3 // mov x3, x19
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7f4
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7f4:
+L_n51_capture_pipe_fffffff007f5d7f4:
+.long 0xd63f0100 // blr x8
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7f8
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7f8:
+L_n51_capture_pipe_fffffff007f5d7f8:
+.long 0xf94002a8 // ldr x8, [x21]
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d7fc
+_n51_wifi_core_capture_pipe_code_fffffff007f5d7fc:
+L_n51_capture_pipe_fffffff007f5d7fc:
+ldr x8, [x8, #136]
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d800
+_n51_wifi_core_capture_pipe_code_fffffff007f5d800:
+L_n51_capture_pipe_fffffff007f5d800:
+.long 0xaa1503e0 // mov x0, x21
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d804
+_n51_wifi_core_capture_pipe_code_fffffff007f5d804:
+L_n51_capture_pipe_fffffff007f5d804:
+.long 0xd63f0100 // blr x8
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d808
+_n51_wifi_core_capture_pipe_code_fffffff007f5d808:
+L_n51_capture_pipe_fffffff007f5d808:
+cbnz x0, L_n51_capture_pipe_fffffff007f5d7e4
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d80c
+_n51_wifi_core_capture_pipe_code_fffffff007f5d80c:
+L_n51_capture_pipe_fffffff007f5d80c:
+.long 0xf94002a8 // ldr x8, [x21]
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d810
+_n51_wifi_core_capture_pipe_code_fffffff007f5d810:
+L_n51_capture_pipe_fffffff007f5d810:
+.long 0xf9401508 // ldr x8, [x8, #0x28]
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d814
+_n51_wifi_core_capture_pipe_code_fffffff007f5d814:
+L_n51_capture_pipe_fffffff007f5d814:
+.long 0xaa1503e0 // mov x0, x21
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d818
+_n51_wifi_core_capture_pipe_code_fffffff007f5d818:
+L_n51_capture_pipe_fffffff007f5d818:
+.long 0xd63f0100 // blr x8
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d81c
+_n51_wifi_core_capture_pipe_code_fffffff007f5d81c:
+L_n51_capture_pipe_fffffff007f5d81c:
+.long 0xf9400288 // ldr x8, [x20]
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d820
+_n51_wifi_core_capture_pipe_code_fffffff007f5d820:
+L_n51_capture_pipe_fffffff007f5d820:
+.long 0xf9401508 // ldr x8, [x8, #0x28]
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d824
+_n51_wifi_core_capture_pipe_code_fffffff007f5d824:
+L_n51_capture_pipe_fffffff007f5d824:
+.long 0xaa1403e0 // mov x0, x20
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d828
+_n51_wifi_core_capture_pipe_code_fffffff007f5d828:
+L_n51_capture_pipe_fffffff007f5d828:
+.long 0xd63f0100 // blr x8
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d82c
+_n51_wifi_core_capture_pipe_code_fffffff007f5d82c:
+L_n51_capture_pipe_fffffff007f5d82c:
+.long 0xa9437bfd // ldp x29, x30, [sp, #0x30]
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d830
+_n51_wifi_core_capture_pipe_code_fffffff007f5d830:
+L_n51_capture_pipe_fffffff007f5d830:
+.long 0xa9424ff4 // ldp x20, x19, [sp, #0x20]
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d834
+_n51_wifi_core_capture_pipe_code_fffffff007f5d834:
+L_n51_capture_pipe_fffffff007f5d834:
+.long 0xa94157f6 // ldp x22, x21, [sp, #0x10]
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d838
+_n51_wifi_core_capture_pipe_code_fffffff007f5d838:
+L_n51_capture_pipe_fffffff007f5d838:
+.long 0x910103ff // add sp, sp, #0x40
+.globl _n51_wifi_core_capture_pipe_code_fffffff007f5d83c
+_n51_wifi_core_capture_pipe_code_fffffff007f5d83c:
+L_n51_capture_pipe_fffffff007f5d83c:
+.long 0xd65f03c0 // ret 
+.section __TEXT,__cstring,cstring_literals
+L_n51_capture_pipe_class:
+.asciz "CCPipe"
+.subsections_via_symbols

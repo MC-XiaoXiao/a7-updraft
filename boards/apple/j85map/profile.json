@@ -1,0 +1,6 @@
+{
+  "device_tree": "boards/apple/j85map/resources/ios12/DeviceTree.j85map",
+  "matching_reference": "boards/apple/j85map/resources/ios12/IOKitPersonalities.json",
+  "evidence": "boards/apple/j85map/resources/ios12/BoardComponents.json",
+  "system_resources": "boards/apple/j85map/System.json"
+}

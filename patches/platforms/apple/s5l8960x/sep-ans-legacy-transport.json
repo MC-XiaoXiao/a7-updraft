@@ -1,0 +1,2130 @@
+{
+  "schema_version": 2,
+  "profile": "SEP legacy transport and RTBuddy protocol 10",
+  "reference": {
+    "repository": "https://github.com/CelestialSayuki/n56-patcher",
+    "commit": "26cf67d8283ebac0e9254e7d17df7c10d5040169",
+    "attribution": "CelestialSayuki/n56-patcher; existing A7 relocation preserves source adapters"
+  },
+  "required_providers": [
+    "com.apple.driver.AppleSEPCredentialManager",
+    "com.apple.driver.AppleSEPKeyStore",
+    "com.apple.driver.AppleSEPManager",
+    "com.apple.driver.AppleSSE",
+    "com.apple.driver.RTBuddy",
+    "com.apple.filesystems.apfs"
+  ],
+  "kernel_exports": [],
+  "cave_allocation_order": [
+    "sep-endpoint",
+    "sep-rpc",
+    "ans-endpoint-map-and-dispatch"
+  ],
+  "patches": [
+    {
+      "name": "sep-endpoint",
+      "namespace": "sep",
+      "cave": true,
+      "before": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "after": "ff0301d1f65701a9f44f02a9fd7b03a9fdc30091f30300aa60a640f9000000b50000001000000094e00313aa0000009400000036e00313aa00000094000000b4f40300aa0800009008010091e20308aae00314aae10313aa4302805264420591880240f908a942f900013fd6000000b4f50300aa880240f9084942f9e00314aae10313aa00013fd6680240f908bd41f9e00313aa00013fd6080040f9085140f9e10315aa00013fd6a80240f9085940f9e00315aa00013fd6689e40f9080000b50000001000000094880240f908ad42f9e00314aa01008052020088520300825200013fd6000000b4f60300aaa80240f9088140f9e00315aae10316aa00013fd600000035769e00f968a240f9080000b50000001000000094880240f908ad42f9e00314aa01008052020088520300825200013fd6000000b4f40300aaa80240f9088540f9e00315aae10314aa00013fd60000003574a200f975a600f90000001000000094e00313aa00000094000000100000009460a640f9fd7b43a9f44f42a9f65741a9ff030191c0035fd600000094e10300aae00316aa0000009400000094e00314aa00000094ff0301d1f65701a9f44f02a9fd7b03a9fdc30091f30300aa154440f914a005911600805200000010000000949ffe9f08e00314aa010080522200805203488852e301a0720000009453008052a95640f9280950b9080080373f0908f97306007101000054000080d20000009488fedf0808000035d6060011dfa20f7103000054c05a80520000bc720000001400008052f30300aaf35b00a90000001000000094e00313aafd7b43a9f44f42a9f65741a9ff030191c0035fd6f30300aa08cc40b91f2100710100005400a005912900805208fc5f080800003509fc080808000035010080520200805200000094000000145f3f03d5e00313aa00000014f457bea9fd7b01a9fd430091687e41b914000010090000101f0100719402899a95f20091e00314aae10313aa00000094943200919f0215eb01000054fd7b41a9f457c2a8f70300f90000001420676f6c0100000004000000727472610304040404000000737472610204040404000000647263730a01010101000000206573730c010101010000006f69627308004b004b00000020676f6c0100000001000000727472610301010101000000737472610201010101000000647263730a01010101000000206573730c010101010000006f696273080013001300000000000014534b5320666978656420696e69740a00534b532062696e6420696e7075740a00534b532062696e64206f75747075740a00534b532070726f746f636f6c20626567696e0a00534b532070726f746f636f6c2072657475726e65640a00534550206c65676163792077616b6520626567696e0a00534550206c65676163792077616b6520726573756c743d25236c7820726574726965733d256c750a00",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 752
+        },
+        {
+          "kind": "data",
+          "offset": 752,
+          "size": 144
+        },
+        {
+          "kind": "code",
+          "offset": 896,
+          "size": 4
+        },
+        {
+          "kind": "data",
+          "offset": 900,
+          "size": 156
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "offset": 28,
+          "kind": "cbnz",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 376
+          }
+        },
+        {
+          "offset": 32,
+          "kind": "adr",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 900
+          }
+        },
+        {
+          "offset": 36,
+          "kind": "bl",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 896
+          }
+        },
+        {
+          "offset": 44,
+          "kind": "bl",
+          "target": {
+            "anchor": 0
+          }
+        },
+        {
+          "offset": 48,
+          "kind": "tbz",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 372
+          }
+        },
+        {
+          "offset": 56,
+          "kind": "bl",
+          "target": {
+            "anchor": 1
+          }
+        },
+        {
+          "offset": 60,
+          "kind": "cbz",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 372
+          }
+        },
+        {
+          "offset": 68,
+          "kind": "adrp",
+          "target": {
+            "anchor": 2
+          },
+          "consumer_offset": 72,
+          "consumer_scale": 1
+        },
+        {
+          "offset": 108,
+          "kind": "cbz",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 372
+          }
+        },
+        {
+          "offset": 188,
+          "kind": "cbnz",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 264
+          }
+        },
+        {
+          "offset": 192,
+          "kind": "adr",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 916
+          }
+        },
+        {
+          "offset": 196,
+          "kind": "bl",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 896
+          }
+        },
+        {
+          "offset": 228,
+          "kind": "cbz",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 396
+          }
+        },
+        {
+          "offset": 256,
+          "kind": "cbnz",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 400
+          }
+        },
+        {
+          "offset": 268,
+          "kind": "cbnz",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 344
+          }
+        },
+        {
+          "offset": 272,
+          "kind": "adr",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 932
+          }
+        },
+        {
+          "offset": 276,
+          "kind": "bl",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 896
+          }
+        },
+        {
+          "offset": 308,
+          "kind": "cbz",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 412
+          }
+        },
+        {
+          "offset": 336,
+          "kind": "cbnz",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 416
+          }
+        },
+        {
+          "offset": 348,
+          "kind": "adr",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 949
+          }
+        },
+        {
+          "offset": 352,
+          "kind": "bl",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 896
+          }
+        },
+        {
+          "offset": 360,
+          "kind": "bl",
+          "target": {
+            "anchor": 3
+          }
+        },
+        {
+          "offset": 364,
+          "kind": "adr",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 969
+          }
+        },
+        {
+          "offset": 368,
+          "kind": "bl",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 896
+          }
+        },
+        {
+          "offset": 396,
+          "kind": "bl",
+          "target": {
+            "anchor": 4,
+            "offset": -12
+          }
+        },
+        {
+          "offset": 408,
+          "kind": "bl",
+          "target": {
+            "anchor": 5
+          }
+        },
+        {
+          "offset": 412,
+          "kind": "bl",
+          "target": {
+            "anchor": 6
+          }
+        },
+        {
+          "offset": 420,
+          "kind": "bl",
+          "target": {
+            "anchor": 7
+          }
+        },
+        {
+          "offset": 460,
+          "kind": "adr",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 992
+          }
+        },
+        {
+          "offset": 464,
+          "kind": "bl",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 896
+          }
+        },
+        {
+          "offset": 492,
+          "kind": "bl",
+          "target": {
+            "anchor": 8
+          }
+        },
+        {
+          "offset": 508,
+          "kind": "tbnz",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 516
+          }
+        },
+        {
+          "offset": 520,
+          "kind": "b.ne",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 500
+          }
+        },
+        {
+          "offset": 528,
+          "kind": "bl",
+          "target": {
+            "anchor": 9
+          }
+        },
+        {
+          "offset": 536,
+          "kind": "cbnz",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 564
+          }
+        },
+        {
+          "offset": 548,
+          "kind": "b.lo",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 468
+          }
+        },
+        {
+          "offset": 560,
+          "kind": "b",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 568
+          }
+        },
+        {
+          "offset": 576,
+          "kind": "adr",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 1015
+          }
+        },
+        {
+          "offset": 580,
+          "kind": "bl",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 896
+          }
+        },
+        {
+          "offset": 620,
+          "kind": "b.ne",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 668
+          }
+        },
+        {
+          "offset": 636,
+          "kind": "cbnz",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 664
+          }
+        },
+        {
+          "offset": 644,
+          "kind": "cbnz",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 632
+          }
+        },
+        {
+          "offset": 656,
+          "kind": "bl",
+          "target": {
+            "anchor": 10
+          }
+        },
+        {
+          "offset": 660,
+          "kind": "b",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 668
+          }
+        },
+        {
+          "offset": 672,
+          "kind": "b",
+          "target": {
+            "anchor": 11
+          }
+        },
+        {
+          "offset": 692,
+          "kind": "adr",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 752
+          }
+        },
+        {
+          "offset": 696,
+          "kind": "adr",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 824
+          }
+        },
+        {
+          "offset": 720,
+          "kind": "bl",
+          "target": {
+            "anchor": 12
+          }
+        },
+        {
+          "offset": 732,
+          "kind": "b.ne",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 712
+          }
+        },
+        {
+          "offset": 748,
+          "kind": "b",
+          "target": {
+            "anchor": 13
+          }
+        },
+        {
+          "offset": 896,
+          "kind": "b",
+          "target": {
+            "anchor": 14
+          }
+        }
+      ]
+    },
+    {
+      "name": "sep-rpc",
+      "namespace": "sep",
+      "cave": true,
+      "before": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "after": "ff8300d1fd7b01a9fd430091e30305aae40306aae50307aae61f42a9e82743a9e82700a900000094fd7b41a9ff830091c0035fd6ff8300d1fd7b01a9fd430091e50307aae61f42a9e82743a9e82700a900000094fd7b41a9ff830091c0035fd6ff0301d1fd7b03a9fdc30091e40306aae50307aae61f4829e8a744a9eaaf45a9ec3740f9e82700a9ea2f01a9ec1300f900000094fd7b43a9ff030191c0035fd6ff0301d1fd7b03a9fdc30091e30305aae40306aae50307aae64340b9e72740f9e82745a9ea6340b9ebb346a9ed3f40f9e82700a9ea1300b9ebb301a9ed1700f900000094fd7b43a9ff030191c0035fd6ff4301d1fd7b04a9fd030191e40306aae50307aae62b40f9e75b40b9e82746a9ea2f47a9ec3748a9ee3f49a9e82700a9ea2f01a9ec3702a9ee3f03a900000094fd7b44a9ff430191c0035fd6ff0301d1fd7b03a9fdc30091e40306aae50307aae64340b9e76740b9e8a746a9eaaf47a9ec4740f9e82700a9ea2f01a9ec1300f900000094fd7b43a9ff030191c0035fd6ff0301d1fd7b03a9fdc30091e30305aae40306aae50307aae64340b9e73740f9e87340b9e97740b9ea3f40f9eb8340b9ecb748a9ee4f40f9e8270029ea0700f9eb1300b9ecb701a9ee1700f900000094fd7b43a9ff030191c0035fd6ff4301d1fd7b04a9fd030191e40306aae50307aae62b40f9e75b40b9e82747a9ea2f48a9ec374aa9ee3f4ca9e82700a9ea2f01a9ec3702a9ee3f03a900000094fd7b44a9ff430191c0035fd6",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 552
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "offset": 36,
+          "kind": "bl",
+          "target": {
+            "anchor": 15,
+            "offset": -4
+          }
+        },
+        {
+          "offset": 80,
+          "kind": "bl",
+          "target": {
+            "anchor": 16
+          }
+        },
+        {
+          "offset": 144,
+          "kind": "bl",
+          "target": {
+            "patch": "sep-trace"
+          }
+        },
+        {
+          "offset": 224,
+          "kind": "bl",
+          "target": {
+            "patch": "sep-trace",
+            "offset": 8
+          }
+        },
+        {
+          "offset": 300,
+          "kind": "bl",
+          "target": {
+            "patch": "sep-trace",
+            "offset": 16
+          }
+        },
+        {
+          "offset": 368,
+          "kind": "bl",
+          "target": {
+            "patch": "sep-trace"
+          }
+        },
+        {
+          "offset": 460,
+          "kind": "bl",
+          "target": {
+            "patch": "sep-trace",
+            "offset": 8
+          }
+        },
+        {
+          "offset": 536,
+          "kind": "bl",
+          "target": {
+            "patch": "sep-trace",
+            "offset": 16
+          }
+        }
+      ]
+    },
+    {
+      "name": "sep-trace",
+      "namespace": "sep",
+      "cave": false,
+      "before": "fc6f11a9fa6712a9f85f13a9f65714a9f44f15a9fd7b16a9fd830591e70301a9e60f00b9f70305aaf80304aaf90303aafa0302aaf30301aabcef41a9b653422908000090080140f9080140f9a8031af8ff7b00f900e4004fe08306ade08305ade08304ade08303ade08302ade08301ade00b803d010000b4601240b90000003508000090000140b9b51740f9e88300910000009428008052e87300b9fa3f00f9f98300b9f84700f9e80f40b9f7231229e80b40f9e84f00f9f6531429ff5700f9ffb300b9ffff0ba91c0000b4",
+      "after": "0f008052000000142f008052000000144f008052ffc301d1fd7b06a9fd830191ef2700f9eb03032a8b7c60b3ec03062aec7c60b3eb3305a9e92b47a9e92b00a9e92b48a9e92b01a9e92b49a9e92b02a9e92b4aa9e92b03a910000010100a0f8b00023fd600000034e02300f9e92740f90a7c4092e92b00a9e92b45a9e92b01a90000001000000094e02340f9fd7b46a9ffc30191c0035fd6000000140000001400000014736b73256c75207265743d25236c7820773377343d25236c7820773677373d25236c780a00000000",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 164
+        },
+        {
+          "kind": "data",
+          "offset": 164,
+          "size": 40
+        }
+      ],
+      "before_references": [
+        {
+          "offset": 64,
+          "kind": "adrp",
+          "target": {
+            "adrp": {
+              "anchor": 18
+            },
+            "consumer_offset": 4,
+            "scale": 8,
+            "consumer": "f9400108"
+          },
+          "consumer_offset": 68,
+          "consumer_scale": 8
+        },
+        {
+          "offset": 116,
+          "kind": "cbz",
+          "target": {
+            "patch": "sep-trace",
+            "offset": 128
+          }
+        },
+        {
+          "offset": 124,
+          "kind": "cbnz",
+          "target": {
+            "patch": "sep-trace",
+            "offset": 136
+          }
+        },
+        {
+          "offset": 128,
+          "kind": "adrp",
+          "target": {
+            "adrp": {
+              "anchor": 19
+            },
+            "consumer_offset": 4,
+            "scale": 4,
+            "consumer": "b9400100"
+          },
+          "consumer_offset": 132,
+          "consumer_scale": 4
+        },
+        {
+          "offset": 144,
+          "kind": "bl",
+          "target": {
+            "anchor": 20
+          }
+        },
+        {
+          "offset": 200,
+          "kind": "cbz",
+          "target": {
+            "anchor": 21
+          }
+        }
+      ],
+      "references": [
+        {
+          "offset": 4,
+          "kind": "b",
+          "target": {
+            "patch": "sep-trace",
+            "offset": 20
+          }
+        },
+        {
+          "offset": 12,
+          "kind": "b",
+          "target": {
+            "patch": "sep-trace",
+            "offset": 20
+          }
+        },
+        {
+          "offset": 88,
+          "kind": "adr",
+          "target": {
+            "patch": "sep-trace",
+            "offset": 152
+          }
+        },
+        {
+          "offset": 100,
+          "kind": "cbz",
+          "target": {
+            "patch": "sep-trace",
+            "offset": 140
+          }
+        },
+        {
+          "offset": 128,
+          "kind": "adr",
+          "target": {
+            "patch": "sep-trace",
+            "offset": 164
+          }
+        },
+        {
+          "offset": 132,
+          "kind": "bl",
+          "target": {
+            "anchor": 14
+          }
+        },
+        {
+          "offset": 152,
+          "kind": "b",
+          "target": {
+            "anchor": 22
+          }
+        },
+        {
+          "offset": 156,
+          "kind": "b",
+          "target": {
+            "anchor": 23
+          }
+        },
+        {
+          "offset": 160,
+          "kind": "b",
+          "target": {
+            "anchor": 24
+          }
+        }
+      ],
+      "location": {
+        "anchor": 17,
+        "offset": 68
+      }
+    },
+    {
+      "name": "sep-3",
+      "namespace": "sep",
+      "cave": false,
+      "before": "f70300f9",
+      "after": "00000014",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "offset": 0,
+          "kind": "b",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 676
+          }
+        }
+      ],
+      "location": {
+        "anchor": 13,
+        "offset": -4
+      }
+    },
+    {
+      "name": "sep-4",
+      "namespace": "sep",
+      "cave": false,
+      "before": "f30300aa",
+      "after": "00000014",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "offset": 0,
+          "kind": "b",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 608
+          }
+        }
+      ],
+      "location": {
+        "anchor": 11,
+        "offset": -4
+      }
+    },
+    {
+      "name": "sep-5",
+      "namespace": "sep",
+      "cave": false,
+      "before": "ff0301d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "offset": 0,
+          "kind": "b",
+          "target": {
+            "patch": "sep-endpoint",
+            "offset": 424
+          }
+        }
+      ],
+      "location": {
+        "anchor": 25,
+        "offset": -4
+      }
+    },
+    {
+      "name": "sep-6",
+      "namespace": "sep",
+      "cave": false,
+      "before": "02008852",
+      "after": "02008252",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 26,
+        "offset": -4
+      }
+    },
+    {
+      "name": "sep-7",
+      "namespace": "sep",
+      "cave": false,
+      "before": "02008852",
+      "after": "02008252",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 27,
+        "offset": -4
+      }
+    },
+    {
+      "name": "sep-8",
+      "namespace": "sep",
+      "cave": false,
+      "before": "00000054",
+      "after": "00000014",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [
+        {
+          "offset": 0,
+          "kind": "b.eq",
+          "target": {
+            "anchor": 29
+          }
+        }
+      ],
+      "references": [
+        {
+          "offset": 0,
+          "kind": "b",
+          "target": {
+            "anchor": 29
+          }
+        }
+      ],
+      "location": {
+        "anchor": 28,
+        "offset": -4
+      }
+    },
+    {
+      "name": "sep-9",
+      "namespace": "sep",
+      "cave": false,
+      "before": "ffc303d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "offset": 0,
+          "kind": "b",
+          "target": {
+            "patch": "sep-endpoint"
+          }
+        }
+      ],
+      "location": {
+        "anchor": 30,
+        "offset": -4
+      }
+    },
+    {
+      "name": "sep-10",
+      "namespace": "sep",
+      "cave": false,
+      "before": "ffc305d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "offset": 0,
+          "kind": "b",
+          "target": {
+            "patch": "sep-rpc",
+            "offset": 96
+          }
+        }
+      ],
+      "location": {
+        "anchor": 17,
+        "offset": 64
+      }
+    },
+    {
+      "name": "sep-11",
+      "namespace": "sep",
+      "cave": false,
+      "before": "ff0306d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "offset": 0,
+          "kind": "b",
+          "target": {
+            "patch": "sep-rpc",
+            "offset": 316
+          }
+        }
+      ],
+      "location": {
+        "anchor": 31,
+        "offset": -4
+      }
+    },
+    {
+      "name": "sep-12",
+      "namespace": "sep",
+      "cave": false,
+      "before": "ffc305d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "offset": 0,
+          "kind": "b",
+          "target": {
+            "patch": "sep-rpc",
+            "offset": 160
+          }
+        }
+      ],
+      "location": {
+        "anchor": 32,
+        "offset": -4
+      }
+    },
+    {
+      "name": "sep-13",
+      "namespace": "sep",
+      "cave": false,
+      "before": "ff0306d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "offset": 0,
+          "kind": "b",
+          "target": {
+            "patch": "sep-rpc",
+            "offset": 384
+          }
+        }
+      ],
+      "location": {
+        "anchor": 33,
+        "offset": -4
+      }
+    },
+    {
+      "name": "sep-14",
+      "namespace": "sep",
+      "cave": false,
+      "before": "ff4306d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "offset": 0,
+          "kind": "b",
+          "target": {
+            "patch": "sep-rpc",
+            "offset": 240
+          }
+        }
+      ],
+      "location": {
+        "anchor": 34,
+        "offset": -4
+      }
+    },
+    {
+      "name": "sep-15",
+      "namespace": "sep",
+      "cave": false,
+      "before": "ff8306d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "offset": 0,
+          "kind": "b",
+          "target": {
+            "patch": "sep-rpc",
+            "offset": 476
+          }
+        }
+      ],
+      "location": {
+        "anchor": 35,
+        "offset": -4
+      }
+    },
+    {
+      "name": "sep-16",
+      "namespace": "sep",
+      "cave": false,
+      "before": "ff0304d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "offset": 0,
+          "kind": "b",
+          "target": {
+            "patch": "sep-rpc"
+          }
+        }
+      ],
+      "location": {
+        "anchor": 36,
+        "offset": -4
+      }
+    },
+    {
+      "name": "sep-17",
+      "namespace": "sep",
+      "cave": false,
+      "before": "ff4304d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "offset": 0,
+          "kind": "b",
+          "target": {
+            "patch": "sep-rpc",
+            "offset": 52
+          }
+        }
+      ],
+      "location": {
+        "anchor": 37,
+        "offset": 16
+      }
+    },
+    {
+      "name": "sep-18",
+      "namespace": "sep",
+      "cave": false,
+      "before": "00000094",
+      "after": "20008052",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [
+        {
+          "offset": 0,
+          "kind": "bl",
+          "target": {
+            "anchor": 39
+          }
+        }
+      ],
+      "references": [],
+      "location": {
+        "anchor": 38,
+        "offset": -4
+      }
+    },
+    {
+      "name": "sep-19",
+      "namespace": "sep",
+      "cave": false,
+      "before": "00000094",
+      "after": "20008052",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [
+        {
+          "offset": 0,
+          "kind": "bl",
+          "target": {
+            "anchor": 39
+          }
+        }
+      ],
+      "references": [],
+      "location": {
+        "anchor": 40,
+        "offset": -4
+      }
+    },
+    {
+      "name": "sep-20",
+      "namespace": "sep",
+      "cave": false,
+      "before": "685e40f9",
+      "after": "08008052",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 41,
+        "offset": -8
+      }
+    },
+    {
+      "name": "sep-21",
+      "namespace": "sep",
+      "cave": false,
+      "before": "088d42f9",
+      "after": "00000014",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "offset": 0,
+          "kind": "b",
+          "target": {
+            "anchor": 42
+          }
+        }
+      ],
+      "location": {
+        "anchor": 41,
+        "offset": -4
+      }
+    },
+    {
+      "name": "sep-22",
+      "namespace": "sep",
+      "cave": false,
+      "before": "00000094",
+      "after": "20008052",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [
+        {
+          "offset": 0,
+          "kind": "bl",
+          "target": {
+            "anchor": 39
+          }
+        }
+      ],
+      "references": [],
+      "location": {
+        "anchor": 43,
+        "offset": -4
+      }
+    },
+    {
+      "name": "sep-23",
+      "namespace": "sep",
+      "cave": false,
+      "before": "ffc300d1",
+      "after": "00008052",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 44,
+        "offset": -8
+      }
+    },
+    {
+      "name": "sep-24",
+      "namespace": "sep",
+      "cave": false,
+      "before": "f44f01a9",
+      "after": "c0035fd6",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 44,
+        "offset": -4
+      }
+    },
+    {
+      "name": "sep-25",
+      "namespace": "sep",
+      "cave": false,
+      "before": "81008052",
+      "after": "21008052",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 45,
+        "offset": -4
+      }
+    },
+    {
+      "name": "sep-26",
+      "namespace": "sep",
+      "cave": false,
+      "before": "02008852",
+      "after": "02008252",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 46,
+        "offset": -4
+      }
+    },
+    {
+      "name": "sep-27",
+      "namespace": "sep",
+      "cave": false,
+      "before": "02008852",
+      "after": "02008252",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 47,
+        "offset": -4
+      }
+    },
+    {
+      "name": "ans-endpoint-map-and-dispatch",
+      "namespace": "ans",
+      "cave": true,
+      "before": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "after": "ff4301d1f85f01a9f65702a9f44f03a9fd7b04a9fd030191f30300aaf80301aa003840f908d440b91f1500710100005468064439080000350100003635cc4092a812c0da090880522101084b00000094b5fe41d334008052150000b415000036603a40f9e10314aa0000009494060011b5fe41d3150000b52800805268060439350080d200000014e00313aa0100805200000094f503002ae00313aa0104805200000094154c60b3b50240b218003036b5027ab218003036480080d2c800c0f2080ae0f2e80700f9680240f9087540f9e00313aae1230091020080d22300805200013fd6a80249b2e80700f9680240f9087540f9e00313aae1230091020080d22300805200013fd600000035603a40f9c100805200000094680641b9080000341f050071e1179f1ae00313aa000000940000001400008052fd7b44a9f44f43a9f65742a9f85f41a9ff430191c0035fd6e00313aa000000949f7e0071000000549f820071000000549f120071080000543f20007100000014000000140000001400000014",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 388
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "offset": 44,
+          "kind": "b.ne",
+          "target": {
+            "patch": "ans-endpoint-map-and-dispatch",
+            "offset": 336
+          }
+        },
+        {
+          "offset": 52,
+          "kind": "cbnz",
+          "target": {
+            "patch": "ans-endpoint-map-and-dispatch",
+            "offset": 136
+          }
+        },
+        {
+          "offset": 56,
+          "kind": "tbz",
+          "target": {
+            "patch": "ans-endpoint-map-and-dispatch",
+            "offset": 336
+          }
+        },
+        {
+          "offset": 76,
+          "kind": "bl",
+          "target": {
+            "anchor": 48
+          }
+        },
+        {
+          "offset": 88,
+          "kind": "cbz",
+          "target": {
+            "patch": "ans-endpoint-map-and-dispatch",
+            "offset": 120
+          }
+        },
+        {
+          "offset": 92,
+          "kind": "tbz",
+          "target": {
+            "patch": "ans-endpoint-map-and-dispatch",
+            "offset": 108
+          }
+        },
+        {
+          "offset": 104,
+          "kind": "bl",
+          "target": {
+            "anchor": 49
+          }
+        },
+        {
+          "offset": 116,
+          "kind": "cbnz",
+          "target": {
+            "patch": "ans-endpoint-map-and-dispatch",
+            "offset": 92
+          }
+        },
+        {
+          "offset": 132,
+          "kind": "b",
+          "target": {
+            "patch": "ans-endpoint-map-and-dispatch",
+            "offset": 180
+          }
+        },
+        {
+          "offset": 144,
+          "kind": "bl",
+          "target": {
+            "anchor": 50
+          }
+        },
+        {
+          "offset": 160,
+          "kind": "bl",
+          "target": {
+            "anchor": 50
+          }
+        },
+        {
+          "offset": 172,
+          "kind": "tbz",
+          "target": {
+            "patch": "ans-endpoint-map-and-dispatch",
+            "offset": 180
+          }
+        },
+        {
+          "offset": 180,
+          "kind": "tbz",
+          "target": {
+            "patch": "ans-endpoint-map-and-dispatch",
+            "offset": 228
+          }
+        },
+        {
+          "offset": 264,
+          "kind": "cbnz",
+          "target": {
+            "patch": "ans-endpoint-map-and-dispatch",
+            "offset": 312
+          }
+        },
+        {
+          "offset": 276,
+          "kind": "bl",
+          "target": {
+            "anchor": 51
+          }
+        },
+        {
+          "offset": 284,
+          "kind": "cbz",
+          "target": {
+            "patch": "ans-endpoint-map-and-dispatch",
+            "offset": 308
+          }
+        },
+        {
+          "offset": 300,
+          "kind": "bl",
+          "target": {
+            "anchor": 52
+          }
+        },
+        {
+          "offset": 304,
+          "kind": "b",
+          "target": {
+            "patch": "ans-endpoint-map-and-dispatch",
+            "offset": 312
+          }
+        },
+        {
+          "offset": 340,
+          "kind": "bl",
+          "target": {
+            "anchor": 53,
+            "offset": 8
+          }
+        },
+        {
+          "offset": 348,
+          "kind": "b.eq",
+          "target": {
+            "patch": "ans-endpoint-map-and-dispatch",
+            "offset": 376
+          }
+        },
+        {
+          "offset": 356,
+          "kind": "b.eq",
+          "target": {
+            "patch": "ans-endpoint-map-and-dispatch",
+            "offset": 380
+          }
+        },
+        {
+          "offset": 364,
+          "kind": "b.hi",
+          "target": {
+            "patch": "ans-endpoint-map-and-dispatch",
+            "offset": 384
+          }
+        },
+        {
+          "offset": 372,
+          "kind": "b",
+          "target": {
+            "anchor": 54
+          }
+        },
+        {
+          "offset": 376,
+          "kind": "b",
+          "target": {
+            "anchor": 55
+          }
+        },
+        {
+          "offset": 380,
+          "kind": "b",
+          "target": {
+            "anchor": 56
+          }
+        },
+        {
+          "offset": 384,
+          "kind": "b",
+          "target": {
+            "anchor": 57
+          }
+        }
+      ]
+    },
+    {
+      "name": "ans-1",
+      "namespace": "ans",
+      "cave": false,
+      "before": "1f2d0071",
+      "after": "1f290071",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 58,
+        "offset": -16
+      }
+    },
+    {
+      "name": "ans-2",
+      "namespace": "ans",
+      "cave": false,
+      "before": "1f2d0071",
+      "after": "1f290071",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 58,
+        "offset": -4
+      }
+    },
+    {
+      "name": "ans-3",
+      "namespace": "ans",
+      "cave": false,
+      "before": "690180d2",
+      "after": "690080d2",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 59,
+        "offset": -8
+      }
+    },
+    {
+      "name": "ans-4",
+      "namespace": "ans",
+      "cave": false,
+      "before": "6901a0f2",
+      "after": "4901a0f2",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 59,
+        "offset": -4
+      }
+    },
+    {
+      "name": "ans-5",
+      "namespace": "ans",
+      "cave": false,
+      "before": "6a018052",
+      "after": "4a018052",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 60,
+        "offset": -4
+      }
+    },
+    {
+      "name": "ans-6",
+      "namespace": "ans",
+      "cave": false,
+      "before": "ff4301d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "offset": 0,
+          "kind": "b",
+          "target": {
+            "patch": "ans-endpoint-map-and-dispatch"
+          }
+        }
+      ],
+      "location": {
+        "anchor": 61,
+        "offset": -4
+      }
+    },
+    {
+      "name": "ans-7",
+      "namespace": "ans",
+      "cave": false,
+      "before": "3f200071",
+      "after": "00000014",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "offset": 0,
+          "kind": "b",
+          "target": {
+            "patch": "ans-endpoint-map-and-dispatch",
+            "offset": 344
+          }
+        }
+      ],
+      "location": {
+        "anchor": 54,
+        "offset": -4
+      }
+    },
+    {
+      "name": "ans-8",
+      "namespace": "ans",
+      "cave": false,
+      "before": "c1008052",
+      "after": "e1038052",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 62,
+        "offset": -4
+      }
+    },
+    {
+      "name": "ans-9",
+      "namespace": "ans",
+      "cave": false,
+      "before": "e4008052",
+      "after": "04048052",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 63,
+        "offset": -4
+      }
+    },
+    {
+      "name": "ans-10",
+      "namespace": "ans",
+      "cave": false,
+      "before": "e4008052",
+      "after": "04048052",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 64,
+        "offset": -4
+      }
+    },
+    {
+      "name": "ans-11",
+      "namespace": "ans",
+      "cave": false,
+      "before": "337c0051",
+      "after": "33140051",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 65,
+        "offset": -4
+      }
+    }
+  ],
+  "object_references": [],
+  "recipe_headers": [
+    {
+      "patch": "sep-endpoint",
+      "offset": 752,
+      "bytes": "20676f6c0100000004000000727472610304040404000000737472610204040404000000647263730a01010101000000206573730c010101010000006f696273"
+    }
+  ],
+  "anchors": [
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "d102c3ff a9075ff8 a90857f6 a9094ff4 a90a7bfd 910283fd aa0003f4 b81cc3bf"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "d10283ff a9065ff8 a90757f6 a9084ff4 a9097bfd 910243fd aa0003f3 f9409808"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "d10143ff a90257f6 a9034ff4 a9047bfd 910103fd aa0203f4 aa0103f5 aa0003f3"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "d10343ff a9095ff8 a90a57f6 a90b4ff4 a90c7bfd 910303fd aa0003f3 90000008/9f00001f"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "91000000/ffc003ff 94000000/fc000000 a9bf7bfd 910003fd 90000000/9f00001f 91000000/ffc003ff 94000000/fc000000 a9bf7bfd 910003fd 94000000/fc000000"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "d100c3ff a9014ff4 a9027bfd 910083fd aa0103f3 94000000/fc000000"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a9bf7bfd 910003fd 90000000/9f00001f 91000000/ffc003ff 94000000/fc000000 a9bf7bfd 910003fd 94000000/fc000000"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a9bf7bfd 910003fd 94000000/fc000000 90000000/9f00001f"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPManager",
+      "segment": "__TEXT_EXEC",
+      "match": "90000010/9f00001f f940ee10 d61f0200 90000010/9f00001f"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPManager",
+      "segment": "__TEXT_EXEC",
+      "match": "90000010/9f00001f f941f610 d61f0200 90000010/9f00001f"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPManager",
+      "segment": "__TEXT_EXEC",
+      "match": "90000010/9f00001f f9420e10 d61f0200 90000010/9f00001f"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPManager",
+      "segment": "__TEXT_EXEC",
+      "match": "f9404400 90000008/9f00001f f9479108 f9400101 94000000/fc000000 b4000000/ff00001f aa0003f4 f9430676"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPManager",
+      "segment": "__TEXT_EXEC",
+      "match": "a9bd57f6 a9014ff4 a9027bfd 910083fd aa0103f4 aa0003f5 52801300 94000000/fc000000"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPManager",
+      "segment": "__TEXT_EXEC",
+      "match": "90000000/9f00001f 91000000/ffc003ff 94000000/fc000000 90000000/9f00001f 91000000/ffc003ff d2800001 94000000/fc000000 90000000/9f00001f"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPManager",
+      "segment": "__TEXT_EXEC",
+      "match": "90000010/9f00001f f9474610 d61f0200 90000010/9f00001f"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a90a6ffc a90b67fa a90c5ff8 a90d57f6 a90e4ff4 a90f7bfd 9103c3fd aa0703f3 aa0603f4 aa0503f5"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "d103c3ff a90a67fa a90b5ff8 a90c57f6"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "f85983a8 90000009/9f00001f f9462129 f9400129 eb08013f 54000001/ff00001f aa1303e0 a9557bfd"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "90000008/9f00001f f9462108 f9400108 f81a83a8 52805853"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "90000008/9f00001f b9429900 f9400fbc 910003e8 94000000/fc000000 b90053ff a905e7fa b9006bf8"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a9be4ff4 a9017bfd 910043fd aa0003f4 aa0803f3"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "f9401bb6 b400001b/ff00001f b9400368 b900b3e8"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "d10583ff a9106ffc a91167fa a9125ff8 a91357f6 a9144ff4 a9157bfd 910543fd b90007e7 aa0603f6"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "d10583ff a9106ffc a91167fa a9125ff8 a91357f6 a9144ff4 a9157bfd 910543fd a90103e7 29011be5"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "d10603ff a9126ffc a91367fa a9145ff8 a91557f6 a9164ff4 a9177bfd 9105c3fd b90007e7 aa0603f6"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPManager",
+      "segment": "__TEXT_EXEC",
+      "match": "a90157f6 a9024ff4 a9037bfd 9100c3fd aa0003f5 90000016/9f00001f"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSSE",
+      "segment": "__TEXT_EXEC",
+      "match": "d63f0100 f9007260 b4000000/ff00001f aa0003e1"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSSE",
+      "segment": "__TEXT_EXEC",
+      "match": "d63f0100 f9007660 b4000000/ff00001f aa0003e1"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "b400001a/ff00001f f90057ff b900a7ff f9405fe4"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "2a1803f9 f9404ffb f940d760 94000000/fc000000"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a9096ffc a90a67fa a90b5ff8 a90c57f6 a90d4ff4 a90e7bfd 910383fd aa0003f3"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a9126ffc a91367fa a9145ff8 a91557f6 a9164ff4 a9177bfd 9105c3fd a90183e7"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a9116ffc a91267fa a9135ff8 a91457f6 a9154ff4 a9167bfd 910583fd 29041fe6"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a9126ffc a91367fa a9145ff8 a91557f6 a9164ff4 a9177bfd 9105c3fd b90037e7"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a9136ffc a91467fa a9155ff8 a91657f6 a9174ff4 a9187bfd 910603fd b9000fe7"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a9146ffc a91567fa a9165ff8 a91757f6"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a90a6ffc a90b67fa a90c5ff8 a90d57f6 a90e4ff4 a90f7bfd 9103c3fd aa0703f3 aa0603f4 aa0503f6"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a94a67fa 9103c3ff d65f03c0 94000000/fc000000"
+    },
+    {
+      "bundle": "com.apple.filesystems.apfs",
+      "segment": "__TEXT_EXEC",
+      "match": "7100001f 528000e8 1a9f0516 91002281"
+    },
+    {
+      "bundle": "com.apple.filesystems.apfs",
+      "segment": "__TEXT_EXEC",
+      "match": "d10103ff a9037bfd 9100c3fd 90000008/9f00001f"
+    },
+    {
+      "bundle": "com.apple.filesystems.apfs",
+      "segment": "__TEXT_EXEC",
+      "match": "34000000/ff00001f f94016a8 b4000008/ff00001f 79402269"
+    },
+    {
+      "bundle": "com.apple.filesystems.apfs",
+      "segment": "__TEXT_EXEC",
+      "match": "b4000008/ff00001f aa1303e0 94000000/fc000000 34000000/ff00001f aa0003f4"
+    },
+    {
+      "bundle": "com.apple.filesystems.apfs",
+      "segment": "__TEXT_EXEC",
+      "match": "f9405a60 94000000/fc000000 aa1303e0 94000000/fc000000 aa1403e0 a9497bfd"
+    },
+    {
+      "bundle": "com.apple.filesystems.apfs",
+      "segment": "__TEXT_EXEC",
+      "match": "7100001f 52800108 52800049 1a881136"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPCredentialManager",
+      "segment": "__TEXT_EXEC",
+      "match": "a9027bfd 910083fd 90000013/9f00001f 394aa668"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPCredentialManager",
+      "segment": "__TEXT_EXEC",
+      "match": "52800002 aa1503e3 aa1303e4 aa1703e5"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPCredentialManager",
+      "segment": "__TEXT_EXEC",
+      "match": "d63f0100 f9009660 b4000000/ff00001f aa0003e1"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPCredentialManager",
+      "segment": "__TEXT_EXEC",
+      "match": "d63f0100 f9009a60 b4000000/ff00001f aa0003e1"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "a9ba6ffc a90167fa a9025ff8 a90357f6 a9044ff4 a9057bfd 910143fd b961f81b"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "d10183ff a9025ff8 a90357f6 a9044ff4 a9057bfd 910143fd aa0103f4 aa0003f3"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "a9bc5ff8 a90157f6 a9024ff4 a9037bfd 9100c3fd aa0103f3 aa0003f5 52800016"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "a9be4ff4 a9017bfd 910043fd aa0003f3 94000000/fc000000 aa1303f4"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "d100c3ff a9014ff4 a9027bfd 910083fd aa0003f3 f9403808"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "f90003f5 94000000/fc000000 d10103ff a9037bfd"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "54000008/ff00001f 2a1403e8 90000009/9f00001f 91000129/ffc003ff"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "aa1303f7 f84c0ee0 f9400008 f9405508"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "aa1303e0 94000000/fc000000 f910ee60 b4000000/ff00001f"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "aa1303e0 aa1403e1 94000000/fc000000 b4000000/ff00001f aa0003f6"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "54000003/ff00001f 528000a1 94000000/fc000000 d2800000"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "f2e00409 b3602109 f90007e9 f9400268"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "a902d3ea a901a7e8 90000009/9f00001f 91000129/ffc003ff"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "a9015ff8 a90257f6 a9034ff4 a9047bfd 910103fd aa0003f3 f9403800 b940d408"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "94000000/fc000000 b4000000/ff00001f aa0003f6 f9404c15"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "94000000/fc000000 f900569f 3902e29f f9400288 f941b108 aa1403e0 aa1303e1 d63f0100 aa1403e0 a9417bfd"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "94000000/fc000000 f900569f 3902e29f f9400288 f941b108 aa1403e0 aa1303e1 d63f0100 52800020 a9417bfd"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "f9400008 f9408d08 90000001/9f00001f 91000021/ffc003ff d63f0100 90000008/9f00001f f9468108 f9400101 94000000/fc000000 f9400008"
+    }
+  ]
+}

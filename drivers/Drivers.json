@@ -1,0 +1,23 @@
+{
+  "default": {
+    "rebuilt": [],
+    "native": [
+      "com.apple.kec.corecrypto",
+      "com.apple.kec.pthread",
+      "com.apple.driver.AppleMobileFileIntegrity",
+      "com.apple.driver.FairPlayIOKit",
+      "com.apple.driver.ProvInfoIOKit",
+      "com.apple.driver.LSKDIOKit",
+      "com.apple.IOTextEncryptionFamily",
+      "com.apple.AppleFSCompression.AppleFSCompressionTypeZlib",
+      "com.apple.filesystems.hfs.kext",
+      "com.apple.filesystems.apfs",
+      "com.apple.driver.DiskImages.RAMBackingStore",
+      "com.apple.security.sandbox"
+    ]
+  },
+  "optional": {
+    "rebuilt": [],
+    "native": []
+  }
+}

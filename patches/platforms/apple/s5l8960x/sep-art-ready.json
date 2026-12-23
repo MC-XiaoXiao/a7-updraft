@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "profile": "J85m 19H422 ARTStorage cold-start ordering",
+  "reference": {
+    "repository": "Apple 19H422 AppleSEPManager",
+    "commit": "19H422",
+    "attribution": "Move the existing device-service waitForBoot before the ARTStorage factory. The legacy endpoint publisher runs before SEP OS is active; ARTR cannot register until that wait completes. Preserve the native factory, 15000-ms ARTR timeout and assertions."
+  },
+  "required_providers": ["com.apple.driver.AppleSEPManager"],
+  "kernel_exports": [],
+  "patches": [
+    {
+      "namespace": "sep",
+      "name": "art-ready-call",
+      "cave": false,
+      "location": {"anchor": 0, "offset": -8},
+      "before": "00000094",
+      "after": "00000094",
+      "spans": [{"offset": 0, "size": 4, "kind": "code"}],
+      "before_references": [{"kind": "bl", "offset": 0, "target": {"anchor": 2}}],
+      "references": [{"kind": "bl", "offset": 0, "target": {"patch": "art-ready-wrapper"}}]
+    },
+    {
+      "namespace": "sep",
+      "name": "art-ready-moved-wait",
+      "cave": false,
+      "location": {"anchor": 0, "offset": 184},
+      "before": "00000094",
+      "after": "1f2003d5",
+      "spans": [{"offset": 0, "size": 4, "kind": "code"}],
+      "before_references": [{"kind": "bl", "offset": 0, "target": {"anchor": 1, "offset": 20}}],
+      "references": []
+    },
+    {
+      "namespace": "sep",
+      "name": "art-ready-wrapper",
+      "cave": false,
+      "location": {"anchor": 3, "offset": 24},
+      "before": "000000000000000000000000000000000000000000000000",
+      "after": "fd7bbfa9fd03009100000094e00316aafd7bc1a800000014",
+      "spans": [{"offset": 0, "size": 24, "kind": "code"}],
+      "before_references": [],
+      "references": [
+        {"kind": "bl", "offset": 8, "target": {"anchor": 1, "offset": 20}},
+        {"kind": "b", "offset": 20, "target": {"anchor": 2}}
+      ]
+    }
+  ],
+  "recipe_headers": [{"patch": "art-ready-wrapper", "offset": 0, "bytes": "fd7bbfa9fd030091"}],
+  "cave_allocation_order": [],
+  "object_references": [],
+  "anchors": [
+    {
+      "bundle": "com.apple.driver.AppleSEPManager",
+      "segment": "__TEXT_EXEC",
+      "match": "aa0003f5 f9004660 aa1603e0 97ff83f1 aa0003f7 aa1603e0"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPManager",
+      "segment": "__TEXT_EXEC",
+      "match": "f9404408 b9400100 d65f03c0 f9404800 14000000/fc000000 f9404800 14000000/fc000000 14000000/fc000000 a9bf7bfd 910003fd"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPManager",
+      "segment": "__TEXT_EXEC",
+      "match": "a9bd57f6 a9014ff4 a9027bfd 910083fd aa0003f4 90000000/9f00001f 91000000/ffc003ff 52801f01"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPManager",
+      "segment": "__TEXT_EXEC",
+      "match": "90000010/9f00001f f9439610 d61f0200 90000010/9f00001f f9439a10 d61f0200"
+    }
+  ]
+}

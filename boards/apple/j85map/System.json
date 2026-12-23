@@ -1,0 +1,116 @@
+{
+  "variables": {
+    "board_source": "j85m"
+  },
+  "sources": {
+    "j85m": {
+      "type": "tar",
+      "path": "boards/apple/j85map/resources/ios12/System.tar.gz",
+      "board": "j85map",
+      "build": "{ios12_build}"
+    }
+  },
+  "default_groups": [
+    "board",
+    "touch",
+    "audio",
+    "camera",
+    "wifi",
+    "motion"
+  ],
+  "groups": {
+    "board": {
+      "source": "j85m",
+      "paths": [
+        "System/Library/LaunchDaemons/com.apple.jetsamproperties.J85m.plist"
+      ],
+      "files": [
+        {
+          "source_path": "System/Library/Watchdog/ThermalMonitor.bundle/J85mAP.bundle/Info.plist",
+          "path": "System/Library/ThermalMonitor/J85mAP-Info.plist"
+        }
+      ],
+      "directories": [
+        "System/Library/PrivateFrameworks/ACTFramework.framework/J85m"
+      ]
+    },
+    "touch": {
+      "source": "j85m",
+      "paths": [
+        "usr/share/firmware/multitouch/J85m.mtprops"
+      ]
+    },
+    "audio": {
+      "source": "j85m",
+      "directories": [
+        "Library/Audio/Tunings/J85m"
+      ]
+    },
+    "camera": {
+      "source": "j85m",
+      "directories": [
+        "System/Library/Frameworks/MediaToolbox.framework/J85m"
+      ]
+    },
+    "wifi": {
+      "source": "j85m",
+      "manifest": "boards/apple/j85map/resources/ios12/WiFiFirmware.json",
+      "manifest_key": "files"
+    },
+    "motion": {
+      "source": "j85m",
+      "directories": [
+        "usr/standalone/firmware/oscar"
+      ]
+    },
+    "jetsam": {
+      "changes": [
+        {
+          "type": "plist",
+          "source": "j85m",
+          "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.J85m.plist",
+          "edits": [
+            {
+              "keys": [
+                "Version4",
+                "Daemon",
+                "Override",
+                "com.apple.SpringBoard",
+                "InactiveHardMemoryLimit"
+              ],
+              "from": {
+                "source": "target",
+                "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{mother_code}.plist"
+              }
+            },
+            {
+              "keys": [
+                "Version4",
+                "Daemon",
+                "Override",
+                "com.apple.SpringBoard",
+                "InactiveSoftMemoryLimit"
+              ],
+              "from": {
+                "source": "target",
+                "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{mother_code}.plist"
+              }
+            },
+            {
+              "keys": [
+                "Version4",
+                "Extension",
+                "Override",
+                "com.apple.widgetkit-extension"
+              ],
+              "from": {
+                "source": "target",
+                "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{mother_code}.plist"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

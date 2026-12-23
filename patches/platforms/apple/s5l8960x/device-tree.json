@@ -1,0 +1,11 @@
+{
+  "default": [
+    {
+      "path": "/arm-io/gpio",
+      "property": "role",
+      "hex": "415000",
+      "purpose": "Supply the AP role consumed by the native main GPIO controller"
+    }
+  ],
+  "boards": {}
+}

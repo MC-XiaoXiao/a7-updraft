@@ -1,0 +1,312 @@
+{
+  "author": "Apple Inc.",
+  "source": "AppleBCMWLANCoreFamilyVirtualEvents.S",
+  "functions": [
+    {
+      "entry": "0xfffffff007fcbf2c",
+      "words": 32
+    },
+    {
+      "entry": "0xfffffff007fcbfac",
+      "words": 89
+    },
+    {
+      "entry": "0xfffffff007fcc4e0",
+      "words": 90
+    }
+  ],
+  "original_words": 211,
+  "changes": {
+    "0xfffffff007fcbf60": {
+      "kind": "memory",
+      "role": "backend pointer",
+      "reference_displacement": 168,
+      "native_displacement": 176,
+      "reference_instruction": "ldr x0, [x20, #0xa8]",
+      "native_sibling": "0xfffffff0064922e4",
+      "native_instruction": "ldr x0, [x21, #0xb0]",
+      "native_bytes": "a05a40f9"
+    },
+    "0xfffffff007fcbf6c": {
+      "kind": "memory",
+      "role": "backend event virtual",
+      "reference_displacement": 360,
+      "native_displacement": 416,
+      "reference_instruction": "ldr x8, [x8, #0x168]",
+      "native_sibling": "0xfffffff0064922f0",
+      "native_instruction": "ldr x8, [x8, #0x1a0]",
+      "native_bytes": "08d140f9"
+    },
+    "0xfffffff007fcbfe0": {
+      "kind": "address",
+      "role": "inline name address",
+      "reference_displacement": 208,
+      "native_displacement": 216,
+      "reference_instruction": "add x0, x0, #0xd0",
+      "native_sibling": "0xfffffff006492398",
+      "native_instruction": "add x0, x19, #0xd8",
+      "native_bytes": "60620391"
+    },
+    "0xfffffff007fcbfe4": {
+      "kind": "memory",
+      "role": "controller pointer",
+      "reference_displacement": 192,
+      "native_displacement": 200,
+      "reference_instruction": "ldr x4, [x20, #0xc0]",
+      "native_sibling": "0xfffffff00649239c",
+      "native_instruction": "ldr x4, [x19, #0xc8]",
+      "native_bytes": "646640f9"
+    },
+    "0xfffffff007fcc014": {
+      "kind": "memory",
+      "role": "interface error-string virtual",
+      "reference_displacement": 1128,
+      "native_displacement": 1136,
+      "reference_instruction": "ldr x8, [x8, #0x468]",
+      "native_sibling": "0xfffffff0064923dc",
+      "native_instruction": "ldr x8, [x8, #0x470]",
+      "native_bytes": "083942f9"
+    },
+    "0xfffffff007fcc040": {
+      "kind": "memory",
+      "role": "controller pointer",
+      "reference_displacement": 192,
+      "native_displacement": 200,
+      "reference_instruction": "ldr x0, [x20, #0xc0]",
+      "native_sibling": "0xfffffff006492408",
+      "native_instruction": "ldr x0, [x19, #0xc8]",
+      "native_bytes": "606640f9"
+    },
+    "0xfffffff007fcc048": {
+      "kind": "memory",
+      "role": "controller diagnostic virtual",
+      "reference_displacement": 2224,
+      "native_displacement": 2256,
+      "reference_instruction": "ldr x8, [x8, #0x8b0]",
+      "native_sibling": "0xfffffff006492410",
+      "native_instruction": "ldr x8, [x8, #0x8d0]",
+      "native_bytes": "086944f9"
+    },
+    "0xfffffff007fcc060": {
+      "kind": "memory",
+      "role": "post-error UInt32 flag",
+      "reference_displacement": 248,
+      "native_displacement": 256,
+      "reference_instruction": "ldr w8, [x20, #0xf8]",
+      "native_sibling": "0xfffffff006492428",
+      "native_instruction": "ldr w8, [x19, #0x100]",
+      "native_bytes": "680241b9"
+    },
+    "0xfffffff007fcc09c": {
+      "kind": "memory",
+      "role": "post-error UInt32 flag",
+      "reference_displacement": 248,
+      "native_displacement": 256,
+      "reference_instruction": "str w8, [x20, #0xf8]",
+      "native_sibling": "0xfffffff006492458",
+      "native_instruction": "str w8, [x19, #0x100]",
+      "native_bytes": "680201b9"
+    },
+    "0xfffffff007fcc0a0": {
+      "kind": "memory",
+      "role": "controller pointer",
+      "reference_displacement": 192,
+      "native_displacement": 200,
+      "reference_instruction": "ldr x20, [x20, #0xc0]",
+      "native_sibling": "0xfffffff00649245c",
+      "native_instruction": "ldr x19, [x19, #0xc8]",
+      "native_bytes": "736640f9"
+    },
+    "0xfffffff007fcc0a8": {
+      "kind": "memory",
+      "role": "controller error-string virtual",
+      "reference_displacement": 1128,
+      "native_displacement": 1136,
+      "reference_instruction": "ldr x8, [x8, #0x468]",
+      "native_sibling": "0xfffffff006492464",
+      "native_instruction": "ldr x8, [x8, #0x470]",
+      "native_bytes": "083942f9"
+    },
+    "0xfffffff007fcc514": {
+      "kind": "memory",
+      "role": "controller pointer",
+      "reference_displacement": 192,
+      "native_displacement": 200,
+      "reference_instruction": "ldr x8, [x0, #0xc0]",
+      "native_sibling": "0xfffffff0064942d4",
+      "native_instruction": "ldr x8, [x0, #0xc8]",
+      "native_bytes": "086440f9"
+    },
+    "0xfffffff007fcc518": {
+      "kind": "memory",
+      "role": "controller log stream",
+      "reference_displacement": 400,
+      "native_displacement": 408,
+      "reference_instruction": "ldr x8, [x8, #0x190]",
+      "native_sibling": "0xfffffff0064942d8",
+      "native_instruction": "ldr x8, [x8, #0x198]",
+      "native_bytes": "08cd40f9"
+    },
+    "0xfffffff007fcc538": {
+      "kind": "address",
+      "role": "inline name address",
+      "reference_displacement": 208,
+      "native_displacement": 216,
+      "reference_instruction": "add x1, x20, #0xd0",
+      "native_sibling": "0xfffffff0064942f8",
+      "native_instruction": "add x1, x20, #0xd8",
+      "native_bytes": "81620391"
+    },
+    "0xfffffff007fcc550": {
+      "kind": "memory",
+      "role": "controller pointer",
+      "reference_displacement": 192,
+      "native_displacement": 200,
+      "reference_instruction": "ldr x8, [x20, #0xc0]",
+      "native_sibling": "0xfffffff006494310",
+      "native_instruction": "ldr x8, [x20, #0xc8]",
+      "native_bytes": "886640f9"
+    },
+    "0xfffffff007fcc554": {
+      "kind": "memory",
+      "role": "controller log stream",
+      "reference_displacement": 400,
+      "native_displacement": 408,
+      "reference_instruction": "ldr x0, [x8, #0x190]",
+      "native_sibling": "0xfffffff006494314",
+      "native_instruction": "ldr x0, [x8, #0x198]",
+      "native_bytes": "00cd40f9"
+    },
+    "0xfffffff007fcc590": {
+      "kind": "memory",
+      "role": "controller pointer",
+      "reference_displacement": 192,
+      "native_displacement": 200,
+      "reference_instruction": "ldr x8, [x20, #0xc0]",
+      "native_sibling": "0xfffffff006494350",
+      "native_instruction": "ldr x8, [x20, #0xc8]",
+      "native_bytes": "886640f9"
+    },
+    "0xfffffff007fcc594": {
+      "kind": "memory",
+      "role": "native ranging object",
+      "reference_displacement": 920,
+      "native_displacement": 952,
+      "reference_instruction": "ldr x0, [x8, #0x398]",
+      "native_sibling": "0xfffffff006494354",
+      "native_instruction": "ldr x0, [x8, #0x3b8]",
+      "native_bytes": "00dd41f9"
+    },
+    "0xfffffff007fcc5b0": {
+      "kind": "memory",
+      "role": "controller pointer",
+      "reference_displacement": 192,
+      "native_displacement": 200,
+      "reference_instruction": "ldr x8, [x20, #0xc0]",
+      "native_sibling": "0xfffffff006494370",
+      "native_instruction": "ldr x8, [x20, #0xc8]",
+      "native_bytes": "886640f9"
+    },
+    "0xfffffff007fcc5b4": {
+      "kind": "memory",
+      "role": "native ranging object",
+      "reference_displacement": 920,
+      "native_displacement": 952,
+      "reference_instruction": "ldr x0, [x8, #0x398]",
+      "native_sibling": "0xfffffff006494374",
+      "native_instruction": "ldr x0, [x8, #0x3b8]",
+      "native_bytes": "00dd41f9"
+    },
+    "0xfffffff007fcc5c0": {
+      "kind": "memory",
+      "role": "backend pointer",
+      "reference_displacement": 168,
+      "native_displacement": 176,
+      "reference_instruction": "ldr x8, [x20, #0xa8]",
+      "native_sibling": "0xfffffff006494380",
+      "native_instruction": "ldr x8, [x20, #0xb0]",
+      "native_bytes": "885a40f9"
+    },
+    "0xfffffff007fcc5d0": {
+      "kind": "memory",
+      "role": "controller pointer",
+      "reference_displacement": 192,
+      "native_displacement": 200,
+      "reference_instruction": "ldr x0, [x20, #0xc0]",
+      "native_sibling": "0xfffffff006494390",
+      "native_instruction": "ldr x0, [x20, #0xc8]",
+      "native_bytes": "806640f9"
+    },
+    "0xfffffff007fcc5d8": {
+      "kind": "memory",
+      "role": "controller gated-action virtual",
+      "reference_displacement": 1336,
+      "native_displacement": 1344,
+      "reference_instruction": "ldr x8, [x8, #0x538]",
+      "native_sibling": "0xfffffff006494398",
+      "native_instruction": "ldr x8, [x8, #0x540]",
+      "native_bytes": "08a142f9"
+    }
+  },
+  "pages": {
+    "0xfffffff007fcbfd8": {
+      "address": "0xfffffff008893080",
+      "kind": "mem"
+    },
+    "0xfffffff007fcc030": {
+      "address": "0xfffffff0072325a5",
+      "kind": "add"
+    },
+    "0xfffffff007fcc070": {
+      "address": "0xfffffff0072325e1",
+      "kind": "add"
+    },
+    "0xfffffff007fcc090": {
+      "address": "0xfffffff00722d3fe",
+      "kind": "add"
+    },
+    "0xfffffff007fcc0c0": {
+      "address": "0xfffffff00722d495",
+      "kind": "add"
+    },
+    "0xfffffff007fcc0e0": {
+      "address": "0xfffffff008893080",
+      "kind": "mem"
+    },
+    "0xfffffff007fcc50c": {
+      "address": "0xfffffff008893080",
+      "kind": "mem"
+    },
+    "0xfffffff007fcc624": {
+      "address": "0xfffffff008893080",
+      "kind": "mem"
+    }
+  },
+  "page_definitions": {
+    "0xfffffff007fcbfd0": "0xfffffff008893000",
+    "0xfffffff007fcc02c": "0xfffffff007232000",
+    "0xfffffff007fcc06c": "0xfffffff007232000",
+    "0xfffffff007fcc08c": "0xfffffff00722d000",
+    "0xfffffff007fcc0bc": "0xfffffff00722d000",
+    "0xfffffff007fcc0d8": "0xfffffff008893000",
+    "0xfffffff007fcc504": "0xfffffff008893000",
+    "0xfffffff007fcc61c": "0xfffffff008893000"
+  },
+  "strings": {
+    "0xfffffff0072325a5": {
+      "bytes": 60
+    },
+    "0xfffffff0072325e1": {
+      "bytes": 23
+    },
+    "0xfffffff00722d3fe": {
+      "bytes": 151
+    },
+    "0xfffffff00722d495": {
+      "bytes": 42
+    }
+  },
+  "export": "_n51_wifi_family_post_virtual12",
+  "entry": "0xfffffff007fcc4e0",
+  "scope": "Original bounded instruction bodies and original error/delivery logic; only proved native fields, slots, code/string relocations and native-owned helper APIs change"
+}

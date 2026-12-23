@@ -1,0 +1,1083 @@
+{
+  "status": "Original current-dependency candidate snapshot: unresolved function bounds, dispatch origins or field types remain explicit",
+  "selection_stage_accumulated_source_entries": 552,
+  "implemented": 548,
+  "excluded_functions": [
+    {
+      "entry": "0xfffffff008038790",
+      "words": 18,
+      "owners": [
+        "AppleBCMWLANBSSBeacon"
+      ],
+      "unknown_dispatches": {
+        "0xfffffff0080387bc": {
+          "function": "0xfffffff008038790",
+          "value": null
+        }
+      },
+      "untyped_field_dereferences": {},
+      "field_owners": [
+        "AppleBCMWLANBSSBeacon"
+      ]
+    },
+    {
+      "entry": "0xfffffff00804dbbc",
+      "words": 52,
+      "owners": [],
+      "unknown_dispatches": {
+        "0xfffffff00804dbdc": {
+          "function": "0xfffffff00804dbbc",
+          "value": [
+            "unknown-fn",
+            [
+              "field",
+              "AppleBCMWLANTestManager",
+              56
+            ],
+            5,
+            18446744005124611032
+          ]
+        }
+      },
+      "untyped_field_dereferences": {
+        "0xfffffff00804dbd4": {
+          "function": "0xfffffff00804dbbc",
+          "value": [
+            "field",
+            "AppleBCMWLANTestManager",
+            56
+          ],
+          "offset": 0
+        }
+      },
+      "field_owners": [
+        "AppleBCMWLANBusInterface",
+        "AppleBCMWLANCore",
+        "AppleBCMWLANTestManager",
+        "CCLogStream",
+        "IOCommandGate",
+        "IOTimerEventSource",
+        "IOWorkLoop"
+      ]
+    },
+    {
+      "entry": "0xfffffff008061308",
+      "words": 52,
+      "owners": [
+        "AppleBCMWLANIO80211APSTAInterface"
+      ],
+      "unknown_dispatches": {
+        "0xfffffff0080613ac": {
+          "function": "0xfffffff008061308",
+          "value": [
+            "unknown-fn",
+            [
+              "field",
+              "AppleBCMWLANIO80211APSTAInterface",
+              600
+            ],
+            5,
+            18446744005124690856
+          ]
+        }
+      },
+      "untyped_field_dereferences": {
+        "0xfffffff0080613a4": {
+          "function": "0xfffffff008061308",
+          "value": [
+            "field",
+            "AppleBCMWLANIO80211APSTAInterface",
+            600
+          ],
+          "offset": 0
+        }
+      },
+      "field_owners": [
+        "AppleBCMWLANBGScanManager",
+        "AppleBCMWLANCore",
+        "AppleBCMWLANEnterpriseManager",
+        "AppleBCMWLANIO80211APSTAInterface",
+        "AppleBCMWLANPowerManager",
+        "CCLogStream",
+        "IOTimerEventSource",
+        "IOWorkLoop"
+      ]
+    },
+    {
+      "entry": "0xfffffff008069d7c",
+      "words": 104,
+      "owners": [
+        "AppleBCMWLANProximityInterface"
+      ],
+      "unknown_dispatches": {
+        "0xfffffff008069e5c": {
+          "function": "0xfffffff008069d7c",
+          "value": [
+            "unknown-fn",
+            [
+              "field",
+              "AppleBCMWLANProximityInterface",
+              696
+            ],
+            22,
+            18446744005124726360
+          ]
+        },
+        "0xfffffff008069e9c": {
+          "function": "0xfffffff008069d7c",
+          "value": [
+            "unknown-fn",
+            [
+              "field",
+              "AppleBCMWLANProximityInterface",
+              704
+            ],
+            22,
+            18446744005124726424
+          ]
+        },
+        "0xfffffff008069ef0": {
+          "function": "0xfffffff008069d7c",
+          "value": [
+            "unknown-fn",
+            [
+              "field",
+              "AppleBCMWLANProximityInterface",
+              600
+            ],
+            5,
+            18446744005124726508
+          ]
+        },
+        "0xfffffff008069e84": {
+          "function": "0xfffffff008069d7c",
+          "value": [
+            "unknown-fn",
+            [
+              "field",
+              "AppleBCMWLANProximityInterface",
+              696
+            ],
+            5,
+            18446744005124726400
+          ]
+        },
+        "0xfffffff008069ec4": {
+          "function": "0xfffffff008069d7c",
+          "value": [
+            "unknown-fn",
+            [
+              "field",
+              "AppleBCMWLANProximityInterface",
+              704
+            ],
+            5,
+            18446744005124726464
+          ]
+        }
+      },
+      "untyped_field_dereferences": {
+        "0xfffffff008069e54": {
+          "function": "0xfffffff008069d7c",
+          "value": [
+            "field",
+            "AppleBCMWLANProximityInterface",
+            696
+          ],
+          "offset": 0
+        },
+        "0xfffffff008069e94": {
+          "function": "0xfffffff008069d7c",
+          "value": [
+            "field",
+            "AppleBCMWLANProximityInterface",
+            704
+          ],
+          "offset": 0
+        },
+        "0xfffffff008069ee8": {
+          "function": "0xfffffff008069d7c",
+          "value": [
+            "field",
+            "AppleBCMWLANProximityInterface",
+            600
+          ],
+          "offset": 0
+        },
+        "0xfffffff008069e7c": {
+          "function": "0xfffffff008069d7c",
+          "value": [
+            "field",
+            "AppleBCMWLANProximityInterface",
+            696
+          ],
+          "offset": 0
+        },
+        "0xfffffff008069ebc": {
+          "function": "0xfffffff008069d7c",
+          "value": [
+            "field",
+            "AppleBCMWLANProximityInterface",
+            704
+          ],
+          "offset": 0
+        }
+      },
+      "field_owners": [
+        "AppleBCMWLANCore",
+        "AppleBCMWLANProximityInterface",
+        "CCLogStream",
+        "IOTimerEventSource",
+        "IOWorkLoop"
+      ]
+    }
+  ],
+  "unreviewed_native_calls": {
+    "0xfffffff007fb8bf4": {
+      "symbol": "_n51_wifi_core_unreviewed_code_fffffff007fb8bf4",
+      "provider": "Unreviewed original kernel API",
+      "evidence": "Original direct target; native counterpart remains unbound pending instruction/API proof"
+    },
+    "0xfffffff007fb9df0": {
+      "symbol": "_n51_wifi_core_unreviewed_code_fffffff007fb9df0",
+      "provider": "Unreviewed original kernel API",
+      "evidence": "Original direct target; native counterpart remains unbound pending instruction/API proof"
+    },
+    "0xfffffff007fc1eb8": {
+      "symbol": "_n51_wifi_core_unreviewed_code_fffffff007fc1eb8",
+      "provider": "Unreviewed original kernel API",
+      "evidence": "Original direct target; native counterpart remains unbound pending instruction/API proof"
+    }
+  },
+  "data_references": {
+    "0xfffffff007482468": {
+      "symbol": "_n51_wifi_core_data_fffffff007482468",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043732": {
+      "symbol": "_n51_wifi_core_data_fffffff007043732",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007482450": {
+      "symbol": "_n51_wifi_core_data_fffffff007482450",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070435fe": {
+      "symbol": "_n51_wifi_core_data_fffffff0070435fe",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007482480": {
+      "symbol": "_n51_wifi_core_data_fffffff007482480",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007488150": {
+      "symbol": "_n51_wifi_core_data_fffffff007488150",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007488170": {
+      "symbol": "_n51_wifi_core_data_fffffff007488170",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007488190": {
+      "symbol": "_n51_wifi_core_data_fffffff007488190",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0074881b0": {
+      "symbol": "_n51_wifi_core_data_fffffff0074881b0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4770": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4770",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0074826b8": {
+      "symbol": "_n51_wifi_core_data_fffffff0074826b8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070433c0": {
+      "symbol": "_n51_wifi_core_data_fffffff0070433c0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4818": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4818",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0074838e0": {
+      "symbol": "_n51_wifi_core_data_fffffff0074838e0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0087ca108": {
+      "symbol": "_n51_wifi_core_data_fffffff0087ca108",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__data"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0087ca0c8": {
+      "symbol": "_n51_wifi_core_data_fffffff0087ca0c8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__data"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070433cc": {
+      "symbol": "_n51_wifi_core_data_fffffff0070433cc",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0087ca308": {
+      "symbol": "_n51_wifi_core_data_fffffff0087ca308",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__data"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0087ca310": {
+      "symbol": "_n51_wifi_core_data_fffffff0087ca310",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__data"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0087ca320": {
+      "symbol": "_n51_wifi_core_data_fffffff0087ca320",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__data"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0087ca330": {
+      "symbol": "_n51_wifi_core_data_fffffff0087ca330",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__data"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007485a30": {
+      "symbol": "_n51_wifi_core_data_fffffff007485a30",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007485930": {
+      "symbol": "_n51_wifi_core_data_fffffff007485930",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0074858f0": {
+      "symbol": "_n51_wifi_core_data_fffffff0074858f0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007485800": {
+      "symbol": "_n51_wifi_core_data_fffffff007485800",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e49a8": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e49a8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007485bd0": {
+      "symbol": "_n51_wifi_core_data_fffffff007485bd0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043866": {
+      "symbol": "_n51_wifi_core_data_fffffff007043866",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00704386c": {
+      "symbol": "_n51_wifi_core_data_fffffff00704386c",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043870": {
+      "symbol": "_n51_wifi_core_data_fffffff007043870",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043873": {
+      "symbol": "_n51_wifi_core_data_fffffff007043873",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043876": {
+      "symbol": "_n51_wifi_core_data_fffffff007043876",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043879": {
+      "symbol": "_n51_wifi_core_data_fffffff007043879",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00704387c": {
+      "symbol": "_n51_wifi_core_data_fffffff00704387c",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070438c8": {
+      "symbol": "_n51_wifi_core_data_fffffff0070438c8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00704392e": {
+      "symbol": "_n51_wifi_core_data_fffffff00704392e",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070438da": {
+      "symbol": "_n51_wifi_core_data_fffffff0070438da",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070438ec": {
+      "symbol": "_n51_wifi_core_data_fffffff0070438ec",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043909": {
+      "symbol": "_n51_wifi_core_data_fffffff007043909",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4b38": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4b38",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4b40": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4b40",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4b18": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4b18",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4b10": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4b10",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4b28": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4b28",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4b20": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4b20",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4b30": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4b30",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0087ca548": {
+      "symbol": "_n51_wifi_core_data_fffffff0087ca548",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__data"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4b48": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4b48",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c1f0": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c1f0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c1f8": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c1f8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c200": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c200",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c208": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c208",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c1b8": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c1b8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c1c0": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c1c0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c1c8": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c1c8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c1d0": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c1d0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c1d8": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c1d8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c1e0": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c1e0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c1e8": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c1e8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c218": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c218",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c220": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c220",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4bc8": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4bc8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0074875a8": {
+      "symbol": "_n51_wifi_core_data_fffffff0074875a8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4cb8": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4cb8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c268": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c268",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0074898d0": {
+      "symbol": "_n51_wifi_core_data_fffffff0074898d0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0087ca760": {
+      "symbol": "_n51_wifi_core_data_fffffff0087ca760",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__data"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4d80": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4d80",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043950": {
+      "symbol": "_n51_wifi_core_data_fffffff007043950",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043970": {
+      "symbol": "_n51_wifi_core_data_fffffff007043970",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043ff0": {
+      "symbol": "_n51_wifi_core_data_fffffff007043ff0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043536": {
+      "symbol": "_n51_wifi_core_data_fffffff007043536",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00704353c": {
+      "symbol": "_n51_wifi_core_data_fffffff00704353c",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00704392b": {
+      "symbol": "_n51_wifi_core_data_fffffff00704392b",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043925": {
+      "symbol": "_n51_wifi_core_data_fffffff007043925",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043928": {
+      "symbol": "_n51_wifi_core_data_fffffff007043928",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007485ae0": {
+      "symbol": "_n51_wifi_core_data_fffffff007485ae0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00748a250": {
+      "symbol": "_n51_wifi_core_data_fffffff00748a250",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00748a3b0": {
+      "symbol": "_n51_wifi_core_data_fffffff00748a3b0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070439e0": {
+      "symbol": "_n51_wifi_core_data_fffffff0070439e0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070439f8": {
+      "symbol": "_n51_wifi_core_data_fffffff0070439f8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0074874c8": {
+      "symbol": "_n51_wifi_core_data_fffffff0074874c8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00704389f": {
+      "symbol": "_n51_wifi_core_data_fffffff00704389f",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070438a4": {
+      "symbol": "_n51_wifi_core_data_fffffff0070438a4",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007485280": {
+      "symbol": "_n51_wifi_core_data_fffffff007485280",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c160": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c160",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007483158": {
+      "symbol": "_n51_wifi_core_data_fffffff007483158",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00748a4e8": {
+      "symbol": "_n51_wifi_core_data_fffffff00748a4e8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0087ca1d0": {
+      "symbol": "_n51_wifi_core_data_fffffff0087ca1d0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__data"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007489980": {
+      "symbol": "_n51_wifi_core_data_fffffff007489980",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007489ea0": {
+      "symbol": "_n51_wifi_core_data_fffffff007489ea0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c158": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c158",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    }
+  },
+  "scope": "The4 excluded entries are a selection-stage snapshot. New helpers/callbacks and globals unfolded by this implementation are included in the actual current joint-link dependencies"
+}

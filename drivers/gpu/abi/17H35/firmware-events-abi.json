@@ -1,0 +1,75 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "methods": {
+    "handle_boot_event": {
+      "address": "0xfffffff00689807c",
+      "size": 560,
+      "virtual_slot": 113
+    },
+    "wait_alive": {
+      "address": "0xfffffff006898e30",
+      "size": 408
+    },
+    "drain_firmware_events": {
+      "address": "0xfffffff006890c34",
+      "size": 1500,
+      "virtual_slot": 115
+    }
+  },
+  "firmware_fields": {
+    "ready": 456,
+    "alive": 2869,
+    "waiting": 2870,
+    "background_pc": 2872,
+    "indices_pointer": 824,
+    "records_pointer": 856
+  },
+  "accelerator_command_gate_pointer_offset": 3360,
+  "accelerator_wait_interval_seconds_offset": 3112,
+  "command_gate": {
+    "class": "IOCommandGate",
+    "commandWakeup_slot": 33,
+    "commandSleep_deadline_slot": 34,
+    "event": "Address of alive byte",
+    "oneThread": false,
+    "interruptible": 0
+  },
+  "ring": {
+    "shared_state_bytes": 32,
+    "read_index_offset": 0,
+    "write_index_offset": 16,
+    "capacity": 256,
+    "record_bytes": 44,
+    "type_offset": 0,
+    "alive_type": 0,
+    "alive_background_pc_offset": 4,
+    "consumer_barrier": "dmb ish before updating read index",
+    "producer_snapshot": "Read once per drain, consume through that snapshot",
+    "read_index_update": "(uint8_t)(read + 1)",
+    "records_cleared": false,
+    "a7_port_shared_state_bytes": 48,
+    "state_size_evidence": "Original shared allocation tables: 17H35 state 32 bytes, 16H88 state 48 bytes; read/write offsets and 44-byte records unchanged",
+    "direction": "Firmware to CPU; this is not the CPU to firmware20B command/device-control ring"
+  },
+  "alive": {
+    "first_message_only": true,
+    "sets_ready_and_alive": true,
+    "wake_all": true,
+    "duplicate_pc_ignored": true
+  },
+  "wait": {
+    "fast_path": "Return true when alive, preserve waiting byte",
+    "initial_waiting": 1,
+    "deadline": "clock_interval_to_deadline(intervalSeconds, 1000000000, &deadline) every iteration",
+    "timeout_result": 1,
+    "timeout_count_before_failure": 10,
+    "zero_result_rechecks_alive": true,
+    "other_result": "Return false immediately",
+    "waiting_cleared": "Only when loop observes alive after an accepted sleep return; false exits preserve waiting=1",
+    "tenth_timeout": "Fails even when alive was set during that sleep"
+  },
+  "source": "kernel/AGXG3FirmwareEvents.cpp; native iOS 13 IOCommandGate, no old C++ private offsets",
+  "scope": "Normal boot event and consumer ring; other message payloads forwarded to caller IOAccel backend, not reconstructed by this component; hardware IRQ registration and shared-parameter allocation remain external",
+  "validation": "tests/test_firmware_events.py executes both stock ARM64 methods and rebuilt ARM64; supplied command-gate/deadline/time providers, no hardware execution"
+}

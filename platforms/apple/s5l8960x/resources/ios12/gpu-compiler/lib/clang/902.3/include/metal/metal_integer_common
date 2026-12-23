@@ -1,0 +1,60 @@
+//===-- metal_integer_common ----------------------------------------------===//
+// Copyright (c) 2018 Apple Inc. All rights reserved
+//===----------------------------------------------------------------------===//
+
+#ifndef __METAL_INTEGER_COMMON
+#define __METAL_INTEGER_COMMON
+
+#include <metal_integer_math_utils>
+#include <metal_math_utils>
+
+#pragma METAL internals : enable
+namespace metal
+{
+template <typename T, typename _E = void>
+struct _clamp_impl;
+
+template <typename T>
+struct _clamp_impl<T, typename enable_if<_is_integral<T>::value>::type>
+{
+  METAL_FUNC T operator()(T x, T minval, T maxval) const thread
+  {
+    return __metal_clamp(x, minval, maxval);
+  }
+};
+
+template <typename T>
+struct _clamp_impl<T, typename enable_if<is_floating_point<T>::value>::type>
+{
+  METAL_FUNC T operator()(T x, T minval, T maxval) const thread
+  {
+    return __metal_clamp(x, minval, maxval, _METAL_MAYBE_FAST_MATH);
+  }
+};
+
+template <typename T, typename U, typename V, typename _E = void>
+struct _clamp_type : _integer_math_ternary_func_operand_type<T, U, V>
+{
+};
+template <>
+struct _clamp_type<float, int, int, void>
+{
+  typedef float type;
+};
+template <typename T, typename U, typename V>
+using _clamp_type_t = typename _clamp_type<T, U, V>::type;
+template <typename T, typename U, typename V>
+struct _clamp_enable : bool_constant<!is_same<void, _clamp_type_t<T, U, V>>::value>
+{
+};
+
+template <typename T, typename U, typename V, typename _O = typename enable_if<_clamp_enable<T, U, V>::value, _clamp_type_t<T, U, V>>::type>
+METAL_FUNC _O clamp(T x, U minval, V maxval)
+{
+  return _clamp_impl<_O>()(_O(x), _O(minval), _O(maxval));
+}
+} // namespace metal
+#pragma METAL internals : disable
+
+#endif // __METAL_INTEGER_COMMON
+

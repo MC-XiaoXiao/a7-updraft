@@ -1,0 +1,698 @@
+{
+  "author": "Apple Inc.",
+  "source": {
+    "product": "iPad4,7",
+    "board": "j85map",
+    "version": "12.5.8",
+    "build": "16H88",
+    "ipsw_url": "https://updates.cdn-apple.com/2026WinterFCS/fullrestores/047-28568/4BF067D1-9411-43EF-AC86-8A6AAC1E2B0C/iPad_64bit_TouchID_12.5.8_16H88_Restore.ipsw",
+    "rootfs": "038-86917-060.dmg",
+    "method": "Existing rootfs-extract ZIP/UDIF/APFS reader, with local segmented HTTP Range transport and cache; original tar metadata retained.",
+    "full_ipsw_downloaded_or_hashed": false
+  },
+  "archive": "boards/apple/j85map/resources/ios12/System.tar.gz",
+  "files": [
+    {
+      "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.J85m.plist",
+      "bytes": 42454,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Watchdog/ThermalMonitor.bundle/J85mAP.bundle/Info.plist",
+      "bytes": 13586,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m",
+      "bytes": 0,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755",
+      "type": "directory"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/AVAssetExportPresets.plist",
+      "bytes": 23298,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/AVCProfileAndLevel.plist",
+      "bytes": 80,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/AVCaptureSession.plist",
+      "bytes": 12084,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/AVExportBitRate.plist",
+      "bytes": 1814,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/CMSessionPresets.plist",
+      "bytes": 221,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/CameraRollValidator.plist",
+      "bytes": 1014,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/CameraSetup.plist",
+      "bytes": 5010,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/CategoriesThatShareVolumes.plist",
+      "bytes": 883,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/CategoryMinimumVolumes.plist",
+      "bytes": 158,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/Checkpoint.plist",
+      "bytes": 111,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/DefaultVolumeCategory.plist",
+      "bytes": 64,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/EUVolumeLimits.plist",
+      "bytes": 195,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/MediaValidator.plist",
+      "bytes": 1127,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/PassthroughTrimValidator.plist",
+      "bytes": 1014,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/ReferenceMovie.plist",
+      "bytes": 53,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/RegionalVolumeLimits.plist",
+      "bytes": 73,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/ResourceList.plist",
+      "bytes": 80,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/RoutesThatShareVolumes.plist",
+      "bytes": 285,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/SystemSoundMaximumVolume.plist",
+      "bytes": 4287,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/SystemSoundRingerSettings.plist",
+      "bytes": 11359,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/SystemSoundVibrationPatterns.plist",
+      "bytes": 55,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/SystemSoundVolumeAdjustment.plist",
+      "bytes": 350,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/VideoComposition.plist",
+      "bytes": 102,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/VolumeButtonsDefaultBehaviour.plist",
+      "bytes": 69,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m",
+      "bytes": 0,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o775",
+      "type": "directory"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/AU",
+      "bytes": 0,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o775",
+      "type": "directory"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/AU/j85-aufx-bem2-appl.aupreset",
+      "bytes": 16013,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/AU/j85-aufx-bm2n-appl.aupreset",
+      "bytes": 12869,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/AU/j85-aufx-firf-appl.plist",
+      "bytes": 821,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/AU/j85-aufx-spp2-appl.plist",
+      "bytes": 1014,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VAD",
+      "bytes": 0,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o775",
+      "type": "directory"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VAD/j85_back_mic_general.austrip",
+      "bytes": 6148,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VAD/j85_back_mic_measurement.austrip",
+      "bytes": 1174,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VAD/j85_beam_mic_general.austrip",
+      "bytes": 6039,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VAD/j85_beam_mic_measurement.austrip",
+      "bytes": 2285,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VAD/j85_beam_mic_voice_messages.austrip",
+      "bytes": 6731,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VAD/j85_beam_mic_voice_recognition.austrip",
+      "bytes": 2297,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VAD/j85_speaker_general.austrip",
+      "bytes": 21306,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VAD/j85_speaker_latenight_general.austrip",
+      "bytes": 21326,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VAD/j85_speaker_latenight_movie.austrip",
+      "bytes": 21324,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VAD/j85_speaker_measurement.austrip",
+      "bytes": 8980,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VAD/j85_speaker_movie.austrip",
+      "bytes": 21304,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VAD/j85_speaker_ringtone.austrip",
+      "bytes": 17590,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VAD/j85_top_mic_general.austrip",
+      "bytes": 6146,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VAD/j85_top_mic_hearing_accessibility.austrip",
+      "bytes": 9001,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VAD/j85_top_mic_measurement.austrip",
+      "bytes": 1172,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2",
+      "bytes": 0,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o775",
+      "type": "directory"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-paps-pmbi-misc-dlnk.austrip",
+      "bytes": 2137,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-paps-pmbi-misc-ulnk.austrip",
+      "bytes": 12249,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-paps-pmbi-vi24-dlnk.austrip",
+      "bytes": 2137,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-paps-pmbi-vo24-dlnk.austrip",
+      "bytes": 2137,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-paps-pmbi-vo24-ulnk.austrip",
+      "bytes": 12249,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-phpw-pmbi-misc-dlnk.austrip",
+      "bytes": 20035,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-phpw-pmbi-misc-ulnk.austrip",
+      "bytes": 12450,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-phpw-pmbi-rtnb-dlnk.austrip",
+      "bytes": 19207,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-phpw-pmbi-rtnb-ulnk.austrip",
+      "bytes": 12444,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-phpw-pmbi-rtwb-dlnk.austrip",
+      "bytes": 19207,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-phpw-pmbi-rtwb-ulnk.austrip",
+      "bytes": 12444,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-phpw-pmbi-vi24-dlnk.austrip",
+      "bytes": 20028,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-phpw-pmbi-vi24-ulnk.austrip",
+      "bytes": 21076,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-phpw-pmbi-vo24-dlnk.austrip",
+      "bytes": 20044,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-phpw-pmbi-vo24-ulnk.austrip",
+      "bytes": 12444,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-pleo-pmbi-misc-dlnk.austrip",
+      "bytes": 20020,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-pleo-pmbi-misc-ulnk.austrip",
+      "bytes": 12450,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-pleo-pmbi-vi24-dlnk.austrip",
+      "bytes": 20013,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-pleo-pmbi-vi24-ulnk.austrip",
+      "bytes": 21076,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-pleo-pmbi-vo24-dlnk.austrip",
+      "bytes": 20013,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-pleo-pmbi-vo24-ulnk.austrip",
+      "bytes": 12444,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-pspk-pmbi-misc-dlnk.austrip",
+      "bytes": 23081,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-pspk-pmbi-misc-ulnk.austrip",
+      "bytes": 12440,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-pspk-pmbi-vi24-dlnk.austrip",
+      "bytes": 23098,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-pspk-pmbi-vi24-ulnk.austrip",
+      "bytes": 21073,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-pspk-pmbi-vo24-dlnk.austrip",
+      "bytes": 23098,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "Library/Audio/Tunings/J85m/VPV2/j85-pspk-pmbi-vo24-ulnk.austrip",
+      "bytes": 12440,
+      "uid": 0,
+      "gid": 80,
+      "mode": "0o664",
+      "type": "file"
+    },
+    {
+      "path": "usr/share/firmware/multitouch/J85m.mtprops",
+      "bytes": 80542,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "usr/share/firmware/wifi/4324b5/villardA.trx",
+      "bytes": 483328,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "usr/share/firmware/wifi/4324b5/villarda-m-mt.txt",
+      "bytes": 2443,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "usr/share/firmware/wifi/4324b5/villarda-u-kk.txt",
+      "bytes": 2442,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "usr/standalone/firmware/oscar",
+      "bytes": 0,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755",
+      "type": "directory"
+    },
+    {
+      "path": "usr/standalone/firmware/oscar/CoreMotionOscarFirmware.image",
+      "bytes": 106612,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    },
+    {
+      "path": "System/Library/PrivateFrameworks/ACTFramework.framework/J85m",
+      "bytes": 0,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755",
+      "type": "directory"
+    },
+    {
+      "path": "System/Library/PrivateFrameworks/ACTFramework.framework/J85m/firebreak-Configuration.plist",
+      "bytes": 392,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": "file"
+    }
+  ],
+  "hardware_verified": false,
+  "device_operations": false
+}

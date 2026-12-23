@@ -1,0 +1,129 @@
+{
+  "author": "Apple Inc. (original Leaky AP parser implementation)",
+  "status": "Original cleanup source body restored with proved plain linked records; complete driver closure remains unfinished",
+  "source": "AppleBCMWLANCoreAuxiliary.S",
+  "source_entry": "0xfffffff007fe5210",
+  "layout": "CoreAuxiliaryABIProof.json source_plain_records.LeakyApMarker",
+  "behavior": "Preserve head56, next16, original per-node free24, log condition and memset(this+24,0,40). The source-owned parser remains304 bytes over the16-byte OSObject base; no native private field shift or new cleanup guard",
+  "verification": {
+    "status": "compiled-and-statically-verified",
+    "source_entry": "0xfffffff007fe5210",
+    "source_instructions": 40,
+    "plain_record": {
+      "bytes": 24,
+      "head_owner": "AppleBCMWLANLeakyApParser",
+      "head_offset": 56,
+      "next_offset": 16,
+      "next_bytes": 8,
+      "producer": "0xfffffff007fe5c08",
+      "allocation": "_IOMalloc(24), followed by original memset24 and prepend to head56",
+      "consumer": "0xfffffff007fe5210",
+      "release": "Read next16, advance head56, _IOFree(node,24), repeat; then original log and memset(this+24,0,40)",
+      "evidence": [
+        {
+          "pc": "0xfffffff007fe5d0c",
+          "mnemonic": "mov",
+          "operands": "w0, #0x18",
+          "bytes": "e0071d32"
+        },
+        {
+          "pc": "0xfffffff007fe5d10",
+          "mnemonic": "bl",
+          "operands": "#0xfffffff007c2273c",
+          "bytes": "8bf2f097"
+        },
+        {
+          "pc": "0xfffffff007fe5d18",
+          "mnemonic": "mov",
+          "operands": "w2, #0x18",
+          "bytes": "e2071d32"
+        },
+        {
+          "pc": "0xfffffff007fe5d20",
+          "mnemonic": "bl",
+          "operands": "#0xfffffff007599740",
+          "bytes": "88ced697"
+        },
+        {
+          "pc": "0xfffffff007fe5d24",
+          "mnemonic": "ldr",
+          "operands": "x8, [x20, #0x38]",
+          "bytes": "881e40f9"
+        },
+        {
+          "pc": "0xfffffff007fe5d28",
+          "mnemonic": "str",
+          "operands": "x8, [x21, #0x10]",
+          "bytes": "a80a00f9"
+        },
+        {
+          "pc": "0xfffffff007fe5d2c",
+          "mnemonic": "str",
+          "operands": "x21, [x20, #0x38]",
+          "bytes": "951e00f9"
+        },
+        {
+          "pc": "0xfffffff007fe5230",
+          "mnemonic": "ldr",
+          "operands": "x8, [x0, #0x10]",
+          "bytes": "080840f9"
+        },
+        {
+          "pc": "0xfffffff007fe5234",
+          "mnemonic": "str",
+          "operands": "x8, [x20, #0x38]",
+          "bytes": "881e00f9"
+        },
+        {
+          "pc": "0xfffffff007fe5238",
+          "mnemonic": "mov",
+          "operands": "w1, #0x18",
+          "bytes": "e1071d32"
+        },
+        {
+          "pc": "0xfffffff007fe523c",
+          "mnemonic": "bl",
+          "operands": "#0xfffffff007c22794",
+          "bytes": "56f5f097"
+        },
+        {
+          "pc": "0xfffffff007fe5268",
+          "mnemonic": "mov",
+          "operands": "w2, #0x28",
+          "bytes": "02058052"
+        }
+      ],
+      "native_layout": "Source-owned raw record; no C++ vptr, native private field or total-size-derived shift",
+      "hardware_verified": false
+    },
+    "images": [
+      {
+        "path": "build/apple/s5l8960x/wifi-core-auxiliary/core-auxiliary.macho",
+        "original_instructions": 40,
+        "checked_relocations": 10,
+        "original_loop_and_heap_contract_preserved": true
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-hsic/hsic-core-partial.macho",
+        "original_instructions": 40,
+        "checked_relocations": 10,
+        "original_loop_and_heap_contract_preserved": true
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-kexts/AppleBCMWLANCoreLegacy.kext/AppleBCMWLANCoreLegacy",
+        "original_instructions": 40,
+        "checked_relocations": 10,
+        "original_loop_and_heap_contract_preserved": true
+      }
+    ],
+    "scope": "Original allocation/next-pointer/free evidence and all40 linked cleanup instructions including branch/string relocations; no parser, heap operations or driver code executed",
+    "tests": 0,
+    "scenarios": 0,
+    "hardware_verified": false
+  },
+  "joint_partial_link": {
+    "objects": 54,
+    "remaining_dependencies": 17
+  },
+  "hardware_verified": false
+}

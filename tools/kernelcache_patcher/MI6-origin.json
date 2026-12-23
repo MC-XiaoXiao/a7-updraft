@@ -1,0 +1,32 @@
+{
+  "host_dependencies": {
+    "tinyxml2": "11.0.0",
+    "capstone": "5.0.9",
+    "keystone": "0.9",
+    "LLVM": "23.1 (AArch64 C disassembler; mandatory ISA gate)"
+  },
+  "ipsw_tool": {
+    "version": "3.1.710",
+    "build_commit": "043b6a5954a19a90bf6c8e9203cbaea07594204a"
+  },
+  "local_changes": [
+    "Prefer native instance vtable exports and skip named neighboring MetaClass tables",
+    "Preserve existing native and sidecar symbols during inference",
+    "Reject unequal virtual counts before positional mapping or method-name inference",
+    "Report rejection names, reasons, addresses and counts; --native-only bypasses inference",
+    "Include recovered instance sizes in --details",
+    "Mandatory Python offline verification before atomic publication; fail closed if verifier unavailable",
+    "Complete resource-only KPI header allocation and serialized header normalization",
+    "Set outer prelink protections, canonical zerofill offsets and removed LINKEDIT payloads",
+    "Expand plist dictionary/array and forward IDREFs; reject missing, duplicate or cyclic IDs",
+    "Canonical kmod name/version from bundle metadata",
+    "Preserve complete standard SHA256 tables as data; resolve backward ADRP control flow",
+    "Independent section/symbol/relocation/dependency/GOT/stub/kmod checks, native-byte and source-constant preservation",
+    "Static ARMv8 AOT Kext lowering with source-bound embedded helper records, mandatory ISA gate, and XNU KCGEN resource-header stride verification; see docs/sdm835/ios18/armv8-validation.json."
+  ],
+  "reference_repository": {
+    "repository": "https://github.com/MC-XiaoXiao/kernelcache_patcher.git",
+    "base_commit": "326c9448f83e3587c85dd2defd2c67a9fbbdd6a0",
+    "source": "Current source snapshot, including local changes"
+  }
+}

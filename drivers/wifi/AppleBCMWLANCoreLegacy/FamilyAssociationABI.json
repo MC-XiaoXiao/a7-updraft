@@ -1,0 +1,91 @@
+{
+  "author": "Apple Inc.",
+  "source": "AppleBCMWLANCoreAuxiliary.S",
+  "legacy_functions": [
+    {
+      "entry": "0xfffffff007fc1eb8",
+      "bytes": 772
+    },
+    {
+      "entry": "0xfffffff007fd6a74",
+      "bytes": 128
+    },
+    {
+      "entry": "0xfffffff007fd69c0",
+      "bytes": 176
+    },
+    {
+      "entry": "0xfffffff007fd6af4",
+      "bytes": 204
+    },
+    {
+      "entry": "0xfffffff007fd756c",
+      "bytes": 92
+    },
+    {
+      "entry": "0xfffffff007fd7690",
+      "bytes": 316
+    }
+  ],
+  "native_functions": {
+    "complete_association": {
+      "entry": "0xfffffff00647bb10",
+      "bytes": 920
+    },
+    "snapshot_dispatch": {
+      "entry": "0xfffffff0064a2f80",
+      "bytes": 184
+    },
+    "reset_records": {
+      "entry": "0xfffffff0064a2ec4",
+      "bytes": 184,
+      "reference_entry": "0xfffffff007fd69c0",
+      "symbol": "_n51_wifi_family_native_association_reset_records"
+    },
+    "set_keys": {
+      "entry": "0xfffffff0064a3038",
+      "bytes": 204,
+      "reference_entry": "0xfffffff007fd6af4",
+      "symbol": "_n51_wifi_family_native_association_set_keys"
+    },
+    "rsn": {
+      "entry": "0xfffffff0064a3d20",
+      "bytes": 104,
+      "reference_entry": "0xfffffff007fd756c",
+      "symbol": "_n51_wifi_family_native_association_rsn"
+    },
+    "bssid": {
+      "entry": "0xfffffff0064a3e7c",
+      "bytes": 312,
+      "reference_entry": "0xfffffff007fd7690",
+      "symbol": "_n51_wifi_family_native_association_bssid"
+    }
+  },
+  "source_callers": [
+    {
+      "pc": "0xfffffff008044e34",
+      "target": "_n51_wifi_family_complete_association13",
+      "receiver": "IO80211Interface",
+      "flag": 1
+    }
+  ],
+  "adaptation": [
+    "Both donor and native issue events 3 and 32 before reading the same versioned 12-byte auth record. The port retains the donor paths for 1, 2, 4 and 8 and the original early returns. The Source caller passes the actual primary interface returned by controller slot 255, six BSSID bytes and flag 1.",
+    "The native primary object and native association storage own the receiver. Proven corresponding association fields move 256 to 304 and 264 to 312. The donor snapshot predicate on auth 4/8 and role 1 stays in the source wrapper. Its role moves 100 to 148 and the retained peer pointer moves 240 to 288 with each peer virtual slot shifted by one.",
+    "The original request 46 places a version word and 260 zero bytes on the stack. The port keeps the same 264-byte record and native command encoding. Its PMKSA path uses the existing native read-only PMKID result, the original bounded RSN element construction and the unchanged MAC bytes.",
+    "The reset routine follows the original linked association records. Native initializes the corresponding record fields and owns the additional native-private flags. The key routine initializes the same 148-byte request 3 input and changes only request selector, native pointers and stack-canary materialization.",
+    "The Native RSN routine checks the same 128-byte maximum and owns the moved field at 158. Both BSSID routines read the six supplied bytes, store the same 4+2 bytes at 697 and set the flag at 703 after their existing diagnostic gates.",
+    "The original calendar nanosecond helper writes to two output pointers. The caller reloads its local result and never inspects the output register before returning to a caller that ignores it."
+  ],
+  "verification": {
+    "test": "tests/test_family_channels_and_association.py",
+    "differential_scenarios": 6,
+    "scope": "The original and linked association code follow the same event, request, PMKID, RSN and time paths. The test hooks the native helper boundaries."
+  },
+  "hardware_verified": false,
+  "default_auth": {
+    "reference_entry": "0xfffffff007042ea4",
+    "native_entry": "0xfffffff005baccc0",
+    "bytes": "010000000000000000000000"
+  }
+}

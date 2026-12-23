@@ -1,0 +1,19 @@
+{
+  "author": "Apple Inc.",
+  "build": "19H422",
+  "product": "iPad5,1",
+  "cache_uuid": "867914564d9737bdbbea4b43f8e4724f",
+  "image": "/System/Library/PrivateFrameworks/CoreCaptureControl.framework/CoreCaptureControl",
+  "image_base": "0x1bdd10000",
+  "scope": "Link-only arm64 interface recovered from the original export trie; the iPhoneOS 15.5 SDK omits this private framework",
+  "exports": {
+    "_CoreCaptureControlCapture": "0x1bdd11c44",
+    "_CoreCaptureControlCaptureWithComponentDirectory": "0x1bdd11e60",
+    "_CoreCaptureControlConfigurePipe": "0x1bdd126dc",
+    "_CoreCaptureControlConfigureProfile": "0x1bdd12024",
+    "_CoreCaptureControlConfigureStream": "0x1bdd1209c",
+    "_CoreCaptureControlCreate": "0x1bdd113e4",
+    "_CoreCaptureControlStart": "0x1bdd11440",
+    "_CoreCaptureControlStop": "0x1bdd11b0c"
+  }
+}

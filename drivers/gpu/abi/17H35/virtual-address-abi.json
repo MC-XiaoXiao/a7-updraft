@@ -1,0 +1,55 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "original_agx_methods": {
+    "range_constructor": {
+      "address": "0xfffffff0068652d8",
+      "size": 96
+    },
+    "allocate_core": {
+      "address": "0xfffffff0068655e8",
+      "size": 360
+    },
+    "deallocate_core": {
+      "address": "0xfffffff0068658e0",
+      "size": 292
+    },
+    "allocate_policy": {
+      "address": "0xfffffff0068a3908",
+      "size": 280
+    }
+  },
+  "native_iorange_allocator": {
+    "vtable_address_point": "0xfffffff0070a67c0",
+    "methods": [
+      {
+        "name": "__ZN16IORangeAllocator4initEyyjj",
+        "address": "0xfffffff007642230",
+        "virtual_slot": 17
+      },
+      {
+        "name": "__ZN16IORangeAllocator8allocateEyPyy",
+        "address": "0xfffffff007642390",
+        "virtual_slot": 22
+      },
+      {
+        "name": "__ZN16IORangeAllocator10deallocateEyy",
+        "address": "0xfffffff00764272c",
+        "virtual_slot": 24
+      },
+      {
+        "name": "__ZNK8OSObject7releaseEv",
+        "address": "0xfffffff0075ba418",
+        "virtual_slot": 5
+      }
+    ],
+    "factory": {
+      "name": "__ZN16IORangeAllocator9withRangeEyyjj",
+      "address": "0xfffffff007642e1c"
+    }
+  },
+  "higher_abi": "Driver-owned allocation token replaces private IOAccel intrusive nodes; withRange/init/allocate/deallocate/release execute through native iOS 13 class ABI.",
+  "oracle_scope": "Both original AGX allocators are initialized with A7 G3 regions for policy comparison; this does not assert that G4P hardware uses the same region table. Kernel heap, zone release and memmove providers supplied; native range implementation and object lifecycle execute.",
+  "validation": "tests/test_virtual_address_allocator.py; tests/test_register_memory.py validates address ownership/reuse through physical descriptor creation, mapping and failure cleanup.",
+  "firmware_integration": "AGXG3FirmwareResources owns image context 5, boot parameters context 7, shared data context 6 and register context 8; caller supplies cache/runtime/hardware state"
+}

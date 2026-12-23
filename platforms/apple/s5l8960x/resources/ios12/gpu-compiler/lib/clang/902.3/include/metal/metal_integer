@@ -1,0 +1,261 @@
+//===-- metal_integer -----------------------------------------------------===//
+// Copyright (c) 2014-2016 Apple Inc. All rights reserved
+//===----------------------------------------------------------------------===//
+
+#ifndef __METAL_INTEGER
+#define __METAL_INTEGER
+
+#include <metal_integer_common>
+#include <metal_integer_math>
+#include <metal_integer_utils>
+
+#pragma METAL internals : enable
+namespace metal
+{
+// Metal 1.1 s5.3: Integer Functions.
+
+template <typename T, typename U, typename _O = typename enable_if<_integer_binary_func_enable<T, U>::value, _integer_binary_func_operand_type_t<T, U>>::type>
+METAL_FUNC make_unsigned_t<_O> absdiff(T x, U y)
+{
+  return __metal_absdiff(_O(x), _O(y));
+}
+
+template <typename T, typename U, typename _O = typename enable_if<_integer_binary_func_enable<T, U>::value, _integer_binary_func_operand_type_t<T, U>>::type>
+METAL_FUNC _O addsat(T x, U y)
+{
+  return __metal_addsat(_O(x), _O(y));
+}
+
+template <typename T, typename _E = typename enable_if<_is_integral<T>::value>::type>
+METAL_FUNC T clz(T x)
+{
+  return __metal_clz(x);
+}
+
+template <typename T, typename _E = typename enable_if<_is_integral<T>::value>::type>
+METAL_FUNC T ctz(T x)
+{
+  return __metal_ctz(x);
+}
+
+#if defined(__HAVE_INTEGER_BIT_EDIT_FUNCTIONS__)
+#if defined(__HAVE_INTEGER_BIT_EDIT_AIR_FUNCTIONS__)
+template <typename T, typename _E = typename enable_if<_is_integral<T>::value>::type>
+METAL_FUNC T extract_bits(T x, uint offset, uint bits)
+{
+  return __metal_extract_bits(x, offset, bits);
+}
+#else
+template <typename T, typename _E = void>
+struct _extract_bits_impl
+{
+};
+template <typename T>
+struct _extract_bits_impl<T, typename enable_if<is_signed<make_scalar_t<T>>::value>::type>
+{
+  METAL_FUNC T operator()(T x, uint offset, uint bits)
+  {
+    typedef make_unsigned_t<T> unsigned_type;
+    if (bits == 0)
+      return 0;
+    unsigned_type xu = as_type<unsigned_type>(x) >> offset;
+    unsigned_type signmask = unsigned_type(1) << (bits - 1);
+    unsigned_type mask1 = ((~xu & signmask) << 1) - 1;
+    unsigned_type mask2 = ~(((xu & signmask) << 1) - 1);
+    xu = (xu & mask1) | mask2;
+    return as_type<T>(xu);
+  }
+};
+template <typename T>
+struct _extract_bits_impl<T, typename enable_if<is_unsigned<make_scalar_t<T>>::value>::type>
+{
+  METAL_FUNC T operator()(T x, uint offset, uint bits)
+  {
+    if (bits == sizeof(make_scalar_t<T>) * CHAR_BIT)
+      return x;
+    return (x >> offset) & ((T(1) << bits) - T(1));
+  }
+};
+template <typename T, typename _E = typename enable_if<_is_integral<T>::value>::type>
+METAL_FUNC T extract_bits(T x, uint offset, uint bits)
+{
+  return _extract_bits_impl<T>()(x, offset, bits);
+}
+#endif
+#endif
+
+template <typename T, typename U, typename _O = typename enable_if<_integer_binary_func_enable<T, U>::value, _integer_binary_func_operand_type_t<T, U>>::type>
+METAL_FUNC _O hadd(T x, U y)
+{
+  return __metal_hadd(_O(x), _O(y));
+}
+
+#if defined(__HAVE_INTEGER_BIT_EDIT_FUNCTIONS__)
+#if defined(__HAVE_INTEGER_BIT_EDIT_AIR_FUNCTIONS__)
+template <typename T, typename U, typename _O = typename enable_if<_integer_binary_func_enable<T, U>::value, _integer_binary_func_operand_type_t<T, U>>::type>
+METAL_FUNC _O insert_bits(T base, U insert, uint offset, uint bits)
+{
+  return __metal_insert_bits(_O(base), _O(insert), offset, bits);
+}
+#else
+template <typename T, typename _E = void>
+struct _insert_bits_impl
+{
+};
+template <typename T>
+struct _insert_bits_impl<T, typename enable_if<is_unsigned<make_scalar_t<T>>::value>::type>
+{
+  METAL_FUNC T operator()(T base, T insert, uint offset, uint bits)
+  {
+    typedef make_unsigned_t<T> unsigned_type;
+    if (bits == sizeof(make_scalar_t<T>) * CHAR_BIT)
+      return insert;
+    unsigned_type mask = ((unsigned_type(1) << bits) - unsigned_type(1)) << offset;
+    return (base & ~mask) | ((insert << offset) & mask);
+  }
+};
+template <typename T>
+struct _insert_bits_impl<T, typename enable_if<is_signed<make_scalar_t<T>>::value>::type>
+{
+  METAL_FUNC T operator()(T base, T insert, uint offset, uint bits)
+  {
+    typedef make_unsigned_t<T> unsigned_type;
+    return as_type<T>(_insert_bits_impl<unsigned_type>()(as_type<unsigned_type>(base), as_type<unsigned_type>(insert), offset, bits));
+  }
+};
+template <typename T, typename _E = typename enable_if<_is_integral<T>::value>::type>
+METAL_FUNC T insert_bits(T base, T insert, uint offset, uint bits)
+{
+  return _insert_bits_impl<T>()(base, insert, offset, bits);
+}
+template <typename T, typename U, typename _O = typename enable_if<_integer_binary_func_enable<T, U>::value, _integer_binary_func_operand_type_t<T, U>>::type>
+METAL_FUNC _O insert_bits(T base, U insert, uint offset, uint bits)
+{
+  return _insert_bits_impl<_O>()(_O(base), _O(insert), offset, bits);
+}
+#endif
+#endif
+
+template <typename T, typename U, typename V, typename _O = typename enable_if<_integer_ternary_func_enable<T, U, V>::value, _integer_ternary_func_operand_type_t<T, U, V>>::type>
+METAL_FUNC _O madhi(T x, U y, V z)
+{
+  return __metal_madhi(_O(x), _O(y), _O(z));
+}
+
+template <typename T, typename U, typename V, typename _O = typename enable_if<_integer_ternary_func_enable<T, U, V>::value, _integer_ternary_func_operand_type_t<T, U, V>>::type>
+METAL_FUNC _O madsat(T x, U y, V z)
+{
+  return __metal_madsat(_O(x), _O(y), _O(z));
+}
+
+#if defined(__HAVE_MAD24__)
+template <typename T, typename _E = typename enable_if<_disjunction<is_same<make_scalar_t<T>, int>, is_same<make_scalar_t<T>, uint>>::value>::type>
+METAL_FUNC T mad24(T x, T y, T z)
+{
+  return __metal_mad24(x, y, z);
+}
+#endif
+
+#if defined(__HAVE_MUL24__)
+template <typename T, typename _E = typename enable_if<_disjunction<is_same<make_scalar_t<T>, int>, is_same<make_scalar_t<T>, uint>>::value>::type>
+METAL_FUNC T mul24(T x, T y)
+{
+  return __metal_mul24(x, y);
+}
+#endif
+
+template <typename T, typename U, typename _O = typename enable_if<_integer_binary_func_enable<T, U>::value, _integer_binary_func_operand_type_t<T, U>>::type>
+METAL_FUNC _O mulhi(T x, U y)
+{
+  return __metal_mulhi(_O(x), _O(y));
+}
+
+template <typename T, typename _E = typename enable_if<_is_integral<T>::value>::type>
+METAL_FUNC T popcount(T x)
+{
+  return __metal_popcount(x);
+}
+
+#if defined(__HAVE_INTEGER_BIT_EDIT_FUNCTIONS__)
+#if defined(__HAVE_INTEGER_BIT_EDIT_AIR_FUNCTIONS__)
+template <typename T, typename _E = typename enable_if<_is_integral<T>::value>::type>
+METAL_FUNC T reverse_bits(T x)
+{
+  return __metal_reverse_bits(x);
+}
+#else
+template <typename T, typename _E = void>
+struct _reverse_bits_impl
+{
+};
+template <typename T>
+struct _reverse_bits_impl<T, typename enable_if<is_signed<make_scalar_t<T>>::value>::type>
+{
+  METAL_FUNC T operator()(T x)
+  {
+    typedef make_unsigned_t<T> unsigned_type;
+    return as_type<T>(_reverse_bits_impl<unsigned_type>()(as_type<unsigned_type>(x)));
+  }
+};
+template <typename T>
+struct _reverse_bits_impl<T, typename enable_if<is_same<uchar, make_scalar_t<T>>::value>::type>
+{
+  METAL_FUNC T operator()(T x)
+  {
+    x = ((x & T(0x55)) << 1) | ((x & T(0xAA)) >> 1);
+    x = ((x & T(0x33)) << 2) | ((x & T(0xCC)) >> 2);
+    return (x << 4) | (x >> 4);
+  }
+};
+template <typename T>
+struct _reverse_bits_impl<T, typename enable_if<is_same<ushort, make_scalar_t<T>>::value>::type>
+{
+  METAL_FUNC T operator()(T x)
+  {
+    x = ((x & T(0x5555)) << 1) | ((x & T(0xAAAA)) >> 1);
+    x = ((x & T(0x3333)) << 2) | ((x & T(0xCCCC)) >> 2);
+    x = ((x & T(0x0F0F)) << 4) | ((x & T(0xF0F0)) >> 4);
+    return (x << 8) | (x >> 8);
+  }
+};
+template <typename T>
+struct _reverse_bits_impl<T, typename enable_if<is_same<uint, make_scalar_t<T>>::value>::type>
+{
+  METAL_FUNC T operator()(T x)
+  {
+    x = ((x & T(0x55555555)) << 1) | ((x & T(0xAAAAAAAA)) >> 1);
+    x = ((x & T(0x33333333)) << 2) | ((x & T(0xCCCCCCCC)) >> 2);
+    x = ((x & T(0x0F0F0F0F)) << 4) | ((x & T(0xF0F0F0F0)) >> 4);
+    x = ((x & T(0x00FF00FF)) << 8) | ((x & T(0xFF00FF00)) >> 8);
+    return (x << 16) | (x >> 16);
+  }
+};
+template <typename T, typename _E = typename enable_if<_is_integral<T>::value>::type>
+METAL_FUNC T reverse_bits(T x)
+{
+  return _reverse_bits_impl<T>()(x);
+}
+#endif
+#endif
+
+template <typename T, typename U, typename _O = typename enable_if<_integer_binary_func_enable<T, U>::value, _integer_binary_func_operand_type_t<T, U>>::type>
+METAL_FUNC _O rhadd(T x, U y)
+{
+  return __metal_rhadd(_O(x), _O(y));
+}
+
+template <typename T, typename U, typename _O = typename enable_if<_integer_binary_func_enable<T, U>::value, _integer_binary_func_operand_type_t<T, U>>::type>
+METAL_FUNC _O rotate(T x, U y)
+{
+  return __metal_rotate(_O(x), _O(y));
+}
+
+template <typename T, typename U, typename _O = typename enable_if<_integer_binary_func_enable<T, U>::value, _integer_binary_func_operand_type_t<T, U>>::type>
+METAL_FUNC _O subsat(T x, U y)
+{
+  return __metal_subsat(_O(x), _O(y));
+}
+} // namespace metal
+#pragma METAL internals : disable
+
+#endif // __METAL_INTEGER

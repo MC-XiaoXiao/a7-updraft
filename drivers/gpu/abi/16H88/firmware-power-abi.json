@@ -1,0 +1,371 @@
+{
+  "build": "16H88",
+  "architecture": "arm64",
+  "methods": {
+    "setup_config": {
+      "address": "0xfffffff0087548d4",
+      "size": 1656,
+      "slots": {
+        "AGXFirmware": [
+          15
+        ],
+        "AGXMetaFirmware": [
+          15
+        ]
+      }
+    },
+    "power_model": {
+      "address": "0xfffffff00874446c",
+      "size": 932,
+      "slots": {
+        "AGXAcceleratorG3_B0": [
+          314
+        ]
+      }
+    },
+    "initialize_power": {
+      "address": "0xfffffff0087572d4",
+      "size": 1640,
+      "slots": {
+        "AGXFirmware": [
+          19
+        ],
+        "AGXMetaFirmware": [
+          19
+        ]
+      }
+    },
+    "controller_word4": {
+      "address": "0xfffffff008768d74",
+      "size": 8,
+      "slots": {
+        "AGXAcceleratorG3_B0": [
+          334
+        ]
+      }
+    },
+    "limiter_float": {
+      "address": "0xfffffff0087688b4",
+      "size": 12,
+      "slots": {
+        "AGXAcceleratorG3_B0": [
+          312
+        ]
+      }
+    }
+  },
+  "normal_config": {
+    "maximum_power_priority": [
+      "gpu-device-max-power",
+      "gpu-max-power",
+      "default 4070"
+    ],
+    "first_performance_integral_gain_bits": "0x40fca970",
+    "first_performance_proportional_gain_bits": "0x416b53d1",
+    "first_performance_gains": "Constants; primary gain properties are not read",
+    "performance_scale": "float(100u * active_states - 100u) / 95.0f; independent of target property override",
+    "scope": "Device-tree normal path. Debug boot-arg max-pstate override excluded"
+  },
+  "host_input_evidence": [
+    {
+      "normalized_field": "state_count",
+      "old_private_offset": 1372,
+      "normalized_offset": 0,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "minimum_duty",
+      "old_private_offset": 1368,
+      "normalized_offset": 4,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "maximum_power",
+      "old_private_offset": 1432,
+      "normalized_offset": 8,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "power_filter",
+      "old_private_offset": 1440,
+      "normalized_offset": 12,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "power_period",
+      "old_private_offset": 1448,
+      "normalized_offset": 16,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "power_integral_gain_bits",
+      "old_private_offset": 1468,
+      "normalized_offset": 20,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "power_integral_min",
+      "old_private_offset": 1472,
+      "normalized_offset": 24,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "power_integral_max",
+      "old_private_offset": 1476,
+      "normalized_offset": 28,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "power_proportional_gain_bits",
+      "old_private_offset": 1480,
+      "normalized_offset": 32,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "power_scale",
+      "old_private_offset": 1484,
+      "normalized_offset": 36,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "power_lower",
+      "old_private_offset": 1488,
+      "normalized_offset": 40,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "power_upper",
+      "old_private_offset": 1496,
+      "normalized_offset": 44,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "performance_target",
+      "old_private_offset": 1520,
+      "normalized_offset": 48,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "performance_period",
+      "old_private_offset": 1524,
+      "normalized_offset": 52,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "performance_filter[0]",
+      "old_private_offset": 1528,
+      "normalized_offset": 56,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "performance_filter[1]",
+      "old_private_offset": 1532,
+      "normalized_offset": 60,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "performance_drop",
+      "old_private_offset": 1536,
+      "normalized_offset": 64,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "performance_integral_gain_bits[0]",
+      "old_private_offset": 1544,
+      "normalized_offset": 68,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "performance_integral_gain_bits[1]",
+      "old_private_offset": 1548,
+      "normalized_offset": 72,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "performance_integral_min",
+      "old_private_offset": 1552,
+      "normalized_offset": 76,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "performance_integral_max",
+      "old_private_offset": 1556,
+      "normalized_offset": 80,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "performance_proportional_gain_bits[0]",
+      "old_private_offset": 1560,
+      "normalized_offset": 84,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "performance_proportional_gain_bits[1]",
+      "old_private_offset": 1564,
+      "normalized_offset": 88,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "performance_scale",
+      "old_private_offset": 1568,
+      "normalized_offset": 92,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "performance_range",
+      "old_private_offset": 1576,
+      "normalized_offset": 96,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "performance_lower",
+      "old_private_offset": 1580,
+      "normalized_offset": 100,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "limiter_filter",
+      "old_private_offset": 1596,
+      "normalized_offset": 104,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "power_target.enabled",
+      "old_private_offset": 1384,
+      "normalized_offset": 108,
+      "old_width": 1
+    },
+    {
+      "normalized_field": "power_target.current",
+      "old_private_offset": 1388,
+      "normalized_offset": 112,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "power_target.initial",
+      "old_private_offset": 1392,
+      "normalized_offset": 116,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "cltm_limit.enabled",
+      "old_private_offset": 1396,
+      "normalized_offset": 120,
+      "old_width": 1
+    },
+    {
+      "normalized_field": "cltm_limit.current",
+      "old_private_offset": 1400,
+      "normalized_offset": 124,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "cltm_limit.initial",
+      "old_private_offset": 1404,
+      "normalized_offset": 128,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "ppm_limit.enabled",
+      "old_private_offset": 1408,
+      "normalized_offset": 132,
+      "old_width": 1
+    },
+    {
+      "normalized_field": "ppm_limit.current",
+      "old_private_offset": 1412,
+      "normalized_offset": 136,
+      "old_width": 4
+    },
+    {
+      "normalized_field": "ppm_limit.initial",
+      "old_private_offset": 1416,
+      "normalized_offset": 140,
+      "old_width": 4
+    }
+  ],
+  "model_input_evidence": {
+    "old_private_base": 1008,
+    "bytes": 352,
+    "coefficient_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16
+    ],
+    "static_bits_offset": 160,
+    "scale_bits_offsets": [
+      288,
+      292,
+      296,
+      300,
+      304
+    ],
+    "meta_array_source_offsets": [
+      32,
+      96
+    ]
+  },
+  "firmware_outputs": {
+    "controller": {
+      "region": 4,
+      "bytes": 4184,
+      "hal_u32": 4,
+      "model_bytes": [
+        64,
+        415
+      ],
+      "timestamp_u64": 4104,
+      "feature_bit16_u32": 4160,
+      "cold_u64": 4164,
+      "power_filter_bytes": [
+        1588,
+        1688
+      ],
+      "performance_filter_bytes": [
+        1836,
+        1940
+      ],
+      "limiter_bytes": [
+        1960,
+        1976
+      ],
+      "active_states_x100_u32": 2308
+    },
+    "meta": {
+      "region": 7,
+      "bytes": 1244,
+      "active_states_u32": 780,
+      "registry_count_u32": 784,
+      "frequency_mhz_16xu32": 788,
+      "voltage_16xu32": 852,
+      "sram_voltage_16xu32": 916,
+      "model_table0_16xu32": 980,
+      "model_table1_16xu32": 1044
+    },
+    "shared": {
+      "region": 10,
+      "bytes": 5416,
+      "word32_u32": 32,
+      "flag_bit0_u32": 40,
+      "power_target_unaligned_u32": 3174,
+      "cltm_limit_unaligned_u32": 3178,
+      "ppm_limit_unaligned_u32": 3182,
+      "optional_unaligned_u32": [
+        3190,
+        3286
+      ]
+    }
+  },
+  "arithmetic": {
+    "frequency": "u32 Hz / 1000000 -> integer MHz",
+    "fraction": "u32(freq_MHz[active_states] * fraction_Q16) >> 16; multiplication wraps before shift",
+    "interpolation": "Stock downward search, 100-step interpolation and minimum duty. Fractions > 65536 preserve output.",
+    "integer_division": "AArch64 UDIV semantics, including divisor zero returning zero",
+    "reporter_bucket": "min(100u * UDIV(power_target, maximum_power), 100u) / 10; integer division before multiplication"
+  },
+  "host_api": "AGXG3PowerConfig and AGXG3PerformanceConfig use driver-owned fields. No old private host offsets in production source.",
+  "validation": "tests/test_power.py executes original setup, model and entire power init method; compares all controller/META/shared bytes, lookup order and reporter bucket against new ARM64 code. Nonzero runtime fixtures are synthetic.",
+  "incomplete": "Runtime A7 frequency/voltage acquisition, reporter owner/update integration, other platform/shared controller initialization and hardware execution"
+}

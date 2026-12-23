@@ -1,0 +1,180 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "class": "AGXG3Accelerator",
+  "super": "IOGraphicsAccelerator2",
+  "abstract": true,
+  "native_super_instance_size": 3344,
+  "instance_size": 4720,
+  "virtual_count": 228,
+  "native_base": "ioaccel-accelerator-abi.json",
+  "overrides": {
+    "202": "IOAccelTask *createTask()",
+    "207": "IOAccelTask *createGlobalTask()",
+    "217": "IOAccelMemory *newMemory()",
+    "219": "IOAccelResource2 *newResource()",
+    "222": "IOAccelMemoryMap *newMemoryMap()",
+    "172": "IOMemoryDescriptor *completionMemory(UInt32 *byteOffset)",
+    "174": "IOAccelEventMachine2 *newEventMachine()",
+    "14": "void free(): release owned work storage/platform maps before actual native family free",
+    "203": "void getDeviceInfo(IOAccelDeviceInfo13 *)",
+    "205": "bool configureDevice(IOService *): normal A7 provider/resource configuration",
+    "210": "IOAccelShared2 *newShared(): source440-byte higher shared submission object",
+    "155": "IOReturn setPowerState(unsigned long, IOService *): concrete normal13 PM request bridge"
+  },
+  "retained_original_defaults": {
+    "206": "Original 17H35 no-op",
+    "214": "Original 17H35 null return",
+    "218": "Original 17H35 null return"
+  },
+  "remaining_pure_slots": [
+    213
+  ],
+  "fields": {
+    "borrowed_context_manager": 3352,
+    "table_cache_mode": 3360,
+    "gpu_page_shift": 3364,
+    "borrowed_completion_memory": 3368,
+    "borrowed_event_policy": 3376,
+    "owned_platform_device": 3384,
+    "device_configuration_flags": 3624,
+    "command_wait_count": 3632,
+    "command_cache_mode": 3636,
+    "owned_ta_command_stream": 3640,
+    "ta_command_stream_ready": 3752,
+    "owned_work_pools": 3760,
+    "work_pools_prepared": 3984,
+    "owned_channel_state_storage": 3992,
+    "owned_channel_ring_storage": 4096,
+    "borrowed_firmware_resources": 3344,
+    "owned_render_command_stream": 4200,
+    "owned_render_work_pools": 4312,
+    "render_work_pools_prepared": 4424,
+    "render_command_stream_ready": 4428,
+    "owned_fence_environment": 4432,
+    "owned_fence_manager": 4472,
+    "fence_mode": 4512,
+    "borrowed_backend": 4520,
+    "requested_power": 4528,
+    "client_access_enabled": 4529,
+    "timestamp_storage": 4536,
+    "parameter_ID_manager": 4640,
+    "parameter_registry": 4704
+  },
+  "native_service_prefix": {
+    "super_IOAcceleratorES_bytes": 136,
+    "IOService_slot_count": 168,
+    "retained_overrides": [
+      7,
+      81,
+      82,
+      86,
+      87,
+      111,
+      132,
+      141
+    ],
+    "resource_cache_secondary_vptr": 2816,
+    "family_event_machine": 888,
+    "native_global_task": 336
+  },
+  "factory_flow": {
+    "shared": "Retained179 -> source210 -> source AGXG3Shared15 -> native IOAccelShared2 init15 -> source202",
+    "global_task": "Parent start calls207 and stores at+336. Source207 borrows the firmware root and VA allocator and reserves device context0; source202 creates an ordinary private root with shared leaves.",
+    "allocation": "Retained180 -> source217 -> native IOAccelSysMemory init",
+    "resource": "Retained182 -> source219 -> G3/native resource init; GPU page bytes supplied from this owner profile",
+    "mapping": "Actual resource.prepare -> native memory19 lookup -> retained181 -> source222 -> derived map init15/wire",
+    "events": "Source172 returns configured borrowed completion descriptor and offset0; retained173 -> source174 -> new G3 event class and actual native initialization. Stamp CPU binding is a separate native18 operation."
+  },
+  "ownership": "Memory factory configuration borrows service-owned firmware resources/context manager and reads the native family-owned event machine. The service must keep runtime inputs alive and serialize users until tasks/resources retire. No new service start/stop, publication or hardware policy is supplied by this component. Source additionally owns the embedded platform configuration/maps; free14 returns these before native parent free.",
+  "source": [
+    "include/IOAccel13Accelerator.h",
+    "include/AGXG3Accelerator.h",
+    "kernel/AGXG3Accelerator.cpp",
+    "tools/export_accelerator_abi.py",
+    "include/IOAccel13DeviceInfo.h",
+    "kernel/AGXG3DeviceInfo.cpp"
+  ],
+  "validation": {
+    "test": "tests/test_accelerator_object.py",
+    "evidence": "local/gpu/tests/accelerator-object-oracle.json",
+    "hardware_execution": false,
+    "cases": [
+      "Actual native3344-byte constructor with secondary cache vptr, source4720-byte class/metaclass, all inherited228 slots, source memory/event/profile APIs and native3 defaults, distinct source-created client/global tasks",
+      "Actual native179/180/181/182/192 and source210 and source202/217/219/222 without patching the source service vtable; shared client resource/record pools/CPU-map request/metadata/prepare and every PTE versus complete original mapper for4K and16K GPU pages",
+      "Complete task/shared/resource/allocation/map/descriptor cleanup; actual native family and IOService final free, metaclass counters and allocated storage"
+    ],
+    "provided": "Already initialized family budget/event/reporter/root-namespace and G3 runtime inputs. Task/BSD/descriptor/CPU map/IOReport/registry/system heap/loader/hardware endpoints. One unimplemented GL-context hook have unreachable traps only in the test subclass. Service start/stop/publication and real GPU are not exercised.",
+    "additional_tests": [
+      "tests/test_event_machine.py",
+      "tests/test_device_info.py",
+      "tests/test_command_buffer.py",
+      "tests/test_firmware_channel_storage.py",
+      "tests/test_power_management.py"
+    ]
+  },
+  "incomplete": [
+    "Common helper keeps pure213; concrete B0 factory is in g3-gl-factory-abi.json. Normal203/205 provider/info APIs implemented; full private debug/profile/metrology configuration remains incomplete",
+    "Concrete service lifecycle, parent start/stop, live event/provider/work-loop/runtime ownership and registration; ordinary native event factory/init/binding/stop/free is in g3-event-machine-abi.json",
+    "Full shared profiling, user-client and queue/scheduler/shader-command integration",
+    "Real client process/IOSurface mappings and DART/coherency/invalidation",
+    "Bootable full accelerator Kext and actual GPU submission/completion/rendering"
+  ],
+  "event_machine": "g3-event-machine-abi.json",
+  "device_information": "g3-device-info-abi.json",
+  "command_buffers": "configureCommandBuffers supplies native-profile wait count and command memory cache mode; count0 remains the original no-ring case. Parent start owns global task+336. Full service startup/configuration production remains incomplete.",
+  "firmware_command_stream": {
+    "ABI": "g3-firmware-command-stream-abi.json",
+    "ownership": "Embedded source112-byte TA stream shared by channels. Init after event/global-task setup; stop hardware users before free. Owner pairs initial prepare with complete and releases before native base free.",
+    "init": "initFirmwareCommandStream(slots,force): init engine1, allocate256-byte slots, native prepare; existing failure returns unwind owned state",
+    "free": "freeFirmwareCommandStream before global task teardown; source free14 invokes it before base free"
+  },
+  "firmware_work_storage": {
+    "ABI": "g3-firmware-work-pool-abi.json",
+    "init": "initFirmwareWorkStorage(requestedTA,requestedBarriers,force); prepare4 pools then initialize shared stream with actual TA pool count",
+    "free": "freeFirmwareWorkStorage completes owned refs, frees shared stream and all4 pools before native base free14"
+  },
+  "firmware_channel_storage": {
+    "ABI": "g3-firmware-channel-storage-abi.json",
+    "init": "initFirmwareChannelStorage(effectiveDepth) initializes state128/region7 and ring96+4*U32(9*depth)/region6, CPU-page-rounded blocks and17H35 bitmap policy",
+    "ownership": "Two embedded104-byte managers. Each element owns one native13 map prepare; return all channel elements after hardware quiescence, then free managers before global task teardown. Source free14 calls their free before native parent free."
+  },
+  "firmware_render_storage": {
+    "ABI": "g3-firmware-work-pool-abi.json",
+    "init": "initRenderFirmwareWorkStorage(normal,standalone,force): prepare2 pools then allocate/prepare engine0 shared448-byte stream with sum of actual pool counts",
+    "fields": {
+      "stream": 4200,
+      "pools": 4312,
+      "prepared_mask": 4424,
+      "stream_ready": 4428
+    },
+    "free": "Complete/free render stream and2 pools before native base free14 and global task teardown; caller stops channels first"
+  },
+  "fences": {
+    "ABI": "g3-fence-abi.json",
+    "ownership": "Copy environment into owned4432 prefix, replace events with actual13 eventMachine; embedded40-byte manager at4472, mode4512. Caller keeps gate/dispatch target alive and serializes registration; freeFences before event/global-task teardown.",
+    "submission": "submitFirmwareChannel enters the supplied actual13 gate; resolves pending fence queues, dispatches eligible work, and propagates native gate error. No replacement dispatch target."
+  },
+  "power_management": "g3-power-management-abi.json",
+  "normal_client_access_wait": "g3-gl-submission-abi.json",
+  "timestamp_queue": "g3-timestamp-queue-abi.json",
+  "fast_render_target": "g3-fast-render-target-abi.json",
+  "parameter_IDs": {
+    "offset": 4640,
+    "bytes": 64,
+    "instance_size": 4720,
+    "source": "g3-parameter-id-abi.json",
+    "ownership": "Service-owned127-slot table; initialize with live event machine, keep until parameter owners retire, free during service final cleanup. Full startup producer remains pending"
+  },
+  "concrete_B0_service": "g3-gl-factory-abi.json; B0 extends4720-byte common source service; native3344 prefix and228 virtual slots retained",
+  "concrete_stamp_owner": "g3-stamp-tables-abi.json; B0 owns normal13 page-rounded A7-region6/7 mappings and supplies borrowed descriptorA to common172 plus CPU_A to native event18",
+  "family_startup": "g3-family-startup-abi.json",
+  "context_initialization": "initContextManagement after native family207: actual globalTask.contextTask, current family event machine and source runtime/kick records. Leaves not running until actual startup permits clients.",
+  "idle_timer": "g3-service-timers-abi.json; nonvirtual stopForIdle uses existing power_management and requested_power, no class size or vtable changes",
+  "parameter_registry": {
+    "offset": 4704,
+    "bytes": 16,
+    "ABI": "g3-statistics-timer-abi.json",
+    "ownership": "Borrowed intrusive queue of successfully initialized parameter managers, removed before manager teardown; no extra references or allocations"
+  }
+}

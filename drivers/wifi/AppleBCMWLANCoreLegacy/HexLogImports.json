@@ -1,0 +1,39 @@
+{
+  "0xfffffff007599740": {
+    "symbol": "_memset",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007c2273c": {
+    "symbol": "_IOMalloc",
+    "evidence": "Original call contract and native exported API"
+  },
+  "0xfffffff007aefec4": {
+    "symbol": "_snprintf",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff0075e30e8": {
+    "symbol": "_panic",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff00774a49c": {
+    "symbol": "_copyout",
+    "evidence": "Original kernel-to-user validation/copy path; three arguments"
+  },
+  "0xfffffff007c22794": {
+    "symbol": "_IOFree",
+    "evidence": "Original call contract and native exported API"
+  },
+  "0xfffffff007599510": {
+    "symbol": "_memmove",
+    "evidence": "Original memcpy/memmove shared implementation; native aliases share one address"
+  },
+  "0xfffffff007f69bd0": {
+    "symbol": "_n51_wifi_log_native_fffffff005f56e54",
+    "address": "0xfffffff005f56e54",
+    "evidence": "Dynamic-level/category wrapper forwards x0..3 plus stack va_list to native category predicate 5f5688c"
+  },
+  "0xfffffff0075a84d0": {
+    "symbol": "___stack_chk_fail",
+    "evidence": "Original call contract and native exported API"
+  }
+}

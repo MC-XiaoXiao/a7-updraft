@@ -1,0 +1,71 @@
+{
+  "build": "17H35",
+  "bundle_identifier": "com.apple.iokit.IOAcceleratorFamily2",
+  "class": "IOAccelTask",
+  "instance_size": 600,
+  "virtual_count": 25,
+  "vtable": "0xfffffff006f5e1f8",
+  "meta_object": "0xfffffff0078c15d0",
+  "symbols": {
+    "__ZN11IOAccelTaskC2EPK11OSMetaClass": "0xfffffff00685deb8",
+    "__ZN11IOAccelTaskD2Ev": "0xfffffff00685ded8",
+    "__ZNK11IOAccelTask12getMetaClassEv": "0xfffffff00685def8",
+    "__ZNK11IOAccelTask7releaseEv": "0xfffffff00685e280",
+    "__ZN11IOAccelTask4freeEv": "0xfffffff00685e13c",
+    "__ZN11IOAccelTask4initEP22IOGraphicsAccelerator2jPP16IORangeAllocator": "0xfffffff00685e00c",
+    "__ZN11IOAccelTask10gMetaClassE": "0xfffffff0078c15d0",
+    "__ZN11IOAccelTask23retainedNativeMethod_16Ev": "0xfffffff00685e638",
+    "__ZN11IOAccelTask23retainedNativeMethod_17Ev": "0xfffffff00685e8e8",
+    "__ZN11IOAccelTask23retainedNativeMethod_18Ev": "0xfffffff00685eb30",
+    "__ZN11IOAccelTask23retainedNativeMethod_19Ev": "0xfffffff00685ea50",
+    "__ZN11IOAccelTask23retainedNativeMethod_22Ev": "0xfffffff00685e59c",
+    "__ZN11IOAccelTask23retainedNativeMethod_23Ev": "0xfffffff00685efd0",
+    "__ZN11IOAccelTask23retainedNativeMethod_24Ev": "0xfffffff00685e768",
+    "__ZTV11IOAccelTask": "0xfffffff006f5e1f8",
+    "__ZN11IOAccelTask18allocateGPUAddressEP16IOAccelMemoryMap": "0xfffffff00685e48c",
+    "__ZN11IOAccelTask20deallocateGPUAddressEP16IOAccelMemoryMapy": "0xfffffff00685e524"
+  },
+  "functions": {
+    "base_constructor": {
+      "address": "0xfffffff00685deb8",
+      "size": 32
+    },
+    "base_destructor": {
+      "address": "0xfffffff00685ded8",
+      "size": 4
+    },
+    "get_meta_class": {
+      "address": "0xfffffff00685def8",
+      "size": 12
+    },
+    "init": {
+      "address": "0xfffffff00685e00c",
+      "size": 304
+    },
+    "free": {
+      "address": "0xfffffff00685e13c",
+      "size": 324
+    },
+    "release": {
+      "address": "0xfffffff00685e280",
+      "size": 400
+    }
+  },
+  "native_layout": {
+    "accelerator": 16,
+    "accelerator_link": 24,
+    "event_wait_list": 32,
+    "flags": 96,
+    "allocator_usage": 232,
+    "allocators": 360,
+    "map_list": 488,
+    "resource_list": 512,
+    "allocator_initial_free_bytes": 104
+  },
+  "ownership": {
+    "init": "Native initialization retains range allocators and inserts the task into its accelerator list",
+    "release": "Native final release waits for event retirement or transfers the task to the accelerator deferred list",
+    "free": "Native cleanup releases resources and allocators, removes the task list entry and calls OSObject::free"
+  },
+  "opaque_methods": "Slots 16 through 19 and 22 through 24 retain opaque declarations. Slots 20/21 expose the proven GPU address allocation/deallocation protocol."
+}

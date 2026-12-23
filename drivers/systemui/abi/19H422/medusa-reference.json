@@ -1,0 +1,235 @@
+{
+  "build": "19H422",
+  "purpose": "Separate original hardware capabilities, the iOS 12 animation path, and the iOS 15 full Medusa controller path",
+  "measurement_boundary": "A7 current-device values were supplied by the main agent's USB readback. J96 results below are an offline evaluation of stock binaries and DeviceTree properties, not A8 device measurements",
+  "sources": {
+    "mobilegestalt_19": {
+      "image": "/usr/lib/libMobileGestalt.dylib",
+      "base": "0x191071000",
+      "cache": "build/firmware/19H422/j96ap-70c1c67d/gpu-root/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64"
+    },
+    "mobilegestalt_16": {
+      "image": "/usr/lib/libMobileGestalt.dylib",
+      "base": "0x181437000",
+      "cache": "local/gpu/ios12/files/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64"
+    },
+    "springboard_16": {
+      "ipsw": "firmware/iPad_64bit_TouchID_12.5.8_16H88_Restore.ipsw",
+      "os_member": "038-86917-060.dmg",
+      "image": "/System/Library/CoreServices/SpringBoard.app/SpringBoard",
+      "base": "0x100000000",
+      "uuid": "f52e869a-bf8f-3886-a502-a09469735fb2"
+    },
+    "j85m_device_tree_16": {
+      "path": "local/ios15-preparation/ipad-donors/decoded/DeviceTree.j85map.16H88.raw"
+    },
+    "j96_device_tree_19": {
+      "ipsw": "firmware/iPad_64bit_TouchID_15.8.8_19H422_Restore.ipsw",
+      "member": "Firmware/all_flash/DeviceTree.j96ap.im4p"
+    }
+  },
+  "mobilegestalt_19": {
+    "property_lookup": "IODeviceTree:/product; return whether the matching IORegistry property exists, including a zero-length CFData property",
+    "keys": [
+      {
+        "question": "ZYqko/XM5zD3XBfN5RmaXA",
+        "dispatch_pointer": "0x1eab11f68",
+        "callback": "0x19107cd4c",
+        "property": "ui-pinned-app",
+        "property_hash": "h9v96tCehBWUil/aJ7UrcA"
+      },
+      {
+        "question": "mG0AnH/Vy1veoqoLRAIgTA",
+        "dispatch_pointer": "0x1eab17e68",
+        "callback": "0x191080d18",
+        "property": "ui-floating-live-app",
+        "property_hash": "l1MfXa14uBR9cvO8D9wc9w"
+      }
+    ],
+    "hash_verification": "Base64(MD5(UTF8('MGCopyAnswer' + property))) with trailing '=' removed; native hash comparison is at 0x191075e4c",
+    "lookup_chain": "Callbacks -> 0x1910759a4 -> 0x191073450 -> enumerate IORegistryEntryPropertyKeys at 0x191077754; compare the obfuscated key, then read the original matching property",
+    "model_whitelist": "Neither callback tests model, board, CPU generation, or a device-type whitelist",
+    "persistent_cache": {
+      "path": "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist",
+      "load": "MGGetBoolAnswer 0x1910729ac -> 0x191072440 -> cache lookup 0x191073148. Its dispatch_once invokes 0x191076068 -> 0x191073c2c, which loads the plist, validates CacheVersion against ProductBuildVersion, CacheUUID against the compiled UUID, and CacheData length 0x1320, then copies CacheData to 0x1f2db6818. No DeviceTree generation is checked",
+      "layout": "Question entry +0x98 flags, +0x9a signed cache index, +0x9c answer type. CacheData stores an 8-byte value at index*8 and a validity byte at 0x1100+index. A valid cached boolean returns before the hardware callback",
+      "pinned": {
+        "entry": "0x1eab11f60",
+        "flags": "0x19",
+        "type": 11,
+        "index": 354,
+        "value_offset": 2832,
+        "valid_offset": 4706,
+        "before": "value 0000000000000000, valid 1",
+        "after_native_rebuild": "value 0100000000000000, valid 1"
+      },
+      "floating_live": {
+        "entry": "0x1eab17e60",
+        "flags": "0x19",
+        "type": 11,
+        "index": 351,
+        "value_offset": 2808,
+        "valid_offset": 4703,
+        "before_and_after_native_rebuild": "value 0000000000000000, valid 1"
+      },
+      "native_rebuild": {
+        "symbol": "_MGRebuildCache",
+        "macho_symbol": "__MGRebuildCache",
+        "address": "0x19107b35c",
+        "abi": "No arguments; boolean result in w0",
+        "chain": "0x19107b35c -> 0x19107b46c: unlink the canonical plist, then _MGClearInProcessCache 0x19107b268 -> _MGWriteCache 0x19107aa18 -> _MGCacheValid 0x191074b40. The outer function checks validity, waits for IOKit and retries writing if still invalid, and returns _MGCacheValid",
+        "write_loop": "0x19107ab80..0x19107ac90 iterates the native question table (0x1eab10160, 0x6da entries, stride 0xa0), invokes questions whose entry flag bit 4 is set through MGCopyAnswer, and stores non-scalar answers in CacheExtra. CacheData is the native 0x1320-byte value/validity array",
+        "clear_in_process_scope": "_MGClearInProcessCache alone clears only this process's value/validity array; it does not invalidate the persistent plist",
+        "measured_result": "Main agent called the original no-argument export after backing up the plist. Return 1; a new process read pinned 1 / floating-live 0. CacheData changed only byte 2832; CacheUUID and CacheVersion stayed unchanged. No cache bits were edited"
+      },
+      "cache_extra_changes": [
+        {
+          "question": "ybGkijAwLTwevankfVzsDQ",
+          "name": "MainScreenCanvasSizes",
+          "name_verification": "Exact Base64(MD5('MGCopyAnswer' + name)) match",
+          "entry": "0x1eab29200",
+          "index": 341,
+          "type": 10,
+          "callback": "0x191087674 -> 0x191076b40",
+          "source": "IOMobileFramebufferGetMainDisplay, then IOMobileFramebufferGetCanvasSizes; returns CFData of count*16 bytes or nil on failure",
+          "change": "Old CacheExtra contained 16 bytes representing doubles 1536 and 2048; absent after native rebuild",
+          "missing_answer_behavior": "CacheData validity byte 0x1255 remained 0 before and after. CacheExtra loading at 0x191078e98 sets a valid object only for an existing dictionary item. With the item absent, 0x191073148 returns nil and MGCopyAnswer continues to the original callback, so a later native query can retry framebuffer retrieval; success is not implied"
+        },
+        {
+          "question": "wYMBabAO8VguyDDVgCsPdg",
+          "entry": "0x1eab39920",
+          "index": 531,
+          "type": 9,
+          "callback": "0x19108dd2c",
+          "source": "Reads ModuleInfo from :/arm-io/wlan / AppleBCMWLANCore via 0x19109f1bc, splits on spaces and extracts the substring of the chip= token",
+          "change": "Native rebuild added string s=B5; no unobfuscated question name was established"
+        },
+        {
+          "question": "c7fCSBIbX1mFaRoKT5zTIw",
+          "name": "WifiVendor",
+          "name_verification": "Exact Base64(MD5('MGCopyAnswer' + name)) match",
+          "entry": "0x1eab1a0c0",
+          "index": 536,
+          "type": 9,
+          "callback": "0x191081f08",
+          "source": "Reads the AppleBCMWLANCore vendor-id path; native error strings distinguish missing vendor-id from a missing AppleBCMWLANCore node",
+          "change": "Native rebuild added string USI"
+        }
+      ],
+      "runtime_evidence": "local/ipad4-7-ios15/app-switcher-20261210/boot-dt/{mg-cache-before.plist,mg-cache-after.plist,mg-cache-diff.json,mg-native-rebuild.txt,dt-native-capabilities-after-rebuild.txt}"
+    }
+  },
+  "mobilegestalt_16": {
+    "hw_memsize_helper": "0x1814394d0 calls sysctlbyname('hw.memsize')",
+    "pinned_question": {
+      "question": "ZYqko/XM5zD3XBfN5RmaXA",
+      "dispatch_pointer": "0x1b0f374a8",
+      "callback": "0x18144f2c4",
+      "predicate": "AND of helper 0x18144f9c0 and hw.memsize > 0x40000000",
+      "one_gib_result": false
+    },
+    "floating_live_question": {
+      "question": "mG0AnH/Vy1veoqoLRAIgTA",
+      "dispatch_pointer": "0x1b0f2d548",
+      "callback": "0x18144a470",
+      "predicate": "Requires hw.memsize >= 0x80000001, device category == 3, and no match in the callback's MGIsDeviceOneOfType exclusion list",
+      "one_gib_result": false
+    },
+    "inference": "The measured current A7 hw.memsize fails both original iOS 12 memory thresholds; a zero answer is consistent with original hardware policy"
+  },
+  "comparison": [
+    {
+      "device": "J85m / iPad mini 3 / A7",
+      "source_kind": "Stock 16H88 DeviceTree",
+      "ui_pinned_app_present": false,
+      "ui_floating_live_app_present": false,
+      "ui_overlay_app_present": false,
+      "ui_pip_present": true
+    },
+    {
+      "device": "J85m / iPad4,7 on 19H422",
+      "source_kind": "Current-device USB readback from the main agent, before simulation",
+      "hw_memsize": 1017118720,
+      "hw_machine": "iPad4,7",
+      "hw_model": "J85mAP",
+      "ui_pinned_app_present": false,
+      "ui_floating_live_app_present": false,
+      "ui_overlay_app_present": false,
+      "mg_pinned": false,
+      "mg_floating_live": false,
+      "medusa_capabilities": 0,
+      "root": "SBFullScreenFluidSwitcherRootSwitcherModifier"
+    },
+    {
+      "device": "J96 / iPad mini 4 / A8",
+      "source_kind": "Stock 19H422 DeviceTree plus offline evaluation of the stock MG and SB predicates",
+      "ui_pinned_app_present": true,
+      "ui_floating_live_app_present": false,
+      "ui_overlay_app_present": true,
+      "ui_pip_present": true,
+      "predicted_mg_pinned": true,
+      "predicted_mg_floating_live": false,
+      "predicted_medusa_capabilities": 1,
+      "predicted_root": "SBMainSwitcherRootSwitcherModifier",
+      "a8_device_measurement": false
+    }
+  ],
+  "springboard_19": {
+    "platform_init": "0x1b09e1a94: without simulation, floating-live YES gives capabilities 2; otherwise pinned YES gives 1; otherwise 0",
+    "platform_singleton": {
+      "selector": "+[SBPlatformController sharedInstance]",
+      "types": "@16@0:8",
+      "imp": "0x1b07c4b80"
+    },
+    "capabilities_getter": {
+      "selector": "-[SBPlatformController medusaCapabilities]",
+      "types": "q16@0:8",
+      "imp": "0x1b07c4bc0",
+      "offset": "0x28"
+    },
+    "root_selection": "0x1b0bfe14c..0x1b0bfe174 chooses Main root when capabilities != 0, otherwise FullScreen root; grid style selection independently defaults from iPad idiom",
+    "main_grid_enter": "-[SBMainSwitcherRootSwitcherModifier transitionModifierForMainTransitionEvent:] 0x1b09bad3c, grid application-to-switcher path 0x1b09bb7f8..0x1b09bb888 creates SBMixedGridToFullScreenSwitcherModifier with direction 1",
+    "main_grid_gesture": "-[SBMainSwitcherRootSwitcherModifier handleGestureEvent:] 0x1b09ba860: style 2, gesture type 1, phase 1, non-peek, and no existing same-key child create SBMixedGridSwitcherModifier plus SBMixedGridHomeGestureRootSwitcherModifier at 0x1b09baa68..0x1b09baae8",
+    "mixed_gesture_release": "-[SBMixedGridHomeGestureRootSwitcherModifier transitionChildModifierForMainTransitionEvent:activeGestureModifier:] 0x1b09c31c4 creates SBHomeGestureToMixedGridSwitcherSwitcherModifier for toEnvironmentMode 2 without the FullScreen path's deck-style restriction"
+  },
+  "springboard_16": {
+    "architecture": "Personality-based grid layout; no iOS 15 RootSwitcherModifier factory hierarchy",
+    "controller_selection": "-[SBMainSwitcherViewController _loadContentViewControllerIfNecessary] 0x100452c64 selects the content controller from switcherStyle and idiom, with no medusaCapabilities or _supportsFloatingApplication call",
+    "default_grid_personality": {
+      "selector": "+[SBGridSwitcherViewController defaultSwitcherPersonalityClass]",
+      "types": "#16@0:8",
+      "imp": "0x100085c28",
+      "selection": "Only Reduce Motion chooses SBGridSwitcherPersonality versus SBReduceMotionGridSwitcherPersonality"
+    },
+    "grid_animation_permission": {
+      "selector": "-[SBGridSwitcherPersonality shouldAnimateTransitionForContext:]",
+      "types": "B24@0:8@16",
+      "imp": "0x10016b6a0",
+      "instructions": "52800020 d65f03c0",
+      "result": "Unconditional YES"
+    },
+    "inference": "Original iOS 12 supports grid transition animation independently of pinned/live capabilities; its implementation is not an address-compatible transplant into iOS 15"
+  },
+  "native_simulation_setting": {
+    "owner": "[[SBDefaults localDefaults] workspaceDefaults] / SBWorkspaceDefaults",
+    "property": "medusaDeviceSimulation",
+    "property_attributes": "Tq,R,D,N",
+    "domain": "com.apple.springboard",
+    "key": "SBMedusaDeviceSimulation",
+    "registration": "-[SBWorkspaceDefaults _bindAndRegisterDefaults] 0x1a34aff4c; property-to-key binding at 0x1a34b006c..0x1a34b008c with options 1",
+    "domain_init": "-[SBAbstractSpringBoardDefaultDomain init] 0x1a347dfb8 -> _initWithDomain:@\"com.apple.springboard\"",
+    "storage": "BSAbstractDefaultDomain _initWithDomain: 0x1855904b8 uses NSUserDefaults.standardUserDefaults when the domain matches the main bundle identifier, otherwise initWithSuiteName:; SpringBoard reads the mobile user's standard preference domain",
+    "values": {
+      "0_or_absent": "Use the actual pinned/live MG answers",
+      "1": "Capabilities 0",
+      "2": "Capabilities 1",
+      "3": "Capabilities 1",
+      "4": "Capabilities 2",
+      "other_nonzero": "Capabilities 0"
+    },
+    "activation": "Read during SBPlatformController.init, so restart SpringBoard after changing the key",
+    "reversal": "Restore the original preference value, or remove the key if originally absent, then restart SpringBoard",
+    "scope": "An intentional native full-Medusa simulation, including behavior beyond switcher animation; not a correction to the A7 hardware capability report"
+  },
+  "repair_boundary": "Stock J85m DeviceTree, original iOS 12 memory gates, and pre-change A7 readback agree on capabilities 0. The user authorized the full native A8 controller path after confirming both animation and split-screen in simulation. The final production change adds only an empty /product/ui-pinned-app for J85m on iOS 15; the animation-only shim was removed and the simulation preference restored absent. After boot, the new property was present but an old valid MG cache still returned pinned 0; original _MGRebuildCache refreshed it to pinned 1 / floating-live 0. The user confirmed animation and split-screen normal on that DeviceTree boot"
+}

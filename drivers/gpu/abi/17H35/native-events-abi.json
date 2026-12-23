@@ -1,0 +1,51 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "class": "AGXEventMachine",
+  "vtable_address_point": "0xfffffff006f63c20",
+  "methods": {
+    "count": {
+      "virtual_slot": 17,
+      "address": "0xfffffff00684b118",
+      "size": 8
+    },
+    "initialize": {
+      "virtual_slot": 20,
+      "address": "0xfffffff00685be84",
+      "size": 28
+    },
+    "reset": {
+      "virtual_slot": 21,
+      "address": "0xfffffff00685c6bc",
+      "size": 28
+    },
+    "predicate": {
+      "virtual_slot": 28,
+      "address": "0xfffffff00685c234",
+      "size": 116
+    },
+    "retire": {
+      "virtual_slot": 30,
+      "address": "0xfffffff00685c8a0",
+      "size": 84
+    },
+    "include": {
+      "virtual_slot": 38,
+      "address": "0xfffffff00685d158",
+      "size": 160
+    }
+  },
+  "wait_list": {
+    "bytes": 64,
+    "entries": 8,
+    "entry_encoding": "low u32 channel; high u32 submitted event stamp",
+    "empty": "0x00000000ffffffff per entry"
+  },
+  "production": "Native 17H35 virtual dispatch through AGXG3NativeEvents.S; event machine is borrowed and remains owned by IOAccel accelerator",
+  "provided_inputs": "Original and new test fixtures supply initialized event-machine fields, GPU completion memory and owner state; actual native methods execute, including cached-stamp refresh and list reset. No private event-machine field offsets in production.",
+  "source": [
+    "include/AGXG3NativeEvents.h",
+    "kernel/AGXG3NativeEvents.S"
+  ],
+  "hardware_execution": false
+}

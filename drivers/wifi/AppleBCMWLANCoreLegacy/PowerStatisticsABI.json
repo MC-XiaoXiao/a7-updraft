@@ -1,0 +1,326 @@
+{
+  "author": "Apple Inc. (original getPowerStats and power-statistics TLV helper)",
+  "functions": [
+    {
+      "entry": "0xfffffff008013740",
+      "words": 506
+    },
+    {
+      "entry": "0xfffffff008053b60",
+      "words": 126
+    }
+  ],
+  "original_words": 632,
+  "function_extent": {
+    "entry": "0xfffffff008013740",
+    "end_exclusive": "0xfffffff008013f28",
+    "reachable_instructions": 506,
+    "original_words": 506,
+    "switch": {
+      "instruction": "0xfffffff008013a80",
+      "table": "0xfffffff008013f28",
+      "count": 10,
+      "targets": [
+        "0xfffffff008013a84",
+        "0xfffffff008013b08",
+        "0xfffffff008013b60",
+        "0xfffffff008013bac",
+        "0xfffffff008013c10",
+        "0xfffffff008013c4c",
+        "0xfffffff008013c88",
+        "0xfffffff008013d08",
+        "0xfffffff008013d64",
+        "0xfffffff008013ddc"
+      ]
+    },
+    "tails": [],
+    "returns": [
+      "0xfffffff008013ea8"
+    ]
+  },
+  "switch": {
+    "instruction": "0xfffffff008013a80",
+    "table": "0xfffffff008013f28",
+    "count": 10,
+    "targets": [
+      "0xfffffff008013a84",
+      "0xfffffff008013b08",
+      "0xfffffff008013b60",
+      "0xfffffff008013bac",
+      "0xfffffff008013c10",
+      "0xfffffff008013c4c",
+      "0xfffffff008013c88",
+      "0xfffffff008013d08",
+      "0xfffffff008013d64",
+      "0xfffffff008013ddc"
+    ],
+    "function": "0xfffffff008013740",
+    "width": 4,
+    "shift": 0,
+    "has_elbase": true,
+    "elbase": "0xfffffff008013f28",
+    "indirect": false,
+    "sparse": false,
+    "custom": false,
+    "subtract": false,
+    "bytes": "5cfbffffe0fbffff38fcffff84fcffffe8fcffff24fdffff60fdffffe0fdffff3cfeffffb4feffff",
+    "evidence": "Actual UInt32 TLV selector,CMP9/B.HI before signed32 relative offset; all10 targets inside the506-word body. Scope ends after existing noreturn stack-check path,before switch data"
+  },
+  "virtual_loads": {
+    "0xfffffff008053bb4": {
+      "function": "0xfffffff008053b60",
+      "owner": "OSSet",
+      "slot": 29
+    },
+    "0xfffffff008053bc4": {
+      "function": "0xfffffff008053b60",
+      "owner": "IOSimpleReporter",
+      "slot": 5
+    },
+    "0xfffffff0080137a8": {
+      "function": "0xfffffff008013740",
+      "owner": "AppleBCMWLANBusInterface",
+      "slot": 182
+    },
+    "0xfffffff0080137e0": {
+      "function": "0xfffffff008013740",
+      "owner": "AppleBCMWLANBusInterface",
+      "slot": 182
+    },
+    "0xfffffff008013908": {
+      "function": "0xfffffff008013740",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff008013eb0": {
+      "function": "0xfffffff008013740",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff008013eec": {
+      "function": "0xfffffff008013740",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    }
+  },
+  "calendar_call": "0xfffffff0080139e8",
+  "calendar_dependency": "_clock_get_calendar_nanotime",
+  "contracts": [
+    "Restore the complete506-word Core query and126-word TLV helper. Original getPowerStats,pwrstats,mpc_dur and pm_dur strings identify the routine. All direct CFG edges and10 original relative-switch successors remain inside the bounded body; no extent inferred from an adjacent symbol",
+    "Preserve the original396-byte output zeroing,Source power records,transport-derived allocation sizes,command ordering,fallback feature flag,buffer/string/copy arithmetic,TLV traversal,switch cases,counters,timestamp writes,error logs and cleanup. No malformed-record guard or replacement success value added",
+    "The known interior output view comes from Core7116; its caller pointer uses the existing32-byte Core migration and record-relative offsets remain unchanged. Stack and external Source buffers keep the same original record layout; no native power-statistics struct inferred from that object-origin annotation",
+    "Existing page,field,virtual and object-arithmetic facts remain unchanged. New facts are added only from actual Source callers and the full original function. Source-owned transport/TLV objects and already reviewed IOKit virtual mappings are reused",
+    "Call80139e8 consumes the calendar outputs and overwrites x0 before reading it. NativeKernelTimeThreadABI.json records the proved native calendar conversion and the separate heartbeat return bridge"
+  ],
+  "scope": "Two complete Source functions,632 words,396-byte Source power-record production and10 switch targets only; calendar and native request ABI remain separate; no firmware query,clock call,emulation or driver/hardware execution",
+  "hardware_verified": false,
+  "reporter_table": {
+    "entry": "0xfffffff0074874c8",
+    "count": 8,
+    "stride": 16,
+    "bytes": 128,
+    "pointer_offset": 8,
+    "original_loop": "0xfffffff008053bcc..0xfffffff008053bf0",
+    "rule": "Index0,UInt64 ID/string pair,increment16,continue until128; source channel labels and IDs retained"
+  },
+  "native_monitor": {
+    "bridge": "_n51_wifi_power_statistics12",
+    "source": "Apple80211PowerStatisticsABI.cpp",
+    "source_call": "0xfffffff008013e54",
+    "source_record_bytes": 396,
+    "native_record_bytes": 448,
+    "original_wrapper": "0xfffffff007fb9d70",
+    "native_candidate": "0xfffffff0064727b0",
+    "native_consumer": "0xfffffff0064ba880",
+    "native_binding": {
+      "symbol": "_n51_wifi_native_report_power_statistics13",
+      "address": "0xfffffff0064727b0"
+    },
+    "controller_monitor_pointer_offsets": [
+      352,
+      360
+    ],
+    "native_producer": {
+      "entry": "0xfffffff00646049c",
+      "output_bytes": 896,
+      "first_record_zero_reference": "0xfffffff00646059c",
+      "first_record_comparison_size": "0xfffffff0064605ac",
+      "first_record_report_call": "0xfffffff0064605c4"
+    },
+    "shared_verified_channel_count": 66,
+    "shared_channel_width": 4,
+    "shared_report_groups": [
+      "Beacon",
+      "Connections",
+      "FRTS",
+      "HSIC Bus",
+      "MIMO",
+      "PCIe Bus",
+      "PM Awake",
+      "Phy Activity",
+      "Phy Scan"
+    ],
+    "shared_signed_groups": [
+      "PM Awake",
+      "Beacon",
+      "MIMO"
+    ],
+    "native_tail_channels": {
+      "TsyncAvb": {
+        "offset": 400,
+        "width": 4
+      },
+      "LPRXSrcD": {
+        "offset": 408,
+        "width": 8
+      },
+      "LPRXSrcC": {
+        "offset": 416,
+        "width": 4
+      },
+      "LPRXActD": {
+        "offset": 424,
+        "width": 8
+      },
+      "LPRXActC": {
+        "offset": 432,
+        "width": 4
+      },
+      "LPRXEntC": {
+        "offset": 436,
+        "width": 4
+      },
+      "LPRXExtC": {
+        "offset": 440,
+        "width": 4
+      }
+    },
+    "lprx_consumer": "0xfffffff0064bba14",
+    "translation": "Copy all396 bytes at the same offsets with no conversion. The remaining52 bytes start at zero as in the native producer. The native wrapper uses its own Controller monitor slot and returns the monitor-present result.",
+    "report_groups": "The overlapping channel values and signedness are unchanged. Sparse SDIO records select different report groups in the original monitors. The port binds the N51 HSIC transport and uses native group selection.",
+    "native_consumer_body": {
+      "bytes": 4500
+    },
+    "lprx_consumer_body": {
+      "bytes": 504
+    },
+    "rejected_direct_reuse": {
+      "read_instructions": [
+        "0xfffffff0064bb4cc",
+        "0xfffffff0064bb554"
+      ],
+      "read_offset": 400,
+      "read_width": 4,
+      "minimum_extent_for_these_reads": 404,
+      "reason": "The native consumers load Tsync at400 and LPRX fields through440. The original output stops at396."
+    },
+    "source_call_bytes": "e00313aae10317aae20314aac797fe97",
+    "native_read_bytes": {
+      "0xfffffff0064bb4cc": "689241b9",
+      "0xfffffff0064bb554": "629241b9",
+      "0xfffffff0064bbb34": "62ce40f9",
+      "0xfffffff0064bbb54": "62a241b9",
+      "0xfffffff0064bbb70": "62d640f9",
+      "0xfffffff0064bbb90": "62b241b9",
+      "0xfffffff0064bbbac": "62b641b9",
+      "0xfffffff0064bbbd8": "62ba41b9"
+    },
+    "native_wrapper_bytes": "fd7bbfa9fd03009100b440f9800000b4e10302aa2f20019420008052fd7bc1a8c0035fd6",
+    "verification": {
+      "compiled_bridge_calls": 214,
+      "payloads": "Zero record, each Legacy UInt32 set independently, full and mixed report groups, and each case with and without a monitor",
+      "checks": "The Legacy record ends at a page boundary. The linked bridge copies exactly396 bytes, zeroes the52-byte extension, and invokes the selected native wrapper with the original controller and descriptor. Its result and reported channels match the directly invoked native wrapper for all214 inputs. The original 16H88 execution agrees on all66 overlapping channel values, widths and signedness.",
+      "sparse_sdio_group_differences": 3
+    }
+  },
+  "darwin_21": {
+    "build": "19H422",
+    "record_bytes": 472,
+    "wrapper": "0xfffffff0061e95bc",
+    "consumer": "0xfffffff0062b8814",
+    "native_get_power_stats": "0xfffffff006aa3db4",
+    "native_zero_record_size_comparisons": [
+      "0xfffffff0061d0670",
+      "0xfffffff006240fd4"
+    ],
+    "shared_channel_count": 59,
+    "legacy_to_native_ranges": [
+      {
+        "legacy": 4,
+        "native": 4,
+        "bytes": 48
+      },
+      {
+        "legacy": 52,
+        "native": 56,
+        "bytes": 4
+      },
+      {
+        "legacy": 56,
+        "native": 76,
+        "bytes": 48
+      },
+      {
+        "legacy": 132,
+        "native": 224,
+        "bytes": 108
+      },
+      {
+        "legacy": 328,
+        "native": 332,
+        "bytes": 28
+      }
+    ],
+    "group_selection": "On first creation the native monitor tests Tx or Rx duration for Phy Activity, any of the six original counts for Phy Scan, either signed awake counter for PM Awake, and either link counter for Connections. The four AWDL durations gate both the AWDL connection report and FRTS. Beacon and MIMO share the first three signed beacon fields. PCIe checks the existing transport selection, or selects PCIe from the active duration or D3 suspend duration on first observation. Existing reporter objects continue to receive updates.",
+    "scan_tlv": "The Legacy case at 0xfffffff008013b08 and Darwin 21 at 0xfffffff006ad4134 share the same twelve source lanes, including the final pair read at the firmware TLV offset 92. The native 5 GHz channels at offsets 124 through 168 have no Legacy field mapping.",
+    "unmapped_legacy": {
+      "removed_report_channels": 29,
+      "ranges": [
+        {
+          "offset": 104,
+          "bytes": 28,
+          "group": "HSIC"
+        },
+        {
+          "offset": 240,
+          "bytes": 88,
+          "group": "SDIO"
+        }
+      ],
+      "opaque_ranges": [
+        {
+          "offset": 0,
+          "bytes": 4
+        },
+        {
+          "offset": 356,
+          "bytes": 40
+        }
+      ]
+    },
+    "unmapped_native": {
+      "phy_scan_5ghz": {
+        "offset": 124,
+        "bytes": 48
+      },
+      "tsync_available": {
+        "offset": 404,
+        "bytes": 4
+      },
+      "lprx": {
+        "offset": 408,
+        "bytes": 36
+      },
+      "rxet": {
+        "offset": 444,
+        "bytes": 4
+      }
+    },
+    "verification": {
+      "compiled_bridge_native_monitor_cases": 204,
+      "donor_monitor_differential_cases": 101,
+      "checked": "The translated record, return value, signed and unsigned reported values, original group selectors, and existing reporter updates were checked with the compiled bridge and native controller/monitor instructions. The native scan reporter emits zero for unavailable 5 GHz data. A fresh monitor skips Tsync, LPRX and RxET with no source counters.",
+      "hardware_verified": false
+    }
+  }
+}

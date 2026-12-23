@@ -1,0 +1,676 @@
+{
+  "build": "19H422",
+  "ios": "15.8.8",
+  "architecture": "arm64",
+  "source": {
+    "owner": "Apple Inc.",
+    "binary_cache": "build/firmware/19H422/j96ap-70c1c67d/gpu-root/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64",
+    "binary_kind": "Unmodified Apple 19H422 dyld shared cache from the j96ap target root"
+  },
+  "cache_uuid": "867914564d9737bdbbea4b43f8e4724f",
+  "images": {
+    "MPSCore": {
+      "path": "/System/Library/Frameworks/MetalPerformanceShaders.framework/Frameworks/MPSCore.framework/MPSCore",
+      "base": "0x198ed2000",
+      "uuid": "01003de455963f749d377d93170ed920",
+      "text": {
+        "address": "0x198ed3200",
+        "size": 333588
+      }
+    },
+    "Metal": {
+      "path": "/System/Library/Frameworks/Metal.framework/Metal",
+      "base": "0x19978f000",
+      "uuid": "e33eae7959de37e8ba2003a5bf3cc7ac",
+      "text": {
+        "address": "0x199790c20",
+        "size": 830572
+      }
+    }
+  },
+  "factory": {
+    "image": "MPSCore",
+    "symbol": "__ZN9MPSDevice12GetMPSDeviceEPU19objcproto9MTLDevice11objc_object",
+    "dlsym_name": "_ZN9MPSDevice12GetMPSDeviceEPU19objcproto9MTLDevice11objc_object",
+    "address": "0x198ed4364",
+    "cache_head": "0x1f3018c38",
+    "supports_family_selector": {
+      "address": "0x19b52c69c",
+      "string": "supportsFamily:"
+    },
+    "objc_msgSend": "0x197c0dce0",
+    "family_queries": [
+      1008,
+      1007,
+      1006,
+      1005,
+      1004,
+      1003,
+      1002
+    ],
+    "selector_load": [
+      {
+        "address": "0x198ed43a4",
+        "bytes": "c8320190",
+        "mnemonic": "adrp",
+        "operands": "x8, #0x19b52c000"
+      },
+      {
+        "address": "0x198ed43a8",
+        "bytes": "14711a91",
+        "mnemonic": "add",
+        "operands": "x20, x8, #0x69c"
+      },
+      {
+        "address": "0x198ed43ac",
+        "bytes": "e00313aa",
+        "mnemonic": "mov",
+        "operands": "x0, x19"
+      },
+      {
+        "address": "0x198ed43b0",
+        "bytes": "e10314aa",
+        "mnemonic": "mov",
+        "operands": "x1, x20"
+      },
+      {
+        "address": "0x198ed43b4",
+        "bytes": "027e8052",
+        "mnemonic": "mov",
+        "operands": "w2, #0x3f0"
+      },
+      {
+        "address": "0x198ed43b8",
+        "bytes": "4ae6b497",
+        "mnemonic": "bl",
+        "operands": "#0x197c0dce0"
+      }
+    ],
+    "cache_lookup": [
+      {
+        "address": "0x198ed4380",
+        "bytes": "360a2d90",
+        "mnemonic": "adrp",
+        "operands": "x22, #0x1f3018000"
+      },
+      {
+        "address": "0x198ed4384",
+        "bytes": "d6e23091",
+        "mnemonic": "add",
+        "operands": "x22, x22, #0xc38"
+      },
+      {
+        "address": "0x198ed4388",
+        "bytes": "d4fedfc8",
+        "mnemonic": "ldar",
+        "operands": "x20, [x22]"
+      },
+      {
+        "address": "0x198ed438c",
+        "bytes": "d40000b4",
+        "mnemonic": "cbz",
+        "operands": "x20, #0x198ed43a4"
+      },
+      {
+        "address": "0x198ed4390",
+        "bytes": "880a40f9",
+        "mnemonic": "ldr",
+        "operands": "x8, [x20, #0x10]"
+      },
+      {
+        "address": "0x198ed4394",
+        "bytes": "1f0113eb",
+        "mnemonic": "cmp",
+        "operands": "x8, x19"
+      },
+      {
+        "address": "0x198ed4398",
+        "bytes": "c02a0054",
+        "mnemonic": "b.eq",
+        "operands": "#0x198ed48f0"
+      },
+      {
+        "address": "0x198ed439c",
+        "bytes": "940640f9",
+        "mnemonic": "ldr",
+        "operands": "x20, [x20, #8]"
+      },
+      {
+        "address": "0x198ed43a0",
+        "bytes": "94ffffb5",
+        "mnemonic": "cbnz",
+        "operands": "x20, #0x198ed4390"
+      }
+    ],
+    "apple2_gate": {
+      "selector": "supportsFamily:",
+      "family": 1002,
+      "family_name": "MTLGPUFamilyApple2",
+      "call": "0x198ed4878",
+      "return": "0x198ed487c",
+      "return_offset": 1304,
+      "instructions": [
+        {
+          "address": "0x198ed486c",
+          "bytes": "e00313aa",
+          "mnemonic": "mov",
+          "operands": "x0, x19"
+        },
+        {
+          "address": "0x198ed4870",
+          "bytes": "e10314aa",
+          "mnemonic": "mov",
+          "operands": "x1, x20"
+        },
+        {
+          "address": "0x198ed4874",
+          "bytes": "427d8052",
+          "mnemonic": "mov",
+          "operands": "w2, #0x3ea"
+        },
+        {
+          "address": "0x198ed4878",
+          "bytes": "1ae5b497",
+          "mnemonic": "bl",
+          "operands": "#0x197c0dce0"
+        },
+        {
+          "address": "0x198ed487c",
+          "bytes": "80030034",
+          "mnemonic": "cbz",
+          "operands": "w0, #0x198ed48ec"
+        }
+      ],
+      "rejection": "0x198ed48ec",
+      "rejection_instructions": [
+        {
+          "address": "0x198ed48ec",
+          "bytes": "140080d2",
+          "mnemonic": "mov",
+          "operands": "x20, #0"
+        },
+        {
+          "address": "0x198ed48f0",
+          "bytes": "e00314aa",
+          "mnemonic": "mov",
+          "operands": "x0, x20"
+        },
+        {
+          "address": "0x198ed48f4",
+          "bytes": "fd7b43a9",
+          "mnemonic": "ldp",
+          "operands": "x29, x30, [sp, #0x30]"
+        },
+        {
+          "address": "0x198ed48f8",
+          "bytes": "f44f42a9",
+          "mnemonic": "ldp",
+          "operands": "x20, x19, [sp, #0x20]"
+        },
+        {
+          "address": "0x198ed48fc",
+          "bytes": "f65741a9",
+          "mnemonic": "ldp",
+          "operands": "x22, x21, [sp, #0x10]"
+        },
+        {
+          "address": "0x198ed4900",
+          "bytes": "ff030191",
+          "mnemonic": "add",
+          "operands": "sp, sp, #0x40"
+        },
+        {
+          "address": "0x198ed4904",
+          "bytes": "c0035fd6",
+          "mnemonic": "ret",
+          "operands": ""
+        }
+      ]
+    },
+    "admission_scope": "Override Apple2 only at this factory return address; other callers and family values retain the original native supportsFamily: implementation"
+  },
+  "native_family": {
+    "method": {
+      "selector": "supportsFamily:",
+      "types": "B24@0:8q16",
+      "imp": "0x1997a31e4"
+    },
+    "instructions": [
+      {
+        "address": "0x1997a31e4",
+        "bytes": "098440f9",
+        "mnemonic": "ldr",
+        "operands": "x9, [x0, #0x108]"
+      },
+      {
+        "address": "0x1997a31e8",
+        "bytes": "282540a9",
+        "mnemonic": "ldp",
+        "operands": "x8, x9, [x9]"
+      },
+      {
+        "address": "0x1997a31ec",
+        "bytes": "1f0109eb",
+        "mnemonic": "cmp",
+        "operands": "x8, x9"
+      },
+      {
+        "address": "0x1997a31f0",
+        "bytes": "00010054",
+        "mnemonic": "b.eq",
+        "operands": "#0x1997a3210"
+      },
+      {
+        "address": "0x1997a31f4",
+        "bytes": "0a0140f9",
+        "mnemonic": "ldr",
+        "operands": "x10, [x8]"
+      },
+      {
+        "address": "0x1997a31f8",
+        "bytes": "5f0102eb",
+        "mnemonic": "cmp",
+        "operands": "x10, x2"
+      },
+      {
+        "address": "0x1997a31fc",
+        "bytes": "a0000054",
+        "mnemonic": "b.eq",
+        "operands": "#0x1997a3210"
+      },
+      {
+        "address": "0x1997a3200",
+        "bytes": "08210091",
+        "mnemonic": "add",
+        "operands": "x8, x8, #8"
+      },
+      {
+        "address": "0x1997a3204",
+        "bytes": "1f0109eb",
+        "mnemonic": "cmp",
+        "operands": "x8, x9"
+      },
+      {
+        "address": "0x1997a3208",
+        "bytes": "61ffff54",
+        "mnemonic": "b.ne",
+        "operands": "#0x1997a31f4"
+      },
+      {
+        "address": "0x1997a320c",
+        "bytes": "e80309aa",
+        "mnemonic": "mov",
+        "operands": "x8, x9"
+      },
+      {
+        "address": "0x1997a3210",
+        "bytes": "1f0109eb",
+        "mnemonic": "cmp",
+        "operands": "x8, x9"
+      },
+      {
+        "address": "0x1997a3214",
+        "bytes": "e0079f1a",
+        "mnemonic": "cset",
+        "operands": "w0, ne"
+      },
+      {
+        "address": "0x1997a3218",
+        "bytes": "c0035fd6",
+        "mnemonic": "ret",
+        "operands": ""
+      }
+    ],
+    "vector_offset": 264
+  },
+  "compiler_bridge": {
+    "class": "MTLCompiler",
+    "image": "Metal",
+    "methods": [
+      {
+        "selector": "compileFunction:frameworkData:driverKeyData:options:pipelineCache:sync:completionHandler:",
+        "types": "v68@0:8@16@24@32Q40@48B56@?60",
+        "imp": "0x1998308c0",
+        "18H17_imp": "0x195886cb0",
+        "18H17_types": "v68@0:8@16@24@32Q40@48B56@?60",
+        "signature_equal": true,
+        "native_prologue_bytes": "fc6fbaa9fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd430191f40307aa"
+      },
+      {
+        "selector": "compileFunction:visibleFunctions:privateVisibleFunctions:visibleFunctionGroups:frameworkData:driverKeyData:options:pipelineCache:sync:completionHandler:",
+        "types": "v92@0:8@16@24@32@40@48@56Q64@72B80@?84",
+        "imp": "0x1998309c4",
+        "18H17_imp": "0x195886db4",
+        "18H17_types": "v92@0:8@16@24@32@40@48@56Q64@72B80@?84",
+        "signature_equal": true,
+        "native_prologue_bytes": "ffc301d1fc6f01a9fa6702a9f85f03a9f65704a9f44f05a9fd7b06a9fd830191"
+      }
+    ],
+    "result": "Both bridge selectors and complete Objective-C type encodings match 18H17; the register and stack argument ABI is unchanged"
+  },
+  "target_info": {
+    "class": "_MTLDevice",
+    "selector": "targetDeviceInfo",
+    "method": {
+      "selector": "targetDeviceInfo",
+      "types": "r^{MTLTargetDeviceArch=QI*}16@0:8",
+      "imp": "0x1998032a8"
+    },
+    "18H17_method": {
+      "selector": "targetDeviceInfo",
+      "types": "r^{MTLTargetDeviceArch=QI*}16@0:8",
+      "imp": "0x19584c15c"
+    },
+    "name_offset": 16,
+    "size": 24,
+    "consumer_selector": "0x19b11e6b6",
+    "consumer_send": "0x1997b8c04",
+    "pointer_save": "0x1997b8c08",
+    "name_load": "0x1997b8c60",
+    "instructions": [
+      {
+        "address": "0x1997b8bdc",
+        "mnemonic": "bl",
+        "operands": "#0x19985c210",
+        "bytes": "8d8d0294"
+      },
+      {
+        "address": "0x1997b8be0",
+        "mnemonic": "cbz",
+        "operands": "w21, #0x1997b8ed0",
+        "bytes": "95170034"
+      },
+      {
+        "address": "0x1997b8be4",
+        "mnemonic": "adrp",
+        "operands": "x8, #0x19b11e000",
+        "bytes": "28cb00d0"
+      },
+      {
+        "address": "0x1997b8be8",
+        "mnemonic": "add",
+        "operands": "x26, x8, #0x6b6",
+        "bytes": "1ad91a91"
+      },
+      {
+        "address": "0x1997b8bec",
+        "mnemonic": "mov",
+        "operands": "x0, x20",
+        "bytes": "e00314aa"
+      },
+      {
+        "address": "0x1997b8bf0",
+        "mnemonic": "mov",
+        "operands": "x1, x26",
+        "bytes": "e1031aaa"
+      },
+      {
+        "address": "0x1997b8bf4",
+        "mnemonic": "bl",
+        "operands": "#0x197c11128",
+        "bytes": "4d619197"
+      },
+      {
+        "address": "0x1997b8bf8",
+        "mnemonic": "tbz",
+        "operands": "w0, #0, #0x1997b8c10",
+        "bytes": "c0000036"
+      },
+      {
+        "address": "0x1997b8bfc",
+        "mnemonic": "mov",
+        "operands": "x0, x20",
+        "bytes": "e00314aa"
+      },
+      {
+        "address": "0x1997b8c00",
+        "mnemonic": "mov",
+        "operands": "x1, x26",
+        "bytes": "e1031aaa"
+      },
+      {
+        "address": "0x1997b8c04",
+        "mnemonic": "bl",
+        "operands": "#0x197c0dce0",
+        "bytes": "37549197"
+      },
+      {
+        "address": "0x1997b8c08",
+        "mnemonic": "mov",
+        "operands": "x25, x0",
+        "bytes": "f90300aa"
+      },
+      {
+        "address": "0x1997b8c0c",
+        "mnemonic": "b",
+        "operands": "#0x1997b8c54",
+        "bytes": "12000014"
+      },
+      {
+        "address": "0x1997b8c10",
+        "mnemonic": "str",
+        "operands": "xzr, [sp, #0x40]",
+        "bytes": "ff2300f9"
+      },
+      {
+        "address": "0x1997b8c14",
+        "mnemonic": "str",
+        "operands": "wzr, [sp, #0x48]",
+        "bytes": "ff4b00b9"
+      },
+      {
+        "address": "0x1997b8c18",
+        "mnemonic": "ldr",
+        "operands": "x0, [x25]",
+        "bytes": "200340f9"
+      },
+      {
+        "address": "0x1997b8c1c",
+        "mnemonic": "adrp",
+        "operands": "x8, #0x19b29a000",
+        "bytes": "08d700d0"
+      },
+      {
+        "address": "0x1997b8c20",
+        "mnemonic": "add",
+        "operands": "x1, x8, #0x81c",
+        "bytes": "01712091"
+      },
+      {
+        "address": "0x1997b8c24",
+        "mnemonic": "bl",
+        "operands": "#0x197c0dce0",
+        "bytes": "2f549197"
+      },
+      {
+        "address": "0x1997b8c28",
+        "mnemonic": "adrp",
+        "operands": "x8, #0x19aa4d000",
+        "bytes": "a89400b0"
+      },
+      {
+        "address": "0x1997b8c2c",
+        "mnemonic": "add",
+        "operands": "x1, x8, #0x8eb",
+        "bytes": "01ad2391"
+      },
+      {
+        "address": "0x1997b8c30",
+        "mnemonic": "adrp",
+        "operands": "x2, #0x1eba6b000",
+        "bytes": "821529f0"
+      },
+      {
+        "address": "0x1997b8c34",
+        "mnemonic": "add",
+        "operands": "x2, x2, #0x248",
+        "bytes": "42200991"
+      },
+      {
+        "address": "0x1997b8c38",
+        "mnemonic": "adrp",
+        "operands": "x3, #0x1eba6c000",
+        "bytes": "a3152990"
+      },
+      {
+        "address": "0x1997b8c3c",
+        "mnemonic": "add",
+        "operands": "x3, x3, #0x328",
+        "bytes": "63a00c91"
+      },
+      {
+        "address": "0x1997b8c40",
+        "mnemonic": "bl",
+        "operands": "#0x197c0dce0",
+        "bytes": "28549197"
+      },
+      {
+        "address": "0x1997b8c44",
+        "mnemonic": "ldr",
+        "operands": "x1, [sp, #0x10]",
+        "bytes": "e10b40f9"
+      },
+      {
+        "address": "0x1997b8c48",
+        "mnemonic": "bl",
+        "operands": "#0x197c0dce0",
+        "bytes": "26549197"
+      },
+      {
+        "address": "0x1997b8c4c",
+        "mnemonic": "add",
+        "operands": "x25, sp, #0x40",
+        "bytes": "f9030191"
+      },
+      {
+        "address": "0x1997b8c50",
+        "mnemonic": "str",
+        "operands": "x0, [sp, #0x50]",
+        "bytes": "e02b00f9"
+      },
+      {
+        "address": "0x1997b8c54",
+        "mnemonic": "adrp",
+        "operands": "x8, #0x1f4113000",
+        "bytes": "c84a2df0"
+      },
+      {
+        "address": "0x1997b8c58",
+        "mnemonic": "ldr",
+        "operands": "x0, [x8, #0xac0]",
+        "bytes": "006145f9"
+      },
+      {
+        "address": "0x1997b8c5c",
+        "mnemonic": "bl",
+        "operands": "#0x197c10f4c",
+        "bytes": "bc609197"
+      },
+      {
+        "address": "0x1997b8c60",
+        "mnemonic": "ldr",
+        "operands": "x8, [x25, #0x10]",
+        "bytes": "280b40f9"
+      },
+      {
+        "address": "0x1997b8c64",
+        "mnemonic": "adrp",
+        "operands": "x9, #0x19b1fa000",
+        "bytes": "09d200d0"
+      },
+      {
+        "address": "0x1997b8c68",
+        "mnemonic": "add",
+        "operands": "x28, x9, #0xc27",
+        "bytes": "3c9d3091"
+      },
+      {
+        "address": "0x1997b8c6c",
+        "mnemonic": "stp",
+        "operands": "x24, x8, [sp]",
+        "bytes": "f82300a9"
+      },
+      {
+        "address": "0x1997b8c70",
+        "mnemonic": "adrp",
+        "operands": "x2, #0x1eba70000",
+        "bytes": "c2152990"
+      },
+      {
+        "address": "0x1997b8c74",
+        "mnemonic": "add",
+        "operands": "x2, x2, #0xc08",
+        "bytes": "42203091"
+      },
+      {
+        "address": "0x1997b8c78",
+        "mnemonic": "mov",
+        "operands": "x1, x28",
+        "bytes": "e1031caa"
+      },
+      {
+        "address": "0x1997b8c7c",
+        "mnemonic": "bl",
+        "operands": "#0x197c0dce0",
+        "bytes": "19549197"
+      },
+      {
+        "address": "0x1997b8c80",
+        "mnemonic": "mov",
+        "operands": "x26, x0",
+        "bytes": "fa0300aa"
+      },
+      {
+        "address": "0x1997b8c84",
+        "mnemonic": "adrp",
+        "operands": "x21, #0x1f4113000",
+        "bytes": "d54a2df0"
+      },
+      {
+        "address": "0x1997b8c88",
+        "mnemonic": "ldr",
+        "operands": "x0, [x21, #0xf28]",
+        "bytes": "a09647f9"
+      },
+      {
+        "address": "0x1997b8c8c",
+        "mnemonic": "bl",
+        "operands": "#0x197c10f4c",
+        "bytes": "b0609197"
+      }
+    ],
+    "result": "The native consumer saves the targetDeviceInfo result in x25, then loads its name pointer with ldr x8, [x25, #0x10]; MTLTargetDeviceArch remains QI*"
+  },
+  "gpu_execution": false,
+  "device_runtime_verified": false,
+  "host_verification": {
+    "product": "build/apple/s5l8960x/19H422/gpu-ios15-abi/AGXMetalA7Compat.dylib",
+    "command": "AGX_METAL15_PRODUCTS=build/apple/s5l8960x/19H422/gpu-ios15-abi PYTHONPATH=drivers/gpu/tests:drivers/gpu/tools local/gpu/venv/bin/python -m unittest -v drivers/gpu/tests/test_mpsgraph15_compat.py",
+    "test_count": 3,
+    "elapsed_seconds": 27.623,
+    "result": "OK",
+    "executed": "Original 19H422 GetMPSDevice prefix through its Apple2 BL return; original _MTLDevice supportsFamily:; final linked A7 admission shim",
+    "assertions_verified": {
+      "factory_query_order": [
+        1008,
+        1007,
+        1006,
+        1005,
+        1004,
+        1003,
+        1002
+      ],
+      "apple2_return": "0x198ed487c",
+      "native_apple2_result": 0,
+      "adapted_apple2_result": 1,
+      "other_callers_and_families_keep_original_results": true,
+      "18H17_offset_rejected": true,
+      "unloaded_mpscore_keeps_original_result": true,
+      "compiler_signatures_and_target_name_load_match_native_bytes": true
+    },
+    "supplied": "Host family vector [1001, 3001], Objective-C dispatch and dynamic-loader services",
+    "mps_device_constructor_executed": false,
+    "gpu_execution": false,
+    "device_runtime_verified": false
+  }
+}

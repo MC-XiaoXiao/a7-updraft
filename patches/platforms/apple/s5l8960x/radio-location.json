@@ -1,0 +1,96 @@
+{
+  "description": "N53 native Unknown-branch CommCenter module-kind compatibility candidate",
+  "hardware_verified": false,
+  "provenance": {
+    "implementation": "local/ios14-install/runtime-system/wifi-location14/location/patch_n53_module.py",
+    "payload_source": "sources/n53_radio_module_kind.c"
+  },
+  "register_contract": "x19-x28/SP are preserved; helper returns w0; only object+0x1d4 is changed; native continuation executes unchanged",
+  "scope": "Only the native Unknown branch and only actual TelephonyRadiosGetProduct()==N53 use native hardware config",
+  "patches": [
+    {
+      "type": "arm64-inject",
+      "image": "/System/Library/Frameworks/CoreTelephony.framework/Support/libCommCenterBase.dylib",
+      "anchors": {
+        "site": {
+          "symbol": "__ZN19GsmRadioPersonalityC2ERKNSt3__110shared_ptrIK8RegistryEE21HardwareConfigurationRKNS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEESF_",
+          "fingerprint": "3905467f 52800028 3904f268 b901427f 3906f27f 3902e27f 7901627f 39032a7f 14000000/fc000000",
+          "offset": 32
+        },
+        "continuation": {
+          "branch_target": "site"
+        },
+        "cave": {
+          "segment_sections_end": "__TEXT",
+          "alignment": 16,
+          "space": 84
+        },
+        "helper": {
+          "anchor": "cave",
+          "offset": 16
+        },
+        "hardware_stub": {
+          "anchor": "cave",
+          "offset": 72
+        },
+        "hardware_getter": {
+          "image": "/usr/lib/libTelephonyUtilDynamic.dylib",
+          "symbol": "_TelephonyRadiosGetHardwareConfig"
+        },
+        "product_stub": {
+          "stub": "_TelephonyRadiosGetProduct"
+        }
+      },
+      "writes": [
+        {
+          "at": "cave",
+          "before": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "bytes": "60d641b90300009460d601b9e740fe17f44fbea9fd7b01a9fd430091f30300aa583dff971f40007181000054fd7b41a9f44fc2a805000014e00313aafd7b41a9f44fc2a8c0035fd6103ff5b010e22d9100021fd6",
+          "relocations": [
+            {
+              "offset": 4,
+              "type": "branch",
+              "target": "helper"
+            },
+            {
+              "offset": 12,
+              "type": "branch",
+              "target": "continuation"
+            },
+            {
+              "offset": 32,
+              "type": "branch",
+              "target": "product_stub"
+            },
+            {
+              "offset": 52,
+              "type": "branch",
+              "target": "hardware_stub"
+            },
+            {
+              "offset": 72,
+              "type": "adrp",
+              "target": "hardware_getter"
+            },
+            {
+              "offset": 76,
+              "type": "add",
+              "target": "hardware_getter"
+            }
+          ]
+        },
+        {
+          "at": "site",
+          "bytes": "00000014",
+          "relocations": [
+            {
+              "offset": 0,
+              "type": "branch",
+              "target": "cave"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

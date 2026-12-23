@@ -1,0 +1,75 @@
+{
+  "author": "Apple Inc.",
+  "class": "AppleBCMWLANProvisioningManager",
+  "instance_bytes": [
+    624,
+    624
+  ],
+  "instruction_ranges": [
+    [
+      "0xfffffff008048098",
+      "0xfffffff00804d9c0"
+    ],
+    [
+      "0xfffffff00804e70c",
+      "0xfffffff00804e7a0"
+    ]
+  ],
+  "restored_instructions": 5729,
+  "switch": {
+    "table": "0xfffffff00804bcf4",
+    "entries": 14,
+    "encoding": "Rebuilt signed 32-bit label differences; original raw relative offsets are not copied"
+  },
+  "virtual_loads": 105,
+  "changed_virtual_loads": 92,
+  "instance_field_shift": 0,
+  "receiver_evidence": {
+    "0xfffffff00804810c": "Provision init at 80481a8 saves retained Bus logger at manager+24",
+    "0xfffffff0080481b4": "Bus+168 logger used with CCLogStream policy at+312",
+    "0xfffffff008048568": "IOService::serviceMatching returns OSDictionary released after addMatchingNotification",
+    "0xfffffff0080487a4": "handleBluetoothRegistrationGated receives published service as arg2 from notification callback",
+    "0xfffffff00804887c": "Same Bluetooth service; setProperty(name, bytes, 6)",
+    "0xfffffff00804a858": "OSSet constructor at 7c07540; initWithObjects with the matched service and one element",
+    "0xfffffff00804a89c": "Release same OSSet after iterator creation",
+    "0xfffffff00804a8ac": "Release IOService::waitForMatchingService result",
+    "0xfffffff00804a8bc": "Release IOService::serviceMatching dictionary",
+    "0xfffffff00804a8d0": "OSCollectionIterator::withCollection factory result; getNextObject",
+    "0xfffffff00804aa60": "Same iterator getNextObject in loop",
+    "0xfffffff00804aa80": "Same iterator release at loop exit"
+  },
+  "global_evidence": {
+    "_gIOServicePlane": "Original registry/service methods and provisioning getProperty(key, plane, options) use global 88dd190",
+    "_gIOFirstPublishNotification": "Original addMatchingNotification comparison 7c47a78 selects 0x8 for 88dd300; XNU IOService.h defines FirstPublishState=0x8, FirstMatchState=0x10",
+    "IONotifier": "Original vtable 73e3a28 has 17 entries; selected native 70a28b8 has 18, inserting Dispatch at12; remove/disable shift14/15 to15/16"
+  },
+  "data_evidence": {
+    "baud_table": "Eight original 16-byte rate/string records at 7486df8; string pointers relocated",
+    "constant_span": [
+      "0xfffffff00704390f",
+      "0xfffffff007043c29"
+    ],
+    "constant_source": "Byte-identical in raw decompressed and analysis image; includes zero comparison records, BLOBBLOB/BLOB and original opaque constants",
+    "last_reference": "804ac60 points to 7043c21 followed by memcmp length8 at804ac64/68",
+    "adrp_inventory": {
+      "original": 438,
+      "unassociated_in_linear_reference_inventory": 0,
+      "scope": "Supplemental inventory only, not a CFG proof"
+    }
+  },
+  "native_api_evidence": {
+    "SHA1": "Original wrapper arguments and context offsets match kernel/libkern/crypto/corecrypto_sha1.c: count24, buffer32; native exports SHA1Init/Update/Final",
+    "notification": "Original six arguments correspond to IOService::addMatchingNotification(type, matching, handler, target, ref, priority)",
+    "logging": "Levels3/5 category behavior and stack arguments tested with actual original/native wrapper instructions; level5 uses native 5f56c18"
+  },
+  "remaining_source_dependencies": [
+    {
+      "symbol": "_n51_wifi_core_code_fffffff008030fb4",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "evidence": "Original private Core helper; implementation required",
+      "resolution": "Provided by AppleBCMWLANLegacyHexLog.S in combined partial Core; standalone provisioning object keeps this import"
+    }
+  ],
+  "verification": "125 original/reassembled scenarios: init/factory/registration/free, NVRAM/blob checks, generation flags and baud table; source property parsing and complete WLAN boot remain unverified",
+  "hardware_verified": false
+}

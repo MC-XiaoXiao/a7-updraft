@@ -1,0 +1,4593 @@
+diff --git a/SETUP/config/doconf b/SETUP/config/doconf
+index 31d3701..b70a432 100755
+--- a/SETUP/config/doconf
++++ b/SETUP/config/doconf
+@@ -1,4 +1,4 @@
+-#!/bin/csh -f
++#!/usr/bin/env -S tcsh -f
+ set path = ($path .)
+ ######################################################################
+ # HISTORY
+diff --git a/bsd/conf/files b/bsd/conf/files
+index b21b6ea..4e984ae 100644
+--- a/bsd/conf/files
++++ b/bsd/conf/files
+@@ -432,6 +432,7 @@ bsd/kern/kern_backtrace.c		standard
+ bsd/kern/kern_clock.c			standard
+ bsd/kern/kern_core.c			optional config_coredump
+ bsd/kern/kern_credential.c		standard
++bsd/kern/a7_trustcache.c		standard
+ bsd/kern/kern_cs.c			standard
+ bsd/kern/kern_csr.c			optional config_csr
+ bsd/kern/kern_debug.c			standard
+diff --git a/bsd/dev/arm64/cpu_memcmp_mask.s b/bsd/dev/arm64/cpu_memcmp_mask.s
+index 088d83d..f756e57 100644
+--- a/bsd/dev/arm64/cpu_memcmp_mask.s
++++ b/bsd/dev/arm64/cpu_memcmp_mask.s
+@@ -191,17 +191,18 @@ _os_memcmp_mask_64B:
+ 	.align	4
+ _os_memcmp_mask_80B:
+ 
++	/* Keep D8-D15 intact across this ordinary function call. */
+ 	ld1.16b  {v0, v1, v2, v3}, [src1], #64
+ 	ld1.16b  {v4}, [src1]
+-	ld1.16b  {v5, v6, v7, v8}, [src2], #64
+-	ld1.16b  {v9}, [src2]
++	ld1.16b  {v21, v22, v23, v24}, [src2], #64
++	ld1.16b  {v25}, [src2]
+ 	ld1.16b  {v16, v17, v18, v19}, [mask], #64
+ 	ld1.16b  {v20}, [mask]
+-	eor.16b  v0, v0, v5
+-	eor.16b  v1, v1, v6
+-	eor.16b  v2, v2, v7
+-	eor.16b  v3, v3, v8
+-	eor.16b  v4, v4, v9
++	eor.16b  v0, v0, v21
++	eor.16b  v1, v1, v22
++	eor.16b  v2, v2, v23
++	eor.16b  v3, v3, v24
++	eor.16b  v4, v4, v25
+ 	and.16b  v0, v0, v16
+ 	and.16b  v1, v1, v17
+ 	and.16b  v2, v2, v18
+diff --git a/bsd/dev/arm64/sysctl.c b/bsd/dev/arm64/sysctl.c
+index 612dd14..daf104e 100644
+--- a/bsd/dev/arm64/sysctl.c
++++ b/bsd/dev/arm64/sysctl.c
+@@ -22,6 +22,20 @@ extern uint64_t wake_abstime;
+ extern int      lck_mtx_adaptive_spin_mode;
+ 
+ #if DEVELOPMENT || DEBUG
++#if defined(ARM64_BOARD_CONFIG_S5L8960X)
++extern uint64_t a7_wfi_reset_count[2];
++extern uint64_t a7_wfi_inplace_count[2];
++
++SYSCTL_QUAD(_kern, OID_AUTO, a7_wfi_cpu0_reset, CTLFLAG_RD | CTLFLAG_LOCKED,
++    &a7_wfi_reset_count[0], "CPU0 WFI exits through the reset vector");
++SYSCTL_QUAD(_kern, OID_AUTO, a7_wfi_cpu1_reset, CTLFLAG_RD | CTLFLAG_LOCKED,
++    &a7_wfi_reset_count[1], "CPU1 WFI exits through the reset vector");
++SYSCTL_QUAD(_kern, OID_AUTO, a7_wfi_cpu0_inplace, CTLFLAG_RD | CTLFLAG_LOCKED,
++    &a7_wfi_inplace_count[0], "CPU0 WFI exits in place");
++SYSCTL_QUAD(_kern, OID_AUTO, a7_wfi_cpu1_inplace, CTLFLAG_RD | CTLFLAG_LOCKED,
++    &a7_wfi_inplace_count[1], "CPU1 WFI exits in place");
++#endif
++
+ /* Various tuneables to modulate selection of WFE in the idle path */
+ extern int wfe_rec_max;
+ extern int wfe_allowed;
+diff --git a/bsd/dev/vn/vn.c b/bsd/dev/vn/vn.c
+index 3a0dac0..8c7c2c0 100644
+--- a/bsd/dev/vn/vn.c
++++ b/bsd/dev/vn/vn.c
+@@ -252,7 +252,7 @@ file_io(struct vnode * vp, vfs_context_t ctx,
+ {
+ 	uio_t           auio;
+ 	int             error;
+-	uio_stackbuf_t  uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 
+ 	auio = uio_createwithbuffer(1, offset, UIO_SYSSPACE, op,
+ 	    &uio_buf[0], sizeof(uio_buf));
+diff --git a/bsd/kern/a7_trustcache.c b/bsd/kern/a7_trustcache.c
+new file mode 100644
+index 0000000..265de49
+--- /dev/null
++++ b/bsd/kern/a7_trustcache.c
+@@ -0,0 +1,153 @@
++/* SPDX-License-Identifier: MIT
++ * A7 DEVELOPMENT/DEBUG raw-v1 trust caches for USB-driven development.
++ *
++ * iOS 13 non-PPL reference: pmap_image4_trust_cache {next,module,data_len,data};
++ * module v1 = 24-byte header + sorted 22-byte entries; lookup returns bool.
++ * This explicit developer entry is separate from authenticated IMG4 loading.
++ */
++#include <sys/types.h>
++#include <sys/systm.h>
++#include <sys/sysctl.h>
++#include <sys/kauth.h>
++#include <sys/proc_internal.h>
++#include <kern/kalloc.h>
++#include <kern/locks.h>
++#include <kern/a7_trustcache.h>
++#include <pexpert/pexpert.h>
++
++#if defined(APPLECYCLONE) && (DEVELOPMENT || DEBUG)
++struct a7_tc_node {
++    struct a7_tc_node *next;
++    uint32_t length;
++    uint8_t module[];
++};
++
++/* Entries are immutable after release publication and live until reboot.
++ * Readers need no sleeping lock (AMFI may query while holding other locks).
++ * A writer mutex serializes duplicate detection, accounting and publication.
++ * No unload: removing a hash cannot revoke already accepted executable pages.
++ */
++static struct a7_tc_node *a7_tc_head;
++static lck_mtx_t *a7_tc_writer_lock;
++static struct a7_tc_status a7_tc_state = { .version = 1 };
++
++void
++a7_trust_cache_init(void)
++{
++    int enabled = 0;
++    PE_parse_boot_argn("a7_runtime_trust", &enabled, sizeof(enabled));
++    if (enabled != 1) return;
++    lck_grp_t *group = lck_grp_alloc_init("A7RuntimeTrust", LCK_GRP_ATTR_NULL);
++    if (!group) return;
++    a7_tc_writer_lock = lck_mtx_alloc_init(group, LCK_ATTR_NULL);
++    if (!a7_tc_writer_lock) {
++        lck_grp_free(group);
++        return;
++    }
++    a7_tc_state.enabled = 1;
++}
++
++uint32_t
++a7_lookup_in_runtime_trust_cache(const uint8_t hash[A7_TC_HASH_SIZE])
++{
++    for (const struct a7_tc_node *node = __atomic_load_n(&a7_tc_head, __ATOMIC_ACQUIRE);
++         node; node = node->next) {
++        uint32_t result = a7_tc_find(node->module, hash);
++        if (result) return result;
++    }
++    return 0;
++}
++
++int
++a7_is_runtime_trust_cache_loaded(const uint8_t uuid[16])
++{
++    for (const struct a7_tc_node *node = __atomic_load_n(&a7_tc_head, __ATOMIC_ACQUIRE);
++         node; node = node->next)
++        if (!memcmp(node->module + 4, uuid, 16)) return 1;
++    return 0;
++}
++
++static int
++a7_tc_authorize(void)
++{
++    if (!a7_tc_state.enabled) return ENOTSUP;
++    return kauth_cred_issuser(kauth_cred_get()) ? 0 : EPERM;
++}
++
++static int
++sysctl_a7_tc_status SYSCTL_HANDLER_ARGS
++{
++    (void)oidp; (void)arg1; (void)arg2;
++    struct a7_tc_status state = { .version = 1 };
++    if (a7_tc_state.enabled) {
++        lck_mtx_lock(a7_tc_writer_lock);
++        state = a7_tc_state;
++        lck_mtx_unlock(a7_tc_writer_lock);
++    }
++    return SYSCTL_OUT(req, &state, sizeof(state));
++}
++
++static int
++sysctl_a7_tc_load SYSCTL_HANDLER_ARGS
++{
++    (void)oidp; (void)arg1; (void)arg2;
++    int error = a7_tc_authorize();
++    if (error) return error;
++    if (!req->newptr || req->oldptr || req->newlen < A7_TC_HEADER_SIZE ||
++        req->newlen > A7_TC_MAX_MODULE_BYTES) return EINVAL;
++    size_t length = req->newlen;
++    size_t allocation = sizeof(struct a7_tc_node) + length;
++    struct a7_tc_node *node = kheap_alloc(KHEAP_DEFAULT, allocation, Z_WAITOK);
++    if (!node) return ENOMEM;
++    node->length = (uint32_t)length;
++    error = SYSCTL_IN(req, node->module, length);
++    if (!error && !a7_tc_validate(node->module, length)) error = EINVAL;
++    if (!error) {
++        lck_mtx_lock(a7_tc_writer_lock);
++        for (const struct a7_tc_node *old = a7_tc_head; old; old = old->next) {
++            if (!memcmp(old->module + 4, node->module + 4, 16)) {
++                error = old->length == length && !memcmp(old->module, node->module, length)
++                    ? EALREADY : EEXIST;
++                break;
++            }
++        }
++        if (!error && (a7_tc_state.modules == A7_TC_MAX_MODULES ||
++            length > A7_TC_MAX_TOTAL_BYTES - a7_tc_state.bytes)) error = ENOSPC;
++        if (!error) {
++            node->next = a7_tc_head;
++            a7_tc_state.modules++;
++            a7_tc_state.entries += a7_tc_read32(node->module + 20);
++            a7_tc_state.bytes += (uint32_t)length;
++            a7_tc_state.generation++;
++            __atomic_store_n(&a7_tc_head, node, __ATOMIC_RELEASE);
++        }
++        lck_mtx_unlock(a7_tc_writer_lock);
++    }
++    if (error) kheap_free(KHEAP_DEFAULT, node, allocation);
++    return error;
++}
++
++static int
++sysctl_a7_tc_lookup SYSCTL_HANDLER_ARGS
++{
++    (void)oidp; (void)arg1; (void)arg2;
++    int error = a7_tc_authorize();
++    if (error) return error;
++    if (!req->newptr || req->newlen != A7_TC_HASH_SIZE) return EINVAL;
++    uint8_t hash[A7_TC_HASH_SIZE];
++    error = SYSCTL_IN(req, hash, sizeof(hash));
++    if (error) return error;
++    uint32_t result = a7_lookup_in_runtime_trust_cache(hash);
++    return SYSCTL_OUT(req, &result, sizeof(result));
++}
++
++SYSCTL_PROC(_kern, OID_AUTO, a7_runtime_trust_status,
++    CTLTYPE_OPAQUE | CTLFLAG_RD | CTLFLAG_LOCKED, 0, 0,
++    sysctl_a7_tc_status, "S,a7_tc_status", "A7 developer raw-v1 trust cache status");
++SYSCTL_PROC(_kern, OID_AUTO, a7_runtime_trust_load_raw_v1,
++    CTLTYPE_OPAQUE | CTLFLAG_WR | CTLFLAG_LOCKED, 0, 0,
++    sysctl_a7_tc_load, "S,trust_cache_module1", "Load an A7 developer raw-v1 trust cache");
++SYSCTL_PROC(_kern, OID_AUTO, a7_runtime_trust_lookup,
++    CTLTYPE_OPAQUE | CTLFLAG_RW | CTLFLAG_LOCKED, 0, 0,
++    sysctl_a7_tc_lookup, "S,cdhash", "Query A7 developer runtime trust only");
++#endif
+diff --git a/bsd/kern/bsd_init.c b/bsd/kern/bsd_init.c
+index f23bfbc..5a26adc 100644
+--- a/bsd/kern/bsd_init.c
++++ b/bsd/kern/bsd_init.c
+@@ -896,6 +896,12 @@ bsd_init(void)
+ #elif !XNU_TARGET_OS_OSX
+ 		/* Non MacOS */
+ 		require_rootauth = TRUE;
++#if defined(ARM64_BOARD_CONFIG_S5L8960X) && (DEVELOPMENT || DEBUG)
++		/* Allow an explicitly selected unsealed A7 development root. */
++		int a7_unsealed_root = 0;
++		PE_parse_boot_argn("a7_unsealed_root", &a7_unsealed_root, sizeof(a7_unsealed_root));
++		require_rootauth = !a7_unsealed_root;
++#endif
+ #endif // XNU_TARGET_OS_OSX && defined(__arm64__)
+ 
+ 		if (require_rootauth) {
+diff --git a/bsd/kern/decmpfs.c b/bsd/kern/decmpfs.c
+index 7a5fc13..cb2fbf8 100644
+--- a/bsd/kern/decmpfs.c
++++ b/bsd/kern/decmpfs.c
+@@ -487,7 +487,7 @@ decmpfs_fetch_compressed_header(vnode_t vp, decmpfs_cnode *cp, decmpfs_header **
+ 	const bool no_additional_data = ((cp != NULL)
+ 	    && (cp->cmp_type != 0)
+ 	    && (cp->cmp_minimal_xattr != 0));
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 	decmpfs_header *hdr = NULL;
+ 
+ 	/*
+diff --git a/bsd/kern/kern_cs.c b/bsd/kern/kern_cs.c
+index fe3ecc8..20f7a40 100644
+--- a/bsd/kern/kern_cs.c
++++ b/bsd/kern/kern_cs.c
+@@ -58,6 +58,7 @@
+ #include <mach/vm_map.h>
+ #include <mach/mach_vm.h>
+ 
++#include <kern/a7_trustcache.h>
+ #include <kern/kern_types.h>
+ #include <kern/startup.h>
+ #include <kern/task.h>
+@@ -160,6 +161,9 @@ __startup_func
+ static void
+ cs_init(void)
+ {
++#if defined(APPLECYCLONE) && (DEVELOPMENT || DEBUG)
++	a7_trust_cache_init();
++#endif
+ #if !SECURE_KERNEL
+ 	int disable_cs_enforcement = 0;
+ 	PE_parse_boot_argn("cs_enforcement_disable", &disable_cs_enforcement,
+diff --git a/bsd/kern/kern_debug.c b/bsd/kern/kern_debug.c
+index 42f7128..89ffe3a 100644
+--- a/bsd/kern/kern_debug.c
++++ b/bsd/kern/kern_debug.c
+@@ -306,7 +306,7 @@ _sysctl_debug_syscall_rejection_masks(struct sysctl_oid __unused *oidp, void * _
+ 		goto out;
+ 	}
+ 
+-	size_t const max_name_len = 128;
++	enum { max_name_len = 128 };
+ 	char name[max_name_len];
+ 
+ 	error = 0;
+diff --git a/bsd/kern/kern_descrip.c b/bsd/kern/kern_descrip.c
+index 999cb25..461f4a3 100644
+--- a/bsd/kern/kern_descrip.c
++++ b/bsd/kern/kern_descrip.c
+@@ -2202,7 +2202,7 @@ fd_rdwr(
+ 	int flags = 0;
+ 	int spacetype;
+ 	uio_t auio = NULL;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 	struct vfs_context context = *(vfs_context_current());
+ 
+ 	p = current_proc();
+diff --git a/bsd/kern/kpi_socket.c b/bsd/kern/kpi_socket.c
+index 5cd3bea..7e18b5d 100644
+--- a/bsd/kern/kpi_socket.c
++++ b/bsd/kern/kpi_socket.c
+@@ -725,7 +725,7 @@ sock_receive_internal(socket_t sock, struct msghdr *msg, mbuf_t *data,
+ 	int error = 0;
+ 	user_ssize_t length = 0;
+ 	struct sockaddr *fromsa = NULL;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF((msg != NULL) ? msg->msg_iovlen : 0)];
++	UIO_STACKBUF(uio_buf, (msg != NULL) ? msg->msg_iovlen : 0);
+ 
+ 	if (sock == NULL) {
+ 		return EINVAL;
+diff --git a/bsd/kern/sys_generic.c b/bsd/kern/sys_generic.c
+index 6b47717..d9989e6 100644
+--- a/bsd/kern/sys_generic.c
++++ b/bsd/kern/sys_generic.c
+@@ -365,7 +365,7 @@ dofileread(vfs_context_t ctx, struct fileproc *fp,
+ 	uio_t auio;
+ 	user_ssize_t bytecnt;
+ 	int error = 0;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 
+ 	if (nbyte > INT_MAX) {
+ 		return EINVAL;
+@@ -620,7 +620,7 @@ dofilewrite(vfs_context_t ctx, struct fileproc *fp,
+ 	uio_t auio;
+ 	int error = 0;
+ 	user_ssize_t bytecnt;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 
+ 	if (nbyte > INT_MAX) {
+ 		*retval = 0;
+diff --git a/bsd/kern/sys_work_interval.c b/bsd/kern/sys_work_interval.c
+index 6d5cb25..99ef891 100644
+--- a/bsd/kern/sys_work_interval.c
++++ b/bsd/kern/sys_work_interval.c
+@@ -54,7 +54,7 @@ work_interval_ctl(__unused proc_t p, struct work_interval_ctl_args *uap,
+ 	switch (operation) {
+ 	case WORK_INTERVAL_OPERATION_CREATE:
+ 		return ENOTSUP;
+-	case WORK_INTERVAL_OPERATION_CREATE2:
++	case WORK_INTERVAL_OPERATION_CREATE2: {
+ 		if (uap->arg == USER_ADDR_NULL || uap->work_interval_id != 0) {
+ 			return EINVAL;
+ 		}
+@@ -66,7 +66,19 @@ work_interval_ctl(__unused proc_t p, struct work_interval_ctl_args *uap,
+ 			return error;
+ 		}
+ 
+-		if ((error = priv_check_cred(kauth_cred_get(), PRIV_WORK_INTERVAL, 0)) != 0) {
++		bool ca_client = false;
++#if defined(__arm64__) && XNU_TARGET_OS_IOS
++		ca_client = (create_params.wicp_create_flags & WORK_INTERVAL_TYPE_MASK) ==
++		    WORK_INTERVAL_TYPE_CA_CLIENT;
++		/* 19H422 applies the unrestricted flag's group requirement before create. */
++		if (ca_client &&
++		    (create_params.wicp_create_flags &
++		    (WORK_INTERVAL_FLAG_UNRESTRICTED | WORK_INTERVAL_FLAG_GROUP)) ==
++		    WORK_INTERVAL_FLAG_UNRESTRICTED) {
++			return EINVAL;
++		}
++#endif
++		if (!ca_client && (error = priv_check_cred(kauth_cred_get(), PRIV_WORK_INTERVAL, 0)) != 0) {
+ 			return error;
+ 		}
+ 
+@@ -101,9 +113,13 @@ work_interval_ctl(__unused proc_t p, struct work_interval_ctl_args *uap,
+ 
+ 		if ((error = copyout(&create_params, uap->arg, sizeof(create_params)))) {
+ 			kern_work_interval_destroy(current_thread(), create_args.wica_id);
++			if (ca_client) {
++				task_set_ca_client_wi(current_task(), false);
++			}
+ 			return error;
+ 		}
+ 		break;
++	}
+ 	case WORK_INTERVAL_OPERATION_GET_FLAGS:
+ 		if (uap->arg == USER_ADDR_NULL || uap->len < sizeof(create_params)) {
+ 			return EINVAL;
+@@ -195,6 +211,35 @@ work_interval_ctl(__unused proc_t p, struct work_interval_ctl_args *uap,
+ 
+ 		break;
+ 
++#if defined(__arm64__) && XNU_TARGET_OS_IOS
++	case WORK_INTERVAL_OPERATION_INSTANCE_START:
++	case WORK_INTERVAL_OPERATION_INSTANCE_UPDATE:
++	case WORK_INTERVAL_OPERATION_INSTANCE_FINISH: {
++		struct work_interval_instance instance;
++		if (uap->arg == USER_ADDR_NULL || uap->work_interval_id == 0 ||
++		    uap->len < sizeof(instance)) {
++			return EINVAL;
++		}
++		error = copyin(uap->arg, &instance, sizeof(instance));
++		if (error != 0) {
++			return error;
++		}
++		if (operation == WORK_INTERVAL_OPERATION_INSTANCE_START) {
++			instance.wii_instance_id = 0;
++		} else if (instance.wii_instance_id == 0) {
++			return 0;
++		}
++		kret = kern_work_interval_instance_ctl(current_thread(), uap->work_interval_id,
++		    operation, &instance);
++		if (kret != KERN_SUCCESS) {
++			return EINVAL;
++		}
++		if (operation == WORK_INTERVAL_OPERATION_INSTANCE_START) {
++			return copyout(&instance, uap->arg, sizeof(instance));
++		}
++		break;
++	}
++#endif
+ 	default:
+ 		return ENOTSUP;
+ 	}
+diff --git a/bsd/kern/uipc_syscalls.c b/bsd/kern/uipc_syscalls.c
+index a19c89e..ec7d12e 100644
+--- a/bsd/kern/uipc_syscalls.c
++++ b/bsd/kern/uipc_syscalls.c
+@@ -3528,7 +3528,7 @@ sendfile(struct proc *p, struct sendfile_args *uap, __unused int *retval)
+ 		mbuf_t  m0 = NULL, m;
+ 		unsigned int    nbufs = SFUIOBUFS, i;
+ 		uio_t   auio;
+-		uio_stackbuf_t    uio_buf[UIO_SIZEOF(SFUIOBUFS)]; /* 1 KB !!! */
++		UIO_STACKBUF(uio_buf, SFUIOBUFS); /* 1 KB !!! */
+ 		size_t  uiolen;
+ 		user_ssize_t    rlen;
+ 		off_t   pgoff;
+diff --git a/bsd/nfs/nfs_serv.c b/bsd/nfs/nfs_serv.c
+index 9172028..8c01bd1 100644
+--- a/bsd/nfs/nfs_serv.c
++++ b/bsd/nfs/nfs_serv.c
+@@ -771,7 +771,7 @@ nfsrv_readlink(
+ 	struct nfsm_chain *nmreq, nmrep;
+ 	mbuf_t mpath, mp;
+ 	uio_t auio = NULL;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(4)];
++	UIO_STACKBUF(uio_buf, 4);
+ 	char *uio_bufp = &uio_buf[0];
+ 	int uio_buflen = UIO_SIZEOF(4);
+ 
+@@ -920,7 +920,7 @@ nfsrv_read(
+ 	struct vnode_attr vattr, *vap = &vattr;
+ 	off_t off;
+ 	uid_t saved_uid;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(0)];
++	UIO_STACKBUF(uio_buf, 0);
+ 	struct nfsm_chain *nmreq, nmrep;
+ 
+ 	error = 0;
+@@ -3573,7 +3573,7 @@ nfsrv_symlink(
+ 	struct nfs_export *nx = NULL;
+ 	struct nfs_export_options *nxo = NULL;
+ 	uio_t auio = NULL;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 	struct nfsm_chain *nmreq, nmrep;
+ 	__unused const int nfs_vers = nd->nd_vers;
+ 	assert(nd->nd_vers == NFS_VER2 || nd->nd_vers == NFS_VER3);
+@@ -4229,7 +4229,7 @@ nfsrv_readdir(
+ 	struct nfs_export *nx;
+ 	struct nfs_export_options *nxo;
+ 	uio_t auio = NULL;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 	int len, nlen, rem, xfer, error, attrerr;
+ 	int siz, count, fullsiz, eofflag, nentries;
+ 	u_quad_t off, toff, verf = 0;
+@@ -4476,7 +4476,7 @@ nfsrv_readdirplus(
+ 	struct nfs_export *nx;
+ 	struct nfs_export_options *nxo;
+ 	uio_t auio = NULL;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 	struct vnode_attr attr, va, *vap = &va;
+ 	int len, nlen, rem, xfer, error, attrerr, gotfh, gotattr;
+ 	int siz, dircount, maxcount, fullsiz, eofflag, dirlen, nentries, isdotdot;
+diff --git a/bsd/sys/uio_internal.h b/bsd/sys/uio_internal.h
+index 74a2036..b4f125c 100644
+--- a/bsd/sys/uio_internal.h
++++ b/bsd/sys/uio_internal.h
+@@ -162,15 +162,16 @@ __END_DECLS
+ 
+ /*
+  * UIO_SIZEOF - return the amount of space a uio_t requires to
+- *	contain the given number of iovecs.  Use this macro to
+- *  create a stack buffer (of type uio_stackbuf_t to ensure
+- *  alignment requirements) that can be passed to
+- *  uio_createwithbuffer.
++ *	contain the given number of iovecs.
+  */
+ #define UIO_SIZEOF( a_iovcount ) \
+ 	( sizeof(struct uio) + UIO_SIZEOF_IOVS(a_iovcount) )
+ 
+-typedef char __attribute__((aligned(_Alignof(union iovecs)))) uio_stackbuf_t;
++/*
++ * UIO_STACKBUF - declare a stack buffer for uio_createwithbuffer().
++ */
++#define UIO_STACKBUF(name, niov) \
++	_Alignas(union iovecs) char name[UIO_SIZEOF(niov)]
+ 
+ #define UIO_IS_USER_SPACE32( a_uio_t )  \
+ 	( (a_uio_t)->uio_segflg == UIO_USERSPACE32 || (a_uio_t)->uio_segflg == UIO_PHYS_USERSPACE32 || \
+diff --git a/bsd/sys/work_interval.h b/bsd/sys/work_interval.h
+index b4d04f8..03a5b62 100644
+--- a/bsd/sys/work_interval.h
++++ b/bsd/sys/work_interval.h
+@@ -285,8 +285,23 @@ int     work_interval_leave(void);
+ #define WORK_INTERVAL_OPERATION_NOTIFY  0x00000003      /* arg is a work_interval_notification_t */
+ #define WORK_INTERVAL_OPERATION_CREATE2 0x00000004      /* arg is a work_interval_create_params */
+ #define WORK_INTERVAL_OPERATION_JOIN    0x00000005      /* arg is a port_name */
++#define WORK_INTERVAL_OPERATION_INSTANCE_START  0x00000006
++#define WORK_INTERVAL_OPERATION_INSTANCE_UPDATE 0x00000007
++#define WORK_INTERVAL_OPERATION_INSTANCE_FINISH 0x00000008
+ #define WORK_INTERVAL_OPERATION_GET_FLAGS 0x00000009    /* arg is a port name */
+ 
++/* 19H422 Libsyscall instance ABI. */
++struct work_interval_instance {
++	uint64_t wii_work_interval_id;
++	uint64_t wii_instance_id;
++	uint64_t wii_start;
++	uint64_t wii_finish;
++	uint64_t wii_deadline;
++	uint64_t wii_complexity;
++	uint32_t wii_create_flags;
++	uint32_t wii_reserved;
++};
++
+ struct work_interval_notification {
+ 	uint64_t        start;
+ 	uint64_t        finish;
+diff --git a/bsd/vfs/vfs_attrlist.c b/bsd/vfs/vfs_attrlist.c
+index e5fc1ed..c0d0018 100644
+--- a/bsd/vfs/vfs_attrlist.c
++++ b/bsd/vfs/vfs_attrlist.c
+@@ -876,7 +876,7 @@ static int
+ setattrlist_setfinderinfo(vnode_t vp, char *fndrinfo, struct vfs_context *ctx)
+ {
+ 	uio_t   auio;
+-	uio_stackbuf_t    uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 	int     error;
+ 
+ 	if ((auio = uio_createwithbuffer(1, 0, UIO_SYSSPACE, UIO_WRITE, uio_buf, sizeof(uio_buf))) == NULL) {
+@@ -1827,7 +1827,7 @@ attr_pack_common(vfs_context_t ctx, mount_t mp, vnode_t vp, struct attrlist *alp
+ 		error = 0;
+ 		if (vp && !is_bulk) {
+ 			uio_t   auio;
+-			uio_stackbuf_t    uio_buf[UIO_SIZEOF(1)];
++			UIO_STACKBUF(uio_buf, 1);
+ 
+ 			if ((auio = uio_createwithbuffer(1, 0, UIO_SYSSPACE,
+ 			    UIO_READ, uio_buf, sizeof(uio_buf))) == NULL) {
+@@ -3090,7 +3090,7 @@ getattrlist_internal(vfs_context_t ctx, vnode_t vp, struct attrlist  *alp,
+ 	int             pack_invalid;
+ 	int             vtype = 0;
+ 	uio_t           auio;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 	// must be true for fork attributes to be used as new common attributes
+ 	const int use_fork = (options & FSOPT_ATTR_CMN_EXTENDED) != 0;
+ 
+@@ -3444,7 +3444,7 @@ refill_fd_direntries(vfs_context_t ctx, vnode_t dvp, struct fd_vn_data *fvd,
+     int *eofflagp)
+ {
+ 	uio_t rdir_uio;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 	size_t rdirbufsiz;
+ 	size_t rdirbufused;
+ 	int eofflag;
+@@ -4018,7 +4018,7 @@ getattrlistbulk(proc_t p, struct getattrlistbulk_args *uap, int32_t *retval)
+ 	enum uio_seg segflg;
+ 	int count;
+ 	uio_t auio = NULL;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 	kauth_action_t action;
+ 	int eofflag;
+ 	uint64_t options;
+diff --git a/bsd/vfs/vfs_lookup.c b/bsd/vfs/vfs_lookup.c
+index a028dea..5c4836b 100644
+--- a/bsd/vfs/vfs_lookup.c
++++ b/bsd/vfs/vfs_lookup.c
+@@ -1666,7 +1666,7 @@ lookup_handle_symlink(struct nameidata *ndp, vnode_t *new_dp, bool *new_dp_has_i
+ 	int error;
+ 	char *cp;               /* pointer into pathname argument */
+ 	uio_t auio;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 	int need_newpathbuf;
+ 	u_int linklen;
+ 	struct componentname *cnp = &ndp->ni_cnd;
+diff --git a/bsd/vfs/vfs_quota.c b/bsd/vfs/vfs_quota.c
+index d047621..f3e1dac 100644
+--- a/bsd/vfs/vfs_quota.c
++++ b/bsd/vfs/vfs_quota.c
+@@ -382,7 +382,7 @@ dqfileopen(struct quotafile *qfp, int type)
+ 	off_t file_size;
+ 	uio_t auio;
+ 	int error = 0;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 
+ 	context.vc_thread = current_thread();
+ 	context.vc_ucred = qfp->qf_cred;
+@@ -440,7 +440,7 @@ dqfileclose(struct quotafile *qfp, __unused int type)
+ 	struct dqfilehdr header;
+ 	struct vfs_context context;
+ 	uio_t auio;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 
+ 	auio = uio_createwithbuffer(1, 0, UIO_SYSSPACE, UIO_READ,
+ 	    &uio_buf[0], sizeof(uio_buf));
+@@ -767,7 +767,7 @@ dqlookup(struct quotafile *qfp, u_int32_t id, struct dqblk *dqb, uint32_t *index
+ 	int i, skip, last;
+ 	u_int32_t mask;
+ 	int error = 0;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 
+ 
+ 	qf_lock(qfp);
+@@ -986,7 +986,7 @@ dqsync_locked(struct dquot *dq)
+ 	struct dqblk dqb, *dqblkp;
+ 	uio_t auio;
+ 	int error;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 
+ 	if (dq->dq_id == 0) {
+ 		dq->dq_flags &= ~DQ_MOD;
+diff --git a/bsd/vfs/vfs_subr.c b/bsd/vfs/vfs_subr.c
+index bb9e679..20fb90a 100644
+--- a/bsd/vfs/vfs_subr.c
++++ b/bsd/vfs/vfs_subr.c
+@@ -10316,7 +10316,7 @@ rmdir_remove_orphaned_appleDouble(vnode_t vp, vfs_context_t ctx, int * restart_f
+ 	uio_t auio = NULL;
+ 	int eofflag, siz = UIO_BUFF_SIZE, alloc_size = 0, nentries = 0;
+ 	int open_flag = 0, full_erase_flag = 0;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 	char *rbuf = NULL;
+ 	void *dir_pos;
+ 	void *dir_end;
+diff --git a/bsd/vfs/vfs_syscalls.c b/bsd/vfs/vfs_syscalls.c
+index 92e9a79..185f858 100644
+--- a/bsd/vfs/vfs_syscalls.c
++++ b/bsd/vfs/vfs_syscalls.c
+@@ -6740,7 +6740,7 @@ readlinkat_internal(vfs_context_t ctx, int fd, vnode_t lnk_vp, user_addr_t path,
+ 	uio_t auio;
+ 	int error;
+ 	struct nameidata nd;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 	bool put_vnode;
+ 
+ 	if (bufsize > INT32_MAX) {
+@@ -9691,7 +9691,7 @@ getdirentries_common(int fd, user_addr_t bufp, user_size_t bufsize, ssize_t *byt
+ 	int spacetype = proc_is64bit(vfs_context_proc(&context)) ? UIO_USERSPACE64 : UIO_USERSPACE32;
+ 	off_t loff;
+ 	int error, numdirent;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 
+ get_from_fd:
+ 	error = fp_getfvp(vfs_context_proc(&context), fd, &fp, &vp);
+@@ -9987,7 +9987,7 @@ getdirentriesattr(proc_t p, struct getdirentriesattr_args *uap, int32_t *retval)
+ 	struct attrlist attributelist;
+ 	vfs_context_t ctx = vfs_context_current();
+ 	int fd = uap->fd;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 	kauth_action_t action;
+ 
+ 	AUDIT_ARG(fd, fd);
+@@ -10328,7 +10328,7 @@ searchfs(proc_t p, struct searchfs_args *uap, __unused int32_t *retval)
+ 	size_t mallocsize;
+ 	uint32_t nameiflags;
+ 	vfs_context_t ctx = vfs_context_current();
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 
+ 	/* Start by copying in fsearchblock parameter list */
+ 	if (IS_64BIT_PROCESS(p)) {
+@@ -12237,7 +12237,7 @@ getxattr(proc_t p, struct getxattr_args *uap, user_ssize_t *retval)
+ 	size_t namelen;
+ 	u_int32_t nameiflags;
+ 	int error;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 
+ 	if (uap->options & (XATTR_NOSECURITY | XATTR_NODEFAULT)) {
+ 		return EINVAL;
+@@ -12321,7 +12321,7 @@ fgetxattr(proc_t p, struct fgetxattr_args *uap, user_ssize_t *retval)
+ 	size_t attrsize = 0;
+ 	size_t namelen;
+ 	int error;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 
+ 	if (uap->options & (XATTR_NOFOLLOW | XATTR_NOSECURITY | XATTR_NODEFAULT)) {
+ 		return EINVAL;
+@@ -12369,7 +12369,7 @@ out:
+ struct setxattr_ctx {
+ 	struct nameidata nd;
+ 	char attrname[XATTR_MAXNAMELEN + 1];
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ };
+ 
+ /*
+@@ -12458,7 +12458,7 @@ fsetxattr(proc_t p, struct fsetxattr_args *uap, int *retval)
+ 	int spacetype = IS_64BIT_PROCESS(p) ? UIO_USERSPACE64 : UIO_USERSPACE32;
+ 	size_t namelen;
+ 	int error;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 
+ 	if (uap->options & (XATTR_NOFOLLOW | XATTR_NOSECURITY | XATTR_NODEFAULT)) {
+ 		return EINVAL;
+@@ -12619,7 +12619,7 @@ listxattr(proc_t p, struct listxattr_args *uap, user_ssize_t *retval)
+ 	size_t attrsize = 0;
+ 	u_int32_t nameiflags;
+ 	int error;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 
+ 	if (uap->options & (XATTR_NOSECURITY | XATTR_NODEFAULT)) {
+ 		return EINVAL;
+@@ -12661,7 +12661,7 @@ flistxattr(proc_t p, struct flistxattr_args *uap, user_ssize_t *retval)
+ 	int spacetype = proc_is64bit(p) ? UIO_USERSPACE64 : UIO_USERSPACE32;
+ 	size_t attrsize = 0;
+ 	int error;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 
+ 	if (uap->options & (XATTR_NOFOLLOW | XATTR_NOSECURITY | XATTR_NODEFAULT)) {
+ 		return EINVAL;
+diff --git a/bsd/vfs/vfs_vnops.c b/bsd/vfs/vfs_vnops.c
+index e29302e..c00e5d9 100644
+--- a/bsd/vfs/vfs_vnops.c
++++ b/bsd/vfs/vfs_vnops.c
+@@ -926,7 +926,7 @@ vn_rdwr_64(
+ 	int spacetype;
+ 	struct vfs_context context;
+ 	int error = 0;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 
+ 	context.vc_thread = current_thread();
+ 	context.vc_ucred = cred;
+diff --git a/config/MASTER b/config/MASTER
+index 0224680..b0e4be2 100644
+--- a/config/MASTER
++++ b/config/MASTER
+@@ -334,6 +334,9 @@ options   CONFIG_ARROW              # <config_arrow>
+ 
+ 
+ options   NOS_ARM_ASM			# <nos_arm_asm>
++#if !defined(SOC_CONFIG_s5l8960x)
++options   NOS_ARM_RORGN			# <nos_arm_asm>
++#endif
+ options   NOS_ARM_PMAP			# <nos_arm_pmap>
+ 
+ # support dynamic signing of code
+diff --git a/config/MASTER.arm64.s5l8960x b/config/MASTER.arm64.s5l8960x
+new file mode 100644
+index 0000000..335494b
+--- /dev/null
++++ b/config/MASTER.arm64.s5l8960x
+@@ -0,0 +1,106 @@
++#
++# Mach Operating System
++# Copyright (c) 1986 Carnegie-Mellon University
++# Copyright 2001-2018 Apple Inc.
++#
++# All rights reserved.  The CMU software License Agreement
++# specifies the terms and conditions for use and redistribution.
++#
++######################################################################
++#
++#  Master Apple configuration file (see the master machine independent
++#  configuration file for a description of the file format).
++#
++######################################################################
++#
++#  Standard Apple OS Configurations:
++#  -------- ----- -- ---------------
++#
++#  ARM_EXTRAS_BASE = [ nos_arm_pmap nos_arm_asm ]
++#  KERNEL_BASE =    [ arm64 xsmall msgb_small config_embedded config_enforce_signed_code config_requires_u32_munging config_darkboot ARM_EXTRAS_BASE ]
++#  KERNEL_RELEASE = [ KERNEL_BASE ]
++#  KERNEL_DEV =     [ KERNEL_BASE development mach_assert config_xnupost proc_ref_debug config_proc_resource_limits ]
++#  KERNEL_DEBUG =   [ KERNEL_BASE debug mach_assert config_xnupost config_waitq_stats config_workloop_debug config_proc_resource_limits ]
++#  BSD_BASE =       [ mach_bsd config_workqueue psynch config_proc_uuid_policy config_personas config_imageboot config_imageboot_img4 ]
++#  BSD_RELEASE =    [ BSD_BASE no_printf_str no_kprintf_str secure_kernel ]
++#  BSD_DEV =        [ BSD_BASE config_netboot config_imgsrc_access config_coredump pgo config_vnguard ]
++#  BSD_DEBUG =      [ BSD_BASE config_netboot config_imgsrc_access config_coredump pgo config_vnguard ]
++#  FILESYS_BASE =   [ devfs fifo fs_compression config_protect config_mnt_rootsnap config_triggers config_fse routefs namedstreams config_dataless_files bindfs]
++#  FILESYS_RELEASE= [ FILESYS_BASE ]
++#  FILESYS_DEV =    [ FILESYS_BASE fdesc config_union_mounts ]
++#  FILESYS_DEBUG =  [ FILESYS_BASE fdesc config_union_mounts ]
++#  NFS_DEV =        [ nfsclient nfsserver config_nfs_gss ]
++#  NFS_RELEASE =    [ nfsclient ]
++#  NFS_DEBUG =      [ nfsclient config_nfs_gss ]
++#  SKYWALK_BASE =   [ skywalk config_nexus_user_pipe config_nexus_kernel_pipe config_nexus_monitor config_nexus_flowswitch config_nexus_netif ]
++#  SKYWALK_RELEASE = [ SKYWALK_BASE ]
++#  SKYWALK_DEV =    [ SKYWALK_BASE ]
++#  SKYWALK_DEBUG =  [ SKYWALK_BASE ]
++#  NETWORKING =     [ inet tcpdrop_synfin bpfilter if_bridge traffic_mgt dummynet ah_all_crypto if_fake vlan ]
++#  NETWORKING_RELEASE = [ NETWORKING ]
++#  NETWORKING_DEV = [ NETWORKING_RELEASE packet_mangler if_headless sixlowpan ]
++#  NETWORKING_DEBUG = [ NETWORKING_DEV ]
++#  VPN =            [ ipsec flow_divert necp content_filter ]
++#  PF_RELEASE =     [ pf ]
++#  PF_DEV =         [ PF_RELEASE pflog ]
++#  PF_DEBUG =       [ PF_DEV ]
++#  MULTIPATH =      [ multipath mptcp ]
++#  IOKIT_BASE =     [ iokit iokitcpp no_kernel_hid config_sleep ]
++#  IOKIT_RELEASE =  [ IOKIT_BASE ]
++#  IOKIT_DEV =      [ IOKIT_BASE iokitstats iotracking ]
++#  IOKIT_DEBUG =    [ IOKIT_BASE iokitstats iotracking]
++#  LIBKERN_BASE =   [ libkerncpp config_blocks config_kec_fips zlib crypto_sha2 config_img4 ]
++#  LIBKERN_RELEASE =[ LIBKERN_BASE ]
++#  LIBKERN_DEV =    [ LIBKERN_BASE iotracking ]
++#  LIBKERN_DEBUG =  [ LIBKERN_BASE iotracking ]
++#  PERF_DBG_BASE =  [ mach_kdp config_serial_kdp monotonic kperf kpc ]
++#  PERF_DBG_RELEASE=[ PERF_DBG_BASE ist_kdebug ]
++#  PERF_DBG_DEV =   [ PERF_DBG_BASE config_dtrace lock_stats zleaks kdp_interactive_debugging alternate_debugger interrupt_masked_debug config_debug_syscall_rejection sched_preemption_disable_debug ]
++#  PERF_DBG_DEBUG = [ PERF_DBG_BASE config_dtrace lock_stats zleaks kdp_interactive_debugging alternate_debugger interrupt_masked_debug config_debug_syscall_rejection sched_preemption_disable_debug ]
++#  MACH_BASE =      [ mach slidable config_ecc_logging vc_progress_white mdebug ipc_debug ipc_lockfree_space importance_inheritance config_atm config_coalitions config_iosched config_library_validation config_sysdiagnose config_telemetry config_mach_bridge_recv_time config_quiesce_counter config_io_compression_stats phys_write_acct config_service_port_info ]
++#  MACH_RELEASE =   [ MACH_BASE config_skip_precise_user_kernel_time debugger_for_zone_info ]
++#  MACH_DEV =       [ MACH_BASE task_zone_info config_io_accounting importance_trace config_ledger_interval_max ]
++#  MACH_DEBUG =     [ MACH_BASE task_zone_info config_io_accounting importance_trace config_ledger_interval_max importance_debug ]
++#  SCHED_BASE =     [ config_sched_traditional config_sched_multiq config_sched_deferred_ast config_clutch config_sched_sfi config_taskwatch config_preadopt_tg ]
++#  SCHED_RELEASE =  [ SCHED_BASE ]
++#  SCHED_DEV =      [ SCHED_BASE ]
++#  SCHED_DEBUG =    [ SCHED_BASE config_sched_grrr config_sched_proto ]
++#  VM_BASE =        [ vps_dynamic_prio vm_pressure_events jetsam freeze memorystatus config_code_decryption phantom_cache config_secluded_memory config_background_queue config_cs_validation_bitmap ]
++#  VM_RELEASE =     [ VM_BASE ]
++#  VM_DEV =         [ VM_BASE dynamic_codesigning ubsan_minimal pgzalloc ]
++#  VM_DEBUG =       [ VM_BASE dynamic_codesigning ubsan_minimal pgzalloc ]
++#  VM_KASAN =       [ VM_BASE dynamic_codesigning config_kasan config_ubsan config_kcov config_ksancov ]
++#  SECURITY_BASE =    [ config_macf kernel_integrity config_secure_bsd_root reslide_shared_cache ]
++#  SECURITY_RELEASE = [ SECURITY_BASE ]
++#  SECURITY_DEV =     [ SECURITY_BASE config_setuid config_kas_info ]
++#  SECURITY_DEBUG =   [ SECURITY_BASE config_setuid config_kas_info ]
++#  BASE =           [ MULTIPATH VPN ]
++#  RELEASE =        [ BASE KERNEL_RELEASE BSD_RELEASE FILESYS_RELEASE NFS_RELEASE SKYWALK_RELEASE NETWORKING_RELEASE PF_RELEASE IOKIT_RELEASE LIBKERN_RELEASE PERF_DBG_RELEASE MACH_RELEASE SCHED_RELEASE VM_RELEASE SECURITY_RELEASE ]
++#  DEVELOPMENT =    [ BASE KERNEL_DEV     BSD_DEV     FILESYS_DEV     NFS_DEV     SKYWALK_DEV     NETWORKING_DEV     PF_DEV     IOKIT_DEV     LIBKERN_DEV     PERF_DBG_DEV     MACH_DEV     SCHED_DEV     VM_DEV     SECURITY_DEV     ]
++#  DEBUG =          [ BASE KERNEL_DEBUG   BSD_DEBUG   FILESYS_DEBUG   NFS_DEBUG   SKYWALK_DEBUG   NETWORKING_DEBUG   PF_DEBUG   IOKIT_DEBUG   LIBKERN_DEBUG   PERF_DBG_DEBUG   MACH_DEBUG   SCHED_DEBUG   VM_DEBUG   SECURITY_DEBUG   ]
++#  KASAN =          [ BASE KERNEL_DEV     BSD_DEV     FILESYS_DEV     NFS_DEV     SKYWALK_DEV     NETWORKING_DEV     PF_DEV     IOKIT_DEV     LIBKERN_DEV     PERF_DBG_DEV     MACH_DEV     SCHED_DEV     VM_KASAN   SECURITY_DEV     ]
++#
++######################################################################
++#
++machine		"arm64"						# <arm64>
++
++makeoptions	OSFMK_MACHINE = "arm64"				# <mach>
++
++options		COUNT_SYSCALLS		# count bsd system calls 	# <countcalls>
++options     TRASH_VFP_ON_SAVE   # <debug,trash_vfp>
++options		ALTERNATE_DEBUGGER	# <alternate_debugger>
++
++options   CONFIG_VNODES=1024		# <xsmall>
++
++options   CONFIG_FREEZE_SUSPENDED_MIN=4		# <xsmall>
++
++options	  CONFIG_MACH_APPROXIMATE_TIME
++
++options   CONFIG_KERNEL_INTEGRITY		# <kernel_integrity>
++
++options   CONFIG_RESLIDE_SHARED_CACHE		# <reslide_shared_cache>
++
++options   CONFIG_UBSAN_MINIMAL		# <ubsan_minimal>
++
++options         MONOTONIC                              # <monotonic>
++pseudo-device   monotonic 1 init mt_dev_init            # <monotonic>
+diff --git a/iokit/Kernel/IOBufferMemoryDescriptor.cpp b/iokit/Kernel/IOBufferMemoryDescriptor.cpp
+index f0d246a..f1d3583 100644
+--- a/iokit/Kernel/IOBufferMemoryDescriptor.cpp
++++ b/iokit/Kernel/IOBufferMemoryDescriptor.cpp
+@@ -332,7 +332,7 @@ IOBufferMemoryDescriptor::initWithPhysicalMask(
+ 			    KMA_GUARD_LAST | KMA_ZERO);
+ 
+ 			if (((uint32_t) alignment) != alignment) {
+-				return NULL;
++				return false;
+ 			}
+ 			if (kheap == KHEAP_DATA_BUFFERS) {
+ 				kma_flags = (kma_flags_t) (kma_flags | KMA_DATA);
+diff --git a/libkern/os/alloc_util.h b/libkern/os/alloc_util.h
+index cc0e60c..4a6c801 100644
+--- a/libkern/os/alloc_util.h
++++ b/libkern/os/alloc_util.h
+@@ -72,4 +72,16 @@ extern "C++" {
+ 	__elem;                                                   \
+ })
+ 
++/* C++ forbids indirecting through void pointers, even in typeof. Decay
++ * array arguments so they still yield their element type. */
++#if defined(__cplusplus) && __has_builtin(__remove_pointer) && __has_builtin(__decay)
++#define os_get_pointee_type(ptr) __remove_pointer(__decay(__typeof__(ptr)))
++#else
++#define os_get_pointee_type(ptr)                                     \
++	_Pragma("clang diagnostic push")                             \
++	_Pragma("clang diagnostic ignored \"-Wvoid-ptr-dereference\"") \
++	__typeof__(*(ptr))                                            \
++	_Pragma("clang diagnostic pop")
++#endif
++
+ #endif /* _OS_ALLOC_UTIL_H */
+diff --git a/makedefs/MakeInc.def b/makedefs/MakeInc.def
+index 5f16e91..3fd133d 100644
+--- a/makedefs/MakeInc.def
++++ b/makedefs/MakeInc.def
+@@ -32,7 +32,7 @@ SUPPORTED_ARM_MACHINE_CONFIGS = NONE
+ SUPPORTED_ARM64_MACHINE_CONFIGS = NONE
+ else
+ SUPPORTED_ARM_MACHINE_CONFIGS = NONE
+-SUPPORTED_ARM64_MACHINE_CONFIGS = BCM2837 T6000 T8101 VMAPPLE
++SUPPORTED_ARM64_MACHINE_CONFIGS = S5L8960X BCM2837 T6000 T8101 VMAPPLE
+ 
+ endif
+ 
+@@ -59,6 +59,7 @@ COMPONENT_LIST	= osfmk bsd libkern iokit pexpert libsa security san
+ COMPONENT	= $(if $(word 2,$(subst /, ,$(RELATIVE_SOURCE_PATH))),$(word 2,$(subst /, ,$(RELATIVE_SOURCE_PATH))),$(firstword $(subst /, ,$(RELATIVE_SOURCE_PATH))))
+ COMPONENT_IMPORT_LIST = $(filter-out $(COMPONENT),$(COMPONENT_LIST))
+ 
++MACHINE_FLAGS_ARM64_S5L8960X = -DARM64_BOARD_CONFIG_S5L8960X -mcpu=cyclone
+ MACHINE_FLAGS_ARM64_T8101 = -DARM64_BOARD_CONFIG_T8101_T8103			-mcpu=apple-a14
+ MACHINE_FLAGS_ARM64_T6000 = -DARM64_BOARD_CONFIG_T6000 			-mcpu=apple-a14
+ MACHINE_FLAGS_ARM64_VMAPPLE = -DARM64_BOARD_CONFIG_VMAPPLE              -march=armv8.5a
+diff --git a/osfmk/arm/arm_init.c b/osfmk/arm/arm_init.c
+index 3c93b1c..5db3980 100644
+--- a/osfmk/arm/arm_init.c
++++ b/osfmk/arm/arm_init.c
+@@ -56,6 +56,7 @@
+ #endif
+ #include <pexpert/arm/consistent_debug.h>
+ #include <pexpert/device_tree.h>
++#include <kern/boot_progress.h>
+ #include <arm/proc_reg.h>
+ #include <arm/pmap.h>
+ #include <arm/caches_internal.h>
+@@ -342,6 +343,7 @@ arm_init(
+ 	uint64_t        xmaxmem;
+ 	thread_t        thread;
+ 
++	boot_progress_init(args);
+ 	arm_setup_pre_sign();
+ 
+ 	arm_slide_rebase_and_sign_image();
+@@ -358,6 +360,8 @@ arm_init(
+ #endif /* defined(HAS_APPLE_PAC) */
+ 
+ 	PE_init_platform(FALSE, args); /* Get platform expert set up */
++	boot_progress_configure();
++	boot_progress_stage(0x02, "platform expert ready");
+ 
+ #if __arm64__
+ 	configure_timer_apple_regs();
+@@ -400,6 +404,7 @@ arm_init(
+ #endif
+ 
+ 	ml_parse_cpu_topology();
++	boot_progress_stage(0x03, "CPU topology ready");
+ 
+ 
+ 	master_cpu = ml_get_boot_cpu_number();
+@@ -503,7 +508,10 @@ arm_init(
+ 	__builtin_arm_wsr("pan", 1);
+ #endif  /* __ARM_PAN_AVAILABLE__ */
+ 
++	boot_progress_stage(0x04, "arm_vm_init enter");
+ 	arm_vm_init(xmaxmem, args);
++	boot_progress_vm_ready();
++	boot_progress_stage(0x06, "arm_vm_init returned");
+ 
+ 	if (debug_boot_arg) {
+ 		patch_low_glo();
+@@ -547,6 +555,7 @@ arm_init(
+ 		disableConsoleOutput = FALSE;     /* Allow printfs to happen */
+ 	}
+ 	PE_create_console();
++	boot_progress_stage(0x07, "screen console configured");
+ 
+ 	/* setup console output */
+ 	PE_init_printf(FALSE);
+@@ -566,6 +575,7 @@ arm_init(
+ #endif
+ 
+ 	PE_init_platform(TRUE, &BootCpuData);
++	boot_progress_stage(0x08, "interrupt platform ready");
+ 
+ #if __arm64__
+ 	extern bool cpu_config_correct;
+diff --git a/osfmk/arm/cpuid.c b/osfmk/arm/cpuid.c
+index 2b5318a..a9be1f1 100644
+--- a/osfmk/arm/cpuid.c
++++ b/osfmk/arm/cpuid.c
+@@ -159,6 +159,9 @@ cpuid_get_cpufamily(void)
+ 
+ 	case CPU_VID_APPLE:
+ 		switch (cpuid_info()->arm_info.arm_part) {
++		case CPU_PART_CYCLONE:
++			cpufamily = CPUFAMILY_ARM_CYCLONE;
++			break;
+ 		case CPU_PART_TYPHOON:
+ 		case CPU_PART_TYPHOON_CAPRI:
+ 			cpufamily = CPUFAMILY_ARM_TYPHOON;
+@@ -225,6 +228,7 @@ cpuid_get_cpusubfamily(void)
+ 	}
+ 
+ 	switch (cpuid_info()->arm_info.arm_part) {
++	case CPU_PART_CYCLONE:
+ 	case CPU_PART_TYPHOON:
+ 	case CPU_PART_TWISTER:
+ 	case CPU_PART_HURRICANE:
+diff --git a/osfmk/arm/cpuid.h b/osfmk/arm/cpuid.h
+index c8dfef3..4fccf2d 100644
+--- a/osfmk/arm/cpuid.h
++++ b/osfmk/arm/cpuid.h
+@@ -110,6 +110,9 @@ typedef union {
+ /* H4 (ARMv7 architecture) */
+ #define CPU_PART_CORTEXA9           0xC09
+ 
++/* H6 (ARMv8 architecture) */
++#define CPU_PART_CYCLONE            0x1
++
+ /* H7 (ARMv8 architecture) */
+ #define CPU_PART_TYPHOON            0x2
+ 
+diff --git a/osfmk/arm/machine_routines.h b/osfmk/arm/machine_routines.h
+index 6b4d7e1..f336045 100644
+--- a/osfmk/arm/machine_routines.h
++++ b/osfmk/arm/machine_routines.h
+@@ -821,6 +821,7 @@ uint64_t ml_cluster_wfe_timeout(uint32_t wfe_cluster_id);
+ #ifdef MONITOR
+ #define MONITOR_SET_ENTRY       0x800   /* Set kernel entry point from monitor */
+ #define MONITOR_LOCKDOWN        0x801   /* Enforce kernel text/rodata integrity */
++boolean_t               machine_monitor_enabled(void);
+ unsigned long           monitor_call(uintptr_t callnum, uintptr_t arg1,
+     uintptr_t arg2, uintptr_t arg3);
+ #endif /* MONITOR */
+diff --git a/osfmk/arm/machine_routines_common.c b/osfmk/arm/machine_routines_common.c
+index bd14e4f..f2ee11a 100644
+--- a/osfmk/arm/machine_routines_common.c
++++ b/osfmk/arm/machine_routines_common.c
+@@ -36,6 +36,7 @@
+ #include <arm/machdep_call.h>
+ #include <arm/machine_routines.h>
+ #include <arm/rtclock.h>
++#include <kern/ast.h>
+ #include <kern/machine.h>
+ #include <kern/thread.h>
+ #include <kern/thread_group.h>
+@@ -54,6 +55,7 @@
+ 
+ #include <mach/machine.h>
+ #include <mach/machine/sdt.h>
++#include <sys/work_interval.h>
+ 
+ #if !HAS_CONTINUOUS_HWCLOCK
+ extern uint64_t mach_absolutetime_asleep;
+@@ -754,6 +756,47 @@ machine_work_interval_notify(thread_t thread,
+ }
+ 
+ 
++#if defined(__arm64__) && XNU_TARGET_OS_IOS
++void
++machine_work_interval_instance_ctl(thread_t thread, uint64_t work_interval_id,
++    uint32_t operation, struct work_interval_instance *instance)
++{
++	if (sched_perfcontrol_work_interval_ctl == sched_perfcontrol_work_interval_ctl_default) {
++		return;
++	}
++
++	struct perfcontrol_work_interval_instance control = {
++		.ctl = operation - WORK_INTERVAL_OPERATION_INSTANCE_START,
++		.create_flags = instance->wii_create_flags,
++		.complexity = instance->wii_complexity,
++		.thread_id = thread->thread_id,
++		.work_interval_id = work_interval_id,
++		.instance_id = instance->wii_instance_id,
++		.start = instance->wii_start,
++		.finish = operation == WORK_INTERVAL_OPERATION_INSTANCE_FINISH ? instance->wii_finish : 0,
++		.deadline = instance->wii_deadline,
++	};
++#if CONFIG_THREAD_GROUPS
++	struct thread_group *tg = thread_group_get(thread);
++	control.thread_group_id = thread_group_get_id(tg);
++	control.thread_group_data = thread_group_get_machine_data(tg);
++	uint32_t old_flags = thread_group_get_flags(tg);
++#endif
++	sched_perfcontrol_work_interval_ctl(FIND_PERFCONTROL_STATE(thread), &control);
++	if (operation == WORK_INTERVAL_OPERATION_INSTANCE_START) {
++		instance->wii_instance_id = control.instance_id;
++	}
++#if CONFIG_THREAD_GROUPS
++	if (operation == WORK_INTERVAL_OPERATION_INSTANCE_UPDATE &&
++	    old_flags != thread_group_get_flags(tg)) {
++		spl_t s = splsched();
++		ast_on(AST_PREEMPT);
++		splx(s);
++	}
++#endif
++}
++#endif
++
+ void
+ machine_perfcontrol_deadline_passed(uint64_t deadline)
+ {
+diff --git a/osfmk/arm/pmap.c b/osfmk/arm/pmap.c
+index a0fdbc9..338c113 100644
+--- a/osfmk/arm/pmap.c
++++ b/osfmk/arm/pmap.c
+@@ -37,6 +37,7 @@
+ #include <mach/machine/vm_types.h>
+ 
+ #include <mach/boolean.h>
++#include <kern/a7_trustcache.h>
+ #include <kern/bits.h>
+ #include <kern/thread.h>
+ #include <kern/sched.h>
+@@ -825,6 +826,11 @@ static void pmap_pin_kernel_pages(vm_offset_t kva, size_t nbytes);
+ 
+ static void pmap_unpin_kernel_pages(vm_offset_t kva, size_t nbytes);
+ 
++static void pmap_phys_write_disable(vm_address_t va);
++
++extern void pmap_ppl_lockdown_pages(vm_address_t kva, vm_size_t size, uint64_t lockdown_flag, bool ppl_writable);
++extern void pmap_ppl_unlockdown_pages(vm_address_t kva, vm_size_t size, uint64_t lockdown_flag, bool ppl_writable);
++
+ static void pmap_trim_self(pmap_t pmap);
+ static void pmap_trim_subord(pmap_t subord);
+ 
+@@ -2471,7 +2477,14 @@ pmap_virtual_region(
+ 		ret = TRUE;
+ 	}
+ 
+-	if (region_select == 3) {
++	unsigned int prefix_region = 3;
++#if defined(ARM64_BOARD_CONFIG_S5L8960X)
++	/* Keep enumeration contiguous when the bootstrap region covers low globals. */
++	if ((gVirtBase & low_global_vr_mask) == LOW_GLOBAL_BASE_ADDRESS) {
++		prefix_region = 2;
++	}
++#endif
++	if (region_select == prefix_region) {
+ 		/* In this config, we allow the bootstrap mappings to occupy the same
+ 		 * page table pages as the heap.
+ 		 */
+@@ -12312,6 +12325,115 @@ pmap_load_image4_trust_cache(struct pmap_image4_trust_cache __unused *trust_cach
+ 	return PMAP_TC_UNKNOWN_FORMAT;
+ }
+ 
++#if defined(ARM64_BOARD_CONFIG_S5L8960X) && !XNU_MONITOR && !PMAP_CS
++/* Apple Inc. 19H422 ARM64 non-PPL behavior, recovered from the original
++ * J96 kernel (pmap_cs_enabled at 0xfffffff00727e588; Image4 entries follow).
++ * Keep the original fatal diagnostics' pmap.c locations when restoring them.
++ */
++static uint64_t pmap_image4_data[2048 / sizeof(uint64_t)];
++
++bool
++pmap_cs_enabled(void)
++{
++	return false;
++}
++
++void *
++pmap_image4_pmap_data(size_t *allocated_size)
++{
++	if (allocated_size != NULL) {
++		*allocated_size = sizeof(pmap_image4_data);
++	}
++	return pmap_image4_data;
++}
++
++static void
++pmap_image4_check_nonce_index(img4_nonce_domain_index_t ndi, int line)
++{
++	if (ndi >= _IMG4_NONCE_DOMAIN_INDEX_CNT) {
++		(panic)("PMAP_IMG4: invalid nonce domain index: %llu @%s:%d",
++		    (unsigned long long)ndi, "pmap.c", line);
++	}
++}
++
++static void
++pmap_image4_check_nonce_address(const img4_nonce_t *nonce)
++{
++	vm_address_t address = (vm_address_t)nonce;
++	if (address == 0) {
++		(panic)("PMAP_CS: passed in a NULL address @%s:%d", "pmap.c", 15390);
++	}
++	if (address < VM_MIN_KERNEL_ADDRESS || address > VM_MAX_KERNEL_ADDRESS) {
++		(panic)("PMAP_CS: address not within kernel memory: %p @%s:%d",
++		    (void *)address, "pmap.c", 15392);
++	}
++	address += sizeof(*nonce) - 1;
++	if (address < VM_MIN_KERNEL_ADDRESS || address > VM_MAX_KERNEL_ADDRESS) {
++		(panic)("PMAP_CS: address end not within kernel memory: %p @%s:%d",
++		    (void *)address, "pmap.c", 15402);
++	}
++}
++
++void
++pmap_image4_set_nonce(img4_nonce_domain_index_t ndi, const img4_nonce_t *nonce)
++{
++	pmap_image4_check_nonce_index(ndi, 19942);
++	pmap_image4_check_nonce_address(nonce);
++	img4_nonce_t local_nonce;
++	memcpy(&local_nonce, nonce, sizeof(local_nonce));
++	const img4_runtime_t *runtime = img4if->i4if_v7.runtime_pmap_cs;
++	if (runtime->i4rt_version >= 5) {
++		runtime->i4rt_set_nonce(runtime, ndi, &local_nonce);
++	}
++}
++
++void
++pmap_image4_roll_nonce(img4_nonce_domain_index_t ndi)
++{
++	pmap_image4_check_nonce_index(ndi, 19974);
++	const img4_runtime_t *runtime = img4if->i4if_v7.runtime_pmap_cs;
++	if (runtime->i4rt_version >= 5) {
++		runtime->i4rt_roll_nonce(runtime, ndi);
++	}
++}
++
++errno_t
++pmap_image4_copy_nonce(img4_nonce_domain_index_t ndi, img4_nonce_t *nonce_out)
++{
++	pmap_image4_check_nonce_index(ndi, 20004);
++	const img4_runtime_t *runtime = img4if->i4if_v7.runtime_pmap_cs;
++	if (runtime->i4rt_version >= 5) {
++		return runtime->i4rt_copy_nonce(runtime, ndi, nonce_out);
++	}
++	return ENOENT;
++}
++
++static void __attribute__((noreturn))
++pmap_image4_reject_object(img4_runtime_object_spec_index_t obj_spec_index)
++{
++	if (obj_spec_index == IMG4_RUNTIME_OBJECT_SPEC_INDEX_SUPPLEMENTAL_ROOT) {
++		(panic)("PMAP_IMG4: platform does not allow operations on the supplemental root @%s:%d",
++		    "pmap.c", 20056);
++	}
++	(panic)("PMAP_IMG4: invalid object spec index: %llu @%s:%d",
++	    (unsigned long long)obj_spec_index, "pmap.c", 20062);
++}
++
++errno_t
++pmap_image4_execute_object(img4_runtime_object_spec_index_t obj_spec_index,
++    const img4_buff_t *payload __unused, const img4_buff_t *manifest __unused)
++{
++	pmap_image4_reject_object(obj_spec_index);
++}
++
++errno_t
++pmap_image4_copy_object(img4_runtime_object_spec_index_t obj_spec_index,
++    vm_address_t object_out __unused, size_t *object_length __unused)
++{
++	pmap_image4_reject_object(obj_spec_index);
++}
++#endif
++
+ bool
+ pmap_in_ppl(void)
+ {
+@@ -12385,9 +12507,14 @@ pmap_is_trust_cache_loaded(const uuid_t uuid)
+ {
+ #if XNU_MONITOR
+ 	return pmap_is_trust_cache_loaded_ppl(uuid);
++#else
++#if defined(APPLECYCLONE) && (DEVELOPMENT || DEBUG)
++	return pmap_is_trust_cache_loaded_internal(uuid) ||
++	       a7_is_runtime_trust_cache_loaded(uuid) != 0;
+ #else
+ 	return pmap_is_trust_cache_loaded_internal(uuid);
+ #endif
++#endif
+ }
+ 
+ MARK_AS_PMAP_TEXT bool
+@@ -12437,9 +12564,14 @@ pmap_lookup_in_loaded_trust_caches(const uint8_t cdhash[CS_CDHASH_LEN])
+ {
+ #if XNU_MONITOR
+ 	return pmap_lookup_in_loaded_trust_caches_ppl(cdhash);
++#else
++#if defined(APPLECYCLONE) && (DEVELOPMENT || DEBUG)
++	return pmap_lookup_in_loaded_trust_caches_internal(cdhash) ||
++	       a7_lookup_in_runtime_trust_cache(cdhash) != 0;
+ #else
+ 	return pmap_lookup_in_loaded_trust_caches_internal(cdhash);
+ #endif
++#endif
+ }
+ 
+ MARK_AS_PMAP_TEXT uint32_t
+diff --git a/osfmk/arm/pmap/pmap_data.h b/osfmk/arm/pmap/pmap_data.h
+index 9d1f100..92243c1 100644
+--- a/osfmk/arm/pmap/pmap_data.h
++++ b/osfmk/arm/pmap/pmap_data.h
+@@ -856,6 +856,10 @@ typedef struct {
+ 	unsigned short wiredcnt;
+ } ptd_info_t;
+ 
++#ifdef PVH_FLAG_IOMMU
++struct ppl_iommu_state;
++#endif
++
+ /**
+  * Page Table Descriptor (PTD).
+  *
+@@ -882,6 +886,9 @@ typedef struct pt_desc {
+ 	/* Each page table is either owned by a pmap or a specific IOMMU. */
+ 	union {
+ 		struct pmap *pmap;
++#ifdef PVH_FLAG_IOMMU
++		const struct ppl_iommu_state *iommu;
++#endif
+ 	};
+ 
+ 	/**
+@@ -965,6 +972,19 @@ ptep_get_pmap(const pt_entry_t *ptep)
+ 	return ptep_get_ptd(ptep)->pmap;
+ }
+ 
++#ifdef PVH_FLAG_IOMMU
++/* Resolve the IOMMU owner for panic diagnostics as in tools/lldbmacros/pmap.py. */
++static inline const struct ppl_iommu_state *
++ptep_get_iommu(const pt_entry_t *ptep)
++{
++	const pt_entry_t *untagged_ptep = pvh_strip_ptep(ptep);
++	if ((vm_offset_t)ptep & PVH_FLAG_IOMMU_TABLE) {
++		return ptep_get_ptd(untagged_ptep)->iommu;
++	}
++	return (const struct ppl_iommu_state *)untagged_ptep;
++}
++#endif
++
+ 
+ /**
+  * Given an arbitrary translation table entry, get the page table descriptor
+diff --git a/osfmk/arm/pmap/pmap_misc.c b/osfmk/arm/pmap/pmap_misc.c
+index cb97411..0c6452c 100644
+--- a/osfmk/arm/pmap/pmap_misc.c
++++ b/osfmk/arm/pmap/pmap_misc.c
+@@ -37,3 +37,11 @@
+  * own file.
+  */
+ 
++#if defined(APPLECYCLONE) && SCHED_PREEMPTION_DISABLE_DEBUG && (DEBUG || DEVELOPMENT)
++/* Use the RELEASE pmap check observed in 19H422 on Cyclone development builds. */
++bool
++pmap_pending_preemption(void)
++{
++	return _pmap_pending_preemption_real();
++}
++#endif
+diff --git a/osfmk/arm/proc_reg.h b/osfmk/arm/proc_reg.h
+index 60248c3..21d6b34 100644
+--- a/osfmk/arm/proc_reg.h
++++ b/osfmk/arm/proc_reg.h
+@@ -305,7 +305,7 @@
+ #define L2_SWAY         (L2_CSIZE - L2_NWAY)     /* set size 1<<MMU_SWAY */
+ #define L2_NSET         (L2_SWAY - L2_CLINE)     /* lines per way 1<<MMU_NSET */
+ 
+-#elif defined (APPLETYPHOON)
++#elif defined (APPLECYCLONE) || defined (APPLETYPHOON)
+ 
+ /* I-Cache */
+ #define MMU_I_CLINE 6                      /* cache line size as 1<<MMU_I_CLINE (64) */
+diff --git a/osfmk/arm64/arm_vm_init.c b/osfmk/arm64/arm_vm_init.c
+index 94e26ed..22cfb6c 100644
+--- a/osfmk/arm64/arm_vm_init.c
++++ b/osfmk/arm64/arm_vm_init.c
+@@ -42,6 +42,7 @@
+ #include <machine/atomic.h>
+ #include <arm64/proc_reg.h>
+ #include <arm64/lowglobals.h>
++#include <kern/boot_progress.h>
+ #include <arm/cpu_data_internal.h>
+ #include <arm/misc_protos.h>
+ #include <pexpert/arm64/boot.h>
+@@ -2109,9 +2110,13 @@ arm_vm_init(uint64_t memory_size, boot_args * args)
+ 	arm_set_user_tbi();
+ 
+ 	arm_vm_physmap_init(args);
++	boot_progress_stage(0x05, "VM tables switching");
++	boot_progress_unmap();
+ 	set_mmu_ttb_alternate(cpu_ttep & TTBR_BADDR_MASK);
+ 
++#if !defined(ARM64_BOARD_CONFIG_S5L8960X)
+ 	ml_enable_monitor();
++#endif
+ 
+ 	set_mmu_ttb(invalid_ttep & TTBR_BADDR_MASK);
+ 
+diff --git a/osfmk/arm64/caches_asm.s b/osfmk/arm64/caches_asm.s
+index 22c6910..abb0d84 100644
+--- a/osfmk/arm64/caches_asm.s
++++ b/osfmk/arm64/caches_asm.s
+@@ -286,6 +286,28 @@ LEXT(CleanPoC_DcacheRegion)
+ #endif /* defined(APPLE_ARM64_ARCH_FAMILY) */
+ 
+ 
++#if defined(APPLECYCLONE)
++	.text
++	.align 2
++	.globl EXT(CleanPoC_DcacheRegion_Force_nopreempt)
++LEXT(CleanPoC_DcacheRegion_Force_nopreempt)
++	ARM64_STACK_PROLOG
++	PUSH_FRAME
++	isb		sy
++	ARM64_IS_PCORE x15
++	ARM64_READ_EP_SPR x15, x14, EHID4, HID4
++	and		x14, x14, (~ARM64_REG_HID4_DisDcMVAOps)
++	ARM64_WRITE_EP_SPR x15, x14, EHID4, HID4
++	isb		sy
++	bl		EXT(CleanPoC_DcacheRegion_internal)
++	isb		sy
++	orr		x14, x14, ARM64_REG_HID4_DisDcMVAOps
++	ARM64_WRITE_EP_SPR x15, x14, EHID4, HID4
++	isb		sy
++	POP_FRAME
++	ARM64_STACK_EPILOG
++#endif /* APPLECYCLONE */
++
+ /*
+  *	void CleanPoC_DcacheRegion_Force(vm_offset_t va, size_t length)
+  *
+diff --git a/osfmk/arm64/corecrypto/arm64_isa_compatibility.h b/osfmk/arm64/corecrypto/arm64_isa_compatibility.h
+index b9549da..cca31ea 100644
+--- a/osfmk/arm64/corecrypto/arm64_isa_compatibility.h
++++ b/osfmk/arm64/corecrypto/arm64_isa_compatibility.h
+@@ -28,7 +28,7 @@
+ // #include <Availability.h>
+ #include <sys/cdefs.h>
+ 
+-#if defined(__clang__) && ((defined(__apple_build_version__) && __apple_build_version__ > 5010000))
++#if defined(__clang__) && (!defined(__apple_build_version__) || __apple_build_version__ > 5010000)
+ #define __USES_V_CRYPTO_INTRINSICS 1
+ #else
+ #define __USES_V_CRYPTO_INTRINSICS 0
+diff --git a/osfmk/arm64/cpu.c b/osfmk/arm64/cpu.c
+index 68df6da..6020106 100644
+--- a/osfmk/arm64/cpu.c
++++ b/osfmk/arm64/cpu.c
+@@ -97,7 +97,7 @@ extern void exc_vectors_table;
+ 
+ extern void __attribute__((noreturn)) arm64_prepare_for_sleep(boolean_t deep_sleep, unsigned int cpu, uint64_t entry_pa);
+ extern void arm64_force_wfi_clock_gate(void);
+-#if defined(APPLETYPHOON)
++#if defined(APPLECYCLONE) || defined(APPLETYPHOON)
+ // <rdar://problem/15827409>
+ extern void typhoon_prepare_for_wfi(void);
+ extern void typhoon_return_from_wfi(void);
+@@ -118,6 +118,11 @@ sysreg_restore_t sysreg_restore __attribute__((section("__DATA, __const"))) = {
+ //  1 : normal
+ //  2 : overhead simulation (delay & flags)
+ TUNABLE(unsigned int, wfi, "wfi", 1);
++#if defined(APPLECYCLONE) && (DEVELOPMENT || DEBUG)
++/* Diagnostic counters for non-retention WFI validation on A7. */
++uint64_t a7_wfi_reset_count[MAX_CPUS];
++uint64_t a7_wfi_inplace_count[MAX_CPUS];
++#endif
+ #if DEVELOPMENT || DEBUG
+ 
+ // wfi_flags
+@@ -552,7 +557,11 @@ cpu_idle(void)
+ 
+ 	cpu_data_ptr->cpu_active_thread = current_thread();
+ 
++#if defined(APPLECYCLONE)
++	if (cpu_data_ptr->cpu_idle_notify != NULL) {
++#else
+ 	if (wfi && (cpu_data_ptr->cpu_idle_notify != NULL)) {
++#endif
+ 		cpu_data_ptr->cpu_idle_notify(cpu_data_ptr->cpu_id, TRUE, &new_idle_timeout_ticks);
+ 	}
+ 
+@@ -590,7 +599,7 @@ cpu_idle(void)
+ 		}
+ #endif /* DEVELOPMENT || DEBUG */
+ 
+-#if defined(APPLETYPHOON)
++#if defined(APPLECYCLONE) || defined(APPLETYPHOON)
+ 		// <rdar://problem/15827409> CPU1 Stuck in WFIWT Because of MMU Prefetch
+ 		typhoon_prepare_for_wfi();
+ #endif
+@@ -601,7 +610,7 @@ cpu_idle(void)
+ 		__builtin_arm_wfi();
+ #endif
+ 
+-#if defined(APPLETYPHOON)
++#if defined(APPLECYCLONE) || defined(APPLETYPHOON)
+ 		// <rdar://problem/15827409> CPU1 Stuck in WFIWT Because of MMU Prefetch
+ 		typhoon_return_from_wfi();
+ #endif
+@@ -651,6 +660,7 @@ cpu_idle_exit(boolean_t from_reset)
+ 
+ 	assert(exception_stack_pointer() != 0);
+ 
++
+ 	/* Back from WFI, unlock OSLAR and EDLAR. */
+ 	if (from_reset) {
+ 		configure_coresight_registers(cpu_data_ptr);
+@@ -664,7 +674,11 @@ cpu_idle_exit(boolean_t from_reset)
+ 	mt_cpu_run(cpu_data_ptr);
+ #endif /* MONOTONIC */
+ 
++#if defined(APPLECYCLONE)
++	if (cpu_data_ptr->cpu_idle_notify != NULL) {
++#else
+ 	if (wfi && (cpu_data_ptr->cpu_idle_notify != NULL)) {
++#endif
+ 		cpu_data_ptr->cpu_idle_notify(cpu_data_ptr->cpu_id, FALSE, &new_idle_timeout_ticks);
+ 	}
+ 
+@@ -679,6 +693,12 @@ cpu_idle_exit(boolean_t from_reset)
+ 		timer_resync_deadlines();
+ 	}
+ 
++#if defined(APPLECYCLONE) && (DEVELOPMENT || DEBUG)
++	if (wfi == 1) {
++		uint64_t *count = from_reset ? a7_wfi_reset_count : a7_wfi_inplace_count;
++		os_atomic_inc(&count[cpu_data_ptr->cpu_number], relaxed);
++	}
++#endif
+ 	Idle_load_context();
+ }
+ 
+@@ -1189,7 +1209,28 @@ cpu_machine_idle_init(boolean_t from_boot)
+ 		ResetHandlerData.cpu_data_entries = ml_static_vtop((vm_offset_t)CpuDataEntries);
+ 
+ #ifdef MONITOR
+-		monitor_call(MONITOR_SET_ENTRY, (uintptr_t)ml_static_vtop((vm_offset_t)&LowResetVectorBase), 0, 0);
++		if (machine_monitor_enabled()) {
++			monitor_call(MONITOR_SET_ENTRY, (uintptr_t)ml_static_vtop((vm_offset_t)&LowResetVectorBase), 0, 0);
++		} else {
++			bool reset_ready = false;
++#if defined(APPLECYCLONE)
++			unsigned int boot_wfi;
++			unsigned int reset_size;
++			void const *reset_property;
++
++			/* The loader sets this only after both EL3 reset vectors are installed. */
++			reset_ready = PE_parse_boot_argn("wfi", &boot_wfi, sizeof(boot_wfi)) &&
++			    boot_wfi == 1 && SecureDTLookupEntry(NULL, "/chosen", &entry) == kSuccess &&
++			    SecureDTGetProperty(entry, "a7-wfi-reset", &reset_property, &reset_size) == kSuccess &&
++			    reset_size == sizeof(uint32_t) && *(const uint32_t *)reset_property == 1;
++#endif
++			if (!reset_ready) {
++				if (wfi != 0) {
++					idle_enable = FALSE;
++				}
++				wfi = 0;
++			}
++		}
+ #elif !defined(NO_MONITOR)
+ #error MONITOR undefined, WFI power gating may not operate correctly
+ #endif /* MONITOR */
+diff --git a/osfmk/arm64/genassym.c b/osfmk/arm64/genassym.c
+index 08f6d40..b232e4d 100644
+--- a/osfmk/arm64/genassym.c
++++ b/osfmk/arm64/genassym.c
+@@ -291,6 +291,11 @@ main(int     argc,
+ 	DECLARE("BA_MEM_SIZE", offsetof(struct boot_args, memSize));
+ 	DECLARE("BA_TOP_OF_KERNEL_DATA", offsetof(struct boot_args, topOfKernelData));
+ 	DECLARE("BA_BOOT_FLAGS", offsetof(struct boot_args, bootFlags));
++	DECLARE("BA_VIDEO_BASE", offsetof(struct boot_args, Video.v_baseAddr));
++	DECLARE("BA_VIDEO_WIDTH", offsetof(struct boot_args, Video.v_width));
++	DECLARE("BA_VIDEO_HEIGHT", offsetof(struct boot_args, Video.v_height));
++	DECLARE("BA_VIDEO_ROWBYTES", offsetof(struct boot_args, Video.v_rowBytes));
++	DECLARE("BA_VIDEO_DEPTH", offsetof(struct boot_args, Video.v_depth));
+ 
+ 	DECLARE("SR_RESTORE_TCR_EL1", offsetof(struct sysreg_restore, tcr_el1));
+ 
+diff --git a/osfmk/arm64/kpc.c b/osfmk/arm64/kpc.c
+new file mode 100644
+index 0000000..48fd3d7
+--- /dev/null
++++ b/osfmk/arm64/kpc.c
+@@ -0,0 +1,1117 @@
++/*
++ * Copyright (c) 2012-2018 Apple Inc. All rights reserved.
++ *
++ * @APPLE_OSREFERENCE_LICENSE_HEADER_START@
++ *
++ * This file contains Original Code and/or Modifications of Original Code
++ * as defined in and that are subject to the Apple Public Source License
++ * Version 2.0 (the 'License'). You may not use this file except in
++ * compliance with the License. The rights granted to you under the License
++ * may not be used to create, or enable the creation or redistribution of,
++ * unlawful or unlicensed copies of an Apple operating system, or to
++ * circumvent, violate, or enable the circumvention or violation of, any
++ * terms of an Apple operating system software license agreement.
++ *
++ * Please obtain a copy of the License at
++ * http://www.opensource.apple.com/apsl/ and read it before using this file.
++ *
++ * The Original Code and all software distributed under the License are
++ * distributed on an 'AS IS' basis, WITHOUT WARRANTY OF ANY KIND, EITHER
++ * EXPRESS OR IMPLIED, AND APPLE HEREBY DISCLAIMS ALL SUCH WARRANTIES,
++ * INCLUDING WITHOUT LIMITATION, ANY WARRANTIES OF MERCHANTABILITY,
++ * FITNESS FOR A PARTICULAR PURPOSE, QUIET ENJOYMENT OR NON-INFRINGEMENT.
++ * Please see the License for the specific language governing rights and
++ * limitations under the License.
++ *
++ * @APPLE_OSREFERENCE_LICENSE_HEADER_END@
++ */
++
++#include <arm/cpu_data_internal.h>
++#include <arm/cpu_internal.h>
++#include <kern/cpu_number.h>
++#include <kern/kpc.h>
++#include <kern/thread.h>
++#include <kern/processor.h>
++#include <mach/mach_types.h>
++#include <machine/machine_routines.h>
++#include <stdint.h>
++#include <sys/errno.h>
++
++/* Cyclone samples the interrupt frame and has no hardware PC capture. */
++int kpc_pc_capture = 0;
++
++#if APPLE_ARM64_ARCH_FAMILY
++
++#if MONOTONIC
++#include <kern/monotonic.h>
++#endif /* MONOTONIC */
++
++void kpc_pmi_handler(unsigned int ctr);
++
++/*
++ * PMCs 8 and 9 were added to Hurricane and to maintain the existing bit
++ * positions of the other PMCs, their configuration bits start at position 32.
++ */
++#define PMCR_PMC_8_9_OFFSET     (32)
++#define PMCR_PMC_8_9_SHIFT(PMC) (((PMC) - 8) + PMCR_PMC_8_9_OFFSET)
++#define PMCR_PMC_SHIFT(PMC)     (((PMC) <= 7) ? (PMC) : \
++	                          PMCR_PMC_8_9_SHIFT(PMC))
++
++/*
++ * PMCR0 controls enabling, interrupts, and overflow of performance counters.
++ */
++
++/* PMC is enabled */
++#define PMCR0_PMC_ENABLE_MASK(PMC)  (UINT64_C(0x1) << PMCR_PMC_SHIFT(PMC))
++#define PMCR0_PMC_DISABLE_MASK(PMC) (~PMCR0_PMC_ENABLE_MASK(PMC))
++
++/* overflow on a PMC generates an interrupt */
++#define PMCR0_PMI_OFFSET            (12)
++#define PMCR0_PMI_SHIFT(PMC)        (PMCR0_PMI_OFFSET + PMCR_PMC_SHIFT(PMC))
++#define PMCR0_PMI_ENABLE_MASK(PMC)  (UINT64_C(1) << PMCR0_PMI_SHIFT(PMC))
++#define PMCR0_PMI_DISABLE_MASK(PMC) (~PMCR0_PMI_ENABLE_MASK(PMC))
++
++/* disable counting when a PMI is signaled (except for AIC interrupts) */
++#define PMCR0_DISCNT_SHIFT        (20)
++#define PMCR0_DISCNT_ENABLE_MASK  (UINT64_C(1) << PMCR0_DISCNT_SHIFT)
++#define PMCR0_DISCNT_DISABLE_MASK (~PMCR0_DISCNT_ENABLE_MASK)
++
++/* 21 unused */
++
++/* block PMIs until ERET retires */
++#define PMCR0_WFRFE_SHIFT        (22)
++#define PMCR0_WFRFE_ENABLE_MASK  (UINT64_C(1) << PMCR0_WFRE_SHIFT)
++#define PMCR0_WFRFE_DISABLE_MASK (~PMCR0_WFRFE_ENABLE_MASK)
++
++/* count global L2C events */
++#define PMCR0_L2CGLOBAL_SHIFT        (23)
++#define PMCR0_L2CGLOBAL_ENABLE_MASK  (UINT64_C(1) << PMCR0_L2CGLOBAL_SHIFT)
++#define PMCR0_L2CGLOBAL_DISABLE_MASK (~PMCR0_L2CGLOBAL_ENABLE_MASK)
++
++/* allow user mode access to configuration registers */
++#define PMCR0_USEREN_SHIFT        (30)
++#define PMCR0_USEREN_ENABLE_MASK  (UINT64_C(1) << PMCR0_USEREN_SHIFT)
++#define PMCR0_USEREN_DISABLE_MASK (~PMCR0_USEREN_ENABLE_MASK)
++
++/* force the CPMU clocks in case of a clocking bug */
++#define PMCR0_CLKEN_SHIFT        (31)
++#define PMCR0_CLKEN_ENABLE_MASK  (UINT64_C(1) << PMCR0_CLKEN_SHIFT)
++#define PMCR0_CLKEN_DISABLE_MASK (~PMCR0_CLKEN_ENABLE_MASK)
++
++/* 32 - 44 mirror the low bits for PMCs 8 and 9 */
++
++/* PMCR1 enables counters in different processor modes */
++
++#define PMCR1_EL0_A32_OFFSET (0)
++#define PMCR1_EL0_A64_OFFSET (8)
++#define PMCR1_EL1_A64_OFFSET (16)
++#define PMCR1_EL3_A64_OFFSET (24)
++
++#define PMCR1_EL0_A32_SHIFT(PMC) (PMCR1_EL0_A32_OFFSET + PMCR_PMC_SHIFT(PMC))
++#define PMCR1_EL0_A64_SHIFT(PMC) (PMCR1_EL0_A64_OFFSET + PMCR_PMC_SHIFT(PMC))
++#define PMCR1_EL1_A64_SHIFT(PMC) (PMCR1_EL1_A64_OFFSET + PMCR_PMC_SHIFT(PMC))
++#define PMCR1_EL3_A64_SHIFT(PMC) (PMCR1_EL0_A64_OFFSET + PMCR_PMC_SHIFT(PMC))
++
++#define PMCR1_EL0_A32_ENABLE_MASK(PMC) (UINT64_C(1) << PMCR1_EL0_A32_SHIFT(PMC))
++#define PMCR1_EL0_A64_ENABLE_MASK(PMC) (UINT64_C(1) << PMCR1_EL0_A64_SHIFT(PMC))
++#define PMCR1_EL1_A64_ENABLE_MASK(PMC) (UINT64_C(1) << PMCR1_EL1_A64_SHIFT(PMC))
++/* PMCR1_EL3_A64 is not supported on PMCs 8 and 9 */
++#if NO_MONITOR
++#define PMCR1_EL3_A64_ENABLE_MASK(PMC) UINT64_C(0)
++#else
++#define PMCR1_EL3_A64_ENABLE_MASK(PMC) (UINT64_C(1) << PMCR1_EL3_A64_SHIFT(PMC))
++#endif
++
++#define PMCR1_EL_ALL_ENABLE_MASK(PMC) (PMCR1_EL0_A32_ENABLE_MASK(PMC) | \
++	                               PMCR1_EL0_A64_ENABLE_MASK(PMC) | \
++	                               PMCR1_EL1_A64_ENABLE_MASK(PMC) | \
++	                               PMCR1_EL3_A64_ENABLE_MASK(PMC))
++#define PMCR1_EL_ALL_DISABLE_MASK(PMC) (~PMCR1_EL_ALL_ENABLE_MASK(PMC))
++
++/* PMESR0 and PMESR1 are event selection registers */
++
++/* PMESR0 selects which event is counted on PMCs 2, 3, 4, and 5 */
++/* PMESR1 selects which event is counted on PMCs 6, 7, 8, and 9 */
++
++#define PMESR_PMC_WIDTH           (8)
++#define PMESR_PMC_MASK            (UINT8_MAX)
++#define PMESR_SHIFT(PMC, OFF)     (8 * ((PMC) - (OFF)))
++#define PMESR_EVT_MASK(PMC, OFF)  (PMESR_PMC_MASK << PMESR_SHIFT(PMC, OFF))
++#define PMESR_EVT_CLEAR(PMC, OFF) (~PMESR_EVT_MASK(PMC, OFF))
++
++#define PMESR_EVT_DECODE(PMESR, PMC, OFF) \
++	(((PMESR) >> PMESR_SHIFT(PMC, OFF)) & PMESR_PMC_MASK)
++#define PMESR_EVT_ENCODE(EVT, PMC, OFF) \
++	(((EVT) & PMESR_PMC_MASK) << PMESR_SHIFT(PMC, OFF))
++
++/*
++ * The low 8 bits of a configuration words select the event to program on
++ * PMESR{0,1}. Bits 16-19 are mapped to PMCR1 bits.
++ */
++#define CFGWORD_EL0A32EN_MASK (0x10000)
++#define CFGWORD_EL0A64EN_MASK (0x20000)
++#define CFGWORD_EL1EN_MASK    (0x40000)
++#define CFGWORD_EL3EN_MASK    (0x80000)
++#define CFGWORD_ALLMODES_MASK (0xf0000)
++
++/* ACC offsets for PIO */
++#define ACC_CPMU_PMC0_OFFSET (0x200)
++#define ACC_CPMU_PMC8_OFFSET (0x280)
++
++/*
++ * Macros for reading and writing system registers.
++ *
++ * SR must be one of the SREG_* defines above.
++ */
++#define SREG_WRITE(SR, V) __asm__ volatile("msr " __MSR_STR(SR) ", %0\n\tisb" : : "r"(V))
++#define SREG_READ(SR)     ({ uint64_t VAL; \
++	                     __asm__ volatile("mrs %0, " __MSR_STR(SR) : "=r"(VAL)); \
++	                     VAL; })
++
++/*
++ * Configuration registers that can be controlled by RAWPMU:
++ *
++ * All: PMCR2-4, OPMAT0-1, OPMSK0-1.
++ * Typhoon/Twister/Hurricane: PMMMAP, PMTRHLD2/4/6.
++ */
++#if HAS_EARLY_APPLE_CPMU
++#define RAWPMU_CONFIG_COUNT 7
++#else /* HAS_EARLY_APPLE_CPMU */
++#define RAWPMU_CONFIG_COUNT 11
++#endif /* !HAS_EARLY_APPLE_CPMU */
++
++/* TODO: allocate dynamically */
++static uint64_t saved_PMCR[MAX_CPUS][2];
++static uint64_t saved_PMESR[MAX_CPUS][2];
++static uint64_t saved_RAWPMU[MAX_CPUS][RAWPMU_CONFIG_COUNT];
++static uint64_t saved_counter[MAX_CPUS][KPC_MAX_COUNTERS];
++static uint64_t kpc_running_cfg_pmc_mask = 0;
++static uint32_t kpc_running_classes = 0;
++static uint32_t kpc_configured = 0;
++
++#ifdef KPC_DEBUG
++static void
++dump_regs(void)
++{
++	uint64_t val;
++	kprintf("PMCR0 = 0x%" PRIx64 "\n", SREG_READ(PMCR0_EL1));
++	kprintf("PMCR1 = 0x%" PRIx64 "\n", SREG_READ(PMCR1_EL1));
++	kprintf("PMCR2 = 0x%" PRIx64 "\n", SREG_READ(PMCR2_EL1));
++	kprintf("PMCR3 = 0x%" PRIx64 "\n", SREG_READ(PMCR3_EL1));
++	kprintf("PMCR4 = 0x%" PRIx64 "\n", SREG_READ(PMCR4_EL1));
++	kprintf("PMESR0 = 0x%" PRIx64 "\n", SREG_READ(PMESR0_EL1));
++	kprintf("PMESR1 = 0x%" PRIx64 "\n", SREG_READ(PMESR1_EL1));
++
++	kprintf("PMC0 = 0x%" PRIx64 "\n", SREG_READ(PMC0));
++	kprintf("PMC1 = 0x%" PRIx64 "\n", SREG_READ(PMC1));
++	kprintf("PMC2 = 0x%" PRIx64 "\n", SREG_READ(PMC2));
++	kprintf("PMC3 = 0x%" PRIx64 "\n", SREG_READ(PMC3));
++	kprintf("PMC4 = 0x%" PRIx64 "\n", SREG_READ(PMC4));
++	kprintf("PMC5 = 0x%" PRIx64 "\n", SREG_READ(PMC5));
++	kprintf("PMC6 = 0x%" PRIx64 "\n", SREG_READ(PMC6));
++	kprintf("PMC7 = 0x%" PRIx64 "\n", SREG_READ(PMC7));
++
++#if (KPC_ARM64_CONFIGURABLE_COUNT > 6)
++	kprintf("PMC8 = 0x%" PRIx64 "\n", SREG_READ(PMC8));
++	kprintf("PMC9 = 0x%" PRIx64 "\n", SREG_READ(PMC9));
++#endif
++}
++#endif
++
++static boolean_t
++enable_counter(uint32_t counter)
++{
++	uint64_t pmcr0 = 0;
++	boolean_t counter_running, pmi_enabled, enabled;
++
++	pmcr0 = SREG_READ(PMCR0_EL1) | 0x3 /* leave the fixed counters enabled for monotonic */;
++
++	counter_running = (pmcr0 & PMCR0_PMC_ENABLE_MASK(counter)) != 0;
++	pmi_enabled = (pmcr0 & PMCR0_PMI_ENABLE_MASK(counter)) != 0;
++
++	enabled = counter_running && pmi_enabled;
++
++	if (!enabled) {
++		pmcr0 |= PMCR0_PMC_ENABLE_MASK(counter);
++		pmcr0 |= PMCR0_PMI_ENABLE_MASK(counter);
++		SREG_WRITE(PMCR0_EL1, pmcr0);
++	}
++
++	return enabled;
++}
++
++static boolean_t
++disable_counter(uint32_t counter)
++{
++	uint64_t pmcr0;
++	boolean_t enabled;
++
++	if (counter < 2) {
++		return true;
++	}
++
++	pmcr0 = SREG_READ(PMCR0_EL1) | 0x3;
++	enabled = (pmcr0 & PMCR0_PMC_ENABLE_MASK(counter)) != 0;
++
++	if (enabled) {
++		pmcr0 &= PMCR0_PMC_DISABLE_MASK(counter);
++		SREG_WRITE(PMCR0_EL1, pmcr0);
++	}
++
++	return enabled;
++}
++
++/*
++ * Enable counter in processor modes determined by configuration word.
++ */
++static void
++set_modes(uint32_t counter, kpc_config_t cfgword)
++{
++	uint64_t bits = 0;
++	int cpuid = cpu_number();
++
++	if (cfgword & CFGWORD_EL0A32EN_MASK) {
++		bits |= PMCR1_EL0_A32_ENABLE_MASK(counter);
++	}
++	if (cfgword & CFGWORD_EL0A64EN_MASK) {
++		bits |= PMCR1_EL0_A64_ENABLE_MASK(counter);
++	}
++	if (cfgword & CFGWORD_EL1EN_MASK) {
++		bits |= PMCR1_EL1_A64_ENABLE_MASK(counter);
++	}
++#if !NO_MONITOR
++	if (cfgword & CFGWORD_EL3EN_MASK) {
++		bits |= PMCR1_EL3_A64_ENABLE_MASK(counter);
++	}
++#endif
++
++	/*
++	 * Backwards compatibility: Writing a non-zero configuration word with
++	 * all zeros in bits 16-19 is interpreted as enabling in all modes.
++	 * This matches the behavior when the PMCR1 bits weren't exposed.
++	 */
++	if (bits == 0 && cfgword != 0) {
++		bits = PMCR1_EL_ALL_ENABLE_MASK(counter);
++	}
++
++	uint64_t pmcr1 = SREG_READ(PMCR1_EL1);
++	pmcr1 &= PMCR1_EL_ALL_DISABLE_MASK(counter);
++	pmcr1 |= bits;
++	pmcr1 |= 0x30303; /* monotonic compatibility */
++	SREG_WRITE(PMCR1_EL1, pmcr1);
++	saved_PMCR[cpuid][1] = pmcr1;
++}
++
++static uint64_t
++read_counter(uint32_t counter)
++{
++	switch (counter) {
++	// case 0: return SREG_READ(PMC0);
++	// case 1: return SREG_READ(PMC1);
++	case 2: return SREG_READ(PMC2);
++	case 3: return SREG_READ(PMC3);
++	case 4: return SREG_READ(PMC4);
++	case 5: return SREG_READ(PMC5);
++	case 6: return SREG_READ(PMC6);
++	case 7: return SREG_READ(PMC7);
++#if (KPC_ARM64_CONFIGURABLE_COUNT > 6)
++	case 8: return SREG_READ(PMC8);
++	case 9: return SREG_READ(PMC9);
++#endif
++	default: return 0;
++	}
++}
++
++static void
++write_counter(uint32_t counter, uint64_t value)
++{
++	switch (counter) {
++	// case 0: SREG_WRITE(PMC0, value); break;
++	// case 1: SREG_WRITE(PMC1, value); break;
++	case 2: SREG_WRITE(PMC2, value); break;
++	case 3: SREG_WRITE(PMC3, value); break;
++	case 4: SREG_WRITE(PMC4, value); break;
++	case 5: SREG_WRITE(PMC5, value); break;
++	case 6: SREG_WRITE(PMC6, value); break;
++	case 7: SREG_WRITE(PMC7, value); break;
++#if (KPC_ARM64_CONFIGURABLE_COUNT > 6)
++	case 8: SREG_WRITE(PMC8, value); break;
++	case 9: SREG_WRITE(PMC9, value); break;
++#endif
++	default: break;
++	}
++}
++
++uint32_t
++kpc_rawpmu_config_count(void)
++{
++	return RAWPMU_CONFIG_COUNT;
++}
++
++int
++kpc_get_rawpmu_config(kpc_config_t *configv)
++{
++	configv[0] = SREG_READ(PMCR2_EL1);
++	configv[1] = SREG_READ(PMCR3_EL1);
++	configv[2] = SREG_READ(PMCR4_EL1);
++	configv[3] = SREG_READ(OPMAT0_EL1);
++	configv[4] = SREG_READ(OPMAT1_EL1);
++	configv[5] = SREG_READ(OPMSK0_EL1);
++	configv[6] = SREG_READ(OPMSK1_EL1);
++#if RAWPMU_CONFIG_COUNT > 7
++	configv[7] = SREG_READ(PMMMAP_EL1);
++	configv[8] = SREG_READ(PMTRHLD2_EL1);
++	configv[9] = SREG_READ(PMTRHLD4_EL1);
++	configv[10] = SREG_READ(PMTRHLD6_EL1);
++#endif
++	return 0;
++}
++
++static int
++kpc_set_rawpmu_config(kpc_config_t *configv)
++{
++	SREG_WRITE(PMCR2_EL1, configv[0]);
++	SREG_WRITE(PMCR3_EL1, configv[1]);
++	SREG_WRITE(PMCR4_EL1, configv[2]);
++	SREG_WRITE(OPMAT0_EL1, configv[3]);
++	SREG_WRITE(OPMAT1_EL1, configv[4]);
++	SREG_WRITE(OPMSK0_EL1, configv[5]);
++	SREG_WRITE(OPMSK1_EL1, configv[6]);
++#if RAWPMU_CONFIG_COUNT > 7
++	SREG_WRITE(PMMMAP_EL1, configv[7]);
++	SREG_WRITE(PMTRHLD2_EL1, configv[8]);
++	SREG_WRITE(PMTRHLD4_EL1, configv[9]);
++	SREG_WRITE(PMTRHLD6_EL1, configv[10]);
++#endif
++	return 0;
++}
++
++static void
++save_regs(void)
++{
++	int cpuid = cpu_number();
++
++	__asm__ volatile ("dmb ish");
++
++	assert(ml_get_interrupts_enabled() == FALSE);
++
++	/* Save event selections. */
++	saved_PMESR[cpuid][0] = SREG_READ(PMESR0_EL1);
++	saved_PMESR[cpuid][1] = SREG_READ(PMESR1_EL1);
++
++	kpc_get_rawpmu_config(saved_RAWPMU[cpuid]);
++
++	/* Disable the counters. */
++	// SREG_WRITE(PMCR0_EL1, clear);
++
++	/* Finally, save state for each counter*/
++	for (int i = 2; i < KPC_ARM64_PMC_COUNT; i++) {
++		saved_counter[cpuid][i] = read_counter(i);
++	}
++}
++
++static void
++restore_regs(void)
++{
++	int cpuid = cpu_number();
++
++	/* Restore PMESR values. */
++	SREG_WRITE(PMESR0_EL1, saved_PMESR[cpuid][0]);
++	SREG_WRITE(PMESR1_EL1, saved_PMESR[cpuid][1]);
++
++	kpc_set_rawpmu_config(saved_RAWPMU[cpuid]);
++
++	/* Restore counter values */
++	for (int i = 2; i < KPC_ARM64_PMC_COUNT; i++) {
++		write_counter(i, saved_counter[cpuid][i]);
++	}
++
++	/* Restore PMCR0/1 values (with PMCR0 last to enable). */
++	SREG_WRITE(PMCR1_EL1, saved_PMCR[cpuid][1] | 0x30303);
++}
++
++static uint64_t
++get_counter_config(uint32_t counter)
++{
++	uint64_t pmesr;
++
++	switch (counter) {
++	case 2:         /* FALLTHROUGH */
++	case 3:         /* FALLTHROUGH */
++	case 4:         /* FALLTHROUGH */
++	case 5:
++		pmesr = PMESR_EVT_DECODE(SREG_READ(PMESR0_EL1), counter, 2);
++		break;
++	case 6:         /* FALLTHROUGH */
++	case 7:
++#if (KPC_ARM64_CONFIGURABLE_COUNT > 6)
++	/* FALLTHROUGH */
++	case 8:         /* FALLTHROUGH */
++	case 9:
++#endif
++		pmesr = PMESR_EVT_DECODE(SREG_READ(PMESR1_EL1), counter, 6);
++		break;
++	default:
++		pmesr = 0;
++		break;
++	}
++
++	kpc_config_t config = pmesr;
++
++	uint64_t pmcr1 = SREG_READ(PMCR1_EL1);
++
++	if (pmcr1 & PMCR1_EL0_A32_ENABLE_MASK(counter)) {
++		config |= CFGWORD_EL0A32EN_MASK;
++	}
++	if (pmcr1 & PMCR1_EL0_A64_ENABLE_MASK(counter)) {
++		config |= CFGWORD_EL0A64EN_MASK;
++	}
++	if (pmcr1 & PMCR1_EL1_A64_ENABLE_MASK(counter)) {
++		config |= CFGWORD_EL1EN_MASK;
++#if NO_MONITOR
++		config |= CFGWORD_EL3EN_MASK;
++#endif
++	}
++#if !NO_MONITOR
++	if (pmcr1 & PMCR1_EL3_A64_ENABLE_MASK(counter)) {
++		config |= CFGWORD_EL3EN_MASK;
++	}
++#endif
++
++	return config;
++}
++
++static void
++set_counter_config(uint32_t counter, uint64_t config)
++{
++	int cpuid = cpu_number();
++	uint64_t pmesr = 0;
++
++	switch (counter) {
++	case 2:         /* FALLTHROUGH */
++	case 3:         /* FALLTHROUGH */
++	case 4:         /* FALLTHROUGH */
++	case 5:
++		pmesr = SREG_READ(PMESR0_EL1);
++		pmesr &= PMESR_EVT_CLEAR(counter, 2);
++		pmesr |= PMESR_EVT_ENCODE(config, counter, 2);
++		SREG_WRITE(PMESR0_EL1, pmesr);
++		saved_PMESR[cpuid][0] = pmesr;
++		break;
++
++	case 6:         /* FALLTHROUGH */
++	case 7:
++#if KPC_ARM64_CONFIGURABLE_COUNT > 6
++	/* FALLTHROUGH */
++	case 8:         /* FALLTHROUGH */
++	case 9:
++#endif
++		pmesr = SREG_READ(PMESR1_EL1);
++		pmesr &= PMESR_EVT_CLEAR(counter, 6);
++		pmesr |= PMESR_EVT_ENCODE(config, counter, 6);
++		SREG_WRITE(PMESR1_EL1, pmesr);
++		saved_PMESR[cpuid][1] = pmesr;
++		break;
++	default:
++		break;
++	}
++
++	set_modes(counter, config);
++}
++
++/* internal functions */
++
++void
++kpc_arch_init(void)
++{
++}
++
++boolean_t
++kpc_is_running_fixed(void)
++{
++	return (kpc_running_classes & KPC_CLASS_FIXED_MASK) == KPC_CLASS_FIXED_MASK;
++}
++
++boolean_t
++kpc_is_running_configurable(uint64_t pmc_mask)
++{
++	assert(kpc_popcount(pmc_mask) <= kpc_configurable_count());
++	return ((kpc_running_classes & KPC_CLASS_CONFIGURABLE_MASK) == KPC_CLASS_CONFIGURABLE_MASK) &&
++	       ((kpc_running_cfg_pmc_mask & pmc_mask) == pmc_mask);
++}
++
++uint32_t
++kpc_fixed_count(void)
++{
++	return KPC_ARM64_FIXED_COUNT;
++}
++
++uint32_t
++kpc_configurable_count(void)
++{
++	return KPC_ARM64_CONFIGURABLE_COUNT;
++}
++
++uint32_t
++kpc_fixed_config_count(void)
++{
++	return 0;
++}
++
++uint32_t
++kpc_configurable_config_count(uint64_t pmc_mask)
++{
++	assert(kpc_popcount(pmc_mask) <= kpc_configurable_count());
++	return kpc_popcount(pmc_mask);
++}
++
++int
++kpc_get_fixed_config(kpc_config_t *configv __unused)
++{
++	return 0;
++}
++
++uint64_t
++kpc_fixed_max(void)
++{
++	return (1ULL << KPC_ARM64_COUNTER_WIDTH) - 1;
++}
++
++uint64_t
++kpc_configurable_max(void)
++{
++	return (1ULL << KPC_ARM64_COUNTER_WIDTH) - 1;
++}
++
++static void
++set_running_configurable(uint64_t target_mask, uint64_t state_mask)
++{
++	uint32_t cfg_count = kpc_configurable_count(), offset = kpc_fixed_count();
++	boolean_t enabled;
++
++	enabled = ml_set_interrupts_enabled(FALSE);
++
++	for (uint32_t i = 0; i < cfg_count; ++i) {
++		if (((1ULL << i) & target_mask) == 0) {
++			continue;
++		}
++		assert(kpc_controls_counter(offset + i));
++
++		if ((1ULL << i) & state_mask) {
++			enable_counter(offset + i);
++		} else {
++			disable_counter(offset + i);
++		}
++	}
++
++	ml_set_interrupts_enabled(enabled);
++}
++
++static uint32_t kpc_xcall_sync;
++static void
++kpc_set_running_xcall( void *vstate )
++{
++	struct kpc_running_remote *mp_config = (struct kpc_running_remote*) vstate;
++	assert(mp_config);
++
++	set_running_configurable(mp_config->cfg_target_mask,
++	    mp_config->cfg_state_mask);
++
++	if (os_atomic_dec(&kpc_xcall_sync, relaxed) == 0) {
++		thread_wakeup((event_t) &kpc_xcall_sync);
++	}
++}
++
++static uint32_t kpc_xread_sync;
++static void
++kpc_get_curcpu_counters_xcall(void *args)
++{
++	struct kpc_get_counters_remote *handler = args;
++
++	assert(handler != NULL);
++	assert(handler->buf != NULL);
++
++	int offset = cpu_number() * handler->buf_stride;
++	int r = kpc_get_curcpu_counters(handler->classes, NULL, &handler->buf[offset]);
++
++	/* number of counters added by this CPU, needs to be atomic  */
++	os_atomic_add(&(handler->nb_counters), r, relaxed);
++
++	if (os_atomic_dec(&kpc_xread_sync, relaxed) == 0) {
++		thread_wakeup((event_t) &kpc_xread_sync);
++	}
++}
++
++int
++kpc_get_all_cpus_counters(uint32_t classes, int *curcpu, uint64_t *buf)
++{
++	assert(buf != NULL);
++
++	int enabled = ml_set_interrupts_enabled(FALSE);
++
++	/* grab counters and CPU number as close as possible */
++	if (curcpu) {
++		*curcpu = cpu_number();
++	}
++
++	struct kpc_get_counters_remote hdl = {
++		.classes = classes,
++		.nb_counters = 0,
++		.buf = buf,
++		.buf_stride = kpc_get_counter_count(classes)
++	};
++
++	cpu_broadcast_xcall(&kpc_xread_sync, TRUE, kpc_get_curcpu_counters_xcall, &hdl);
++	int offset = hdl.nb_counters;
++
++	(void)ml_set_interrupts_enabled(enabled);
++
++	return offset;
++}
++
++int
++kpc_get_fixed_counters(uint64_t *counterv)
++{
++#if MONOTONIC
++	mt_fixed_counts(counterv);
++	return 0;
++#else /* MONOTONIC */
++#pragma unused(counterv)
++	return ENOTSUP;
++#endif /* !MONOTONIC */
++}
++
++int
++kpc_get_configurable_counters(uint64_t *counterv, uint64_t pmc_mask)
++{
++	uint32_t cfg_count = kpc_configurable_count(), offset = kpc_fixed_count();
++	uint64_t ctr = 0ULL;
++
++	assert(counterv);
++
++	for (uint32_t i = 0; i < cfg_count; ++i) {
++		if (((1ULL << i) & pmc_mask) == 0) {
++			continue;
++		}
++		ctr = read_counter(i + offset);
++
++		if (ctr & KPC_ARM64_COUNTER_OVF_MASK) {
++			ctr = CONFIGURABLE_SHADOW(i) +
++			    (kpc_configurable_max() - CONFIGURABLE_RELOAD(i) + 1 /* Wrap */) +
++			    (ctr & KPC_ARM64_COUNTER_MASK);
++		} else {
++			ctr = CONFIGURABLE_SHADOW(i) +
++			    (ctr - CONFIGURABLE_RELOAD(i));
++		}
++
++		*counterv++ = ctr;
++	}
++
++	return 0;
++}
++
++int
++kpc_get_configurable_config(kpc_config_t *configv, uint64_t pmc_mask)
++{
++	uint32_t cfg_count = kpc_configurable_count(), offset = kpc_fixed_count();
++
++	assert(configv);
++
++	for (uint32_t i = 0; i < cfg_count; ++i) {
++		if ((1ULL << i) & pmc_mask) {
++			*configv++ = get_counter_config(i + offset);
++		}
++	}
++	return 0;
++}
++
++static int
++kpc_set_configurable_config(kpc_config_t *configv, uint64_t pmc_mask)
++{
++	uint32_t cfg_count = kpc_configurable_count(), offset = kpc_fixed_count();
++	boolean_t enabled;
++
++	assert(configv);
++
++	enabled = ml_set_interrupts_enabled(FALSE);
++
++	for (uint32_t i = 0; i < cfg_count; ++i) {
++		if (((1ULL << i) & pmc_mask) == 0) {
++			continue;
++		}
++		assert(kpc_controls_counter(i + offset));
++
++		set_counter_config(i + offset, *configv++);
++	}
++
++	ml_set_interrupts_enabled(enabled);
++
++	return 0;
++}
++
++static uint32_t kpc_config_sync;
++static void
++kpc_set_config_xcall(void *vmp_config)
++{
++	struct kpc_config_remote *mp_config = vmp_config;
++	kpc_config_t *new_config = NULL;
++	uint32_t classes = 0ULL;
++
++	assert(mp_config);
++	assert(mp_config->configv);
++	classes = mp_config->classes;
++	new_config = mp_config->configv;
++
++	if (classes & KPC_CLASS_CONFIGURABLE_MASK) {
++		kpc_set_configurable_config(new_config, mp_config->pmc_mask);
++		new_config += kpc_popcount(mp_config->pmc_mask);
++	}
++
++	if (classes & KPC_CLASS_RAWPMU_MASK) {
++		kpc_set_rawpmu_config(new_config);
++		new_config += RAWPMU_CONFIG_COUNT;
++	}
++
++	if (os_atomic_dec(&kpc_config_sync, relaxed) == 0) {
++		thread_wakeup((event_t) &kpc_config_sync);
++	}
++}
++
++static uint64_t
++kpc_reload_counter(uint32_t ctr)
++{
++	assert(ctr < (kpc_configurable_count() + kpc_fixed_count()));
++
++	uint64_t old = read_counter(ctr);
++
++	if (kpc_controls_counter(ctr)) {
++		write_counter(ctr, FIXED_RELOAD(ctr));
++		return old & KPC_ARM64_COUNTER_MASK;
++	} else {
++		/*
++		 * Unset the overflow bit to clear the condition that drives
++		 * PMIs.  The power manager is not interested in handling PMIs.
++		 */
++		write_counter(ctr, old & KPC_ARM64_COUNTER_MASK);
++		return 0;
++	}
++}
++
++static uint32_t kpc_reload_sync;
++static void
++kpc_set_reload_xcall(void *vmp_config)
++{
++	struct kpc_config_remote *mp_config = vmp_config;
++	uint32_t classes = 0, count = 0, offset = kpc_fixed_count();
++	uint64_t *new_period = NULL, max = kpc_configurable_max();
++	boolean_t enabled;
++
++	assert(mp_config);
++	assert(mp_config->configv);
++	classes = mp_config->classes;
++	new_period = mp_config->configv;
++
++	enabled = ml_set_interrupts_enabled(FALSE);
++
++	if (classes & KPC_CLASS_CONFIGURABLE_MASK) {
++		/*
++		 * Update _all_ shadow counters, this cannot be done for only
++		 * selected PMCs. Otherwise, we would corrupt the configurable
++		 * shadow buffer since the PMCs are muxed according to the pmc
++		 * mask.
++		 */
++		uint64_t all_cfg_mask = (1ULL << kpc_configurable_count()) - 1;
++		kpc_get_configurable_counters(&CONFIGURABLE_SHADOW(0), all_cfg_mask);
++
++		/* set the new period */
++		count = kpc_configurable_count();
++		for (uint32_t i = 0; i < count; ++i) {
++			/* ignore the counter */
++			if (((1ULL << i) & mp_config->pmc_mask) == 0) {
++				continue;
++			}
++			if (*new_period == 0) {
++				*new_period = kpc_configurable_max();
++			}
++			CONFIGURABLE_RELOAD(i) = max - *new_period;
++			/* reload the counter */
++			kpc_reload_counter(offset + i);
++			/* next period value */
++			new_period++;
++		}
++	}
++
++	ml_set_interrupts_enabled(enabled);
++
++	if (os_atomic_dec(&kpc_reload_sync, relaxed) == 0) {
++		thread_wakeup((event_t) &kpc_reload_sync);
++	}
++}
++
++void
++kpc_pmi_handler(unsigned int ctr)
++{
++	uint64_t extra = kpc_reload_counter(ctr);
++
++	FIXED_SHADOW(ctr) += (kpc_fixed_max() - FIXED_RELOAD(ctr) + 1 /* Wrap */) + extra;
++
++	if (FIXED_ACTIONID(ctr)) {
++		uintptr_t pc = 0;
++		bool kernel = true;
++		struct arm_saved_state *state;
++		state = getCpuDatap()->cpu_int_state;
++		if (state) {
++			kernel = !PSR64_IS_USER(get_saved_state_cpsr(state));
++			pc = get_saved_state_pc(state);
++			if (kernel) {
++				pc = VM_KERNEL_UNSLIDE(pc);
++			}
++		}
++
++		uint64_t config = get_counter_config(ctr);
++		kperf_kpc_flags_t flags = kernel ? KPC_KERNEL_PC : 0;
++		bool custom_mode = false;
++		if ((config & CFGWORD_EL0A32EN_MASK) || (config & CFGWORD_EL0A64EN_MASK)) {
++			flags |= KPC_USER_COUNTING;
++			custom_mode = true;
++		}
++		if ((config & CFGWORD_EL1EN_MASK)) {
++			flags |= KPC_KERNEL_COUNTING;
++			custom_mode = true;
++		}
++		/*
++		 * For backwards-compatibility.
++		 */
++		if (!custom_mode) {
++			flags |= KPC_USER_COUNTING | KPC_KERNEL_COUNTING;
++		}
++		kpc_sample_kperf(FIXED_ACTIONID(ctr), ctr, config & 0xff, FIXED_SHADOW(ctr),
++		    pc, flags);
++	}
++}
++
++uint32_t
++kpc_get_classes(void)
++{
++	return KPC_CLASS_FIXED_MASK | KPC_CLASS_CONFIGURABLE_MASK | KPC_CLASS_RAWPMU_MASK;
++}
++
++int
++kpc_set_running_arch(struct kpc_running_remote *mp_config)
++{
++	assert(mp_config != NULL);
++
++	/* dispatch to all CPUs */
++	cpu_broadcast_xcall(&kpc_xcall_sync, TRUE, kpc_set_running_xcall, mp_config);
++
++	kpc_running_cfg_pmc_mask = mp_config->cfg_state_mask;
++	kpc_running_classes = mp_config->classes;
++	kpc_configured = 1;
++
++	return 0;
++}
++
++int
++kpc_set_period_arch(struct kpc_config_remote *mp_config)
++{
++	assert(mp_config);
++
++	/* dispatch to all CPUs */
++	cpu_broadcast_xcall(&kpc_reload_sync, TRUE, kpc_set_reload_xcall, mp_config);
++
++	kpc_configured = 1;
++
++	return 0;
++}
++
++int
++kpc_set_config_arch(struct kpc_config_remote *mp_config)
++{
++	assert(mp_config);
++	assert(mp_config->configv);
++
++	/* dispatch to all CPUs */
++	cpu_broadcast_xcall(&kpc_config_sync, TRUE, kpc_set_config_xcall, mp_config);
++
++	kpc_configured = 1;
++
++	return 0;
++}
++
++void
++kpc_idle(void)
++{
++	if (kpc_configured) {
++		save_regs();
++	}
++}
++
++void
++kpc_idle_exit(void)
++{
++	if (kpc_configured) {
++		restore_regs();
++	}
++}
++
++int
++kpc_set_sw_inc( uint32_t mask __unused )
++{
++	return ENOTSUP;
++}
++
++int
++kpc_get_pmu_version(void)
++{
++	return KPC_PMU_ARM_APPLE;
++}
++
++#else /* APPLE_ARM64_ARCH_FAMILY */
++
++/* We don't currently support non-Apple arm64 PMU configurations like PMUv3 */
++
++void
++kpc_arch_init(void)
++{
++	/* No-op */
++}
++
++uint32_t
++kpc_get_classes(void)
++{
++	return 0;
++}
++
++uint32_t
++kpc_fixed_count(void)
++{
++	return 0;
++}
++
++uint32_t
++kpc_configurable_count(void)
++{
++	return 0;
++}
++
++uint32_t
++kpc_fixed_config_count(void)
++{
++	return 0;
++}
++
++uint32_t
++kpc_configurable_config_count(uint64_t pmc_mask __unused)
++{
++	return 0;
++}
++
++int
++kpc_get_fixed_config(kpc_config_t *configv __unused)
++{
++	return 0;
++}
++
++uint64_t
++kpc_fixed_max(void)
++{
++	return 0;
++}
++
++uint64_t
++kpc_configurable_max(void)
++{
++	return 0;
++}
++
++int
++kpc_get_configurable_config(kpc_config_t *configv __unused, uint64_t pmc_mask __unused)
++{
++	return ENOTSUP;
++}
++
++int
++kpc_get_configurable_counters(uint64_t *counterv __unused, uint64_t pmc_mask __unused)
++{
++	return ENOTSUP;
++}
++
++int
++kpc_get_fixed_counters(uint64_t *counterv __unused)
++{
++	return 0;
++}
++
++boolean_t
++kpc_is_running_fixed(void)
++{
++	return FALSE;
++}
++
++boolean_t
++kpc_is_running_configurable(uint64_t pmc_mask __unused)
++{
++	return FALSE;
++}
++
++int
++kpc_set_running_arch(struct kpc_running_remote *mp_config __unused)
++{
++	return ENOTSUP;
++}
++
++int
++kpc_set_period_arch(struct kpc_config_remote *mp_config __unused)
++{
++	return ENOTSUP;
++}
++
++int
++kpc_set_config_arch(struct kpc_config_remote *mp_config __unused)
++{
++	return ENOTSUP;
++}
++
++void
++kpc_idle(void)
++{
++	// do nothing
++}
++
++void
++kpc_idle_exit(void)
++{
++	// do nothing
++}
++
++int
++kpc_get_all_cpus_counters(uint32_t classes __unused, int *curcpu __unused, uint64_t *buf __unused)
++{
++	return 0;
++}
++
++int
++kpc_set_sw_inc( uint32_t mask __unused )
++{
++	return ENOTSUP;
++}
++
++int
++kpc_get_pmu_version(void)
++{
++	return KPC_PMU_ERROR;
++}
++
++uint32_t
++kpc_rawpmu_config_count(void)
++{
++	return 0;
++}
++
++int
++kpc_get_rawpmu_config(__unused kpc_config_t *configv)
++{
++	return 0;
++}
++
++#endif /* !APPLE_ARM64_ARCH_FAMILY */
+diff --git a/osfmk/arm64/machine_routines.c b/osfmk/arm64/machine_routines.c
+index 669cdfc..2b22b9e 100644
+--- a/osfmk/arm64/machine_routines.c
++++ b/osfmk/arm64/machine_routines.c
+@@ -496,6 +496,22 @@ set_invalidate_hmac_function(invalidate_fn_t fn)
+ 	invalidate_hmac_function = fn;
+ }
+ 
++#ifdef MONITOR
++boolean_t
++machine_monitor_enabled(void)
++{
++#if defined(ARM64_BOARD_CONFIG_S5L8960X) && (DEVELOPMENT || DEBUG)
++	/* The direct Pongo handoff does not install the original XNU EL3 ABI.
++	 * Keep the stock path unless explicitly running this diagnostic mode. */
++	unsigned int disabled = 0;
++	PE_parse_boot_argn("a7.no-monitor", &disabled, sizeof(disabled));
++	return disabled == 0;
++#else
++	return TRUE;
++#endif
++}
++#endif
++
+ void
+ machine_lockdown(void)
+ {
+@@ -511,7 +527,9 @@ machine_lockdown(void)
+ 	 */
+ 
+ #ifdef MONITOR
+-	monitor_call(MONITOR_LOCKDOWN, 0, 0, 0);
++	if (machine_monitor_enabled()) {
++		monitor_call(MONITOR_LOCKDOWN, 0, 0, 0);
++	}
+ #endif
+ #endif /* KERNEL_INTEGRITY_WT */
+ 
+diff --git a/osfmk/arm64/machine_routines_asm.s b/osfmk/arm64/machine_routines_asm.s
+index c15af36..55ebc8e 100644
+--- a/osfmk/arm64/machine_routines_asm.s
++++ b/osfmk/arm64/machine_routines_asm.s
+@@ -820,6 +820,13 @@ LEXT(arm_debug_set_cp14)
+ LEXT(arm64_prepare_for_sleep)
+ 	PUSH_FRAME
+ 
++#if defined(APPLECYCLONE)
++	// <rdar://problem/15827409>
++	HID_SET_BITS HID2, ARM64_REG_HID2_disMMUmtlbPrefetch, x9
++	dsb		sy
++	isb		sy
++#endif
++
+ #if APPLEVIRTUALPLATFORM
+ 
+ #define PSCI_FN_ID_CPU_OFF			0x84000002
+@@ -893,7 +900,7 @@ LEXT(arm64_prepare_for_sleep)
+ #endif
+ 
+ #else
+-#if defined(APPLETYPHOON) || defined(APPLETWISTER)
++#if defined(APPLECYCLONE) || defined(APPLETYPHOON) || defined(APPLETWISTER)
+ 	// Enable deep sleep
+ 	mov		x1, ARM64_REG_CYC_CFG_deepSleep
+ 	msr		CPU_CFG, x1
+@@ -952,6 +959,35 @@ Lwfi_retention:
+ 	b		.			// cpu_idle_exit() should never return
+ #endif
+ 
++#if defined(APPLECYCLONE)
++	.text
++	.align 2
++	.globl EXT(typhoon_prepare_for_wfi)
++LEXT(typhoon_prepare_for_wfi)
++	PUSH_FRAME
++
++	// <rdar://problem/15827409>
++	HID_SET_BITS HID2, ARM64_REG_HID2_disMMUmtlbPrefetch, x0
++	dsb		sy
++	isb		sy
++
++	POP_FRAME
++	ret
++
++	.text
++	.align 2
++	.globl EXT(typhoon_return_from_wfi)
++LEXT(typhoon_return_from_wfi)
++	PUSH_FRAME
++
++	// <rdar://problem/15827409>
++	HID_CLEAR_BITS HID2, ARM64_REG_HID2_disMMUmtlbPrefetch, x0
++	dsb		sy
++	isb		sy
++
++	POP_FRAME
++	ret
++#endif /* defined(APPLECYCLONE) */
+ 
+ 
+ #else /* !defined(APPLE_ARM64_ARCH_FAMILY) */
+diff --git a/osfmk/arm64/monotonic.h b/osfmk/arm64/monotonic.h
+index 484ab43..f8b65eb 100644
+--- a/osfmk/arm64/monotonic.h
++++ b/osfmk/arm64/monotonic.h
+@@ -82,13 +82,13 @@ static inline bool
+ mt_pmi_pending(uint64_t * restrict pmcr0_out,
+     uint64_t * restrict upmsr_out)
+ {
+-	uint64_t pmcr0 = __builtin_arm_rsr64("PMCR0_EL1");
++	uint64_t pmcr0 = __builtin_arm_rsr64(__MSR_STR(PMCR0_EL1));
+ 	bool pmi = PMCR0_PMI(pmcr0);
+ 	if (pmi) {
+ 		/*
+ 		 * Acknowledge the PMI by clearing the pmai bit.
+ 		 */
+-		__builtin_arm_wsr64("PMCR0_EL1", pmcr0 & ~PMCR0_PMAI);
++		__builtin_arm_wsr64(__MSR_STR(PMCR0_EL1), pmcr0 & ~PMCR0_PMAI);
+ 	}
+ 	*pmcr0_out = pmcr0;
+ 
+diff --git a/osfmk/arm64/monotonic_arm64.c b/osfmk/arm64/monotonic_arm64.c
+index c91dbe3..e8acfc2 100644
+--- a/osfmk/arm64/monotonic_arm64.c
++++ b/osfmk/arm64/monotonic_arm64.c
+@@ -187,9 +187,9 @@ core_init_execution_modes(void)
+ {
+ 	uint64_t pmcr1;
+ 
+-	pmcr1 = __builtin_arm_rsr64("PMCR1_EL1");
++	pmcr1 = __builtin_arm_rsr64(__MSR_STR(PMCR1_EL1));
+ 	pmcr1 |= PMCR1_INIT;
+-	__builtin_arm_wsr64("PMCR1_EL1", pmcr1);
++	__builtin_arm_wsr64(__MSR_STR(PMCR1_EL1), pmcr1);
+ }
+ 
+ #define PMSR_OVF(CTR) (1ULL << (CTR))
+@@ -225,10 +225,10 @@ mt_core_set_snap(unsigned int ctr, uint64_t count)
+ {
+ 	switch (ctr) {
+ 	case 0:
+-		__builtin_arm_wsr64("PMC0", count);
++		__builtin_arm_wsr64(__MSR_STR(PMC0), count);
+ 		break;
+ 	case 1:
+-		__builtin_arm_wsr64("PMC1", count);
++		__builtin_arm_wsr64(__MSR_STR(PMC1), count);
+ 		break;
+ 	default:
+ 		panic("monotonic: invalid core counter %u write %llu", ctr, count);
+@@ -241,7 +241,7 @@ core_set_enabled(void)
+ {
+ 	uint32_t kpc_mask = kpc_get_running() &
+ 	    (KPC_CLASS_CONFIGURABLE_MASK | KPC_CLASS_POWER_MASK);
+-	uint64_t pmcr0 = __builtin_arm_rsr64("PMCR0_EL1");
++	uint64_t pmcr0 = __builtin_arm_rsr64(__MSR_STR(PMCR0_EL1));
+ 	pmcr0 |= PMCR0_INIT | PMCR0_FIXED_EN;
+ 
+ 	if (kpc_mask != 0) {
+@@ -257,12 +257,12 @@ core_set_enabled(void)
+ 		pmcr0 |= kpc_ctrs;
+ 	}
+ 
+-	__builtin_arm_wsr64("PMCR0_EL1", pmcr0);
++	__builtin_arm_wsr64(__MSR_STR(PMCR0_EL1), pmcr0);
+ #if MACH_ASSERT
+ 	/*
+ 	 * Only check for the values that were ORed in.
+ 	 */
+-	uint64_t pmcr0_check = __builtin_arm_rsr64("PMCR0_EL1");
++	uint64_t pmcr0_check = __builtin_arm_rsr64(__MSR_STR(PMCR0_EL1));
+ 	if ((pmcr0_check & (PMCR0_INIT | PMCR0_FIXED_EN)) != (PMCR0_INIT | PMCR0_FIXED_EN)) {
+ 		panic("monotonic: hardware ignored enable (read %llx, wrote %llx)",
+ 		    pmcr0_check, pmcr0);
+@@ -277,18 +277,18 @@ core_idle(__unused cpu_data_t *cpu)
+ 	assert(ml_get_interrupts_enabled() == FALSE);
+ 
+ #if DEBUG
+-	uint64_t pmcr0 = __builtin_arm_rsr64("PMCR0_EL1");
++	uint64_t pmcr0 = __builtin_arm_rsr64(__MSR_STR(PMCR0_EL1));
+ 	if ((pmcr0 & PMCR0_FIXED_EN) == 0) {
+ 		panic("monotonic: counters disabled before idling, pmcr0 = 0x%llx", pmcr0);
+ 	}
+-	uint64_t pmcr1 = __builtin_arm_rsr64("PMCR1_EL1");
++	uint64_t pmcr1 = __builtin_arm_rsr64(__MSR_STR(PMCR1_EL1));
+ 	if ((pmcr1 & PMCR1_INIT) == 0) {
+ 		panic("monotonic: counter modes disabled before idling, pmcr1 = 0x%llx", pmcr1);
+ 	}
+ #endif /* DEBUG */
+ 
+ 	/* disable counters before updating */
+-	__builtin_arm_wsr64("PMCR0_EL1", PMCR0_INIT);
++	__builtin_arm_wsr64(__MSR_STR(PMCR0_EL1), PMCR0_INIT);
+ 
+ 	mt_update_fixed_counts();
+ }
+@@ -1243,7 +1243,7 @@ mt_cpu_pmi(cpu_data_t *cpu, uint64_t pmcr0)
+ 	assert(cpu != NULL);
+ 	assert(ml_get_interrupts_enabled() == FALSE);
+ 
+-	__builtin_arm_wsr64("PMCR0_EL1", PMCR0_INIT);
++	__builtin_arm_wsr64(__MSR_STR(PMCR0_EL1), PMCR0_INIT);
+ 	/*
+ 	 * Ensure the CPMU has flushed any increments at this point, so PMSR is up
+ 	 * to date.
+@@ -1262,7 +1262,7 @@ mt_cpu_pmi(cpu_data_t *cpu, uint64_t pmcr0)
+ #pragma unused(pmcr0)
+ #endif /* !MONOTONIC_DEBUG */
+ 
+-	uint64_t pmsr = __builtin_arm_rsr64("PMSR_EL1");
++	uint64_t pmsr = __builtin_arm_rsr64(__MSR_STR(PMSR_EL1));
+ 
+ #if MONOTONIC_DEBUG
+ 	printf("monotonic: cpu = %d, PMSR = 0x%llx, PMCR0 = 0x%llx\n",
+@@ -1318,7 +1318,7 @@ mt_cpu_pmi(cpu_data_t *cpu, uint64_t pmcr0)
+ 	}
+ 
+ #if MACH_ASSERT
+-	uint64_t pmsr_after_handling = __builtin_arm_rsr64("PMSR_EL1");
++	uint64_t pmsr_after_handling = __builtin_arm_rsr64(__MSR_STR(PMSR_EL1));
+ 	if (pmsr_after_handling != 0) {
+ 		unsigned int first_ctr_ovf = __builtin_ffsll(pmsr_after_handling) - 1;
+ 		uint64_t count = 0;
+@@ -1332,7 +1332,7 @@ mt_cpu_pmi(cpu_data_t *cpu, uint64_t pmcr0)
+ 		panic("monotonic: PMI status not cleared on exit from handler, "
+ 		    "PMSR = 0x%llx HANDLE -> -> 0x%llx, handled 0x%llx, "
+ 		    "PMCR0 = 0x%llx, PMC%d = 0x%llx%s", pmsr, pmsr_after_handling,
+-		    handled, __builtin_arm_rsr64("PMCR0_EL1"), first_ctr_ovf, count, extra);
++		    handled, __builtin_arm_rsr64(__MSR_STR(PMCR0_EL1)), first_ctr_ovf, count, extra);
+ 	}
+ #endif /* MACH_ASSERT */
+ 
+@@ -1348,7 +1348,7 @@ mt_cpmu_aic_pmi(cpu_id_t source)
+ 		panic("monotonic: PMI from IOCPU %p delivered to %p", source,
+ 		    curcpu->interrupt_nub);
+ 	}
+-	mt_cpu_pmi(curcpu, __builtin_arm_rsr64("PMCR0_EL1"));
++	mt_cpu_pmi(curcpu, __builtin_arm_rsr64(__MSR_STR(PMCR0_EL1)));
+ }
+ #endif /* CPMU_AIC_PMI */
+ 
+@@ -1393,7 +1393,7 @@ mt_microstackshot_start_remote(__unused void *arg)
+ {
+ 	cpu_data_t *cpu = getCpuDatap();
+ 
+-	__builtin_arm_wsr64("PMCR0_EL1", PMCR0_INIT);
++	__builtin_arm_wsr64(__MSR_STR(PMCR0_EL1), PMCR0_INIT);
+ 
+ 	for (int i = 0; i < MT_CORE_NFIXED; i++) {
+ 		uint64_t count = mt_cpu_update_count(cpu, i);
+diff --git a/osfmk/arm64/proc_reg.h b/osfmk/arm64/proc_reg.h
+index 2147ec4..8741511 100644
+--- a/osfmk/arm64/proc_reg.h
++++ b/osfmk/arm64/proc_reg.h
+@@ -712,7 +712,9 @@
+ #endif /* __ARM_16K_PG__ */
+ #endif /* defined(APPLE_ARM64_ARCH_FAMILY) */
+ 
+-#if __ARM_42BIT_PA_SPACE__
++#if defined(APPLECYCLONE)
++#define TCR_IPS_VALUE TCR_IPS_36BITS
++#elif __ARM_42BIT_PA_SPACE__
+ #define TCR_IPS_VALUE TCR_IPS_42BITS
+ #else /* !__ARM_42BIT_PA_SPACE__ */
+ #define TCR_IPS_VALUE TCR_IPS_40BITS
+diff --git a/osfmk/arm64/sleh.c b/osfmk/arm64/sleh.c
+index fa3a4b3..0b6a39c 100644
+--- a/osfmk/arm64/sleh.c
++++ b/osfmk/arm64/sleh.c
+@@ -220,7 +220,9 @@ perfCallback tempDTraceTrapHook = NULL; /* Pointer to DTrace fbt trap hook routi
+ 
+ extern void arm64_thread_exception_return(void) __dead2;
+ 
+-#if defined(APPLETYPHOON)
++#if defined(APPLECYCLONE)
++#define CPU_NAME "Cyclone"
++#elif defined(APPLETYPHOON)
+ #define CPU_NAME "Typhoon"
+ #elif defined(APPLETWISTER)
+ #define CPU_NAME "Twister"
+diff --git a/osfmk/arm64/start.s b/osfmk/arm64/start.s
+index f95745f..c8ba36b 100644
+--- a/osfmk/arm64/start.s
++++ b/osfmk/arm64/start.s
+@@ -25,6 +25,7 @@
+  *
+  * @APPLE_OSREFERENCE_LICENSE_HEADER_END@
+  */
++#include <kern/boot_progress.h>
+ #include <arm/proc_reg.h>
+ #include <arm64/asm.h>
+ #include <arm64/machine_machdep.h>
+@@ -33,7 +34,11 @@
+ #include <mach_assert.h>
+ #include <machine/asm.h>
+ #include "assym.s"
++#if defined(APPLECYCLONE)
++#include <arm64/tunables/cyclone.s>
++#else
+ #include <arm64/tunables/tunables.s>
++#endif
+ #include <arm64/exception_asm.h>
+ 
+ #if __ARM_KERNEL_PROTECT__
+@@ -220,6 +225,29 @@ LEXT(ResetHandlerData)
+ 	.align	3
+ 	.globl EXT(_start)
+ LEXT(_start)
++#if A7_BOOT_PROGRESS
++	/* Green stripe at x=128 proves the first entry instructions ran,
++	 * before OSLAR/VBAR writes or any CPU initialization. x0 is retained. */
++	ldr		x9, [x0, BA_VIDEO_BASE]
++	and		x9, x9, #0xfffffffffffffffc
++	cbz		x9, La7_first_instruction_done
++	ldr		x10, [x0, BA_VIDEO_ROWBYTES]
++	add		x9, x9, #512
++	mov		w13, #0xff00
++	mov		x14, #8
++La7_first_instruction_row:
++	mov		x11, x9
++	mov		x12, #128
++La7_first_instruction_pixel:
++	str		w13, [x11], #4
++	subs	x12, x12, #1
++	b.ne	La7_first_instruction_pixel
++	add		x9, x9, x10
++	subs	x14, x14, #1
++	b.ne	La7_first_instruction_row
++	dsb		sy
++La7_first_instruction_done:
++#endif
+ 	b	EXT(start_first_cpu)
+ 
+ 
+@@ -469,6 +497,55 @@ LEXT(start_first_cpu)
+ 	MSR_VBAR_EL1_X0
+ 
+ 
++#if A7_BOOT_PROGRESS
++	/* K00: no stack or C runtime yet. A blue 128x8 stripe proves that the
++	 * replacement kernel was entered. Only use the physical framebuffer
++	 * when the MMU is off, as required by this cold-boot entry protocol.
++	 * Clobber only scratch registers; x20 retains the original boot args. */
++	mrs		x9, SCTLR_EL1
++	tbnz	x9, #0, La7_entry_marker_done
++	ldr		x9, [x20, BA_VIDEO_BASE]
++	and		x9, x9, #0xfffffffffffffffc
++	cbz		x9, La7_entry_marker_done
++	ldr		x10, [x20, BA_VIDEO_ROWBYTES]
++	tst		x10, #3
++	b.ne	La7_entry_marker_done
++	cmp		x10, #65536
++	b.hi	La7_entry_marker_done
++	ldr		x15, [x20, BA_VIDEO_WIDTH]
++	cmp		x15, #128
++	b.lo	La7_entry_marker_done
++	cmp		x15, #4096
++	b.hi	La7_entry_marker_done
++	lsl		x16, x15, #2
++	cmp		x10, x16
++	b.lo	La7_entry_marker_done
++	ldr		x16, [x20, BA_VIDEO_HEIGHT]
++	cmp		x16, #8
++	b.lo	La7_entry_marker_done
++	cmp		x16, #4096
++	b.hi	La7_entry_marker_done
++	ldr		x16, [x20, BA_VIDEO_DEPTH]
++	and		x16, x16, #0xff
++	cmp		x16, #32
++	b.ne	La7_entry_marker_done
++	mov		w13, #0x70ff
++	movk	w13, #0x0030, lsl #16
++	mov		x14, #8
++La7_entry_marker_row:
++	mov		x11, x9
++	mov		x12, #128
++La7_entry_marker_pixel:
++	str		w13, [x11], #4
++	subs	x12, x12, #1
++	b.ne	La7_entry_marker_pixel
++	add		x9, x9, x10
++	subs	x14, x14, #1
++	b.ne	La7_entry_marker_row
++	dsb		sy
++La7_entry_marker_done:
++#endif
++
+ 	// Get the kernel memory parameters from the boot args
+ 	ldr		x22, [x20, BA_VIRT_BASE]			// Get the kernel virt base
+ 	ldr		x23, [x20, BA_PHYS_BASE]			// Get the kernel phys base
+@@ -573,6 +650,42 @@ Lkernelcache_base_found:
+ 	add		x22, x22, x18
+ 	add		x23, x23, x18
+ 
++#if A7_BOOT_PROGRESS
++	/* A7 scanout begins just beyond usable RAM. Map its reserved tail only
++	 * during bootstrap; args->memSize and allocator bounds stay unchanged.
++	 * Accept at most 16 MiB beyond RAM and reject invalid geometry/overflow. */
++	ldr		x9, [x20, BA_VIDEO_BASE]
++	and		x9, x9, #0xfffffffffffffffc
++	cmp		x9, x23
++	b.lo	La7_fb_bootstrap_done
++	ldr		x10, [x20, BA_VIDEO_ROWBYTES]
++	cbz		x10, La7_fb_bootstrap_done
++	cmp		x10, #65536
++	b.hi	La7_fb_bootstrap_done
++	ldr		x11, [x20, BA_VIDEO_HEIGHT]
++	cbz		x11, La7_fb_bootstrap_done
++	cmp		x11, #4096
++	b.hi	La7_fb_bootstrap_done
++	mul		x12, x10, x11
++	mov		x13, #0x1000000
++	cmp		x12, x13
++	b.hi	La7_fb_bootstrap_done
++	adds	x12, x9, x12
++	b.cs	La7_fb_bootstrap_done
++	add		x10, x23, x24
++	cmp		x12, x10
++	b.ls	La7_fb_bootstrap_done
++	sub		x11, x12, x10
++	cmp		x11, x13
++	b.hi	La7_fb_bootstrap_done
++	mov		x13, #(ARM_TT_L2_SIZE - 1)
++	add		x12, x12, x13
++	bic		x12, x12, x13
++	bic		x11, x23, x13
++	sub		x24, x12, x11
++La7_fb_bootstrap_done:
++#endif
++
+ 	/*
+ 	 * x0  - V=P virtual cursor
+ 	 * x4  - V=P physical cursor
+@@ -745,6 +858,33 @@ common_start:
+ 	MSR_SCTLR_EL1_X0
+ 	isb		sy
+ 
++#if A7_BOOT_PROGRESS
++	/* Cyan stripe at x=256 proves SCTLR.M and its ISB completed.
++	 * The diagnostic bootstrap tables map this framebuffer in V=P. */
++	cbnz	x21, La7_mmu_enabled_done
++	ldr		x9, [x20, BA_VIDEO_BASE]
++	and		x9, x9, #0xfffffffffffffffc
++	cbz		x9, La7_mmu_enabled_done
++	ldr		x10, [x20, BA_VIDEO_ROWBYTES]
++	add		x9, x9, #1024
++	mov		w13, #0xffff
++	mov		x14, #8
++La7_mmu_enabled_row:
++	mov		x11, x9
++	mov		x12, #128
++La7_mmu_enabled_pixel:
++	str		w13, [x11], #4
++	sub		x15, x11, #4
++	dc		cvac, x15
++	subs	x12, x12, #1
++	b.ne	La7_mmu_enabled_pixel
++	add		x9, x9, x10
++	subs	x14, x14, #1
++	b.ne	La7_mmu_enabled_row
++	dsb		sy
++La7_mmu_enabled_done:
++#endif
++
+ 	MOV64   x1, SCTLR_EL1_DEFAULT
+ 	cmp		x0, x1
+ 	bne		.
+diff --git a/osfmk/arm64/tunables/cyclone.s b/osfmk/arm64/tunables/cyclone.s
+new file mode 100644
+index 0000000..11fe6ba
+--- /dev/null
++++ b/osfmk/arm64/tunables/cyclone.s
+@@ -0,0 +1,29 @@
++/*
++ * Copyright (c) 2007-2013 Apple Inc. All rights reserved.
++ *
++ * Cyclone tunables from Apple's XNU start.s, under the Apple Public
++ * Source License, Version 2.0. See APPLE_LICENSE.
++ */
++
++.macro APPLY_TUNABLES midr, scratch, scratch2
++	mrs	\scratch, HID4
++	orr	\scratch, \scratch, ARM64_REG_HID4_DisDcMVAOps
++	orr	\scratch, \scratch, ARM64_REG_HID4_DisDcSWL2Ops
++	msr	HID4, \scratch
++
++	HID_SET_BITS HID0, ARM64_REG_HID0_LoopBuffDisb, \scratch
++
++	/* Keep the LSP from wedging across a CONTEXTIDR write (rdar://12387704). */
++	mrs	\scratch, HID1
++	orr	\scratch, \scratch, ARM64_REG_HID1_rccDisStallInactiveIexCtl
++	orr	\scratch, \scratch, ARM64_REG_HID1_disLspFlushWithContextSwitch
++	msr	HID1, \scratch
++
++	HID_SET_BITS HID3, ARM64_REG_HID3_DisXmonSnpEvictTriggerL2StarvationMode, \scratch
++	mrs	\scratch, HID5
++	bic	\scratch, \scratch, ARM64_REG_HID5_DisHwpLd
++	bic	\scratch, \scratch, ARM64_REG_HID5_DisHwpSt
++	msr	HID5, \scratch
++	HID_SET_BITS HID8, (ARM64_REG_HID8_DataSetID0_VALUE | ARM64_REG_HID8_DataSetID1_VALUE), \scratch
++	isb	sy
++.endmacro
+diff --git a/osfmk/conf/files b/osfmk/conf/files
+index d21bb3c..b1468b2 100644
+--- a/osfmk/conf/files
++++ b/osfmk/conf/files
+@@ -365,3 +365,5 @@ osfmk/corecrypto/ccsha256_ltc_di.c	standard
+ 
+ osfmk/prng/prng_random.c	standard
+ osfmk/prng/entropy.c   standard
++
++osfmk/kern/boot_progress.c		standard
+diff --git a/osfmk/conf/files.arm64 b/osfmk/conf/files.arm64
+index 2d925d1..c637ead 100644
+--- a/osfmk/conf/files.arm64
++++ b/osfmk/conf/files.arm64
+@@ -24,7 +24,7 @@ osfmk/arm64/WKdmCompress_4k.s	standard
+ osfmk/arm64/WKdmData.s		standard
+ osfmk/arm64/lz4_decode_arm64.s  standard
+ osfmk/arm64/lz4_encode_arm64.s  standard
+-osfmk/arm64/amcc_rorgn.c optional nos_arm_asm
++osfmk/arm64/amcc_rorgn.c optional nos_arm_rorgn
+ osfmk/arm64/bcopy.s standard
+ osfmk/arm64/bzero.s standard
+ osfmk/arm/caches.c		standard
+diff --git a/osfmk/console/video_console.c b/osfmk/console/video_console.c
+index c870c02..84ba332 100644
+--- a/osfmk/console/video_console.c
++++ b/osfmk/console/video_console.c
+@@ -88,6 +88,7 @@
+  *
+  */
+ 
++#include <kern/boot_progress.h>
+ #include <console/video_console.h>
+ #include <console/serial_protos.h>
+ 
+@@ -3071,6 +3072,8 @@ initialize_screen(PE_Video * boot_vinfo, unsigned int op)
+ 	}
+ #endif
+ 	}
++	boot_progress_bind(vinfo.v_baseaddr, vinfo.v_width, vinfo.v_height,
++	    vinfo.v_rowbytes, vinfo.v_depth);
+ }
+ 
+ void vcattach(void); /* XXX gcc 4 warning cleanup */
+diff --git a/osfmk/ipc/mach_kernelrpc.c b/osfmk/ipc/mach_kernelrpc.c
+index f7273ba..57b6606 100644
+--- a/osfmk/ipc/mach_kernelrpc.c
++++ b/osfmk/ipc/mach_kernelrpc.c
+@@ -283,7 +283,7 @@ _kernelrpc_mach_port_get_attributes_trap(struct _kernelrpc_mach_port_get_attribu
+ #define MACH_PORT_INFO_STACK_LIMIT 80 // current size is 68 == 17 * sizeof(integer_t)
+ 	_Static_assert(sizeof(MACH_PORT_INFO_OUT) < MACH_PORT_INFO_STACK_LIMIT,
+ 	    "mach_port_info_t has grown significantly, reevaluate stack usage");
+-	const mach_msg_type_number_t max_count = (sizeof(MACH_PORT_INFO_OUT) / sizeof(MACH_PORT_INFO_OUT[0]));
++	enum { max_count = sizeof(MACH_PORT_INFO_OUT) / sizeof(MACH_PORT_INFO_OUT[0]) };
+ 	typeof(MACH_PORT_INFO_OUT[0]) info[max_count];
+ 
+ 	/*
+diff --git a/osfmk/kern/Makefile b/osfmk/kern/Makefile
+index 2996c9c..1c27c30 100644
+--- a/osfmk/kern/Makefile
++++ b/osfmk/kern/Makefile
+@@ -36,6 +36,7 @@ PRIVATE_MODULEMAPFILES = \
+ 	kern_private.modulemap
+ 
+ EXPORT_FILES = \
++	a7_trustcache.h \
+ 	affinity.h \
+ 	assert.h \
+ 	audit_sessionport.h \
+@@ -111,6 +112,7 @@ PRIVATE_EXPORT_FILES = \
+ 
+ XNU_ONLY_EXPORTS = \
+ 	arcade.h \
++	boot_progress.h \
+ 	btlog.h \
+ 	cpu_quiesce.h \
+ 	ipc_kobject.h \
+diff --git a/osfmk/kern/a7_trustcache.h b/osfmk/kern/a7_trustcache.h
+new file mode 100644
+index 0000000..4f2d666
+--- /dev/null
++++ b/osfmk/kern/a7_trustcache.h
+@@ -0,0 +1,82 @@
++/* SPDX-License-Identifier: MIT
++ * Development-only A7 raw v1 trust cache interface. Not an IMG4 verifier.
++ */
++#ifndef _KERN_A7_TRUSTCACHE_H_
++#define _KERN_A7_TRUSTCACHE_H_
++#include <stdint.h>
++#include <stddef.h>
++#include <string.h>
++
++#define A7_TC_HEADER_SIZE 24U
++#define A7_TC_ENTRY_SIZE 22U
++#define A7_TC_HASH_SIZE 20U
++#define A7_TC_MAX_MODULE_BYTES (1024U * 1024U)
++#define A7_TC_MAX_TOTAL_BYTES (8U * 1024U * 1024U)
++#define A7_TC_MAX_MODULES 128U
++
++struct a7_tc_status {
++    uint32_t version;
++    uint32_t enabled;
++    uint32_t modules;
++    uint32_t entries;
++    uint32_t bytes;
++    uint32_t generation;
++};
++
++static inline uint32_t
++a7_tc_read32(const uint8_t *p)
++{
++    return (uint32_t)p[0] | ((uint32_t)p[1] << 8) |
++           ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
++}
++
++/* Exact-length modules only. Division before multiplication bounds the count.
++ * Requiring strictly sorted unique hashes makes binary search deterministic.
++ */
++static inline int
++a7_tc_validate(const void *data, size_t length)
++{
++    const uint8_t *p = data;
++    if (!p || length < A7_TC_HEADER_SIZE || length > A7_TC_MAX_MODULE_BYTES)
++        return 0;
++    uint32_t count = a7_tc_read32(p + 20);
++    if (a7_tc_read32(p) != 1 || !count ||
++        count > (length - A7_TC_HEADER_SIZE) / A7_TC_ENTRY_SIZE ||
++        A7_TC_HEADER_SIZE + (size_t)count * A7_TC_ENTRY_SIZE != length)
++        return 0;
++    uint8_t uuid_nonzero = 0;
++    for (unsigned i = 4; i < 20; ++i) uuid_nonzero |= p[i];
++    if (!uuid_nonzero) return 0;
++    for (uint32_t i = 0; i < count; ++i) {
++        const uint8_t *entry = p + A7_TC_HEADER_SIZE + (size_t)i * A7_TC_ENTRY_SIZE;
++        /* CodeDirectory hash types SHA1, SHA256, SHA256-truncated, SHA384. */
++        if (entry[20] < 1 || entry[20] > 4 || (entry[21] & ~1U)) return 0;
++        if (i && memcmp(entry - A7_TC_ENTRY_SIZE, entry, A7_TC_HASH_SIZE) >= 0)
++            return 0;
++    }
++    return 1;
++}
++
++/* Same packed result as static v1 lookup: found | flags<<8 | hash_type<<16. */
++static inline uint32_t
++a7_tc_find(const void *data, const uint8_t hash[A7_TC_HASH_SIZE])
++{
++    const uint8_t *p = data;
++    uint32_t low = 0, high = a7_tc_read32(p + 20);
++    while (low < high) {
++        uint32_t mid = low + (high - low) / 2;
++        const uint8_t *entry = p + A7_TC_HEADER_SIZE + (size_t)mid * A7_TC_ENTRY_SIZE;
++        int cmp = memcmp(hash, entry, A7_TC_HASH_SIZE);
++        if (!cmp) return 1U | ((uint32_t)entry[21] << 8) | ((uint32_t)entry[20] << 16);
++        if (cmp < 0) high = mid;
++        else low = mid + 1;
++    }
++    return 0;
++}
++
++#if defined(KERNEL_PRIVATE)
++void a7_trust_cache_init(void);
++uint32_t a7_lookup_in_runtime_trust_cache(const uint8_t hash[A7_TC_HASH_SIZE]);
++int a7_is_runtime_trust_cache_loaded(const uint8_t uuid[16]);
++#endif
++#endif
+diff --git a/osfmk/kern/boot_progress.c b/osfmk/kern/boot_progress.c
+new file mode 100644
+index 0000000..2b635d3
+--- /dev/null
++++ b/osfmk/kern/boot_progress.c
+@@ -0,0 +1,448 @@
++/*
++ * A7 boot checkpoints. New implementation using UniXNU's early framebuffer /
++ * video-console rebind design; no UEFI/GOP addresses or board drivers assumed.
++ * Reference: https://github.com/UniXNU/UniXNU/blob/
++ * 6b24c06ce487e8c48105b7b4635d0d97f7ec6cdd/patches/xnu/zzz-boot-progress.patch
++ * SPDX-License-Identifier: MIT
++ */
++#include <kern/boot_progress.h>
++
++#if A7_BOOT_PROGRESS
++#include <pexpert/arm/a7_debug.h>
++#include <pexpert/arm64/boot.h>
++#include <pexpert/pexpert.h>
++#include <arm/pmap.h>
++#include <vm/memory_types.h>
++#include <arm/io_map_entries.h>
++#include <stddef.h>
++
++extern int vsnprintf(char *, size_t, const char *, va_list);
++
++#define TRACE_LINES 12
++#define TRACE_COLS 48
++#define TRACE_TOP 16U /* Preserve the assembly entry stripe above the text. */
++#define TRACE_MAX_WIDTH 640U /* A7 portrait scanout; wider displays keep their right side. */
++#define TRACE_MAX_PANEL_HEIGHT ((TRACE_LINES + 2) * 16 * 2)
++
++extern unsigned char iso_font[256 * 16]; /* Existing Ka-Ping Yee console font. */
++
++static struct {
++	uintptr_t base;
++	uint64_t phys, virt_base, phys_base, mem_size;
++	unsigned width, height, rowbytes, scale, count, next, stop;
++	unsigned enabled, stopped, busy;
++	unsigned overlay_valid;
++	void (*console_putc)(char);
++	char lines[TRACE_LINES][TRACE_COLS];
++} trace;
++static unsigned panic_captured;
++/* Bounded static backing: usable before the allocator, VM, or console exists.
++ * Keep our last pixels separately so native console writes become new backing
++ * on the next draw rather than blending an already blended panel again. */
++static uint32_t trace_underlay[TRACE_MAX_PANEL_HEIGHT][TRACE_MAX_WIDTH];
++static uint32_t trace_painted[TRACE_MAX_PANEL_HEIGHT][TRACE_MAX_WIDTH];
++
++/* No current_thread(), allocator, timer, printf, or waiting lock is available
++ * at the first C checkpoint. Keep all platform operations self-contained. */
++static uint64_t
++trace_irq_save(void)
++{
++	uint64_t saved;
++	__asm__ volatile("mrs %0, daif\n\tmsr daifset, #15" : "=r"(saved) :: "memory");
++	return saved;
++}
++
++static void
++trace_irq_restore(uint64_t saved)
++{
++	__asm__ volatile("msr daif, %0" :: "r"(saved) : "memory");
++}
++
++__attribute__((noreturn)) static void
++trace_park(void)
++{
++	__asm__ volatile("dsb sy" ::: "memory");
++	for (;;) {
++		__asm__ volatile("wfe");
++	}
++}
++
++/* Verify every touched 4K page with AT before dereferencing a framebuffer.
++ * In particular, a pre-VM alias must not survive the TTBR1/physmap switch.
++ * Preserve PAR_EL1 for callers that themselves use translation queries. */
++static int
++trace_mapped(uintptr_t base, uint64_t physical, uint64_t size)
++{
++	uint64_t saved, par, offset = 0;
++	if (!base || size == 0 || base > UINTPTR_MAX - size) {
++		return 0;
++	}
++	__asm__ volatile("mrs %0, par_el1" : "=r"(saved));
++	for (;;) {
++		uintptr_t address = base + offset;
++		__asm__ volatile("at s1e1w, %1\n\tisb\n\tmrs %0, par_el1"
++		    : "=r"(par) : "r"(address) : "memory");
++		if ((par & 1) || ((par & 0x0000fffffffff000ULL) !=
++		    ((physical + offset) & 0x0000fffffffff000ULL))) {
++			__asm__ volatile("msr par_el1, %0" :: "r"(saved));
++			return 0;
++		}
++		offset += 4096 - (address & 4095);
++		if (offset >= size) {
++			break;
++		}
++	}
++	__asm__ volatile("msr par_el1, %0" :: "r"(saved));
++	return 1;
++}
++
++static void
++trace_flush(uintptr_t base, uint64_t size)
++{
++	uint64_t ctr;
++	__asm__ volatile("mrs %0, ctr_el0" : "=r"(ctr));
++	uintptr_t line = 4UL << ((ctr >> 16) & 15);
++	uintptr_t end = base + size;
++	for (uintptr_t p = base & ~(line - 1); p < end; p += line) {
++		__asm__ volatile("dc cvac, %0" :: "r"(p) : "memory");
++	}
++	__asm__ volatile("dsb sy" ::: "memory");
++}
++
++static unsigned
++trace_panel_height(void)
++{
++	unsigned rows = (trace.height - TRACE_TOP) / (16 * trace.scale);
++	if (rows > TRACE_LINES + 2) {
++		rows = TRACE_LINES + 2;
++	}
++	return rows * 16 * trace.scale;
++}
++
++static void
++trace_text(unsigned row, const char *text, uint32_t color)
++{
++	unsigned cell = 8 * trace.scale;
++	unsigned width = trace.width < TRACE_MAX_WIDTH ? trace.width : TRACE_MAX_WIDTH;
++	for (unsigned ch = 0; text[ch] && (ch + 1) * cell <= width; ch++) {
++		unsigned char c = (unsigned char)text[ch];
++		if (c < 32 || c > 126) {
++			c = '?';
++		}
++		for (unsigned y = 0; y < 16 * trace.scale; y++) {
++			unsigned bits = iso_font[c * 16 + y / trace.scale];
++			volatile uint32_t *pixels = (volatile uint32_t *)(trace.base +
++			    (uint64_t)(TRACE_TOP + row * 16 * trace.scale + y) * trace.rowbytes);
++			for (unsigned x = 0; x < cell; x++) {
++				if (bits & (1U << (x / trace.scale))) {
++					pixels[ch * cell + x] = color;
++					trace_painted[row * 16 * trace.scale + y][ch * cell + x] = color;
++				}
++			}
++		}
++	}
++}
++
++static uint32_t
++trace_background(uint32_t pixel)
++{
++	const uint32_t tint = 0x00101820;
++	/* Average RGB channels independently; preserve the unused upper byte. */
++	return (pixel & 0xff000000U) | ((pixel & tint) +
++	    (((pixel ^ tint) & 0x00fefefeU) >> 1));
++}
++
++static void
++trace_draw(void)
++{
++	unsigned panel = trace_panel_height();
++	unsigned width = trace.width < TRACE_MAX_WIDTH ? trace.width : TRACE_MAX_WIDTH;
++	uint64_t size = (uint64_t)(TRACE_TOP + panel) * trace.rowbytes;
++	if (!trace_mapped(trace.base, trace.phys, size)) {
++		trace.base = 0;
++		return;
++	}
++	for (unsigned y = TRACE_TOP; y < TRACE_TOP + panel; y++) {
++		volatile uint32_t *pixels = (volatile uint32_t *)(trace.base + (uint64_t)y * trace.rowbytes);
++		unsigned row = y - TRACE_TOP;
++		for (unsigned x = 0; x < width; x++) {
++			uint32_t current = pixels[x];
++			if (!trace.overlay_valid || current != trace_painted[row][x]) {
++				trace_underlay[row][x] = current;
++			}
++			uint32_t blended = trace_background(trace_underlay[row][x]);
++			pixels[x] = blended;
++			trace_painted[row][x] = blended;
++		}
++	}
++	trace_text(0, trace.stopped ? "A7 XNU BOOT - STOPPED" : "A7 XNU 8020 BOOT TRACE", 0x00ffffff);
++	trace_text(1, __DATE__ " " __TIME__, 0x0080c0ff);
++	unsigned rows = panel / (16 * trace.scale) - 2;
++	unsigned shown = trace.count < rows ? trace.count : rows;
++	unsigned first = (trace.next + TRACE_LINES - shown) % TRACE_LINES;
++	for (unsigned i = 0; i < shown; i++) {
++		trace_text(i + 2, trace.lines[(first + i) % TRACE_LINES],
++		    i + 1 == shown ? 0x00ffff80 : 0x00ffffff);
++	}
++	trace.overlay_valid = 1;
++	trace_flush(trace.base + (uint64_t)TRACE_TOP * trace.rowbytes,
++	    (uint64_t)panel * trace.rowbytes);
++}
++
++static int
++trace_geometry(uint64_t w, uint64_t h, uint64_t rb, uint64_t depth)
++{
++	return depth == 32 && w >= 160 && w <= 4096 && h >= 128 && h <= 4096 &&
++	       rb >= w * 4 && rb <= 65536 && (rb & 3) == 0;
++}
++
++void
++boot_progress_init(const void *opaque)
++{
++	const boot_args *args = opaque;
++	if (!trace_geometry(args->Video.v_width, args->Video.v_height,
++	    args->Video.v_rowBytes, args->Video.v_depth & kBootVideoDepthMask)) {
++		return;
++	}
++	trace.phys = args->Video.v_baseAddr & ~3ULL;
++	trace.virt_base = args->virtBase;
++	trace.phys_base = args->physBase;
++	trace.mem_size = args->memSize;
++	trace.width = args->Video.v_width;
++	trace.height = args->Video.v_height;
++	trace.rowbytes = args->Video.v_rowBytes;
++	trace.scale = trace.width >= 480 && trace.height >= 640 ? 2 : 1;
++	trace.overlay_valid = 0;
++	trace.enabled = trace.phys != 0;
++	/* A7 start.s also maps the reserved scanout tail beyond usable RAM.
++	 * trace_draw verifies the entire panel with AT before touching this KVA. */
++	if (trace.phys >= trace.phys_base &&
++	    trace.phys - trace.phys_base <= UINTPTR_MAX - trace.virt_base) {
++		trace.base = trace.phys - trace.phys_base + trace.virt_base;
++	}
++	boot_progress_stage(0x01, "arm_init entered");
++}
++
++void
++boot_progress_configure(void)
++{
++	unsigned enabled = 1;
++	PE_parse_boot_argn("a7.boot-trace", &enabled, sizeof(enabled));
++	PE_parse_boot_argn("a7.boot-stop", &trace.stop, sizeof(trace.stop));
++	if (!enabled) {
++		trace.enabled = 0;
++		trace.base = 0;
++	}
++}
++
++void
++boot_progress_stage(unsigned stage, const char *text)
++{
++	a7_debug_stage(stage, text);
++	if (!trace.enabled || trace.stopped) {
++		return;
++	}
++	uint64_t saved = trace_irq_save();
++	/* A competing diagnostic is dropped, never waited for. */
++	if (__atomic_exchange_n(&trace.busy, 1, __ATOMIC_ACQUIRE)) {
++		trace_irq_restore(saved);
++		return;
++	}
++	char *line = trace.lines[trace.next];
++	const char hex[] = "0123456789ABCDEF";
++	line[0] = 'K';
++	line[1] = hex[(stage >> 4) & 15];
++	line[2] = hex[stage & 15];
++	line[3] = ' ';
++	unsigned i = 4;
++	while (text && *text && i < TRACE_COLS - 1) {
++		line[i++] = *text++;
++	}
++	line[i] = 0;
++	trace.next = (trace.next + 1) % TRACE_LINES;
++	if (trace.count < TRACE_LINES) {
++		trace.count++;
++	}
++	trace.stopped = trace.stop != 0 && trace.stop == stage;
++	if (trace.base) {
++		if (!trace.console_putc || trace.stopped) {
++			trace_draw();
++		}
++	}
++	if (trace.console_putc && !trace.stopped) {
++		/* Native console draining requires the caller's interrupt state.
++		 * Keep busy held so a nested diagnostic cannot replace this line. */
++		trace_irq_restore(saved);
++		for (const char *p = line; *p; ++p) trace.console_putc(*p);
++		trace.console_putc('\n');
++	}
++	/* An unavailable framebuffer must not turn a photo checkpoint into an
++	 * invisible boot hang. Stop only after this stage reached the screen. */
++	if (!trace.base) {
++		trace.stopped = 0;
++	}
++	__atomic_store_n(&trace.busy, 0, __ATOMIC_RELEASE);
++	if (trace.stopped) {
++		trace_park();
++	}
++	trace_irq_restore(saved);
++}
++
++void
++boot_progress_console(void (*putc)(char))
++{
++	trace.console_putc = putc;
++	trace.overlay_valid = 0;
++}
++
++void
++boot_progress_unmap(void)
++{
++	trace.base = 0;
++}
++
++/* Independent of the normal debugger's CPU/thread bookkeeping. Capture and
++ * park at the first panic; a nested fault must preserve the original screen. */
++__attribute__((noreturn)) static void
++trace_panic_halt(void)
++{
++	for (;;) {
++		__asm__ volatile("yield");
++	}
++}
++
++static void
++trace_panic_lines(const char *text, unsigned limit)
++{
++	unsigned width = trace.width < TRACE_MAX_WIDTH ? trace.width : TRACE_MAX_WIDTH;
++	unsigned columns = width / (8 * trace.scale) - 4; /* KFF prefix */
++	while (text && *text && limit) {
++		char line[TRACE_COLS - 4];
++		unsigned n = 0;
++		while (*text && *text != '\n' && n < sizeof(line) - 1 && n < columns && limit) {
++			line[n++] = *text++;
++			limit--;
++		}
++		if (*text == '\n' && limit) {
++			text++;
++			limit--;
++		}
++		line[n] = 0;
++		boot_progress_stage(0xff, line);
++	}
++}
++
++static void
++trace_panic_value(const char *name, uint64_t value)
++{
++	char line[TRACE_COLS - 4];
++	const char hex[] = "0123456789abcdef";
++	unsigned n = 0;
++	while (*name && n < sizeof(line) - 19) {
++		line[n++] = *name++;
++	}
++	line[n++] = ' ';
++	for (unsigned i = 0; i < 16; i++) {
++		line[n++] = hex[(value >> (60 - i * 4)) & 15];
++	}
++	line[n] = 0;
++	boot_progress_stage(0xff, line);
++}
++
++static void
++trace_panic_registers(void)
++{
++	uint64_t esr, elr, far;
++	__asm__ volatile("mrs %0, esr_el1" : "=r"(esr));
++	__asm__ volatile("mrs %0, elr_el1" : "=r"(elr));
++	__asm__ volatile("mrs %0, far_el1" : "=r"(far));
++	trace_panic_value("ESR", esr);
++	trace_panic_value("ELR", elr);
++	trace_panic_value("FAR", far);
++	trace_panic_value("VM page shift", PAGE_SHIFT);
++}
++
++void
++boot_progress_panic(const char *format, va_list *args, uintptr_t caller)
++{
++	/* Once USB owns a panic transport, let XNU format its native panic log.
++	 * The early framebuffer stop would otherwise prevent SavePanicInfo and
++	 * leave the timer-driven USB controller unserviced forever. */
++	if (a7_debug_panic_transport_available()) {
++		return;
++	}
++	if (!trace.enabled || !trace.base) {
++		return;
++	}
++	(void)trace_irq_save();
++	if (__atomic_exchange_n(&panic_captured, 1, __ATOMIC_ACQUIRE)) {
++		trace_panic_halt();
++	}
++	char previous[TRACE_COLS - 4];
++	const char *last = trace.lines[(trace.next + TRACE_LINES - 1) % TRACE_LINES];
++	unsigned n = 0;
++	previous[n++] = 'l'; previous[n++] = 'a'; previous[n++] = 's';
++	previous[n++] = 't'; previous[n++] = ':'; previous[n++] = ' ';
++	while (*last && n < sizeof(previous) - 1) {
++		previous[n++] = *last++;
++	}
++	previous[n] = 0;
++	trace.stop = trace.stopped = trace.busy = trace.count = trace.next = 0;
++	trace.console_putc = NULL;
++	/* Show the raw format and caller before the general formatter can fault. */
++	trace_panic_lines(format, 2 * (TRACE_COLS - 5));
++	boot_progress_stage(0xff, previous);
++	trace_panic_value("caller", caller);
++	trace_panic_value("USB failure", a7_debug_failure());
++	trace_panic_registers();
++	char message[4 * (TRACE_COLS - 5) + 1];
++	va_list copy;
++	va_copy(copy, *args);
++	vsnprintf(message, sizeof(message), format, copy);
++	va_end(copy);
++	message[sizeof(message) - 1] = 0;
++	trace_panic_lines(message, sizeof(message) - 1);
++	trace.stopped = 1;
++	trace_draw();
++	if (trace.base) {
++		trace_park();
++	}
++	trace_panic_halt();
++}
++
++void
++boot_progress_vm_ready(void)
++{
++	if (trace.enabled && trace.phys >= trace.phys_base &&
++	    trace.phys - trace.phys_base < trace.mem_size) {
++		trace.base = phystokv(trace.phys);
++	} else if (trace.enabled) {
++		trace.base = io_map_spec(trace.phys,
++		    (vm_size_t)trace.rowbytes * trace.height, VM_WIMG_WCOMB);
++	}
++}
++
++void
++boot_progress_bind(uintptr_t base, unsigned w, unsigned h, unsigned rb, unsigned depth)
++{
++	if (!trace.enabled || trace.stopped) {
++		return;
++	}
++	uint64_t saved = trace_irq_save();
++	if (__atomic_exchange_n(&trace.busy, 1, __ATOMIC_ACQUIRE)) {
++		trace_irq_restore(saved);
++		return;
++	}
++	/* Do not paint a different scanout buffer after a display mode change.
++	 * The retained physical buffer and geometry identify this boot session. */
++	if (!trace_geometry(w, h, rb, depth) || w != trace.width ||
++	    h != trace.height || rb != trace.rowbytes) {
++		trace.base = 0;
++	} else {
++		trace.base = base;
++		if (!trace.console_putc) trace_draw();
++	}
++	__atomic_store_n(&trace.busy, 0, __ATOMIC_RELEASE);
++	trace_irq_restore(saved);
++}
++#endif /* A7_BOOT_PROGRESS */
+diff --git a/osfmk/kern/boot_progress.h b/osfmk/kern/boot_progress.h
+new file mode 100644
+index 0000000..7399478
+--- /dev/null
++++ b/osfmk/kern/boot_progress.h
+@@ -0,0 +1,43 @@
++/* A7 screen checkpoints, following UniXNU's early framebuffer/rebind design.
++ * Reference: UniXNU/UniXNU@6b24c06ce487e8c48105b7b4635d0d97f7ec6cdd
++ * patches/xnu/zzz-boot-progress.patch (MIT header), adapted for XNU 7195, reused for XNU 8020.
++ * SPDX-License-Identifier: MIT
++ */
++#ifndef A7_BOOT_PROGRESS_H
++#define A7_BOOT_PROGRESS_H
++
++#ifndef A7_BOOT_PROGRESS
++#if defined(ARM64_BOARD_CONFIG_S5L8960X) && (DEVELOPMENT || DEBUG)
++#define A7_BOOT_PROGRESS 1
++#else
++#define A7_BOOT_PROGRESS 0
++#endif
++#endif
++
++#ifndef ASSEMBLER
++#include <stdint.h>
++#include <stdarg.h>
++#if A7_BOOT_PROGRESS
++#include <sys/cdefs.h>
++__BEGIN_DECLS
++void boot_progress_init(const void *);
++void boot_progress_configure(void);
++void boot_progress_stage(unsigned, const char *);
++void boot_progress_console(void (*)(char));
++void boot_progress_panic(const char *, va_list *, uintptr_t);
++void boot_progress_unmap(void);
++void boot_progress_vm_ready(void);
++void boot_progress_bind(uintptr_t, unsigned, unsigned, unsigned, unsigned);
++__END_DECLS
++#else
++#define boot_progress_init(...) ((void)0)
++#define boot_progress_configure() ((void)0)
++#define boot_progress_stage(...) ((void)0)
++#define boot_progress_console(...) ((void)0)
++#define boot_progress_panic(...) ((void)0)
++#define boot_progress_unmap() ((void)0)
++#define boot_progress_vm_ready() ((void)0)
++#define boot_progress_bind(...) ((void)0)
++#endif
++#endif
++#endif
+diff --git a/osfmk/kern/debug.c b/osfmk/kern/debug.c
+index 8549847..4718136 100644
+--- a/osfmk/kern/debug.c
++++ b/osfmk/kern/debug.c
+@@ -60,6 +60,7 @@
+ #include <kdp/kdp_core.h>
+ #include <kdp/kdp_internal.h>
+ #include <kdp/kdp_callout.h>
++#include <kern/boot_progress.h>
+ #include <kern/cpu_number.h>
+ #include <kern/kalloc.h>
+ #include <kern/percpu.h>
+@@ -75,6 +76,9 @@
+ #include <kern/kern_cdata.h>
+ #include <kern/zalloc_internal.h>
+ #include <pexpert/device_tree.h>
++#if defined(ARM64_BOARD_CONFIG_S5L8960X) && (DEVELOPMENT || DEBUG)
++#include <pexpert/arm/a7_debug.h>
++#endif
+ #include <vm/vm_kern.h>
+ #include <vm/vm_map.h>
+ #include <vm/pmap.h>
+@@ -971,6 +975,7 @@ panic_trap_to_debugger(const char *panic_format_str, va_list *panic_args, unsign
+     uint64_t panic_options_mask, void *panic_data_ptr, unsigned long panic_caller)
+ {
+ #pragma clang diagnostic pop
++	boot_progress_panic(panic_format_str, panic_args, panic_caller);
+ 
+ #if defined(__x86_64__) && (DEVELOPMENT || DEBUG)
+ 	read_lbr();
+@@ -1069,6 +1074,9 @@ panic_trap_to_debugger(const char *panic_format_str, va_list *panic_args, unsign
+ void
+ panic_spin_forever(void)
+ {
++#if defined(ARM64_BOARD_CONFIG_S5L8960X) && (DEVELOPMENT || DEBUG)
++	a7_debug_panic_serve(debug_buf_base, debug_buf_ptr, debug_buf_size);
++#endif
+ 	paniclog_append_noflush("\nPlease go to https://panic.apple.com to report this panic\n");
+ 
+ 	for (;;) {
+@@ -1197,6 +1205,11 @@ debugger_collect_diagnostics(unsigned int exception, unsigned int code, unsigned
+ 		 * hooked up for embedded
+ 		 */
+ 		SavePanicInfo(debugger_message, debugger_panic_data, debugger_panic_options);
++#if defined(ARM64_BOARD_CONFIG_S5L8960X) && (DEVELOPMENT || DEBUG)
++		if (debugger_current_op == DBOP_PANIC || debugger_is_panic) {
++			a7_debug_panic_serve(debug_buf_base, debug_buf_ptr, debug_buf_size);
++		}
++#endif
+ 
+ #if DEVELOPMENT || DEBUG
+ 		DEBUGGER_DEBUGGING_NESTED_PANIC_IF_REQUESTED((debugger_panic_options & DEBUGGER_OPTION_RECURPANIC_POSTLOG));
+diff --git a/osfmk/kern/kalloc.h b/osfmk/kern/kalloc.h
+index ffdb74b..6650079 100644
+--- a/osfmk/kern/kalloc.h
++++ b/osfmk/kern/kalloc.h
+@@ -803,12 +803,9 @@ __options_decl(kt_granule_t, uint32_t, {
+  * @param ptr           the pointer whose type needs to be checked.
+  * @param type          the type which the pointer will be checked against.
+  */
+-#define KALLOC_TYPE_IS_COMPATIBLE_PTR(ptr, type)                   \
+-	_Pragma("clang diagnostic push")                               \
+-	_Pragma("clang diagnostic ignored \"-Wvoid-ptr-dereference\"") \
+-	(__builtin_xnu_types_compatible(__typeof__(*ptr), type) ||     \
+-	    __builtin_xnu_types_compatible(__typeof__(*ptr), void))    \
+-	_Pragma("clang diagnostic pop")
++#define KALLOC_TYPE_IS_COMPATIBLE_PTR(ptr, type)                       \
++	(__builtin_xnu_types_compatible(os_get_pointee_type(ptr), type) || \
++	    __builtin_xnu_types_compatible(os_get_pointee_type(ptr), void))
+ 
+ #define KALLOC_TYPE_ASSERT_COMPATIBLE_POINTER(ptr, type)                  \
+ 	_Static_assert(KALLOC_TYPE_IS_COMPATIBLE_PTR(ptr, type),           \
+diff --git a/osfmk/kern/machine.h b/osfmk/kern/machine.h
+index 4dc023a..be9294f 100644
+--- a/osfmk/kern/machine.h
++++ b/osfmk/kern/machine.h
+@@ -140,6 +140,8 @@ extern void machine_max_runnable_latency(uint64_t bg_max_latency,
+     uint64_t realtime_max_latency);
+ 
+ extern void machine_work_interval_notify(thread_t thread, struct kern_work_interval_args* kwi_args);
++extern void machine_work_interval_instance_ctl(thread_t thread, uint64_t work_interval_id,
++    uint32_t operation, struct work_interval_instance *instance);
+ 
+ 
+ extern void machine_perfcontrol_deadline_passed(uint64_t deadline);
+diff --git a/osfmk/kern/startup.c b/osfmk/kern/startup.c
+index 09cbd0c..286f593 100644
+--- a/osfmk/kern/startup.c
++++ b/osfmk/kern/startup.c
+@@ -74,6 +74,7 @@
+ #include <mach/thread_act.h>
+ #include <mach/task_special_ports.h>
+ #include <mach/vm_param.h>
++#include <kern/boot_progress.h>
+ #include <kern/assert.h>
+ #include <kern/mach_param.h>
+ #include <kern/misc_protos.h>
+@@ -421,6 +422,7 @@ kernel_startup_initialize_upto(startup_subsystem_id_t upto)
+ void
+ kernel_bootstrap(void)
+ {
++	boot_progress_stage(0x09, "kernel_bootstrap enter");
+ 	kern_return_t   result;
+ 	thread_t        thread;
+ 	char            namep[16];
+@@ -599,6 +601,7 @@ extern int create_buffers_triage(bool);
+ static void
+ kernel_bootstrap_thread(void)
+ {
++	boot_progress_stage(0x0a, "bootstrap thread running");
+ 	processor_t             processor = current_processor();
+ 
+ 	kernel_bootstrap_thread_log("idle_thread_create");
+@@ -699,7 +702,9 @@ kernel_bootstrap_thread(void)
+ 
+ #ifdef  IOKIT
+ 	kernel_bootstrap_log("PE_init_iokit");
++	boot_progress_stage(0x0b, "IOKit enter");
+ 	PE_init_iokit();
++	boot_progress_stage(0x0c, "IOKit returned");
+ #endif
+ 
+ 	assert(ml_get_interrupts_enabled() == FALSE);
+diff --git a/osfmk/kern/work_interval.c b/osfmk/kern/work_interval.c
+index 7c95470..249b360 100644
+--- a/osfmk/kern/work_interval.c
++++ b/osfmk/kern/work_interval.c
+@@ -801,6 +801,48 @@ kern_work_interval_notify(thread_t thread, struct kern_work_interval_args* kwi_a
+ 	return KERN_SUCCESS;
+ }
+ 
++#if defined(__arm64__) && XNU_TARGET_OS_IOS
++kern_return_t
++kern_work_interval_instance_ctl(thread_t thread, uint64_t work_interval_id,
++    uint32_t operation, struct work_interval_instance *instance)
++{
++	struct work_interval *work_interval = thread->th_work_interval;
++	if (work_interval == NULL || work_interval->wi_id != work_interval_id) {
++		return KERN_INVALID_ARGUMENT;
++	}
++	if (instance->wii_create_flags & WORK_INTERVAL_FLAG_IGNORED) {
++		return KERN_SUCCESS;
++	}
++	if (thread->sched_flags & TH_SFLAG_THREAD_GROUP_AUTO_JOIN) {
++		return KERN_FAILURE;
++	}
++
++	machine_work_interval_instance_ctl(thread, work_interval_id, operation, instance);
++
++	switch (operation) {
++	case WORK_INTERVAL_OPERATION_INSTANCE_START:
++		KDBG_RELEASE(MACHDBG_CODE(DBG_MACH_WORKGROUP, WORKGROUP_INTERVAL_START),
++		    work_interval_id, instance->wii_instance_id, instance->wii_start, instance->wii_deadline);
++		break;
++	case WORK_INTERVAL_OPERATION_INSTANCE_UPDATE:
++		KDBG_RELEASE(MACHDBG_CODE(DBG_MACH_WORKGROUP, WORKGROUP_INTERVAL_UPDATE),
++		    work_interval_id, instance->wii_instance_id, instance->wii_start, instance->wii_deadline);
++		break;
++	case WORK_INTERVAL_OPERATION_INSTANCE_FINISH: {
++		__kdebug_only uint64_t group_id = 0;
++#if CONFIG_THREAD_GROUPS
++		group_id = thread_group_get_id(work_interval->wi_group);
++#endif
++		KDBG_RELEASE(MACHDBG_CODE(DBG_MACH_WORKGROUP, WORKGROUP_INTERVAL_FINISH),
++		    work_interval_id, instance->wii_instance_id, group_id, work_interval->wi_create_flags);
++		break;
++	}
++	}
++
++	return KERN_SUCCESS;
++}
++#endif
++
+ /* Start at 1, 0 is not a valid work interval ID */
+ static _Atomic uint64_t unique_work_interval_id = 1;
+ 
+diff --git a/osfmk/kern/work_interval.h b/osfmk/kern/work_interval.h
+index ac56edb..0ff7f14 100644
+--- a/osfmk/kern/work_interval.h
++++ b/osfmk/kern/work_interval.h
+@@ -39,6 +39,7 @@
+ __BEGIN_DECLS
+ 
+ struct work_interval;
++struct work_interval_instance;
+ 
+ struct kern_work_interval_args {
+ 	uint64_t work_interval_id;
+@@ -75,6 +76,9 @@ kern_work_interval_join(thread_t thread, mach_port_name_t port_name);
+ extern kern_return_t
+ kern_work_interval_notify(thread_t thread, struct kern_work_interval_args* kwi_args);
+ 
++kern_return_t kern_work_interval_instance_ctl(thread_t thread, uint64_t work_interval_id,
++    uint32_t operation, struct work_interval_instance *instance);
++
+ #ifdef MACH_KERNEL_PRIVATE
+ 
+ bool work_interval_port_type_render_server(mach_port_name_t port_name);
+diff --git a/osfmk/vm/vm_map.c b/osfmk/vm/vm_map.c
+index 5828fbe..b273af5 100644
+--- a/osfmk/vm/vm_map.c
++++ b/osfmk/vm/vm_map.c
+@@ -12682,8 +12682,10 @@ vm_map_fork(
+ 	/* inherit the parent map's page size */
+ 	vm_map_set_page_shift(new_map, VM_MAP_PAGE_SHIFT(old_map));
+ 
++#if PMAP_CS
+ 	/* ensure PMAP_CS structures are prepared for the fork */
+ 	pmap_cs_fork_prepare(old_map->pmap, new_pmap);
++#endif
+ 
+ 	for (old_entry = vm_map_first_entry(old_map); old_entry != vm_map_to_entry(old_map);) {
+ 		/*
+@@ -19951,12 +19953,14 @@ vm_map_cs_enforcement(
+ 	return map->cs_enforcement;
+ }
+ 
++#if PMAP_CS
+ kern_return_t
+ vm_map_cs_wx_enable(
+ 	vm_map_t map)
+ {
+ 	return pmap_cs_allow_invalid(vm_map_pmap(map));
+ }
++#endif
+ 
+ void
+ vm_map_cs_debugged_set(
+diff --git a/pexpert/arm/a7_debug.c b/pexpert/arm/a7_debug.c
+new file mode 100644
+index 0000000..684a2e2
+--- /dev/null
++++ b/pexpert/arm/a7_debug.c
+@@ -0,0 +1,125 @@
++/* SPDX-License-Identifier: MIT
++ * Early console storage for an optional, separately loaded transport kext.
++ * Normal console writes perform no MMIO, allocation or scheduler operations.
++ * A resident transport can register a lock-free panic polling callback.
++ */
++#include <pexpert/arm/a7_debug.h>
++#if defined(ARM64_BOARD_CONFIG_S5L8960X) && (DEVELOPMENT || DEBUG)
++#define LOG_SIZE 65536U
++static char log_bytes[LOG_SIZE];
++static uint32_t log_next, log_stage, transport_error;
++static unsigned log_lock;
++static void (*panic_poll)(void);
++static const char *panic_bytes;
++static uint32_t panic_length, panic_active;
++
++void a7_debug_set_panic_transport(void (*poll)(void))
++{
++    __atomic_store_n(&panic_poll, poll, __ATOMIC_RELEASE);
++}
++
++uint32_t a7_debug_panic_transport_available(void)
++{
++    return __atomic_load_n(&panic_poll, __ATOMIC_ACQUIRE) != 0;
++}
++
++void a7_debug_panic_info(uint32_t *active, uint32_t *length)
++{
++    *active = __atomic_load_n(&panic_active, __ATOMIC_ACQUIRE);
++    *length = *active ? panic_length : 0;
++}
++
++uint32_t a7_debug_panic_read(uint32_t cursor, void *buffer, uint32_t length)
++{
++    if (!__atomic_load_n(&panic_active, __ATOMIC_ACQUIRE) || cursor > panic_length)
++        return 0;
++    if (length > panic_length - cursor) length = panic_length - cursor;
++    char *bytes = buffer;
++    /* Panic polling must keep this copy in general-purpose registers. */
++#pragma clang loop vectorize(disable) interleave(disable)
++    for (uint32_t i = 0; i < length; ++i) bytes[i] = panic_bytes[cursor + i];
++    return length;
++}
++
++void a7_debug_panic_serve(const char *base, const char *end, uint32_t capacity)
++{
++    void (*poll)(void) = __atomic_load_n(&panic_poll, __ATOMIC_ACQUIRE);
++    uintptr_t first = (uintptr_t)base, last = (uintptr_t)end;
++    if (!poll || !base || last < first || last - first > capacity) return;
++    panic_bytes = base;
++    panic_length = (uint32_t)(last - first);
++    __atomic_store_n(&panic_active, 1, __ATOMIC_RELEASE);
++    /* Other CPUs are stopped by the debugger. No IOKit gate or log lock here. */
++    for (;;) {
++        poll();
++        __asm__ volatile("yield" ::: "memory");
++    }
++}
++
++static uint64_t
++log_lock_enter(void)
++{
++    uint64_t saved;
++    __asm__ volatile("mrs %0, daif\n\tmsr daifset, #15" : "=r"(saved) :: "memory");
++    while (__atomic_exchange_n(&log_lock, 1, __ATOMIC_ACQUIRE))
++        __asm__ volatile("yield");
++    return saved;
++}
++
++static void
++log_lock_leave(uint64_t saved)
++{
++    __atomic_store_n(&log_lock, 0, __ATOMIC_RELEASE);
++    __asm__ volatile("msr daif, %0" :: "r"(saved) : "memory");
++}
++
++void a7_debug_putc(char c)
++{
++    uint64_t saved = log_lock_enter();
++    log_bytes[log_next++ % LOG_SIZE] = c;
++    log_lock_leave(saved);
++}
++
++void a7_debug_log_info(uint32_t *first, uint32_t *next, uint32_t *stage)
++{
++    uint64_t saved = log_lock_enter();
++    *first = log_next > LOG_SIZE ? log_next - LOG_SIZE : 0;
++    *next = log_next;
++    *stage = __atomic_load_n(&log_stage, __ATOMIC_RELAXED);
++    log_lock_leave(saved);
++}
++
++uint32_t a7_debug_log_read(uint32_t cursor, void *buffer, uint32_t length)
++{
++    uint64_t saved = log_lock_enter();
++    uint32_t first = log_next > LOG_SIZE ? log_next - LOG_SIZE : 0;
++    if (cursor < first || cursor > log_next) length = 0;
++    else if (length > log_next - cursor) length = log_next - cursor;
++    char *bytes = buffer;
++    for (uint32_t i = 0; i < length; ++i) bytes[i] = log_bytes[(cursor + i) % LOG_SIZE];
++    log_lock_leave(saved);
++    return length;
++}
++
++void a7_debug_transport_failure(uint32_t error)
++{
++    __atomic_store_n(&transport_error, error, __ATOMIC_RELAXED);
++}
++
++uint32_t a7_debug_failure(void)
++{
++    return __atomic_load_n(&transport_error, __ATOMIC_RELAXED);
++}
++
++void a7_debug_stage(unsigned stage, const char *text)
++{
++    const char hex[] = "0123456789ABCDEF";
++    __atomic_store_n(&log_stage, stage, __ATOMIC_RELAXED);
++    a7_debug_putc('K');
++    a7_debug_putc(hex[(stage >> 4) & 15]);
++    a7_debug_putc(hex[stage & 15]);
++    a7_debug_putc(' ');
++    while (*text) a7_debug_putc(*text++);
++    a7_debug_putc('\n');
++}
++#endif
+diff --git a/pexpert/arm/pe_serial.c b/pexpert/arm/pe_serial.c
+index d9bef60..ceeb840 100644
+--- a/pexpert/arm/pe_serial.c
++++ b/pexpert/arm/pe_serial.c
+@@ -35,6 +35,7 @@
+ #include <arm64/proc_reg.h>
+ #endif
+ #include <pexpert/arm/protos.h>
++#include <pexpert/arm/a7_debug.h>
+ #include <kern/sched_prim.h>
+ #if HIBERNATION
+ #include <machine/pal_hibernate.h>
+@@ -1035,6 +1036,7 @@ serial_wait_for_interrupt(struct pe_serial_functions *fns)
+ MARK_AS_HIBERNATE_TEXT void
+ uart_putc_options(char c, bool poll)
+ {
++	a7_debug_putc(c);
+ 	struct pe_serial_functions *fns = gPESF;
+ 
+ 	while (fns != NULL) {
+diff --git a/pexpert/conf/files.arm64 b/pexpert/conf/files.arm64
+index 20b9ae7..f2eacf6 100644
+--- a/pexpert/conf/files.arm64
++++ b/pexpert/conf/files.arm64
+@@ -5,3 +5,4 @@ pexpert/arm/pe_identify_machine.c      standard
+ pexpert/arm/pe_init.c                  standard
+ pexpert/arm/pe_kprintf.c               standard
+ pexpert/arm/pe_serial.c                standard
++pexpert/arm/a7_debug.c                 standard
+diff --git a/pexpert/pexpert/arm/Makefile b/pexpert/pexpert/arm/Makefile
+index 5e5a9e5..46cd930 100644
+--- a/pexpert/pexpert/arm/Makefile
++++ b/pexpert/pexpert/arm/Makefile
+@@ -9,6 +9,7 @@ include $(MakeInc_def)
+ PRIVATE_DATAFILES = boot.h consistent_debug.h protos.h
+ 
+ PRIVATE_KERNELFILES = \
++	a7_debug.h \
+ 	AIC.h \
+ 	board_config.h \
+ 	boot.h \
+diff --git a/pexpert/pexpert/arm/a7_debug.h b/pexpert/pexpert/arm/a7_debug.h
+new file mode 100644
+index 0000000..38598dd
+--- /dev/null
++++ b/pexpert/pexpert/arm/a7_debug.h
+@@ -0,0 +1,30 @@
++/* SPDX-License-Identifier: MIT */
++#ifndef A7_DEBUG_LOG_H
++#define A7_DEBUG_LOG_H
++#include <stdint.h>
++#ifdef __cplusplus
++extern "C" {
++#endif
++/* The only transport interface. No USB or IOKit state lives in XNU. */
++void a7_debug_log_info(uint32_t *first, uint32_t *next, uint32_t *stage);
++uint32_t a7_debug_log_read(uint32_t cursor, void *bytes, uint32_t length);
++void a7_debug_transport_failure(uint32_t error);
++/* Panic polling is registered only while the transport owns its DMA/MMIO. */
++void a7_debug_set_panic_transport(void (*poll)(void));
++uint32_t a7_debug_panic_transport_available(void);
++void a7_debug_panic_info(uint32_t *active, uint32_t *length);
++uint32_t a7_debug_panic_read(uint32_t cursor, void *bytes, uint32_t length);
++void a7_debug_panic_serve(const char *base, const char *end, uint32_t capacity);
++#if defined(ARM64_BOARD_CONFIG_S5L8960X) && (DEVELOPMENT || DEBUG)
++void a7_debug_putc(char);
++uint32_t a7_debug_failure(void);
++void a7_debug_stage(unsigned, const char *);
++#else
++#define a7_debug_putc(c) ((void)0)
++#define a7_debug_failure() (0U)
++#define a7_debug_stage(s, t) ((void)0)
++#endif
++#ifdef __cplusplus
++}
++#endif
++#endif
+diff --git a/pexpert/pexpert/arm64/H6.h b/pexpert/pexpert/arm64/H6.h
+new file mode 100644
+index 0000000..a6c4f97
+--- /dev/null
++++ b/pexpert/pexpert/arm64/H6.h
+@@ -0,0 +1,103 @@
++/*
++ * Copyright (c) 2019 Apple Inc. All rights reserved.
++ *
++ * @APPLE_OSREFERENCE_LICENSE_HEADER_START@
++ *
++ * This file contains Original Code and/or Modifications of Original Code
++ * as defined in and that are subject to the Apple Public Source License
++ * Version 2.0 (the 'License'). You may not use this file except in
++ * compliance with the License. The rights granted to you under the License
++ * may not be used to create, or enable the creation or redistribution of,
++ * unlawful or unlicensed copies of an Apple operating system, or to
++ * circumvent, violate, or enable the circumvention or violation of, any
++ * terms of an Apple operating system software license agreement.
++ *
++ * Please obtain a copy of the License at
++ * http://www.opensource.apple.com/apsl/ and read it before using this file.
++ *
++ * The Original Code and all software distributed under the License are
++ * distributed on an 'AS IS' basis, WITHOUT WARRANTY OF ANY KIND, EITHER
++ * EXPRESS OR IMPLIED, AND APPLE HEREBY DISCLAIMS ALL SUCH WARRANTIES,
++ * INCLUDING WITHOUT LIMITATION, ANY WARRANTIES OF MERCHANTABILITY,
++ * FITNESS FOR A PARTICULAR PURPOSE, QUIET ENJOYMENT OR NON-INFRINGEMENT.
++ * Please see the License for the specific language governing rights and
++ * limitations under the License.
++ *
++ * @APPLE_OSREFERENCE_LICENSE_HEADER_END@
++ */
++
++#ifndef _PEXPERT_ARM64_H6_H
++#define _PEXPERT_ARM64_H6_H
++
++#define APPLECYCLONE
++#define MONITOR                 1 /* Use EL3 monitor */
++#define NO_ECORE                1
++#define HAS_32BIT_DBGWRAP       1
++#define HAS_EARLY_APPLE_CPMU    1
++#define HAS_CPMU_BIU_EVENTS     1 /* Has BIU events in CPMU */
++#define HAS_CPMU_L2C_EVENTS     1 /* Has L2 cache events in CPMU */
++
++#define CORE_NCTRS                           8
++#define CPMU_AIC_PMI                         1
++#define WITH_CLASSIC_S2R                     1
++
++#define __ARM_KERNEL_PROTECT__               1
++
++#include <pexpert/arm64/apple_arm64_common.h>
++
++#ifdef ASSEMBLER
++/* Cyclone register encodings from Apple's xnu-4903 arm64_common.h. */
++#define HID0                    S3_0_c15_c0_0
++#define HID1                    S3_0_c15_c1_0
++#define HID2                    S3_0_c15_c2_0
++#define HID3                    S3_0_c15_c3_0
++#define HID4                    S3_0_c15_c4_0
++#define HID5                    S3_0_c15_c5_0
++#define HID8                    S3_0_c15_c8_0
++#define CPU_CFG                 S3_5_c15_c4_0
++#define CPU_OVRD                S3_5_c15_c5_0
++
++#define ARM64_REG_HID0_LoopBuffDisb                       (1ULL << 20)
++#define ARM64_REG_HID1_rccDisStallInactiveIexCtl           (1ULL << 24)
++#define ARM64_REG_HID1_disLspFlushWithContextSwitch        (1ULL << 25)
++#define ARM64_REG_HID2_disMMUmtlbPrefetch                  (1ULL << 13)
++#define ARM64_REG_HID3_DisXmonSnpEvictTriggerL2StarvationMode (1ULL << 54)
++#define ARM64_REG_HID4_DisDcMVAOps                         (1ULL << 11)
++#define ARM64_REG_HID4_DisDcSWL2Ops                        (1ULL << 44)
++#define ARM64_REG_HID5_DisHwpLd                            (1ULL << 44)
++#define ARM64_REG_HID5_DisHwpSt                            (1ULL << 45)
++#define ARM64_REG_HID8_DataSetID0_VALUE                    (0xFULL << 4)
++#define ARM64_REG_HID8_DataSetID1_VALUE                    (0xFULL << 8)
++
++#endif /* ASSEMBLER */
++
++#define MMU_ERR_STS             S3_6_c15_c0_0
++#define LLC_ERR_STS             S3_3_c15_c8_0
++#define LLC_ERR_ADR             S3_3_c15_c9_0
++#define LLC_ERR_INF             S3_3_c15_c10_0
++#define LSU_ERR_STS             S3_3_c15_c0_0
++#define FED_ERR_STS             S3_4_c15_c0_0
++
++/* Apple CPMU system register names used by kpc and monotonic. */
++#define PMCR0_EL1               S3_1_c15_c0_0
++#define PMCR1_EL1               S3_1_c15_c1_0
++#define PMCR2_EL1               S3_1_c15_c2_0
++#define PMCR3_EL1               S3_1_c15_c3_0
++#define PMCR4_EL1               S3_1_c15_c4_0
++#define PMESR0_EL1              S3_1_c15_c5_0
++#define PMESR1_EL1              S3_1_c15_c6_0
++#define OPMAT0_EL1              S3_1_c15_c7_0
++#define OPMAT1_EL1              S3_1_c15_c8_0
++#define OPMSK0_EL1              S3_1_c15_c9_0
++#define OPMSK1_EL1              S3_1_c15_c10_0
++#define PMSR_EL1                S3_1_c15_c13_0
++#define PMC0                    S3_2_c15_c0_0
++#define PMC1                    S3_2_c15_c1_0
++#define PMC2                    S3_2_c15_c2_0
++#define PMC3                    S3_2_c15_c3_0
++#define PMC4                    S3_2_c15_c4_0
++#define PMC5                    S3_2_c15_c5_0
++#define PMC6                    S3_2_c15_c6_0
++#define PMC7                    S3_2_c15_c7_0
++
++#endif /* !_PEXPERT_ARM64_H6_H */
+diff --git a/pexpert/pexpert/arm64/Makefile b/pexpert/pexpert/arm64/Makefile
+index 386ee7a..49e8736 100644
+--- a/pexpert/pexpert/arm64/Makefile
++++ b/pexpert/pexpert/arm64/Makefile
+@@ -14,6 +14,7 @@ PRIVATE_KERNELFILES = \
+ 	apple_arm64_regs.h \
+ 	board_config.h \
+ 	boot.h \
++	H6.h \
+ 	H13.h \
+ 	VMAPPLE.h \
+ 	BCM2837.h
+diff --git a/pexpert/pexpert/arm64/apple_arm64_common.h b/pexpert/pexpert/arm64/apple_arm64_common.h
+index db2bb29..0ff2775 100644
+--- a/pexpert/pexpert/arm64/apple_arm64_common.h
++++ b/pexpert/pexpert/arm64/apple_arm64_common.h
+@@ -64,7 +64,7 @@
+ #ifndef ASSEMBLER
+ #include <pexpert/arm/apple_uart_regs.h>
+ 
+-#if !defined(APPLETYPHOON) && !defined(APPLETWISTER) && !defined(APPLEVIRTUALPLATFORM)
++#if !defined(APPLECYCLONE) && !defined(APPLETYPHOON) && !defined(APPLETWISTER) && !defined(APPLEVIRTUALPLATFORM)
+ #include <pexpert/arm/dockchannel.h>
+ 
+ // AOP_CLOCK frequency * 30 ms
+diff --git a/pexpert/pexpert/arm64/apple_arm64_regs.h b/pexpert/pexpert/arm64/apple_arm64_regs.h
+index 04defd9..089d3c4 100644
+--- a/pexpert/pexpert/arm64/apple_arm64_regs.h
++++ b/pexpert/pexpert/arm64/apple_arm64_regs.h
+@@ -22,7 +22,7 @@
+ 
+ 
+ 
+-#if defined(APPLETYPHOON) || defined(APPLETWISTER)
++#if defined(APPLECYCLONE) || defined(APPLETYPHOON) || defined(APPLETWISTER)
+ #define ARM64_REG_CYC_CFG_skipInit     (1ULL<<30)
+ #define ARM64_REG_CYC_CFG_deepSleep    (1ULL<<24)
+ #else /* defined(APPLECYCLONE) || defined(APPLETYPHOON) || defined(APPLETWISTER) */
+diff --git a/pexpert/pexpert/arm64/board_config.h b/pexpert/pexpert/arm64/board_config.h
+index 55d8790..5218418 100644
+--- a/pexpert/pexpert/arm64/board_config.h
++++ b/pexpert/pexpert/arm64/board_config.h
+@@ -25,6 +25,15 @@
+  * across all clusters.
+  */
+ 
++#ifdef ARM64_BOARD_CONFIG_S5L8960X
++#include <pexpert/arm64/H6.h>
++
++#define MAX_L2_CLINE                   6
++#define MAX_CPUS                       2
++#define MAX_CPU_CLUSTERS               1
++#define PEXPERT_NO_3X_IMAGES           1
++#endif  /* ARM64_BOARD_CONFIG_S5L8960X */
++
+ #ifdef ARM64_BOARD_CONFIG_T6000
+ #include <pexpert/arm64/H13.h>
+ 
+diff --git a/security/mac_vfs.c b/security/mac_vfs.c
+index fdafaae..2552ae7 100644
+--- a/security/mac_vfs.c
++++ b/security/mac_vfs.c
+@@ -89,6 +89,23 @@
+ 
+ #include <security/mac_internal.h>
+ 
++#if defined(APPLECYCLONE) && (DEVELOPMENT || DEBUG)
++#include <IOKit/IOBSD.h>
++#include <kern/task.h>
++#include <pexpert/pexpert.h>
++
++/* Explicit A7 development mounts still use bindfs' native read-only ABI. */
++static bool
++a7_runtime_bindfs_allowed(kauth_cred_t cred, const char *fstype)
++{
++	int enabled = 0;
++	return PE_parse_boot_argn("a7_runtime_system", &enabled, sizeof(enabled)) &&
++	       enabled == 1 && kauth_cred_issuser(cred) &&
++	       strcmp(fstype, "bindfs") == 0 &&
++	       IOTaskHasEntitlement(current_task(), "com.apple.private.bindfs-allow");
++}
++#endif
++
+ /* convert {R,W,X}_OK values to V{READ,WRITE,EXEC} */
+ #define ACCESS_MODE_TO_VNODE_MASK(m)    (m << 6)
+ 
+@@ -2288,6 +2305,11 @@ mac_mount_check_mount(vfs_context_t ctx, struct vnode *vp,
+ 	}
+ #endif
+ 	cred = vfs_context_ucred(ctx);
++#if defined(APPLECYCLONE) && (DEVELOPMENT || DEBUG)
++	if (a7_runtime_bindfs_allowed(cred, vfc_name)) {
++		return 0;
++	}
++#endif
+ 	if (!mac_cred_check_enforce(cred)) {
+ 		return 0;
+ 	}
+@@ -2311,6 +2333,11 @@ mac_mount_check_mount_late(vfs_context_t ctx, struct mount *mp)
+ 	}
+ #endif
+ 	cred = vfs_context_ucred(ctx);
++#if defined(APPLECYCLONE) && (DEVELOPMENT || DEBUG)
++	if (a7_runtime_bindfs_allowed(cred, mp->mnt_vfsstat.f_fstypename)) {
++		return 0;
++	}
++#endif
+ 	if (!mac_cred_check_enforce(cred)) {
+ 		return 0;
+ 	}
+@@ -2449,6 +2476,11 @@ mac_mount_check_umount(vfs_context_t ctx, struct mount *mp)
+ 	}
+ #endif
+ 	cred = vfs_context_ucred(ctx);
++#if defined(APPLECYCLONE) && (DEVELOPMENT || DEBUG)
++	if (a7_runtime_bindfs_allowed(cred, mp->mnt_vfsstat.f_fstypename)) {
++		return 0;
++	}
++#endif
+ 	if (!mac_cred_check_enforce(cred)) {
+ 		return 0;
+ 	}
+diff --git a/security/mac_vfs_subr.c b/security/mac_vfs_subr.c
+index 97028c0..ae73f62 100644
+--- a/security/mac_vfs_subr.c
++++ b/security/mac_vfs_subr.c
+@@ -167,7 +167,7 @@ mac_vnop_setxattr(struct vnode *vp, const char *name, char *buf, size_t len)
+ {
+ 	vfs_context_t ctx;
+ 	int options = XATTR_NOSECURITY;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 	uio_t auio;
+ 	int error;
+ 
+@@ -198,7 +198,7 @@ mac_vnop_getxattr(struct vnode *vp, const char *name, char *buf, size_t len,
+ {
+ 	vfs_context_t ctx = vfs_context_current();
+ 	int options = XATTR_NOSECURITY;
+-	uio_stackbuf_t uio_buf[UIO_SIZEOF(1)];
++	UIO_STACKBUF(uio_buf, 1);
+ 	uio_t auio;
+ 	int error;
+ 

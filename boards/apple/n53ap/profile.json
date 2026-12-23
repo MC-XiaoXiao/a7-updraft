@@ -1,0 +1,4 @@
+{
+  "drivers": "boards/apple/n53ap/Drivers.json",
+  "system_resources": "boards/apple/n53ap/System.json"
+}

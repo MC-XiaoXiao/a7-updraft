@@ -1,0 +1,1991 @@
+{
+  "plugin": "/System/Library/Frameworks/OpenGLES.framework/libGLVMPlugin.dylib",
+  "target_build": "19H422",
+  "native18": {
+    "address": "0x1d52d5e30",
+    "entries": [
+      {
+        "opcode": 0,
+        "handler": "0x1b193122c",
+        "name": "LLVMInt64TypeInContext",
+        "llvm": "0x1ad6571bc"
+      },
+      {
+        "opcode": 1,
+        "handler": "0x1b193122c",
+        "name": "LLVMInt32TypeInContext",
+        "llvm": "0x1ad6571b0"
+      },
+      {
+        "opcode": 2,
+        "handler": "0x1b193122c",
+        "name": "LLVMInt16TypeInContext",
+        "llvm": "0x1ad6571a4"
+      },
+      {
+        "opcode": 3,
+        "handler": "0x1b193122c",
+        "name": "LLVMInt8TypeInContext",
+        "llvm": "0x1ad657198"
+      },
+      {
+        "opcode": 4,
+        "handler": "0x1b193122c",
+        "name": "LLVMInt1TypeInContext",
+        "llvm": "0x1ad65718c"
+      },
+      {
+        "opcode": 5,
+        "handler": "0x1b193122c",
+        "name": "LLVMFloatTypeInContext",
+        "llvm": "0x1ad65740c"
+      },
+      {
+        "opcode": 6,
+        "handler": "0x1b193122c",
+        "name": "LLVMHalfTypeInContext",
+        "llvm": "0x1ad657400"
+      },
+      {
+        "opcode": 7,
+        "handler": "0x1b193122c",
+        "name": "LLVMVoidTypeInContext",
+        "llvm": "0x1ad6578e4"
+      },
+      {
+        "opcode": 8,
+        "handler": "0x1b193122c",
+        "name": "LLVMDoubleTypeInContext",
+        "llvm": "0x1ad657418"
+      },
+      {
+        "opcode": 9,
+        "handler": "0x1b19312ec",
+        "name": "LLVMVectorType",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 10,
+        "handler": "0x1b1931338",
+        "name": "LLVMPointerType",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 11,
+        "handler": "0x1b193138c",
+        "name": "LLVMFunctionType",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 12,
+        "handler": "0x1b1931470",
+        "name": "LLVMAddFunctionAttr",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 13,
+        "handler": "0x1b19314a8",
+        "name": "LLVMAddFunction",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 14,
+        "handler": "0x1b1931518",
+        "name": "LLVMGetNamedFunction",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 15,
+        "handler": "0x1b193157c",
+        "name": "LLVMGetParam",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 16,
+        "handler": "0x1b19315c8",
+        "name": "LLVMCreateBuilderInContext",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 17,
+        "handler": "0x1b19315f4",
+        "name": "LLVMDisposeBuilder",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 18,
+        "handler": "0x1b193161c",
+        "name": "LLVMAppendBasicBlock",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 19,
+        "handler": "0x1b1931694",
+        "name": "LLVMGetInsertBlock",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 20,
+        "handler": "0x1b19316cc",
+        "name": "LLVMMoveBasicBlockBefore",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 21,
+        "handler": "0x1b1931700",
+        "name": "LLVMPositionBuilderAtEnd",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 22,
+        "handler": "0x1b1931728",
+        "name": "LLVMBuildRetVoid",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 23,
+        "handler": "0x1b1931760",
+        "name": "LLVMBuildRet",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 24,
+        "handler": "0x1b19317a0",
+        "name": "LLVMEmitBranch",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 25,
+        "handler": "0x1b19317c8",
+        "name": "LLVMMDNodeInContext",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 26,
+        "handler": "0x1b193189c",
+        "name": "LLVMMDStringInContext",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 27,
+        "handler": "0x1b1931918",
+        "name": "LLVMNamedMetadata",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 28,
+        "handler": "0x1b1931970",
+        "name": "LLVMConstInt",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 29,
+        "handler": "0x1b1931b5c",
+        "name": "LLVMConstUint64",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 30,
+        "handler": "0x1b1931bd0",
+        "name": "LLVMConstReal",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 31,
+        "handler": "0x1b1931c18",
+        "name": "LLVMConstVector",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 32,
+        "handler": "0x1b1931ce8",
+        "name": "LLVMConstArray",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 33,
+        "handler": "0x1b1931dc8",
+        "name": "LLVMConstNull",
+        "llvm": "0x1ad658728"
+      },
+      {
+        "opcode": 34,
+        "handler": "0x1b1931dc8",
+        "name": "LLVMConstAllOnes",
+        "llvm": "0x1ad65872c"
+      },
+      {
+        "opcode": 35,
+        "handler": "0x1b1931dc8",
+        "name": "LLVMGetUndef",
+        "llvm": "0x1ad658730"
+      },
+      {
+        "opcode": 36,
+        "handler": "0x1b1931e18",
+        "name": "LLVMArrayType",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 37,
+        "handler": "0x1b1931e64",
+        "name": "LLVMStructTypeInContext",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 38,
+        "handler": "0x1b19320a0",
+        "name": "LLVMTypeOf",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 39,
+        "handler": "0x1b19320d8",
+        "name": "LLVMGetElementType",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 40,
+        "handler": "0x1b1932110",
+        "name": "LLVMGetNamedType",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 41,
+        "handler": "0x1b1932174",
+        "name": "LLVMBuildFunctionCall",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 42,
+        "handler": "0x1b1932270",
+        "name": "LLVMBuildAlloca",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 43,
+        "handler": "0x1b19322fc",
+        "name": "LLVMBuildLoad",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 44,
+        "handler": "0x1b1932388",
+        "name": "LLVMBuildStore",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 45,
+        "handler": "0x1b19323c0",
+        "name": "LLVMBuildExtractElement",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 46,
+        "handler": "0x1b193245c",
+        "name": "LLVMBuildInsertElement",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 47,
+        "handler": "0x1b1932510",
+        "name": "LLVMBuildShuffleVector",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 48,
+        "handler": "0x1b19325c4",
+        "name": "LLVMBuildGEP",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 49,
+        "handler": "0x1b19326e8",
+        "name": "LLVMBuildInsertValue",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 50,
+        "handler": "0x1b19328f4",
+        "name": "LLVMBuildExtractValue",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 51,
+        "handler": "0x1b1932ae8",
+        "name": "LLVMBuildAdd",
+        "llvm": "0x1ad65c650"
+      },
+      {
+        "opcode": 52,
+        "handler": "0x1b1932ae8",
+        "name": "LLVMBuildFAdd",
+        "llvm": "0x1ad65c734"
+      },
+      {
+        "opcode": 53,
+        "handler": "0x1b1932ae8",
+        "name": "LLVMBuildSub",
+        "llvm": "0x1ad65c77c"
+      },
+      {
+        "opcode": 54,
+        "handler": "0x1b1932ae8",
+        "name": "LLVMBuildFSub",
+        "llvm": "0x1ad65c860"
+      },
+      {
+        "opcode": 55,
+        "handler": "0x1b1932ae8",
+        "name": "LLVMBuildMul",
+        "llvm": "0x1ad65c8a8"
+      },
+      {
+        "opcode": 56,
+        "handler": "0x1b1932ae8",
+        "name": "LLVMBuildFMul",
+        "llvm": "0x1ad65c98c"
+      },
+      {
+        "opcode": 57,
+        "handler": "0x1b1932ae8",
+        "name": "LLVMBuildUDiv",
+        "llvm": "0x1ad65c9d4"
+      },
+      {
+        "opcode": 58,
+        "handler": "0x1b1932ae8",
+        "name": "LLVMBuildSDiv",
+        "llvm": "0x1ad65cb40"
+      },
+      {
+        "opcode": 59,
+        "handler": "0x1b1932ae8",
+        "name": "LLVMBuildFDiv",
+        "llvm": "0x1ad65ccac"
+      },
+      {
+        "opcode": 60,
+        "handler": "0x1b1932ae8",
+        "name": "LLVMBuildURem",
+        "llvm": "0x1ad65ccf4"
+      },
+      {
+        "opcode": 61,
+        "handler": "0x1b1932ae8",
+        "name": "LLVMBuildSRem",
+        "llvm": "0x1ad65cddc"
+      },
+      {
+        "opcode": 62,
+        "handler": "0x1b1932ae8",
+        "name": "LLVMBuildFRem",
+        "llvm": "0x1ad65cec4"
+      },
+      {
+        "opcode": 63,
+        "handler": "0x1b1932ae8",
+        "name": "LLVMBuildShl",
+        "llvm": "0x1ad65cf98"
+      },
+      {
+        "opcode": 64,
+        "handler": "0x1b1932ae8",
+        "name": "LLVMBuildLShr",
+        "llvm": "0x1ad65cfe4"
+      },
+      {
+        "opcode": 65,
+        "handler": "0x1b1932ae8",
+        "name": "LLVMBuildAShr",
+        "llvm": "0x1ad65d02c"
+      },
+      {
+        "opcode": 66,
+        "handler": "0x1b1932ae8",
+        "name": "LLVMBuildAnd",
+        "llvm": "0x1ad65d074"
+      },
+      {
+        "opcode": 67,
+        "handler": "0x1b1932ae8",
+        "name": "LLVMBuildOr",
+        "llvm": "0x1ad65d0b8"
+      },
+      {
+        "opcode": 68,
+        "handler": "0x1b1932ae8",
+        "name": "LLVMBuildXor",
+        "llvm": "0x1ad65d0fc"
+      },
+      {
+        "opcode": 69,
+        "handler": "0x1b1932ba4",
+        "name": "LLVMBuildNeg",
+        "llvm": "0x1ad65d3b0"
+      },
+      {
+        "opcode": 70,
+        "handler": "0x1b1932ba4",
+        "name": "LLVMBuildFNeg",
+        "llvm": "0x1ad65d494"
+      },
+      {
+        "opcode": 71,
+        "handler": "0x1b1932ba4",
+        "name": "LLVMBuildNot",
+        "llvm": "0x1ad65d4dc"
+      },
+      {
+        "opcode": 72,
+        "handler": "0x1b1932c48",
+        "name": "LLVMBuildTrunc",
+        "llvm": "0x1ad65dd28"
+      },
+      {
+        "opcode": 73,
+        "handler": "0x1b1932c48",
+        "name": "LLVMBuildZExt",
+        "llvm": "0x1ad65dd7c"
+      },
+      {
+        "opcode": 74,
+        "handler": "0x1b1932c48",
+        "name": "LLVMBuildSExt",
+        "llvm": "0x1ad65ddd0"
+      },
+      {
+        "opcode": 75,
+        "handler": "0x1b1932c48",
+        "name": "LLVMBuildFPToSI",
+        "llvm": "0x1ad65de78"
+      },
+      {
+        "opcode": 76,
+        "handler": "0x1b1932c48",
+        "name": "LLVMBuildFPToUI",
+        "llvm": "0x1ad65de24"
+      },
+      {
+        "opcode": 77,
+        "handler": "0x1b1932c48",
+        "name": "LLVMBuildUIToFP",
+        "llvm": "0x1ad65decc"
+      },
+      {
+        "opcode": 78,
+        "handler": "0x1b1932c48",
+        "name": "LLVMBuildSIToFP",
+        "llvm": "0x1ad65df20"
+      },
+      {
+        "opcode": 79,
+        "handler": "0x1b1932c48",
+        "name": "LLVMBuildFPTrunc",
+        "llvm": "0x1ad65df74"
+      },
+      {
+        "opcode": 80,
+        "handler": "0x1b1932c48",
+        "name": "LLVMBuildFPExt",
+        "llvm": "0x1ad65dfc8"
+      },
+      {
+        "opcode": 81,
+        "handler": "0x1b1932c48",
+        "name": "LLVMBuildPtrToInt",
+        "llvm": "0x1ad65e01c"
+      },
+      {
+        "opcode": 82,
+        "handler": "0x1b1932c48",
+        "name": "LLVMBuildIntToPtr",
+        "llvm": "0x1ad65e070"
+      },
+      {
+        "opcode": 83,
+        "handler": "0x1b1932c48",
+        "name": "LLVMBuildBitCast",
+        "llvm": "0x1ad65e0c4"
+      },
+      {
+        "opcode": 84,
+        "handler": "0x1b1932c48",
+        "name": "LLVMBuildPointerCast",
+        "llvm": "0x1ad65e32c"
+      },
+      {
+        "opcode": 85,
+        "handler": "0x1b1932c48",
+        "name": "LLVMBuildIntCast",
+        "llvm": "0x1ad65e370"
+      },
+      {
+        "opcode": 86,
+        "handler": "0x1b1932c48",
+        "name": "LLVMBuildFPCast",
+        "llvm": "0x1ad65e3b8"
+      },
+      {
+        "opcode": 87,
+        "handler": "0x1b1932d18",
+        "name": "LLVMBuildICmp",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 88,
+        "handler": "0x1b1932dd4",
+        "name": "LLVMBuildFCmp",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 89,
+        "handler": "0x1b1932e90",
+        "name": "LLVMBuildSelect",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 90,
+        "handler": "0x1b1932f44",
+        "name": "LLVMBuildSwitch",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 91,
+        "handler": "0x1b1932fac",
+        "name": "LLVMAddCase",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 92,
+        "handler": "0x1b1932ff8",
+        "name": "LLVMBuildPhi",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 93,
+        "handler": "0x1b1933084",
+        "name": "LLVMAddIncoming",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 94,
+        "handler": "0x1b1933188",
+        "name": "LLVMGetSwitchDefaultDest",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 95,
+        "handler": "0x1b19331c0",
+        "name": "LLVMBuildBr",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 96,
+        "handler": "0x1b19331e8",
+        "name": "LLVMBuildCondBr",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 97,
+        "handler": "0x1b1933238",
+        "name": "LLVMDIBuilderCreate",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 98,
+        "handler": "0x1b1933274",
+        "name": "LLVMDIBuilderDelete",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 99,
+        "handler": "0x1b193329c",
+        "name": "LLVMDIBuilderCreateCompileUnit",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 100,
+        "handler": "0x1b19332e8",
+        "name": "LLVMDIBuilderCreateFile",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 101,
+        "handler": "0x1b1933334",
+        "name": "LLVMDIBuilderCreateSubProgram",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 102,
+        "handler": "0x1b1933394",
+        "name": "LLVMSetCurrentLine",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 103,
+        "handler": "0x1b1933528",
+        "name": "LLVMClearCurrentLine",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 104,
+        "handler": "0x1b1933534",
+        "name": "LLVMPackVector",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 105,
+        "handler": "0x1b1933584",
+        "name": "LLVMUnpackVector",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 106,
+        "handler": "0x1b19335d4",
+        "name": "LLVMCallFunction",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 107,
+        "handler": "0x1b1933794",
+        "name": "LLVMGetInfinityProxy",
+        "llvm": "0x0"
+      },
+      {
+        "opcode": 108,
+        "handler": "0x1b19337cc",
+        "name": "LLVMAddGlobal",
+        "llvm": "0x0"
+      }
+    ]
+  },
+  "native19": {
+    "address": "0x1f5621838",
+    "entries": [
+      {
+        "opcode": 0,
+        "handler": "0x1c093814c",
+        "name": "LLVMInt64TypeInContext",
+        "llvm": "0x1bbf6846c",
+        "native18_opcode": 0,
+        "native18_handler": "0x1b193122c"
+      },
+      {
+        "opcode": 1,
+        "handler": "0x1c093814c",
+        "name": "LLVMInt32TypeInContext",
+        "llvm": "0x1bbf68460",
+        "native18_opcode": 1,
+        "native18_handler": "0x1b193122c"
+      },
+      {
+        "opcode": 2,
+        "handler": "0x1c093814c",
+        "name": "LLVMInt16TypeInContext",
+        "llvm": "0x1bbf68454",
+        "native18_opcode": 2,
+        "native18_handler": "0x1b193122c"
+      },
+      {
+        "opcode": 3,
+        "handler": "0x1c093814c",
+        "name": "LLVMInt8TypeInContext",
+        "llvm": "0x1bbf68448",
+        "native18_opcode": 3,
+        "native18_handler": "0x1b193122c"
+      },
+      {
+        "opcode": 4,
+        "handler": "0x1c093814c",
+        "name": "LLVMInt1TypeInContext",
+        "llvm": "0x1bbf6843c",
+        "native18_opcode": 4,
+        "native18_handler": "0x1b193122c"
+      },
+      {
+        "opcode": 5,
+        "handler": "0x1c093814c",
+        "name": "LLVMFloatTypeInContext",
+        "llvm": "0x1bbf686c8",
+        "native18_opcode": 5,
+        "native18_handler": "0x1b193122c"
+      },
+      {
+        "opcode": 6,
+        "handler": "0x1c093814c",
+        "name": "LLVMHalfTypeInContext",
+        "llvm": "0x1bbf686b0",
+        "native18_opcode": 6,
+        "native18_handler": "0x1b193122c"
+      },
+      {
+        "opcode": 7,
+        "handler": "0x1c093814c",
+        "name": "LLVMVoidTypeInContext",
+        "llvm": "0x1bbf68bec",
+        "native18_opcode": 7,
+        "native18_handler": "0x1b193122c"
+      },
+      {
+        "opcode": 8,
+        "handler": "0x1c093814c",
+        "name": "LLVMDoubleTypeInContext",
+        "llvm": "0x1bbf686d4",
+        "native18_opcode": 8,
+        "native18_handler": "0x1b193122c"
+      },
+      {
+        "opcode": 9,
+        "handler": "0x1c093820c",
+        "name": "LLVMVectorType",
+        "llvm": "0x0",
+        "native18_opcode": 9,
+        "native18_handler": "0x1b19312ec"
+      },
+      {
+        "opcode": 10,
+        "handler": "0x1c0938258",
+        "name": "LLVMPointerType",
+        "llvm": "0x0",
+        "native18_opcode": 10,
+        "native18_handler": "0x1b1931338"
+      },
+      {
+        "opcode": 11,
+        "handler": "0x1c09382ac",
+        "name": "LLVMFunctionType",
+        "llvm": "0x0",
+        "native18_opcode": 11,
+        "native18_handler": "0x1b193138c"
+      },
+      {
+        "opcode": 12,
+        "handler": "0x1c09383a8",
+        "name": "LLVMAddFunctionAttr",
+        "llvm": "0x0",
+        "native18_opcode": 12,
+        "native18_handler": "0x1b1931470"
+      },
+      {
+        "opcode": 13,
+        "handler": "0x1c09383e0",
+        "name": "LLVMAddFunction",
+        "llvm": "0x0",
+        "native18_opcode": 13,
+        "native18_handler": "0x1b19314a8"
+      },
+      {
+        "opcode": 14,
+        "handler": "0x1c0938450",
+        "name": "LLVMGetNamedFunction",
+        "llvm": "0x0",
+        "native18_opcode": 14,
+        "native18_handler": "0x1b1931518"
+      },
+      {
+        "opcode": 15,
+        "handler": "0x1c09384b4",
+        "name": "LLVMSetGlobalConstant",
+        "llvm": "0x0",
+        "native18_opcode": null,
+        "native18_handler": null
+      },
+      {
+        "opcode": 16,
+        "handler": "0x1c09384e8",
+        "name": "LLVMSetInitializer",
+        "llvm": "0x0",
+        "native18_opcode": null,
+        "native18_handler": null
+      },
+      {
+        "opcode": 17,
+        "handler": "0x1c093851c",
+        "name": "LLVMGetParam",
+        "llvm": "0x0",
+        "native18_opcode": 15,
+        "native18_handler": "0x1b193157c"
+      },
+      {
+        "opcode": 18,
+        "handler": "0x1c0938568",
+        "name": "LLVMCreateBuilderInContext",
+        "llvm": "0x0",
+        "native18_opcode": 16,
+        "native18_handler": "0x1b19315c8"
+      },
+      {
+        "opcode": 19,
+        "handler": "0x1c0938594",
+        "name": "LLVMDisposeBuilder",
+        "llvm": "0x0",
+        "native18_opcode": 17,
+        "native18_handler": "0x1b19315f4"
+      },
+      {
+        "opcode": 20,
+        "handler": "0x1c09385bc",
+        "name": "LLVMAppendBasicBlock",
+        "llvm": "0x0",
+        "native18_opcode": 18,
+        "native18_handler": "0x1b193161c"
+      },
+      {
+        "opcode": 21,
+        "handler": "0x1c0938634",
+        "name": "LLVMGetInsertBlock",
+        "llvm": "0x0",
+        "native18_opcode": 19,
+        "native18_handler": "0x1b1931694"
+      },
+      {
+        "opcode": 22,
+        "handler": "0x1c093866c",
+        "name": "LLVMMoveBasicBlockBefore",
+        "llvm": "0x0",
+        "native18_opcode": 20,
+        "native18_handler": "0x1b19316cc"
+      },
+      {
+        "opcode": 23,
+        "handler": "0x1c09386a0",
+        "name": "LLVMPositionBuilderAtEnd",
+        "llvm": "0x0",
+        "native18_opcode": 21,
+        "native18_handler": "0x1b1931700"
+      },
+      {
+        "opcode": 24,
+        "handler": "0x1c09386c8",
+        "name": "LLVMBuildRetVoid",
+        "llvm": "0x0",
+        "native18_opcode": 22,
+        "native18_handler": "0x1b1931728"
+      },
+      {
+        "opcode": 25,
+        "handler": "0x1c0938700",
+        "name": "LLVMBuildRet",
+        "llvm": "0x0",
+        "native18_opcode": 23,
+        "native18_handler": "0x1b1931760"
+      },
+      {
+        "opcode": 26,
+        "handler": "0x1c0938740",
+        "name": "LLVMEmitBranch",
+        "llvm": "0x0",
+        "native18_opcode": 24,
+        "native18_handler": "0x1b19317a0"
+      },
+      {
+        "opcode": 27,
+        "handler": "0x1c0938768",
+        "name": "LLVMMDNodeInContext",
+        "llvm": "0x0",
+        "native18_opcode": 25,
+        "native18_handler": "0x1b19317c8"
+      },
+      {
+        "opcode": 28,
+        "handler": "0x1c0938854",
+        "name": "LLVMMDStringInContext",
+        "llvm": "0x0",
+        "native18_opcode": 26,
+        "native18_handler": "0x1b193189c"
+      },
+      {
+        "opcode": 29,
+        "handler": "0x1c09388d0",
+        "name": "LLVMNamedMetadata",
+        "llvm": "0x0",
+        "native18_opcode": 27,
+        "native18_handler": "0x1b1931918"
+      },
+      {
+        "opcode": 30,
+        "handler": "0x1c0938928",
+        "name": "LLVMConstInt",
+        "llvm": "0x0",
+        "native18_opcode": 28,
+        "native18_handler": "0x1b1931970"
+      },
+      {
+        "opcode": 31,
+        "handler": "0x1c0938b18",
+        "name": "LLVMConstUint64",
+        "llvm": "0x0",
+        "native18_opcode": 29,
+        "native18_handler": "0x1b1931b5c"
+      },
+      {
+        "opcode": 32,
+        "handler": "0x1c0938b8c",
+        "name": "LLVMConstReal",
+        "llvm": "0x0",
+        "native18_opcode": 30,
+        "native18_handler": "0x1b1931bd0"
+      },
+      {
+        "opcode": 33,
+        "handler": "0x1c0938bd4",
+        "name": "LLVMConstVector",
+        "llvm": "0x0",
+        "native18_opcode": 31,
+        "native18_handler": "0x1b1931c18"
+      },
+      {
+        "opcode": 34,
+        "handler": "0x1c0938cbc",
+        "name": "LLVMConstArray",
+        "llvm": "0x0",
+        "native18_opcode": 32,
+        "native18_handler": "0x1b1931ce8"
+      },
+      {
+        "opcode": 35,
+        "handler": "0x1c0938db4",
+        "name": "LLVMConstNull",
+        "llvm": "0x1bbf69a24",
+        "native18_opcode": 33,
+        "native18_handler": "0x1b1931dc8"
+      },
+      {
+        "opcode": 36,
+        "handler": "0x1c0938db4",
+        "name": "LLVMConstAllOnes",
+        "llvm": "0x1bbf69a28",
+        "native18_opcode": 34,
+        "native18_handler": "0x1b1931dc8"
+      },
+      {
+        "opcode": 37,
+        "handler": "0x1c0938db4",
+        "name": "LLVMGetUndef",
+        "llvm": "0x1bbf69a2c",
+        "native18_opcode": 35,
+        "native18_handler": "0x1b1931dc8"
+      },
+      {
+        "opcode": 38,
+        "handler": "0x1c0938e04",
+        "name": "LLVMArrayType",
+        "llvm": "0x0",
+        "native18_opcode": 36,
+        "native18_handler": "0x1b1931e18"
+      },
+      {
+        "opcode": 39,
+        "handler": "0x1c0938e50",
+        "name": "LLVMStructTypeInContext",
+        "llvm": "0x0",
+        "native18_opcode": 37,
+        "native18_handler": "0x1b1931e64"
+      },
+      {
+        "opcode": 40,
+        "handler": "0x1c09390a8",
+        "name": "LLVMTypeOf",
+        "llvm": "0x0",
+        "native18_opcode": 38,
+        "native18_handler": "0x1b19320a0"
+      },
+      {
+        "opcode": 41,
+        "handler": "0x1c09390e0",
+        "name": "LLVMGetElementType",
+        "llvm": "0x0",
+        "native18_opcode": 39,
+        "native18_handler": "0x1b19320d8"
+      },
+      {
+        "opcode": 42,
+        "handler": "0x1c0939118",
+        "name": "LLVMGetNamedType",
+        "llvm": "0x0",
+        "native18_opcode": 40,
+        "native18_handler": "0x1b1932110"
+      },
+      {
+        "opcode": 43,
+        "handler": "0x1c093917c",
+        "name": "LLVMBuildFunctionCall",
+        "llvm": "0x0",
+        "native18_opcode": 41,
+        "native18_handler": "0x1b1932174"
+      },
+      {
+        "opcode": 44,
+        "handler": "0x1c0939290",
+        "name": "LLVMBuildAlloca",
+        "llvm": "0x0",
+        "native18_opcode": 42,
+        "native18_handler": "0x1b1932270"
+      },
+      {
+        "opcode": 45,
+        "handler": "0x1c093931c",
+        "name": "LLVMBuildLoad",
+        "llvm": "0x0",
+        "native18_opcode": 43,
+        "native18_handler": "0x1b19322fc"
+      },
+      {
+        "opcode": 46,
+        "handler": "0x1c09393a8",
+        "name": "LLVMBuildStore",
+        "llvm": "0x0",
+        "native18_opcode": 44,
+        "native18_handler": "0x1b1932388"
+      },
+      {
+        "opcode": 47,
+        "handler": "0x1c09393e0",
+        "name": "LLVMBuildExtractElement",
+        "llvm": "0x0",
+        "native18_opcode": 45,
+        "native18_handler": "0x1b19323c0"
+      },
+      {
+        "opcode": 48,
+        "handler": "0x1c093947c",
+        "name": "LLVMBuildInsertElement",
+        "llvm": "0x0",
+        "native18_opcode": 46,
+        "native18_handler": "0x1b193245c"
+      },
+      {
+        "opcode": 49,
+        "handler": "0x1c0939530",
+        "name": "LLVMBuildShuffleVector",
+        "llvm": "0x0",
+        "native18_opcode": 47,
+        "native18_handler": "0x1b1932510"
+      },
+      {
+        "opcode": 50,
+        "handler": "0x1c09395e4",
+        "name": "LLVMBuildGEP",
+        "llvm": "0x0",
+        "native18_opcode": 48,
+        "native18_handler": "0x1b19325c4"
+      },
+      {
+        "opcode": 51,
+        "handler": "0x1c0939720",
+        "name": "LLVMBuildInsertValue",
+        "llvm": "0x0",
+        "native18_opcode": 49,
+        "native18_handler": "0x1b19326e8"
+      },
+      {
+        "opcode": 52,
+        "handler": "0x1c0939930",
+        "name": "LLVMBuildExtractValue",
+        "llvm": "0x0",
+        "native18_opcode": 50,
+        "native18_handler": "0x1b19328f4"
+      },
+      {
+        "opcode": 53,
+        "handler": "0x1c0939b28",
+        "name": "LLVMBuildAdd",
+        "llvm": "0x1bbf6d8cc",
+        "native18_opcode": 51,
+        "native18_handler": "0x1b1932ae8"
+      },
+      {
+        "opcode": 54,
+        "handler": "0x1c0939b28",
+        "name": "LLVMBuildFAdd",
+        "llvm": "0x1bbf6d998",
+        "native18_opcode": 52,
+        "native18_handler": "0x1b1932ae8"
+      },
+      {
+        "opcode": 55,
+        "handler": "0x1c0939b28",
+        "name": "LLVMBuildSub",
+        "llvm": "0x1bbf6d9d8",
+        "native18_opcode": 53,
+        "native18_handler": "0x1b1932ae8"
+      },
+      {
+        "opcode": 56,
+        "handler": "0x1c0939b28",
+        "name": "LLVMBuildFSub",
+        "llvm": "0x1bbf6daa4",
+        "native18_opcode": 54,
+        "native18_handler": "0x1b1932ae8"
+      },
+      {
+        "opcode": 57,
+        "handler": "0x1c0939b28",
+        "name": "LLVMBuildMul",
+        "llvm": "0x1bbf6dae4",
+        "native18_opcode": 55,
+        "native18_handler": "0x1b1932ae8"
+      },
+      {
+        "opcode": 58,
+        "handler": "0x1c0939b28",
+        "name": "LLVMBuildFMul",
+        "llvm": "0x1bbf6dbb0",
+        "native18_opcode": 56,
+        "native18_handler": "0x1b1932ae8"
+      },
+      {
+        "opcode": 59,
+        "handler": "0x1c0939b28",
+        "name": "LLVMBuildUDiv",
+        "llvm": "0x1bbf6dbf0",
+        "native18_opcode": 57,
+        "native18_handler": "0x1b1932ae8"
+      },
+      {
+        "opcode": 60,
+        "handler": "0x1c0939b28",
+        "name": "LLVMBuildSDiv",
+        "llvm": "0x1bbf6dd4c",
+        "native18_opcode": 58,
+        "native18_handler": "0x1b1932ae8"
+      },
+      {
+        "opcode": 61,
+        "handler": "0x1c0939b28",
+        "name": "LLVMBuildFDiv",
+        "llvm": "0x1bbf6dea8",
+        "native18_opcode": 59,
+        "native18_handler": "0x1b1932ae8"
+      },
+      {
+        "opcode": 62,
+        "handler": "0x1c0939b28",
+        "name": "LLVMBuildURem",
+        "llvm": "0x1bbf6dee8",
+        "native18_opcode": 60,
+        "native18_handler": "0x1b1932ae8"
+      },
+      {
+        "opcode": 63,
+        "handler": "0x1c0939b28",
+        "name": "LLVMBuildSRem",
+        "llvm": "0x1bbf6dfc8",
+        "native18_opcode": 61,
+        "native18_handler": "0x1b1932ae8"
+      },
+      {
+        "opcode": 64,
+        "handler": "0x1c0939b28",
+        "name": "LLVMBuildFRem",
+        "llvm": "0x1bbf6e0a8",
+        "native18_opcode": 62,
+        "native18_handler": "0x1b1932ae8"
+      },
+      {
+        "opcode": 65,
+        "handler": "0x1c0939b28",
+        "name": "LLVMBuildShl",
+        "llvm": "0x1bbf6e174",
+        "native18_opcode": 63,
+        "native18_handler": "0x1b1932ae8"
+      },
+      {
+        "opcode": 66,
+        "handler": "0x1c0939b28",
+        "name": "LLVMBuildLShr",
+        "llvm": "0x1bbf6e1b8",
+        "native18_opcode": 64,
+        "native18_handler": "0x1b1932ae8"
+      },
+      {
+        "opcode": 67,
+        "handler": "0x1c0939b28",
+        "name": "LLVMBuildAShr",
+        "llvm": "0x1bbf6e1f8",
+        "native18_opcode": 65,
+        "native18_handler": "0x1b1932ae8"
+      },
+      {
+        "opcode": 68,
+        "handler": "0x1c0939b28",
+        "name": "LLVMBuildAnd",
+        "llvm": "0x1bbf6e238",
+        "native18_opcode": 66,
+        "native18_handler": "0x1b1932ae8"
+      },
+      {
+        "opcode": 69,
+        "handler": "0x1c0939b28",
+        "name": "LLVMBuildOr",
+        "llvm": "0x1bbf6e274",
+        "native18_opcode": 67,
+        "native18_handler": "0x1b1932ae8"
+      },
+      {
+        "opcode": 70,
+        "handler": "0x1c0939b28",
+        "name": "LLVMBuildXor",
+        "llvm": "0x1bbf6e2b0",
+        "native18_opcode": 68,
+        "native18_handler": "0x1b1932ae8"
+      },
+      {
+        "opcode": 71,
+        "handler": "0x1c0939be4",
+        "name": "LLVMBuildNeg",
+        "llvm": "0x1bbf6e554",
+        "native18_opcode": 69,
+        "native18_handler": "0x1b1932ba4"
+      },
+      {
+        "opcode": 72,
+        "handler": "0x1c0939be4",
+        "name": "LLVMBuildFNeg",
+        "llvm": "0x1bbf6e620",
+        "native18_opcode": 70,
+        "native18_handler": "0x1b1932ba4"
+      },
+      {
+        "opcode": 73,
+        "handler": "0x1c0939be4",
+        "name": "LLVMBuildNot",
+        "llvm": "0x1bbf6e660",
+        "native18_opcode": 71,
+        "native18_handler": "0x1b1932ba4"
+      },
+      {
+        "opcode": 74,
+        "handler": "0x1c0939c88",
+        "name": "LLVMBuildTrunc",
+        "llvm": "0x1bbf6ee54",
+        "native18_opcode": 72,
+        "native18_handler": "0x1b1932c48"
+      },
+      {
+        "opcode": 75,
+        "handler": "0x1c0939c88",
+        "name": "LLVMBuildZExt",
+        "llvm": "0x1bbf6eea0",
+        "native18_opcode": 73,
+        "native18_handler": "0x1b1932c48"
+      },
+      {
+        "opcode": 76,
+        "handler": "0x1c0939c88",
+        "name": "LLVMBuildSExt",
+        "llvm": "0x1bbf6eeec",
+        "native18_opcode": 74,
+        "native18_handler": "0x1b1932c48"
+      },
+      {
+        "opcode": 77,
+        "handler": "0x1c0939c88",
+        "name": "LLVMBuildFPToSI",
+        "llvm": "0x1bbf6ef84",
+        "native18_opcode": 75,
+        "native18_handler": "0x1b1932c48"
+      },
+      {
+        "opcode": 78,
+        "handler": "0x1c0939c88",
+        "name": "LLVMBuildFPToUI",
+        "llvm": "0x1bbf6ef38",
+        "native18_opcode": 76,
+        "native18_handler": "0x1b1932c48"
+      },
+      {
+        "opcode": 79,
+        "handler": "0x1c0939c88",
+        "name": "LLVMBuildUIToFP",
+        "llvm": "0x1bbf6efd0",
+        "native18_opcode": 77,
+        "native18_handler": "0x1b1932c48"
+      },
+      {
+        "opcode": 80,
+        "handler": "0x1c0939c88",
+        "name": "LLVMBuildSIToFP",
+        "llvm": "0x1bbf6f01c",
+        "native18_opcode": 78,
+        "native18_handler": "0x1b1932c48"
+      },
+      {
+        "opcode": 81,
+        "handler": "0x1c0939c88",
+        "name": "LLVMBuildFPTrunc",
+        "llvm": "0x1bbf6f068",
+        "native18_opcode": 79,
+        "native18_handler": "0x1b1932c48"
+      },
+      {
+        "opcode": 82,
+        "handler": "0x1c0939c88",
+        "name": "LLVMBuildFPExt",
+        "llvm": "0x1bbf6f0b4",
+        "native18_opcode": 80,
+        "native18_handler": "0x1b1932c48"
+      },
+      {
+        "opcode": 83,
+        "handler": "0x1c0939c88",
+        "name": "LLVMBuildPtrToInt",
+        "llvm": "0x1bbf6f100",
+        "native18_opcode": 81,
+        "native18_handler": "0x1b1932c48"
+      },
+      {
+        "opcode": 84,
+        "handler": "0x1c0939c88",
+        "name": "LLVMBuildIntToPtr",
+        "llvm": "0x1bbf6f14c",
+        "native18_opcode": 82,
+        "native18_handler": "0x1b1932c48"
+      },
+      {
+        "opcode": 85,
+        "handler": "0x1c0939c88",
+        "name": "LLVMBuildBitCast",
+        "llvm": "0x1bbf6f198",
+        "native18_opcode": 83,
+        "native18_handler": "0x1b1932c48"
+      },
+      {
+        "opcode": 86,
+        "handler": "0x1c0939c88",
+        "name": "LLVMBuildPointerCast",
+        "llvm": "0x1bbf6f3d4",
+        "native18_opcode": 84,
+        "native18_handler": "0x1b1932c48"
+      },
+      {
+        "opcode": 87,
+        "handler": "0x1c0939c88",
+        "name": "LLVMBuildIntCast",
+        "llvm": "0x1bbf6f410",
+        "native18_opcode": 85,
+        "native18_handler": "0x1b1932c48"
+      },
+      {
+        "opcode": 88,
+        "handler": "0x1c0939c88",
+        "name": "LLVMBuildFPCast",
+        "llvm": "0x1bbf6f450",
+        "native18_opcode": 86,
+        "native18_handler": "0x1b1932c48"
+      },
+      {
+        "opcode": 89,
+        "handler": "0x1c0939d58",
+        "name": "LLVMBuildICmp",
+        "llvm": "0x0",
+        "native18_opcode": 87,
+        "native18_handler": "0x1b1932d18"
+      },
+      {
+        "opcode": 90,
+        "handler": "0x1c0939e14",
+        "name": "LLVMBuildFCmp",
+        "llvm": "0x0",
+        "native18_opcode": 88,
+        "native18_handler": "0x1b1932dd4"
+      },
+      {
+        "opcode": 91,
+        "handler": "0x1c0939ed0",
+        "name": "LLVMBuildSelect",
+        "llvm": "0x0",
+        "native18_opcode": 89,
+        "native18_handler": "0x1b1932e90"
+      },
+      {
+        "opcode": 92,
+        "handler": "0x1c0939f84",
+        "name": "LLVMBuildSwitch",
+        "llvm": "0x0",
+        "native18_opcode": 90,
+        "native18_handler": "0x1b1932f44"
+      },
+      {
+        "opcode": 93,
+        "handler": "0x1c0939fec",
+        "name": "LLVMAddCase",
+        "llvm": "0x0",
+        "native18_opcode": 91,
+        "native18_handler": "0x1b1932fac"
+      },
+      {
+        "opcode": 94,
+        "handler": "0x1c093a038",
+        "name": "LLVMBuildPhi",
+        "llvm": "0x0",
+        "native18_opcode": 92,
+        "native18_handler": "0x1b1932ff8"
+      },
+      {
+        "opcode": 95,
+        "handler": "0x1c093a0c4",
+        "name": "LLVMAddIncoming",
+        "llvm": "0x0",
+        "native18_opcode": 93,
+        "native18_handler": "0x1b1933084"
+      },
+      {
+        "opcode": 96,
+        "handler": "0x1c093a1f0",
+        "name": "LLVMGetSwitchDefaultDest",
+        "llvm": "0x0",
+        "native18_opcode": 94,
+        "native18_handler": "0x1b1933188"
+      },
+      {
+        "opcode": 97,
+        "handler": "0x1c093a228",
+        "name": "LLVMBuildBr",
+        "llvm": "0x0",
+        "native18_opcode": 95,
+        "native18_handler": "0x1b19331c0"
+      },
+      {
+        "opcode": 98,
+        "handler": "0x1c093a250",
+        "name": "LLVMBuildCondBr",
+        "llvm": "0x0",
+        "native18_opcode": 96,
+        "native18_handler": "0x1b19331e8"
+      },
+      {
+        "opcode": 99,
+        "handler": "0x1c093a2a0",
+        "name": "LLVMDIBuilderCreate",
+        "llvm": "0x0",
+        "native18_opcode": 97,
+        "native18_handler": "0x1b1933238"
+      },
+      {
+        "opcode": 100,
+        "handler": "0x1c093a2dc",
+        "name": "LLVMDIBuilderDelete",
+        "llvm": "0x0",
+        "native18_opcode": 98,
+        "native18_handler": "0x1b1933274"
+      },
+      {
+        "opcode": 101,
+        "handler": "0x1c093a304",
+        "name": "LLVMDIBuilderCreateCompileUnit",
+        "llvm": "0x0",
+        "native18_opcode": 99,
+        "native18_handler": "0x1b193329c"
+      },
+      {
+        "opcode": 102,
+        "handler": "0x1c093a350",
+        "name": "LLVMDIBuilderCreateFile",
+        "llvm": "0x0",
+        "native18_opcode": 100,
+        "native18_handler": "0x1b19332e8"
+      },
+      {
+        "opcode": 103,
+        "handler": "0x1c093a39c",
+        "name": "LLVMDIBuilderCreateSubProgram",
+        "llvm": "0x0",
+        "native18_opcode": 101,
+        "native18_handler": "0x1b1933334"
+      },
+      {
+        "opcode": 104,
+        "handler": "0x1c093a3fc",
+        "name": "LLVMSetCurrentLine",
+        "llvm": "0x0",
+        "native18_opcode": 102,
+        "native18_handler": "0x1b1933394"
+      },
+      {
+        "opcode": 105,
+        "handler": "0x1c093a594",
+        "name": "LLVMClearCurrentLine",
+        "llvm": "0x0",
+        "native18_opcode": 103,
+        "native18_handler": "0x1b1933528"
+      },
+      {
+        "opcode": 106,
+        "handler": "0x1c093a5a0",
+        "name": "LLVMPackVector",
+        "llvm": "0x0",
+        "native18_opcode": 104,
+        "native18_handler": "0x1b1933534"
+      },
+      {
+        "opcode": 107,
+        "handler": "0x1c093a5f0",
+        "name": "LLVMUnpackVector",
+        "llvm": "0x0",
+        "native18_opcode": 105,
+        "native18_handler": "0x1b1933584"
+      },
+      {
+        "opcode": 108,
+        "handler": "0x1c093a640",
+        "name": "LLVMCallFunction",
+        "llvm": "0x0",
+        "native18_opcode": 106,
+        "native18_handler": "0x1b19335d4"
+      },
+      {
+        "opcode": 109,
+        "handler": "0x1c093a818",
+        "name": "LLVMGetInfinityProxy",
+        "llvm": "0x0",
+        "native18_opcode": 107,
+        "native18_handler": "0x1b1933794"
+      },
+      {
+        "opcode": 110,
+        "handler": "0x1c093a850",
+        "name": "LLVMAddGlobalInAddressSpace",
+        "llvm": "0x0",
+        "native18_opcode": null,
+        "native18_handler": null
+      }
+    ]
+  },
+  "functions": {
+    "15": {
+      "opcode": 15,
+      "handler": "0x1c09384b4",
+      "name": "LLVMSetGlobalConstant",
+      "llvm": "0x0",
+      "native18_opcode": null,
+      "native18_handler": null,
+      "end": "0x1c09384e8",
+      "bytes": "f44fbea9fd7b01a9fd430091f30300aad90a0094f40300aae00313aa140a0094e10300aae00314aafd7b41a9f44fc2a8dfcad816",
+      "assembly": [
+        "0x1c09384b4 f44fbea9 stp x20, x19, [sp, #-0x20]!",
+        "0x1c09384b8 fd7b01a9 stp x29, x30, [sp, #0x10]",
+        "0x1c09384bc fd430091 add x29, sp, #0x10",
+        "0x1c09384c0 f30300aa mov x19, x0",
+        "0x1c09384c4 d90a0094 bl #0x1c093b028",
+        "0x1c09384c8 f40300aa mov x20, x0",
+        "0x1c09384cc e00313aa mov x0, x19",
+        "0x1c09384d0 140a0094 bl #0x1c093ad20",
+        "0x1c09384d4 e10300aa mov x1, x0",
+        "0x1c09384d8 e00314aa mov x0, x20",
+        "0x1c09384dc fd7b41a9 ldp x29, x30, [sp, #0x10]",
+        "0x1c09384e0 f44fc2a8 ldp x20, x19, [sp], #0x20",
+        "0x1c09384e4 dfcad816 b #0x1bbf6b060"
+      ],
+      "payload": [
+        "Value via 0x1c093b028",
+        "packed uint32 via 0x1c093ad20"
+      ]
+    },
+    "16": {
+      "opcode": 16,
+      "handler": "0x1c09384e8",
+      "name": "LLVMSetInitializer",
+      "llvm": "0x0",
+      "native18_opcode": null,
+      "native18_handler": null,
+      "end": "0x1c093851c",
+      "bytes": "f44fbea9fd7b01a9fd430091f30300aacc0a0094f40300aae00313aac90a0094e10300aae00314aafd7b41a9f44fc2a8c3cad816",
+      "assembly": [
+        "0x1c09384e8 f44fbea9 stp x20, x19, [sp, #-0x20]!",
+        "0x1c09384ec fd7b01a9 stp x29, x30, [sp, #0x10]",
+        "0x1c09384f0 fd430091 add x29, sp, #0x10",
+        "0x1c09384f4 f30300aa mov x19, x0",
+        "0x1c09384f8 cc0a0094 bl #0x1c093b028",
+        "0x1c09384fc f40300aa mov x20, x0",
+        "0x1c0938500 e00313aa mov x0, x19",
+        "0x1c0938504 c90a0094 bl #0x1c093b028",
+        "0x1c0938508 e10300aa mov x1, x0",
+        "0x1c093850c e00314aa mov x0, x20",
+        "0x1c0938510 fd7b41a9 ldp x29, x30, [sp, #0x10]",
+        "0x1c0938514 f44fc2a8 ldp x20, x19, [sp], #0x20",
+        "0x1c0938518 c3cad816 b #0x1bbf6b024"
+      ],
+      "payload": [
+        "Value via 0x1c093b028",
+        "Value via 0x1c093b028"
+      ]
+    },
+    "30": {
+      "opcode": 30,
+      "handler": "0x1c0938928",
+      "name": "LLVMConstInt",
+      "llvm": "0x0",
+      "native18_opcode": 28,
+      "native18_handler": "0x1b1931970",
+      "end": "0x1c0938b18",
+      "bytes": "f44fbea9fd7b01a9fd430091f30300aa9708009468a201916b6e41b96e6a41b97f010e6b020e00546cb240f982696b3869050091696e01b93f010e6b420d00548969e9386d0900916d6e01b98900f837281d0012e103082a5a000014291d40922f0d41d3eaf17dd3f01f80920a22ca9a300100b0101e089191000010016a6f38310a018b20021fd6bf010e6bc20a00548d696d38680d001146000014af090091ff010eeb080a00548d696d7868110011400000146b1500117f010e6b4809005488010d8b0c0940390d0140798d1d70b36b6e01b938000014af110091ff010eeb280800548d696db86819001131000014af110091ff010eeb680700548d696db86f1900116f6e01b9ff010e6bc206005488496f386b1d00116b6e01b90d1d60b325000014af110091ff010eebc80500548d696db86f1900116f6e01b9f00900911f020eeb0805005488696f786b2100116b6e01b90d3d60b317000014af110091ff010eeb080400548d696db86f1900116f6e01b96b2500117f010e6b4803005488412f8b0c09403908014079881d10336b6e01b90d5d60b307000014af210091ff010eeb080200548d696df868290011686e01b93f010072e8038a9aa10108aa0ac5d896688241b909050011698201b969ce40f9207928f8fd7b41a9f44fc2a8c0035fd6e00308aa21008052ce0c0094",
+      "assembly": [
+        "0x1c0938928 f44fbea9 stp x20, x19, [sp, #-0x20]!",
+        "0x1c093892c fd7b01a9 stp x29, x30, [sp, #0x10]",
+        "0x1c0938930 fd430091 add x29, sp, #0x10",
+        "0x1c0938934 f30300aa mov x19, x0",
+        "0x1c0938938 97080094 bl #0x1c093ab94",
+        "0x1c093893c 68a20191 add x8, x19, #0x68",
+        "0x1c0938940 6b6e41b9 ldr w11, [x19, #0x16c]",
+        "0x1c0938944 6e6a41b9 ldr w14, [x19, #0x168]",
+        "0x1c0938948 7f010e6b cmp w11, w14",
+        "0x1c093894c 020e0054 b.hs #0x1c0938b0c",
+        "0x1c0938950 6cb240f9 ldr x12, [x19, #0x160]",
+        "0x1c0938954 82696b38 ldrb w2, [x12, x11]",
+        "0x1c0938958 69050091 add x9, x11, #1",
+        "0x1c093895c 696e01b9 str w9, [x19, #0x16c]",
+        "0x1c0938960 3f010e6b cmp w9, w14",
+        "0x1c0938964 420d0054 b.hs #0x1c0938b0c",
+        "0x1c0938968 8969e938 ldrsb w9, [x12, x9]",
+        "0x1c093896c 6d090091 add x13, x11, #2",
+        "0x1c0938970 6d6e01b9 str w13, [x19, #0x16c]",
+        "0x1c0938974 8900f837 tbnz w9, #0x1f, #0x1c0938984",
+        "0x1c0938978 281d0012 and w8, w9, #0xff",
+        "0x1c093897c e103082a mov w1, w8",
+        "0x1c0938980 5a000014 b #0x1c0938ae8",
+        "0x1c0938984 291d4092 and x9, x9, #0xff",
+        "0x1c0938988 2f0d41d3 ubfx x15, x9, #1, #3",
+        "0x1c093898c eaf17dd3 lsl x10, x15, #3",
+        "0x1c0938990 f01f8092 mov x16, #-0x100",
+        "0x1c0938994 0a22ca9a lsl x10, x16, x10",
+        "0x1c0938998 300100b0 adrp x16, #0x1c095d000",
+        "0x1c093899c 101e0891 add x16, x16, #0x207",
+        "0x1c09389a0 91000010 adr x17, #0x1c09389b0",
+        "0x1c09389a4 016a6f38 ldrb w1, [x16, x15]",
+        "0x1c09389a8 310a018b add x17, x17, x1, lsl #2",
+        "0x1c09389ac 20021fd6 br x17",
+        "0x1c09389b0 bf010e6b cmp w13, w14",
+        "0x1c09389b4 c20a0054 b.hs #0x1c0938b0c",
+        "0x1c09389b8 8d696d38 ldrb w13, [x12, x13]",
+        "0x1c09389bc 680d0011 add w8, w11, #3",
+        "0x1c09389c0 46000014 b #0x1c0938ad8",
+        "0x1c09389c4 af090091 add x15, x13, #2",
+        "0x1c09389c8 ff010eeb cmp x15, x14",
+        "0x1c09389cc 080a0054 b.hi #0x1c0938b0c",
+        "0x1c09389d0 8d696d78 ldrh w13, [x12, x13]",
+        "0x1c09389d4 68110011 add w8, w11, #4",
+        "0x1c09389d8 40000014 b #0x1c0938ad8",
+        "0x1c09389dc 6b150011 add w11, w11, #5",
+        "0x1c09389e0 7f010e6b cmp w11, w14",
+        "0x1c09389e4 48090054 b.hi #0x1c0938b0c",
+        "0x1c09389e8 88010d8b add x8, x12, x13",
+        "0x1c09389ec 0c094039 ldrb w12, [x8, #2]",
+        "0x1c09389f0 0d014079 ldrh w13, [x8]",
+        "0x1c09389f4 8d1d70b3 bfi x13, x12, #0x10, #8",
+        "0x1c09389f8 6b6e01b9 str w11, [x19, #0x16c]",
+        "0x1c09389fc 38000014 b #0x1c0938adc",
+        "0x1c0938a00 af110091 add x15, x13, #4",
+        "0x1c0938a04 ff010eeb cmp x15, x14",
+        "0x1c0938a08 28080054 b.hi #0x1c0938b0c",
+        "0x1c0938a0c 8d696db8 ldr w13, [x12, x13]",
+        "0x1c0938a10 68190011 add w8, w11, #6",
+        "0x1c0938a14 31000014 b #0x1c0938ad8",
+        "0x1c0938a18 af110091 add x15, x13, #4",
+        "0x1c0938a1c ff010eeb cmp x15, x14",
+        "0x1c0938a20 68070054 b.hi #0x1c0938b0c",
+        "0x1c0938a24 8d696db8 ldr w13, [x12, x13]",
+        "0x1c0938a28 6f190011 add w15, w11, #6",
+        "0x1c0938a2c 6f6e01b9 str w15, [x19, #0x16c]",
+        "0x1c0938a30 ff010e6b cmp w15, w14",
+        "0x1c0938a34 c2060054 b.hs #0x1c0938b0c",
+        "0x1c0938a38 88496f38 ldrb w8, [x12, w15, uxtw]",
+        "0x1c0938a3c 6b1d0011 add w11, w11, #7",
+        "0x1c0938a40 6b6e01b9 str w11, [x19, #0x16c]",
+        "0x1c0938a44 0d1d60b3 bfi x13, x8, #0x20, #8",
+        "0x1c0938a48 25000014 b #0x1c0938adc",
+        "0x1c0938a4c af110091 add x15, x13, #4",
+        "0x1c0938a50 ff010eeb cmp x15, x14",
+        "0x1c0938a54 c8050054 b.hi #0x1c0938b0c",
+        "0x1c0938a58 8d696db8 ldr w13, [x12, x13]",
+        "0x1c0938a5c 6f190011 add w15, w11, #6",
+        "0x1c0938a60 6f6e01b9 str w15, [x19, #0x16c]",
+        "0x1c0938a64 f0090091 add x16, x15, #2",
+        "0x1c0938a68 1f020eeb cmp x16, x14",
+        "0x1c0938a6c 08050054 b.hi #0x1c0938b0c",
+        "0x1c0938a70 88696f78 ldrh w8, [x12, x15]",
+        "0x1c0938a74 6b210011 add w11, w11, #8",
+        "0x1c0938a78 6b6e01b9 str w11, [x19, #0x16c]",
+        "0x1c0938a7c 0d3d60b3 bfi x13, x8, #0x20, #0x10",
+        "0x1c0938a80 17000014 b #0x1c0938adc",
+        "0x1c0938a84 af110091 add x15, x13, #4",
+        "0x1c0938a88 ff010eeb cmp x15, x14",
+        "0x1c0938a8c 08040054 b.hi #0x1c0938b0c",
+        "0x1c0938a90 8d696db8 ldr w13, [x12, x13]",
+        "0x1c0938a94 6f190011 add w15, w11, #6",
+        "0x1c0938a98 6f6e01b9 str w15, [x19, #0x16c]",
+        "0x1c0938a9c 6b250011 add w11, w11, #9",
+        "0x1c0938aa0 7f010e6b cmp w11, w14",
+        "0x1c0938aa4 48030054 b.hi #0x1c0938b0c",
+        "0x1c0938aa8 88412f8b add x8, x12, w15, uxtw",
+        "0x1c0938aac 0c094039 ldrb w12, [x8, #2]",
+        "0x1c0938ab0 08014079 ldrh w8, [x8]",
+        "0x1c0938ab4 881d1033 bfi w8, w12, #0x10, #8",
+        "0x1c0938ab8 6b6e01b9 str w11, [x19, #0x16c]",
+        "0x1c0938abc 0d5d60b3 bfi x13, x8, #0x20, #0x18",
+        "0x1c0938ac0 07000014 b #0x1c0938adc",
+        "0x1c0938ac4 af210091 add x15, x13, #8",
+        "0x1c0938ac8 ff010eeb cmp x15, x14",
+        "0x1c0938acc 08020054 b.hi #0x1c0938b0c",
+        "0x1c0938ad0 8d696df8 ldr x13, [x12, x13]",
+        "0x1c0938ad4 68290011 add w8, w11, #0xa",
+        "0x1c0938ad8 686e01b9 str w8, [x19, #0x16c]",
+        "0x1c0938adc 3f010072 tst w9, #1",
+        "0x1c0938ae0 e8038a9a csel x8, xzr, x10, eq",
+        "0x1c0938ae4 a10108aa orr x1, x13, x8",
+        "0x1c0938ae8 0ac5d896 bl #0x1bbf69f10",
+        "0x1c0938aec 688241b9 ldr w8, [x19, #0x180]",
+        "0x1c0938af0 09050011 add w9, w8, #1",
+        "0x1c0938af4 698201b9 str w9, [x19, #0x180]",
+        "0x1c0938af8 69ce40f9 ldr x9, [x19, #0x198]",
+        "0x1c0938afc 207928f8 str x0, [x9, x8, lsl #3]",
+        "0x1c0938b00 fd7b41a9 ldp x29, x30, [sp, #0x10]",
+        "0x1c0938b04 f44fc2a8 ldp x20, x19, [sp], #0x20",
+        "0x1c0938b08 c0035fd6 ret ",
+        "0x1c0938b0c e00308aa mov x0, x8",
+        "0x1c0938b10 21008052 mov w1, #1",
+        "0x1c0938b14 ce0c0094 bl #0x1c093be4c"
+      ]
+    },
+    "32": {
+      "opcode": 32,
+      "handler": "0x1c0938b8c",
+      "name": "LLVMConstReal",
+      "llvm": "0x0",
+      "native18_opcode": 30,
+      "native18_handler": "0x1b1931bd0",
+      "end": "0x1c0938bd4",
+      "bytes": "f44fbea9fd7b01a9fd430091f30300aafe070094f40300aa60a201919a0c0094e00314aa0dc5d896688241b909050011698201b969ce40f9207928f8fd7b41a9f44fc2a8c0035fd6",
+      "assembly": [
+        "0x1c0938b8c f44fbea9 stp x20, x19, [sp, #-0x20]!",
+        "0x1c0938b90 fd7b01a9 stp x29, x30, [sp, #0x10]",
+        "0x1c0938b94 fd430091 add x29, sp, #0x10",
+        "0x1c0938b98 f30300aa mov x19, x0",
+        "0x1c0938b9c fe070094 bl #0x1c093ab94",
+        "0x1c0938ba0 f40300aa mov x20, x0",
+        "0x1c0938ba4 60a20191 add x0, x19, #0x68",
+        "0x1c0938ba8 9a0c0094 bl #0x1c093be10",
+        "0x1c0938bac e00314aa mov x0, x20",
+        "0x1c0938bb0 0dc5d896 bl #0x1bbf69fe4",
+        "0x1c0938bb4 688241b9 ldr w8, [x19, #0x180]",
+        "0x1c0938bb8 09050011 add w9, w8, #1",
+        "0x1c0938bbc 698201b9 str w9, [x19, #0x180]",
+        "0x1c0938bc0 69ce40f9 ldr x9, [x19, #0x198]",
+        "0x1c0938bc4 207928f8 str x0, [x9, x8, lsl #3]",
+        "0x1c0938bc8 fd7b41a9 ldp x29, x30, [sp, #0x10]",
+        "0x1c0938bcc f44fc2a8 ldp x20, x19, [sp], #0x20",
+        "0x1c0938bd0 c0035fd6 ret "
+      ]
+    },
+    "52": {
+      "opcode": 52,
+      "handler": "0x1c0939930",
+      "name": "LLVMBuildExtractValue",
+      "llvm": "0x0",
+      "native18_opcode": 50,
+      "native18_handler": "0x1b19328f4",
+      "end": "0x1c0939b28",
+      "bytes": "f657bda9f44f01a9fd7b02a9fd830091f30300aab9050094f40300aa60a201916c6e41b9616a41b99f01016b220e005468b240f90969ec388b0500916b6e01b98900f837291d0012f503092a4f000014291d40922d0d41d3aaf17dd3ee1f8092ca21ca9a2e010090ce7d08918f000010d0696d38ef09108be0011fd67f01016b820b00540d696b388b0900113b0000146d090091bf0101ebc80a00540d696b788b0d0011350000148c1100119f01016b080a00540b010b8b6e0940396d014079cd1d70b36c6e01b9eb030caa2c0000146d110091bf0101ebc80800540d696bb88b150011250000146d110091bf0101eb080800540d696bb88b1500116b6e01b97f01016b620700548b1900111b0000146d110091bf0101ebc80600540d696bb88b1500116b6e01b96b0900917f0101eb080600548b1d0011100000146d110091bf0101eb680500540d696bb88b1500116b6e01b98b2100117f01016be9000054240000146d210091bf0101eb280400540d696bf88b2500116b6e01b93f010072e9038a9ab50109aa698a41b92901003416412b8be00316aaa1093997686e41b90800080b08050011686e01b903000014360100b0d6422091600a40f9e10314aae20315aae30316aa37d7d896688241b909050011698201b969ce40f9207928f8fd7b42a9f44f41a9f657c3a8c0035fd621008052ca080094",
+      "assembly": [
+        "0x1c0939930 f657bda9 stp x22, x21, [sp, #-0x30]!",
+        "0x1c0939934 f44f01a9 stp x20, x19, [sp, #0x10]",
+        "0x1c0939938 fd7b02a9 stp x29, x30, [sp, #0x20]",
+        "0x1c093993c fd830091 add x29, sp, #0x20",
+        "0x1c0939940 f30300aa mov x19, x0",
+        "0x1c0939944 b9050094 bl #0x1c093b028",
+        "0x1c0939948 f40300aa mov x20, x0",
+        "0x1c093994c 60a20191 add x0, x19, #0x68",
+        "0x1c0939950 6c6e41b9 ldr w12, [x19, #0x16c]",
+        "0x1c0939954 616a41b9 ldr w1, [x19, #0x168]",
+        "0x1c0939958 9f01016b cmp w12, w1",
+        "0x1c093995c 220e0054 b.hs #0x1c0939b20",
+        "0x1c0939960 68b240f9 ldr x8, [x19, #0x160]",
+        "0x1c0939964 0969ec38 ldrsb w9, [x8, x12]",
+        "0x1c0939968 8b050091 add x11, x12, #1",
+        "0x1c093996c 6b6e01b9 str w11, [x19, #0x16c]",
+        "0x1c0939970 8900f837 tbnz w9, #0x1f, #0x1c0939980",
+        "0x1c0939974 291d0012 and w9, w9, #0xff",
+        "0x1c0939978 f503092a mov w21, w9",
+        "0x1c093997c 4f000014 b #0x1c0939ab8",
+        "0x1c0939980 291d4092 and x9, x9, #0xff",
+        "0x1c0939984 2d0d41d3 ubfx x13, x9, #1, #3",
+        "0x1c0939988 aaf17dd3 lsl x10, x13, #3",
+        "0x1c093998c ee1f8092 mov x14, #-0x100",
+        "0x1c0939990 ca21ca9a lsl x10, x14, x10",
+        "0x1c0939994 2e010090 adrp x14, #0x1c095d000",
+        "0x1c0939998 ce7d0891 add x14, x14, #0x21f",
+        "0x1c093999c 8f000010 adr x15, #0x1c09399ac",
+        "0x1c09399a0 d0696d38 ldrb w16, [x14, x13]",
+        "0x1c09399a4 ef09108b add x15, x15, x16, lsl #2",
+        "0x1c09399a8 e0011fd6 br x15",
+        "0x1c09399ac 7f01016b cmp w11, w1",
+        "0x1c09399b0 820b0054 b.hs #0x1c0939b20",
+        "0x1c09399b4 0d696b38 ldrb w13, [x8, x11]",
+        "0x1c09399b8 8b090011 add w11, w12, #2",
+        "0x1c09399bc 3b000014 b #0x1c0939aa8",
+        "0x1c09399c0 6d090091 add x13, x11, #2",
+        "0x1c09399c4 bf0101eb cmp x13, x1",
+        "0x1c09399c8 c80a0054 b.hi #0x1c0939b20",
+        "0x1c09399cc 0d696b78 ldrh w13, [x8, x11]",
+        "0x1c09399d0 8b0d0011 add w11, w12, #3",
+        "0x1c09399d4 35000014 b #0x1c0939aa8",
+        "0x1c09399d8 8c110011 add w12, w12, #4",
+        "0x1c09399dc 9f01016b cmp w12, w1",
+        "0x1c09399e0 080a0054 b.hi #0x1c0939b20",
+        "0x1c09399e4 0b010b8b add x11, x8, x11",
+        "0x1c09399e8 6e094039 ldrb w14, [x11, #2]",
+        "0x1c09399ec 6d014079 ldrh w13, [x11]",
+        "0x1c09399f0 cd1d70b3 bfi x13, x14, #0x10, #8",
+        "0x1c09399f4 6c6e01b9 str w12, [x19, #0x16c]",
+        "0x1c09399f8 eb030caa mov x11, x12",
+        "0x1c09399fc 2c000014 b #0x1c0939aac",
+        "0x1c0939a00 6d110091 add x13, x11, #4",
+        "0x1c0939a04 bf0101eb cmp x13, x1",
+        "0x1c0939a08 c8080054 b.hi #0x1c0939b20",
+        "0x1c0939a0c 0d696bb8 ldr w13, [x8, x11]",
+        "0x1c0939a10 8b150011 add w11, w12, #5",
+        "0x1c0939a14 25000014 b #0x1c0939aa8",
+        "0x1c0939a18 6d110091 add x13, x11, #4",
+        "0x1c0939a1c bf0101eb cmp x13, x1",
+        "0x1c0939a20 08080054 b.hi #0x1c0939b20",
+        "0x1c0939a24 0d696bb8 ldr w13, [x8, x11]",
+        "0x1c0939a28 8b150011 add w11, w12, #5",
+        "0x1c0939a2c 6b6e01b9 str w11, [x19, #0x16c]",
+        "0x1c0939a30 7f01016b cmp w11, w1",
+        "0x1c0939a34 62070054 b.hs #0x1c0939b20",
+        "0x1c0939a38 8b190011 add w11, w12, #6",
+        "0x1c0939a3c 1b000014 b #0x1c0939aa8",
+        "0x1c0939a40 6d110091 add x13, x11, #4",
+        "0x1c0939a44 bf0101eb cmp x13, x1",
+        "0x1c0939a48 c8060054 b.hi #0x1c0939b20",
+        "0x1c0939a4c 0d696bb8 ldr w13, [x8, x11]",
+        "0x1c0939a50 8b150011 add w11, w12, #5",
+        "0x1c0939a54 6b6e01b9 str w11, [x19, #0x16c]",
+        "0x1c0939a58 6b090091 add x11, x11, #2",
+        "0x1c0939a5c 7f0101eb cmp x11, x1",
+        "0x1c0939a60 08060054 b.hi #0x1c0939b20",
+        "0x1c0939a64 8b1d0011 add w11, w12, #7",
+        "0x1c0939a68 10000014 b #0x1c0939aa8",
+        "0x1c0939a6c 6d110091 add x13, x11, #4",
+        "0x1c0939a70 bf0101eb cmp x13, x1",
+        "0x1c0939a74 68050054 b.hi #0x1c0939b20",
+        "0x1c0939a78 0d696bb8 ldr w13, [x8, x11]",
+        "0x1c0939a7c 8b150011 add w11, w12, #5",
+        "0x1c0939a80 6b6e01b9 str w11, [x19, #0x16c]",
+        "0x1c0939a84 8b210011 add w11, w12, #8",
+        "0x1c0939a88 7f01016b cmp w11, w1",
+        "0x1c0939a8c e9000054 b.ls #0x1c0939aa8",
+        "0x1c0939a90 24000014 b #0x1c0939b20",
+        "0x1c0939a94 6d210091 add x13, x11, #8",
+        "0x1c0939a98 bf0101eb cmp x13, x1",
+        "0x1c0939a9c 28040054 b.hi #0x1c0939b20",
+        "0x1c0939aa0 0d696bf8 ldr x13, [x8, x11]",
+        "0x1c0939aa4 8b250011 add w11, w12, #9",
+        "0x1c0939aa8 6b6e01b9 str w11, [x19, #0x16c]",
+        "0x1c0939aac 3f010072 tst w9, #1",
+        "0x1c0939ab0 e9038a9a csel x9, xzr, x10, eq",
+        "0x1c0939ab4 b50109aa orr x21, x13, x9",
+        "0x1c0939ab8 698a41b9 ldr w9, [x19, #0x188]",
+        "0x1c0939abc 29010034 cbz w9, #0x1c0939ae0",
+        "0x1c0939ac0 16412b8b add x22, x8, w11, uxtw",
+        "0x1c0939ac4 e00316aa mov x0, x22",
+        "0x1c0939ac8 a1093997 bl #0x1bd77c14c",
+        "0x1c0939acc 686e41b9 ldr w8, [x19, #0x16c]",
+        "0x1c0939ad0 0800080b add w8, w0, w8",
+        "0x1c0939ad4 08050011 add w8, w8, #1",
+        "0x1c0939ad8 686e01b9 str w8, [x19, #0x16c]",
+        "0x1c0939adc 03000014 b #0x1c0939ae8",
+        "0x1c0939ae0 360100b0 adrp x22, #0x1c095e000",
+        "0x1c0939ae4 d6422091 add x22, x22, #0x810",
+        "0x1c0939ae8 600a40f9 ldr x0, [x19, #0x10]",
+        "0x1c0939aec e10314aa mov x1, x20",
+        "0x1c0939af0 e20315aa mov x2, x21",
+        "0x1c0939af4 e30316aa mov x3, x22",
+        "0x1c0939af8 37d7d896 bl #0x1bbf6f7d4",
+        "0x1c0939afc 688241b9 ldr w8, [x19, #0x180]",
+        "0x1c0939b00 09050011 add w9, w8, #1",
+        "0x1c0939b04 698201b9 str w9, [x19, #0x180]",
+        "0x1c0939b08 69ce40f9 ldr x9, [x19, #0x198]",
+        "0x1c0939b0c 207928f8 str x0, [x9, x8, lsl #3]",
+        "0x1c0939b10 fd7b42a9 ldp x29, x30, [sp, #0x20]",
+        "0x1c0939b14 f44f41a9 ldp x20, x19, [sp, #0x10]",
+        "0x1c0939b18 f657c3a8 ldp x22, x21, [sp], #0x30",
+        "0x1c0939b1c c0035fd6 ret ",
+        "0x1c0939b20 21008052 mov w1, #1",
+        "0x1c0939b24 ca080094 bl #0x1c093be4c"
+      ]
+    },
+    "110": {
+      "opcode": 110,
+      "handler": "0x1c093a850",
+      "name": "LLVMAddGlobalInAddressSpace",
+      "llvm": "0x0",
+      "native18_opcode": null,
+      "native18_handler": null,
+      "end": "0x1c093a8f4",
+      "bytes": "f657bda9f44f01a9fd7b02a9fd830091f30300aacc000094f40300aa688a41b98801003468b240f9696e41b91501098b616a41b9e00315aa31063997686e41b90800080b08050011686e01b90300001435010090b5422091e00313aa1d010094e30300aa600640f9e10314aae20315aa5dc1d896f40300aa21008052e5c1d896688241b909050011698201b969ce40f9347928f8fd7b42a9f44f41a9f657c3a8c0035fd6",
+      "assembly": [
+        "0x1c093a850 f657bda9 stp x22, x21, [sp, #-0x30]!",
+        "0x1c093a854 f44f01a9 stp x20, x19, [sp, #0x10]",
+        "0x1c093a858 fd7b02a9 stp x29, x30, [sp, #0x20]",
+        "0x1c093a85c fd830091 add x29, sp, #0x20",
+        "0x1c093a860 f30300aa mov x19, x0",
+        "0x1c093a864 cc000094 bl #0x1c093ab94",
+        "0x1c093a868 f40300aa mov x20, x0",
+        "0x1c093a86c 688a41b9 ldr w8, [x19, #0x188]",
+        "0x1c093a870 88010034 cbz w8, #0x1c093a8a0",
+        "0x1c093a874 68b240f9 ldr x8, [x19, #0x160]",
+        "0x1c093a878 696e41b9 ldr w9, [x19, #0x16c]",
+        "0x1c093a87c 1501098b add x21, x8, x9",
+        "0x1c093a880 616a41b9 ldr w1, [x19, #0x168]",
+        "0x1c093a884 e00315aa mov x0, x21",
+        "0x1c093a888 31063997 bl #0x1bd77c14c",
+        "0x1c093a88c 686e41b9 ldr w8, [x19, #0x16c]",
+        "0x1c093a890 0800080b add w8, w0, w8",
+        "0x1c093a894 08050011 add w8, w8, #1",
+        "0x1c093a898 686e01b9 str w8, [x19, #0x16c]",
+        "0x1c093a89c 03000014 b #0x1c093a8a8",
+        "0x1c093a8a0 35010090 adrp x21, #0x1c095e000",
+        "0x1c093a8a4 b5422091 add x21, x21, #0x810",
+        "0x1c093a8a8 e00313aa mov x0, x19",
+        "0x1c093a8ac 1d010094 bl #0x1c093ad20",
+        "0x1c093a8b0 e30300aa mov x3, x0",
+        "0x1c093a8b4 600640f9 ldr x0, [x19, #8]",
+        "0x1c093a8b8 e10314aa mov x1, x20",
+        "0x1c093a8bc e20315aa mov x2, x21",
+        "0x1c093a8c0 5dc1d896 bl #0x1bbf6ae34",
+        "0x1c093a8c4 f40300aa mov x20, x0",
+        "0x1c093a8c8 21008052 mov w1, #1",
+        "0x1c093a8cc e5c1d896 bl #0x1bbf6b060",
+        "0x1c093a8d0 688241b9 ldr w8, [x19, #0x180]",
+        "0x1c093a8d4 09050011 add w9, w8, #1",
+        "0x1c093a8d8 698201b9 str w9, [x19, #0x180]",
+        "0x1c093a8dc 69ce40f9 ldr x9, [x19, #0x198]",
+        "0x1c093a8e0 347928f8 str x20, [x9, x8, lsl #3]",
+        "0x1c093a8e4 fd7b42a9 ldp x29, x30, [sp, #0x20]",
+        "0x1c093a8e8 f44f41a9 ldp x20, x19, [sp, #0x10]",
+        "0x1c093a8ec f657c3a8 ldp x22, x21, [sp], #0x30",
+        "0x1c093a8f0 c0035fd6 ret "
+      ],
+      "payload": [
+        "Type via 0x1c093ab94",
+        "optional NUL name when context+0x188 != 0",
+        "packed uint32 address_space via 0x1c093ad20"
+      ],
+      "postcondition": "LLVMAddGlobalInAddressSpace(module,type,name,address_space); LLVMSetGlobalConstant(result,1); append result to value table and increment value_count"
+    }
+  },
+  "context_offsets": {
+    "stream": "0x160",
+    "stream_size": "0x168",
+    "stream_cursor": "0x16c",
+    "value_count": "0x180",
+    "serialize_names": "0x188",
+    "types": "0x190",
+    "values": "0x198"
+  },
+  "cache_uuid": "867914564d9737bdbbea4b43f8e4724f",
+  "source": "19H422 j96ap arm64 dyld cache; original operation tables and ARM64 handlers",
+  "hardware_verified": false
+}

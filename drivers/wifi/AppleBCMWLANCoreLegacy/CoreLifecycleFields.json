@@ -1,0 +1,1507 @@
+{
+  "0xfffffff007ff5258": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7600,
+    "index": null,
+    "instruction": "ldr x20, [x19, #0x1db0]",
+    "native_displacement": 7632,
+    "kind": "field"
+  },
+  "0xfffffff007ff5274": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6688,
+    "instruction": "add x20, x19, x8",
+    "native_displacement": 6720,
+    "kind": "pointer_arithmetic"
+  },
+  "0xfffffff007ff5290": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7600,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x1db0]",
+    "native_displacement": 7632,
+    "kind": "field"
+  },
+  "0xfffffff007ff5354": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7600,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x1db0]",
+    "native_displacement": 7632,
+    "kind": "field"
+  },
+  "0xfffffff007ff5370": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6776,
+    "instruction": "add x20, x19, x8",
+    "native_displacement": 6808,
+    "kind": "pointer_arithmetic"
+  },
+  "0xfffffff007ff538c": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7600,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x1db0]",
+    "native_displacement": 7632,
+    "kind": "field"
+  },
+  "0xfffffff007ff53a8": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6780,
+    "instruction": "add x20, x19, x8",
+    "native_displacement": 6812,
+    "kind": "pointer_arithmetic"
+  },
+  "0xfffffff007ff53c4": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7600,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x1db0]",
+    "native_displacement": 7632,
+    "kind": "field"
+  },
+  "0xfffffff007ff5430": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7600,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x1db0]",
+    "native_displacement": 7632,
+    "kind": "field"
+  },
+  "0xfffffff007ff5448": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6696,
+    "index": null,
+    "instruction": "ldr w8, [x19, #0x1a28]",
+    "native_displacement": 6728,
+    "kind": "field"
+  },
+  "0xfffffff007ff5450": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6696,
+    "index": null,
+    "instruction": "str w8, [x19, #0x1a28]",
+    "native_displacement": 6728,
+    "kind": "field"
+  },
+  "0xfffffff007ff546c": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6696,
+    "index": null,
+    "instruction": "ldr w8, [x19, #0x1a28]",
+    "native_displacement": 6728,
+    "kind": "field"
+  },
+  "0xfffffff007ff5474": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6696,
+    "index": null,
+    "instruction": "str w8, [x19, #0x1a28]",
+    "native_displacement": 6728,
+    "kind": "field"
+  },
+  "0xfffffff007ff5490": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6696,
+    "index": null,
+    "instruction": "ldr w8, [x19, #0x1a28]",
+    "native_displacement": 6728,
+    "kind": "field"
+  },
+  "0xfffffff007ff5498": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6696,
+    "index": null,
+    "instruction": "str w8, [x19, #0x1a28]",
+    "native_displacement": 6728,
+    "kind": "field"
+  },
+  "0xfffffff007ff54b4": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6696,
+    "index": null,
+    "instruction": "ldr w8, [x19, #0x1a28]",
+    "native_displacement": 6728,
+    "kind": "field"
+  },
+  "0xfffffff007ff54bc": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6696,
+    "index": null,
+    "instruction": "str w8, [x19, #0x1a28]",
+    "native_displacement": 6728,
+    "kind": "field"
+  },
+  "0xfffffff007ff54d8": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6696,
+    "index": null,
+    "instruction": "ldr w8, [x19, #0x1a28]",
+    "native_displacement": 6728,
+    "kind": "field"
+  },
+  "0xfffffff007ff54e0": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6696,
+    "index": null,
+    "instruction": "str w8, [x19, #0x1a28]",
+    "native_displacement": 6728,
+    "kind": "field"
+  },
+  "0xfffffff007ff54fc": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6696,
+    "index": null,
+    "instruction": "ldr w8, [x19, #0x1a28]",
+    "native_displacement": 6728,
+    "kind": "field"
+  },
+  "0xfffffff007ff5504": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6696,
+    "index": null,
+    "instruction": "str w8, [x19, #0x1a28]",
+    "native_displacement": 6728,
+    "kind": "field"
+  },
+  "0xfffffff007ff5508": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 1056,
+    "index": null,
+    "instruction": "str wzr, [x19, #0x420]",
+    "native_displacement": 1088,
+    "kind": "field"
+  },
+  "0xfffffff007ff552c": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 1056,
+    "index": null,
+    "instruction": "str w8, [x19, #0x420]",
+    "native_displacement": 1088,
+    "kind": "field"
+  },
+  "0xfffffff007ff5534": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6696,
+    "index": null,
+    "instruction": "ldr w8, [x19, #0x1a28]",
+    "native_displacement": 6728,
+    "kind": "field"
+  },
+  "0xfffffff007ff553c": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6696,
+    "index": null,
+    "instruction": "str w8, [x19, #0x1a28]",
+    "native_displacement": 6728,
+    "kind": "field"
+  },
+  "0xfffffff007ff5568": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7600,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x1db0]",
+    "native_displacement": 7632,
+    "kind": "field"
+  },
+  "0xfffffff007ff5580": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6696,
+    "index": null,
+    "instruction": "ldr w8, [x19, #0x1a28]",
+    "native_displacement": 6728,
+    "kind": "field"
+  },
+  "0xfffffff007ff5588": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6696,
+    "index": null,
+    "instruction": "str w8, [x19, #0x1a28]",
+    "native_displacement": 6728,
+    "kind": "field"
+  },
+  "0xfffffff007ff558c": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 1060,
+    "index": null,
+    "instruction": "str w20, [x19, #0x424]",
+    "native_displacement": 1092,
+    "kind": "field"
+  },
+  "0xfffffff007ff55ac": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 1060,
+    "index": null,
+    "instruction": "str w8, [x19, #0x424]",
+    "native_displacement": 1092,
+    "kind": "field"
+  },
+  "0xfffffff007ff55b4": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6680,
+    "instruction": "add x22, x19, x8",
+    "native_displacement": 6712,
+    "kind": "pointer_arithmetic"
+  },
+  "0xfffffff007ff55e4": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3596,
+    "index": null,
+    "instruction": "str w8, [x19, #0xe0c]",
+    "native_displacement": 3628,
+    "kind": "field"
+  },
+  "0xfffffff007ff55e8": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3580,
+    "index": null,
+    "instruction": "str wzr, [x19, #0xdfc]",
+    "native_displacement": 3612,
+    "kind": "field"
+  },
+  "0xfffffff007ff55ec": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3448,
+    "index": null,
+    "instruction": "str wzr, [x19, #0xd78]",
+    "native_displacement": 3480,
+    "kind": "field"
+  },
+  "0xfffffff007ff55f8": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6660,
+    "index": null,
+    "instruction": "str w8, [x19, #0x1a04]",
+    "native_displacement": 6692,
+    "kind": "field"
+  },
+  "0xfffffff007ff55fc": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3440,
+    "instruction": "add x1, x19, #0xd70",
+    "native_displacement": 3472,
+    "kind": "pointer_arithmetic"
+  },
+  "0xfffffff007ff5610": {
+    "kind": "indexed_field_constant",
+    "original": 7548,
+    "native": 7580
+  },
+  "0xfffffff007ff5618": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7056,
+    "index": null,
+    "instruction": "str w20, [x19, #0x1b90]",
+    "native_displacement": 7088,
+    "kind": "field"
+  },
+  "0xfffffff007ff561c": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 1313,
+    "index": null,
+    "instruction": "strb wzr, [x19, #0x521]",
+    "native_displacement": 1345,
+    "kind": "field"
+  },
+  "0xfffffff007ff5620": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3480,
+    "instruction": "add x8, x19, #0xd98",
+    "native_displacement": 3512,
+    "kind": "pointer_arithmetic"
+  },
+  "0xfffffff007ff5638": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3496,
+    "index": null,
+    "instruction": "str w8, [x19, #0xda8]",
+    "native_displacement": 3528,
+    "kind": "field"
+  },
+  "0xfffffff007ff563c": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3504,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xdb0]",
+    "native_displacement": 3536,
+    "kind": "field"
+  },
+  "0xfffffff007ff5648": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3512,
+    "index": null,
+    "instruction": "str d1, [x19, #0xdb8]",
+    "native_displacement": 3544,
+    "kind": "field"
+  },
+  "0xfffffff007ff5654": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3520,
+    "index": null,
+    "instruction": "str q1, [x19, #0xdc0]",
+    "native_displacement": 3552,
+    "kind": "field"
+  },
+  "0xfffffff007ff5658": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3544,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xdd8]",
+    "native_displacement": 3576,
+    "kind": "field"
+  },
+  "0xfffffff007ff5664": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3536,
+    "index": null,
+    "instruction": "str w8, [x19, #0xdd0]",
+    "native_displacement": 3568,
+    "kind": "field"
+  },
+  "0xfffffff007ff5670": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3552,
+    "index": null,
+    "instruction": "str d1, [x19, #0xde0]",
+    "native_displacement": 3584,
+    "kind": "field"
+  },
+  "0xfffffff007ff567c": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3600,
+    "index": null,
+    "instruction": "str d1, [x19, #0xe10]",
+    "native_displacement": 3632,
+    "kind": "field"
+  },
+  "0xfffffff007ff5684": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3576,
+    "index": null,
+    "instruction": "str w8, [x19, #0xdf8]",
+    "native_displacement": 3608,
+    "kind": "field"
+  },
+  "0xfffffff007ff5688": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7544,
+    "index": null,
+    "instruction": "str w21, [x19, #0x1d78]",
+    "native_displacement": 7576,
+    "kind": "field"
+  },
+  "0xfffffff007ff568c": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2548,
+    "instruction": "add x8, x19, #0x9f4",
+    "native_displacement": 2580,
+    "kind": "pointer_arithmetic"
+  },
+  "0xfffffff007ff5694": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6904,
+    "instruction": "add x0, x19, x9",
+    "native_displacement": 6936,
+    "kind": "pointer_arithmetic"
+  },
+  "0xfffffff007ff56ac": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6944,
+    "instruction": "add x0, x19, x8",
+    "native_displacement": 6976,
+    "kind": "pointer_arithmetic"
+  },
+  "0xfffffff007ff56bc": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6936,
+    "index": null,
+    "instruction": "str wzr, [x19, #0x1b18]",
+    "native_displacement": 6968,
+    "kind": "field"
+  },
+  "0xfffffff007ff56c0": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 6976,
+    "index": null,
+    "instruction": "str wzr, [x19, #0x1b40]",
+    "native_displacement": 7008,
+    "kind": "field"
+  },
+  "0xfffffff007ff56c8": {
+    "function": "0xfffffff007ff522c",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7520,
+    "index": null,
+    "instruction": "str w8, [x19, #0x1d60]",
+    "native_displacement": 7552,
+    "kind": "field"
+  },
+  "0xfffffff007ff86dc": {
+    "function": "0xfffffff007ff86c8",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2576,
+    "index": null,
+    "instruction": "ldr x0, [x0, #0xa10]",
+    "native_displacement": 2608,
+    "kind": "field"
+  },
+  "0xfffffff007ff86e8": {
+    "function": "0xfffffff007ff86c8",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2576,
+    "index": null,
+    "instruction": "ldr x0, [x20, #0xa10]",
+    "native_displacement": 2608,
+    "kind": "field"
+  },
+  "0xfffffff007ff86ec": {
+    "function": "0xfffffff007ff86c8",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2728,
+    "index": null,
+    "instruction": "ldr x2, [x20, #0xaa8]",
+    "native_displacement": 2760,
+    "kind": "field"
+  },
+  "0xfffffff00801b410": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2704,
+    "index": null,
+    "instruction": "ldr x0, [x0, #0xa90]",
+    "native_displacement": 2736,
+    "kind": "field"
+  },
+  "0xfffffff00801b424": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2704,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xa90]",
+    "native_displacement": 2736,
+    "kind": "field"
+  },
+  "0xfffffff00801b428": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7624,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x1dc8]",
+    "native_displacement": 7656,
+    "kind": "field"
+  },
+  "0xfffffff00801b43c": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7624,
+    "index": null,
+    "instruction": "str xzr, [x19, #0x1dc8]",
+    "native_displacement": 7656,
+    "kind": "field"
+  },
+  "0xfffffff00801b440": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 1680,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x690]",
+    "native_displacement": 1712,
+    "kind": "field"
+  },
+  "0xfffffff00801b454": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 1680,
+    "index": null,
+    "instruction": "str xzr, [x19, #0x690]",
+    "native_displacement": 1712,
+    "kind": "field"
+  },
+  "0xfffffff00801b458": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2208,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x8a0]",
+    "native_displacement": 2240,
+    "kind": "field"
+  },
+  "0xfffffff00801b46c": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2200,
+    "instruction": "add x8, x19, #0x898",
+    "native_displacement": 2232,
+    "kind": "pointer_arithmetic"
+  },
+  "0xfffffff00801b478": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3352,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xd18]",
+    "native_displacement": 3384,
+    "kind": "field"
+  },
+  "0xfffffff00801b48c": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3352,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xd18]",
+    "native_displacement": 3384,
+    "kind": "field"
+  },
+  "0xfffffff00801b490": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2656,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xa60]",
+    "native_displacement": 2688,
+    "kind": "field"
+  },
+  "0xfffffff00801b4a4": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2656,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xa60]",
+    "native_displacement": 2688,
+    "kind": "field"
+  },
+  "0xfffffff00801b4a8": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2640,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xa50]",
+    "native_displacement": 2672,
+    "kind": "field"
+  },
+  "0xfffffff00801b4bc": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2640,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xa50]",
+    "native_displacement": 2672,
+    "kind": "field"
+  },
+  "0xfffffff00801b4c0": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2632,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xa48]",
+    "native_displacement": 2664,
+    "kind": "field"
+  },
+  "0xfffffff00801b4d4": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2632,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xa48]",
+    "native_displacement": 2664,
+    "kind": "field"
+  },
+  "0xfffffff00801b4d8": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2624,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xa40]",
+    "native_displacement": 2656,
+    "kind": "field"
+  },
+  "0xfffffff00801b4ec": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2624,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xa40]",
+    "native_displacement": 2656,
+    "kind": "field"
+  },
+  "0xfffffff00801b4f0": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2600,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xa28]",
+    "native_displacement": 2632,
+    "kind": "field"
+  },
+  "0xfffffff00801b504": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2600,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xa28]",
+    "native_displacement": 2632,
+    "kind": "field"
+  },
+  "0xfffffff00801b508": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2616,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xa38]",
+    "native_displacement": 2648,
+    "kind": "field"
+  },
+  "0xfffffff00801b52c": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2616,
+    "index": null,
+    "instruction": "ldr x1, [x19, #0xa38]",
+    "native_displacement": 2648,
+    "kind": "field"
+  },
+  "0xfffffff00801b53c": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2616,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xa38]",
+    "native_displacement": 2648,
+    "kind": "field"
+  },
+  "0xfffffff00801b54c": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2616,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xa38]",
+    "native_displacement": 2648,
+    "kind": "field"
+  },
+  "0xfffffff00801b550": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2608,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xa30]",
+    "native_displacement": 2640,
+    "kind": "field"
+  },
+  "0xfffffff00801b564": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2608,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xa30]",
+    "native_displacement": 2640,
+    "kind": "field"
+  },
+  "0xfffffff00801b568": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2560,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xa00]",
+    "native_displacement": 2592,
+    "kind": "field"
+  },
+  "0xfffffff00801b574": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2560,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xa00]",
+    "native_displacement": 2592,
+    "kind": "field"
+  },
+  "0xfffffff00801b588": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2560,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xa00]",
+    "native_displacement": 2592,
+    "kind": "field"
+  },
+  "0xfffffff00801b58c": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7064,
+    "index": null,
+    "instruction": "ldr x1, [x19, #0x1b98]",
+    "native_displacement": 7096,
+    "kind": "field"
+  },
+  "0xfffffff00801b5a8": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7064,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x1b98]",
+    "native_displacement": 7096,
+    "kind": "field"
+  },
+  "0xfffffff00801b5b8": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7064,
+    "index": null,
+    "instruction": "str xzr, [x19, #0x1b98]",
+    "native_displacement": 7096,
+    "kind": "field"
+  },
+  "0xfffffff00801b5bc": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7072,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x1ba0]",
+    "native_displacement": 7104,
+    "kind": "field"
+  },
+  "0xfffffff00801b5d4": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7072,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x1ba0]",
+    "native_displacement": 7104,
+    "kind": "field"
+  },
+  "0xfffffff00801b5e8": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7072,
+    "index": null,
+    "instruction": "str xzr, [x19, #0x1ba0]",
+    "native_displacement": 7104,
+    "kind": "field"
+  },
+  "0xfffffff00801b5ec": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7080,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x1ba8]",
+    "native_displacement": 7112,
+    "kind": "field"
+  },
+  "0xfffffff00801b604": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7080,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x1ba8]",
+    "native_displacement": 7112,
+    "kind": "field"
+  },
+  "0xfffffff00801b618": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7080,
+    "index": null,
+    "instruction": "str xzr, [x19, #0x1ba8]",
+    "native_displacement": 7112,
+    "kind": "field"
+  },
+  "0xfffffff00801b61c": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2648,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xa58]",
+    "native_displacement": 2680,
+    "kind": "field"
+  },
+  "0xfffffff00801b630": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2648,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xa58]",
+    "native_displacement": 2680,
+    "kind": "field"
+  },
+  "0xfffffff00801b634": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2680,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xa78]",
+    "native_displacement": 2712,
+    "kind": "field"
+  },
+  "0xfffffff00801b648": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2680,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xa78]",
+    "native_displacement": 2712,
+    "kind": "field"
+  },
+  "0xfffffff00801b64c": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 1008,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x3f0]",
+    "native_displacement": 1040,
+    "kind": "field"
+  },
+  "0xfffffff00801b670": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 1008,
+    "index": null,
+    "instruction": "ldr x1, [x19, #0x3f0]",
+    "native_displacement": 1040,
+    "kind": "field"
+  },
+  "0xfffffff00801b680": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 1008,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x3f0]",
+    "native_displacement": 1040,
+    "kind": "field"
+  },
+  "0xfffffff00801b690": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 1008,
+    "index": null,
+    "instruction": "str xzr, [x19, #0x3f0]",
+    "native_displacement": 1040,
+    "kind": "field"
+  },
+  "0xfffffff00801b694": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3368,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xd28]",
+    "native_displacement": 3400,
+    "kind": "field"
+  },
+  "0xfffffff00801b6b8": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3368,
+    "index": null,
+    "instruction": "ldr x1, [x19, #0xd28]",
+    "native_displacement": 3400,
+    "kind": "field"
+  },
+  "0xfffffff00801b6c8": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3368,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xd28]",
+    "native_displacement": 3400,
+    "kind": "field"
+  },
+  "0xfffffff00801b6d8": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3368,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xd28]",
+    "native_displacement": 3400,
+    "kind": "field"
+  },
+  "0xfffffff00801b6dc": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3384,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xd38]",
+    "native_displacement": 3416,
+    "kind": "field"
+  },
+  "0xfffffff00801b700": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3384,
+    "index": null,
+    "instruction": "ldr x1, [x19, #0xd38]",
+    "native_displacement": 3416,
+    "kind": "field"
+  },
+  "0xfffffff00801b710": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3384,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xd38]",
+    "native_displacement": 3416,
+    "kind": "field"
+  },
+  "0xfffffff00801b720": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3384,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xd38]",
+    "native_displacement": 3416,
+    "kind": "field"
+  },
+  "0xfffffff00801b724": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3632,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xe30]",
+    "native_displacement": 3664,
+    "kind": "field"
+  },
+  "0xfffffff00801b748": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3632,
+    "index": null,
+    "instruction": "ldr x1, [x19, #0xe30]",
+    "native_displacement": 3664,
+    "kind": "field"
+  },
+  "0xfffffff00801b758": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3632,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xe30]",
+    "native_displacement": 3664,
+    "kind": "field"
+  },
+  "0xfffffff00801b768": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3632,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xe30]",
+    "native_displacement": 3664,
+    "kind": "field"
+  },
+  "0xfffffff00801b76c": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 1016,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x3f8]",
+    "native_displacement": 1048,
+    "kind": "field"
+  },
+  "0xfffffff00801b790": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 1016,
+    "index": null,
+    "instruction": "ldr x1, [x19, #0x3f8]",
+    "native_displacement": 1048,
+    "kind": "field"
+  },
+  "0xfffffff00801b7a0": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 1016,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x3f8]",
+    "native_displacement": 1048,
+    "kind": "field"
+  },
+  "0xfffffff00801b7b0": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 1016,
+    "index": null,
+    "instruction": "str xzr, [x19, #0x3f8]",
+    "native_displacement": 1048,
+    "kind": "field"
+  },
+  "0xfffffff00801b7b4": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2584,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xa18]",
+    "native_displacement": 2616,
+    "kind": "field"
+  },
+  "0xfffffff00801b7c8": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2584,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xa18]",
+    "native_displacement": 2616,
+    "kind": "field"
+  },
+  "0xfffffff00801b7cc": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7600,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x1db0]",
+    "native_displacement": 7632,
+    "kind": "field"
+  },
+  "0xfffffff00801b7e0": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7600,
+    "index": null,
+    "instruction": "str xzr, [x19, #0x1db0]",
+    "native_displacement": 7632,
+    "kind": "field"
+  },
+  "0xfffffff00801b7ec": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7616,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x1dc0]",
+    "native_displacement": 7648,
+    "kind": "field"
+  },
+  "0xfffffff00801b800": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7616,
+    "index": null,
+    "instruction": "str xzr, [x19, #0x1dc0]",
+    "native_displacement": 7648,
+    "kind": "field"
+  },
+  "0xfffffff00801b804": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2728,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xaa8]",
+    "native_displacement": 2760,
+    "kind": "field"
+  },
+  "0xfffffff00801b814": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2728,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xaa8]",
+    "native_displacement": 2760,
+    "kind": "field"
+  },
+  "0xfffffff00801b818": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3376,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xd30]",
+    "native_displacement": 3408,
+    "kind": "field"
+  },
+  "0xfffffff00801b82c": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3376,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xd30]",
+    "native_displacement": 3408,
+    "kind": "field"
+  },
+  "0xfffffff00801b83c": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 3376,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xd30]",
+    "native_displacement": 3408,
+    "kind": "field"
+  },
+  "0xfffffff00801b840": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 9624,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x2598]",
+    "native_displacement": 9656,
+    "kind": "field"
+  },
+  "0xfffffff00801b854": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 9624,
+    "index": null,
+    "instruction": "str xzr, [x19, #0x2598]",
+    "native_displacement": 9656,
+    "kind": "field"
+  },
+  "0xfffffff00801b858": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 1096,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x448]",
+    "native_displacement": 1128,
+    "kind": "field"
+  },
+  "0xfffffff00801b86c": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 1096,
+    "index": null,
+    "instruction": "str xzr, [x19, #0x448]",
+    "native_displacement": 1128,
+    "kind": "field"
+  },
+  "0xfffffff00801b870": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2592,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xa20]",
+    "native_displacement": 2624,
+    "kind": "field"
+  },
+  "0xfffffff00801b884": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2592,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xa20]",
+    "native_displacement": 2624,
+    "kind": "field"
+  },
+  "0xfffffff00801b888": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2576,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0xa10]",
+    "native_displacement": 2608,
+    "kind": "field"
+  },
+  "0xfffffff00801b89c": {
+    "function": "0xfffffff00801b400",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 2576,
+    "index": null,
+    "instruction": "str xzr, [x19, #0xa10]",
+    "native_displacement": 2608,
+    "kind": "field"
+  },
+  "0xfffffff00801b8bc": {
+    "function": "0xfffffff00801b8ac",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7568,
+    "index": null,
+    "instruction": "ldr x0, [x0, #0x1d90]",
+    "native_displacement": 7600,
+    "kind": "field"
+  },
+  "0xfffffff00801b8d0": {
+    "function": "0xfffffff00801b8ac",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7568,
+    "index": null,
+    "instruction": "str xzr, [x19, #0x1d90]",
+    "native_displacement": 7600,
+    "kind": "field"
+  },
+  "0xfffffff00801b8d4": {
+    "function": "0xfffffff00801b8ac",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7592,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x1da8]",
+    "native_displacement": 7624,
+    "kind": "field"
+  },
+  "0xfffffff00801b8e8": {
+    "function": "0xfffffff00801b8ac",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7592,
+    "index": null,
+    "instruction": "str xzr, [x19, #0x1da8]",
+    "native_displacement": 7624,
+    "kind": "field"
+  },
+  "0xfffffff00801b8ec": {
+    "function": "0xfffffff00801b8ac",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7608,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x1db8]",
+    "native_displacement": 7640,
+    "kind": "field"
+  },
+  "0xfffffff00801b900": {
+    "function": "0xfffffff00801b8ac",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7608,
+    "index": null,
+    "instruction": "str xzr, [x19, #0x1db8]",
+    "native_displacement": 7640,
+    "kind": "field"
+  },
+  "0xfffffff00801b904": {
+    "function": "0xfffffff00801b8ac",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7560,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x1d88]",
+    "native_displacement": 7592,
+    "kind": "field"
+  },
+  "0xfffffff00801b918": {
+    "function": "0xfffffff00801b8ac",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7560,
+    "index": null,
+    "instruction": "str xzr, [x19, #0x1d88]",
+    "native_displacement": 7592,
+    "kind": "field"
+  },
+  "0xfffffff00801b91c": {
+    "function": "0xfffffff00801b8ac",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7576,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x1d98]",
+    "native_displacement": 7608,
+    "kind": "field"
+  },
+  "0xfffffff00801b930": {
+    "function": "0xfffffff00801b8ac",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7576,
+    "index": null,
+    "instruction": "str xzr, [x19, #0x1d98]",
+    "native_displacement": 7608,
+    "kind": "field"
+  },
+  "0xfffffff00801b934": {
+    "function": "0xfffffff00801b8ac",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7584,
+    "index": null,
+    "instruction": "ldr x0, [x19, #0x1da0]",
+    "native_displacement": 7616,
+    "kind": "field"
+  },
+  "0xfffffff00801b948": {
+    "function": "0xfffffff00801b8ac",
+    "owner": "AppleBCMWLANCore",
+    "base_offset": 0,
+    "displacement": 7584,
+    "index": null,
+    "instruction": "str xzr, [x19, #0x1da0]",
+    "native_displacement": 7616,
+    "kind": "field"
+  }
+}

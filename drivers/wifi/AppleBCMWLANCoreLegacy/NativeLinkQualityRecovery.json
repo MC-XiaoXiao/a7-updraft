@@ -1,0 +1,59 @@
+{
+  "author": "Apple Inc. (original/native IO80211Interface link-quality gate and Source metrics callbacks)",
+  "abi": "NativeLinkQualityABI.json",
+  "status": "Native gated link-quality helper reused with proved actual Source signed metric domain; complete WLAN/family ABI still unfinished",
+  "binding": {
+    "symbol": "_n51_wifi_native_interface_set_link_quality",
+    "address": "0xfffffff0064793c4",
+    "evidence": "NativeLinkQualityABI.json: actual Source callback/domain{-2,-1,50,100},LDRSW64 widening,full Native wrapper/action/update/report bodies,UInt32 BOOL gate result and native-owned ifnet/report payload; no Source buffer or old private fields copied"
+  },
+  "verification": {
+    "status": "compiled-and-statically-verified",
+    "native_helpers": 1,
+    "source_call": 1,
+    "metric_callbacks": 2,
+    "signed_domain": [
+      -2,
+      -1,
+      50,
+      100
+    ],
+    "source_functions": 3,
+    "source_original_words": 407,
+    "images": [
+      {
+        "path": "build/apple/s5l8960x/wifi-core-private/core-private.macho",
+        "native_call": true,
+        "live_signed_metric_callbacks": 0
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-core-auxiliary/core-auxiliary.macho",
+        "native_call": false,
+        "live_signed_metric_callbacks": 2
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-hsic/hsic-core-partial.macho",
+        "native_call": true,
+        "live_signed_metric_callbacks": 2
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-kexts/AppleBCMWLANCoreLegacy.kext/AppleBCMWLANCoreLegacy",
+        "native_call": true,
+        "live_signed_metric_callbacks": 2
+      }
+    ],
+    "sources": {
+      "CorePrivate": {},
+      "CoreAuxiliary": {}
+    },
+    "scope": "Static complete bodies,actual Source callback/metric producers,gate signature/return and compiled relocations only. No quality reset/update,IOReporter/ifnet request,gate execution,emulation or driver/hardware execution",
+    "tests": 0,
+    "scenarios": 0,
+    "hardware_verified": false
+  },
+  "joint_partial_link": {
+    "objects": 54,
+    "remaining_dependencies": 17
+  },
+  "hardware_verified": false
+}

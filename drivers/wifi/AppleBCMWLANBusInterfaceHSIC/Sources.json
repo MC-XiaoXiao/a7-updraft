@@ -1,0 +1,414 @@
+{
+  "reference": {
+    "author": "Apple Inc.",
+    "product": "iPhone6,1 / N51AP",
+    "version": "12.5.8",
+    "build": "16H88"
+  },
+  "native": {
+    "author": "Apple Inc.",
+    "product": "iPad5,1 / J96AP",
+    "version": "13.7",
+    "build": "17H35"
+  },
+  "structure_reference": {
+    "project": "MI6_iOS",
+    "paths": [
+      "drivers/wifi",
+      "tools/project/build/drivers.py"
+    ],
+    "scope": "Directory and shared build entry only"
+  },
+  "author": "Apple Inc.",
+  "status": "The HSIC Bus and support classes prelink with Core, Shim and USB host providers.",
+  "module_initializers": [
+    "0xfffffff0080af9b4",
+    "0xfffffff0080afb94",
+    "0xfffffff0080afd50",
+    "0xfffffff0080afed4",
+    "0xfffffff0080b09fc",
+    "0xfffffff0080c3350",
+    "0xfffffff0080c35b0",
+    "0xfffffff0080c36d0",
+    "0xfffffff0080c3894"
+  ],
+  "classes": {
+    "AppleBCMWLANCallbackEventSource": {
+      "parent": "IOEventSource",
+      "instance_size": 128,
+      "meta_object": "0xfffffff0088e5400",
+      "registration": "0xfffffff0080af9d8",
+      "initializer": "0xfffffff0080af9b4",
+      "vtable_candidates": [
+        {
+          "address": "0xfffffff007491080",
+          "slot_count": 26
+        }
+      ]
+    },
+    "AppleBCMWLANChipManagerHSIC4330": {
+      "parent": "AppleBCMWLANChipManagerHSIC",
+      "instance_size": 24,
+      "meta_object": "0xfffffff0088e5428",
+      "registration": "0xfffffff0080afbcc",
+      "initializer": "0xfffffff0080afb94",
+      "vtable_candidates": [
+        {
+          "address": "0xfffffff0074911e8",
+          "slot_count": 21
+        }
+      ]
+    },
+    "AppleBCMWLANChipManagerHSIC4334": {
+      "parent": "AppleBCMWLANChipManagerHSIC",
+      "instance_size": 24,
+      "meta_object": "0xfffffff0088e5450",
+      "registration": "0xfffffff0080afd88",
+      "initializer": "0xfffffff0080afd50",
+      "vtable_candidates": [
+        {
+          "address": "0xfffffff007491328",
+          "slot_count": 21
+        }
+      ]
+    },
+    "AppleBCMWLANChipManagerHSIC": {
+      "parent": "AppleBCMWLANChipManager",
+      "instance_size": 24,
+      "meta_object": "0xfffffff0088e5478",
+      "registration": "0xfffffff0080aff0c",
+      "initializer": "0xfffffff0080afed4",
+      "vtable_candidates": []
+    },
+    "AppleBCMWLANHSICMbufAdapter": {
+      "parent": "IOCommand",
+      "instance_size": 32,
+      "meta_object": "0xfffffff0088e54a0",
+      "registration": "0xfffffff0080b0a28",
+      "initializer": "0xfffffff0080b09fc",
+      "vtable_candidates": []
+    },
+    "AppleBCMWLANHSICMbufWrappingAdapter": {
+      "parent": "AppleBCMWLANHSICMbufAdapter",
+      "instance_size": 80,
+      "meta_object": "0xfffffff0088e54c8",
+      "registration": "0xfffffff0080b0a58",
+      "initializer": "0xfffffff0080b09fc",
+      "vtable_candidates": [
+        {
+          "address": "0xfffffff007491568",
+          "slot_count": 23
+        }
+      ]
+    },
+    "AppleBCMWLANHSICCommandMbufWrappingAdapter": {
+      "parent": "AppleBCMWLANHSICMbufWrappingAdapter",
+      "instance_size": 104,
+      "meta_object": "0xfffffff0088e54f0",
+      "registration": "0xfffffff0080b0a84",
+      "initializer": "0xfffffff0080b09fc",
+      "vtable_candidates": [
+        {
+          "address": "0xfffffff0074916b8",
+          "slot_count": 23
+        }
+      ]
+    },
+    "AppleBCMWLANHSICMbufBouncingAdapter": {
+      "parent": "AppleBCMWLANHSICMbufAdapter",
+      "instance_size": 104,
+      "meta_object": "0xfffffff0088e5518",
+      "registration": "0xfffffff0080b0ab0",
+      "initializer": "0xfffffff0080b09fc",
+      "vtable_candidates": [
+        {
+          "address": "0xfffffff007491808",
+          "slot_count": 22
+        }
+      ]
+    },
+    "AppleBCMWLANBusInterfaceHSIC": {
+      "parent": "AppleBCMWLANBusInterface",
+      "instance_size": 2040,
+      "meta_object": "0xfffffff0088e5540",
+      "registration": "0xfffffff0080c3450",
+      "initializer": "0xfffffff0080c3350",
+      "vtable_candidates": [
+        {
+          "address": "0xfffffff007491950",
+          "slot_count": 227
+        }
+      ]
+    },
+    "AppleBCMWLANHSICMdWrapper": {
+      "parent": "IOCommand",
+      "instance_size": 40,
+      "meta_object": "0xfffffff0088e5568",
+      "registration": "0xfffffff0080c35d4",
+      "initializer": "0xfffffff0080c35b0",
+      "vtable_candidates": [
+        {
+          "address": "0xfffffff007492100",
+          "slot_count": 16
+        }
+      ]
+    },
+    "AppleBCMWLANChipManagerHSIC43342": {
+      "parent": "AppleBCMWLANChipManagerHSIC",
+      "instance_size": 24,
+      "meta_object": "0xfffffff0088e5590",
+      "registration": "0xfffffff0080c3708",
+      "initializer": "0xfffffff0080c36d0",
+      "vtable_candidates": [
+        {
+          "address": "0xfffffff007492218",
+          "slot_count": 21
+        }
+      ]
+    },
+    "AppleBCMWLANChipManagerHSIC4324": {
+      "parent": "AppleBCMWLANChipManagerHSIC",
+      "instance_size": 24,
+      "meta_object": "0xfffffff0088e55b8",
+      "registration": "0xfffffff0080c38cc",
+      "initializer": "0xfffffff0080c3894",
+      "vtable_candidates": [
+        {
+          "address": "0xfffffff007492358",
+          "slot_count": 21
+        }
+      ]
+    }
+  },
+  "recovered": {
+    "AppleBCMWLANHSICMdWrapper": {
+      "parent": "IOCommand",
+      "parent_bytes": 32,
+      "instance_bytes": 40,
+      "descriptor_offset": 32,
+      "original_virtual_count": 16,
+      "native_virtual_count": 17,
+      "methods": {
+        "free": "0xfffffff0080c34a4",
+        "memoryDescriptor": "0xfffffff0080c34e8",
+        "initializeMemory": "0xfffffff0080c34f0",
+        "factory": "0xfffffff0080c3560"
+      },
+      "parent_calls": {
+        "IOCommand::init": "0xfffffff007c70898",
+        "OSObject::free": "0xfffffff007bdbe24",
+        "IOBufferMemoryDescriptor::withCapacity": "0xfffffff007c77b64"
+      },
+      "names": "Behavioral names for the two added virtual methods; no original symbol spelling claimed"
+    },
+    "AppleBCMWLANCallbackEventSource": {
+      "parent": "IOEventSource",
+      "parent_bytes": 72,
+      "instance_bytes": 128,
+      "original_virtual_count": 26,
+      "native_virtual_count": 27,
+      "fields": {
+        "72": "retained callback owner",
+        "80": "callback function pointer",
+        "88": "pending work bits",
+        "92": "36 original private bytes; no additional meaning assigned"
+      },
+      "methods": {
+        "free": "0xfffffff0080af8a8",
+        "checkForWork": "0xfffffff0080af8ec",
+        "factory": "0xfffffff0080afa04"
+      },
+      "parent_calls": {
+        "IOEventSource::free": "0xfffffff007c6cf34",
+        "IOEventSource::init": "0xfffffff007c6cfc4"
+      },
+      "atomics": {
+        "OSCompareAndSwap": "0xfffffff007bd7cd4",
+        "OSBitOrAtomic": "0xfffffff007bd7e0c"
+      },
+      "behavior": "When enabled and pending != 0, compare-and-swap 1 to 0, call callback(owner, 0), OR returned bits into pending, return pending != 0"
+    },
+    "AppleBCMWLANHSICMbufAdapter": {
+      "parent": "IOCommand",
+      "instance_bytes": 32,
+      "implementation": "Abstract eight-method mbuf adapter interface; no extra fields",
+      "method_names": "Behavioral names recovered from concrete methods; no original spelling claimed"
+    },
+    "AppleBCMWLANHSICMbufWrappingAdapter": {
+      "parent": "AppleBCMWLANHSICMbufAdapter",
+      "instance_bytes": 80,
+      "original_virtual_count": 23,
+      "native_virtual_count": 24,
+      "fields": {
+        "32": "direction/options",
+        "36": "reference count byte",
+        "40": "IOAddressRange array",
+        "48": "range capacity",
+        "52": "range count",
+        "56": "owned mbuf packet list",
+        "64": "tag",
+        "72": "IOMemoryDescriptor"
+      },
+      "methods": {
+        "free": "0xfffffff0080b0038",
+        "prepareMbuf": "0xfffffff0080b00a8",
+        "memoryDescriptor": "0xfffffff0080b015c",
+        "finish": "0xfffffff0080b0164",
+        "createSubrange": "0xfffffff0080b01cc",
+        "hasData": "0xfffffff0080b01d4",
+        "tag": "0xfffffff0080b01e4",
+        "references": "0xfffffff0080b01ec",
+        "releaseReference": "0xfffffff0080b01f4",
+        "initializeStorage": "0xfffffff0080b0208",
+        "collectRanges": "0xfffffff0080b0268",
+        "appendRange": "0xfffffff0080b030c",
+        "growRanges": "0xfffffff0080b0378",
+        "factory": "0xfffffff0080b0b10"
+      }
+    },
+    "AppleBCMWLANHSICCommandMbufWrappingAdapter": {
+      "parent": "AppleBCMWLANHSICMbufWrappingAdapter",
+      "instance_bytes": 104,
+      "original_virtual_count": 23,
+      "native_virtual_count": 24,
+      "tail": "24 original private bytes, no meaning assigned",
+      "factory": "0xfffffff0080b0ba8"
+    },
+    "AppleBCMWLANHSICMbufBouncingAdapter": {
+      "parent": "AppleBCMWLANHSICMbufAdapter",
+      "instance_bytes": 104,
+      "original_virtual_count": 22,
+      "native_virtual_count": 23,
+      "fields": {
+        "32": "mbuf packet list",
+        "40": "byte count",
+        "48": "direction/options",
+        "56": "prepared descriptor",
+        "64": "mapped CPU buffer",
+        "72": "allocator options",
+        "80": "retained allocator owner",
+        "88": "allocator callback",
+        "96": "reference count byte",
+        "100": "tag"
+      },
+      "methods": {
+        "free": "0xfffffff0080b04ec",
+        "prepareMbuf": "0xfffffff0080b0578",
+        "memoryDescriptor": "0xfffffff0080b05a8",
+        "finish": "0xfffffff0080b05b0",
+        "createSubrange": "0xfffffff0080b0600",
+        "hasData": "0xfffffff0080b0618",
+        "tag": "0xfffffff0080b0628",
+        "references": "0xfffffff0080b0630",
+        "releaseReference": "0xfffffff0080b0638",
+        "readToMbufs": "0xfffffff0080b064c",
+        "growBuffer": "0xfffffff0080b072c",
+        "copyFromMbufs": "0xfffffff0080b085c",
+        "measureMbufs": "0xfffffff0080b093c",
+        "factory": "0xfffffff0080b0c40",
+        "initializeBuffer": "0xfffffff0080b0ce4"
+      },
+      "ownership": "Preserves original failed-allocation/prepare paths and free without an inferred parent-free call"
+    },
+    "AppleBCMWLANChipManagerHSIC": {
+      "parent": "AppleBCMWLANChipManager",
+      "instance_bytes": 24,
+      "original_virtual_count": 21,
+      "native_virtual_count": 22,
+      "methods": {
+        "free": "0xfffffff0080afe44",
+        "initializeHsic20": "0xfffffff0080afe58"
+      },
+      "abstract": true
+    },
+    "AppleBCMWLANChipManagerHSIC4330": {
+      "parent": "AppleBCMWLANChipManagerHSIC",
+      "instance_bytes": 24,
+      "original_virtual_count": 21,
+      "native_virtual_count": 22,
+      "value14": "0x48000",
+      "value15": "0x800",
+      "identifier19": "0x4330",
+      "indexedAddress18": [
+        "0x18000800",
+        "0x18000828",
+        "0x1800082a"
+      ],
+      "indices": "Original signed comparison index > 2 and UInt32 array indexing retained",
+      "factory": "0xfffffff0080afbf8"
+    },
+    "AppleBCMWLANChipManagerHSIC4334": {
+      "parent": "AppleBCMWLANChipManagerHSIC",
+      "instance_bytes": 24,
+      "original_virtual_count": 21,
+      "native_virtual_count": 22,
+      "value14": "0x80000",
+      "value15": "0x800",
+      "identifier19": "0x4334",
+      "indexedAddress18": [
+        "0x18000800",
+        "0x18000838",
+        "0x1800083a"
+      ],
+      "indices": "Original signed comparison index > 2 and UInt32 array indexing retained",
+      "factory": "0xfffffff0080afdb4"
+    },
+    "AppleBCMWLANChipManagerHSIC43342": {
+      "parent": "AppleBCMWLANChipManagerHSIC",
+      "instance_bytes": 24,
+      "original_virtual_count": 21,
+      "native_virtual_count": 22,
+      "value14": "0x80000",
+      "value15": "0xc00",
+      "identifier19": "0xa94e",
+      "indexedAddress18": [
+        "0x18000800",
+        "0x18000838",
+        "0x1800083a"
+      ],
+      "indices": "Original signed comparison index > 2 and UInt32 array indexing retained",
+      "factory": "0xfffffff0080c3734"
+    },
+    "AppleBCMWLANChipManagerHSIC4324": {
+      "parent": "AppleBCMWLANChipManagerHSIC",
+      "instance_bytes": 24,
+      "original_virtual_count": 21,
+      "native_virtual_count": 22,
+      "value14": "0x90000",
+      "value15": "0xc00",
+      "identifier19": "0x4324",
+      "indexedAddress18": [
+        "0x18000800",
+        "0x18000838",
+        "0x1800083a"
+      ],
+      "indices": "Original signed comparison index > 2 and UInt32 array indexing retained",
+      "factory": "0xfffffff0080c38f8"
+    },
+    "AppleBCMWLANBusInterfaceHSIC": {
+      "source": "AppleBCMWLANBusInterfaceHSIC.S",
+      "instance_size": 2040,
+      "instruction_words": 18952,
+      "recovery": "MainRecovery.json",
+      "status": "Source and selected paths verified offline; full lifecycle and remaining Core dependencies required"
+    }
+  },
+  "hardware_verified": false,
+  "remaining": [
+    "Hardware validation of enumeration, power transitions, firmware exchange and transfers."
+  ],
+  "offline_units": {
+    "tests": 41,
+    "scenarios": 1346,
+    "hardware_verified": false
+  },
+  "build_format": {
+    "manifest": "../../Build.json",
+    "abi": "wifi-hsic",
+    "bundle": "AppleBCMWLANBusInterfaceHSIC.kext",
+    "layout": "iPhoneOS flat KEXT bundle: Info.plist and CFBundleExecutable at root",
+    "module_entry": "Shared generated KMOD_EXPLICIT_DECL and original XNU c_start/c_stop; source MetaClass registration",
+    "minimum_os_version": "13.0",
+    "status": "Prelinked by the wireless collection."
+  }
+}

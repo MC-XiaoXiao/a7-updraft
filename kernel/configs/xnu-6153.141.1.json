@@ -1,0 +1,49 @@
+{
+  "driverkit_legacy_osaction": true,
+  "runtime_cflags_append": [
+    "-fno-stack-protector"
+  ],
+  "verify": {
+    "extra_platform_macros": {
+      "__ARM_L2CACHE_SIZE_LOG__": "20"
+    },
+    "extra_forbidden_macros": [],
+    "required_markers": [
+      "A7 XNU 6153 BOOT TRACE",
+      "arm_init entered",
+      "VM tables switching",
+      "IOKit returned",
+      "load_init_program enter",
+      "a7.boot-stop"
+    ],
+    "entry_stripe_hex": "ed1f8e520d06a072",
+    "hid1_workaround_hex": "0cf138d58c0168b28c0167b20cf118d5",
+    "extra_required_symbols": [
+      "_boot_progress_init",
+      "_boot_progress_configure",
+      "_boot_progress_stage",
+      "_boot_progress_unmap",
+      "_boot_progress_vm_ready",
+      "_boot_progress_bind",
+      "_a7_debug_putc",
+      "_a7_debug_stage",
+      "_a7_debug_log_info",
+      "_a7_debug_log_read",
+      "_a7_debug_transport_failure",
+      "_pmap_in_ppl",
+      "_pmap_claim_reserved_ppl_page",
+      "_pmap_free_reserved_ppl_page"
+    ],
+    "report_extras": {
+      "excluded_public_source_features": [
+        "PPL IMG4 imageboot environment"
+      ],
+      "screen_boot_trace": {
+        "entry_stripe": "K00: blue 128x8 pixels",
+        "checkpoints": "K01-K10, KFE mount failure, KFF panic entry",
+        "photo_stop_boot_arg": "a7.boot-stop",
+        "post_platform_disable_boot_arg": "a7.boot-trace=0"
+      }
+    }
+  }
+}

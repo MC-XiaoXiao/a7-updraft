@@ -1,0 +1,158 @@
+{
+  "author": "Apple Inc. (original Legacy BGScanManager dynamic profile handler)",
+  "entry": "0xfffffff007ff3bf0",
+  "original_words": 97,
+  "dictionary_cast_meta": {
+    "cell": "0xfffffff0073e0ad8",
+    "target": "0xfffffff0088dc760",
+    "symbol": "__ZN12OSDictionary10gMetaClassE"
+  },
+  "instruction_evidence": [
+    {
+      "pc": "0xfffffff007ff5820",
+      "bytes": "146d45f9",
+      "instruction": "ldr x20, [x8, #0xad8]"
+    },
+    {
+      "pc": "0xfffffff007ff6ab8",
+      "bytes": "e10314aa",
+      "instruction": "mov x1, x20"
+    },
+    {
+      "pc": "0xfffffff007ff6abc",
+      "bytes": "6188ef97",
+      "instruction": "bl #0xfffffff007bd8c40"
+    },
+    {
+      "pc": "0xfffffff007ff6ac0",
+      "bytes": "a00200b4",
+      "instruction": "cbz x0, #0xfffffff007ff6b14"
+    },
+    {
+      "pc": "0xfffffff007ff6ac4",
+      "bytes": "f70300aa",
+      "instruction": "mov x23, x0"
+    },
+    {
+      "pc": "0xfffffff007ff6acc",
+      "bytes": "21081910",
+      "instruction": "adr x1, #0xfffffff008028bd0"
+    },
+    {
+      "pc": "0xfffffff007ff6adc",
+      "bytes": "5488ef97",
+      "instruction": "bl #0xfffffff007bd8c2c"
+    },
+    {
+      "pc": "0xfffffff007ff6ae0",
+      "bytes": "e10300aa",
+      "instruction": "mov x1, x0"
+    },
+    {
+      "pc": "0xfffffff007ff6ae8",
+      "bytes": "087140f9",
+      "instruction": "ldr x8, [x8, #0xe0]"
+    },
+    {
+      "pc": "0xfffffff007ff6af0",
+      "bytes": "e20317aa",
+      "instruction": "mov x2, x23"
+    },
+    {
+      "pc": "0xfffffff007ff6b00",
+      "bytes": "00013fd6",
+      "instruction": "blr x8"
+    },
+    {
+      "pc": "0xfffffff008028bd0",
+      "bytes": "004445f9",
+      "instruction": "ldr x0, [x0, #0xa88]"
+    },
+    {
+      "pc": "0xfffffff008028bd4",
+      "bytes": "072cff17",
+      "instruction": "b #0xfffffff007ff3bf0"
+    }
+  ],
+  "native_methods": [
+    {
+      "class": "OSDictionary",
+      "old_slot": 38,
+      "native_slot": 39,
+      "original_entry": "0xfffffff007be4144",
+      "native_entry": "0xfffffff0075bfce8",
+      "symbol": "__ZNK12OSDictionary9getObjectEPKc"
+    },
+    {
+      "class": "OSNumber",
+      "old_slot": 20,
+      "native_slot": 21,
+      "original_entry": "0xfffffff007c00cf4",
+      "native_entry": "0xfffffff0075d54e0",
+      "symbol": "__ZNK8OSNumber18unsigned32BitValueEv",
+      "common_bytes": "001040b9c0035fd6"
+    },
+    {
+      "class": "IOCommandGate",
+      "old_slot": 28,
+      "native_slot": 29,
+      "original_entry": "0xfffffff007c6f850",
+      "native_entry": "0xfffffff00762d6f8",
+      "symbol": "__ZN13IOCommandGate9runActionEPFiP8OSObjectPvS2_S2_S2_ES2_S2_S2_S2_"
+    }
+  ],
+  "native_gate_forwarding": [
+    {
+      "entry": "0xfffffff00762d6f8",
+      "bytes": "ffc301d1fc6f01a9fa6702a9f85f03a9f65704a9f44f05a9fd7b06a9fd830191735d80521300bc72610600b4f50300aa141840f9f40900b4f60305aaf70304aaf90303aafa0302aaf80301aa"
+    },
+    {
+      "entry": "0xfffffff00762d73c",
+      "bytes": "fa0302aaf80301aa"
+    },
+    {
+      "entry": "0xfffffff00762d800",
+      "bytes": "a00e40f9e1031aaae20319aae30317aae40316aa00033fd6"
+    }
+  ],
+  "virtual_loads": {
+    "0xfffffff007ff3c30": {
+      "function": "0xfffffff007ff3bf0",
+      "owner": "OSDictionary",
+      "slot": 38
+    },
+    "0xfffffff007ff3c60": {
+      "function": "0xfffffff007ff3bf0",
+      "owner": "OSNumber",
+      "slot": 20
+    },
+    "0xfffffff007ff3c70": {
+      "function": "0xfffffff007ff3bf0",
+      "owner": "OSDictionary",
+      "slot": 38
+    },
+    "0xfffffff007ff3c94": {
+      "function": "0xfffffff007ff3bf0",
+      "owner": "OSNumber",
+      "slot": 20
+    },
+    "0xfffffff007ff3ca4": {
+      "function": "0xfffffff007ff3bf0",
+      "owner": "OSDictionary",
+      "slot": 38
+    },
+    "0xfffffff007ff3cc8": {
+      "function": "0xfffffff007ff3bf0",
+      "owner": "OSNumber",
+      "slot": 20
+    }
+  },
+  "contracts": [
+    "Actual startup property is safeMetaCast to OSDictionary before the gate call. Original runAction28/native29 pass arg0 as callback x1; the exact registered Source wrapper tail-forwards that same x1 to the BG manager",
+    "Read three original const-char dictionary keys,borrow each OSObject and safeMetaCast it to OSNumber. Only a successful cast writes the original32-bit fields3848/3852/3856; missing or wrong-typed values leave the previous fields unchanged",
+    "Native OSNumber unsigned32BitValue21 is exactly the same eight bytes as old20. Preserve the original32-bit extraction,not a new64-bit value or clamp",
+    "Flag83 is recomputed from the original nonzero duration/start predicate; frequency retains its original independent value. Preserve entry/exit logs and the original0 result; no new cast,validation,retain,default or reset"
+  ],
+  "scope": "Complete original97 words,actual cast/gate/callback origin and named native dictionary/number methods only; no dictionary mutation,gate action,scan or driver execution",
+  "hardware_verified": false
+}

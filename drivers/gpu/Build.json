@@ -1,0 +1,91 @@
+{
+  "kexts": [
+    "AGXFirmwareKextG3",
+    "AGXG3"
+  ],
+  "programs": {
+    "agx-metal-probe": {
+      "entitlements_capability": "probe_entitlements",
+      "sources": [
+        "AGXMetalProbe.m",
+        "AGXMetalLibraryProbe.m",
+        "AGXMetal23Probe.m",
+        "AGXMPSGraphProbe.m"
+      ],
+      "cflags": [
+        "-fobjc-arc"
+      ],
+      "ldflags": [
+        "-Wl,-platform_version,ios,{ios},{sdk},-adhoc_codesign",
+        "-framework",
+        "Metal",
+        "-framework",
+        "Foundation",
+        "-framework",
+        "IOKit"
+      ]
+    },
+    "AGXMetalA7Compat.dylib": {
+      "sources": [
+        "AGXMetalA7Compat.m",
+        "AGXASTCTextureLayout.m",
+        "AGXCoreImageA7Compat.m",
+        "AGXMetal22.m",
+        "AGXMetal23.m",
+        "AGXMPSGraphA7Compat.m"
+      ],
+      "extra_sources_capability": "compat_sources",
+      "cflags": [
+        "-dynamiclib",
+        "-fno-objc-arc"
+      ],
+      "ldflags": [
+        "-Wl,-install_name,@loader_path/AGXMetalA7Compat.dylib",
+        "-Wl,-platform_version,ios,{ios},{sdk},-adhoc_codesign",
+        "-framework",
+        "Metal",
+        "-framework",
+        "Foundation",
+        "-framework",
+        "IOSurface",
+        "-F/System/Library/PrivateFrameworks",
+        "-framework",
+        "IOAccelerator",
+        "-lobjc"
+      ]
+    },
+    "agx-pipeline-precompile": {
+      "sources": [
+        "AGXPipelinePrecompile.m"
+      ],
+      "cflags": [
+        "-fobjc-arc"
+      ],
+      "ldflags": [
+        "-Wl,-platform_version,ios,{ios},{sdk},-adhoc_codesign",
+        "-framework",
+        "Metal",
+        "-framework",
+        "Foundation",
+        "-lobjc"
+      ]
+    },
+    "A7MTL-request-bridge": {
+      "sources": [
+        "AGXCompilerRequestBridge.c",
+        "AGXMetalCompiler.c"
+      ],
+      "cflags": [
+        "-fblocks",
+        "-dynamiclib"
+      ],
+      "ldflags": [
+        "-Wl,-install_name,@loader_path/A7MTL",
+        "-Wl,-platform_version,ios,{ios},{sdk},-adhoc_codesign,-no_fixup_chains",
+        "-lLLVM",
+        "-L/System/Library/PrivateFrameworks/GPUCompiler.framework/Libraries",
+        "-lGPUCompiler"
+      ]
+    }
+  }
+}

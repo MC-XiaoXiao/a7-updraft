@@ -1,0 +1,52 @@
+{
+  "functions": {
+    "0xfffffff007fcc330": {
+      "symbol": "_n51_wifi_virtual_parent_get_name",
+      "native_entry": "0xfffffff006491f3c",
+      "bytes": 8,
+      "reference_bytes": "00400391c0035fd6",
+      "native_bytes": "00600391c0035fd6",
+      "reference_instructions": [
+        "add x0, x0, #0xd0",
+        "ret "
+      ],
+      "native_instructions": [
+        "add x0, x0, #0xd8",
+        "ret "
+      ],
+      "field_offsets": [
+        208,
+        216
+      ],
+      "contract": "Return this+216, preserving the native virtual-interface name buffer and original unchecked this-only call",
+      "native_provider": "com.apple.iokit.IO80211Family",
+      "native_executable_region_verified": true
+    },
+    "0xfffffff007fcc280": {
+      "symbol": "_n51_wifi_virtual_parent_get_ifnet",
+      "native_entry": "0xfffffff006493428",
+      "bytes": 8,
+      "reference_bytes": "006440f9c0035fd6",
+      "native_bytes": "006840f9c0035fd6",
+      "reference_instructions": [
+        "ldr x0, [x0, #0xc8]",
+        "ret "
+      ],
+      "native_instructions": [
+        "ldr x0, [x0, #0xd0]",
+        "ret "
+      ],
+      "field_offsets": [
+        200,
+        208
+      ],
+      "contract": "Return the native virtual-interface ifnet pointer at208, including the original null value; no additional memory access or ownership change",
+      "native_provider": "com.apple.iokit.IO80211Family",
+      "native_executable_region_verified": true
+    }
+  },
+  "field_evidence": "Actual old/native virtual-interface setLinkState bodies use name208->216 and ifnet200->208. These are independent native field facts, not a total-size inference",
+  "selection_rule": "Actual native function entries and their complete8-byte bodies were verified. The exact behavior is sufficient for reuse; no unproved function name or class ownership is inferred from binary proximity",
+  "scope": "Two actual native leaf accessors; no driver instructions executed",
+  "hardware_verified": false
+}

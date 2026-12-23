@@ -1,0 +1,10 @@
+{
+  "0xfffffff007ce5ccc": {
+    "symbol": "_PE_parse_boot_argn",
+    "evidence": "Boot-argument parser wrapper forwards name, output, byte count, and internal flag 0"
+  },
+  "0xfffffff007ce9084": {
+    "symbol": "_PE_i_can_has_debugger",
+    "evidence": "Original/native accessor both read an availability global, optionally write availability ? flags : 0 through x0, and return availability; raw instructions reviewed rather than constant-folded decompilation"
+  }
+}

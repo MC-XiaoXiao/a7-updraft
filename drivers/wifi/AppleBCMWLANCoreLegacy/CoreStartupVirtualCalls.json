@@ -1,0 +1,1022 @@
+{
+  "0xfffffff007ff583c": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff5878": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSBoolean",
+    "slot": 14,
+    "native_slot": 15
+  },
+  "0xfffffff007ff5884": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "AppleBCMWLANCore",
+    "slot": 26,
+    "native_slot": 27
+  },
+  "0xfffffff007ff58b0": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff58f4": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSString",
+    "slot": 22,
+    "native_slot": 23
+  },
+  "0xfffffff007ff5928": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff59c4": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSString",
+    "slot": 22,
+    "native_slot": 23
+  },
+  "0xfffffff007ff59e0": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "AppleBCMWLANCore",
+    "slot": 31,
+    "native_slot": 32
+  },
+  "0xfffffff007ff5a30": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff5a5c": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff5a74": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff5b18": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff5b78": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff5ba4": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff5bcc": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSNumber",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff007ff5bdc": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff5c08": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSNumber",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff007ff5c44": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff5c68": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff5ca0": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff5cd0": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff5d10": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff5d40": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSBoolean",
+    "slot": 16,
+    "native_slot": 17
+  },
+  "0xfffffff007ff5db0": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff5dd8": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff5e0c": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSNumber",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff007ff5e20": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff5e58": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSNumber",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff007ff5e90": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff5f2c": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff5f54": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff5f90": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSData",
+    "slot": 19,
+    "native_slot": 20
+  },
+  "0xfffffff007ff5fac": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSData",
+    "slot": 27,
+    "native_slot": 28
+  },
+  "0xfffffff007ff600c": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff6030": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff605c": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSBoolean",
+    "slot": 16,
+    "native_slot": 17
+  },
+  "0xfffffff007ff606c": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6098": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff60c4": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff60f4": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6120": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff614c": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff617c": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSNumber",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff007ff61a4": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff61c8": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff61f8": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSNumber",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff007ff6220": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff6244": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6274": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSNumber",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff007ff629c": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff62c0": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff62ec": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6304": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff633c": {
+    "owner": "OSNumber",
+    "slot": 20,
+    "evidence": "MWS_SCAN_FREQ_INDEX value; original unchecked number contract",
+    "native_slot": 21
+  },
+  "0xfffffff007ff6350": {
+    "owner": "OSArray",
+    "slot": 17,
+    "evidence": "MWS_SCAN_FREQ_CHANNELS array count; original unchecked array contract",
+    "native_slot": 18
+  },
+  "0xfffffff007ff6374": {
+    "owner": "OSArray",
+    "slot": 34,
+    "evidence": "MWS_SCAN_FREQ_CHANNELS indexed element",
+    "native_slot": 35
+  },
+  "0xfffffff007ff6390": {
+    "owner": "OSNumber",
+    "slot": 20,
+    "evidence": "Channel element unsigned32BitValue; original unchecked number contract",
+    "native_slot": 21
+  },
+  "0xfffffff007ff63a0": {
+    "owner": "OSNumber",
+    "slot": 20,
+    "evidence": "Same channel number read twice, no additional cast/guard",
+    "native_slot": 21
+  },
+  "0xfffffff007ff6404": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff643c": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6470": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSArray",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff007ff64a0": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSArray",
+    "slot": 34,
+    "native_slot": 35
+  },
+  "0xfffffff007ff64bc": {
+    "owner": "OSNumber",
+    "slot": 20,
+    "evidence": "MWS_SCAN_FREQ input array element unsigned32BitValue",
+    "native_slot": 21
+  },
+  "0xfffffff007ff64cc": {
+    "owner": "OSNumber",
+    "slot": 20,
+    "evidence": "Same input number read twice",
+    "native_slot": 21
+  },
+  "0xfffffff007ff6528": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff6564": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff65b0": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSArray",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff007ff65d4": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSArray",
+    "slot": 34,
+    "native_slot": 35
+  },
+  "0xfffffff007ff65f0": {
+    "owner": "OSNumber",
+    "slot": 19,
+    "evidence": "MWS_ANTENNA_SELECTION array element unsigned16BitValue",
+    "native_slot": 20
+  },
+  "0xfffffff007ff6600": {
+    "owner": "OSNumber",
+    "slot": 19,
+    "evidence": "Same antenna number read twice",
+    "native_slot": 20
+  },
+  "0xfffffff007ff664c": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff668c": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff66bc": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff66ec": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSNumber",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff007ff6718": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff673c": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6770": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff67e0": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff6810": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6840": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6868": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSNumber",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff007ff6898": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSNumber",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff007ff68e0": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff6904": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6928": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6954": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSArray",
+    "slot": 17,
+    "native_slot": 18
+  },
+  "0xfffffff007ff69a8": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSArray",
+    "slot": 34,
+    "native_slot": 35
+  },
+  "0xfffffff007ff69c8": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSData",
+    "slot": 27,
+    "native_slot": 28
+  },
+  "0xfffffff007ff6a74": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff6aa0": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6ae8": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff6b20": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6b4c": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6b78": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSNumber",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff007ff6bbc": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6ca0": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6cc0": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSNumber",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff007ff6d18": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff6d3c": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6d6c": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSNumber",
+    "slot": 20,
+    "native_slot": 21
+  },
+  "0xfffffff007ff6d94": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff6db8": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6de0": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6e5c": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff6e80": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6ea8": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6f24": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff6f48": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6f74": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSDictionary",
+    "slot": 38,
+    "native_slot": 39
+  },
+  "0xfffffff007ff6ff0": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff7068": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "OSBoolean",
+    "slot": 16,
+    "native_slot": 17
+  },
+  "0xfffffff007ff74dc": {
+    "function": "0xfffffff007ff7470",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff7524": {
+    "function": "0xfffffff007ff7470",
+    "owner": "IOCommandGate",
+    "slot": 28,
+    "native_slot": 29
+  },
+  "0xfffffff007ff760c": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANBusInterface",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff007ff764c": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "CCLogStream",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff007ff7668": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANBusInterface",
+    "slot": 109,
+    "native_slot": 110
+  },
+  "0xfffffff007ff76d8": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANBusInterface",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff007ff76e8": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 7,
+    "native_slot": 7
+  },
+  "0xfffffff007ff7750": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 110,
+    "native_slot": 111
+  },
+  "0xfffffff007ff7848": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 179,
+    "native_slot": 180
+  },
+  "0xfffffff007ff7888": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 110,
+    "native_slot": 111
+  },
+  "0xfffffff007ff789c": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "IOWorkLoop",
+    "slot": 19,
+    "native_slot": 20
+  },
+  "0xfffffff007ff78d0": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 110,
+    "native_slot": 111
+  },
+  "0xfffffff007ff78e4": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "IOWorkLoop",
+    "slot": 19,
+    "native_slot": 20
+  },
+  "0xfffffff007ff7918": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 110,
+    "native_slot": 111
+  },
+  "0xfffffff007ff792c": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "IOWorkLoop",
+    "slot": 19,
+    "native_slot": 20
+  },
+  "0xfffffff007ff7960": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 110,
+    "native_slot": 111
+  },
+  "0xfffffff007ff7974": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "IOWorkLoop",
+    "slot": 19,
+    "native_slot": 20
+  },
+  "0xfffffff007ff79a8": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 110,
+    "native_slot": 111
+  },
+  "0xfffffff007ff79bc": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "IOWorkLoop",
+    "slot": 19,
+    "native_slot": 20
+  },
+  "0xfffffff007ff79ec": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 110,
+    "native_slot": 111
+  },
+  "0xfffffff007ff7a00": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "IOWorkLoop",
+    "slot": 19,
+    "native_slot": 20
+  },
+  "0xfffffff007ff7a3c": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 110,
+    "native_slot": 111
+  },
+  "0xfffffff007ff7a50": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "IOWorkLoop",
+    "slot": 19,
+    "native_slot": 20
+  },
+  "0xfffffff007ff7a60": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "IOInterruptEventSource",
+    "slot": 21,
+    "native_slot": 22
+  },
+  "0xfffffff007ff7a9c": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANBusInterface",
+    "slot": 195,
+    "native_slot": 196
+  },
+  "0xfffffff007ff7af8": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANScanManager",
+    "slot": 14,
+    "native_slot": 15
+  },
+  "0xfffffff007ff7b4c": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANPowerManager",
+    "slot": 14,
+    "native_slot": 15
+  },
+  "0xfffffff007ff7ba0": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANJoinManager",
+    "slot": 14,
+    "native_slot": 15
+  },
+  "0xfffffff007ff7c48": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANGASManager",
+    "slot": 14,
+    "native_slot": 15
+  },
+  "0xfffffff007ff7c9c": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANBGScanManager",
+    "slot": 14,
+    "native_slot": 15
+  },
+  "0xfffffff007ff7cf0": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANEnterpriseManager",
+    "slot": 14,
+    "native_slot": 15
+  },
+  "0xfffffff007ff7d80": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 25,
+    "native_slot": 26
+  },
+  "0xfffffff007ff7d98": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 25,
+    "native_slot": 26
+  },
+  "0xfffffff007ff7dc0": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 25,
+    "native_slot": 26
+  },
+  "0xfffffff007ff7dd8": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 25,
+    "native_slot": 26
+  },
+  "0xfffffff007ff7e60": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANBusInterface",
+    "slot": 37,
+    "native_slot": 38
+  },
+  "0xfffffff007ff7e90": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "OSData",
+    "slot": 27,
+    "native_slot": 28
+  },
+  "0xfffffff007ff7ea8": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "OSData",
+    "slot": 27,
+    "native_slot": 28
+  },
+  "0xfffffff007ff7ef4": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 26,
+    "native_slot": 27
+  },
+  "0xfffffff007ff7f38": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 26,
+    "native_slot": 27
+  },
+  "0xfffffff007ff847c": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 213,
+    "native_slot": 214
+  },
+  "0xfffffff007ff84f4": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 83,
+    "native_slot": 84
+  },
+  "0xfffffff007ff8518": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANBusInterface",
+    "slot": 174,
+    "native_slot": 175
+  },
+  "0xfffffff007ff8548": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANBusInterface",
+    "slot": 7,
+    "native_slot": 7
+  },
+  "0xfffffff007ff8568": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 141,
+    "native_slot": 142
+  },
+  "0xfffffff007ff85e4": {
+    "function": "0xfffffff007ff75d4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 26,
+    "native_slot": 27
+  },
+  "0xfffffff007ff87cc": {
+    "owner": "AppleBCMWLANUserClient",
+    "slot": 169,
+    "evidence": "Factory stores exact UserClient vptr7485e68+16 before initWithTask",
+    "native_slot": 170
+  },
+  "0xfffffff007ff87f4": {
+    "owner": "AppleBCMWLANUserClient",
+    "slot": 107,
+    "evidence": "Same UserClient receiver, attach(Core)",
+    "native_slot": 108
+  },
+  "0xfffffff007ff880c": {
+    "owner": "AppleBCMWLANUserClient",
+    "slot": 85,
+    "evidence": "Same UserClient receiver, start(Core)",
+    "native_slot": 86
+  },
+  "0xfffffff007ff88d4": {
+    "owner": "AppleBCMWLANUserClient",
+    "slot": 5,
+    "evidence": "Same UserClient failure release",
+    "native_slot": 5
+  },
+  "0xfffffff007ff8908": {
+    "owner": "AppleBCMWLANUserClient",
+    "slot": 5,
+    "evidence": "Same UserClient failure release",
+    "native_slot": 5
+  },
+  "0xfffffff007ff8b50": {
+    "owner": "OSSymbol",
+    "slot": 24,
+    "evidence": "Packet-filter group compared with kernel interned symbols; native Core counterpart6bdb6d4 uses native slot25",
+    "native_slot": 25
+  },
+  "0xfffffff007ff8b7c": {
+    "owner": "OSSymbol",
+    "slot": 24,
+    "evidence": "Second filter-group symbol comparison with same receiver",
+    "native_slot": 25
+  },
+  "0xfffffff007ff8b90": {
+    "function": "0xfffffff007ff8b24",
+    "owner": "AppleBCMWLANCore",
+    "slot": 230,
+    "native_slot": 231
+  },
+  "0xfffffff007ff8bf8": {
+    "function": "0xfffffff007ff8bd4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 32,
+    "native_slot": 33
+  },
+  "0xfffffff007ff8c18": {
+    "function": "0xfffffff007ff8bd4",
+    "owner": "OSBoolean",
+    "slot": 14,
+    "native_slot": 15
+  },
+  "0xfffffff007ff8c28": {
+    "owner": "IOService",
+    "slot": 146,
+    "evidence": "Policy-maker registerPowerDriver(this,two_states,2); original IOService public signature",
+    "native_slot": 147
+  },
+  "0xfffffff007ff8c54": {
+    "function": "0xfffffff007ff8bd4",
+    "owner": "AppleBCMWLANCore",
+    "slot": 146,
+    "native_slot": 147
+  },
+  "0xfffffff007ff8d9c": {
+    "function": "0xfffffff007ff8d4c",
+    "owner": "IO80211Interface",
+    "slot": 24,
+    "native_slot": 25
+  }
+}

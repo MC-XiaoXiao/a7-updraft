@@ -1,0 +1,37 @@
+{
+  "original": {
+    "author": "Apple Inc.",
+    "build": "16H88",
+    "board": "n51ap",
+    "member": "kernelcache.release.iphone6",
+    "bundle": "com.apple.driver.usb.AppleUSBHostS5L8960X",
+    "analysis_path": "local/gpu/ios12/kernelcache.analysis",
+    "class": "AppleS5L8960XUSBOHCI",
+    "parent": "AppleUSBOHCIARM",
+    "class_size": 3392,
+    "parent_size": 3384,
+    "vtable": "0xfffffff007562990",
+    "parent_vtable": "0xfffffff00755e4e0",
+    "start": "0xfffffff008585ee8",
+    "stop": "0xfffffff0085861a0",
+    "start_and_stop_bytes": 784,
+    "start_slot": 85,
+    "stop_slot": 86,
+    "companion_open_slot": 279,
+    "companion_close_slot": 280
+  },
+  "native": {
+    "build": "17H35",
+    "board": "j96ap",
+    "member": "kernelcache.release.iPad5,1_2",
+    "bundle": "com.apple.driver.usb.AppleUSBHostT7000",
+    "parent_size": 3408,
+    "parent_virtual_count": 274,
+    "start_slot": 86,
+    "stop_slot": 87,
+    "companion_open_slot": 282,
+    "companion_close_slot": 283,
+    "log_flags_offset": 876,
+    "log_id_offset": 884
+  }
+}

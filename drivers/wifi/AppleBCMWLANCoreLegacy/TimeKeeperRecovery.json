@@ -1,0 +1,66 @@
+{
+  "author": "Apple Inc.",
+  "class": "AppleBCMWLANTimeKeeper",
+  "instance_bytes": [
+    72,
+    72
+  ],
+  "vtable_slots": [
+    15,
+    16
+  ],
+  "meta_vtable_slots": [
+    13,
+    14
+  ],
+  "source_ranges": [
+    [
+      "0xfffffff007fecd34",
+      "0xfffffff007fed260"
+    ],
+    [
+      "0xfffffff008003b24",
+      "0xfffffff008003b54"
+    ]
+  ],
+  "instructions": 343,
+  "virtual_loads": 11,
+  "shifted_virtual_loads": 3,
+  "core_field_changes": 5,
+  "core_fields": {
+    "2600,2672,7600": "Commander, TimeKeeper and logger pointer; each shifts32 bytes",
+    "6700": "Flags, indexed by MOV/LDRB: MOV6700 becomes6732",
+    "6704": "Readiness/power state shifts32 bytes"
+  },
+  "fields": {
+    "16": "Last accepted host time, microseconds",
+    "24": "Last accepted synchronization time, microseconds",
+    "32": "High32 of host time in milliseconds",
+    "40": "Commander*",
+    "48": "CCLogStream*",
+    "56": "Core*",
+    "64": "Firmware unsupported flag"
+  },
+  "init": "Retains Core and logger. Copies Commander without retaining it. Missing Commander logs but returns true. Free releases Commander, logger and Core and clears those fields; original ownership imbalance preserved",
+  "core_gate": "Requires flags6700 bit0 and state6704 equal1 or4; otherwise returns0xe00002d7",
+  "synchronization": {
+    "request": "Commander async command263 rte_timesync, send4 bytes of host milliseconds low32; zero receive descriptor and original4-byte bounds",
+    "interval": "With last!=0, skip only when unsigned elapsed microseconds is in1..299999999. Delta0, negative/wrap, or>=300000000 submits another command",
+    "state": "High milliseconds field32 changes before submission. Fields16/24 change only if issueCommand accepts the request, before firmware response arrives",
+    "callback": "Firmware-mapped status0xe3ff8117 records unsupported at64. Other failures log without disabling. Unsupported flag causes later calls to return0xe00002c7",
+    "padding": "Original command header initializes only byte0 before command at4. Stack padding bytes1..3 are preserved; actual Commander reads byte0"
+  },
+  "verification": {
+    "unit_scenarios": 120,
+    "integration_scenarios": 3,
+    "scope": "Original/restored initialization, factory, registration, free, readiness gate, interval boundaries, millisecond rollover, callbacks; actual Commander/Queue/capture request and reply exercises real async callback and unsupported stop",
+    "boundaries": [
+      "Native OSObject/metaclass calls",
+      "Kernel time conversion and logging",
+      "USB and mbuf/memory APIs",
+      "Core notifications",
+      "Native capture buffer/commit/reporter APIs"
+    ],
+    "hardware_verified": false
+  }
+}

@@ -1,0 +1,590 @@
+{
+  "author": "Apple Inc. (original Legacy JoinManager connection implementation)",
+  "functions": [
+    {
+      "entry": "0xfffffff00803b2b0",
+      "words": 1275
+    },
+    {
+      "entry": "0xfffffff007fe81ec",
+      "words": 95
+    },
+    {
+      "entry": "0xfffffff008031604",
+      "words": 277
+    },
+    {
+      "entry": "0xfffffff00803a2c4",
+      "words": 53
+    },
+    {
+      "entry": "0xfffffff00803a4b8",
+      "words": 36
+    },
+    {
+      "entry": "0xfffffff00803ca58",
+      "words": 50
+    },
+    {
+      "entry": "0xfffffff00803cbf4",
+      "words": 153
+    },
+    {
+      "entry": "0xfffffff00803ce58",
+      "words": 28
+    },
+    {
+      "entry": "0xfffffff008045690",
+      "words": 93
+    },
+    {
+      "entry": "0xfffffff00803a398",
+      "words": 36
+    },
+    {
+      "entry": "0xfffffff00803a428",
+      "words": 36
+    },
+    {
+      "entry": "0xfffffff00803cec8",
+      "words": 29
+    },
+    {
+      "entry": "0xfffffff008045804",
+      "words": 48
+    }
+  ],
+  "original_words": 2209,
+  "function_extent": {
+    "entry": "0xfffffff00803b2b0",
+    "end_exclusive": "0xfffffff00803c69c",
+    "reachable_instructions": 1275,
+    "original_words": 1275,
+    "noreturn_calls": [
+      {
+        "instruction": "0xfffffff00803c010",
+        "target": "0xfffffff0075a84d0",
+        "symbol": "___stack_chk_fail"
+      }
+    ],
+    "switch": {
+      "instruction": "0xfffffff00803bf78",
+      "table": "0xfffffff00803c69c",
+      "count": 8,
+      "targets": [
+        "0xfffffff00803c148",
+        "0xfffffff00803c0bc",
+        "0xfffffff00803c164",
+        "0xfffffff00803c148",
+        "0xfffffff00803c164",
+        "0xfffffff00803c164",
+        "0xfffffff00803c164",
+        "0xfffffff00803c0bc"
+      ]
+    },
+    "tails": [],
+    "returns": [
+      "0xfffffff00803bc88"
+    ]
+  },
+  "switch": {
+    "instruction": "0xfffffff00803bf78",
+    "table": "0xfffffff00803c69c",
+    "count": 8,
+    "targets": [
+      "0xfffffff00803c148",
+      "0xfffffff00803c0bc",
+      "0xfffffff00803c164",
+      "0xfffffff00803c148",
+      "0xfffffff00803c164",
+      "0xfffffff00803c164",
+      "0xfffffff00803c164",
+      "0xfffffff00803c0bc"
+    ],
+    "function": "0xfffffff00803b2b0",
+    "width": 4,
+    "shift": 0,
+    "has_elbase": true,
+    "elbase": "0xfffffff00803c69c",
+    "indirect": false,
+    "sparse": false,
+    "custom": false,
+    "subtract": false,
+    "bytes": "acfaffff20faffffc8faffffacfaffffc8faffffc8faffffc8faffff20faffff",
+    "evidence": "Original UInt16 selector minus1 with unsigned<=7 guard at803bf60/64; eight signed32 offsets relative to803c69c; all1275 instructions reachable before the table; stack-check failure803c010 is noreturn"
+  },
+  "virtual_loads": {
+    "0xfffffff00803b3dc": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "OSOrderedSet",
+      "slot": 17
+    },
+    "0xfffffff00803b458": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "OSOrderedSet",
+      "slot": 17
+    },
+    "0xfffffff00803bc44": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "OSOrderedSet",
+      "slot": 5
+    },
+    "0xfffffff00803b6f0": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 254
+    },
+    "0xfffffff00803b4ac": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "OSOrderedSet",
+      "slot": 36
+    },
+    "0xfffffff00803b594": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "OSOrderedSet",
+      "slot": 17
+    },
+    "0xfffffff00803b704": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 262
+    },
+    "0xfffffff00803b4c8": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANBSSBeacon",
+      "slot": 23
+    },
+    "0xfffffff00803b5b8": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "OSOrderedSet",
+      "slot": 36
+    },
+    "0xfffffff00803b718": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "IO80211Interface",
+      "slot": 31
+    },
+    "0xfffffff00803b5ec": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANBSSBeacon",
+      "slot": 23
+    },
+    "0xfffffff00803bf0c": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff00803b600": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANBSSBeacon",
+      "slot": 72
+    },
+    "0xfffffff00803b614": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANBSSBeacon",
+      "slot": 71
+    },
+    "0xfffffff00803b660": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "OSOrderedSet",
+      "slot": 17
+    },
+    "0xfffffff00803b640": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "OSOrderedSet",
+      "slot": 29
+    },
+    "0xfffffff00803b814": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff00803b87c": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff00803b928": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff00803b994": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff00803ba34": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff00803bae0": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff00803bd20": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 262
+    },
+    "0xfffffff00803c574": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff00803be50": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 262
+    },
+    "0xfffffff00803bde8": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff00803bd70": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff00803c14c": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "IO80211Interface",
+      "slot": 26
+    },
+    "0xfffffff00803bed4": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff00803c074": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff00803bfe0": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff00803c214": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "OSOrderedSet",
+      "slot": 17
+    },
+    "0xfffffff00803c668": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff00803c22c": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "OSOrderedSet",
+      "slot": 17
+    },
+    "0xfffffff00803c4cc": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "IOTimerEventSource",
+      "slot": 29
+    },
+    "0xfffffff00803c390": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "OSOrderedSet",
+      "slot": 36
+    },
+    "0xfffffff00803c3b4": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANBSSBeacon",
+      "slot": 23
+    },
+    "0xfffffff00803c3d0": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANBSSBeacon",
+      "slot": 33
+    },
+    "0xfffffff00803c5d4": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff00803c478": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANBSSBeacon",
+      "slot": 62
+    },
+    "0xfffffff00803c558": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "IOTimerEventSource",
+      "slot": 38
+    },
+    "0xfffffff00803c278": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANBSSBeacon",
+      "slot": 23
+    },
+    "0xfffffff00803c294": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANBSSBeacon",
+      "slot": 33
+    },
+    "0xfffffff00803c344": {
+      "function": "0xfffffff00803b2b0",
+      "owner": "AppleBCMWLANBSSBeacon",
+      "slot": 62
+    },
+    "0xfffffff00803caac": {
+      "function": "0xfffffff00803ca58",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff00803cce4": {
+      "function": "0xfffffff00803cbf4",
+      "owner": "AppleBCMWLANCore",
+      "slot": 110
+    },
+    "0xfffffff00803ccf0": {
+      "function": "0xfffffff00803cbf4",
+      "owner": "IOWorkLoop",
+      "slot": 17
+    },
+    "0xfffffff00803cdd4": {
+      "function": "0xfffffff00803cbf4",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff00803cf08": {
+      "function": "0xfffffff00803cec8",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff008045828": {
+      "function": "0xfffffff008045804",
+      "owner": "OSOrderedSet",
+      "slot": 22
+    },
+    "0xfffffff008045834": {
+      "function": "0xfffffff008045804",
+      "owner": "OSOrderedSet",
+      "slot": 17
+    },
+    "0xfffffff00804585c": {
+      "function": "0xfffffff008045804",
+      "owner": "OSOrderedSet",
+      "slot": 36
+    },
+    "0xfffffff008045888": {
+      "function": "0xfffffff008045804",
+      "owner": "OSOrderedSet",
+      "slot": 17
+    }
+  },
+  "static_dataflow": {
+    "noreturn_call": {
+      "instruction": "0xfffffff00803c010",
+      "target": "0xfffffff0075a84d0",
+      "symbol": "___stack_chk_fail"
+    },
+    "loop_merge": "Recompute from current incoming edges; do not intersect with historical transient states",
+    "prior_instruction_facts_changed": 0,
+    "new_virtual_origins": 9,
+    "unknown_dispatches": 0,
+    "untyped_field_dereferences": 0
+  },
+  "contracts": [
+    "Complete1275-word original Source join body with one8-entry signed-relative switch; all instructions reached by the original direct/conditional edges and exact switch targets,one RET803bc88,no external tails. Stack-failure call803c010 remains in the emitted body and still invokes the original reviewed native public panic API",
+    "Actual caller provides the existing Source JoinManager from Core2632. Preserve Source request layout,SSID/BSSID/channel/key record operations,collection factory and cast results,loop selection and mutable object pointers; no private native request struct inferred",
+    "Keep all original firmware requests,timer behavior,security/mode tests,collection ownership,logger calls,cleanup,error and success values. Native OSObject prefix/IO80211 Core field and virtual migrations only; no synthetic success or newly added checks",
+    "IO80211Interface old26 is the already reviewed inherited IORegistryEntry::setProperty(char const*,bool),native27; the actual primary interface remains from Core254. Source BSS23/33/62 shift only over the native OSObject prefix; Source BSS1488-byte private layout stays unchanged",
+    "Type proof fixes the false successor after actual __stack_chk_fail and tracks current loop predecessor states. Every preexisting page,field,virtual,arithmetic,member and callback fact is unchanged. Twelve prior unknown calls are now proved from actual object origins; no runtime branch modified",
+    "Full native family request translation remains unfinished. This Source join restoration does not prove native ioctl payload ABI or hardware association behavior",
+    "Eight actual direct Source helper dependencies are also restored completely:785 words,each bounded by the original function and independent reachable-instruction audit. The sole external tail is the existing reviewed OSObject release; original buffer,collection and firmware request behavior retained. No Source body replaced with a same-name native private method",
+    "Four further Source callees/completion callbacks149 words are restored from the actual direct and ADR call graph; whole helper group now12 helpers934 words. All function extents,returns/tails and every instruction are independently checked"
+  ],
+  "scope": "Thirteen complete Source join/helper functions2209 words,all branch/code/callback/switch relocations and object ABI mappings only; no association,firmware command,emulation or driver/hardware execution",
+  "hardware_verified": false,
+  "helper_extents": [
+    {
+      "entry": "0xfffffff007fe81ec",
+      "words": 95,
+      "reachable_instructions": 95,
+      "end_exclusive": "0xfffffff007fe8368",
+      "tails": [],
+      "returns": [
+        "0xfffffff007fe82cc"
+      ],
+      "noreturn_calls": []
+    },
+    {
+      "entry": "0xfffffff008031604",
+      "words": 277,
+      "reachable_instructions": 277,
+      "end_exclusive": "0xfffffff008031a58",
+      "tails": [
+        {
+          "instruction": "0xfffffff008031a0c",
+          "target": "0xfffffff007c22794",
+          "mnemonic": "b"
+        }
+      ],
+      "returns": [
+        "0xfffffff008031a2c"
+      ],
+      "noreturn_calls": []
+    },
+    {
+      "entry": "0xfffffff00803a2c4",
+      "words": 53,
+      "reachable_instructions": 53,
+      "end_exclusive": "0xfffffff00803a398",
+      "tails": [],
+      "returns": [
+        "0xfffffff00803a394"
+      ],
+      "noreturn_calls": []
+    },
+    {
+      "entry": "0xfffffff00803a4b8",
+      "words": 36,
+      "reachable_instructions": 36,
+      "end_exclusive": "0xfffffff00803a548",
+      "tails": [],
+      "returns": [
+        "0xfffffff00803a544",
+        "0xfffffff00803a53c",
+        "0xfffffff00803a524",
+        "0xfffffff00803a504"
+      ],
+      "noreturn_calls": []
+    },
+    {
+      "entry": "0xfffffff00803ca58",
+      "words": 50,
+      "reachable_instructions": 50,
+      "end_exclusive": "0xfffffff00803cb20",
+      "tails": [],
+      "returns": [
+        "0xfffffff00803cafc"
+      ],
+      "noreturn_calls": []
+    },
+    {
+      "entry": "0xfffffff00803cbf4",
+      "words": 153,
+      "reachable_instructions": 153,
+      "end_exclusive": "0xfffffff00803ce58",
+      "tails": [],
+      "returns": [
+        "0xfffffff00803cdc8"
+      ],
+      "noreturn_calls": []
+    },
+    {
+      "entry": "0xfffffff00803ce58",
+      "words": 28,
+      "reachable_instructions": 28,
+      "end_exclusive": "0xfffffff00803cec8",
+      "tails": [],
+      "returns": [
+        "0xfffffff00803cec4"
+      ],
+      "noreturn_calls": []
+    },
+    {
+      "entry": "0xfffffff008045690",
+      "words": 93,
+      "reachable_instructions": 93,
+      "end_exclusive": "0xfffffff008045804",
+      "tails": [],
+      "returns": [
+        "0xfffffff0080457e0"
+      ],
+      "noreturn_calls": []
+    },
+    {
+      "entry": "0xfffffff00803a398",
+      "words": 36,
+      "reachable_instructions": 36,
+      "end_exclusive": "0xfffffff00803a428",
+      "tails": [],
+      "returns": [
+        "0xfffffff00803a424"
+      ],
+      "noreturn_calls": []
+    },
+    {
+      "entry": "0xfffffff00803a428",
+      "words": 36,
+      "reachable_instructions": 36,
+      "end_exclusive": "0xfffffff00803a4b8",
+      "tails": [],
+      "returns": [
+        "0xfffffff00803a4b4"
+      ],
+      "noreturn_calls": []
+    },
+    {
+      "entry": "0xfffffff00803cec8",
+      "words": 29,
+      "reachable_instructions": 29,
+      "end_exclusive": "0xfffffff00803cf3c",
+      "tails": [],
+      "returns": [
+        "0xfffffff00803cefc"
+      ],
+      "noreturn_calls": []
+    },
+    {
+      "entry": "0xfffffff008045804",
+      "words": 48,
+      "reachable_instructions": 48,
+      "end_exclusive": "0xfffffff0080458c4",
+      "tails": [],
+      "returns": [
+        "0xfffffff0080458c0"
+      ],
+      "noreturn_calls": []
+    }
+  ],
+  "security_name_table": {
+    "entry": "0xfffffff007484e80",
+    "entries": 4,
+    "stride": 8,
+    "pointer_offset": 0,
+    "bytes": "16d22407f0ffffff26d22407f0ffffff33d22407f0ffffff41d22407f0ffffff",
+    "reference": "0xfffffff0080316dc",
+    "load": "0xfffffff0080316e0",
+    "windows": [
+      {
+        "entry": "0xfffffff0080316cc",
+        "bytes": "a80a80791f0d00f1a800005489a2fff029013a91297968f803000014e990ff9029290891083d4092"
+      }
+    ],
+    "contract": "Original LDRSH X8 from record+4,64-bit unsigned CMP3/B.HI; negative sign-extended values take fallback. Only0..3 index four original security-name pointers; original sign extension and fallback remain unchanged"
+  },
+  "security_selectors": {
+    "constant_bytes": {
+      "0xfffffff00704387f": "000fac01",
+      "0xfffffff007043883": "000fac05",
+      "0xfffffff007043887": "000fac04",
+      "0xfffffff00704388b": "000fac02",
+      "0xfffffff00704388f": "0050f201",
+      "0xfffffff007043893": "0050f205",
+      "0xfffffff007043897": "0050f204",
+      "0xfffffff00704389b": "0050f202"
+    },
+    "read_bytes": 4,
+    "compare_calls": [
+      "0xfffffff00803a3b4",
+      "0xfffffff00803a3cc",
+      "0xfffffff00803a3e8",
+      "0xfffffff00803a400",
+      "0xfffffff00803a444",
+      "0xfffffff00803a45c",
+      "0xfffffff00803a478",
+      "0xfffffff00803a490"
+    ],
+    "contract": "Eight separate fixed4-byte memcmp operands; original RSN/WPA OUI+selector bytes,comparison order and1/4/2/0 return mappings preserved. No index or neighboring bytes inferred"
+  }
+}

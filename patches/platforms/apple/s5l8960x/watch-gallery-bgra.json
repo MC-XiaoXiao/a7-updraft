@@ -1,0 +1,9 @@
+{
+  "description": "Use the native BGRA CPBitmap format for Watch face snapshots",
+  "image": "/System/Library/PrivateFrameworks/NanoTimeKitCompanion.framework/NanoTimeKitCompanion",
+  "function": "_NTKCacheSnapshotOfFace",
+  "call": "_CPBitmapWriteImagesToPath",
+  "argument_instructions": 4,
+  "before": "c1008052",
+  "after": "21008052"
+}

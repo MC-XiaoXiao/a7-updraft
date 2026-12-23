@@ -1,0 +1,80 @@
+{
+  "target": "iOS13.7 arm64 / A7 TA3DCL firmware transport",
+  "class": "AGXG3FirmwareWorkQueues",
+  "instance_size": 48,
+  "submission_size": 24,
+  "submission_fields": {
+    "metadata_gpu": 0,
+    "write_index": 8,
+    "lane": 12,
+    "force_address_bit31": 17,
+    "first_channel_submission": 16
+  },
+  "wire": {
+    "lanes": [
+      "TA",
+      "3D",
+      "CL"
+    ],
+    "indices_bytes": 48,
+    "read": 0,
+    "write": 16,
+    "entries": 256,
+    "record_bytes": 20,
+    "words_written": [
+      "lane",
+      "META(channel_metadata_gpu)",
+      "channel_write_index",
+      "A7_first_submission_bool"
+    ],
+    "untouched": "word4 and all other slots/lanes"
+  },
+  "native": {
+    "16H88": {
+      "functions": {
+        "0xfffffff008757e04": {
+          "address": "0xfffffff008757e04",
+          "size": 308
+        },
+        "0xfffffff008757f38": {
+          "address": "0xfffffff008757f38",
+          "size": 312
+        },
+        "0xfffffff008758070": {
+          "address": "0xfffffff008758070",
+          "size": 312
+        },
+        "0xfffffff00875ed84": {
+          "address": "0xfffffff00875ed84",
+          "size": 488
+        },
+        "0xfffffff00875ef6c": {
+          "address": "0xfffffff00875ef6c",
+          "size": 488
+        },
+        "0xfffffff00875f154": {
+          "address": "0xfffffff00875f154",
+          "size": 488
+        }
+      }
+    },
+    "17H35": {
+      "functions": {
+        "0xfffffff00688e810": {
+          "address": "0xfffffff00688e810",
+          "size": 396
+        },
+        "0xfffffff006894e24": {
+          "address": "0xfffffff006894e24",
+          "size": 500,
+          "bounds_basis": "Actual entry6894e24 to next virtual entry6895018; all local branch targets remain inside. IDA export merged following methods."
+        }
+      }
+    }
+  },
+  "protocol": "Wait for UInt8(write+1)!=read with original IODelay10; write first4 A7 words only, DMB ISH, publish8bit index. Native13 producer leaves word3 unused and has extra private history ownership; A7 requires word3. No copied12 object/vtable ABI.",
+  "runtime": "Runtime.init borrows shared regions20..22 indices and24..26 records. submitWorkChannel executes under real13 IOCommandGate, original alive wait/panic, publication then G3 kick. Returns native gate error unchanged; no consumption/execution wait. Device-control lane3 remains separate. commandGate() exposes the same borrowed native gate to source fence scheduling; nested runAction preserves recursive work-loop gate semantics.",
+  "scope": "Complete original A7 three producer bodies compared. Native13 TA producer executed only with empty history. Source real shared backing/gate/IRQ-alive/Fender/MMIO simulation integrated; GPU consumption and hardware values provided. Original full META wrapper bodies exported for provenance; complete old wrappers not part of new ring-content oracle.",
+  "incomplete": "Actual FIFO33 and GL type work, full accelerator power/resume/timer dispatch and service lifecycle, real GPU consumption/completion/rendering. Owned fence queues and encoded-work submission gate are connected.",
+  "first_channel_submission": "Original A7 channel244==0, inverse of channel-has-been-posted. Independent of old TA first-submit byte328 and source AGXG3Channel.firstSubmission(). Caller updates it only after eligible scheduler dispatch."
+}

@@ -1,0 +1,68 @@
+{
+  "board": "J85mAP",
+  "product": "iPad4,7",
+  "model": "iPad mini 3 (WiFi)",
+  "cpid": "0x8960",
+  "bdid": "0x32",
+  "cellular": false,
+  "original_source": {
+    "ipsw_url": "https://updates.cdn-apple.com/2026WinterFCS/fullrestores/047-28568/4BF067D1-9411-43EF-AC86-8A6AAC1E2B0C/iPad_64bit_TouchID_12.5.8_16H88_Restore.ipsw",
+    "build": "16H88",
+    "board_identity": "local/ipad4-7-ios15/sshrd12/identity.json"
+  },
+  "hardware": {
+    "cpu": "apple,cyclone; ARM,v8; two CPU nodes",
+    "display_controller": "displayport,s5l8960x",
+    "panel": "lcd,edp",
+    "pmu": "pmu,d2089",
+    "audio_codec": "audio-control,cs42l81",
+    "touch": "multi-touch,j85; AppleMultitouchSPIC1F14",
+    "wifi_chipset": "4324",
+    "wifi_module_instance": "villarda",
+    "wifi_firmware_directory": "4324b5",
+    "motion": "apple-oscar",
+    "memory_reg_in_stock_dt": "0000000000000000",
+    "device_perf_memory_class": 1,
+    "jetsam_original_springboard": {
+      "JetsamPriority": 16,
+      "ActiveSoftMemoryLimit": 240,
+      "ThreadLimit": 512,
+      "InactiveHardMemoryLimit": 90
+    },
+    "total_physical_memory_bytes": null
+  },
+  "runtime_observation": {
+    "source": "local/ipad4-7-ios15/pongo/20261201T125334Z/result.json",
+    "ecid": "000005778BB6C470",
+    "iboot_usable_memory_bytes": 1017118720,
+    "iboot_usable_memory_is_not_total_physical_capacity": true,
+    "physBase": "0x800600000",
+    "virtBase": "0xfffffff01e400000",
+    "framebuffer": {
+      "width": 1536,
+      "height": 2048,
+      "row_bytes": 6144
+    },
+    "meaning": "Inherited iBoot/Pongo handoff observation, not iPadOS 15 execution."
+  },
+  "ios15": {
+    "build": "19H422",
+    "same_board_runtime_boot_verified": false,
+    "missing_native_provider_implementations": [
+      "com.apple.driver.AppleD2089PMU",
+      "com.apple.driver.AppleSamsungDPTX"
+    ],
+    "abi_gap_receipt": "local/ipad4-7-ios15/board/missing-provider-abi-gaps.json",
+    "resource_preparation": "local/ipad4-7-ios15/board/completion.json",
+    "system_source_archive": "boards/apple/j85map/resources/ios12/System.tar.gz",
+    "system_source_files": 78
+  },
+  "installation": {
+    "dual_boot_required": true,
+    "preserve_original_ios12": true,
+    "system_volume": null,
+    "data_volume": null,
+    "volume_identities_selected": false,
+    "device_written_by_this_preparation": false
+  }
+}

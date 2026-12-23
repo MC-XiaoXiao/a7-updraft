@@ -1,0 +1,719 @@
+{
+  "build": "18H17",
+  "architecture": "arm64",
+  "source": {
+    "owner": "Apple Inc.",
+    "framework": "MetalPerformanceShadersGraph.framework",
+    "introduced": "iOS 14.0",
+    "official_introduction": "https://developer.apple.com/videos/play/wwdc2020/10677/",
+    "binary_cache": "local/gpu/ios14/files/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64",
+    "binary_kind": "Unmodified Apple dyld shared cache from local 18H17 donor",
+    "prior_experiment": "local/ios14-install/runtime-system/mount-policy/diagnostics/mps-a8-experiment/mps-a8.m",
+    "prior_experiment_scope": "Caller-specific Apple2 admission only. Existing Gaussian runtime evidence is not MPSGraph execution evidence."
+  },
+  "cache_uuid": "c54ce989-2d62-3457-95a8-c97c0e24ea46",
+  "images": {
+    "MPSCore": {
+      "path": "/System/Library/Frameworks/MetalPerformanceShaders.framework/Frameworks/MPSCore.framework/MPSCore",
+      "base": "0x19509c000",
+      "uuid": "ee867697-27ab-3110-b86c-c9ebd928b760",
+      "text": {
+        "address": "0x19509d0d0",
+        "size": 260912
+      }
+    },
+    "MPSNDArray": {
+      "path": "/System/Library/Frameworks/MetalPerformanceShaders.framework/Frameworks/MPSNDArray.framework/MPSNDArray",
+      "base": "0x1b07ad000",
+      "uuid": "ea0eb77f-4ada-34d9-8420-3a73d2f29836",
+      "text": {
+        "address": "0x1b07ae848",
+        "size": 186336
+      }
+    },
+    "MetalPerformanceShadersGraph": {
+      "path": "/System/Library/Frameworks/MetalPerformanceShadersGraph.framework/MetalPerformanceShadersGraph",
+      "base": "0x1b0830000",
+      "uuid": "3f43fce1-4073-3601-8925-ad678d3872e4",
+      "text": {
+        "address": "0x1b0831178",
+        "size": 3396772
+      }
+    },
+    "MetalPerformanceShaders": {
+      "path": "/System/Library/Frameworks/MetalPerformanceShaders.framework/MetalPerformanceShaders",
+      "base": "0x1b082f000",
+      "uuid": "3f7f2258-9462-3352-b578-25c15d39566f",
+      "text": {
+        "address": "0x1b082fdd4",
+        "size": 236
+      }
+    },
+    "MTLCompiler": {
+      "path": "/System/Library/PrivateFrameworks/MTLCompiler.framework/MTLCompiler",
+      "base": "0x1bacb8000",
+      "uuid": "905bae61-967d-3e18-81e0-53e8bb6997c8",
+      "text": {
+        "address": "0x1bacb9b3c",
+        "size": 449580
+      }
+    },
+    "Metal": {
+      "path": "/System/Library/Frameworks/Metal.framework/Metal",
+      "base": "0x19580e000",
+      "uuid": "d7ea445b-9a16-3b66-a550-56eb5048a4cd",
+      "text": {
+        "address": "0x19580f430",
+        "size": 683400
+      }
+    }
+  },
+  "factory": {
+    "image": "MPSCore",
+    "symbol": "__ZN9MPSDevice12GetMPSDeviceEPU19objcproto9MTLDevice11objc_object",
+    "dlsym_name": "_ZN9MPSDevice12GetMPSDeviceEPU19objcproto9MTLDevice11objc_object",
+    "address": "0x1950d64a8",
+    "cache_head": "0x1d0ab5aa0",
+    "object_size": 2320,
+    "device_field_offset": 16,
+    "next_field_offset": 8,
+    "gpu_id_offset": 1300,
+    "capabilities_offset": 1304,
+    "apple2_gate": {
+      "selector": "supportsFamily:",
+      "family": 1002,
+      "family_name": "MTLGPUFamilyApple2",
+      "call": "0x1950d6884",
+      "return": "0x1950d6888",
+      "return_offset": 992,
+      "instructions": [
+        {
+          "address": "0x1950d6878",
+          "bytes": "e00313aa",
+          "mnemonic": "mov",
+          "operands": "x0, x19"
+        },
+        {
+          "address": "0x1950d687c",
+          "bytes": "e10314aa",
+          "mnemonic": "mov",
+          "operands": "x1, x20"
+        },
+        {
+          "address": "0x1950d6880",
+          "bytes": "427d8052",
+          "mnemonic": "mov",
+          "operands": "w2, #0x3ea"
+        },
+        {
+          "address": "0x1950d6884",
+          "bytes": "2f3ec497",
+          "mnemonic": "bl",
+          "operands": "#0x1941e6140"
+        },
+        {
+          "address": "0x1950d6888",
+          "bytes": "80030034",
+          "mnemonic": "cbz",
+          "operands": "w0, #0x1950d68f8"
+        }
+      ],
+      "rejected_target": "0x1950d68f8",
+      "rejected_value": 0
+    },
+    "a8_path": {
+      "entry": "0x1950d696c",
+      "base_constructor": "0x1950d6fac",
+      "ios_constructor": "0x1950d71c8",
+      "constructor": "0x1950d735c",
+      "vtable": "0x1d9ec1c98",
+      "gpu_id": 1,
+      "gpu_info_constant": "0x1950e0fb8",
+      "gpu_info_bytes": "04022000c201f001",
+      "a8x_name_compare": "Apple A8X GPU",
+      "a8x_name_object": "0x1d9ec6490",
+      "a8x_gpu_id": 2,
+      "instructions": [
+        {
+          "address": "0x1950d696c",
+          "bytes": "e00314aa",
+          "mnemonic": "mov",
+          "operands": "x0, x20"
+        },
+        {
+          "address": "0x1950d6970",
+          "bytes": "e10313aa",
+          "mnemonic": "mov",
+          "operands": "x1, x19"
+        },
+        {
+          "address": "0x1950d6974",
+          "bytes": "7a020094",
+          "mnemonic": "bl",
+          "operands": "#0x1950d735c"
+        },
+        {
+          "address": "0x1950d6978",
+          "bytes": "486f22f0",
+          "mnemonic": "adrp",
+          "operands": "x8, #0x1d9ec1000"
+        },
+        {
+          "address": "0x1950d697c",
+          "bytes": "08613291",
+          "mnemonic": "add",
+          "operands": "x8, x8, #0xc98"
+        },
+        {
+          "address": "0x1950d6980",
+          "bytes": "880200f9",
+          "mnemonic": "str",
+          "operands": "x8, [x20]"
+        },
+        {
+          "address": "0x1950d6984",
+          "bytes": "28008052",
+          "mnemonic": "mov",
+          "operands": "w8, #1"
+        },
+        {
+          "address": "0x1950d6988",
+          "bytes": "881605b9",
+          "mnemonic": "str",
+          "operands": "w8, [x20, #0x514]"
+        },
+        {
+          "address": "0x1950d698c",
+          "bytes": "88721491",
+          "mnemonic": "add",
+          "operands": "x8, x20, #0x51c"
+        },
+        {
+          "address": "0x1950d6990",
+          "bytes": "490000d0",
+          "mnemonic": "adrp",
+          "operands": "x9, #0x1950e0000"
+        },
+        {
+          "address": "0x1950d6994",
+          "bytes": "20dd47fd",
+          "mnemonic": "ldr",
+          "operands": "d0, [x9, #0xfb8]"
+        },
+        {
+          "address": "0x1950d6998",
+          "bytes": "25000014",
+          "mnemonic": "b",
+          "operands": "#0x1950d6a2c"
+        }
+      ]
+    },
+    "native_capability_queries": [
+      {
+        "call": "0x1950d71f8",
+        "selector": "supports32BitFloatFiltering"
+      },
+      {
+        "call": "0x1950d7220",
+        "selector": "supportsArrayOfTextures"
+      },
+      {
+        "call": "0x1950d723c",
+        "selector": "supportsQuadShufflesAndBroadcast"
+      },
+      {
+        "call": "0x1950d7264",
+        "selector": "supportsSIMDShufflesAndBroadcast"
+      },
+      {
+        "call": "0x1950d728c",
+        "selector": "supportsSIMDReduction"
+      },
+      {
+        "call": "0x1950d72b4",
+        "selector": "supportsReadWriteTextureArgumentsTier2"
+      },
+      {
+        "call": "0x1950d72dc",
+        "selector": "supportsNorm16BCubicFiltering"
+      },
+      {
+        "call": "0x1950d7304",
+        "selector": "supportsFloat16BCubicFiltering"
+      },
+      {
+        "call": "0x1950d739c",
+        "selector": "supportsFamily:",
+        "family": 1006
+      }
+    ],
+    "code_windows": {
+      "factory_entry": {
+        "start": "0x1950d64a8",
+        "end": "0x1950d6500",
+        "bytes": "f657bda9f44f01a9fd7b02a9fd830091002200b4f30300aaf6ce1df0d6822a91d4fedfc8d40000b4880a40f91f0113eb20210054940640f994ffffb5484e1af014d52491e00313aae10314aae27d8052123fc49720040034"
+      },
+      "apple2_gate_and_allocation": {
+        "start": "0x1950d6878",
+        "end": "0x1950d68c8",
+        "bytes": "e00313aae10314aa427d80522f3ec4978003003428511ad001913291e00313aa2a3ec497684e1ad001393091826f229042401291253ec497f50300aa20008052012281524f190094f40300aa55050034"
+      },
+      "a8_constructor_and_profile": {
+        "start": "0x1950d696c",
+        "end": "0x1950d699c",
+        "bytes": "e00314aae10313aa7a020094486f22f008613291880200f928008052881605b988721491490000d020dd47fd25000014"
+      },
+      "base_constructor": {
+        "start": "0x1950d6fac",
+        "end": "0x1950d7020",
+        "bytes": "f44fbea9fd7b01a9fd430091f30300aa486f22f008012c91080000f9e00301aab9c2c497600a00f96852149100e4004f000100fd004f80526a170094f40300aae10313aa6977ff97740e00f9e00313aafd7b41a9f44fc2a8c0035fd6f30300aae00314aa5c170094e00313aa4946c696200020d4"
+      },
+      "ios_constructor": {
+        "start": "0x1950d71c8",
+        "end": "0x1950d734c",
+        "bytes": "f44fbea9fd7b01a9fd430091f40301aaf30300aa74ffff97486f22d008212e91080000f908511a9001912691e00314aad23bc4971f0000710810805208119f1a691a45b92801082a681a05b9e84e1a9001911491e00314aac83bc497681a45b90801002a681a05b9c84e1ab001711791e00314aac13bc4971f0000710802805208119f1a691a45b92801082a681a05b9c8511ad001911a91e00314aab73bc4971f0000710804805208119f1a691a45b92801082a681a05b9a84c1ab001910891e00314aaad3bc4971f0000710808805208119f1a691a45b92801082a681a05b908521ab001911891e00314aaa33bc4971f0000718800805208119f1a691a45b92801082a681a05b948531ab001912691e00314aa993bc4971f0000710820805208119f1a691a45b92801082a681a05b928521af001912891e00314aa8f3bc497681a45b91f000071090180520a4180524911891a2801082a681a05b9e00313aafd7b41a9f44fc2a8c0035fd6f40300aae00313aa39ffff97e00314aa7e45c696200020d4"
+      },
+      "a8_common_constructor": {
+        "start": "0x1950d735c",
+        "end": "0x1950d73e0",
+        "bytes": "f44fbea9fd7b01a9fd430091f40301aaf30300aa96ffff97486f22d008413091080000f9081845b908011632081805b9484e1ad001d52491e00314aac27d8052693bc4971f0000714800805208119f1a691a45b92801082a681a05b9e00313aafd7b41a9f44fc2a8c0035fd6f40300aae00313aa14ffff97e00314aa5945c696200020d4"
+      },
+      "factory_body": {
+        "start": "0x1950d64a8",
+        "end": "0x1950d6b1c",
+        "bytes": "f657bda9f44f01a9fd7b02a9fd830091002200b4f30300aaf6ce1df0d6822a91d4fedfc8d40000b4880a40f91f0113eb20210054940640f994ffffb5484e1af014d52491e00313aae10314aae27d8052123fc4972004003428511ad014913291e00313aae10314aa0c3fc497684e1ad015393091826f229042c00d91e10315aa063fc497600600342000805201228152301a0094f40300aae10313aa8603009488721491696f229029a10791890200f969018052891605b9490000f0200140fd000100fd9f4a0a79e88307b2082080f20810c0f24a000014e00313aae10314aac27d8052ed3ec4970009003428511ad001913291e00313aae83ec497684e1ad001393091826f229042c00f91e33ec497001a003420008052012281520d1a0094f40300aae10313aa6303009488721491696f229029810591890200f949018052891605b9490000f0200140fd0e010014e00313aae10314aad03ec497826f229042400e91e10315aacc3ec49720020037e00313aae10314aac83ec497826f229042c00e91e10315aac43ec49720010037e00313aae10314aac03ec497826f229042400f91e10315aabc3ec497e00e00342000805201228152e6190094f40300aae10313aa3c03009488721491696f229029c10991890200f989018052891605b9490000f0200940fd000100fd9f4a0a79e88306b20810c0f20840e0f2889602f99f3205b9e2000014e00313aae10314aaa27d8052a13ec4978003003428511ad001913291e00313aa9c3ec497684e1ad001393091826f229042401091973ec497f50300aa2000805201228152c1190094f40300aa35040034e00314aae10313aa1503009488721491696f229029610391890200f929018052891605b9490000d020fd47fdc0000014e00313aae10314aa827d8052813ec497800300342000805201228152ab190094f40300aae10313aa0103009488721491496f22f029213f91890200f9e9008052891605b9490000d020f547fdac000014e00314aae10313aaf502009488721491696f229029410191890200f909018052891605b9490000d020f947fda0000014e00313aae10314aa627d8052613ec497c005003428511ad014913291e00313aae10314aa5b3ec497684e1ad015393091826f229042c01091e10315aa553ec4970009003420008052012281527f190094f40300aae10313aad502009488721491496f22f029013d91890200f9c9008052891605b9490000d020f147fd80000014200080520122815270190094f40300aae10313aac602009488721491696f229029e10b91890200f9a9018052891605b9490000f0200540fd000100fd9f4a0a79e88305b28affff17e00313aae10314aa427d80522f3ec4978003003428511ad001913291e00313aa2a3ec497684e1ad001393091826f229042401291253ec497f50300aa20008052012281524f190094f40300aa55050034e00314aae10313aaa302009488721491496f22f029813491890200f949008052891605b9490000d020e147fd4e000014140080d2e00314aafd7b42a9f44f41a9f657c3a8c0035fd6e00313aae10314aa0a3ec497826f229042401191e10315aa063ec49780030034200080520122815230190094f40300aae10313aa8602009488721491496f22f029e13a91890200f9a9008052891605b9490000d020ed47fd31000014e00314aae10313aa7a020094486f22f008613291880200f928008052881605b988721491490000d020dd47fd25000014e00313aae10314aae73dc497826f229042c01191e10315aae33dc497f50300aa20008052012281520d190094f40300aab5010034e00314aae10313aa6102009488721491496f22f029c13891890200f989008052891605b9490000d020e947fd0c000014e00314aae10313aa5502009488721491496f22f029a13691890200f969008052891605b9490000d020e547fd000100fd9f4a0a79884d1ad001913a91e00313aac03dc4971f104071080088520880881a0811c05a096082522821084b087d085388761439284f1ab001911c91e00313aab43dc4971f2040f1080090520830889a0911c0da8a2245b9eb01a0526941094b290d10121f0100f1e803891a496d0c120801092a882205b9c8fedfc8880600f9c97e5fc83f0108eb81000054d4fe08c848ffff358effff175f3f03d5f7ffff170c0000140b0000140a000014090000140800001407000014060000140500001404000014030000140200001401000014f30300aa740000b4e00314aafd180094e00313aa8a47c696200020d4"
+      }
+    },
+    "end": "0x1950d6b1c"
+  },
+  "native_call_chain": [
+    {
+      "image": "MetalPerformanceShadersGraph",
+      "method": "-[MPSGraph runInternalWithMPSCommandBuffer:feeds:targetTensors:targetOperations:resultsDictionary:executionDescriptor:mpsGraphOwnedCommandBuffer:]",
+      "address": "0x1b086ac60",
+      "calls": [
+        {
+          "instruction": {
+            "address": "0x1b086b000",
+            "bytes": "a6a0f596",
+            "mnemonic": "bl",
+            "operands": "#0x1ac5d3298"
+          },
+          "selector": "deviceWithMTLDevice:",
+          "target": "0x1b08a2e8c"
+        },
+        {
+          "instruction": {
+            "address": "0x1b086b04c",
+            "bytes": "93a0f596",
+            "mnemonic": "bl",
+            "operands": "#0x1ac5d3298"
+          },
+          "selector": "compileWithDevice:feeds:targetTensors:targetOperations:",
+          "target": "0x1b0869dd8"
+        },
+        {
+          "instruction": {
+            "address": "0x1b086b0b4",
+            "bytes": "79a0f596",
+            "mnemonic": "bl",
+            "operands": "#0x1ac5d3298"
+          },
+          "selector": "runInternalWithMPSCommandBuffer:feedsDictionary:resultsDictionary:executionDescriptor:",
+          "target": "0x1b08cb3b8"
+        }
+      ],
+      "end": "0x1b086b47c"
+    },
+    {
+      "image": "MetalPerformanceShadersGraph",
+      "method": "+[MPSGraphDevice deviceWithMTLDevice:]",
+      "address": "0x1b08a2e8c",
+      "calls": [
+        {
+          "instruction": {
+            "address": "0x1b08a2ff8",
+            "bytes": "a8c0f496",
+            "mnemonic": "bl",
+            "operands": "#0x1ac5d3298"
+          },
+          "selector": "initWithDevice:",
+          "target": "0x1b08a2e10"
+        }
+      ],
+      "semantics": "Caches wrappers by MTLDevice registryID. Wrapper init retains the supplied MTLDevice at +24 and writes GPU type 0 at +20.",
+      "end": "0x1b08a30c8"
+    },
+    {
+      "image": "MetalPerformanceShadersGraph",
+      "method": "-[MPSGraphTensorData mpsndarray]",
+      "address": "0x1b08a034c",
+      "branch": "NSData layout 2",
+      "calls": [
+        {
+          "instruction": {
+            "address": "0x1b08a03c0",
+            "bytes": "b6cbf496",
+            "mnemonic": "bl",
+            "operands": "#0x1ac5d3298"
+          },
+          "selector": "descriptorWithDataType:shape:"
+        },
+        {
+          "instruction": {
+            "address": "0x1b08a0418",
+            "bytes": "a0cbf496",
+            "mnemonic": "bl",
+            "operands": "#0x1ac5d3298"
+          },
+          "selector": "initWithDevice:descriptor:",
+          "target": "0x1950b6fc8"
+        },
+        {
+          "instruction": {
+            "address": "0x1b08a045c",
+            "bytes": "8fcbf496",
+            "mnemonic": "bl",
+            "operands": "#0x1ac5d3298"
+          },
+          "selector": "writeBytes:strideBytes:"
+        }
+      ],
+      "end": "0x1b08a076c"
+    },
+    {
+      "image": "MPSCore",
+      "method": "-[MPSNDArray initWithDevice:descriptor:]",
+      "address": "0x1950b6fc8",
+      "calls": [
+        {
+          "instruction": {
+            "address": "0x1950b7130",
+            "bytes": "de7c0094",
+            "mnemonic": "bl",
+            "operands": "#0x1950d64a8"
+          },
+          "symbol": "MPSDevice::GetMPSDevice",
+          "target": "0x1950d64a8"
+        },
+        {
+          "instruction": {
+            "address": "0x1950b7158",
+            "bytes": "fabbc497",
+            "mnemonic": "bl",
+            "operands": "#0x1941e6140"
+          },
+          "selector": "libraryInfo:"
+        },
+        {
+          "instruction": {
+            "address": "0x1950b7164",
+            "bytes": "4df4ff97",
+            "mnemonic": "bl",
+            "operands": "#0x1950b4298"
+          },
+          "symbol": "MPSDevice::GetMPSLibrary_DoNotUse",
+          "target": "0x1950b4298"
+        },
+        {
+          "instruction": {
+            "address": "0x1950b7198",
+            "bytes": "b0480094",
+            "mnemonic": "bl",
+            "operands": "#0x1950c9458"
+          },
+          "symbol": "MPSAutoBuffer::InitDeferredUsingDevice",
+          "target": "0x1950c9458"
+        }
+      ],
+      "code_window": {
+        "start": "0x1950b712c",
+        "end": "0x1950b71a0",
+        "bytes": "e00315aade7c0094f40300aa60fe0fa97f7a00f97f420539e00313aa8647c597627e40f948d11a9001390991fabbc497e10300aae00314aa4df4ff9768ea40b9083d43d3087d189b680214a9c912443989000035083d009108a57c9268a200f9017d179b60220491e20315aab04800947f9e00f9"
+      },
+      "end": "0x1950b7320"
+    }
+  ],
+  "admission_analysis": {
+    "proven_path": "GraphTensorData NSData materialization reaches the original MPSNDArray initializer and the shared MPSDevice factory. That initializer has no independent family query; its original descriptor checks and allocation path remain intact.",
+    "selector_scan": {
+      "method": "Decode every 4-byte word of each __text with Capstone skipdata. Propagate immediate ADRP/ADD register values linearly, clear call-clobbered registers at BL/BLR, and compare reconstructed NUL strings with supportsFamily: and supportsFeatureSet:.",
+      "images": {
+        "MPSCore": {
+          "start": "0x19509d0d0",
+          "end": "0x1950dcc00",
+          "bytes_covered": 260912,
+          "instruction_words": 65228,
+          "references": [
+            {
+              "instruction": "0x1950d553c",
+              "selector": "supportsFamily:",
+              "selector_address": "0x1c9aa1935"
+            },
+            {
+              "instruction": "0x1950d64e8",
+              "selector": "supportsFamily:",
+              "selector_address": "0x1c9aa1935"
+            },
+            {
+              "instruction": "0x1950d7390",
+              "selector": "supportsFamily:",
+              "selector_address": "0x1c9aa1935"
+            },
+            {
+              "instruction": "0x1950d7ba4",
+              "selector": "supportsFamily:",
+              "selector_address": "0x1c9aa1935"
+            }
+          ]
+        },
+        "MPSNDArray": {
+          "start": "0x1b07ae848",
+          "end": "0x1b07dc028",
+          "bytes_covered": 186336,
+          "instruction_words": 46584,
+          "references": []
+        },
+        "MetalPerformanceShadersGraph": {
+          "start": "0x1b0831178",
+          "end": "0x1b0b6e61c",
+          "bytes_covered": 3396772,
+          "instruction_words": 849193,
+          "references": []
+        }
+      },
+      "limitation": "This locates direct ADRP/ADD selector addresses only. It does not prove absence of indirect selector loads, dynamic lookup, internal feature-dependent paths, or unsupported kernels."
+    },
+    "patch_scope": "AGXA7Device supportsFamily: returns YES only for Apple2 when LR equals the 18H17 MPSDevice factory Apple2-query return. All other family queries and all native capability getters retain the original implementation.",
+    "verification_boundary": "Static binary evidence only. MPSGraph GPU execution and correctness on A7 are not verified by this record."
+  },
+  "public_device_support": {
+    "image": "MetalPerformanceShaders",
+    "symbol": "_MPSSupportsMTLDevice",
+    "address": "0x1b082fdd4",
+    "call": "0x1b082fde0",
+    "stub": "0x1b0741bec",
+    "stub_target": "0x1950d64a8",
+    "semantics": "Returnsfalse for nil and otherwise whether the same MPSDevice factory returns a nonnull object. There is no separate family gate in this function.",
+    "body": {
+      "start": "0x1b082fdd4",
+      "end": "0x1b082fdf4",
+      "bytes": "e00000b4fd7bbfa9fd0300918347fc971f0000f1e0079f1afd7bc1a8c0035fd6"
+    },
+    "stub_body": {
+      "start": "0x1b0741bec",
+      "end": "0x1b0741bf8",
+      "bytes": "b04cf2b010a2129100021fd6"
+    }
+  },
+  "native_stitching": {
+    "default_graph_options": 1,
+    "default_compiler_options": 7,
+    "default_constant": "0x1b0b72230",
+    "default_constant_bytes": "01000000000000000700000000000000",
+    "default_install": {
+      "load": "0x1b08695f0",
+      "store": "0x1b08695f4",
+      "object_offset": 80
+    },
+    "optional_environment_override": "MPSGRAPH_COMPILER_STITCHING=0 clears bit0; production port preserves the native default",
+    "pass_bit_test": "0x1b08ca8ec",
+    "pass_factory": "0x1b0a03814",
+    "pass_factory_call": "0x1b08ca8f8",
+    "pass_insert": "0x1b08ca910",
+    "runtime": {
+      "constructor_start": "0x1b083379c",
+      "constructor_end": "0x1b0837774",
+      "identity_init": "0x1b08338b8",
+      "dag_init": "0x1b0833918",
+      "encode": "0x1b083240c",
+      "encode_selector": "encodeToCommandBuffer:sourceArrays:resultState:destinationArray:kernelDAGObject:",
+      "ndarray_encode": "0x1b07c9aa0",
+      "ndarray_dag_setup": "0x1b07c753c",
+      "get_stitched_functions": "0x19509f398",
+      "device_new_dag_library_call": "0x19509f498"
+    }
+  },
+  "compiler_protocol": {
+    "native_entry": "0x1bad0fc80",
+    "native_dispatch": "0x1bad17698",
+    "dispatch_table": "0x1bad346a8",
+    "dispatch_table_format": "14 uint16 deltas, target=0x1bad17734+4*table[type]",
+    "dag_request": {
+      "type": 11,
+      "case": "0x1bad17d9c",
+      "handler": "0x1bad0d58c",
+      "handler_end": "0x1bad0dbf0",
+      "reads_plugin_index": false,
+      "metal_device_method": "0x19584ea5c",
+      "metal_builder": "0x19587fb60",
+      "metal_request_type_instruction": "0x1958802b8",
+      "metal_dispatch_call": "0x1958802c8",
+      "wire_tags": {
+        "dag": {
+          "u32": "0x64616720",
+          "bytes": "20676164"
+        },
+        "air_version": {
+          "u32": "0x61697276",
+          "bytes": "76726961"
+        },
+        "function_count": {
+          "u32": "0x6e756d66",
+          "bytes": "666d756e"
+        },
+        "library_path": {
+          "u32": "0x7472706c",
+          "bytes": "6c707274"
+        },
+        "bitcode": {
+          "u32": "0x62697463",
+          "bytes": "63746962"
+        }
+      },
+      "wire_layout": "u32dag tag, NUL script, optional u32air_version tag+u32major+u32minor, u32function_count tag+u32count, then each optional u32library_path tag+NUL path followed by u32bitcode tag+u32length+AIR bytes",
+      "create_script_call": "0x1bad0d854",
+      "set_stitcher_script_call": "0x1bad0d874",
+      "stitch_functions_call": "0x1bad0d898",
+      "serialize_library_reply_call": "0x1bad0d998",
+      "case_code": {
+        "start": "0x1bad17d9c",
+        "end": "0x1bad17dc4",
+        "bytes": "e0430f91b801b997e1430f91e08b49a9e30317aae44b40f9f6d5ff97e0430f91b401b997270d0014"
+      }
+    },
+    "linked_function_header": {
+      "size": 152,
+      "main_record_offset": 88,
+      "main_air_offset_field": 96,
+      "main_air_length_field": 100,
+      "visible_count_field": 112,
+      "visible_records_offset_field": 116,
+      "groups_length_field": 120,
+      "groups_offset_field": 124,
+      "private_count_field": 128,
+      "private_records_offset_field": 132,
+      "loader_mode_field": 144,
+      "record_size": 24,
+      "record_fields": {
+        "name_offset_u32": 0,
+        "name_length_u16": 4,
+        "bitcode_type_u16": 6,
+        "air_offset_u32": 8,
+        "air_length_u32": 12,
+        "plugin_offset_u32": 16,
+        "plugin_length_u32": 20
+      },
+      "serializer": "0x1958531cc",
+      "record_serializer": "0x195853d30"
+    },
+    "load_and_downgrade_request": {
+      "type": 7,
+      "case": "0x1bad179e0",
+      "handler": "0x1bad0ce08",
+      "handler_end": "0x1bad0d418",
+      "reads_plugin_index": false,
+      "request_preparation": "Copy native function request, append12bytes, write appended descriptor offset at+8, descriptor size12 at+12, and loader mode1 at+144. Preserve main/visible/private record positions. Clear0x90000000 in the working-copy flags to execute the native loader.",
+      "descriptor": {
+        "size": 12,
+        "air_minor_u16_offset": 0,
+        "air_major_u16_offset": 2,
+        "reply_option_u32_offset": 4,
+        "lowering_flags_u32_offset": 8,
+        "air21_bytes": "010002000000000000000000"
+      },
+      "loader_condition": "(flags&0x90000000)==0 and loader_mode==1",
+      "invoke_function_loader": "0x1bad0c414",
+      "invoke_function_loader_call": "0x1bad0cf30",
+      "load_visible_records_call": "0x1bad0c51c",
+      "load_private_records_call": "0x1bad0c7f4",
+      "private_loader_script": "STRIP { <private function name> { } ... }",
+      "create_loader_script_call": "0x1bad0c3a0",
+      "set_loader_script_call": "0x1bad0c3b0",
+      "load_modules_call": "0x1bad0c898",
+      "load_modules_success_flag": "0x10000000",
+      "lower_module_helper_call": "0x1bad0cf60",
+      "downgrade_air_call": "0x1bad0d048",
+      "serialize_library_reply_call": "0x1bad0d298",
+      "reply_is_synchronous": true,
+      "reply_air_vector_offset_field": 40,
+      "reply_air_vector_length_field": 44,
+      "reply_air_vector_layout": "First u32 is AIR byte length, followed immediately by the wrapped AIR module. This is a serialized library reply, not an MTLB container.",
+      "donor_request_preparation": "Append native type7 mergedAIR2.1 to the original function request, rewrite only mainAIR offset/length, clear visible/private counts, then retain the existing original flags and donor header/reply translation. The native working-copy loader marker is not required by the old donor dispatcher.",
+      "case_code": {
+        "start": "0x1bad179e0",
+        "end": "0x1bad179f4",
+        "bytes": "e08749a9e20317aae34b40f907d5ff971b0e0014"
+      },
+      "link_call_code": {
+        "start": "0x1bad0cf08",
+        "end": "0x1bad0cf38",
+        "bytes": "c89240b91f05007141010054e69748a9a3e301d1e00314aae10316aae20317aae40318aae70313aa39fdff97f80300aa"
+      },
+      "descriptor_code": {
+        "start": "0x1bad0cf6c",
+        "end": "0x1bad0cf90",
+        "bytes": "c80e40b91f31007181090054c80a40b9d902088b370740793a0340792823403948050036"
+      },
+      "downgrade_code": {
+        "start": "0x1bad0d034",
+        "end": "0x1bad0d050",
+        "bytes": "f51700f9573f60b3e00315aae10317aa020080d299d1909720040034"
+      }
+    },
+    "gpu_compiler_exports": {
+      "_MTLGPUCompilerCreate": "0x1b9141654",
+      "_MTLCreateScript": "0x1b9147544",
+      "_MTLGPUCompilerSetLoaderScript": "0x1b9143db4",
+      "_MTLGPUCompilerLoadModules": "0x1b9143dbc",
+      "_MTLGPUCompilerSetFunctionGroups": "0x1b9144280",
+      "_MTLGPUCompilerSetStitcherScript": "0x1b9144288",
+      "_MTLGPUCompilerStitchFunctions": "0x1b91442c0",
+      "_MTLDowngradeAIRModule": "0x1b91416ac"
+    },
+    "a7_compute_factory_gap": {
+      "donor_build": "16H88",
+      "factory_start": "0x1a158f4f8",
+      "factory_end": "0x1a158fe9c",
+      "legacy_compile_call": "0x1a158facc",
+      "legacy_selector": "compileFunction:frameworkData:driverKeyData:options:pipelineCache:sync:completionHandler:",
+      "native_legacy_method_start": "0x195886cb0",
+      "native_legacy_method_end": "0x195886db4",
+      "native_extended_selector": "compileFunction:visibleFunctions:privateVisibleFunctions:visibleFunctionGroups:frameworkData:driverKeyData:options:pipelineCache:sync:completionHandler:",
+      "a8_extended_compile_call": "0x1c84c54bc",
+      "mps_private_functions_set_call": "0x1950d96b4",
+      "mps_descriptor_linked_functions_set_call": "0x1950d96c8",
+      "mps_device_compute_factory_call": "0x1950d977c",
+      "semantics": "The original A7 compute factory ignores the new descriptor linkedFunctions arrays. The scoped compiler-method bridge must preserve those arrays by calling the target native extended method before type7 loading can see them."
+    },
+    "donor_rejection": {
+      "build": "16H88",
+      "cache": "local/gpu/ios12/files/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64",
+      "entry": "0x1a5e62cec",
+      "maximum_type": 8,
+      "type_bound_check": "0x1a5e62d8c",
+      "unknown_type_branch": "0x1a5e63550",
+      "diagnostic": "unknown compiler request type",
+      "reply_status": 2,
+      "reply_error": "Internal compiler error."
+    }
+  },
+  "host_verification": {
+    "evidence": "local/gpu/mpsgraph-native-linked/evidence.json",
+    "native_type11_request": "local/gpu/mpsgraph-native-linked/type11.request",
+    "native_type11_reply": "local/gpu/mpsgraph-native-linked/type11.reply",
+    "native_type7_request": "local/gpu/mpsgraph-native-linked/type7.request",
+    "native_type7_reply": "local/gpu/mpsgraph-native-linked/type7.reply",
+    "native_type7_air21": "local/gpu/mpsgraph-native-linked/linked.air21.bc",
+    "type11_status": 0,
+    "type7_status": 0,
+    "type7_reply_bytes": 2963,
+    "type7_air_bytes": 2800,
+    "donor_llvm_parse_status": 0,
+    "donor_target": "air64-apple-ios12.0.0",
+    "private_function": "probe",
+    "main_kernel": "teeny_tiny_one",
+    "private_function_result": "Original native loader/lowering inlines the private function into the main kernel as fmul; the output has only the main kernel definition. No unresolved probe declaration remains.",
+    "hardware_execution": false
+  }
+}

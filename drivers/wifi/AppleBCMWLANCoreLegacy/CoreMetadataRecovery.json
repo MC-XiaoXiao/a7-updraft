@@ -1,0 +1,265 @@
+{
+  "author": "Apple Inc.",
+  "status": "Metadata, symbol initialization and complete table layout recovered; main Core body remains incomplete",
+  "source_ranges": [
+    [
+      "0xfffffff007ff51d4",
+      "0xfffffff007ff51fc"
+    ],
+    [
+      "0xfffffff0080297a8",
+      "0xfffffff008029800"
+    ],
+    [
+      "0xfffffff008029858",
+      "0xfffffff008029990"
+    ]
+  ],
+  "original_words": 110,
+  "size_patches": {
+    "0xfffffff007ff51e4": [
+      "w1",
+      9632,
+      9664
+    ],
+    "0xfffffff0080297bc": [
+      "w0",
+      9632,
+      9664
+    ],
+    "0xfffffff008029918": [
+      "w3",
+      9632,
+      9664
+    ]
+  },
+  "page_audit": {
+    "page_definitions": 29,
+    "unsupported_semantic_reads": {},
+    "possible_call_arguments": {}
+  },
+  "layout": {
+    "parent": "IO80211Controller",
+    "parent_bytes": [
+      944,
+      976
+    ],
+    "legacy_instance_bytes": [
+      9632,
+      9664
+    ],
+    "preserved_private_bytes": 8688,
+    "instance_virtuals": [
+      372,
+      382
+    ],
+    "parent_virtuals": [
+      288,
+      298
+    ],
+    "own_tail_methods": 84,
+    "meta_virtuals": [
+      13,
+      14
+    ]
+  },
+  "parent_constructor": {
+    "old": "0xfffffff007fb8bcc",
+    "native": "0xfffffff00646eeec",
+    "old_destructor": "0xfffffff007fb8bf0",
+    "native_destructor": "0xfffffff00646ef0c",
+    "evidence": "Unique native C2 vptr store for actual IO80211Controller vtable6ed48e0, followed by adjacent tail D2; no modern Core private constructor or13800-byte layout is reused"
+  },
+  "metadata": {
+    "meta_object": "0xfffffff0088e4840",
+    "allocator": "0xfffffff0080297b0",
+    "initializer": "0xfffffff008029858",
+    "terminator": "0xfffffff008029968",
+    "symbol_cache": {
+      "0xfffffff00893c128": "FilesDB",
+      "0xfffffff00893c100": "AppleBCMWLANCorePowerManaged",
+      "0xfffffff00893c130": "NVRAM",
+      "0xfffffff00893c138": "Firmware",
+      "0xfffffff00893c048": "module-instance",
+      "0xfffffff00893c050": "wifi-calibration-msf",
+      "0xfffffff00893c108": "default",
+      "0xfffffff00893c110": "region-info"
+    },
+    "firmware_loader_lifecycle": "Remove the15 original shared registration/termination instructions belonging to FirmwareLoader; its existing C++ unit supplies that lifecycle once. All eight original symbol-cache writes remain",
+    "allocation_failure": "Original null allocation causes a write fault before the later factory logic; no new guard or cleanup added"
+  },
+  "table": {
+    "source_description": "CoreVTable.json",
+    "slot_map": "../IO80211ABI.json",
+    "reordered_slots": {
+      "273": 278,
+      "274": 277
+    },
+    "ioctl_override": "Native slot257 points to _n51_wifi_core_ioctl13, preserving the existing48-to40-byte command bridge",
+    "new_native_slots": [
+      12,
+      256,
+      258,
+      262,
+      286,
+      288,
+      289,
+      290,
+      295,
+      296
+    ],
+    "native_additions": "Inherit actual native Controller implementations; do not fill them with fabricated Legacy callbacks",
+    "main_method_bodies": "Unimplemented references remain unresolved symbols. No success/no-op implementations are synthesized",
+    "request_overrides": {
+      "260": "_n51_wifi_core_request13",
+      "261": "_n51_wifi_core_virtual_request13",
+      "contract": "Command encoding only; NativeRequestCommandABI.json and RequestCommandRecovery.json; per-type payload ABI remains separate"
+    }
+  },
+  "standalone_unresolved_methods": [
+    "_n51_wifi_core_code_fffffff007ff51fc",
+    "_n51_wifi_core_code_fffffff007ff522c",
+    "_n51_wifi_core_code_fffffff007ff57dc",
+    "_n51_wifi_core_code_fffffff007ff7340",
+    "_n51_wifi_core_code_fffffff007ff73c0",
+    "_n51_wifi_core_code_fffffff007ff7470",
+    "_n51_wifi_core_code_fffffff007ff75d4",
+    "_n51_wifi_core_code_fffffff007ff86c8",
+    "_n51_wifi_core_code_fffffff007ff8728",
+    "_n51_wifi_core_code_fffffff007ff8730",
+    "_n51_wifi_core_code_fffffff007ff89cc",
+    "_n51_wifi_core_code_fffffff007ff8a00",
+    "_n51_wifi_core_code_fffffff007ff8a34",
+    "_n51_wifi_core_code_fffffff007ff8a90",
+    "_n51_wifi_core_code_fffffff007ff8b00",
+    "_n51_wifi_core_code_fffffff007ff8b08",
+    "_n51_wifi_core_code_fffffff007ff8b24",
+    "_n51_wifi_core_code_fffffff007ff8bc4",
+    "_n51_wifi_core_code_fffffff007ff8bd4",
+    "_n51_wifi_core_code_fffffff007ff8cc0",
+    "_n51_wifi_core_code_fffffff007ff8d4c",
+    "_n51_wifi_core_code_fffffff007ff8dbc",
+    "_n51_wifi_core_code_fffffff007ff9044",
+    "_n51_wifi_core_code_fffffff007ff9054",
+    "_n51_wifi_core_code_fffffff007ff90cc",
+    "_n51_wifi_core_code_fffffff007ff91f4",
+    "_n51_wifi_core_code_fffffff007ff94f8",
+    "_n51_wifi_core_code_fffffff007ff9770",
+    "_n51_wifi_core_code_fffffff007ffa02c",
+    "_n51_wifi_core_code_fffffff007ffa048",
+    "_n51_wifi_core_code_fffffff007ffaa0c",
+    "_n51_wifi_core_code_fffffff007ffb86c",
+    "_n51_wifi_core_code_fffffff007ffb874",
+    "_n51_wifi_core_code_fffffff007ffb87c",
+    "_n51_wifi_core_code_fffffff007ffb884",
+    "_n51_wifi_core_code_fffffff007ffb890",
+    "_n51_wifi_core_code_fffffff007ffb8a0",
+    "_n51_wifi_core_code_fffffff007ffb8a8",
+    "_n51_wifi_core_code_fffffff007ffb8b8",
+    "_n51_wifi_core_code_fffffff007ffb8c0",
+    "_n51_wifi_core_code_fffffff007ffb92c",
+    "_n51_wifi_core_code_fffffff007ffb95c",
+    "_n51_wifi_core_code_fffffff007ffb9f8",
+    "_n51_wifi_core_code_fffffff007ffba04",
+    "_n51_wifi_core_code_fffffff007ffba10",
+    "_n51_wifi_core_code_fffffff007ffbcfc",
+    "_n51_wifi_core_code_fffffff007ffc0e0",
+    "_n51_wifi_core_code_fffffff007ffc510",
+    "_n51_wifi_core_code_fffffff007ffcb64",
+    "_n51_wifi_core_code_fffffff007ffcbd0",
+    "_n51_wifi_core_code_fffffff007ffcf74",
+    "_n51_wifi_core_code_fffffff007ffcfc4",
+    "_n51_wifi_core_code_fffffff007ffd154",
+    "_n51_wifi_core_code_fffffff007ffd190",
+    "_n51_wifi_core_code_fffffff007ffd460",
+    "_n51_wifi_core_code_fffffff007ffd4f0",
+    "_n51_wifi_core_code_fffffff007ffd548",
+    "_n51_wifi_core_code_fffffff007ffd57c",
+    "_n51_wifi_core_code_fffffff007ffd5c0",
+    "_n51_wifi_core_code_fffffff007ffd5d4",
+    "_n51_wifi_core_code_fffffff007ffd99c",
+    "_n51_wifi_core_code_fffffff007ffd9c0",
+    "_n51_wifi_core_code_fffffff007ffd9e0",
+    "_n51_wifi_core_code_fffffff007ffda2c",
+    "_n51_wifi_core_code_fffffff007ffda58",
+    "_n51_wifi_core_code_fffffff007ffdb20",
+    "_n51_wifi_core_code_fffffff007ffdb78",
+    "_n51_wifi_core_code_fffffff007ffdbb0",
+    "_n51_wifi_core_code_fffffff007ffdbc0",
+    "_n51_wifi_core_code_fffffff007ffdbdc",
+    "_n51_wifi_core_code_fffffff007ffdc40",
+    "_n51_wifi_core_code_fffffff007ffdd58",
+    "_n51_wifi_core_code_fffffff007ffde60",
+    "_n51_wifi_core_code_fffffff007ffe014",
+    "_n51_wifi_core_code_fffffff007ffe024",
+    "_n51_wifi_core_code_fffffff007ffe034",
+    "_n51_wifi_core_code_fffffff007ffe070",
+    "_n51_wifi_core_code_fffffff007ffe088",
+    "_n51_wifi_core_code_fffffff007ffe2ec",
+    "_n51_wifi_core_code_fffffff007ffe4a8",
+    "_n51_wifi_core_code_fffffff007ffe524",
+    "_n51_wifi_core_code_fffffff007ffe52c",
+    "_n51_wifi_core_code_fffffff007ffe558",
+    "_n51_wifi_core_code_fffffff007ffe5f8",
+    "_n51_wifi_core_code_fffffff007ffe688",
+    "_n51_wifi_core_code_fffffff007ffe6a8",
+    "_n51_wifi_core_code_fffffff007ffe6d8",
+    "_n51_wifi_core_code_fffffff007ffe70c",
+    "_n51_wifi_core_code_fffffff007ffe74c",
+    "_n51_wifi_core_code_fffffff007ffe858",
+    "_n51_wifi_core_code_fffffff007ffe870",
+    "_n51_wifi_core_code_fffffff007ffe8ac",
+    "_n51_wifi_core_code_fffffff007ffe8d4",
+    "_n51_wifi_core_code_fffffff007ffe998",
+    "_n51_wifi_core_code_fffffff007ffec8c",
+    "_n51_wifi_core_code_fffffff007ffecfc",
+    "_n51_wifi_core_code_fffffff007fff02c",
+    "_n51_wifi_core_code_fffffff007fff260",
+    "_n51_wifi_core_code_fffffff007fff434",
+    "_n51_wifi_core_code_fffffff007fff538",
+    "_n51_wifi_core_code_fffffff007fff540",
+    "_n51_wifi_core_code_fffffff007fff5ec",
+    "_n51_wifi_core_code_fffffff007fff6d0",
+    "_n51_wifi_core_code_fffffff007fff768",
+    "_n51_wifi_core_code_fffffff007fff7b4",
+    "_n51_wifi_core_code_fffffff007fff8fc",
+    "_n51_wifi_core_code_fffffff007fff9f4",
+    "_n51_wifi_core_code_fffffff007fffaf4",
+    "_n51_wifi_core_code_fffffff007fffc7c",
+    "_n51_wifi_core_code_fffffff007fffeb4",
+    "_n51_wifi_core_code_fffffff007ffff0c",
+    "_n51_wifi_core_code_fffffff007ffff1c",
+    "_n51_wifi_core_code_fffffff007ffff2c",
+    "_n51_wifi_core_code_fffffff007ffff34",
+    "_n51_wifi_core_code_fffffff007ffff3c",
+    "_n51_wifi_core_code_fffffff007ffffa8",
+    "_n51_wifi_core_code_fffffff00800003c",
+    "_n51_wifi_core_code_fffffff008000548",
+    "_n51_wifi_core_code_fffffff008000798",
+    "_n51_wifi_core_code_fffffff008000934",
+    "_n51_wifi_core_code_fffffff0080009a0",
+    "_n51_wifi_core_code_fffffff008000a80",
+    "_n51_wifi_core_code_fffffff008000b60",
+    "_n51_wifi_core_code_fffffff008000c40",
+    "_n51_wifi_core_code_fffffff008000d28",
+    "_n51_wifi_core_code_fffffff008000e04",
+    "_n51_wifi_core_code_fffffff008000ee0",
+    "_n51_wifi_core_code_fffffff008000fbc",
+    "_n51_wifi_core_code_fffffff0080011e4",
+    "_n51_wifi_core_ioctl13"
+  ],
+  "joint_scope": "Current joint link has0 unresolved virtual methods plus17 helper entries; metadata-only table dependencies are resolved against the recovered units",
+  "verification": {
+    "tests": 4,
+    "scenarios": 5,
+    "scope": "Actual Core metadata allocator/destructor wrappers/shared symbols, native prefix placement and Legacy tail. Framework constructors/meta APIs are boundaries. Unimplemented Core method references stay unresolved and are never executed as stubs"
+  },
+  "controller_dispatch_verification": {
+    "tests": 8,
+    "scenarios": 93,
+    "report": "build/apple/s5l8960x/wifi/controller-slots-differential.json",
+    "scope": "Actual old/native Controller fallback, forwarding, flags, allocation/release, packet input and termination bodies; actual Core feature queries, reordered event method and coalesce outputs. Explicit framework/callback boundaries; distinct modern Core layouts seeded only for comparison, never reused in the port"
+  },
+  "hardware_verified": false,
+  "request_command_static_verification": "RequestCommandRecovery.json"
+}

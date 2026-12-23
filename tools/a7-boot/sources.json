@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "reference": "https://checkra.in/1337",
+  "artifacts": {
+    "checkra1n-0.1337.3": {
+      "path": "bin/checkra1n-0.1337.3",
+      "url": "https://assets.checkra.in/downloads/preview/0.1337.3/checkra1n-linux-x86_64",
+      "bytes": 554232
+    },
+    "checkra1n-0.1337.2": {
+      "path": "bin/checkra1n-0.1337.2",
+      "url": "https://assets.checkra.in/downloads/preview/0.1337.2/checkra1n-linux-x86_64",
+      "bytes": 560536
+    },
+    "Pongo-2.6.1.bin": {
+      "path": "payloads/Pongo-2.6.1.bin",
+      "url": "https://github.com/checkra1n/PongoOS/releases/download/2.6.1/Pongo.bin",
+      "bytes": 254032
+    },
+    "pongoterm": {
+      "path": "bin/pongoterm",
+      "url": "https://github.com/checkra1n/PongoOS",
+      "bytes": 26672
+    },
+    "Pongo-palera1n-usbfix-f7965441.bin": {
+      "path": "payloads/Pongo-palera1n-usbfix-f7965441.bin",
+      "url": "https://github.com/palera1n/PongoOS/tree/iOS15-usbfix",
+      "commit": "f7965441393997880df5fd1133a5e6ebe8b4832d",
+      "bytes": 238160,
+      "build": "make -j4 build/Pongo.bin CC=clang EMBEDDED_CC=clang LLVM_CONFIG=llvm-config EMBEDDED_LD=tools/prefix/bin/arm-apple-darwin11-ld"
+    },
+    "Pongo-a7stock1.bin": {
+      "path": "payloads/Pongo-a7stock1.bin",
+      "url": "https://github.com/palera1n/PongoOS/tree/iOS15-usbfix",
+      "commit": "f7965441393997880df5fd1133a5e6ebe8b4832d",
+      "local_patch": "patches/platforms/apple/s5l8960x/pongo-stock-handoff.patch"
+    },
+    "pongoterm-a7": {
+      "path": "bin/pongoterm-a7",
+      "url": "https://github.com/palera1n/PongoOS/tree/iOS15-usbfix",
+      "commit": "f7965441393997880df5fd1133a5e6ebe8b4832d",
+      "local_patch": "patches/host/pongoterm-preserve-configuration-and-pace.patch",
+      "bytes": 26776
+    }
+  },
+  "source_checkouts": {
+    "pongoOS-usbfix": {
+      "path": "boot/pongoOS",
+      "repository": "https://github.com/palera1n/PongoOS.git",
+      "branch": "iOS15-usbfix",
+      "commit": "f7965441393997880df5fd1133a5e6ebe8b4832d",
+      "newlib_commit": "f9ea5054de8fb51dff6f6d3c2e7cdd4aa89744b8",
+      "assessment": "A7 handoff ABI 2 retained. A7 avoids unsupported generic SEP mailbox and restores iBoot shadow-fuse lock at handoff. Automatic fix verified with native iOS12 SEP load/runtime ping and iOS13 SEPOS alive/DataB unlocked; SEPFW loader tail relocation passed 110-second capture.",
+      "device_version": "2.6.3-f7965441-a7stock1",
+      "patches": [
+        "patches/platforms/apple/s5l8960x/pongo-a7-handoff-trace.patch",
+        "patches/platforms/apple/s5l8960x/pongo-stock-handoff.patch",
+        "patches/host/pongoterm-preserve-configuration-and-pace.patch"
+      ]
+    }
+  }
+}

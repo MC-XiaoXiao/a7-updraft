@@ -1,0 +1,374 @@
+{
+  "author": "Apple Inc.",
+  "parent": "IOEventSource",
+  "parent_bytes": [
+    72,
+    72
+  ],
+  "parent_virtuals": [
+    26,
+    27
+  ],
+  "meta_bytes": [
+    40,
+    40
+  ],
+  "meta_virtuals": [
+    13,
+    14
+  ],
+  "classes": {
+    "AppleBCMWLANByteRing": {
+      "abstract": true,
+      "parent": "IOEventSource",
+      "instance_bytes": [
+        80,
+        80
+      ],
+      "reference_meta_object": "0xfffffff0088e48e0",
+      "reference_meta_vtable": "0xfffffff007485c58",
+      "meta_overrides": {
+        "0": "0xfffffff008032abc",
+        "1": "0xfffffff008032ac0",
+        "13": "0xfffffff008032ac4"
+      },
+      "initializer": "0xfffffff008032ae0",
+      "terminator": "0xfffffff008032b58",
+      "abstract_allocator": {
+        "entry": "0xfffffff008032ac4",
+        "original_instructions": [
+          "mov x0, #0",
+          "ret"
+        ],
+        "contract": "Actual abstract MetaClass returns null; no instance table or new failure stub is synthesized"
+      }
+    },
+    "AppleBCMWLANItemRing": {
+      "abstract": true,
+      "parent": "AppleBCMWLANByteRing",
+      "instance_bytes": [
+        112,
+        112
+      ],
+      "reference_meta_object": "0xfffffff0088e4908",
+      "reference_meta_vtable": "0xfffffff007485cd8",
+      "meta_overrides": {
+        "0": "0xfffffff008032ad0",
+        "1": "0xfffffff008032ad4",
+        "13": "0xfffffff008032ad8"
+      },
+      "initializer": "0xfffffff008032ae0",
+      "terminator": "0xfffffff008032b58",
+      "abstract_allocator": {
+        "entry": "0xfffffff008032ad8",
+        "original_instructions": [
+          "mov x0, #0",
+          "ret"
+        ],
+        "contract": "Actual abstract MetaClass returns null; no instance table or new failure stub is synthesized"
+      }
+    },
+    "AppleBCMWLANRxByteRing": {
+      "abstract": true,
+      "parent": "AppleBCMWLANByteRing",
+      "instance_bytes": [
+        88,
+        88
+      ],
+      "reference_meta_object": "0xfffffff0088e4a48",
+      "reference_meta_vtable": "0xfffffff007486c68",
+      "meta_overrides": {
+        "0": "0xfffffff00804803c",
+        "1": "0xfffffff008048040",
+        "13": "0xfffffff008048044"
+      },
+      "initializer": "0xfffffff00804804c",
+      "terminator": "0xfffffff00804808c",
+      "abstract_allocator": {
+        "entry": "0xfffffff008048044",
+        "original_instructions": [
+          "mov x0, #0",
+          "ret"
+        ],
+        "contract": "Actual abstract MetaClass returns null; no instance table or new failure stub is synthesized"
+      }
+    },
+    "AppleBCMWLANParseRing": {
+      "abstract": false,
+      "parent": "AppleBCMWLANRxByteRing",
+      "instance_bytes": [
+        120,
+        120
+      ],
+      "reference_meta_object": "0xfffffff0088e4770",
+      "reference_meta_vtable": "0xfffffff007482818",
+      "meta_overrides": {
+        "0": "0xfffffff007fecbd0",
+        "1": "0xfffffff007fecbd4",
+        "13": "0xfffffff007fecbd8"
+      },
+      "initializer": "0xfffffff007fecc28",
+      "terminator": "0xfffffff007fecc68",
+      "reference_vtable": "0xfffffff0074826b8",
+      "virtual_slots": [
+        41,
+        42
+      ],
+      "prefix_overrides": {
+        "0": "0xfffffff007fec03c",
+        "1": "0xfffffff007fec040",
+        "7": "0xfffffff007fec058",
+        "13": "0xfffffff007fec064",
+        "15": "0xfffffff007fec0b8"
+      },
+      "tail": [
+        "0xfffffff007fec174",
+        "0xfffffff007fec178",
+        "0xfffffff007fec190",
+        "0xfffffff007fec198",
+        "0xfffffff007fec1a0",
+        "0xfffffff007fec1a8",
+        "0xfffffff007fec1ec",
+        "0xfffffff007fec2b4",
+        "0xfffffff007fec398",
+        "0xfffffff007fec430",
+        "0xfffffff008048008",
+        "0xfffffff007fec948",
+        "0xfffffff007fec950",
+        "0xfffffff007fec958",
+        "0xfffffff007fec95c"
+      ]
+    }
+  },
+  "functions": [
+    {
+      "entry": "0xfffffff007fec03c",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANParseRing"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fec040",
+      "words": 6,
+      "owners": [
+        "AppleBCMWLANParseRing"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fec058",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANParseRing"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fecbd0",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANParseRing"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fecbd4",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANParseRing"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fecbd8",
+      "words": 20,
+      "owners": [
+        "AppleBCMWLANParseRing"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fecc28",
+      "words": 16,
+      "owners": [
+        "AppleBCMWLANParseRing"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fecc68",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANParseRing"
+      ]
+    },
+    {
+      "entry": "0xfffffff008032abc",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANByteRing"
+      ]
+    },
+    {
+      "entry": "0xfffffff008032ac0",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANByteRing"
+      ]
+    },
+    {
+      "entry": "0xfffffff008032ac4",
+      "words": 2,
+      "owners": [
+        "AppleBCMWLANByteRing"
+      ]
+    },
+    {
+      "entry": "0xfffffff008032ad0",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANItemRing"
+      ]
+    },
+    {
+      "entry": "0xfffffff008032ad4",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANItemRing"
+      ]
+    },
+    {
+      "entry": "0xfffffff008032ad8",
+      "words": 2,
+      "owners": [
+        "AppleBCMWLANItemRing"
+      ]
+    },
+    {
+      "entry": "0xfffffff008032ae0",
+      "words": 30,
+      "owners": [
+        "AppleBCMWLANByteRing",
+        "AppleBCMWLANItemRing"
+      ]
+    },
+    {
+      "entry": "0xfffffff008032b58",
+      "words": 9,
+      "owners": [
+        "AppleBCMWLANByteRing",
+        "AppleBCMWLANItemRing"
+      ]
+    },
+    {
+      "entry": "0xfffffff00804803c",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANRxByteRing"
+      ]
+    },
+    {
+      "entry": "0xfffffff008048040",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANRxByteRing"
+      ]
+    },
+    {
+      "entry": "0xfffffff008048044",
+      "words": 2,
+      "owners": [
+        "AppleBCMWLANRxByteRing"
+      ]
+    },
+    {
+      "entry": "0xfffffff00804804c",
+      "words": 16,
+      "owners": [
+        "AppleBCMWLANRxByteRing"
+      ]
+    },
+    {
+      "entry": "0xfffffff00804808c",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANRxByteRing"
+      ]
+    }
+  ],
+  "storage": {
+    "0xfffffff0088e48e0": {
+      "name": "AppleBCMWLANByteRing",
+      "kind": "OSMetaClass",
+      "bytes": 40
+    },
+    "0xfffffff0088e4908": {
+      "name": "AppleBCMWLANItemRing",
+      "kind": "OSMetaClass",
+      "bytes": 40
+    },
+    "0xfffffff0088e4a48": {
+      "name": "AppleBCMWLANRxByteRing",
+      "kind": "OSMetaClass",
+      "bytes": 40
+    },
+    "0xfffffff0088e4770": {
+      "name": "AppleBCMWLANParseRing",
+      "kind": "OSMetaClass",
+      "bytes": 40
+    }
+  },
+  "initializers": [
+    "0xfffffff007fecc28",
+    "0xfffffff008032ae0",
+    "0xfffffff00804804c"
+  ],
+  "terminators": [
+    "0xfffffff007fecc68",
+    "0xfffffff008032b58",
+    "0xfffffff00804808c"
+  ],
+  "initializer_evidence": "Original __DATA/__kmod_init8788000,9208 bytes; preserve selected entry order and shared ByteRing/ItemRing record once",
+  "terminator_evidence": "Original __DATA/__kmod_term878a3f8,9104 bytes; preserve selected entry order",
+  "original_words": 121,
+  "page_consumers": 22,
+  "parent_binding_evidence": "Actual old IOEventSource26-slot table compared with the complete41-slot ParseRing table. Retain native27-slot prefix, five proved source overrides and all15 source tail methods. Native and source base sizes both72, so all Legacy instance fields stay at their original offsets",
+  "scope": "Actual abstract ByteRing/ItemRing/RxByteRing metadata and concrete ParseRing table; source virtual/helper bodies remain required",
+  "hardware_verified": false,
+  "source": "AppleBCMWLANCoreRingMetadata.S",
+  "status": "Actual four-class ring chain, MetaClass storage and complete ParseRing table compiled and jointly linked; full helper/data/native/family closure remains unfinished",
+  "parent_contract": "The actual old and native IOEventSource instances are72 bytes, with26 and27 virtual slots. Source-owned ByteRing80, ItemRing112, RxByteRing88 and ParseRing120 instances retain their original fields. Concrete overrides and all15 source tail methods are relocated into the native prefix",
+  "abstract_allocators": "All three abstract MetaClass allocators retain their original mov x0,0;ret. No abstract instance table or substitute allocation body is synthesized",
+  "registration_order": "Retain the three actual original kmod-array entries: ParseRing, shared ByteRing/ItemRing, RxByteRing. The shared initializer and terminator occur once",
+  "source_table_targets": {
+    "unique_targets": 32,
+    "unresolved": [],
+    "scope": "These ring tables only; full driver dependencies remain in the joint link"
+  },
+  "callbacks": "CoreAuxiliaryABIProof.json ring_callbacks: original ring owner24 matches native IOEventSource init, live callbacks80/88 and original argument registers are preserved. Dispatcher and parser are included in AppleBCMWLANCoreAuxiliary.S",
+  "static_page_audit": {
+    "page_definitions": 22,
+    "unsupported_semantic_reads": {},
+    "possible_call_arguments": {}
+  },
+  "verification": {
+    "tests": 0,
+    "scenarios": 0,
+    "status": "compiled-and-statically-verified",
+    "classes": 4,
+    "functions": 21,
+    "original_words": 121,
+    "equivalent_mov_immediate_encodings": [
+      "0xfffffff007fec04c",
+      "0xfffffff007fecbe4",
+      "0xfffffff007fecc48",
+      "0xfffffff008032b30"
+    ],
+    "virtual_entries": 98,
+    "initializers": 3,
+    "terminators": 3,
+    "abstract_allocator_original_null_verified": true,
+    "symbol_cache_cells": 0,
+    "scope": "Original instruction bytes, relocation targets, complete native-prefix/source-override tables and zero-filled storage only; no driver instruction execution",
+    "hardware_verified": false
+  },
+  "joint_partial_link": {
+    "objects": 54,
+    "remaining_dependencies": 17
+  }
+}

@@ -1,0 +1,2053 @@
+{
+  "build": "19H422",
+  "ios": "15.8.8",
+  "board": "j96ap",
+  "architecture": "arm64",
+  "cache_uuid": "867914564d9737bdbbea4b43f8e4724f",
+  "image": "/System/Library/Frameworks/Metal.framework/Metal",
+  "base": "0x19978f000",
+  "classes": {
+    "MTLTextureDescriptorInternal": {
+      "instance_start": 8,
+      "instance_size": 200,
+      "address": "0x1f2f47a18",
+      "super_address": "0x1f2f479f0",
+      "isa_address": "0x1f2f47a68",
+      "methods": [
+        {
+          "selector": "setCpuCacheMode:",
+          "types": "v24@0:8Q16",
+          "imp": "0x1997a829c"
+        },
+        {
+          "selector": "descriptorPrivate",
+          "types": "r^{MTLTextureDescriptorPrivate=QQQQQQQQBQBBIBQ(?=QQ)QQBBQQQqQQQ}16@0:8",
+          "imp": "0x1997a2438"
+        },
+        {
+          "selector": "setDepth:",
+          "types": "v24@0:8Q16",
+          "imp": "0x1997c72f0"
+        },
+        {
+          "selector": "usage",
+          "types": "Q16@0:8",
+          "imp": "0x1997c4774"
+        },
+        {
+          "selector": "depth",
+          "types": "Q16@0:8",
+          "imp": "0x1997b0b3c"
+        },
+        {
+          "selector": "textureUsage",
+          "types": "Q16@0:8",
+          "imp": "0x19980d264"
+        },
+        {
+          "selector": "allowGPUOptimizedContents",
+          "types": "B16@0:8",
+          "imp": "0x19980d1c8"
+        },
+        {
+          "selector": "isDrawable",
+          "types": "B16@0:8",
+          "imp": "0x19980d380"
+        },
+        {
+          "selector": "resourceOptions",
+          "types": "Q16@0:8",
+          "imp": "0x1997a9da8"
+        },
+        {
+          "selector": "setHazardTrackingMode:",
+          "types": "v24@0:8Q16",
+          "imp": "0x19980d244"
+        },
+        {
+          "selector": "setSwizzle:",
+          "types": "v20@0:8{?=CCCC}16",
+          "imp": "0x19980d27c"
+        },
+        {
+          "selector": "setArrayLength:",
+          "types": "v24@0:8Q16",
+          "imp": "0x1997c7490"
+        },
+        {
+          "selector": "textureType",
+          "types": "Q16@0:8",
+          "imp": "0x1997bc3ec"
+        },
+        {
+          "selector": "setRotation:",
+          "types": "v24@0:8Q16",
+          "imp": "0x1997c7988"
+        },
+        {
+          "selector": "setStorageMode:",
+          "types": "v24@0:8Q16",
+          "imp": "0x1997a836c"
+        },
+        {
+          "selector": "setWidth:",
+          "types": "v24@0:8Q16",
+          "imp": "0x1997b3f40"
+        },
+        {
+          "selector": "swizzle",
+          "types": "{?=CCCC}16@0:8",
+          "imp": "0x19980d290"
+        },
+        {
+          "selector": "pixelFormat",
+          "types": "Q16@0:8",
+          "imp": "0x1997b6048"
+        },
+        {
+          "selector": "setIsDrawable:",
+          "types": "v20@0:8B16",
+          "imp": "0x19980d36c"
+        },
+        {
+          "selector": "width",
+          "types": "Q16@0:8",
+          "imp": "0x1997a3398"
+        },
+        {
+          "selector": "compressionFootprint",
+          "types": "Q16@0:8",
+          "imp": "0x19979117c"
+        },
+        {
+          "selector": "validateWithDevice:",
+          "types": "B24@0:8@16",
+          "imp": "0x1997a5248"
+        },
+        {
+          "selector": "setResourceOptions:",
+          "types": "v24@0:8Q16",
+          "imp": "0x1997c6d3c"
+        },
+        {
+          "selector": "setCompressionFootprint:",
+          "types": "v24@0:8Q16",
+          "imp": "0x19980d2f4"
+        },
+        {
+          "selector": "setSwizzleKey:",
+          "types": "v20@0:8I16",
+          "imp": "0x1997b6d18"
+        },
+        {
+          "selector": "formattedDescription:",
+          "types": "@24@0:8Q16",
+          "imp": "0x19980cc80"
+        },
+        {
+          "selector": "storageMode",
+          "types": "Q16@0:8",
+          "imp": "0x1997bdde4"
+        },
+        {
+          "selector": "rotation",
+          "types": "Q16@0:8",
+          "imp": "0x1997c261c"
+        },
+        {
+          "selector": "setSampleCount:",
+          "types": "v24@0:8Q16",
+          "imp": "0x1997c7ff8"
+        },
+        {
+          "selector": "setLossyCompressionMode:",
+          "types": "v24@0:8q16",
+          "imp": "0x19980d34c"
+        },
+        {
+          "selector": "setPixelFormat:",
+          "types": "v24@0:8Q16",
+          "imp": "0x1997a4ba8"
+        },
+        {
+          "selector": "setCompressionType:",
+          "types": "v24@0:8q16",
+          "imp": "0x19980d31c"
+        },
+        {
+          "selector": "hash",
+          "types": "Q16@0:8",
+          "imp": "0x19980cbd4"
+        },
+        {
+          "selector": "sparseSurfaceDefaultValue",
+          "types": "Q16@0:8",
+          "imp": "0x19980d1a0"
+        },
+        {
+          "selector": "setUsage:",
+          "types": "v24@0:8Q16",
+          "imp": "0x1997ad560"
+        },
+        {
+          "selector": "mipmapLevelCount",
+          "types": "Q16@0:8",
+          "imp": "0x1997a6224"
+        },
+        {
+          "selector": "setTextureUsage:",
+          "types": "v24@0:8Q16",
+          "imp": "0x19980d270"
+        },
+        {
+          "selector": "arrayLength",
+          "types": "Q16@0:8",
+          "imp": "0x19980d18c"
+        },
+        {
+          "selector": "init",
+          "types": "@16@0:8",
+          "imp": "0x1997a2cf8"
+        },
+        {
+          "selector": "writeSwizzleEnabled",
+          "types": "B16@0:8",
+          "imp": "0x19980d2cc"
+        },
+        {
+          "selector": "swizzleKey",
+          "types": "I16@0:8",
+          "imp": "0x19980d2a4"
+        },
+        {
+          "selector": "compressionType",
+          "types": "q16@0:8",
+          "imp": "0x19980d308"
+        },
+        {
+          "selector": "framebufferOnly",
+          "types": "B16@0:8",
+          "imp": "0x19980d358"
+        },
+        {
+          "selector": "setFramebufferOnly:",
+          "types": "v20@0:8B16",
+          "imp": "0x1997c6d24"
+        },
+        {
+          "selector": "isEqual:",
+          "types": "B24@0:8@16",
+          "imp": "0x19980cb5c"
+        },
+        {
+          "selector": "cpuCacheMode",
+          "types": "Q16@0:8",
+          "imp": "0x1997911a4"
+        },
+        {
+          "selector": "lossyCompressionMode",
+          "types": "q16@0:8",
+          "imp": "0x19980d340"
+        },
+        {
+          "selector": "protectionOptions",
+          "types": "Q16@0:8",
+          "imp": "0x1997a62d8"
+        },
+        {
+          "selector": "setForceResourceIndex:",
+          "types": "v20@0:8B16",
+          "imp": "0x19980d204"
+        },
+        {
+          "selector": "height",
+          "types": "Q16@0:8",
+          "imp": "0x1997a153c"
+        },
+        {
+          "selector": "setResourceIndex:",
+          "types": "v24@0:8Q16",
+          "imp": "0x19980d218"
+        },
+        {
+          "selector": "setProtectionOptions:",
+          "types": "v24@0:8Q16",
+          "imp": "0x1997a2424"
+        },
+        {
+          "selector": "setHeight:",
+          "types": "v24@0:8Q16",
+          "imp": "0x1997bd1f0"
+        },
+        {
+          "selector": "setTextureType:",
+          "types": "v24@0:8Q16",
+          "imp": "0x1997b0b2c"
+        },
+        {
+          "selector": "sampleCount",
+          "types": "Q16@0:8",
+          "imp": "0x19980d178"
+        },
+        {
+          "selector": "forceResourceIndex",
+          "types": "B16@0:8",
+          "imp": "0x19980d1f0"
+        },
+        {
+          "selector": "compressionMode",
+          "types": "Q16@0:8",
+          "imp": "0x199791190"
+        },
+        {
+          "selector": "setCompressionMode:",
+          "types": "v24@0:8Q16",
+          "imp": "0x19980d2e0"
+        },
+        {
+          "selector": "resourceIndex",
+          "types": "Q16@0:8",
+          "imp": "0x1997acf2c"
+        },
+        {
+          "selector": "setWriteSwizzleEnabled:",
+          "types": "v20@0:8B16",
+          "imp": "0x19980d2b8"
+        },
+        {
+          "selector": "copyWithZone:",
+          "types": "@24@0:8^{_NSZone=}16",
+          "imp": "0x19980cbfc"
+        },
+        {
+          "selector": "description",
+          "types": "@16@0:8",
+          "imp": "0x19980d168"
+        },
+        {
+          "selector": "setAllowGPUOptimizedContents:",
+          "types": "v20@0:8B16",
+          "imp": "0x19980d1dc"
+        },
+        {
+          "selector": "setSparseSurfaceDefaultValue:",
+          "types": "v24@0:8Q16",
+          "imp": "0x19980d1b4"
+        },
+        {
+          "selector": "setMipmapLevelCount:",
+          "types": "v24@0:8Q16",
+          "imp": "0x1997c2608"
+        },
+        {
+          "selector": "hazardTrackingMode",
+          "types": "Q16@0:8",
+          "imp": "0x19980d22c"
+        }
+      ],
+      "ivars": [
+        {
+          "name": "_private",
+          "types": "{MTLTextureDescriptorPrivate=\"textureType\"Q\"pixelFormat\"Q\"width\"Q\"height\"Q\"depth\"Q\"mipmapLevelCount\"Q\"sampleCount\"Q\"arrayLength\"Q\"zeroFill\"B\"rotation\"Q\"framebufferOnly\"B\"isDrawable\"B\"swizzle\"I\"writeSwizzleEnabled\"B\"compressionMode\"Q\"\"(?=\"textureUsage\"Q\"usage\"Q)\"resourceOptions\"Q\"sparseSurfaceDefaultValue\"Q\"allowGPUOptimizedContents\"B\"forceResourceIndex\"B\"resourceIndex\"Q\"protectionOptions\"Q\"compressionFootprint\"Q\"compressionType\"q\"resolvedUsage\"Q\"cpuCacheMode\"Q\"storageMode\"Q}",
+          "offset": 8,
+          "size": 192,
+          "alignment_log2": 3
+        }
+      ],
+      "class_methods": [],
+      "super": "MTLTextureDescriptor"
+    },
+    "MTLIOAccelResource": {
+      "instance_start": 24,
+      "instance_size": 296,
+      "address": "0x1f2f47bd0",
+      "super_address": "0x1f2f48f08",
+      "isa_address": "0x1f2f47bf8",
+      "methods": [
+        {
+          "selector": "waitUntilComplete",
+          "types": "v16@0:8",
+          "imp": "0x1998155d4"
+        },
+        {
+          "selector": "resourceOptions",
+          "types": "Q16@0:8",
+          "imp": "0x199815488"
+        },
+        {
+          "selector": "makeAliasable",
+          "types": "v16@0:8",
+          "imp": "0x199816214"
+        },
+        {
+          "selector": "device",
+          "types": "@16@0:8",
+          "imp": "0x199815c40"
+        },
+        {
+          "selector": "retainedLabel",
+          "types": "@16@0:8",
+          "imp": "0x1998153fc"
+        },
+        {
+          "selector": "allocationID",
+          "types": "Q16@0:8",
+          "imp": "0x199816458"
+        },
+        {
+          "selector": "initWithResource:",
+          "types": "@24@0:8@16",
+          "imp": "0x199815a00"
+        },
+        {
+          "selector": "doesAliasAllResources:count:",
+          "types": "B32@0:8r^@16Q24",
+          "imp": "0x1998162ec"
+        },
+        {
+          "selector": "isAliasable",
+          "types": "B16@0:8",
+          "imp": "0x1998161f8"
+        },
+        {
+          "selector": "storageMode",
+          "types": "Q16@0:8",
+          "imp": "0x199815474"
+        },
+        {
+          "selector": "resourceSize",
+          "types": "Q16@0:8",
+          "imp": "0x199815c90"
+        },
+        {
+          "selector": "setLabel:",
+          "types": "v24@0:8@16",
+          "imp": "0x199815320"
+        },
+        {
+          "selector": "resourceID",
+          "types": "I16@0:8",
+          "imp": "0x199815c7c"
+        },
+        {
+          "selector": "label",
+          "types": "@16@0:8",
+          "imp": "0x199815444"
+        },
+        {
+          "selector": "isPurgeable",
+          "types": "B16@0:8",
+          "imp": "0x19981557c"
+        },
+        {
+          "selector": "copyAnnotations",
+          "types": "^{__CFArray=}16@0:8",
+          "imp": "0x199815ff4"
+        },
+        {
+          "selector": "cpuCacheMode",
+          "types": "Q16@0:8",
+          "imp": "0x199815460"
+        },
+        {
+          "selector": "doesAliasResource:",
+          "types": "B24@0:8@16",
+          "imp": "0x19981625c"
+        },
+        {
+          "selector": "setPurgeableState:",
+          "types": "Q24@0:8Q16",
+          "imp": "0x199815cec"
+        },
+        {
+          "selector": "protectionOptions",
+          "types": "Q16@0:8",
+          "imp": "0x199815ca8"
+        },
+        {
+          "selector": "setResponsibleProcess:",
+          "types": "v20@0:8i16",
+          "imp": "0x199815540"
+        },
+        {
+          "selector": "initMemoryless:descriptor:",
+          "types": "@32@0:8@16@24",
+          "imp": "0x199815928"
+        },
+        {
+          "selector": "setOwnerWithIdentity:",
+          "types": "i20@0:8I16",
+          "imp": "0x19981644c"
+        },
+        {
+          "selector": "gpuAddress",
+          "types": "Q16@0:8",
+          "imp": "0x199815c68"
+        },
+        {
+          "selector": "doesAliasAnyResources:count:",
+          "types": "B32@0:8r^@16Q24",
+          "imp": "0x19981635c"
+        },
+        {
+          "selector": "heap",
+          "types": "@16@0:8",
+          "imp": "0x199816198"
+        },
+        {
+          "selector": "isComplete",
+          "types": "B16@0:8",
+          "imp": "0x1998155a4"
+        },
+        {
+          "selector": "initStandinWithDevice:",
+          "types": "@24@0:8@16",
+          "imp": "0x1998155ec"
+        },
+        {
+          "selector": "heapOffset",
+          "types": "Q16@0:8",
+          "imp": "0x1998161ac"
+        },
+        {
+          "selector": "copyAnnotationDictionary:obj_key_name:obj_dict:",
+          "types": "^{__CFDictionary=}40@0:8Q16^{__CFString=}24^{__CFDictionary=}32",
+          "imp": "0x199815da8"
+        },
+        {
+          "selector": "dealloc",
+          "types": "v16@0:8",
+          "imp": "0x199815b20"
+        },
+        {
+          "selector": "responsibleProcess",
+          "types": "i16@0:8",
+          "imp": "0x199815554"
+        },
+        {
+          "selector": "allocatedSize",
+          "types": "Q16@0:8",
+          "imp": "0x199816424"
+        },
+        {
+          "selector": "virtualAddress",
+          "types": "^v16@0:8",
+          "imp": "0x199815c54"
+        },
+        {
+          "selector": "initWithDevice:options:args:argsSize:",
+          "types": "@44@0:8@16Q24^{IOAccelNewResourceArgs={IOAccelNewResourceData=IISSSSQQCCCCIQQQ(?={?=QQQQI}{?=II[3Q]}{?=IIII[2Q]}{?=II[3Q]})}}32I40",
+          "imp": "0x19981569c"
+        },
+        {
+          "selector": "unfilteredResourceOptions",
+          "types": "Q16@0:8",
+          "imp": "0x1998154d8"
+        },
+        {
+          "selector": "annotateResource:",
+          "types": "v24@0:8^{__CFDictionary=}16",
+          "imp": "0x199815f40"
+        },
+        {
+          "selector": "resourceRef",
+          "types": "^{__IOAccelResource=}16@0:8",
+          "imp": "0x199815568"
+        },
+        {
+          "selector": "hazardTrackingMode",
+          "types": "Q16@0:8",
+          "imp": "0x1998154ec"
+        }
+      ],
+      "ivars": [
+        {
+          "name": "_res",
+          "types": "{_MTLIOAccelResource=\"vendor\"(?=\"reserved\"[4Q])\"info\"{IOAccelResourceInfo=\"iosurface\"^{__IOSurface}\"resourceSize\"b56\"iosurfaceField\"b8\"resourceID\"I}\"sharedAllocationUniqueId\"Q\"cachedAllocationUniqueId\"Q\"gpuAddress\"Q\"device\"@\"MTLIOAccelDevice<MTLDevice>\"\"label\"@\"NSString\"\"globalTraceObjectID\"Q\"labelTraceID\"Q\"resourceRef\"^{__IOAccelResource}\"clientSharedRO\"^{IOAccelClientSharedRO}\"clientSharedRW\"^{IOAccelClientSharedRW}\"virtualAddress\"^v\"options\"Q\"storageMode\"Q\"cpuCacheMode\"Q\"responsibleProcess\"i\"purgeableState\"Q\"purgeableAllowed\"B\"sharedAllocationInfo\"@\"MTLResourceAllocationInfo\"\"cachedAllocationInfo\"@\"MTLResourceAllocationInfo\"\"heap\"@\"MTLIOAccelHeap\"\"resource\"@\"MTLIOAccelResource\"\"offset\"Q\"length\"Q\"pinned\"B\"labelLock\"{os_unfair_lock_s=\"_os_unfair_lock_opaque\"I}}",
+          "offset": 24,
+          "size": 248,
+          "alignment_log2": 3
+        },
+        {
+          "name": "next",
+          "types": "@\"MTLIOAccelResource\"",
+          "offset": 272,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "prev",
+          "types": "@\"MTLIOAccelResource\"",
+          "offset": 280,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "uniqueId",
+          "types": "Q",
+          "offset": 288,
+          "size": 8,
+          "alignment_log2": 3
+        }
+      ],
+      "class_methods": [],
+      "super": "_MTLResource"
+    },
+    "MTLIOAccelTexture": {
+      "instance_start": 296,
+      "instance_size": 505,
+      "address": "0x1f4117a20",
+      "super_address": "0x1f2f47bd0",
+      "isa_address": "0x1f4117a48",
+      "methods": [
+        {
+          "selector": "uniqueIdentifier",
+          "types": "Q16@0:8",
+          "imp": "0x19980ff6c"
+        },
+        {
+          "selector": "usage",
+          "types": "Q16@0:8",
+          "imp": "0x1998106cc"
+        },
+        {
+          "selector": "depth",
+          "types": "Q16@0:8",
+          "imp": "0x1998106fc"
+        },
+        {
+          "selector": "allowGPUOptimizedContents",
+          "types": "B16@0:8",
+          "imp": "0x199810788"
+        },
+        {
+          "selector": "isDrawable",
+          "types": "B16@0:8",
+          "imp": "0x199810760"
+        },
+        {
+          "selector": "makeAliasable",
+          "types": "v16@0:8",
+          "imp": "0x19980e090"
+        },
+        {
+          "selector": "textureType",
+          "types": "Q16@0:8",
+          "imp": "0x1998106ac"
+        },
+        {
+          "selector": "rootResource",
+          "types": "@16@0:8",
+          "imp": "0x19980dfc4"
+        },
+        {
+          "selector": "swizzle",
+          "types": "{?=CCCC}16@0:8",
+          "imp": "0x19980ff70"
+        },
+        {
+          "selector": "isCompressed",
+          "types": "B16@0:8",
+          "imp": "0x199810698"
+        },
+        {
+          "selector": "initWithBuffer:descriptor:offset:bytesPerRow:",
+          "types": "@48@0:8@16@24Q32Q40",
+          "imp": "0x19980fa44"
+        },
+        {
+          "selector": "iosurfacePlane",
+          "types": "Q16@0:8",
+          "imp": "0x199810678"
+        },
+        {
+          "selector": "pixelFormat",
+          "types": "Q16@0:8",
+          "imp": "0x1998106bc"
+        },
+        {
+          "selector": "bufferOffset",
+          "types": "Q16@0:8",
+          "imp": "0x199810544"
+        },
+        {
+          "selector": "initWithMasterBuffer:heapIndex:bufferIndex:bufferOffset:length:descriptor:sysMemRowBytes:vidMemSize:vidMemRowBytes:args:argsSize:",
+          "types": "@92@0:8@16s24s28Q32Q40@48Q56Q64Q72^{IOAccelNewResourceArgs={IOAccelNewResourceData=IISSSSQQCCCCIQQQ(?={?=QQQQI}{?=II[3Q]}{?=IIII[2Q]}{?=II[3Q]})}}80I88",
+          "imp": "0x19980fea8"
+        },
+        {
+          "selector": "width",
+          "types": "Q16@0:8",
+          "imp": "0x1998106dc"
+        },
+        {
+          "selector": "replaceRegion:mipmapLevel:withBytes:bytesPerRow:",
+          "types": "v88@0:8{?={?=QQQ}{?=QQQ}}16Q64r^v72Q80",
+          "imp": "0x1998100c0"
+        },
+        {
+          "selector": "getBytes:bytesPerRow:fromRegion:mipmapLevel:",
+          "types": "v88@0:8^v16Q24{?={?=QQQ}{?=QQQ}}32Q80",
+          "imp": "0x199810074"
+        },
+        {
+          "selector": "initWithTextureInternal:pixelFormat:textureType:levels:slices:swizzle:compressedView:",
+          "types": "@80@0:8@16Q24Q32{_NSRange=QQ}40{_NSRange=QQ}56{?=CCCC}72B76",
+          "imp": "0x19980f1b0"
+        },
+        {
+          "selector": "isFramebufferOnly",
+          "types": "B16@0:8",
+          "imp": "0x19981074c"
+        },
+        {
+          "selector": "isAliasable",
+          "types": "B16@0:8",
+          "imp": "0x19980e040"
+        },
+        {
+          "selector": "formattedDescription:",
+          "types": "@24@0:8Q16",
+          "imp": "0x19980d9a8"
+        },
+        {
+          "selector": "initWithTexture:pixelFormat:textureType:levels:slices:",
+          "types": "@72@0:8@16Q24Q32{_NSRange=QQ}40{_NSRange=QQ}56",
+          "imp": "0x19980f050"
+        },
+        {
+          "selector": "initWithTexture:pixelFormat:",
+          "types": "@32@0:8@16Q24",
+          "imp": "0x19980ef9c"
+        },
+        {
+          "selector": "compressionFeedback",
+          "types": "q16@0:8",
+          "imp": "0x199810650"
+        },
+        {
+          "selector": "initWithCompressedTexture:pixelFormat:textureType:level:slice:",
+          "types": "@56@0:8@16Q24Q32Q40Q48",
+          "imp": "0x19980f0e8"
+        },
+        {
+          "selector": "initWithTexture:pixelFormat:textureType:levels:slices:swizzle:",
+          "types": "@76@0:8@16Q24Q32{_NSRange=QQ}40{_NSRange=QQ}56{?=CCCC}72",
+          "imp": "0x19980f178"
+        },
+        {
+          "selector": "rotation",
+          "types": "Q16@0:8",
+          "imp": "0x199810688"
+        },
+        {
+          "selector": "numFaces",
+          "types": "Q16@0:8",
+          "imp": "0x19981073c"
+        },
+        {
+          "selector": "initWithBuffer:descriptor:sysMemOffset:sysMemRowBytes:vidMemSize:vidMemRowBytes:args:argsSize:isStrideTexture:",
+          "types": "@80@0:8@16@24Q32Q40Q48Q56^{IOAccelNewResourceArgs={IOAccelNewResourceData=IISSSSQQCCCCIQQQ(?={?=QQQQI}{?=II[3Q]}{?=IIII[2Q]}{?=II[3Q]})}}64I72B76",
+          "imp": "0x19980f590"
+        },
+        {
+          "selector": "parentTexture",
+          "types": "@16@0:8",
+          "imp": "0x19980dfa4"
+        },
+        {
+          "selector": "copyFromPixels:rowBytes:imageBytes:toSlice:mipmapLevel:origin:size:",
+          "types": "v104@0:8r^v16Q24Q32Q40Q48{?=QQQ}56{?=QQQ}80",
+          "imp": "0x199810000"
+        },
+        {
+          "selector": "initWithDevice:descriptor:sysMemSize:sysMemRowBytes:vidMemSize:vidMemRowBytes:args:argsSize:",
+          "types": "@76@0:8@16@24Q32Q40Q48Q56^{IOAccelNewResourceArgs={IOAccelNewResourceData=IISSSSQQCCCCIQQQ(?={?=QQQQI}{?=II[3Q]}{?=IIII[2Q]}{?=II[3Q]})}}64I72",
+          "imp": "0x19980e4a8"
+        },
+        {
+          "selector": "isShareable",
+          "types": "B16@0:8",
+          "imp": "0x19980e198"
+        },
+        {
+          "selector": "newSharedTextureHandle",
+          "types": "@16@0:8",
+          "imp": "0x19980e0e4"
+        },
+        {
+          "selector": "mipmapLevelCount",
+          "types": "Q16@0:8",
+          "imp": "0x19981070c"
+        },
+        {
+          "selector": "arrayLength",
+          "types": "Q16@0:8",
+          "imp": "0x19981072c"
+        },
+        {
+          "selector": "initWithDevice:descriptor:iosurface:plane:field:args:argsSize:",
+          "types": "@60@0:8@16@24^{__IOSurface=}32I40I44^{IOAccelNewResourceArgs={IOAccelNewResourceData=IISSSSQQCCCCIQQQ(?={?=QQQQI}{?=II[3Q]}{?=IIII[2Q]}{?=II[3Q]})}}48I56",
+          "imp": "0x19980e9e4"
+        },
+        {
+          "selector": "swizzleKey",
+          "types": "I16@0:8",
+          "imp": "0x19980ff80"
+        },
+        {
+          "selector": "isSparse",
+          "types": "B16@0:8",
+          "imp": "0x19981061c"
+        },
+        {
+          "selector": "parentRelativeSlice",
+          "types": "Q16@0:8",
+          "imp": "0x199810668"
+        },
+        {
+          "selector": "copyAnnotations",
+          "types": "^{__CFArray=}16@0:8",
+          "imp": "0x199810108"
+        },
+        {
+          "selector": "initWithBuffer:descriptor:sysMemOffset:sysMemRowBytes:vidMemSize:vidMemRowBytes:args:argsSize:",
+          "types": "@76@0:8@16@24Q32Q40Q48Q56^{IOAccelNewResourceArgs={IOAccelNewResourceData=IISSSSQQCCCCIQQQ(?={?=QQQQI}{?=II[3Q]}{?=IIII[2Q]}{?=II[3Q]})}}64I72",
+          "imp": "0x19980fa08"
+        },
+        {
+          "selector": "parentRelativeLevel",
+          "types": "Q16@0:8",
+          "imp": "0x199810658"
+        },
+        {
+          "selector": "iosurface",
+          "types": "^{__IOSurface=}16@0:8",
+          "imp": "0x19980e16c"
+        },
+        {
+          "selector": "bufferBytesPerRow",
+          "types": "Q16@0:8",
+          "imp": "0x19981056c"
+        },
+        {
+          "selector": "copyFromSlice:mipmapLevel:origin:size:toPixels:rowBytes:imageBytes:",
+          "types": "v104@0:8Q16Q24{?=QQQ}32{?=QQQ}56^v80Q88Q96",
+          "imp": "0x19980ff90"
+        },
+        {
+          "selector": "rootResourceIsSuballocatedBuffer",
+          "types": "B16@0:8",
+          "imp": "0x199810774"
+        },
+        {
+          "selector": "height",
+          "types": "Q16@0:8",
+          "imp": "0x1998106ec"
+        },
+        {
+          "selector": "initWithDevice:descriptor:sysMemPointer:sysMemSize:sysMemLength:sysMemRowBytes:args:argsSize:deallocator:",
+          "types": "@84@0:8@16@24^v32Q40Q48Q56^{IOAccelNewResourceArgs={IOAccelNewResourceData=IISSSSQQCCCCIQQQ(?={?=QQQQI}{?=II[3Q]}{?=IIII[2Q]}{?=II[3Q]})}}64I72@?76",
+          "imp": "0x19980e728"
+        },
+        {
+          "selector": "sampleCount",
+          "types": "Q16@0:8",
+          "imp": "0x19981071c"
+        },
+        {
+          "selector": "buffer",
+          "types": "@16@0:8",
+          "imp": "0x19980dfb4"
+        },
+        {
+          "selector": "dealloc",
+          "types": "v16@0:8",
+          "imp": "0x19980e1a8"
+        },
+        {
+          "selector": "allocatedSize",
+          "types": "Q16@0:8",
+          "imp": "0x19980dfec"
+        },
+        {
+          "selector": "description",
+          "types": "@16@0:8",
+          "imp": "0x19980df94"
+        },
+        {
+          "selector": "initWithHeap:resource:offset:length:device:descriptor:",
+          "types": "@64@0:8@16@24Q32Q40@48@56",
+          "imp": "0x19980fc8c"
+        },
+        {
+          "selector": "hazardTrackingMode",
+          "types": "Q16@0:8",
+          "imp": "0x199810594"
+        }
+      ],
+      "ivars": [
+        {
+          "name": "_parentTexture",
+          "types": "@\"MTLIOAccelTexture\"",
+          "offset": 296,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_parentRelativeLevel",
+          "types": "Q",
+          "offset": 304,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_parentRelativeSlice",
+          "types": "Q",
+          "offset": 312,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_buffer",
+          "types": "@\"MTLIOAccelBuffer\"",
+          "offset": 320,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_swizzle",
+          "types": "I",
+          "offset": 328,
+          "size": 4,
+          "alignment_log2": 2
+        },
+        {
+          "name": "_writeSwizzleEnabled",
+          "types": "B",
+          "offset": 332,
+          "size": 1,
+          "alignment_log2": 0
+        },
+        {
+          "name": "_isCompressed",
+          "types": "B",
+          "offset": 333,
+          "size": 1,
+          "alignment_log2": 0
+        },
+        {
+          "name": "_masterBuffer",
+          "types": "@\"MTLIOAccelBuffer\"",
+          "offset": 336,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_iosurface",
+          "types": "^{__IOSurface=}",
+          "offset": 344,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_iosurfacePlane",
+          "types": "Q",
+          "offset": 352,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_textureType",
+          "types": "Q",
+          "offset": 360,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_pixelFormat",
+          "types": "Q",
+          "offset": 368,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_usage",
+          "types": "Q",
+          "offset": 376,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_rotation",
+          "types": "Q",
+          "offset": 384,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_width",
+          "types": "Q",
+          "offset": 392,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_height",
+          "types": "Q",
+          "offset": 400,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_depth",
+          "types": "Q",
+          "offset": 408,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_mipmapLevelCount",
+          "types": "Q",
+          "offset": 416,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_sampleCount",
+          "types": "Q",
+          "offset": 424,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_arrayLength",
+          "types": "Q",
+          "offset": 432,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_numFaces",
+          "types": "Q",
+          "offset": 440,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_shareable",
+          "types": "B",
+          "offset": 448,
+          "size": 1,
+          "alignment_log2": 0
+        },
+        {
+          "name": "_framebufferOnly",
+          "types": "B",
+          "offset": 449,
+          "size": 1,
+          "alignment_log2": 0
+        },
+        {
+          "name": "_isDrawable",
+          "types": "B",
+          "offset": 450,
+          "size": 1,
+          "alignment_log2": 0
+        },
+        {
+          "name": "_rootResourceIsSuballocatedBuffer",
+          "types": "B",
+          "offset": 451,
+          "size": 1,
+          "alignment_log2": 0
+        },
+        {
+          "name": "_masterHeapIndex",
+          "types": "s",
+          "offset": 452,
+          "size": 2,
+          "alignment_log2": 1
+        },
+        {
+          "name": "_masterBufferIndex",
+          "types": "s",
+          "offset": 454,
+          "size": 2,
+          "alignment_log2": 1
+        },
+        {
+          "name": "_masterBufferOffset",
+          "types": "Q",
+          "offset": 456,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_length",
+          "types": "Q",
+          "offset": 464,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_bufferOffset",
+          "types": "Q",
+          "offset": 472,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_bufferBytesPerRow",
+          "types": "Q",
+          "offset": 480,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_pointer",
+          "types": "^v",
+          "offset": 488,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_deallocator",
+          "types": "@?",
+          "offset": 496,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_allowGPUOptimizedContents",
+          "types": "B",
+          "offset": 504,
+          "size": 1,
+          "alignment_log2": 0
+        }
+      ],
+      "class_methods": [
+        {
+          "selector": "initNewTextureDataWithDevice:descriptor:sysMemSize:sysMemRowBytes:vidMemSize:vidMemRowBytes:args:",
+          "types": "v72@0:8@16@24Q32Q40Q48Q56^{IOAccelNewResourceArgs={IOAccelNewResourceData=IISSSSQQCCCCIQQQ(?={?=QQQQI}{?=II[3Q]}{?=IIII[2Q]}{?=II[3Q]})}}64",
+          "imp": "0x19980e320"
+        }
+      ],
+      "super": "MTLIOAccelResource"
+    },
+    "MTLIOAccelCommandBuffer": {
+      "instance_start": 472,
+      "instance_size": 536,
+      "address": "0x1f4116350",
+      "super_address": "0x1f2f49610",
+      "isa_address": "0x1f4116378",
+      "methods": [
+        {
+          "selector": "popDebugGroup",
+          "types": "v16@0:8",
+          "imp": "0x1997e5f40"
+        },
+        {
+          "selector": "encodeWaitForEvent:value:timeout:",
+          "types": "v36@0:8@16Q24I32",
+          "imp": "0x1997e63e8"
+        },
+        {
+          "selector": "initWithQueue:retainedReferences:synchronousDebugMode:",
+          "types": "@32@0:8@16B24B28",
+          "imp": "0x1997e561c"
+        },
+        {
+          "selector": "didCompleteWithStartTime:endTime:error:",
+          "types": "v40@0:8Q16Q24@32",
+          "imp": "0x1997e5988"
+        },
+        {
+          "selector": "setCurrentCommandEncoder:",
+          "types": "v24@0:8@16",
+          "imp": "0x1997e5dc0"
+        },
+        {
+          "selector": "pushDebugGroup:",
+          "types": "v24@0:8@16",
+          "imp": "0x1997e5e7c"
+        },
+        {
+          "selector": "initWithQueue:retainedReferences:",
+          "types": "@28@0:8@16B24",
+          "imp": "0x1997e5760"
+        },
+        {
+          "selector": "commitAndReset",
+          "types": "v16@0:8",
+          "imp": "0x1997e5c10"
+        },
+        {
+          "selector": "akPrivateResourceList",
+          "types": "@16@0:8",
+          "imp": "0x1997e5d28"
+        },
+        {
+          "selector": "device",
+          "types": "@16@0:8",
+          "imp": "0x1997e686c"
+        },
+        {
+          "selector": "kprintfBytes:length:",
+          "types": "v32@0:8r*16Q24",
+          "imp": "0x1997e6100"
+        },
+        {
+          "selector": "commandBufferStorage",
+          "types": "^{MTLIOAccelCommandBufferStorage=@^{MTLIOAccelCommandBufferStoragePool}{?=^{MTLIOAccelCommandBufferStorage}^^{MTLIOAccelCommandBufferStorage}}@***@**^{IOAccelSegmentListHeader}^{IOAccelSegmentResourceListHeader}^{IOAccelSegmentResourceDescriptorGroup}{IOAccelResourceList=[256S]^{IOAccelSegmentResourceDescriptorGroup}QQIIIIIII^?^v}@@QQ^@^{MTLIOAccelCommandBufferResourceInfo}@^@IQ^{IOAccelSegmentListShmemHeader}^{IOAccelSegmentKernelCommmandListHeader}IIiiI^{IOAccelSegmentResourceListHeader}^{IOAccelSegmentResourceDescriptorGroup}}16@0:8",
+          "imp": "0x1997e685c"
+        },
+        {
+          "selector": "_debugBytes:length:output_type:",
+          "types": "v36@0:8r*16Q24I32",
+          "imp": "0x1997e606c"
+        },
+        {
+          "selector": "akResourceList",
+          "types": "@16@0:8",
+          "imp": "0x1997e5d14"
+        },
+        {
+          "selector": "allocCommandBufferResourceAtIndex:",
+          "types": "v20@0:8I16",
+          "imp": "0x1997e5974"
+        },
+        {
+          "selector": "setLabel:",
+          "types": "v24@0:8@16",
+          "imp": "0x1997e5770"
+        },
+        {
+          "selector": "getSegmentListPointerStart:current:end:",
+          "types": "v40@0:8^^v16^^v24^^v32",
+          "imp": "0x1997e5a38"
+        },
+        {
+          "selector": "commandBufferResourceInfo",
+          "types": "^{MTLIOAccelCommandBufferResourceInfo=Q^I^I^I@{IOAccelResourceInfo=^{__IOSurface}b56b8I}}16@0:8",
+          "imp": "0x1997e5a54"
+        },
+        {
+          "selector": "encodeSubmitSleepMS:",
+          "types": "v20@0:8I16",
+          "imp": "0x1997e6150"
+        },
+        {
+          "selector": "endCurrentSegment",
+          "types": "v16@0:8",
+          "imp": "0x1997e5aa4"
+        },
+        {
+          "selector": "beginSegment:",
+          "types": "v24@0:8^v16",
+          "imp": "0x1997e5a90"
+        },
+        {
+          "selector": "validate",
+          "types": "v16@0:8",
+          "imp": "0x1997e5ab4"
+        },
+        {
+          "selector": "commit",
+          "types": "v16@0:8",
+          "imp": "0x1997e5b40"
+        },
+        {
+          "selector": "protectionOptions",
+          "types": "Q16@0:8",
+          "imp": "0x1997e6500"
+        },
+        {
+          "selector": "ioAccelResourceList",
+          "types": "^{IOAccelResourceList=[256S]^{IOAccelSegmentResourceDescriptorGroup}QQIIIIIII^?^v}16@0:8",
+          "imp": "0x1997e5a10"
+        },
+        {
+          "selector": "growSegmentList",
+          "types": "v16@0:8",
+          "imp": "0x1997e5a80"
+        },
+        {
+          "selector": "_reserveKernelCommandBufferSpace:",
+          "types": "^v24@0:8Q16",
+          "imp": "0x1997e5fe0"
+        },
+        {
+          "selector": "growKernelCommandBuffer:",
+          "types": "v24@0:8Q16",
+          "imp": "0x1997e5960"
+        },
+        {
+          "selector": "getSegmentListHeader",
+          "types": "^{IOAccelSegmentListHeader=QII[0{IOAccelSegmentResourceListHeader=QIIII[0{IOAccelSegmentResourceDescriptorGroup=[6I][6Q][6S]SS}]}]}16@0:8",
+          "imp": "0x1997e5a24"
+        },
+        {
+          "selector": "setProtectionOptions:",
+          "types": "v24@0:8Q16",
+          "imp": "0x1997e6510"
+        },
+        {
+          "selector": "setCurrentKernelCommandBufferPointer:",
+          "types": "v24@0:8^v16",
+          "imp": "0x1997e594c"
+        },
+        {
+          "selector": "commitEncoder",
+          "types": "v16@0:8",
+          "imp": "0x1997e60f4"
+        },
+        {
+          "selector": "getCurrentKernelCommandBufferStart:current:end:",
+          "types": "v40@0:8^^v16^^v24^^v32",
+          "imp": "0x1997e58f0"
+        },
+        {
+          "selector": "getCurrentKernelCommandBufferPointer:end:",
+          "types": "v32@0:8^^v16^^v24",
+          "imp": "0x1997e5924"
+        },
+        {
+          "selector": "addPurgedResource:",
+          "types": "v24@0:8@16",
+          "imp": "0x1997e65cc"
+        },
+        {
+          "selector": "encodeSignalEvent:value:",
+          "types": "v32@0:8@16Q24",
+          "imp": "0x1997e61c8"
+        },
+        {
+          "selector": "kernelCommandCollectTimeStamp",
+          "types": "v16@0:8",
+          "imp": "0x1997e5d3c"
+        },
+        {
+          "selector": "dealloc",
+          "types": "v16@0:8",
+          "imp": "0x1997e5848"
+        },
+        {
+          "selector": "_encodePurgedResources",
+          "types": "v16@0:8",
+          "imp": "0x1997e66ac"
+        },
+        {
+          "selector": "setCurrentSegmentListPointer:",
+          "types": "v24@0:8^v16",
+          "imp": "0x1997e5a68"
+        },
+        {
+          "selector": "addPurgedHeap:",
+          "types": "v24@0:8@16",
+          "imp": "0x1997e6620"
+        },
+        {
+          "selector": "encodeWaitForEvent:value:",
+          "types": "v32@0:8@16Q24",
+          "imp": "0x1997e62d8"
+        }
+      ],
+      "ivars": [
+        {
+          "name": "_device",
+          "types": "@\"MTLIOAccelDevice<MTLDevice>\"",
+          "offset": 472,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_storage",
+          "types": "^{MTLIOAccelCommandBufferStorage=@^{MTLIOAccelCommandBufferStoragePool}{?=^{MTLIOAccelCommandBufferStorage}^^{MTLIOAccelCommandBufferStorage}}@***@**^{IOAccelSegmentListHeader}^{IOAccelSegmentResourceListHeader}^{IOAccelSegmentResourceDescriptorGroup}{IOAccelResourceList=[256S]^{IOAccelSegmentResourceDescriptorGroup}QQIIIIIII^?^v}@@QQ^@^{MTLIOAccelCommandBufferResourceInfo}@^@IQ^{IOAccelSegmentListShmemHeader}^{IOAccelSegmentKernelCommmandListHeader}IIiiI^{IOAccelSegmentResourceListHeader}^{IOAccelSegmentResourceDescriptorGroup}}",
+          "offset": 480,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_submitToHardwareTimeStampPointer",
+          "types": "^Q",
+          "offset": 488,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_protectionOptions",
+          "types": "Q",
+          "offset": 496,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_scheduledCallbackBlockPtr",
+          "types": "^v",
+          "offset": 504,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_completedCallbackBlockPtr",
+          "types": "^v",
+          "offset": 512,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_commitAndResetSem",
+          "types": "@\"NSObject<OS_dispatch_semaphore>\"",
+          "offset": 520,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_purgedResources",
+          "types": "@\"NSMutableSet\"",
+          "offset": 528,
+          "size": 8,
+          "alignment_log2": 3
+        }
+      ],
+      "class_methods": [],
+      "super": "_MTLCommandBuffer"
+    },
+    "MTLIOAccelCommandQueue": {
+      "instance_start": 352,
+      "instance_size": 384,
+      "address": "0x1f4117de0",
+      "super_address": "0x1f2f499a8",
+      "isa_address": "0x1f4117e08",
+      "methods": [
+        {
+          "selector": "setGPUPriority:",
+          "types": "B24@0:8Q16",
+          "imp": "0x19981c190"
+        },
+        {
+          "selector": "submitCommandBuffers:count:",
+          "types": "v32@0:8r^@16Q24",
+          "imp": "0x19981c37c"
+        },
+        {
+          "selector": "initWithDevice:descriptor:",
+          "types": "@32@0:8@16@24",
+          "imp": "0x19981be88"
+        },
+        {
+          "selector": "device",
+          "types": "@16@0:8",
+          "imp": "0x19981c990"
+        },
+        {
+          "selector": "setCompletionQueue:",
+          "types": "v24@0:8@16",
+          "imp": "0x19981c0b0"
+        },
+        {
+          "selector": "getGPUPriority",
+          "types": "Q16@0:8",
+          "imp": "0x19981c180"
+        },
+        {
+          "selector": "setLabel:",
+          "types": "v24@0:8@16",
+          "imp": "0x19981bf78"
+        },
+        {
+          "selector": "setBackgroundGPUPriority:",
+          "types": "B24@0:8Q16",
+          "imp": "0x19981c2a4"
+        },
+        {
+          "selector": "setBackgroundGPUPriority:offset:",
+          "types": "B28@0:8Q16S24",
+          "imp": "0x19981c310"
+        },
+        {
+          "selector": "getBackgroundGPUPriority",
+          "types": "Q16@0:8",
+          "imp": "0x19981c294"
+        },
+        {
+          "selector": "dealloc",
+          "types": "v16@0:8",
+          "imp": "0x19981c050"
+        },
+        {
+          "selector": "setGPUPriority:offset:",
+          "types": "B28@0:8Q16S24",
+          "imp": "0x19981c24c"
+        },
+        {
+          "selector": "_setGPUPriority:backgroundPriority:",
+          "types": "B32@0:8Q16Q24",
+          "imp": "0x19981c10c"
+        }
+      ],
+      "ivars": [
+        {
+          "name": "_commandQueue",
+          "types": "^{__IOAccelCommandQueue=}",
+          "offset": 352,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_device",
+          "types": "@\"MTLIOAccelDevice<MTLDevice>\"",
+          "offset": 360,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_priority",
+          "types": "Q",
+          "offset": 368,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_backgroundPriority",
+          "types": "Q",
+          "offset": 376,
+          "size": 8,
+          "alignment_log2": 3
+        }
+      ],
+      "class_methods": [],
+      "super": "_MTLCommandQueue"
+    },
+    "MTLIOAccelDevice": {
+      "instance_start": 464,
+      "instance_size": 54040,
+      "address": "0x1f2f47b30",
+      "super_address": "0x1f2f479a0",
+      "isa_address": "0x1f2f47b58",
+      "methods": [
+        {
+          "selector": "supportsVertexAmplification",
+          "types": "B16@0:8",
+          "imp": "0x1998126e8"
+        },
+        {
+          "selector": "newEvent",
+          "types": "@16@0:8",
+          "imp": "0x19981338c"
+        },
+        {
+          "selector": "newArgumentEncoderWithLayout:",
+          "types": "@24@0:8@16",
+          "imp": "0x1998132a0"
+        },
+        {
+          "selector": "newCommandQueueWithDescriptor:",
+          "types": "@24@0:8@16",
+          "imp": "0x199812e78"
+        },
+        {
+          "selector": "deallocBufferSubData:heapIndex:bufferIndex:bufferOffset:length:",
+          "types": "v48@0:8@16s24s28Q32Q40",
+          "imp": "0x199812d34"
+        },
+        {
+          "selector": "maxBufferLength",
+          "types": "Q16@0:8",
+          "imp": "0x199813408"
+        },
+        {
+          "selector": "deviceRef",
+          "types": "^{__IOAccelDevice=}16@0:8",
+          "imp": "0x199812644"
+        },
+        {
+          "selector": "newIntersectionFunctionTableWithDescriptor:",
+          "types": "@24@0:8@16",
+          "imp": "0x199813a00"
+        },
+        {
+          "selector": "registryID",
+          "types": "Q16@0:8",
+          "imp": "0x199812664"
+        },
+        {
+          "selector": "indirectArgumentBufferDecodingData",
+          "types": "@16@0:8",
+          "imp": "0x199813328"
+        },
+        {
+          "selector": "releaseFenceIndex:",
+          "types": "v20@0:8I16",
+          "imp": "0x19981319c"
+        },
+        {
+          "selector": "currentAllocatedSize",
+          "types": "Q16@0:8",
+          "imp": "0x199813348"
+        },
+        {
+          "selector": "newIndirectArgumentBufferLayoutWithStructType:",
+          "types": "@24@0:8@16",
+          "imp": "0x199813298"
+        },
+        {
+          "selector": "newIndirectCommandBufferWithDescriptor:maxCommandCount:options:",
+          "types": "@40@0:8@16Q24Q32",
+          "imp": "0x1998132b8"
+        },
+        {
+          "selector": "initWithAcceleratorPort:",
+          "types": "@20@0:8I16",
+          "imp": "0x1998120a8"
+        },
+        {
+          "selector": "lazyInitialize",
+          "types": "B16@0:8",
+          "imp": "0x199812240"
+        },
+        {
+          "selector": "numCommandBuffers",
+          "types": "i16@0:8",
+          "imp": "0x199811d80"
+        },
+        {
+          "selector": "akResourceListPool",
+          "types": "@16@0:8",
+          "imp": "0x19981261c"
+        },
+        {
+          "selector": "setComputePipelineStateCommandShmemSize:",
+          "types": "v20@0:8I16",
+          "imp": "0x199812008"
+        },
+        {
+          "selector": "setIndirectArgumentBufferDecodingData:",
+          "types": "v24@0:8@16",
+          "imp": "0x199813330"
+        },
+        {
+          "selector": "_deviceWrapper",
+          "types": "@16@0:8",
+          "imp": "0x1998135e0"
+        },
+        {
+          "selector": "dedicatedMemorySize",
+          "types": "Q16@0:8",
+          "imp": "0x1998126ac"
+        },
+        {
+          "selector": "setHwResourcePool:count:",
+          "types": "v28@0:8^@16i24",
+          "imp": "0x1998124d4"
+        },
+        {
+          "selector": "newAccelerationStructureWithBuffer:offset:",
+          "types": "@32@0:8@16Q24",
+          "imp": "0x19981397c"
+        },
+        {
+          "selector": "setSegmentListShmemSize:",
+          "types": "v20@0:8I16",
+          "imp": "0x199811f6c"
+        },
+        {
+          "selector": "newAccelerationStructureWithSize:",
+          "types": "@24@0:8Q16",
+          "imp": "0x19981382c"
+        },
+        {
+          "selector": "allocBufferSubDataWithLength:options:alignment:heapIndex:bufferIndex:bufferOffset:",
+          "types": "@64@0:8Q16Q24Q32^s40^s48^Q56",
+          "imp": "0x199812754"
+        },
+        {
+          "selector": "heapIndexWithOptions:",
+          "types": "s24@0:8Q16",
+          "imp": "0x199812734"
+        },
+        {
+          "selector": "newAccelerationStructureWithSize:resourceIndex:",
+          "types": "@32@0:8Q16Q24",
+          "imp": "0x1998138d0"
+        },
+        {
+          "selector": "sharedRef",
+          "types": "^{__IOAccelShared=}16@0:8",
+          "imp": "0x199812654"
+        },
+        {
+          "selector": "acceleratorPort",
+          "types": "I16@0:8",
+          "imp": "0x199813b20"
+        },
+        {
+          "selector": "setResourcesPurgeableState:newState:oldState:count:",
+          "types": "B44@0:8^@16Q24^Q32i40",
+          "imp": "0x199813634"
+        },
+        {
+          "selector": "_addResource:",
+          "types": "v24@0:8@16",
+          "imp": "0x199813384"
+        },
+        {
+          "selector": "updateResourcePoolPurgeability",
+          "types": "v16@0:8",
+          "imp": "0x199813530"
+        },
+        {
+          "selector": "hwResourcePoolCount",
+          "types": "I16@0:8",
+          "imp": "0x199812688"
+        },
+        {
+          "selector": "hwResourcePools",
+          "types": "^@16@0:8",
+          "imp": "0x199812674"
+        },
+        {
+          "selector": "initialKernelCommandShmemSize",
+          "types": "I16@0:8",
+          "imp": "0x1998124c4"
+        },
+        {
+          "selector": "newFence",
+          "types": "@16@0:8",
+          "imp": "0x199812eb4"
+        },
+        {
+          "selector": ".cxx_destruct",
+          "types": "v16@0:8",
+          "imp": "0x199813b30"
+        },
+        {
+          "selector": "_setDeviceWrapper:",
+          "types": "v24@0:8@16",
+          "imp": "0x1998135cc"
+        },
+        {
+          "selector": "supportsVertexAmplificationCount:",
+          "types": "B24@0:8Q16",
+          "imp": "0x1998126f0"
+        },
+        {
+          "selector": "supportPriorityBand",
+          "types": "B16@0:8",
+          "imp": "0x199813334"
+        },
+        {
+          "selector": "_purgeDevice",
+          "types": "v16@0:8",
+          "imp": "0x199812554"
+        },
+        {
+          "selector": "supportLazyInitialization",
+          "types": "B16@0:8",
+          "imp": "0x1998124bc"
+        },
+        {
+          "selector": "dealloc",
+          "types": "v16@0:8",
+          "imp": "0x199811d94"
+        },
+        {
+          "selector": "hasUnifiedMemory",
+          "types": "B16@0:8",
+          "imp": "0x1998126e0"
+        },
+        {
+          "selector": "_removeResource:",
+          "types": "v24@0:8@16",
+          "imp": "0x199813388"
+        },
+        {
+          "selector": "kickCleanupQueue",
+          "types": "v16@0:8",
+          "imp": "0x19981343c"
+        },
+        {
+          "selector": "akPrivateResourceListPool",
+          "types": "@16@0:8",
+          "imp": "0x199812630"
+        },
+        {
+          "selector": "sharedMemorySize",
+          "types": "Q16@0:8",
+          "imp": "0x19981269c"
+        },
+        {
+          "selector": "memoryInfo",
+          "types": "@16@0:8",
+          "imp": "0x19981381c"
+        },
+        {
+          "selector": "initialSegmentListShmemSize",
+          "types": "I16@0:8",
+          "imp": "0x1998124cc"
+        },
+        {
+          "selector": "recommendedMaxWorkingSetSize",
+          "types": "Q16@0:8",
+          "imp": "0x1998126bc"
+        },
+        {
+          "selector": "newIndirectArgumentEncoderWithLayout:",
+          "types": "@24@0:8@16",
+          "imp": "0x1998132ac"
+        }
+      ],
+      "ivars": [
+        {
+          "name": "_deviceRef",
+          "types": "^{__IOAccelDevice=}",
+          "offset": 464,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_sharedRef",
+          "types": "^{__IOAccelShared=}",
+          "offset": 472,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_acceleratorPort",
+          "types": "I",
+          "offset": 480,
+          "size": 4,
+          "alignment_log2": 2
+        },
+        {
+          "name": "_storageCreateParams",
+          "types": "{?=\"segmentListShmemPool\"@\"MTLIOAccelDeviceShmemPool\"\"kernelCommandShmemPool\"@\"MTLIOAccelDeviceShmemPool\"\"hwResourcePools\"^@\"hwResourcePoolCount\"I\"akResourceListPool\"@\"MTLResourceListPool\"\"akPrivateResourceListPool\"@\"MTLResourceListPool\"}",
+          "offset": 488,
+          "size": 48,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_commandBufferStoragePool",
+          "types": "^{MTLIOAccelCommandBufferStoragePool={storageQueue=^{MTLIOAccelCommandBufferStorage}^^{MTLIOAccelCommandBufferStorage}}{os_unfair_lock_s=I}iAi@}",
+          "offset": 536,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_configBits",
+          "types": "I",
+          "offset": 544,
+          "size": 4,
+          "alignment_log2": 2
+        },
+        {
+          "name": "_deviceBits",
+          "types": "I",
+          "offset": 548,
+          "size": 4,
+          "alignment_log2": 2
+        },
+        {
+          "name": "_textureRam",
+          "types": "Q",
+          "offset": 552,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_videoRam",
+          "types": "Q",
+          "offset": 560,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_sharedMemorySize",
+          "types": "Q",
+          "offset": 568,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_accelID",
+          "types": "I",
+          "offset": 576,
+          "size": 4,
+          "alignment_log2": 2
+        },
+        {
+          "name": "_numCommandBuffers",
+          "types": "Ai",
+          "offset": 580,
+          "size": 4,
+          "alignment_log2": 2
+        },
+        {
+          "name": "_segmentByteThreshold",
+          "types": "Q",
+          "offset": 584,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_bufferHeaps",
+          "types": "[16{MTLIOAccelBufferHeap=\"buffers\"[64@\"MTLIOAccelBuffer\"]\"allocators\"[64{MTLRangeAllocator=\"elements\"^{MTLRangeAllocatorElement}\"numElements\"I\"capacity\"Q\"capacityIncrement\"Q\"defaultAlignmentMask\"Q}]\"allocations\"[64I]\"count\"I}]",
+          "offset": 592,
+          "size": 53376,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_device_dispatch_queue",
+          "types": "@\"NSObject<OS_dispatch_queue>\"",
+          "offset": 53968,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_device_pool_cleanup_queue",
+          "types": "@\"NSObject<OS_dispatch_queue>\"",
+          "offset": 53976,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_device_pool_cleanup_source",
+          "types": "@\"NSObject<OS_dispatch_source>\"",
+          "offset": 53984,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_device_pool_cleanup_scheduled",
+          "types": "B",
+          "offset": 53992,
+          "size": 1,
+          "alignment_log2": 0
+        },
+        {
+          "name": "_fenceAllocatedCount",
+          "types": "I",
+          "offset": 53996,
+          "size": 4,
+          "alignment_log2": 2
+        },
+        {
+          "name": "_fenceMaximumCount",
+          "types": "I",
+          "offset": 54000,
+          "size": 4,
+          "alignment_log2": 2
+        },
+        {
+          "name": "_fenceBitmapSearchStart",
+          "types": "I",
+          "offset": 54004,
+          "size": 4,
+          "alignment_log2": 2
+        },
+        {
+          "name": "_fenceBitmapCount",
+          "types": "I",
+          "offset": 54008,
+          "size": 4,
+          "alignment_log2": 2
+        },
+        {
+          "name": "_fenceAllocationBitmap",
+          "types": "^Q",
+          "offset": 54016,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_registryID",
+          "types": "Q",
+          "offset": 54024,
+          "size": 8,
+          "alignment_log2": 3
+        },
+        {
+          "name": "_deviceWrapper",
+          "types": "@\"<MTLDeviceSPI>\"",
+          "offset": 54032,
+          "size": 8,
+          "alignment_log2": 3
+        }
+      ],
+      "class_methods": [
+        {
+          "selector": "registerDevices",
+          "types": "v16@0:8",
+          "imp": "0x1997af698"
+        }
+      ],
+      "super": "_MTLDevice"
+    },
+    "MTLTargetDeviceArchitecture": {
+      "instance_start": 8,
+      "instance_size": 24,
+      "address": "0x1f4117ea8",
+      "super_address": "0x1f2d9b230",
+      "isa_address": "0x1f4117e80",
+      "methods": [
+        {
+          "selector": "cpuType",
+          "types": "I16@0:8",
+          "imp": "0x19982235c"
+        },
+        {
+          "selector": "subType",
+          "types": "I16@0:8",
+          "imp": "0x19982236c"
+        },
+        {
+          "selector": "setSubType:",
+          "types": "v20@0:8I16",
+          "imp": "0x199822374"
+        },
+        {
+          "selector": "setCpuType:",
+          "types": "v20@0:8I16",
+          "imp": "0x199822364"
+        },
+        {
+          "selector": "driverVersion",
+          "types": "Q16@0:8",
+          "imp": "0x19982237c"
+        },
+        {
+          "selector": "setDriverVersion:",
+          "types": "v24@0:8Q16",
+          "imp": "0x199822384"
+        }
+      ],
+      "ivars": [
+        {
+          "name": "_cpuType",
+          "types": "I",
+          "offset": 8,
+          "size": 4,
+          "alignment_log2": 2
+        },
+        {
+          "name": "_subType",
+          "types": "I",
+          "offset": 12,
+          "size": 4,
+          "alignment_log2": 2
+        },
+        {
+          "name": "_driverVersion",
+          "types": "Q",
+          "offset": 16,
+          "size": 8,
+          "alignment_log2": 3
+        }
+      ],
+      "class_methods": [],
+      "super": "NSObject"
+    }
+  },
+  "hardware_verified": false
+}

@@ -1,0 +1,16 @@
+{
+  "major": 14,
+  "darwin_major": 20,
+  "darwin": "20.6.0",
+  "xnu": "7195.141.2",
+  "sdk": "14.5",
+  "launchd_cache": "/System/Library/xpc/launchd.plist",
+  "kernel_source": "kernel/xnu-7195.141.2",
+  "kernel_config": "kernel/configs/xnu-7195.141.2.json",
+  "patches": {
+    "kernel": [],
+    "system": [
+      "patches/ios/System.json"
+    ]
+  }
+}

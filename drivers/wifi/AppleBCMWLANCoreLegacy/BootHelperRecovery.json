@@ -1,0 +1,50 @@
+{
+  "author": "Apple Inc.",
+  "post_boot": {
+    "range": [
+      "0xfffffff008005ee4",
+      "0xfffffff008005f9c"
+    ],
+    "fields": {
+      "7064": 7096,
+      "7072": 7104,
+      "7080": 7112
+    },
+    "virtual_slot": [
+      287,
+      297
+    ],
+    "behavior": "Each non-null interface pointer causes message49 with four-byte value1; original code does not pass that interface pointer in the call"
+  },
+  "chip_logger": {
+    "range": [
+      "0xfffffff008063b1c",
+      "0xfffffff008063c70"
+    ],
+    "class": "AppleBCMWLANChipLogger",
+    "instance_size": 64,
+    "evidence": "Registration8063664 and getMetaClass806353c identify the class; field48 assigned safeMetaCast(CCLogStream) in init8063908",
+    "fields": {
+      "16": "Owner Core",
+      "24": "Retained logger",
+      "40": "Core flags callback",
+      "48": "CCLogStream"
+    },
+    "virtual_slots": {
+      "set_flags": [
+        172,
+        173
+      ],
+      "get_flags": [
+        173,
+        174
+      ]
+    },
+    "status": "These three functions restored; whole ChipLogger/CoreCapture initialization remains required"
+  },
+  "verification": {
+    "scenarios": 104,
+    "scope": "Actual original/reassembled helpers; notification, CoreCapture and callback boundaries intercepted",
+    "hardware_verified": false
+  }
+}

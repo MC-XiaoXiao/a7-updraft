@@ -1,0 +1,41 @@
+{
+  "label": "N51 scan-progress watchdog v1",
+  "personality": "C1F57,3",
+  "packet_type": "Z2",
+  "source": "sources/touch-scan-watchdog.S",
+  "hook": "scan_wait",
+  "displaced_halfwords": 5,
+  "matches": {
+    "scan_wait": {
+      "instructions": ["b510", "4c00/ff00", "68a0", "6861", "4288", "d300/ff00", "7f60", "2800", "d000/ff00", "68a0", "6861", "4288"],
+      "literals": {"SCAN_COUNTS": {"load": 1}, "SCAN_ERROR": {"load": 1, "field": 6}}
+    },
+    "wait_tick": {
+      "instructions": ["4800/ff00", "6801", "4800/ff00", "2233", "6041", "4800/ff00", "0152", "6881"],
+      "literals": {"FIRMWARE_TICK": {"load": 0}}
+    },
+    "wait_buffer": {
+      "instructions": ["4800/ff00", "0152", "6881", "1889", "79c9", "7721", "6840", "f000/f800", "f800/f800", "2003", "bd10"],
+      "literals": {"SCAN_STATE": {"load": 0}, "SCAN_BUFFER": {"load": 0, "field": 6}}
+    },
+    "stage_completion": {
+      "instructions": ["b570", "4800/ff00", "7ac1", "1c49", "72c1", "7844", "4900/ff00", "4b00/ff00", "2201", "2cca"],
+      "literals": {"CALIBRATION_MODE": {"load": 1}, "SCAN_PROGRESS": {"load": 1, "field": 2}}
+    },
+    "event_timing": {
+      "instructions": ["4800/ff00", "4900/ff00", "8840", "6809", "6832", "1a51", "4a00/ff00", "00c9", "2300", "5ed3"],
+      "literals": {"EVENT_WAIT": {"load": 0, "field": 2}}
+    },
+    "scan_idle": {
+      "instructions": ["4800/ff00", "6800", "0540", "d500/ff00", "4800/ff00", "7800", "2800", "d100/ff00", "4800/ff00", "8800", "2801"],
+      "literals": {"SCAN_INHIBIT": {"load": 4}}
+    },
+    "scan_mode": {
+      "instructions": ["dfff", "2014", "f000/f800", "f800/f800", "4e00/ff00", "4f00/ff00", "e000/f800", "f000/f800", "f800/f800"],
+      "literals": {"SCAN_MODE": {"load": 4}}
+    }
+  },
+  "timeout_ticks": 4096,
+  "state_bytes": 36,
+  "scope": "Only stalled in-flight scans in firmware modes 1/2; native state-2 retry, no power cycle"
+}

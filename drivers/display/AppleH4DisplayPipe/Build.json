@@ -1,0 +1,49 @@
+{
+  "abi": "display",
+  "additional_native_libraries_by_ios": {
+    "14": ["com.apple.iokit.IOSurface"],
+    "15": ["com.apple.iokit.IOSurface"]
+  },
+  "vtable_checks": {
+    "IOService": "IOService",
+    "N51NativeDisplayPipe": "AppleDisplayPipe",
+    "N51H4DisplayPipe": "AppleDisplayPipe",
+    "N51MobileDisplayPipe": "AppleDisplayPipe",
+    "N51ContrastEnhancerFunction": "AppleARMFunction"
+  },
+  "source_units": [
+    "A7Profile.cpp",
+    "Capabilities.cpp",
+    "ColorDriver.cpp",
+    "ControllerBoot.cpp",
+    "ControllerCapabilities.cpp",
+    "ControllerColor.cpp",
+    "ControllerDomains.cpp",
+    "ControllerGamma.cpp",
+    "ControllerHardware.cpp",
+    "ControllerInterrupts.cpp",
+    "ControllerLifecycle.cpp",
+    "ControllerObjects.cpp",
+    "ControllerPower.cpp",
+    "ControllerRuntime.cpp",
+    "ControllerShutdown.cpp",
+    "ControllerStartup.cpp",
+    "ControllerTiming.cpp",
+    "Events.cpp",
+    "Filter.cpp",
+    "Frames.cpp",
+    "H4DisplayPipe.cpp",
+    "H6Driver.cpp",
+    "IOAV.cpp",
+    "Initialization.cpp",
+    "Memory.cpp",
+    "MobileDisplayPipe.cpp",
+    "PanelConnection.cpp",
+    "Pipeline.cpp",
+    "PixelBacklight.cpp",
+    "Startup.cpp",
+    "Surface.cpp",
+    "SwapValidation.cpp",
+    "Video.cpp"
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "source_class": "AGXG3GLContext",
+  "source_slots": {
+    "sideband_loop": 200,
+    "processCommand": 201,
+    "processAlternateCommand": 202,
+    "requestedPriority": 223,
+    "new_source_GPU_frontend": 228,
+    "new_source_GPU_work": 229
+  },
+  "stream": "Known64-byte IOAccelCommandStreamInfo13 prefix; token pointer24,opcode33,wordcount34,resource metadata48,ready60. Not a claim about unrecovered extension fields.",
+  "native_context_fields": {
+    "allows_priority": 1424,
+    "accelerator": 1448,
+    "wait_list": 1488,
+    "sideband_descriptor": 1560,
+    "sideband_start": 1568,
+    "sideband_end": 1576,
+    "error": 1604,
+    "stream_info": 1616,
+    "current_token": 1640,
+    "last_token_id": 1648,
+    "last_token_words": 1650,
+    "active_words": 1668,
+    "primary_mode": 1676,
+    "event_records": 1696,
+    "event_storage": 1704,
+    "event_record_bytes": 1736,
+    "event_storage_bytes": 1752
+  },
+  "native": {
+    "16H88": {
+      "functions": {
+        "dispatcher": {
+          "address": "0xfffffff0087631a0",
+          "size": 592
+        },
+        "alternate_dispatcher": {
+          "address": "0xfffffff0087633f0",
+          "size": 44
+        }
+      }
+    },
+    "17H35": {
+      "functions": {
+        "dispatcher": {
+          "address": "0xfffffff0068998fc",
+          "size": 7344
+        },
+        "alternate_dispatcher": {
+          "address": "0xfffffff00689b5ac",
+          "size": 40
+        },
+        "requested_priority": {
+          "address": "0xfffffff00689b864",
+          "size": 8
+        },
+        "sideband_loop": {
+          "address": "0xfffffff006847b7c",
+          "size": 748
+        },
+        "validate_token_size": {
+          "address": "0xfffffff006847670",
+          "size": 192
+        },
+        "wait_for_events": {
+          "address": "0xfffffff00685c6d8",
+          "size": 456
+        },
+        "copy_events": {
+          "address": "0xfffffff00685d214",
+          "size": 20
+        }
+      }
+    }
+  },
+  "commands": {
+    "0x80": "Source228 now handles A7 header/list/error/skip/cleanup; type-specific hardware work remains abstract229",
+    "0x81": "13 command-buffer virtual18, no added token-size check",
+    "0x82": "Actual native token check3 words; compare index to record_bytes>>4 and storage_bytes>>6 and original active record flag; on valid copy wait-list to event storage via13 event34 then clear active flag. Original invalid index sets-1.",
+    "0x84": "Native3-word check and requested/effective/background policy preserved. Source GL now directly calls nonvirtual AGXG3Channel::setPriority(effective,0,0) on both typed source channels; native private45 exceeds source36-slot table. Metadata and dmb ish follow complete13 channel45/FW106, detailed in g3-channel-abi.json priority",
+    "0x85": "Actual native3-word check; clear old pid; only nonzero and allow flag calls proc_find; matching process immediately proc_rele then store pid",
+    "default": "Qualified actual native GL processCommand method",
+    "alternate": "0x80/0x83 call source primary dispatcher; every other opcode calls actual native alternate handler"
+  },
+  "new_source_fields": {
+    "borrowed_tiler_channel": 4376,
+    "borrowed_render_channel": 4384,
+    "borrowed_command_buffer": 4392,
+    "requested_priority": 4400,
+    "background_pid": 4404
+  },
+  "ownership": "Service owns supplied channels/command buffer and initializes native common GL state. Source borrows these runtime objects. process find/release references balance within each operation; no retained proc pointer. Complete GL resource ownership remains pending.",
+  "validation": {
+    "test": "tests/test_gl_commands.py",
+    "evidence": "local/gpu/tests/gl-commands-oracle.json",
+    "comparisons": 1608,
+    "actual_native_loop_cases": 2,
+    "actual_native_event_integration": true,
+    "provided": "GPU0x80 body and generic parent command bodies in unit comparisons; waits/proc/channel/command-buffer and system APIs. Separate integration executes real native event copy/wait/init/stop/free using provided completedCPU stamps and work-loop APIs. Native outer loop uses real source201 and native validation/error stop with supplied system logging.",
+    "hardware_execution": false
+  },
+  "source": [
+    "include/IOAccel13CommandStream.h",
+    "include/AGXG3NativeGL.h",
+    "include/IOAccel13GLContext.h",
+    "kernel/AGXG3GLContext.cpp",
+    "kernel/AGXG3NativeGL.S"
+  ],
+  "incomplete": [
+    "G3 main opcode80 payload/resources/shader-command processing",
+    "Service runtime configuration, remaining type-specific work/scheduler/QoS integration",
+    "Live channels and command buffers, shader streams, native user-client open and real GPU"
+  ],
+  "gpu_frontend": "g3-gl-gpu-frontend-abi.json",
+  "priority_integration": {
+    "source_channel_virtual_count": 36,
+    "uses_native_private45": false,
+    "typed_backend": "AGXG3Channel *TA, *render; configured borrowed or created by source init195",
+    "complete_original_GL_channel_FW_comparisons": 32,
+    "source_priority_endpoint_provided": false,
+    "provided": "Metadata/channel ABI views, event wait and process query; source priority body and complete original chain execute",
+    "evidence": "local/gpu/tests/gl-channel-priority-integration.log"
+  }
+}

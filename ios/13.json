@@ -1,0 +1,16 @@
+{
+  "major": 13,
+  "darwin_major": 19,
+  "darwin": "19.6.0",
+  "xnu": "6153.141.1",
+  "sdk": "13.7",
+  "launchd_cache": "/System/Library/Caches/com.apple.xpc.launchd/mrm.plist",
+  "kernel_source": "kernel/xnu-6153.141.1",
+  "kernel_config": "kernel/configs/xnu-6153.141.1.json",
+  "patches": {
+    "kernel": [],
+    "system": [
+      "patches/ios/System.json"
+    ]
+  }
+}

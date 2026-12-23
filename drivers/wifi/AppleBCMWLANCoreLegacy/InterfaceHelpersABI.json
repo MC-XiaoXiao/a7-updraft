@@ -1,0 +1,290 @@
+{
+  "author": "Apple Inc. (original Legacy scan and packet-transmitter helpers)",
+  "status": "Three complete original helpers selected after member/interface and merged-target proof",
+  "functions": [
+    {
+      "entry": "0xfffffff007ff036c",
+      "words": 94,
+      "name": "PrivateMACCompletion",
+      "original_unknown_dispatches": {
+        "0xfffffff007ff03e8": {
+          "function": "0xfffffff007ff036c",
+          "value": null
+        }
+      }
+    },
+    {
+      "entry": "0xfffffff008034af0",
+      "words": 303,
+      "name": "StartScan",
+      "original_unknown_dispatches": {
+        "0xfffffff008034e38": {
+          "function": "0xfffffff008034af0",
+          "value": null
+        }
+      }
+    },
+    {
+      "entry": "0xfffffff00806f2f8",
+      "words": 21,
+      "name": "RetainedCapturePipe",
+      "original_unknown_dispatches": {
+        "0xfffffff00806f338": {
+          "function": "0xfffffff00806f2f8",
+          "value": null
+        }
+      }
+    }
+  ],
+  "original_words": 418,
+  "manual_virtual_loads": {
+    "0xfffffff008034e34": {
+      "function": "0xfffffff008034af0",
+      "owner": "IOTimerEventSource",
+      "slot": 29,
+      "evidence": "InterfaceHelpersABI.json: same ScanManager48 member as the already typed timer paths; only nonzero writer is the actual timerEventSource factory return"
+    },
+    "0xfffffff00806f334": {
+      "function": "0xfffffff00806f2f8",
+      "owner": "OSObject",
+      "slot": 4,
+      "evidence": "InterfaceHelpersABI.json: exact Core274 getter optional second output comes from typed Bus240 CCLogPipe; preserve shared retain4 and return the same pointer"
+    }
+  },
+  "native_class_slots": [
+    {
+      "class": "IOTimerEventSource",
+      "old_slot": 29,
+      "native_slot": 30,
+      "native_entry": "0xfffffff0076308c8"
+    },
+    {
+      "class": "IOTimerEventSource",
+      "old_slot": 38,
+      "native_slot": 39,
+      "native_entry": "0xfffffff007630a40"
+    },
+    {
+      "class": "OSObject",
+      "old_slot": 4,
+      "native_slot": 4,
+      "native_entry": "0xfffffff0075ba408"
+    },
+    {
+      "class": "CCLogPipe",
+      "old_slot": 4,
+      "native_slot": 4,
+      "native_entry": "0xfffffff0075ba408"
+    },
+    {
+      "class": "IO80211Controller",
+      "old_slot": 274,
+      "native_slot": 277,
+      "native_entry": "0xfffffff006475388"
+    }
+  ],
+  "instruction_evidence": [
+    {
+      "pc": "0xfffffff007fee708",
+      "bytes": "751ef297",
+      "instruction": "bl #0xfffffff007c760dc",
+      "group": "timer_factory"
+    },
+    {
+      "pc": "0xfffffff007fee70c",
+      "bytes": "602200f9",
+      "instruction": "str x0, [x19, #0x40]",
+      "group": "timer_factory"
+    },
+    {
+      "pc": "0xfffffff008033f34",
+      "bytes": "6a08f197",
+      "instruction": "bl #0xfffffff007c760dc",
+      "group": "timer_factory"
+    },
+    {
+      "pc": "0xfffffff008033f38",
+      "bytes": "601a00f9",
+      "instruction": "str x0, [x19, #0x30]",
+      "group": "timer_factory"
+    },
+    {
+      "pc": "0xfffffff007ff03d4",
+      "bytes": "602240f9",
+      "instruction": "ldr x0, [x19, #0x40]",
+      "group": "timer_receiver"
+    },
+    {
+      "pc": "0xfffffff007ff03dc",
+      "bytes": "087540f9",
+      "instruction": "ldr x8, [x8, #0xe8]",
+      "group": "timer_receiver"
+    },
+    {
+      "pc": "0xfffffff007ff04a8",
+      "bytes": "602240f9",
+      "instruction": "ldr x0, [x19, #0x40]",
+      "group": "timer_receiver"
+    },
+    {
+      "pc": "0xfffffff007ff04b4",
+      "bytes": "087540f9",
+      "instruction": "ldr x8, [x8, #0xe8]",
+      "group": "timer_receiver"
+    },
+    {
+      "pc": "0xfffffff007ff04b8",
+      "bytes": "ccffff17",
+      "instruction": "b #0xfffffff007ff03e8",
+      "group": "timer_receiver"
+    },
+    {
+      "pc": "0xfffffff008034c4c",
+      "bytes": "601a40f9",
+      "instruction": "ldr x0, [x19, #0x30]",
+      "group": "timer_receiver"
+    },
+    {
+      "pc": "0xfffffff008034c54",
+      "bytes": "087540f9",
+      "instruction": "ldr x8, [x8, #0xe8]",
+      "group": "timer_receiver"
+    },
+    {
+      "pc": "0xfffffff008034e28",
+      "bytes": "601a40f9",
+      "instruction": "ldr x0, [x19, #0x30]",
+      "group": "timer_receiver"
+    },
+    {
+      "pc": "0xfffffff008034e34",
+      "bytes": "087540f9",
+      "instruction": "ldr x8, [x8, #0xe8]",
+      "group": "timer_receiver"
+    },
+    {
+      "pc": "0xfffffff007ffb92c",
+      "bytes": "080845f9",
+      "instruction": "ldr x8, [x0, #0xa10]",
+      "group": "capture_output"
+    },
+    {
+      "pc": "0xfffffff007ffb944",
+      "bytes": "097940f9",
+      "instruction": "ldr x9, [x8, #0xf0]",
+      "group": "capture_output"
+    },
+    {
+      "pc": "0xfffffff007ffb948",
+      "bytes": "490000f9",
+      "instruction": "str x9, [x2]",
+      "group": "capture_output"
+    },
+    {
+      "pc": "0xfffffff00806f314",
+      "bytes": "084944f9",
+      "instruction": "ldr x8, [x8, #0x890]",
+      "group": "capture_output"
+    },
+    {
+      "pc": "0xfffffff00806f318",
+      "bytes": "e2230091",
+      "instruction": "add x2, sp, #8",
+      "group": "capture_output"
+    },
+    {
+      "pc": "0xfffffff00806f31c",
+      "bytes": "010080d2",
+      "instruction": "mov x1, #0",
+      "group": "capture_output"
+    },
+    {
+      "pc": "0xfffffff00806f320",
+      "bytes": "030080d2",
+      "instruction": "mov x3, #0",
+      "group": "capture_output"
+    },
+    {
+      "pc": "0xfffffff00806f328",
+      "bytes": "e00740f9",
+      "instruction": "ldr x0, [sp, #8]",
+      "group": "capture_output"
+    },
+    {
+      "pc": "0xfffffff00806f334",
+      "bytes": "081140f9",
+      "instruction": "ldr x8, [x8, #0x20]",
+      "group": "capture_output"
+    },
+    {
+      "pc": "0xfffffff00806f33c",
+      "bytes": "e00740f9",
+      "instruction": "ldr x0, [sp, #8]",
+      "group": "capture_output"
+    }
+  ],
+  "timer_factory": {
+    "symbol": "__ZN18IOTimerEventSource16timerEventSourceEP8OSObjectPFvS1_PS_E",
+    "native_entry": "0xfffffff007631490",
+    "member_stores": [
+      "0xfffffff007fee70c",
+      "0xfffffff008033f38"
+    ]
+  },
+  "capture_contract": {
+    "core_mapping": {
+      "native_slot": 277,
+      "old_core_override": "0xfffffff007ffb92c",
+      "native_core_override": "0xfffffff006c09bb8",
+      "reason": "Both Core overrides return three optional capture pipe pointers from the Bus, in the same argument order, without retaining them; original fields2576/248/240/264 and native4880/384/376/400 are distinct",
+      "scope": "Getter identity and four-argument contract; modern Core/Bus private layouts are not reused",
+      "offline_differential_scenarios": 16
+    },
+    "bus_member": {
+      "owner": "AppleBCMWLANBusInterface",
+      "offset": 240,
+      "type": "CCLogPipe",
+      "evidence": [
+        "LoggerRecovery.json: caller_output_record",
+        "0xfffffff008032a24",
+        "0xfffffff00801d1a4",
+        "0xfffffff00801d1c8"
+      ],
+      "reason": "Actual Logger factory writes DatapathEvents into output record+0; Legacy Bus supplies this+240. Core copies these same handles, retains them and starts the three pipe objects; no alternate allocation/layout supplied"
+    },
+    "getter_entry": "0xfffffff007ffb92c",
+    "getter_original_bytes": "080845f9480100b4610000b4097d40f9290000f9620000b4097940f9490000f9630000b4088540f9680000f9c0035fd6",
+    "behavior": "Core optional second output copies Bus240 CCLogPipe unchanged and borrowed. Caller zero-initializes its stack cell,requests only that output,retains nonnull via unchanged4 and returns the exact same pointer"
+  },
+  "merged_timer_call": {
+    "call": "0xfffffff007ff03e8",
+    "known_loads": [
+      "0xfffffff007ff03dc",
+      "0xfffffff007ff04b4"
+    ],
+    "contract": "Both are the same original IOTimerEventSource29 slot; exhaustive indirect-target CFG audit must contain no other origin"
+  },
+  "contracts": [
+    "Both timer members are actual timerEventSource factory outputs; all other recorded writes only clear them. Keep all original timeout values,including fixed300000 and manager-configured values; old setTimeoutMS29 moves to native30 and cancelTimeout38 to39",
+    "The shared PrivateMAC callback BLR receives either of two already typed29-slot loads. Selection-stage unknown merge is resolved by complete CFG origin analysis; no function-pointer value is replaced or fixed to one branch",
+    "StartScan keeps its full303-word behavior: input/state errors,mode table,Core and VIF fields,request/response buffers,timeout changes,callbacks and logging. Only proved native vtable and existing field-layout translations are applied",
+    "Capture getter keeps both NULL branches,the original borrowed query and exactly one retain on the returned pipe. It neither allocates another pipe nor copies modern Core/Bus private layouts"
+  ],
+  "scope": "Original418 words,factory/member/out-parameter provenance,full indirect-target CFG and native class entries only; no scans,timer operations,capture queries or driver execution",
+  "hardware_verified": false,
+  "bounded_scan_mode_table": {
+    "entry": "0xfffffff007043ff0",
+    "bytes": 16,
+    "values": [
+      3,
+      1,
+      2,
+      7
+    ],
+    "data_layout": "CoreDataLayout.json",
+    "guard_compare": "0xfffffff008034bc4",
+    "guard_branch": "0xfffffff008034bc8",
+    "load": "0xfffffff008034bd4",
+    "contract": "Unsigned w22<=3 precedes the signed-extended scale4 UInt32 read; only values0..3 reach it. The complete16 bytes are restored in their original read-only section; no additional validation or fallback added"
+  }
+}

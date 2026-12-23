@@ -1,0 +1,79 @@
+{
+  "build": "16H88",
+  "architecture": "arm64",
+  "methods": {
+    "reset": {
+      "address": "0xfffffff00875eba8",
+      "size": 340,
+      "virtual_slot": 27
+    },
+    "release_reset_and_wait_alive": {
+      "address": "0xfffffff00875e674",
+      "size": 232,
+      "virtual_slot": 23
+    },
+    "bind_catalog": {
+      "address": "0xfffffff008767564",
+      "size": 36,
+      "virtual_slot": 270
+    },
+    "slc_configuration": {
+      "address": "0xfffffff008767588",
+      "size": 4,
+      "virtual_slot": 271
+    },
+    "catalog_physical_address": {
+      "address": "0xfffffff00876b418",
+      "size": 8,
+      "virtual_slot": 34
+    }
+  },
+  "firmware_fields": {
+    "catalog_physical_array_pointer": 976,
+    "parameter_cpu_pointer": 552,
+    "timestamp_parameter_offset": 1236
+  },
+  "catalog_register": {
+    "base": "0x1200",
+    "stride": 8,
+    "index_expression": "(uint16_t)(8 * context + 0x1200) & 0xfff8",
+    "write_width": 64,
+    "address_encoding": "Raw IOPhysicalAddress, no PTE encoding"
+  },
+  "normal_reset_mmio": [
+    {
+      "width": 64,
+      "offset": "0x100",
+      "value": "0xe7fffffffffc1d"
+    },
+    {
+      "width": 64,
+      "offset": "0x100",
+      "value": "0xe7fe071ffffc1d"
+    },
+    {
+      "width": 64,
+      "offset": "0x100",
+      "value": "0x100000000"
+    },
+    {
+      "width": 32,
+      "offset": "0xbf8",
+      "value": 1
+    },
+    {
+      "width": 64,
+      "offset": "0x1200",
+      "value": "device catalog physical address"
+    }
+  ],
+  "slc_configuration_mmio": [],
+  "release_reset_mmio": {
+    "width": 64,
+    "offset": "0x100",
+    "value": 0
+  },
+  "source": "kernel/AGXG3Control.c; AGXG3FirmwareMemory::resetHardware; native IOMemoryMap slot 15",
+  "validation": "tests/test_boot.py executes stock normal MMIO path; host timestamp and alive wait supplied; native ARM64 bus factory and stores executed; no hardware execution",
+  "scope": "Port uses G3 SLC behavior. Release-reset API does not replace stock alive wait or imply firmware success."
+}

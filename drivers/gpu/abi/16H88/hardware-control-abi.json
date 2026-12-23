@@ -1,0 +1,20 @@
+{
+  "architecture": "arm64",
+  "methods": {
+    "halt_firmware": {
+      "address": "0xfffffff00876758c",
+      "size": 1240
+    },
+    "meta_write": {
+      "address": "0xfffffff0087616e8",
+      "size": 304
+    },
+    "meta_read": {
+      "address": "0xfffffff00876193c",
+      "size": 532
+    }
+  },
+  "mmio_width_bits": 32,
+  "protocol": "Native G3 register read/write/delay order, excluding diagnostic formatting and extra logging reads",
+  "port": "kernel/AGXG3Control.c / kernel/AGXG3NativeBus.cpp; native iOS 13 IOMemoryMap slot 15 and IODelay"
+}

@@ -1,0 +1,50 @@
+{
+  "variables": {
+    "board_source": "n53"
+  },
+  "sources": {
+    "n53": {
+      "type": "ipsw",
+      "path": "{firmware_directory}/{ios12_phone_archive}",
+      "board": "n53ap",
+      "build": "{ios12_build}"
+    }
+  },
+  "default_groups": ["board", "touch", "audio", "camera", "wifi", "motion"],
+  "groups": {
+    "board": {
+      "source": "n53",
+      "paths": ["System/Library/LaunchDaemons/com.apple.jetsamproperties.N53.plist"],
+      "files": [
+        {
+          "source_path": "System/Library/Watchdog/ThermalMonitor.bundle/N53AP.bundle/Info.plist",
+          "path": "System/Library/ThermalMonitor/N53AP-Info.plist"
+        }
+      ],
+      "directories": [
+        "System/Library/PrivateFrameworks/ACTFramework.framework/N53",
+        "System/Library/ProductDocuments/RegulatoryImages"
+      ]
+    },
+    "touch": {
+      "source": "n53",
+      "paths": ["usr/share/firmware/multitouch/N53.mtprops"]
+    },
+    "audio": {
+      "source": "n53",
+      "directories": ["Library/Audio/Tunings/N53"]
+    },
+    "camera": {
+      "source": "n53",
+      "directories": ["System/Library/Frameworks/MediaToolbox.framework/N53"]
+    },
+    "wifi": {
+      "source": "n53",
+      "directories": ["usr/share/firmware/wifi/43342a0"]
+    },
+    "motion": {
+      "source": "n53",
+      "directories": ["usr/standalone/firmware/oscar"]
+    }
+  }
+}

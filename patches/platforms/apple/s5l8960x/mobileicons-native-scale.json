@@ -1,0 +1,15 @@
+{
+  "description": "Restore the named native MobileIcons scaler from the selected original firmware cache",
+  "patches": [
+    {
+      "type": "restore-function",
+      "image": "/System/Library/PrivateFrameworks/MobileIcons.framework/MobileIcons",
+      "symbol": "__LICGImageCreateCoreImageLanczosScaled"
+    }
+  ],
+  "requires": "AGXMetalA7Compat.dylib with AGXCoreImageA7Compat.m",
+  "coreimage_code_modified": false,
+  "native_scaler_isolated_gpu_verified": true,
+  "production_runtime_verified": false,
+  "reference": "Supply the original cache for this firmware with --reference"
+}

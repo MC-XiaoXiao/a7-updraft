@@ -1,0 +1,65 @@
+{
+  "author": "Apple Inc.",
+  "scope": "Legacy Core command-state gates, WLC ioctl and virtual IOVAR Set wrapper",
+  "source_ranges": [
+    [
+      "0xfffffff00800f658",
+      "0xfffffff00800f6e0"
+    ],
+    [
+      "0xfffffff008018fe4",
+      "0xfffffff0080190dc"
+    ],
+    [
+      "0xfffffff00801a650",
+      "0xfffffff00801abd8"
+    ]
+  ],
+  "instructions": 450,
+  "virtual_loads": 6,
+  "field_changes": 16,
+  "core_layout": {
+    "original_prefix": 944,
+    "native_prefix": 976,
+    "private_field_shift": 32
+  },
+  "indexed_field_evidence": [
+    {
+      "immediate": "0xfffffff008019048",
+      "load": "0xfffffff00801904c",
+      "old_offset": 6700,
+      "new_offset": 6732
+    },
+    {
+      "immediate": "0xfffffff008019064",
+      "load": "0xfffffff008019068",
+      "old_offset": 6701,
+      "new_offset": 6733
+    }
+  ],
+  "indexed_field_review": "These MOV/LDRB pairs were not included in immediate-offset field transformations. Original/reassembled command 19 with flags0x2001 exposed the missing register-index migration; both constant indices are explicitly adjusted",
+  "virtual_evidence": {
+    "Core141to142": "Inherited IOService::stringFromReturn; same native mapping reviewed in HSIC Shim",
+    "Bus182to183_and184to185": "Restored Legacy Bus keeps its private tail; native IOService base inserts Dispatch at12"
+  },
+  "commander_layout": "Original AppleBCMWLANCommander derives IOEventSource and has instance size280; private fields216(bus),224(logger),244(flag),256(context) are retained. Full class still requires restoration",
+  "static_zero_length": "Four original zero bytes at7043990 are a minimum/maximum UInt16 pair consumed by issueCommand (a5[0],a5[1]); emitted as a relocatable .long0",
+  "remaining_source_dependencies": [
+    {
+      "symbol": "_n51_wifi_core_code_fffffff008073c70",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "evidence": "Original Commander::issueCommand implementation remains required"
+    }
+  ],
+  "verification": {
+    "scenarios": 2458,
+    "categories": [
+      "State flag priorities and commander busy flag",
+      "Commands0..300 with/without a buffer",
+      "Input/output capacity bounds and IOVAR name split",
+      "Command allowlists across running/suspended states"
+    ],
+    "scope": "Actual original/reassembled instructions; Bus capacity getters and Commander issueCommand intercepted",
+    "hardware_verified": false
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "author": "Apple Inc. (original Legacy ChipUART attachBus implementation)",
+  "entry": "0xfffffff008076af0",
+  "original_words": 303,
+  "cast": {
+    "call": "0xfffffff008076b30",
+    "nonnull_edge": "0xfffffff008076b38",
+    "meta_cell": "0xfffffff007449470",
+    "meta": "0xfffffff0088e1b30",
+    "class": "AppleOnboardSerialSync",
+    "native_meta_symbol": "__ZN22AppleOnboardSerialSync10gMetaClassE",
+    "native_meta": "0xfffffff0077f6988"
+  },
+  "instruction_evidence": [
+    {
+      "entry": "0xfffffff008076b04",
+      "bytes": "f40302aaf30300aa002040f9089c40f9080940b91f0500714a1b0054889efff01f2003d5013942f9e00314aa4488ed97600a00f9800200b4"
+    },
+    {
+      "entry": "0xfffffff008076b9c",
+      "bytes": "e00313aa42fcff97885780520800bc721411001161000014bfc31db8880240f908f140f9e00314aa010080d200013fd6f50300aa"
+    },
+    {
+      "entry": "0xfffffff008076bf4",
+      "bytes": "880240f908f140f9e00314aa010080d200013fd6"
+    },
+    {
+      "entry": "0xfffffff008076ee4",
+      "bytes": "880240f908f140f9e00314aa010080d200013fd6"
+    }
+  ],
+  "registry_method": {
+    "native_slot": 61,
+    "original": "0xfffffff007c2d7c0",
+    "native": "0xfffffff0075ff60c",
+    "symbol": "__ZNK15IORegistryEntry7getNameEPK15IORegistryPlane"
+  },
+  "registry_loads": [
+    "0xfffffff008076bbc",
+    "0xfffffff008076bf8",
+    "0xfffffff008076ee8"
+  ],
+  "registry_calls": [
+    "0xfffffff008076bc8",
+    "0xfffffff008076c04",
+    "0xfffffff008076ef4"
+  ],
+  "native_method_window": {
+    "entry": "0xfffffff0075ff60c",
+    "bytes": "f44fbea9fd7b01a9fd430091f40301aaf30300aaa009009000a031911acdef97"
+  },
+  "manual_virtual_loads": {
+    "0xfffffff008076bbc": {
+      "function": "0xfffffff008076af0",
+      "owner": "IORegistryEntry",
+      "slot": 60,
+      "evidence": "SerialAttachABI.json: original provider is proven serial nub on this existing nonnull safeMetaCast path; actual old/native serial getName slots equal public IORegistryEntry60/61"
+    },
+    "0xfffffff008076bf8": {
+      "function": "0xfffffff008076af0",
+      "owner": "IORegistryEntry",
+      "slot": 60,
+      "evidence": "SerialAttachABI.json: original provider is proven serial nub on this existing nonnull safeMetaCast path; actual old/native serial getName slots equal public IORegistryEntry60/61"
+    },
+    "0xfffffff008076ee8": {
+      "function": "0xfffffff008076af0",
+      "owner": "IORegistryEntry",
+      "slot": 60,
+      "evidence": "SerialAttachABI.json: original provider is proven serial nub on this existing nonnull safeMetaCast path; actual old/native serial getName slots equal public IORegistryEntry60/61"
+    }
+  },
+  "contracts": [
+    "Incoming x2 is saved in x20,then safeMetaCast to the actual serial nub meta. The original null-cast path cleans up and returns. All three calls on the original pointer are reachable only through the existing nonnull-cast edge; no entry-wide serial assumption or new cast is introduced",
+    "Actual old serial slot60 equals IORegistryEntry getName; actual native serial slot61 equals the same named native public method. Preserve this and the null plane in x0/x1; the borrowed const-char result is passed to the original strlen/strncmp/log paths without ownership changes",
+    "Preserve original default0/115200/3116666 baud selection,boot-argument override,all report/event/thread creation and error paths. Preserve the original second strncmp literal wlan-debug with strlen(wlan),including its prefix semantics. No fixes,defaults or invented cleanup are added",
+    "The original thread handle is deallocated on the same path even after a failed kernel_thread_start. This reconstruction retains that original behavior rather than introducing a defensive rewrite",
+    "This is an optional Source serial-bus vtable dependency. HSIC remains the selected device transport; no serial connection,UART log or UART device operation is required for users"
+  ],
+  "scope": "Complete original303 words and three public registry calls only; no attach,thread creation,serial access,emulation or driver execution",
+  "hardware_verified": false
+}

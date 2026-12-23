@@ -1,0 +1,24 @@
+{
+  "board_overrides": {
+    "j85map": {
+      "drivers": "boards/apple/j85map/Drivers.json",
+      "system_resources": "boards/apple/j85map/System.json",
+      "smartio": true,
+      "wifi_firmware_manifest": "boards/apple/j85map/resources/ios12/WiFiFirmware.json"
+    }
+  },
+  "native_driver_replacements": {
+    "com.apple.driver.LSKDIOKit": null
+  },
+  "patches": {
+    "kernel": [
+      "patches/platforms/apple/s5l8960x/kernel.json"
+    ],
+    "system": []
+  },
+  "gpu": {
+    "adapt_gl_protocol": false,
+    "compiler_reflection": false
+  },
+  "wifi_loader_job": "/System/Library/LaunchDaemons/com.apple.wifiFirmwareLoaderLegacy.plist"
+}

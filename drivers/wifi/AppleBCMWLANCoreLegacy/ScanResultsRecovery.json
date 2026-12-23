@@ -1,0 +1,46 @@
+{
+  "author": "Apple Inc. (original Legacy incremental scan-result handler)",
+  "abi": "ScanResultsABI.json",
+  "status": "Complete299-word Source IScan result handler restored; native scan payload ABI and complete WLAN closure remain unfinished",
+  "entry": "0xfffffff008036ed4",
+  "verification": {
+    "status": "compiled-and-statically-verified",
+    "functions": 1,
+    "original_words": 299,
+    "images": [
+      {
+        "path": "build/apple/s5l8960x/wifi-core-auxiliary/core-auxiliary.macho",
+        "original_words": 299,
+        "unchanged_instruction_checks": 191,
+        "translated_virtual_loads": 3,
+        "live_callback_paths": 2,
+        "existing_async_handler_registration": true
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-hsic/hsic-core-partial.macho",
+        "original_words": 299,
+        "unchanged_instruction_checks": 191,
+        "translated_virtual_loads": 3,
+        "live_callback_paths": 2,
+        "existing_async_handler_registration": true
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-kexts/AppleBCMWLANCoreLegacy.kext/AppleBCMWLANCoreLegacy",
+        "original_words": 299,
+        "unchanged_instruction_checks": 191,
+        "translated_virtual_loads": 3,
+        "live_callback_paths": 2,
+        "existing_async_handler_registration": true
+      }
+    ],
+    "scope": "Complete original handler,actual async registration,existing timer member,both live callback/context/status loads,original tail epilogue and Source callback registration only; no scan,timer,callback invocation,instruction emulation or driver execution",
+    "tests": 0,
+    "scenarios": 0,
+    "hardware_verified": false
+  },
+  "joint_partial_link": {
+    "objects": 54,
+    "remaining_dependencies": 17
+  },
+  "hardware_verified": false
+}

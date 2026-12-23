@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>com.apple.driver.AppleBasebandN51</string>
+<key>CFBundleExecutable</key><string>AppleBasebandN51</string>
+<key>CFBundleName</key><string>AppleBasebandN51</string>
+<key>CFBundlePackageType</key><string>KEXT</string>
+<key>CFBundleVersion</key><string>1.0.0d1</string>
+<key>OSBundleLibraries</key><dict>
+  <key>com.apple.kpi.iokit</key><string>8.0</string>
+  <key>com.apple.kpi.libkern</key><string>8.0</string>
+  <key>com.apple.kpi.mach</key><string>8.0</string>
+  <key>com.apple.driver.AppleARMPlatform</key><string>1.0.0</string>
+  <key>com.apple.driver.AppleBasebandN61</key><string>1.0.0d1</string>
+</dict>
+<key>IOKitPersonalities</key><dict><key>AppleBasebandN41</key><dict>
+  <key>CFBundleIdentifier</key><string>com.apple.driver.AppleBasebandN51</string>
+  <key>IOClass</key><string>AppleBasebandN41</string>
+  <key>IOProviderClass</key><string>IOPlatformDevice</string>
+  <key>IONameMatch</key><string>baseband</string>
+  <key>IOMatchCategory</key><string>AppleBaseband</string>
+  <key>IOUserClientClass</key><string>AppleBasebandUserClient</string>
+  <key>IOProbeScore</key><integer>1000</integer>
+</dict></dict>
+</dict></plist>

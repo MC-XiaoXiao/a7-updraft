@@ -1,0 +1,48 @@
+{
+  "layouts": [
+    {
+      "target_build": "18H17",
+      "reference": {
+        "image": "/System/Library/Extensions/AGXMetalA8.bundle/AGXMetalA8",
+        "bytes": "e86743b908751c12e86703b9",
+        "behavior": "Clear pipeline flags bits 2 and 3 before setting the remaining native options"
+      },
+      "vertex_stage_reference": {
+        "image": "/System/Library/Extensions/AGXMetalA8.bundle/AGXMetalA8",
+        "bytes": "e8a71ea9b9a302d1bfe735a9a98316fc",
+        "behavior": "Enter vertex-stage compilation directly after the two compiler-state initializers, without querying a descriptor enable flag",
+        "function_start_offset": -164,
+        "vertex_stage_entry_offset": 4
+      }
+    },
+    {
+      "target_build": "19H422",
+      "reference": {
+        "image": "/System/Library/Extensions/AGXMetalA8.bundle/AGXMetalA8",
+        "bytes": "e97743b929751c12e83b03b9e97703b9",
+        "behavior": "Clear pipeline flags bits 2 and 3 while preserving the independent option-word store between the mask and the pipeline flag store"
+      },
+      "vertex_stage_reference": {
+        "image": "/System/Library/Extensions/AGXMetalA8.bundle/AGXMetalA8",
+        "bytes": "e8a71ea9b9a302d1bfe735a9a98316fc",
+        "behavior": "Enter vertex-stage compilation directly after the two compiler-state initializers, without querying a descriptor enable flag",
+        "function_start_offset": -164,
+        "vertex_stage_entry_offset": 4
+      }
+    }
+  ],
+  "patches": [
+    {
+      "before": "b6b9019408000052",
+      "after": "1f2003d508008052"
+    },
+    {
+      "before": "f1b60194",
+      "after": "1f2003d5"
+    },
+    {
+      "before": "a0130036",
+      "after": "1f2003d5"
+    }
+  ]
+}

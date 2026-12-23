@@ -1,0 +1,5 @@
+{
+  "make": {
+    "sha256_compress_arm64.o_SFLAGS_ADD": "-D__apple_build_version__=5010001"
+  }
+}

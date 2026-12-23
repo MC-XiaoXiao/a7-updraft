@@ -1,0 +1,46 @@
+{
+  "author": "Apple Inc. (original Legacy shared VIF initializer)",
+  "abi": "VIFInitABI.json",
+  "status": "Complete76-word shared Source VIF initializer restored with actual native P2P parent; controller payload ABI and complete WLAN closure remain unfinished",
+  "entry": "0xfffffff00805d050",
+  "verification": {
+    "status": "compiled-and-statically-verified",
+    "functions": 1,
+    "original_words": 76,
+    "images": [
+      {
+        "path": "build/apple/s5l8960x/wifi-core-auxiliary/core-auxiliary.macho",
+        "original_words": 76,
+        "unchanged_instruction_checks": 44,
+        "translated_fields": 11,
+        "actual_concrete_callers": 0,
+        "qualified_parent_import": true
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-hsic/hsic-core-partial.macho",
+        "original_words": 76,
+        "unchanged_instruction_checks": 44,
+        "translated_fields": 11,
+        "actual_concrete_callers": 2,
+        "qualified_parent_import": true
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-kexts/AppleBCMWLANCoreLegacy.kext/AppleBCMWLANCoreLegacy",
+        "original_words": 76,
+        "unchanged_instruction_checks": 44,
+        "translated_fields": 11,
+        "actual_concrete_callers": 2,
+        "qualified_parent_import": true
+      }
+    ],
+    "scope": "Complete original shared initializer,five preserved argument registers,actual qualified native P2P parent,Source tail/Core translations and two actual concrete callers only. Native controller request/message payload ABI remains separate work; no interface initialization,allocation,registration,emulation or driver execution",
+    "tests": 0,
+    "scenarios": 0,
+    "hardware_verified": false
+  },
+  "joint_partial_link": {
+    "objects": 54,
+    "remaining_dependencies": 17
+  },
+  "hardware_verified": false
+}

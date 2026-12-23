@@ -1,0 +1,9 @@
+{
+  "abi": "usb",
+  "source_units": [
+    "A7DebugUSB.c",
+    "ConsoleLog.c",
+    "ShellChannel.c",
+    "A7DebugUSBService.cpp"
+  ]
+}

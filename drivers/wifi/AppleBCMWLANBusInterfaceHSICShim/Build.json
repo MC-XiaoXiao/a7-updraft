@@ -1,0 +1,7 @@
+{
+  "abi": "wifi-shim",
+  "vtable_checks": {},
+  "source_units": [
+    "AppleBCMWLANBusInterfaceHSICShim.S"
+  ]
+}

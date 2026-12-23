@@ -1,0 +1,35 @@
+{
+  "abi_by_ios": {"13": "d2089-pmu", "15": "d2089-pmu"},
+  "vtable_checks": {
+    "IOService": "IOService",
+    "IOInterruptController": "IOInterruptController",
+    "AppleDialogPMU": "AppleDialogPMU",
+    "AppleD2089PMU": "AppleD2207PMU",
+    "AppleARMFunction": "AppleARMFunction",
+    "AppleARMFunctionCharger": "AppleARMFunctionCharger",
+    "AppleD2089PMUPowerSource": "AppleARMFunctionCharger",
+    "AppleD2089PMUGPIOFunction": "AppleARMFunction",
+    "AppleD2089PMUGPIOConfigFunction": "AppleARMFunction",
+    "AppleD2089PMULDOFunction": "AppleARMFunction",
+    "AppleD2089PMUADCFunction": "AppleARMFunction",
+    "AppleD2089PMUSTATFunction": "AppleARMFunction",
+    "AppleARMRTC": "AppleARMRTC",
+    "AppleD2089PMURTC": "AppleARMRTC",
+    "AppleD2089PMUSensorFunction": "AppleARMFunction",
+    "AppleD2089PMUBacklightEnableFunction": "AppleARMFunction",
+    "AppleD2089PMUBacklightUpdateFunction": "AppleARMFunction",
+    "AppleD2089PMUBacklightRampFunction": "AppleARMFunction",
+    "AppleD2089PMURegisterAccessFunction": "AppleARMFunction",
+    "AppleD2089PMURamAccessFunction": "AppleARMFunction"
+  },
+  "source_units": [
+    "AppleD2089PMU.cpp",
+    "ADC.cpp",
+    "Properties.cpp",
+    "Platform.cpp",
+    "Functions.cpp",
+    "ChargerEvents.cpp",
+    "PowerSource.cpp",
+    "RTC.cpp"
+  ]
+}

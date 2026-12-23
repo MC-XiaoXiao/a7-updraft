@@ -1,0 +1,18 @@
+{
+  "target": "iOS13.7 arm64 / A7 channel firmware ring",
+  "native16H88": {
+    "append34": {
+      "address": "0xfffffff00874ac18",
+      "size": 132
+    }
+  },
+  "indices_bytes": 96,
+  "indices_fields": {
+    "read": 0,
+    "write": 64,
+    "count": 80
+  },
+  "entry_bytes": 4,
+  "append": "Wait while U32(write+1)%count == read; store translated record GPU address at records[write]; DMB ISH; publish U32(write+1)%count. No timeout or added wait primitive.",
+  "ownership": "Borrowed mapped indices/data; channel serializes producer and owns lifetime. Does not kick hardware or claim execution."
+}

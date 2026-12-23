@@ -1,0 +1,27 @@
+{
+  "default": {
+    "rebuilt": [
+      "AppleS5L8960XPMGR",
+      "AppleS5L8960XSOCTuner"
+    ],
+    "native": [
+      "com.apple.driver.AppleARMPlatform",
+      "com.apple.driver.AppleS5L8960X",
+      "com.apple.driver.AppleInterruptController",
+      "com.apple.driver.AppleS5L8960XGPIOIC",
+      "com.apple.driver.AppleS5L8940XI2C",
+      "com.apple.driver.ApplePMGR",
+      "com.apple.driver.AppleS5L8960XWatchDogTimer",
+      "com.apple.driver.AppleSamsungSerial",
+      "com.apple.driver.AppleS5L8960XUSB",
+      "com.apple.driver.AppleSynopsysOTGDevice",
+      "com.apple.driver.usb.AppleUSBHostT7000"
+    ]
+  },
+  "optional": {
+    "rebuilt": [
+      "A7DebugUSB"
+    ],
+    "native": []
+  }
+}

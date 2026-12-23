@@ -1,0 +1,51 @@
+{
+  "build": "16H88",
+  "architecture": "arm64",
+  "methods": {
+    "gart_publish": {
+      "address": "0xfffffff00876f44c",
+      "size": 148,
+      "virtual_slot": 31
+    },
+    "firmware_publish": {
+      "address": "0xfffffff008759168",
+      "size": 200,
+      "virtual_slot": 51
+    }
+  },
+  "gart_fields": {
+    "current_leaf": 696,
+    "current_directory": 700,
+    "current_catalog": 704,
+    "published_leaf": 708,
+    "published_directory": 712,
+    "published_catalog": 716,
+    "generation": 720,
+    "context_ids": [
+      600,
+      604,
+      608,
+      612
+    ]
+  },
+  "gart_result_encoding": "Raw catalog[9:0], directory[19:10], leaf[31:20]",
+  "firmware_context_encoding": "Encoded catalog[31:22], directory[21:12], leaf[11:0]; identical final words on both versions",
+  "firmware_context_pointer_offset": 960,
+  "device_gart_path": [
+    424,
+    336
+  ],
+  "publication": {
+    "priority": [
+      "catalog",
+      "directory",
+      "leaf"
+    ],
+    "snapshot": "All counters after one highest-level increment",
+    "device_first": true,
+    "return_value": "Only target task changed; device may have changed even when false",
+    "inactive_context": -1
+  },
+  "source": "kernel/AGXG3MMU.c and AGXG3AddressSpace::publishContextTags",
+  "validation": "tests/test_mmu_state.py executes both original GART and complete recursive firmware publication functions; no hardware execution"
+}

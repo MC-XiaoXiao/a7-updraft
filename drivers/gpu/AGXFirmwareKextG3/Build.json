@@ -1,0 +1,9 @@
+{
+  "profile": "gpu",
+  "source_dir": "../kernel",
+  "info_plist": "AGXFirmwareKextG3.Info.plist",
+  "firmware_component": "AGXFirmwareKextG3",
+  "source_units": [
+    {"source": "AGXFirmwareKextG3.cpp", "options": ["no_atexit"], "include_dirs": ["{generated}"]}
+  ]
+}

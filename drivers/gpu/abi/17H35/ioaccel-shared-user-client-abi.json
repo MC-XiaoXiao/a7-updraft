@@ -1,0 +1,32 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "bundle_identifier": "com.apple.iokit.IOAcceleratorFamily2",
+  "class": "IOAccelSharedUserClient2",
+  "instance_size": 336,
+  "virtual_count": 188,
+  "symbols": {
+    "__ZN22IOAccelBlockFencePort2C1Ev": "0xfffffff00684d9d8",
+    "__ZN22IOAccelBlockFencePort218initAsyncReferenceEPKy": "0xfffffff00684da60",
+    "__ZN22IOAccelBlockFencePort24freeEv": "0xfffffff00684daac",
+    "__ZN22IOAccelBlockFencePort210gMetaClassE": "0xfffffff0078c1300",
+    "__ZTV22IOAccelBlockFencePort2": "0xfffffff006f5be08",
+    "__ZN24IOAccelSharedUserClient2C2EPK11OSMetaClass": "0xfffffff006858904",
+    "__ZN24IOAccelSharedUserClient2D2Ev": "0xfffffff006858944",
+    "__ZN24IOAccelSharedUserClient210gMetaClassE": "0xfffffff0078c1530",
+    "__ZTV24IOAccelSharedUserClient2": "0xfffffff006f5d010",
+    "__ZNK24IOAccelSharedUserClient212getMetaClassEv": "0xfffffff006858964",
+    "__ZN24IOAccelSharedUserClient24freeEv": "0xfffffff006858bc4",
+    "__ZN24IOAccelSharedUserClient25startEP9IOService": "0xfffffff006858ad8",
+    "__ZN24IOAccelSharedUserClient24stopEP9IOService": "0xfffffff006858c4c",
+    "__ZN24IOAccelSharedUserClient214externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv": "0xfffffff00685a7c0",
+    "__ZN24IOAccelSharedUserClient211clientCloseEv": "0xfffffff006858dcc",
+    "__ZN24IOAccelSharedUserClient226getTargetAndMethodForIndexEPP9IOServicej": "0xfffffff00685a83c",
+    "__ZN24IOAccelSharedUserClient211sharedStartEv": "0xfffffff00685a5f0",
+    "__ZN24IOAccelSharedUserClient210sharedStopEv": "0xfffffff00685a640"
+  },
+  "functions": {},
+  "native_layout": {"task":224,"accelerator":248,"shared":256,"started":264,"deferred_stop":268},
+  "source": ["include/IOAccel13SharedUserClient.h","include/AGXG3SharedUserClient.h","kernel/AGXG3SharedUserClient.cpp"],
+  "hardware_execution": false
+}

@@ -1,0 +1,3008 @@
+{
+  "bundle": "com.apple.driver.FairPlayIOKit",
+  "section": "__TEXT_EXEC/__text",
+  "kind": "FairPlay-opaque-branch-padding",
+  "layouts": [
+    {
+      "source": "J96 17H35 ARM64 native kernelcache",
+      "ios_major": 13,
+      "evidence": "Each exact native word follows unconditional B/BR, precedes a baseline instruction, and is not a direct branch target. Native A8 ARMv8-A cannot execute these words; bytes are preserved as opaque padding.",
+      "words": [
+        {
+          "word": "0xb8a3bbab",
+          "context": "aa0203f1 d61f0080 b8a3bbab 6b00003f"
+        },
+        {
+          "word": "0xed5a3fa5",
+          "context": "aa0103f1 d61f0060 ed5a3fa5 52938db1"
+        },
+        {
+          "word": "0xed3674e",
+          "context": "d1000529 d61f0000 0ed3674e d280000e"
+        },
+        {
+          "word": "0xef4bbe13",
+          "context": "8b0c01ac d61f0180 ef4bbe13 f10002df"
+        },
+        {
+          "word": "0xa3b7d145",
+          "context": "aa0803ed d61f0160 a3b7d145 528008eb"
+        },
+        {
+          "word": "0x497fa7",
+          "context": "8b0a0108 d61f0100 00497fa7 510035a7"
+        },
+        {
+          "word": "0xc162eeab",
+          "context": "a900d3f9 d61f0140 c162eeab 52800008"
+        },
+        {
+          "word": "0x8f44f759",
+          "context": "aa1703f3 d61f0100 8f44f759 f90003f5/ffc003ff"
+        },
+        {
+          "word": "0xe37f8ad0",
+          "context": "8b0a0129 d61f0120 e37f8ad0 710006b5"
+        },
+        {
+          "word": "0x812c957",
+          "context": "8b090108 d61f0100 0812c957 110002e8/ffc003ff"
+        },
+        {
+          "word": "0xd1a5fd5c",
+          "context": "52800033 d61f0100 d1a5fd5c 51006f73"
+        },
+        {
+          "word": "0xd65db13c",
+          "context": "8b0a0129 d61f0120 d65db13c b8a8db49"
+        },
+        {
+          "word": "0x8f85828c",
+          "context": "8b0f01ce d61f01c0 8f85828c 528000ce"
+        },
+        {
+          "word": "0x1a5c210f",
+          "context": "8b0c016b d61f0160 1a5c210f 5200014a"
+        },
+        {
+          "word": "0x739db6a4",
+          "context": "8b080068 d61f0100 739db6a4 b90003f5/ffc003ff"
+        },
+        {
+          "word": "0x9d61aa42",
+          "context": "8b0e028f d61f01e0 9d61aa42 a942abe9"
+        },
+        {
+          "word": "0x86b88cb8",
+          "context": "72af5a4a d61f02a0 86b88cb8 b8b6db95"
+        },
+        {
+          "word": "0x9f7b0a3e",
+          "context": "13910a3c d61f00e0 9f7b0a3e 510122c7"
+        },
+        {
+          "word": "0xc2bee568",
+          "context": "8b1b01ce d61f01c0 c2bee568 294f8bfb"
+        },
+        {
+          "word": "0xd4a5f9a6",
+          "context": "8b1b01ce d61f01c0 d4a5f9a6 b94003ee/ffc003ff"
+        },
+        {
+          "word": "0x9bd09070",
+          "context": "b94003ed/ffc003ff d61f0080 9bd09070 b94003e4/ffc003ff"
+        },
+        {
+          "word": "0x7313be96",
+          "context": "531f794c d61f0220 7313be96 51009291"
+        },
+        {
+          "word": "0x3ae54c64",
+          "context": "72a51d6f d61f0220 3ae54c64 51006e9b"
+        },
+        {
+          "word": "0xd6b535f4",
+          "context": "72a622b0 d61f0120 d6b535f4 0b0f0174"
+        },
+        {
+          "word": "0x8680d8bd",
+          "context": "8b11018c d61f0180 8680d8bd 51005b0c"
+        },
+        {
+          "word": "0x73adb7c4",
+          "context": "8b07018c d61f0180 73adb7c4 b8a8db8c"
+        },
+        {
+          "word": "0x42a6130c",
+          "context": "8b11018c d61f0180 42a6130c 529a29cc"
+        },
+        {
+          "word": "0x3a63ebd1",
+          "context": "8b060063 d61f0060 3a63ebd1 5100086a"
+        },
+        {
+          "word": "0x45002219",
+          "context": "72a79c73 d61f0120 45002219 5101fd09"
+        },
+        {
+          "word": "0x831149f4",
+          "context": "8b0a018c d61f0180 831149f4 d283f409"
+        },
+        {
+          "word": "0xf6b37fef",
+          "context": "72a79c55 d61f0120 f6b37fef 3900001f/ffc003ff"
+        },
+        {
+          "word": "0xb8a3bbab",
+          "context": "72b4dc17 d61f0100 b8a3bbab 529653a9"
+        },
+        {
+          "word": "0xed5a3fa5",
+          "context": "72b4dc17 d61f0100 ed5a3fa5 52904169"
+        },
+        {
+          "word": "0xed3674e",
+          "context": "72b4dc17 d61f0100 0ed3674e 528b1509"
+        },
+        {
+          "word": "0xef4bbe13",
+          "context": "91000273/ffc003ff d61f0100 ef4bbe13 aa1b03fc"
+        },
+        {
+          "word": "0xa3b7d145",
+          "context": "b94003f9/ffc003ff d61f0120 a3b7d145 110003c9/ffc003ff"
+        },
+        {
+          "word": "0x497fa7",
+          "context": "91000273/ffc003ff d61f0100 00497fa7 aa1b03fc"
+        },
+        {
+          "word": "0xc162eeab",
+          "context": "b94003f9/ffc003ff d61f0140 c162eeab f94003ec/ffc003ff"
+        },
+        {
+          "word": "0x8f44f759",
+          "context": "8b090108 d61f0100 8f44f759 910003e8/ffc003ff"
+        },
+        {
+          "word": "0xe37f8ad0",
+          "context": "72a79c65 d61f0140 e37f8ad0 90000009/9f00001f"
+        },
+        {
+          "word": "0x812c957",
+          "context": "f94003fc/ffc003ff d61f0120 0812c957 110003c9/ffc003ff"
+        },
+        {
+          "word": "0xd1a5fd5c",
+          "context": "910003ea/ffc003ff d61f0180 d1a5fd5c 7100e11f"
+        },
+        {
+          "word": "0xd65db13c",
+          "context": "910003e8/ffc003ff d61f0140 d65db13c 90000009/9f00001f"
+        },
+        {
+          "word": "0x8f85828c",
+          "context": "72a79c65 d61f0140 8f85828c 910003e8/ffc003ff"
+        },
+        {
+          "word": "0x1a5c210f",
+          "context": "72b4dc06 d61f0140 1a5c210f 0b1603c8"
+        },
+        {
+          "word": "0x739db6a4",
+          "context": "8b090108 d61f0100 739db6a4 d29c1018"
+        },
+        {
+          "word": "0x9d61aa42",
+          "context": "8b090108 d61f0100 9d61aa42 f94003e8/ffc003ff"
+        },
+        {
+          "word": "0x86b88cb8",
+          "context": "72a79c7b d61f0120 86b88cb8 52988529"
+        },
+        {
+          "word": "0x9f7b0a3e",
+          "context": "9100014a/ffc003ff d61f01a0 9f7b0a3e f94003e9/ffc003ff"
+        },
+        {
+          "word": "0xc2bee568",
+          "context": "72b4dc06 d61f0140 c2bee568 0b1603c8"
+        },
+        {
+          "word": "0xd4a5f9a6",
+          "context": "72b4dc06 d61f0140 d4a5f9a6 0b1603c9"
+        },
+        {
+          "word": "0x9bd09070",
+          "context": "aa0d03eb d61f0140 9bd09070 0b0a03c8"
+        },
+        {
+          "word": "0x7313be96",
+          "context": "8b090108 d61f0100 7313be96 f94003fa/ffc003ff"
+        },
+        {
+          "word": "0x3ae54c64",
+          "context": "f94003f6/ffc003ff d61f0100 3ae54c64 6b1b02ff"
+        },
+        {
+          "word": "0xd6b535f4",
+          "context": "8b0a0129 d61f0120 d6b535f4 b90003f8/ffc003ff"
+        },
+        {
+          "word": "0x8680d8bd",
+          "context": "b94003fa/ffc003ff d61f0100 8680d8bd 51088196"
+        },
+        {
+          "word": "0x73adb7c4",
+          "context": "72a79c4d d61f0120 73adb7c4 0b1603c8"
+        },
+        {
+          "word": "0x42a6130c",
+          "context": "72b4dc06 d61f0140 42a6130c 528e2688"
+        },
+        {
+          "word": "0x3a63ebd1",
+          "context": "72a79c65 d61f0140 3a63ebd1 910003e8/ffc003ff"
+        },
+        {
+          "word": "0x45002219",
+          "context": "11000133/ffc003ff d61f0100 45002219 f94003e8/ffc003ff"
+        },
+        {
+          "word": "0x831149f4",
+          "context": "72a79c65 d61f0140 831149f4 0b1603c8"
+        },
+        {
+          "word": "0xf6b37fef",
+          "context": "8b0a0129 d61f0120 f6b37fef 110003c9/ffc003ff"
+        },
+        {
+          "word": "0x85e9333",
+          "context": "aa1603ea d61f0120 085e9333 a909b7eb"
+        },
+        {
+          "word": "0x1af95e3",
+          "context": "8b0a0129 d61f0120 01af95e3 aa1003f5"
+        },
+        {
+          "word": "0x8fc85a8b",
+          "context": "aa1603ea d61f0120 8fc85a8b 90000009/9f00001f"
+        },
+        {
+          "word": "0x4e3d79d9",
+          "context": "aa0d03ec d61f0100 4e3d79d9 5280fca8"
+        },
+        {
+          "word": "0x84ad7aa6",
+          "context": "91000000/ffc003ff d61f0180 84ad7aa6 0b0d004c"
+        },
+        {
+          "word": "0xda44db7d",
+          "context": "8b0a0129 d61f0120 da44db7d b8b8db29"
+        },
+        {
+          "word": "0xc782ea4",
+          "context": "8b080128 d61f0100 0c782ea4 f94003e1/ffc003ff"
+        },
+        {
+          "word": "0xab6d5130",
+          "context": "72b4dc17 d61f0180 ab6d5130 1100016c/ffc003ff"
+        },
+        {
+          "word": "0xfe37f99a",
+          "context": "72b4dc17 d61f0100 fe37f99a b8b4db28"
+        },
+        {
+          "word": "0xf7ac0080",
+          "context": "8b0c0129 d61f0120 f7ac0080 5280bc09"
+        },
+        {
+          "word": "0x28ca8e",
+          "context": "72a79c73 d61f0160 0028ca8e 0b0c02eb"
+        },
+        {
+          "word": "0x2552e27c",
+          "context": "8b090108 d61f0100 2552e27c 5106be96"
+        },
+        {
+          "word": "0x46e56df5",
+          "context": "a90187e2 d61f0120 46e56df5 0b1a03ca"
+        },
+        {
+          "word": "0x469fe767",
+          "context": "8b0b0129 d61f0120 469fe767 6b05015f"
+        },
+        {
+          "word": "0xf45bfad1",
+          "context": "aa1a03f3 d61f0100 f45bfad1 0b1a0288"
+        },
+        {
+          "word": "0x9d23799d",
+          "context": "910001ef/ffc003ff d61f0160 9d23799d 4a487908"
+        },
+        {
+          "word": "0x2f09a9f1",
+          "context": "72ab23ed d61f0100 2f09a9f1 0b1a0368"
+        },
+        {
+          "word": "0x5f348f76",
+          "context": "72ab23e3 d61f0120 5f348f76 0b1a0329"
+        },
+        {
+          "word": "0x6b7fa0d7",
+          "context": "72ab23e3 d61f0120 6b7fa0d7 52000149"
+        },
+        {
+          "word": "0xae88c8e1",
+          "context": "72b4dc0b d61f0100 ae88c8e1 b8a9d988"
+        },
+        {
+          "word": "0x23f5fba",
+          "context": "52800141 d61f0160 023f5fba 8b080aab"
+        },
+        {
+          "word": "0xe0e2245c",
+          "context": "f94003f4/ffc003ff d61f0160 e0e2245c 8b090aab"
+        },
+        {
+          "word": "0xd7d9fd57",
+          "context": "91000129/ffc003ff d61f0160 d7d9fd57 b94002a9/ffc003ff"
+        },
+        {
+          "word": "0xe5c0e9fe",
+          "context": "aa0903e8 d61f0140 e5c0e9fe b94003e9/ffc003ff"
+        },
+        {
+          "word": "0x8798ed61",
+          "context": "d1000508 d61f0140 8798ed61 52869873"
+        },
+        {
+          "word": "0xf42b0548",
+          "context": "72a79c6b d61f01a0 f42b0548 b90003eb/ffc003ff"
+        },
+        {
+          "word": "0x3f094cc0",
+          "context": "8b090108 d61f0100 3f094cc0 910003e8/ffc003ff"
+        },
+        {
+          "word": "0x4fff1698",
+          "context": "f94003fb/ffc003ff d61f0100 4fff1698 f94003e1/ffc003ff"
+        },
+        {
+          "word": "0x33eabce0",
+          "context": "11000133/ffc003ff d61f0100 33eabce0 b94003e8/ffc003ff"
+        },
+        {
+          "word": "0x2be3c22d",
+          "context": "aa0803f4 d61f0120 2be3c22d 52877aec"
+        },
+        {
+          "word": "0x7f269081",
+          "context": "b94003fa/ffc003ff d61f0100 7f269081 528f7fe8"
+        },
+        {
+          "word": "0x810f93f",
+          "context": "72a79c73 d61f0100 0810f93f 51000697"
+        },
+        {
+          "word": "0x7b564061",
+          "context": "aa0903ec d61f0220 7b564061 51006d3c"
+        },
+        {
+          "word": "0x6989502f",
+          "context": "aa1c03e3 d61f01a0 6989502f 528b138d"
+        },
+        {
+          "word": "0x38fc3d0a",
+          "context": "110001b3/ffc003ff d61f0120 38fc3d0a 528d4749"
+        },
+        {
+          "word": "0xe04fa165",
+          "context": "8b090149 d61f0120 e04fa165 110003c9/ffc003ff"
+        },
+        {
+          "word": "0x25e5dbf7",
+          "context": "72b4dc17 d61f0100 25e5dbf7 0b1e0356"
+        },
+        {
+          "word": "0xfaa70e42",
+          "context": "910002d6/ffc003ff d61f0160 faa70e42 528aec61"
+        },
+        {
+          "word": "0x2a4a90ee",
+          "context": "910002b5/ffc003ff d61f0120 2a4a90ee 0b0803ca"
+        },
+        {
+          "word": "0xa0abfe1e",
+          "context": "d100195b d61f0120 a0abfe1e 11000398/ffc003ff"
+        },
+        {
+          "word": "0x6b0fd5ad",
+          "context": "aa1803fc d61f0100 6b0fd5ad 1100039b/ffc003ff"
+        },
+        {
+          "word": "0xccd3a1b1",
+          "context": "f94003fb/ffc003ff d61f0140 ccd3a1b1 d283f10a"
+        },
+        {
+          "word": "0xb1c9d644",
+          "context": "72a79c73 d61f0100 b1c9d644 d283f20b"
+        },
+        {
+          "word": "0x8f011f88",
+          "context": "72a79c4d d61f0100 8f011f88 aa1a03e8"
+        },
+        {
+          "word": "0x438642f1",
+          "context": "aa1a03e8 d61f02c0 438642f1 90000008/9f00001f"
+        },
+        {
+          "word": "0xef85ef99",
+          "context": "aa1a03e8 d61f0140 ef85ef99 0b0803ca"
+        },
+        {
+          "word": "0x43722528",
+          "context": "aa0903f7 d61f0140 43722528 5103f296"
+        },
+        {
+          "word": "0xd1a57306",
+          "context": "aa0c03eb d61f01a0 d1a57306 f90003e9/ffc003ff"
+        },
+        {
+          "word": "0x46ecd6bf",
+          "context": "8b0c0108 d61f0100 46ecd6bf 910003e8/ffc003ff"
+        },
+        {
+          "word": "0x4922cebf",
+          "context": "72a79c65 d61f0140 4922cebf f90003e8/ffc003ff"
+        },
+        {
+          "word": "0xdad1595e",
+          "context": "8b090108 d61f0100 dad1595e f94003eb/ffc003ff"
+        },
+        {
+          "word": "0xc01b2f1d",
+          "context": "8b0b014a d61f0140 c01b2f1d 529f040a"
+        },
+        {
+          "word": "0xefe7ff4",
+          "context": "aa1603ea d61f0120 0efe7ff4 1100016a/ffc003ff"
+        },
+        {
+          "word": "0x42edbad7",
+          "context": "8b10018c d61f0180 42edbad7 510059ac"
+        },
+        {
+          "word": "0x83858892",
+          "context": "8b0a0129 d61f0120 83858892 f94003eb/ffc003ff"
+        },
+        {
+          "word": "0x3a6e31ed",
+          "context": "72a79c73 d61f0160 3a6e31ed 5291f449"
+        },
+        {
+          "word": "0xc3eb984f",
+          "context": "8b0b014a d61f0140 c3eb984f 0b1e0129"
+        },
+        {
+          "word": "0xeb6d0de8",
+          "context": "aa1b03ea d61f0100 eb6d0de8 90000009/9f00001f"
+        },
+        {
+          "word": "0x4a8945b",
+          "context": "72a79c4d d61f0120 04a8945b 0b1603c9"
+        },
+        {
+          "word": "0xdc732591",
+          "context": "8b090108 d61f0100 dc732591 51003688"
+        },
+        {
+          "word": "0xe65e9a64",
+          "context": "b94003f4/ffc003ff d61f0100 e65e9a64 11000288/ffc003ff"
+        },
+        {
+          "word": "0xc8bf920c",
+          "context": "aa1603e8 d61f01a0 c8bf920c 510316d4"
+        },
+        {
+          "word": "0xcc5f74fc",
+          "context": "8b0a0108 d61f0100 cc5f74fc 529d09f6"
+        },
+        {
+          "word": "0x59bc2259",
+          "context": "9100014a/ffc003ff d61f0180 59bc2259 b8abdb2b"
+        },
+        {
+          "word": "0xdd3d3308",
+          "context": "aa1503ea d61f0160 dd3d3308 9282c698"
+        },
+        {
+          "word": "0x71d8ce",
+          "context": "91000231/ffc003ff d61f0120 0071d8ce 0b0e0289"
+        },
+        {
+          "word": "0x3beb41c4",
+          "context": "aa0e03ed d61f01e0 3beb41c4 529aea69"
+        },
+        {
+          "word": "0xb9c863f8",
+          "context": "8b0a0129 d61f0120 b9c863f8 51001b0a"
+        },
+        {
+          "word": "0x80acc70a",
+          "context": "8b090108 d61f0100 80acc70a 11000118/ffc003ff"
+        },
+        {
+          "word": "0x992f3feb",
+          "context": "72ab23ed d61f0120 992f3feb 8b0802c9"
+        },
+        {
+          "word": "0x3e5efb04",
+          "context": "91000063/ffc003ff d61f0140 3e5efb04 6b00013f"
+        },
+        {
+          "word": "0x22a2e0fd",
+          "context": "8b0c016b d61f0160 22a2e0fd 8b080128"
+        },
+        {
+          "word": "0x71891661",
+          "context": "8b11016b d61f0160 71891661 d2875c09"
+        },
+        {
+          "word": "0x7e3e3908",
+          "context": "8b150108 d61f0100 7e3e3908 5100388b"
+        },
+        {
+          "word": "0x435aeec8",
+          "context": "f94003fb/ffc003ff d61f0120 435aeec8 d61f0100"
+        },
+        {
+          "word": "0x8326a685",
+          "context": "8b0b014a d61f0140 8326a685 5292dcea"
+        },
+        {
+          "word": "0x22e30c83",
+          "context": "f94003fb/ffc003ff d61f0180 22e30c83 d100c3ff"
+        },
+        {
+          "word": "0xb8a3bbab",
+          "context": "54000000/ff00001f 14000000/fc000000 b8a3bbab 52801208"
+        },
+        {
+          "word": "0xed5a3fa5",
+          "context": "382569c6 d61f0040 ed5a3fa5 528fc48b"
+        },
+        {
+          "word": "0xed3674e",
+          "context": "54000000/ff00001f 14000000/fc000000 0ed3674e 529e50eb"
+        },
+        {
+          "word": "0xef4bbe13",
+          "context": "f94003e3/ffc003ff d61f01c0 ef4bbe13 f100015f"
+        },
+        {
+          "word": "0xa3b7d145",
+          "context": "72a98456 d61f0120 a3b7d145 11000334/ffc003ff"
+        },
+        {
+          "word": "0x497fa7",
+          "context": "8b0b0129 d61f0120 00497fa7 6b02011f"
+        },
+        {
+          "word": "0xc162eeab",
+          "context": "8b0a0129 d61f0120 c162eeab b8a8db69"
+        },
+        {
+          "word": "0x8f44f759",
+          "context": "91000108/ffc003ff d61f0140 8f44f759 d2800008"
+        },
+        {
+          "word": "0xe37f8ad0",
+          "context": "8b090108 d61f0100 e37f8ad0 11000328/ffc003ff"
+        },
+        {
+          "word": "0x812c957",
+          "context": "8b090108 d61f0100 0812c957 51023eb0"
+        },
+        {
+          "word": "0xd1a5fd5c",
+          "context": "8b090108 d61f0100 d1a5fd5c 5286bc08"
+        },
+        {
+          "word": "0xd65db13c",
+          "context": "72afbf94 d61f0180 d65db13c 51000554"
+        },
+        {
+          "word": "0x8f85828c",
+          "context": "aa1603fc d61f0100 8f85828c b94003ea/ffc003ff"
+        },
+        {
+          "word": "0x1a5c210f",
+          "context": "8b0a0108 d61f0100 1a5c210f d2800008"
+        },
+        {
+          "word": "0x739db6a4",
+          "context": "8b0d018c d61f0180 739db6a4 b8aadb6c"
+        },
+        {
+          "word": "0x9d61aa42",
+          "context": "f94003f0/ffc003ff d61f0140 9d61aa42 9000000b/9f00001f"
+        },
+        {
+          "word": "0x86b88cb8",
+          "context": "8b090108 d61f0100 86b88cb8 f9400308/ffc003ff"
+        },
+        {
+          "word": "0x9f7b0a3e",
+          "context": "72a79c75 d61f0100 9f7b0a3e aa1903e9"
+        },
+        {
+          "word": "0xc2bee568",
+          "context": "b94003f7/ffc003ff d61f0100 c2bee568 f94001a1/ffc003ff"
+        },
+        {
+          "word": "0xd4a5f9a6",
+          "context": "8b090108 d61f0100 d4a5f9a6 110002e8/ffc003ff"
+        },
+        {
+          "word": "0x9bd09070",
+          "context": "8b0b014a d61f0140 9bd09070 d283f10a"
+        },
+        {
+          "word": "0x7313be96",
+          "context": "72bdc097 14000000/fc000000 7313be96 0b09030b"
+        },
+        {
+          "word": "0x3ae54c64",
+          "context": "72a79c55 d61f0120 3ae54c64 aa0503f7"
+        },
+        {
+          "word": "0xd6b535f4",
+          "context": "aa0c03eb d61f01a0 d6b535f4 52800008"
+        },
+        {
+          "word": "0x8680d8bd",
+          "context": "8b0c014a d61f0140 8680d8bd 0b0b01ea"
+        },
+        {
+          "word": "0x73adb7c4",
+          "context": "aa1903fe d61f0100 73adb7c4 52828109"
+        },
+        {
+          "word": "0x42a6130c",
+          "context": "aa1a03f6 d61f0100 42a6130c 528874e9"
+        },
+        {
+          "word": "0x3a63ebd1",
+          "context": "8b0b014a d61f0140 3a63ebd1 f90001a8/ffc003ff"
+        },
+        {
+          "word": "0x45002219",
+          "context": "aa1b03e0 d61f0100 45002219 f90003f8/ffc003ff"
+        },
+        {
+          "word": "0x831149f4",
+          "context": "aa1803fb d61f0100 831149f4 91000268/ffc003ff"
+        },
+        {
+          "word": "0xf6b37fef",
+          "context": "910002d6/ffc003ff 14000000/fc000000 f6b37fef a90853e4"
+        },
+        {
+          "word": "0x85e9333",
+          "context": "8b0c014a d61f0140 085e9333 528fa9cb"
+        },
+        {
+          "word": "0x1af95e3",
+          "context": "8b090108 d61f0100 01af95e3 b8606b88"
+        },
+        {
+          "word": "0x8fc85a8b",
+          "context": "8b0a018a d61f0140 8fc85a8b d283f10a"
+        },
+        {
+          "word": "0x4e3d79d9",
+          "context": "aa1303e8 d61f01a0 4e3d79d9 f94003e8/ffc003ff"
+        },
+        {
+          "word": "0x84ad7aa6",
+          "context": "f94003e0/ffc003ff d61f0100 84ad7aa6 90000009/9f00001f"
+        },
+        {
+          "word": "0xda44db7d",
+          "context": "f94003e0/ffc003ff d61f0100 da44db7d f90003e9/ffc003ff"
+        },
+        {
+          "word": "0xc782ea4",
+          "context": "f94003f6/ffc003ff d61f0120 0c782ea4 11000189/ffc003ff"
+        },
+        {
+          "word": "0xab6d5130",
+          "context": "8b0d018c d61f0180 ab6d5130 f94003e8/ffc003ff"
+        },
+        {
+          "word": "0xfe37f99a",
+          "context": "d100095b d61f0120 fe37f99a b9400289/ffc003ff"
+        },
+        {
+          "word": "0xf7ac0080",
+          "context": "11000133/ffc003ff d61f0100 f7ac0080 528fffe9"
+        },
+        {
+          "word": "0x28ca8e",
+          "context": "8b090108 d61f0100 0028ca8e 52993658"
+        },
+        {
+          "word": "0x2552e27c",
+          "context": "8b0c016b d61f0160 2552e27c 7100fd5f"
+        },
+        {
+          "word": "0x46e56df5",
+          "context": "910001ce/ffc003ff d61f01e0 46e56df5 8b090109"
+        },
+        {
+          "word": "0x469fe767",
+          "context": "8b090108 d61f0100 469fe767 52877ae8"
+        },
+        {
+          "word": "0xf45bfad1",
+          "context": "8b0b014a d61f0140 f45bfad1 b94003f8/ffc003ff"
+        },
+        {
+          "word": "0x9d23799d",
+          "context": "910002d6/ffc003ff 14000000/fc000000 9d23799d 110002b3/ffc003ff"
+        },
+        {
+          "word": "0x2f09a9f1",
+          "context": "8b180108 d61f0100 2f09a9f1 528610a8"
+        },
+        {
+          "word": "0x5f348f76",
+          "context": "8b090108 d61f0100 5f348f76 f94003ea/ffc003ff"
+        },
+        {
+          "word": "0x6b7fa0d7",
+          "context": "8b0c0108 d61f0100 6b7fa0d7 51007168"
+        },
+        {
+          "word": "0xae88c8e1",
+          "context": "72a79c73 d61f0120 ae88c8e1 d2875888"
+        },
+        {
+          "word": "0x23f5fba",
+          "context": "91000042/ffc003ff d61f0060 023f5fba 0b0a01a3"
+        },
+        {
+          "word": "0xe0e2245c",
+          "context": "8b0b014a d61f0140 e0e2245c 529ed62a"
+        },
+        {
+          "word": "0xd7d9fd57",
+          "context": "91000042/ffc003ff d61f0060 d7d9fd57 0b0a01a3"
+        },
+        {
+          "word": "0xe5c0e9fe",
+          "context": "72b337c0 d61f01e0 e5c0e9fe d100054a"
+        },
+        {
+          "word": "0x8798ed61",
+          "context": "8b130129 d61f0120 8798ed61 d29cec0a"
+        },
+        {
+          "word": "0xf42b0548",
+          "context": "8b0c0000 d61f0000 f42b0548 f86e6908"
+        },
+        {
+          "word": "0x3f094cc0",
+          "context": "52814119 d61f0300 3f094cc0 51005709"
+        },
+        {
+          "word": "0x4fff1698",
+          "context": "91000021/ffc003ff d61f0060 4fff1698 5290265a"
+        },
+        {
+          "word": "0x33eabce0",
+          "context": "8b0c0129 d61f0120 33eabce0 5290265b"
+        },
+        {
+          "word": "0x2be3c22d",
+          "context": "910001ad/ffc003ff d61f0060 2be3c22d 0b18038d"
+        },
+        {
+          "word": "0x7f269081",
+          "context": "8b0b014a d61f0140 7f269081 5290264a"
+        },
+        {
+          "word": "0x810f93f",
+          "context": "b90003f3/ffc003ff d61f0100 0810f93f f94003e8/ffc003ff"
+        },
+        {
+          "word": "0x7b564061",
+          "context": "a9452bed d61f0100 7b564061 aa1903fc"
+        },
+        {
+          "word": "0x6989502f",
+          "context": "8b0c014a d61f0140 6989502f 5280000a"
+        },
+        {
+          "word": "0x38fc3d0a",
+          "context": "8b090108 d61f0100 38fc3d0a 528cca13"
+        },
+        {
+          "word": "0xe04fa165",
+          "context": "910000c6/ffc003ff d61f00e0 e04fa165 f94003e7/ffc003ff"
+        },
+        {
+          "word": "0x25e5dbf7",
+          "context": "aa1303e7 d61f0280 25e5dbf7 f94003e7/ffc003ff"
+        },
+        {
+          "word": "0xfaa70e42",
+          "context": "8b090108 d61f0100 faa70e42 5287fdf5"
+        },
+        {
+          "word": "0x2a4a90ee",
+          "context": "72b7e63e d61f0100 2a4a90ee b94003e8/ffc003ff"
+        },
+        {
+          "word": "0xa0abfe1e",
+          "context": "f2aa57b1 d61f0100 a0abfe1e f9400188/ffc003ff"
+        },
+        {
+          "word": "0x6b0fd5ad",
+          "context": "8b0b0129 d61f0120 6b0fd5ad b94003e9/ffc003ff"
+        },
+        {
+          "word": "0xccd3a1b1",
+          "context": "72a876d6 d61f0100 ccd3a1b1 528007a8"
+        },
+        {
+          "word": "0xb1c9d644",
+          "context": "8b0a0129 d61f0120 b1c9d644 52000109"
+        },
+        {
+          "word": "0x8f011f88",
+          "context": "8b0b0129 d61f0120 8f011f88 52000149"
+        },
+        {
+          "word": "0x438642f1",
+          "context": "910003ee/ffc003ff d61f0100 438642f1 b8a9d9a8"
+        },
+        {
+          "word": "0xef85ef99",
+          "context": "8b0a0108 d61f0100 ef85ef99 5100bad4"
+        },
+        {
+          "word": "0x43722528",
+          "context": "72a819d9 d61f0100 43722528 11000288/ffc003ff"
+        },
+        {
+          "word": "0xd1a57306",
+          "context": "f94003f6/ffc003ff d61f0120 d1a57306 f9400209/ffc003ff"
+        },
+        {
+          "word": "0x46ecd6bf",
+          "context": "8b0a0129 d61f0120 46ecd6bf b94003e9/ffc003ff"
+        },
+        {
+          "word": "0x4922cebf",
+          "context": "8b090108 d61f0100 4922cebf b94003f3/ffc003ff"
+        },
+        {
+          "word": "0xb8a3bbab",
+          "context": "aa0003eb d61f0040 b8a3bbab 6b10023f"
+        },
+        {
+          "word": "0xed5a3fa5",
+          "context": "aa1103eb d61f0000 ed5a3fa5 52982b2b"
+        },
+        {
+          "word": "0xed3674e",
+          "context": "d100054a d61f0000 0ed3674e 9100010d/ffc003ff"
+        },
+        {
+          "word": "0xef4bbe13",
+          "context": "f90003fb/ffc003ff d61f0140 ef4bbe13 291c73ef"
+        },
+        {
+          "word": "0xa3b7d145",
+          "context": "11000294/ffc003ff d61f0100 a3b7d145 11000148/ffc003ff"
+        },
+        {
+          "word": "0x497fa7",
+          "context": "8b0f01ad d61f01a0 00497fa7 528c644d"
+        },
+        {
+          "word": "0xc162eeab",
+          "context": "8b1300e7 d61f00e0 c162eeab 7100005f"
+        },
+        {
+          "word": "0x8f44f759",
+          "context": "aa0003f0 d61f0040 8f44f759 6b0a023f"
+        },
+        {
+          "word": "0xe37f8ad0",
+          "context": "aa0d03eb d61f0120 e37f8ad0 a900dbf7"
+        },
+        {
+          "word": "0x812c957",
+          "context": "8b08014a d61f0140 0812c957 5100112c"
+        },
+        {
+          "word": "0xd1a5fd5c",
+          "context": "11000063/ffc003ff d61f0120 d1a5fd5c 5280000a"
+        },
+        {
+          "word": "0xd65db13c",
+          "context": "8b090108 d61f0100 d65db13c 52800028"
+        },
+        {
+          "word": "0x8f85828c",
+          "context": "8b090108 d61f0100 8f85828c 52800068"
+        },
+        {
+          "word": "0x1a5c210f",
+          "context": "8b0d014a d61f0140 1a5c210f 5294bbeb"
+        },
+        {
+          "word": "0x739db6a4",
+          "context": "8b090108 d61f0100 739db6a4 11000354/ffc003ff"
+        },
+        {
+          "word": "0x9d61aa42",
+          "context": "72a9845b d61f0100 9d61aa42 b94003e8/ffc003ff"
+        },
+        {
+          "word": "0x86b88cb8",
+          "context": "8b0b0129 d61f0120 86b88cb8 b94003e9/ffc003ff"
+        },
+        {
+          "word": "0x9f7b0a3e",
+          "context": "8b090108 d61f0100 9f7b0a3e f85a03a8"
+        }
+      ]
+    },
+    {
+      "source": "J96 17A844-17D50 ARM64 native kernelcache",
+      "ios_major": 13,
+      "evidence": "Each exact four-byte word follows B or BR and precedes a baseline ARMv8-A instruction. No direct branch, ADR, PC-relative literal or aligned pointer in the native data sections targets a listed word. Preserve these exact bytes when relinking.",
+      "words": [
+        {
+          "word": "0x5eb280ba",
+          "context": "d1003def d61f0220 5eb280ba 52919d31"
+        },
+        {
+          "word": "0x266b4466",
+          "context": "aa0103f0 d61f0060 266b4466 6b11001f 1a9f27f0 52900323"
+        },
+        {
+          "word": "0xdeded540",
+          "context": "8b0f01ce d61f01c0 deded540 b8addb0e"
+        },
+        {
+          "word": "0xc74a10ad",
+          "context": "8b090108 d61f0100 c74a10ad 528f3d28"
+        },
+        {
+          "word": "0x1d1e11ab",
+          "context": "f90003e0/ffc003ff d61f0100 1d1e11ab d28581e8"
+        },
+        {
+          "word": "0x5f11311a",
+          "context": "91000268/ffc003ff d61f0120 5f11311a 9284c4c9"
+        },
+        {
+          "word": "0xd6f921dd",
+          "context": "8b090108 d61f0100 d6f921dd 0b0c0368"
+        },
+        {
+          "word": "0x539c290b",
+          "context": "d1000929 d61f0300 539c290b f90003e9/ffc003ff"
+        },
+        {
+          "word": "0x5b0208e6",
+          "context": "8b090108 d61f0100 5b0208e6 b8616b68"
+        },
+        {
+          "word": "0x191036f1",
+          "context": "8b090108 d61f0100 191036f1 f9402788"
+        },
+        {
+          "word": "0xd43d1e64",
+          "context": "aa1403f9 d61f0100 d43d1e64 11000334/ffc003ff"
+        },
+        {
+          "word": "0x422b6ba6",
+          "context": "aa0d03f4 d61f0100 422b6ba6 0b11012b"
+        },
+        {
+          "word": "0xdb13b146",
+          "context": "8b1a016b d61f0160 db13b146 52808bb9"
+        },
+        {
+          "word": "0xb2b672e1",
+          "context": "a942a3e9 d61f0120 b2b672e1 aa0003f6"
+        },
+        {
+          "word": "0x48f476ec",
+          "context": "aa1303f4 d61f0100 48f476ec f94043f8"
+        },
+        {
+          "word": "0xc8091304",
+          "context": "72ae04f5 d61f0100 c8091304 f10000df"
+        },
+        {
+          "word": "0x86716432",
+          "context": "11000195/ffc003ff d61f0140 86716432 52808baa"
+        },
+        {
+          "word": "0xf8a0b8a0",
+          "context": "aa0e03eb d61f0180 f8a0b8a0 d2932b0b"
+        },
+        {
+          "word": "0xc101fbae",
+          "context": "8b0d018c d61f0180 c101fbae f940a7e8"
+        },
+        {
+          "word": "0x8deea519",
+          "context": "aa1103ef d61f0000 8deea519 8b150195"
+        },
+        {
+          "word": "0x3f3d7963",
+          "context": "910001ce/ffc003ff d61f01e0 3f3d7963 aa1503f9"
+        },
+        {
+          "word": "0xfce539c6",
+          "context": "8b090108 d61f0100 fce539c6 529a1b88"
+        },
+        {
+          "word": "0x6a0fbff2",
+          "context": "910001ce/ffc003ff d61f01e0 6a0fbff2 8b080129"
+        },
+        {
+          "word": "0xfb9d653e",
+          "context": "1100015a/ffc003ff d61f0120 fb9d653e 529f43a8"
+        },
+        {
+          "word": "0x29f7c57",
+          "context": "8b090108 d61f0100 029f7c57 5292ff68"
+        },
+        {
+          "word": "0x5a338c55",
+          "context": "8b0600e7 d61f00e0 5a338c55 d2833789"
+        },
+        {
+          "word": "0x7e2ac90e",
+          "context": "aa0f03e9 d61f0200 7e2ac90e 529f43a8"
+        },
+        {
+          "word": "0x31f9dea2",
+          "context": "8b130129 d61f0120 31f9dea2 d28a400a"
+        },
+        {
+          "word": "0x60b11df4",
+          "context": "8b0c0000 d61f0000 60b11df4 f86e6908"
+        },
+        {
+          "word": "0x433b2d92",
+          "context": "8b090108 d61f0100 433b2d92 0b00018a"
+        },
+        {
+          "word": "0x2e9b5484",
+          "context": "8b0b014a d61f0140 2e9b5484 1100018b/ffc003ff"
+        },
+        {
+          "word": "0xe82d5141",
+          "context": "11000195/ffc003ff d61f0160 e82d5141 d2930d0b"
+        },
+        {
+          "word": "0x5a23aed6",
+          "context": "8b090108 d61f0100 5a23aed6 f9404fea"
+        },
+        {
+          "word": "0x462afab3",
+          "context": "aa0903f3 d61f0100 462afab3 f9404fed"
+        },
+        {
+          "word": "0xfee4922a",
+          "context": "528ede64 d61f00e0 fee4922a 510068ea"
+        },
+        {
+          "word": "0xeeb60653",
+          "context": "8b0801ce d61f01c0 eeb60653 d2800007"
+        },
+        {
+          "word": "0xbfb680eb",
+          "context": "910001ef/ffc003ff d61f0120 bfb680eb 52808ba9"
+        },
+        {
+          "word": "0x326561c3",
+          "context": "aa1e03e6 d61f01c0 326561c3 529f43a9"
+        },
+        {
+          "word": "0x2bba867d",
+          "context": "8b0f01ce d61f01c0 2bba867d 529f43a9"
+        },
+        {
+          "word": "0xdfa74ba7",
+          "context": "aa0603fe d61f01c0 dfa74ba7 52808ba9"
+        },
+        {
+          "word": "0x3e3f48ca",
+          "context": "f94043fb d61f0100 3e3f48ca 0b0c02c8"
+        },
+        {
+          "word": "0x9331247e",
+          "context": "72a3fbcc d61f0100 9331247e 0b0c0308"
+        },
+        {
+          "word": "0xdb0c9c78",
+          "context": "f9404ffa d61f0100 db0c9c78 110002d7/ffc003ff"
+        },
+        {
+          "word": "0x938236c6",
+          "context": "aa1703f6 d61f0100 938236c6 f9402e61"
+        },
+        {
+          "word": "0xcbf4b604",
+          "context": "aa1803e0 d61f0100 cbf4b604 f94073e8"
+        },
+        {
+          "word": "0xbe0f94bd",
+          "context": "91000210/ffc003ff d61f0000 be0f94bd 8b0a0220"
+        },
+        {
+          "word": "0xc8d27308",
+          "context": "8b0e0210 d61f0200 c8d27308 d2813cd6"
+        },
+        {
+          "word": "0x65661330",
+          "context": "72ae04fa d61f0100 65661330 f940dbf3"
+        },
+        {
+          "word": "0xe74e1687",
+          "context": "8b090108 d61f0100 e74e1687 529f43a8"
+        },
+        {
+          "word": "0x4d4b8ad8",
+          "context": "8b110021 d61f0020 4d4b8ad8 90000016/9f00001f"
+        },
+        {
+          "word": "0x5eb280ba",
+          "context": "8b0e01ad d61f01a0 5eb280ba 5133556b"
+        },
+        {
+          "word": "0x266b4466",
+          "context": "8b2bc1ab d61f0160 266b4466 11000154/ffc003ff"
+        },
+        {
+          "word": "0xdeded540",
+          "context": "8b0d018c d61f0180 deded540 1280046c"
+        },
+        {
+          "word": "0xc74a10ad",
+          "context": "8b090108 d61f0100 c74a10ad f100015f"
+        },
+        {
+          "word": "0x1d1e11ab",
+          "context": "8b000231 d61f0220 1d1e11ab 295947e0"
+        },
+        {
+          "word": "0x5f11311a",
+          "context": "8b10014a d61f0140 5f11311a 51004a2a"
+        },
+        {
+          "word": "0xd6f921dd",
+          "context": "8b090108 d61f0100 d6f921dd f85a03a8"
+        },
+        {
+          "word": "0x539c290b",
+          "context": "aa0a03e8 d61f0160 539c290b b94002e8"
+        },
+        {
+          "word": "0x5b0208e6",
+          "context": "8b0b0129 d61f0120 5b0208e6 92994aa9"
+        },
+        {
+          "word": "0x191036f1",
+          "context": "aa0c03e8 d61f01c0 191036f1 8b0901a8"
+        },
+        {
+          "word": "0xd43d1e64",
+          "context": "72ae04d3 d61f0120 d43d1e64 529b74ea"
+        },
+        {
+          "word": "0x422b6ba6",
+          "context": "72ae04d3 d61f0100 422b6ba6 5285d468"
+        },
+        {
+          "word": "0xdb13b146",
+          "context": "8b0b028b d61f0160 db13b146 291a73f9"
+        },
+        {
+          "word": "0xb2b672e1",
+          "context": "72ae04d3 d61f0120 b2b672e1 5285d474"
+        },
+        {
+          "word": "0x48f476ec",
+          "context": "72a1343a d61f00e0 48f476ec b8aadb67"
+        },
+        {
+          "word": "0xc8091304",
+          "context": "8b0900e9 d61f0120 c8091304 291ae3fe"
+        },
+        {
+          "word": "0x86716432",
+          "context": "8b0e014a d61f0140 86716432 294c2bee"
+        },
+        {
+          "word": "0xf8a0b8a0",
+          "context": "8b0101ad d61f01a0 f8a0b8a0 4a190201"
+        },
+        {
+          "word": "0xc101fbae",
+          "context": "8b150000 d61f0000 c101fbae 11000100/ffc003ff"
+        },
+        {
+          "word": "0x8deea519",
+          "context": "b90003f0/ffc003ff d61f01c0 8deea519 1100020e/ffc003ff"
+        },
+        {
+          "word": "0x3f3d7963",
+          "context": "8b1001ce d61f01c0 3f3d7963 2a090009"
+        },
+        {
+          "word": "0xfce539c6",
+          "context": "4a0b014b d61f0040 fce539c6 51001e62"
+        },
+        {
+          "word": "0x6a0fbff2",
+          "context": "72ae04ef d61f0120 6a0fbff2 6b0f027f"
+        },
+        {
+          "word": "0xfb9d653e",
+          "context": "8b0a0108 d61f0100 fb9d653e 51002d28"
+        },
+        {
+          "word": "0x29f7c57",
+          "context": "8b0a0129 d61f0120 029f7c57 3900007f/ffc003ff"
+        },
+        {
+          "word": "0x5eb280ba",
+          "context": "d10019ef d61f0220 5eb280ba 52957751"
+        },
+        {
+          "word": "0x266b4466",
+          "context": "aa0103f0 d61f0060 266b4466 6b11001f 1a9f27f0 52809ae3"
+        },
+        {
+          "word": "0xdeded540",
+          "context": "910003ea/ffc003ff d61f0200 deded540 d10383aa"
+        },
+        {
+          "word": "0xc74a10ad",
+          "context": "aa1503f4 d61f0100 c74a10ad 11000288/ffc003ff"
+        },
+        {
+          "word": "0x1d1e11ab",
+          "context": "aa1b03f6 d61f0100 1d1e11ab 11000376/ffc003ff"
+        },
+        {
+          "word": "0x5f11311a",
+          "context": "8b0f0108 d61f0100 5f11311a 510042da"
+        },
+        {
+          "word": "0xd6f921dd",
+          "context": "8b090108 d61f0100 d6f921dd 11000368/ffc003ff"
+        },
+        {
+          "word": "0x539c290b",
+          "context": "72af6afa d61f0100 539c290b 52800508"
+        },
+        {
+          "word": "0x5b0208e6",
+          "context": "8b090108 d61f0100 5b0208e6 b940c7e8"
+        },
+        {
+          "word": "0x191036f1",
+          "context": "8b090108 d61f0100 191036f1 11000368/ffc003ff"
+        },
+        {
+          "word": "0xd43d1e64",
+          "context": "8b0a0108 d61f0100 d43d1e64 b940cbe8"
+        },
+        {
+          "word": "0x422b6ba6",
+          "context": "8b0a0129 d61f0120 422b6ba6 b94097e9"
+        },
+        {
+          "word": "0xdb13b146",
+          "context": "8b090108 d61f0100 db13b146 f9400288"
+        },
+        {
+          "word": "0xb2b672e1",
+          "context": "8b090108 d61f0100 b2b672e1 f85a03a8"
+        },
+        {
+          "word": "0x48f476ec",
+          "context": "54000000/ff00001f 14000000/fc000000 48f476ec 52801208"
+        },
+        {
+          "word": "0xc8091304",
+          "context": "f9407fe3 d61f01e0 c8091304 f100015f"
+        },
+        {
+          "word": "0x86716432",
+          "context": "aa1403f7 d61f0100 86716432 5102b6d4"
+        },
+        {
+          "word": "0xf8a0b8a0",
+          "context": "91000108/ffc003ff d61f0140 f8a0b8a0 d2800008"
+        },
+        {
+          "word": "0xc101fbae",
+          "context": "910003de/ffc003ff d61f0100 c101fbae 4a1b0268"
+        },
+        {
+          "word": "0x8deea519",
+          "context": "72ae04f7 d61f0100 8deea519 a904ffff"
+        },
+        {
+          "word": "0x3f3d7963",
+          "context": "f94003f4 d61f0120 3f3d7963 f9403fee"
+        },
+        {
+          "word": "0xfce539c6",
+          "context": "9100018c/ffc003ff d61f0280 fce539c6 b8b3db89"
+        },
+        {
+          "word": "0x6a0fbff2",
+          "context": "f94027e8 d61f0180 6a0fbff2 529397c9"
+        },
+        {
+          "word": "0xfb9d653e",
+          "context": "72ae04da d61f0100 fb9d653e 6b01017f"
+        },
+        {
+          "word": "0x29f7c57",
+          "context": "b9400beb d61f0180 029f7c57 b8aadb88"
+        },
+        {
+          "word": "0x5a338c55",
+          "context": "72ae04d5 d61f0100 5a338c55 d10263a8"
+        },
+        {
+          "word": "0x7e2ac90e",
+          "context": "72ae04d5 d61f0120 7e2ac90e 910003e9/ffc003ff"
+        },
+        {
+          "word": "0x31f9dea2",
+          "context": "b90003ee/ffc003ff d61f0100 31f9dea2 5100d14f"
+        },
+        {
+          "word": "0x60b11df4",
+          "context": "72ae04da d61f0100 60b11df4 5100ed68"
+        },
+        {
+          "word": "0x433b2d92",
+          "context": "72ae04e1 d61f0140 433b2d92 b940128a"
+        },
+        {
+          "word": "0x2e9b5484",
+          "context": "910001ad/ffc003ff d61f0100 2e9b5484 f9400288"
+        },
+        {
+          "word": "0xe82d5141",
+          "context": "f9405fef d61f0140 e82d5141 528a08b1"
+        },
+        {
+          "word": "0x5a23aed6",
+          "context": "aa1803e5 d61f0100 5a23aed6 529ca968"
+        },
+        {
+          "word": "0x462afab3",
+          "context": "b90003f1/ffc003ff d61f0140 462afab3 b90003e5/ffc003ff"
+        },
+        {
+          "word": "0xfee4922a",
+          "context": "72ba1641 d61f0160 fee4922a 52908b6b"
+        },
+        {
+          "word": "0xeeb60653",
+          "context": "aa1103ee d61f01e0 eeb60653 6b0b011f"
+        },
+        {
+          "word": "0xbfb680eb",
+          "context": "f94087f9 d61f0140 bfb680eb b90003e5/ffc003ff"
+        },
+        {
+          "word": "0x326561c3",
+          "context": "aa0603ea d61f01a0 326561c3 aa0a03ed"
+        },
+        {
+          "word": "0x2bba867d",
+          "context": "8b090108 d61f0100 2bba867d 52894528"
+        },
+        {
+          "word": "0xdfa74ba7",
+          "context": "72ae04f5 d61f0100 dfa74ba7 52919a81"
+        },
+        {
+          "word": "0x3e3f48ca",
+          "context": "b940b3f7 d61f0120 3e3f48ca 11000268/ffc003ff"
+        },
+        {
+          "word": "0x9331247e",
+          "context": "aa0e03e7 d61f0160 9331247e 528f8de9"
+        },
+        {
+          "word": "0xdb0c9c78",
+          "context": "9100035a/ffc003ff d61f0100 db0c9c78 5290ada9"
+        },
+        {
+          "word": "0x938236c6",
+          "context": "9100035a/ffc003ff d61f0100 938236c6 0b1e01c8"
+        },
+        {
+          "word": "0xcbf4b604",
+          "context": "aa0e03eb d61f0120 cbf4b604 0b1e01c8"
+        },
+        {
+          "word": "0xbe0f94bd",
+          "context": "8b0a0129 d61f0120 be0f94bd 52000108"
+        },
+        {
+          "word": "0xc8d27308",
+          "context": "72b47799 d61f0120 c8d27308 110003c9/ffc003ff"
+        },
+        {
+          "word": "0x65661330",
+          "context": "910003e8/ffc003ff d61f0160 65661330 7101891f"
+        },
+        {
+          "word": "0xe74e1687",
+          "context": "72b47799 d61f0160 e74e1687 0b1e00e8"
+        },
+        {
+          "word": "0x4d4b8ad8",
+          "context": "72b783d6 d61f0160 4d4b8ad8 0b1e00e8"
+        },
+        {
+          "word": "0xef75dac1",
+          "context": "72a3176d d61f0100 ef75dac1 0b1e00e9"
+        },
+        {
+          "word": "0xce5f1503",
+          "context": "8b1c0108 d61f0100 ce5f1503 f9427fe8"
+        },
+        {
+          "word": "0xe799779d",
+          "context": "910000a5/ffc003ff d61f0200 e799779d 8b080230"
+        },
+        {
+          "word": "0xc258319f",
+          "context": "1100001a/ffc003ff d61f0220 c258319f d2813cd4"
+        },
+        {
+          "word": "0x7ed35f63",
+          "context": "910003f6/ffc003ff d61f0100 7ed35f63 d29d8e48"
+        },
+        {
+          "word": "0x5e84666c",
+          "context": "910001ef/ffc003ff d61f0200 5e84666c d100056b"
+        },
+        {
+          "word": "0xa03ea0e3",
+          "context": "aa1403e9 d61f01c0 a03ea0e3 f9405fe9"
+        },
+        {
+          "word": "0x2b31bfd5",
+          "context": "72b783d6 d61f0160 2b31bfd5 910003e8/ffc003ff"
+        },
+        {
+          "word": "0x6656f569",
+          "context": "72b783d6 d61f0140 6656f569 0b1e00e9"
+        },
+        {
+          "word": "0xc59c32b8",
+          "context": "aa0703eb d61f0120 c59c32b8 6b05037f"
+        },
+        {
+          "word": "0x86628253",
+          "context": "72b783d6 d61f0160 86628253 910003e8/ffc003ff"
+        },
+        {
+          "word": "0x994c1be6",
+          "context": "b9408ffa d61f0100 994c1be6 5108d553"
+        },
+        {
+          "word": "0xa6ce2e7c",
+          "context": "72a87c3e d61f0100 a6ce2e7c 6b1802ff"
+        },
+        {
+          "word": "0xe59598c1",
+          "context": "72ae04e6 d61f0160 e59598c1 910003e8/ffc003ff"
+        },
+        {
+          "word": "0x6790c3a",
+          "context": "72ae04e6 d61f0140 06790c3a 0b1e00e8"
+        },
+        {
+          "word": "0x8d33d68d",
+          "context": "9100014a/ffc003ff d61f01a0 8d33d68d f9405fe9"
+        },
+        {
+          "word": "0x24428dc2",
+          "context": "aa1603f8 d61f0100 24428dc2 0b1e0133"
+        },
+        {
+          "word": "0xdfc5cb61",
+          "context": "8b090108 d61f0100 dfc5cb61 52919a88"
+        },
+        {
+          "word": "0x7a9f2334",
+          "context": "72ae04ce d61f0120 7a9f2334 0b1e00e8"
+        },
+        {
+          "word": "0x2a7baa81",
+          "context": "aa0703eb d61f0120 2a7baa81 52919a88"
+        },
+        {
+          "word": "0xed520045",
+          "context": "8b0a0129 d61f0120 ed520045 aa0303f9"
+        },
+        {
+          "word": "0xaf2002fe",
+          "context": "72ae04f7 d61f0100 af2002fe 0b180128"
+        },
+        {
+          "word": "0xed64eab1",
+          "context": "8b010231 d61f0220 ed64eab1 6b0b01ff"
+        },
+        {
+          "word": "0x8c25047e",
+          "context": "8b0a0129 d61f0120 8c25047e 11000108/ffc003ff"
+        },
+        {
+          "word": "0x23c2e1fa",
+          "context": "72ae04f7 d61f0140 23c2e1fa 51001ae8"
+        },
+        {
+          "word": "0xe46237ea",
+          "context": "72ae04f7 d61f0100 e46237ea 51079e93"
+        },
+        {
+          "word": "0xe4b076c4",
+          "context": "72ae04ce d61f0120 e4b076c4 0b1e00e8"
+        },
+        {
+          "word": "0xa4edcd64",
+          "context": "aa0703eb d61f0120 a4edcd64 52919a88"
+        },
+        {
+          "word": "0x8d3699f7",
+          "context": "8b0a0129 d61f0120 8d3699f7 110003c9/ffc003ff"
+        },
+        {
+          "word": "0x808ea55d",
+          "context": "aa0703eb d61f0120 808ea55d 52919a88"
+        },
+        {
+          "word": "0x4d52d6da",
+          "context": "8b090108 d61f0100 4d52d6da 51001b53"
+        },
+        {
+          "word": "0x787edff7",
+          "context": "f9402fef d61f0180 787edff7 f90003eb/ffc003ff"
+        },
+        {
+          "word": "0x7690f29a",
+          "context": "72a3a231 d61f0180 7690f29a 8b0e022c"
+        },
+        {
+          "word": "0x237740d8",
+          "context": "8b0d016b d61f0160 237740d8 11000308/ffc003ff"
+        },
+        {
+          "word": "0x25416772",
+          "context": "f2f9d170 d61f01c0 25416772 d100056b"
+        },
+        {
+          "word": "0x3b1a1f07",
+          "context": "8b0d01ce d61f01c0 3b1a1f07 f94143e9"
+        },
+        {
+          "word": "0x3a2f257c",
+          "context": "8b0c0108 d61f0100 3a2f257c d280000d"
+        },
+        {
+          "word": "0xf59b9eb1",
+          "context": "8b0a0129 d61f0120 f59b9eb1 a90637ef"
+        },
+        {
+          "word": "0x734b9382",
+          "context": "f2fdd771 d61f01e0 734b9382 d10005ad"
+        },
+        {
+          "word": "0xf77a1cc2",
+          "context": "8b090108 d61f0100 f77a1cc2 5106e6b3"
+        },
+        {
+          "word": "0xc68c457f",
+          "context": "f90003f1/ffc003ff d61f0160 c68c457f 6b00011f"
+        },
+        {
+          "word": "0x5617c85f",
+          "context": "b9408ff6 d61f0100 5617c85f b9408fe8"
+        },
+        {
+          "word": "0x81f11215",
+          "context": "8b0a0129 d61f0120 81f11215 510006d6"
+        },
+        {
+          "word": "0xce186f4a",
+          "context": "8b0a0108 d61f0100 ce186f4a 528dfb48"
+        },
+        {
+          "word": "0xe814c21b",
+          "context": "aa0803e9 d61f0140 e814c21b b9425fe8"
+        },
+        {
+          "word": "0x65b398fc",
+          "context": "aa1403e8 d61f0160 65b398fc 52842833"
+        },
+        {
+          "word": "0xe5d7cd4e",
+          "context": "b9408ffa d61f01a0 e5d7cd4e 9284282a"
+        },
+        {
+          "word": "0x99da5d44",
+          "context": "8b090108 d61f0100 99da5d44 910003e8/ffc003ff"
+        },
+        {
+          "word": "0xf70559dd",
+          "context": "72b783d6 d61f0160 f70559dd 0b1e00e8"
+        },
+        {
+          "word": "0xe591acf6",
+          "context": "8b090108 d61f0100 e591acf6 f9421fe1"
+        },
+        {
+          "word": "0xf3a4fcf",
+          "context": "f90003ef/ffc003ff d61f0100 0f3a4fcf 910003e2/ffc003ff"
+        },
+        {
+          "word": "0xb2b84b25",
+          "context": "8b0c016b d61f0160 b2b84b25 110001ab/ffc003ff"
+        },
+        {
+          "word": "0xbb3b8e13",
+          "context": "8b0b0129 d61f0120 bb3b8e13 51007956"
+        },
+        {
+          "word": "0x8b87414",
+          "context": "aa1803f6 d61f0100 08b87414 aa0003f5"
+        },
+        {
+          "word": "0x47436794",
+          "context": "72ae04fa d61f0120 47436794 b94063e9"
+        },
+        {
+          "word": "0xe41e967a",
+          "context": "aa1303f4 d61f0100 e41e967a 52919a88"
+        },
+        {
+          "word": "0x44cb268a",
+          "context": "72ae04fa d61f0100 44cb268a 510016d9"
+        },
+        {
+          "word": "0xdd53cafe",
+          "context": "8b0a0129 d61f0120 dd53cafe aa1603fc"
+        },
+        {
+          "word": "0x51135bc",
+          "context": "11000124/ffc003ff d61f0140 051135bc f9400069"
+        },
+        {
+          "word": "0x40169911",
+          "context": "f90003ea/ffc003ff d61f0120 40169911 f90003ff/ffc003ff"
+        },
+        {
+          "word": "0x85922c25",
+          "context": "8b090108 d61f0100 85922c25 d29bb168"
+        },
+        {
+          "word": "0x4f4464ad",
+          "context": "f90003ea/ffc003ff d61f0120 4f4464ad 0b1e0353"
+        },
+        {
+          "word": "0x81b3e6af",
+          "context": "aa1c03f8 d61f0120 81b3e6af 528bf4a9"
+        },
+        {
+          "word": "0x87d08708",
+          "context": "110001d7/ffc003ff d61f0100 87d08708 d29bb168"
+        },
+        {
+          "word": "0x2557da31",
+          "context": "72ae04ce d61f0120 2557da31 b90003f7/ffc003ff"
+        },
+        {
+          "word": "0xe3595b5a",
+          "context": "110001d7/ffc003ff d61f0180 e3595b5a aa1a03e9"
+        },
+        {
+          "word": "0x26d92faf",
+          "context": "aa1a03eb d61f0100 26d92faf 0b1e0348"
+        },
+        {
+          "word": "0x42364d99",
+          "context": "8b0b014a d61f0140 42364d99 f90003e9/ffc003ff"
+        },
+        {
+          "word": "0xfffe7ba9",
+          "context": "72bc74a9 d61f0160 fffe7ba9 b90003ea/ffc003ff"
+        },
+        {
+          "word": "0xfcb10349",
+          "context": "8b0f01ce d61f01c0 fcb10349 529ce649"
+        },
+        {
+          "word": "0xbb960e17",
+          "context": "320003ed d61f01e0 bb960e17 110001ea/ffc003ff"
+        },
+        {
+          "word": "0x51eefef8",
+          "context": "320003ed d61f01e0 51eefef8 5280000d"
+        },
+        {
+          "word": "0xb8e972f2",
+          "context": "aa1c03f8 d61f0100 b8e972f2 110002a9/ffc003ff"
+        },
+        {
+          "word": "0xe8867018",
+          "context": "aa0903eb d61f0180 e8867018 528a7480"
+        },
+        {
+          "word": "0x324210b8",
+          "context": "f94043f5 d61f0100 324210b8 f9402ee1"
+        },
+        {
+          "word": "0xfadc239a",
+          "context": "8b080148 d61f0100 fadc239a d2930608"
+        },
+        {
+          "word": "0x418f051b",
+          "context": "72b783d1 d61f0160 418f051b d293050b"
+        },
+        {
+          "word": "0xfe888ec5",
+          "context": "110001d7/ffc003ff d61f0160 fe888ec5 528dfb4b"
+        },
+        {
+          "word": "0x6fd2a103",
+          "context": "8b090108 d61f0100 6fd2a103 910003e8/ffc003ff"
+        },
+        {
+          "word": "0x824d995",
+          "context": "72ae04e6 d61f0160 0824d995 f90003e8/ffc003ff"
+        },
+        {
+          "word": "0x467f03e9",
+          "context": "aa0703eb d61f0120 467f03e9 5101c7c9"
+        },
+        {
+          "word": "0x84d13bd8",
+          "context": "72a303ed d61f0100 84d13bd8 f100027f"
+        },
+        {
+          "word": "0x8ce7d513",
+          "context": "8b1001ef d61f01e0 8ce7d513 f9429fe9"
+        },
+        {
+          "word": "0x2e2d9a1e",
+          "context": "8b0c014a d61f0140 2e2d9a1e 51001d6a"
+        },
+        {
+          "word": "0x11fb96c6",
+          "context": "8b0b0129 d61f0120 11fb96c6 0b1e00ea"
+        },
+        {
+          "word": "0xf3aafc20",
+          "context": "8b0c016b d61f0160 f3aafc20 b9420beb"
+        },
+        {
+          "word": "0x76c7189f",
+          "context": "91000000/ffc003ff d61f0020 76c7189f 6b0b019f"
+        },
+        {
+          "word": "0x87c58683",
+          "context": "aa0103ed d61f0060 87c58683 510c2c2b"
+        },
+        {
+          "word": "0xc7a2b94c",
+          "context": "8b0a0108 d61f0100 c7a2b94c 90000008/9f00001f"
+        },
+        {
+          "word": "0x8d9f57e9",
+          "context": "8b0a0129 d61f0120 8d9f57e9 5100056a"
+        },
+        {
+          "word": "0x43549e5a",
+          "context": "aa0a03e9 d61f0160 43549e5a 2941ae69"
+        },
+        {
+          "word": "0x77c4a447",
+          "context": "aa0a03e9 d61f0160 77c4a447 0b1e0129"
+        },
+        {
+          "word": "0xf2f595f",
+          "context": "8b090108 d61f0100 0f2f595f 51001a74"
+        },
+        {
+          "word": "0x5d5c2af7",
+          "context": "8b0b0108 d61f0100 5d5c2af7 5297a4bb"
+        },
+        {
+          "word": "0x91a655a",
+          "context": "91000084/ffc003ff d61f0200 091a655a 0b0c01ac"
+        },
+        {
+          "word": "0x1d2acb50",
+          "context": "72aaaef6 d61f0180 1d2acb50 d280000c"
+        },
+        {
+          "word": "0x7f14a02c",
+          "context": "910000a5/ffc003ff d61f01e0 7f14a02c 8b0c004f"
+        },
+        {
+          "word": "0x61ec53e2",
+          "context": "72aa08c8 d61f0120 61ec53e2 529867a9"
+        },
+        {
+          "word": "0x2395d24b",
+          "context": "aa1803ea d61f0160 2395d24b f9405fe8"
+        },
+        {
+          "word": "0xa248c702",
+          "context": "91000231/ffc003ff d61f01a0 a248c702 8b0e036d"
+        },
+        {
+          "word": "0x3baf7a4c",
+          "context": "8b1101ad d61f01a0 3baf7a4c 529a4409"
+        },
+        {
+          "word": "0x86ff662c",
+          "context": "aa1a03ea d61f0160 86ff662c 8b040389"
+        },
+        {
+          "word": "0x845e1870",
+          "context": "8b090108 d61f0100 845e1870 0b1502c8"
+        },
+        {
+          "word": "0x3ab64efc",
+          "context": "aa0d03f6 d61f0140 3ab64efc 528b6588"
+        },
+        {
+          "word": "0xbd9a840d",
+          "context": "52800a6f d61f0140 bd9a840d 0b14012a"
+        },
+        {
+          "word": "0x5eb280ba",
+          "context": "a900abe9 d61f0100 5eb280ba d101e3a8"
+        },
+        {
+          "word": "0x266b4466",
+          "context": "aa1a03fb d61f0100 266b4466 f90003f3/ffc003ff"
+        },
+        {
+          "word": "0xdeded540",
+          "context": "72bb521a d61f0100 deded540 f9400ff3"
+        },
+        {
+          "word": "0xc74a10ad",
+          "context": "72a4adfa d61f0100 c74a10ad 1100031a/ffc003ff"
+        },
+        {
+          "word": "0x1d1e11ab",
+          "context": "8b0c016b d61f0160 1d1e11ab b940014a"
+        },
+        {
+          "word": "0x5f11311a",
+          "context": "8b090108 d61f0100 5f11311a 5101ba93"
+        },
+        {
+          "word": "0xd6f921dd",
+          "context": "8b090108 d61f0100 d6f921dd 11000288/ffc003ff"
+        },
+        {
+          "word": "0x539c290b",
+          "context": "8b090108 d61f0100 539c290b 529e3ea9"
+        },
+        {
+          "word": "0x5b0208e6",
+          "context": "8b0e00c6 d61f00c0 5b0208e6 aa0303fc"
+        },
+        {
+          "word": "0x191036f1",
+          "context": "8b090108 d61f0100 191036f1 52919a88"
+        },
+        {
+          "word": "0xd43d1e64",
+          "context": "aa1503f4 d61f0100 d43d1e64 f90003ef/ffc003ff"
+        },
+        {
+          "word": "0x422b6ba6",
+          "context": "8b090108 d61f0100 422b6ba6 b8b4db28"
+        },
+        {
+          "word": "0xdb13b146",
+          "context": "f90003ea/ffc003ff d61f0120 db13b146 f94027ea"
+        },
+        {
+          "word": "0xb2b672e1",
+          "context": "aa0803f7 d61f0120 b2b672e1 b941cbe9"
+        },
+        {
+          "word": "0x48f476ec",
+          "context": "72a2fbbe d61f0120 48f476ec b9416be9"
+        },
+        {
+          "word": "0xc8091304",
+          "context": "72a4a0d4 d61f0120 c8091304 b8a8db29"
+        },
+        {
+          "word": "0x86716432",
+          "context": "8b0a0129 d61f0120 86716432 385473a9"
+        },
+        {
+          "word": "0xf8a0b8a0",
+          "context": "8b090108 d61f0100 f8a0b8a0 51000ee8"
+        },
+        {
+          "word": "0xc101fbae",
+          "context": "910003f1/ffc003ff 14000000/fc000000 c101fbae 928fab49"
+        },
+        {
+          "word": "0x8deea519",
+          "context": "8b090108 d61f0100 8deea519 52800019"
+        },
+        {
+          "word": "0x3f3d7963",
+          "context": "8b0a0129 d61f0120 3f3d7963 710006f7"
+        },
+        {
+          "word": "0xfce539c6",
+          "context": "8b10014a d61f0140 fce539c6 b949be88"
+        },
+        {
+          "word": "0x6a0fbff2",
+          "context": "91000210/ffc003ff d61f0140 6a0fbff2 13001daa"
+        },
+        {
+          "word": "0xfb9d653e",
+          "context": "8b0d018c d61f0180 fb9d653e 52bc200c"
+        },
+        {
+          "word": "0x29f7c57",
+          "context": "8b0c01ac d61f0180 029f7c57 710000bf"
+        },
+        {
+          "word": "0x5a338c55",
+          "context": "72aa8775 d61f0180 5a338c55 f940014c"
+        },
+        {
+          "word": "0x7e2ac90e",
+          "context": "aa1103e1 d61f0060 7e2ac90e 5283fc0a"
+        },
+        {
+          "word": "0x31f9dea2",
+          "context": "910001ef/ffc003ff d61f0200 31f9dea2 f9400810"
+        },
+        {
+          "word": "0x60b11df4",
+          "context": "91000063/ffc003ff d61f0080 60b11df4 f9401404"
+        },
+        {
+          "word": "0x433b2d92",
+          "context": "8b1001ef d61f01e0 433b2d92 b8aadacf"
+        },
+        {
+          "word": "0x2e9b5484",
+          "context": "b90003e8/ffc003ff d61f0140 2e9b5484 5285e34a"
+        },
+        {
+          "word": "0xe82d5141",
+          "context": "72accb79 d61f0160 e82d5141 5100260c"
+        },
+        {
+          "word": "0x5a23aed6",
+          "context": "8b0a0108 d61f0100 5a23aed6 5281f089"
+        },
+        {
+          "word": "0x462afab3",
+          "context": "8b0d0108 d61f0100 462afab3 529e0f68"
+        },
+        {
+          "word": "0xfee4922a",
+          "context": "8b0801c8 d61f0100 fee4922a f9400fe8"
+        },
+        {
+          "word": "0xeeb60653",
+          "context": "d1003dad d61f01e0 eeb60653 5298ca2f"
+        },
+        {
+          "word": "0xbfb680eb",
+          "context": "91000210/ffc003ff d61f0220 bfb680eb f9401271"
+        },
+        {
+          "word": "0x326561c3",
+          "context": "d1000529 d61f0220 326561c3 d103c3b0"
+        },
+        {
+          "word": "0x2bba867d",
+          "context": "8b0b0129 d61f0120 2bba867d f90003f3/ffc003ff"
+        },
+        {
+          "word": "0xdfa74ba7",
+          "context": "b90003e8/ffc003ff d61f01a0 dfa74ba7 110002cc/ffc003ff"
+        },
+        {
+          "word": "0x3e3f48ca",
+          "context": "8b0d0108 d61f0100 3e3f48ca 5287dee8"
+        }
+      ]
+    },
+    {
+      "source": "J96 18H17 ARM64 native kernelcache",
+      "ios_major": 14,
+      "evidence": "Each exact four-byte word follows B or BR and precedes a baseline ARMv8-A instruction. No direct branch, ADR, PC-relative literal or aligned pointer in the native data sections targets a listed word. Preserve these exact bytes when relinking.",
+      "words": [
+        {
+          "word": "0x59bf170b",
+          "context": "aa1003e3 d61f00a0 59bf170b 5280a351"
+        },
+        {
+          "word": "0x6986d927",
+          "context": "8b020021 d61f0020 6986d927 529f5ca1"
+        },
+        {
+          "word": "0x19c4bc3f",
+          "context": "8b020021 d61f0020 19c4bc3f 11000208/ffc003ff"
+        },
+        {
+          "word": "0xed9a7ae1",
+          "context": "9100016b/ffc003ff d61f0000 ed9a7ae1 0b081500"
+        },
+        {
+          "word": "0xa54ff655",
+          "context": "8b09018c d61f0180 a54ff655 1100000b/ffc003ff"
+        },
+        {
+          "word": "0x7d84d88a",
+          "context": "8b090108 d61f0100 7d84d88a 5280000e"
+        },
+        {
+          "word": "0x426a2e4a",
+          "context": "8b1001ef d61f01e0 426a2e4a 5291132f"
+        },
+        {
+          "word": "0xbf48567d",
+          "context": "d1001e10 d61f0140 bf48567d 528a100a"
+        },
+        {
+          "word": "0xc72384f9",
+          "context": "aa1103e4 d61f00c0 c72384f9 5299e4ea"
+        },
+        {
+          "word": "0xfb341273",
+          "context": "8b0a0108 d61f0100 fb341273 52800588"
+        },
+        {
+          "word": "0x63231e1",
+          "context": "72a3dd17 d61f0120 063231e1 51000739"
+        },
+        {
+          "word": "0xee9d48b2",
+          "context": "72a7450d d61f0100 ee9d48b2 b8a9daa8"
+        },
+        {
+          "word": "0x192a178a",
+          "context": "f9400000/ffc003ff d61f0160 192a178a 3dc00121/ffc003ff"
+        },
+        {
+          "word": "0xfa9de481",
+          "context": "4ea11c20 d61f0160 fa9de481 b9400269/ffc003ff"
+        },
+        {
+          "word": "0x52c783eb",
+          "context": "72aa2077 d61f0200 52c783eb 52987050"
+        },
+        {
+          "word": "0x6aff741",
+          "context": "121c7934 d61f02c0 06aff741 b8aedb36"
+        },
+        {
+          "word": "0x9d4d751f",
+          "context": "8b1101ad d61f01a0 9d4d751f 51001234"
+        },
+        {
+          "word": "0x1d5ca29c",
+          "context": "72b5b067 d61f0020 1d5ca29c 529d4ec1"
+        },
+        {
+          "word": "0x14d6e53",
+          "context": "8b170042 d61f0040 014d6e53 4b050269"
+        },
+        {
+          "word": "0x6ec6b797",
+          "context": "8b010000 d61f0000 6ec6b797 b90003f3/ffc003ff"
+        },
+        {
+          "word": "0x51d2c391",
+          "context": "4a0e0313 d61f0360 51d2c391 294cbbe1"
+        },
+        {
+          "word": "0x1dc73406",
+          "context": "1100008e/ffc003ff d61f0100 1dc73406 51008808"
+        },
+        {
+          "word": "0x8d666105",
+          "context": "72a0c683 d61f00e0 8d666105 11000348/ffc003ff"
+        },
+        {
+          "word": "0x44833c71",
+          "context": "8b0b0108 d61f0100 44833c71 110001cb/ffc003ff"
+        },
+        {
+          "word": "0xd9ad4e73",
+          "context": "8b0e016b d61f0160 d9ad4e73 0b0502cb"
+        },
+        {
+          "word": "0xa4f9e3e",
+          "context": "8b010231 d61f0220 0a4f9e3e 530f7d71"
+        },
+        {
+          "word": "0x1f0dda6",
+          "context": "4a0b4f18 d61f01c0 01f0dda6 1100032e/ffc003ff"
+        },
+        {
+          "word": "0xfe92954b",
+          "context": "8b1902f7 d61f02e0 fe92954b f100013f"
+        },
+        {
+          "word": "0x1b4036df",
+          "context": "72ab5676 d61f00a0 1b4036df 9000000d/9f00001f"
+        },
+        {
+          "word": "0x41d302a4",
+          "context": "8b09030b d61f0160 41d302a4 510155ca"
+        },
+        {
+          "word": "0x4c4b67ed",
+          "context": "72a11316 d61f0100 4c4b67ed 11000148/ffc003ff"
+        },
+        {
+          "word": "0x13a93b3",
+          "context": "8b0a0108 d61f0100 013a93b3 51001d28"
+        },
+        {
+          "word": "0xc7cfe368",
+          "context": "8b0c016b d61f0160 c7cfe368 aa0203f8"
+        },
+        {
+          "word": "0x59bf170b",
+          "context": "38226983 d61f0220 59bf170b 528c2be9"
+        },
+        {
+          "word": "0x6986d927",
+          "context": "72a40e09 14000000/fc000000 6986d927 529e50c9"
+        },
+        {
+          "word": "0x19c4bc3f",
+          "context": "72ae3089 14000000/fc000000 19c4bc3f 528f5c09"
+        },
+        {
+          "word": "0xed9a7ae1",
+          "context": "72a27e09 14000000/fc000000 ed9a7ae1 528b7489"
+        },
+        {
+          "word": "0xa54ff655",
+          "context": "8b090108 d61f0100 a54ff655 710016ff"
+        },
+        {
+          "word": "0x7d84d88a",
+          "context": "8b090108 d61f0100 7d84d88a 11000328/ffc003ff"
+        },
+        {
+          "word": "0x426a2e4a",
+          "context": "8b090108 d61f0100 426a2e4a 51023af4"
+        },
+        {
+          "word": "0xbf48567d",
+          "context": "72a11318 d61f0140 bf48567d 529542d4"
+        },
+        {
+          "word": "0xc72384f9",
+          "context": "72beecf8 d61f0100 c72384f9 529efde8"
+        },
+        {
+          "word": "0xfb341273",
+          "context": "8b0b014a d61f0140 fb341273 720201aa"
+        },
+        {
+          "word": "0x63231e1",
+          "context": "b94003eb/ffc003ff d61f0180 063231e1 b8aadac8"
+        },
+        {
+          "word": "0xee9d48b2",
+          "context": "aa1c03e9 d61f0160 ee9d48b2 5100128b"
+        },
+        {
+          "word": "0x192a178a",
+          "context": "aa0a03f8 d61f0120 192a178a 6b14031f"
+        },
+        {
+          "word": "0xfa9de481",
+          "context": "8b0c014a d61f0140 fa9de481 5280000a"
+        },
+        {
+          "word": "0x52c783eb",
+          "context": "52800e21 d61f0100 52c783eb 39000001/ffc003ff"
+        },
+        {
+          "word": "0x6aff741",
+          "context": "f9400021/ffc003ff d61f0140 06aff741 110001aa/ffc003ff"
+        },
+        {
+          "word": "0x9d4d751f",
+          "context": "38316802 d61f0060 9d4d751f 52a5a00f"
+        },
+        {
+          "word": "0x1d5ca29c",
+          "context": "8b0e018c d61f0180 1d5ca29c 7100037f"
+        },
+        {
+          "word": "0x14d6e53",
+          "context": "8b1001ef d61f01e0 014d6e53 a9444ff4"
+        },
+        {
+          "word": "0x6ec6b797",
+          "context": "f90003e8/ffc003ff 14000000/fc000000 6ec6b797 5287992a"
+        },
+        {
+          "word": "0x51d2c391",
+          "context": "aa0c03f9 d61f0120 51d2c391 a9173bf1"
+        },
+        {
+          "word": "0x1dc73406",
+          "context": "aa0b03e9 d61f0180 1dc73406 11000169/ffc003ff"
+        },
+        {
+          "word": "0x8d666105",
+          "context": "8b090108 d61f0100 8d666105 d2800008"
+        },
+        {
+          "word": "0x44833c71",
+          "context": "8b0a016a d61f0140 44833c71 f9000368/ffc003ff"
+        },
+        {
+          "word": "0xd9ad4e73",
+          "context": "8b0a0129 d61f0120 d9ad4e73 0b180188"
+        },
+        {
+          "word": "0xa4f9e3e",
+          "context": "aa1903e5 d61f0100 0a4f9e3e 394000a8/ffc003ff"
+        },
+        {
+          "word": "0x1f0dda6",
+          "context": "8b090108 d61f0100 01f0dda6 f94003e1/ffc003ff"
+        },
+        {
+          "word": "0xfe92954b",
+          "context": "aa1c03ee d61f0100 fe92954b f94003e0/ffc003ff"
+        },
+        {
+          "word": "0x1b4036df",
+          "context": "f90003e8/ffc003ff d61f02a0 1b4036df 0b1c00c8"
+        },
+        {
+          "word": "0x41d302a4",
+          "context": "f94003ec/ffc003ff d61f0100 41d302a4 d28ff7f3"
+        },
+        {
+          "word": "0x4c4b67ed",
+          "context": "aa1703f6 d61f0100 4c4b67ed f94003f8/ffc003ff"
+        },
+        {
+          "word": "0x13a93b3",
+          "context": "8b0a0129 d61f0120 013a93b3 11000349/ffc003ff"
+        },
+        {
+          "word": "0xc7cfe368",
+          "context": "aa1903fa d61f0100 c7cfe368 11000359/ffc003ff"
+        },
+        {
+          "word": "0xe938baa8",
+          "context": "72beecf9 d61f0140 e938baa8 f90003fa/ffc003ff"
+        },
+        {
+          "word": "0x26ecfec3",
+          "context": "f94003fa/ffc003ff d61f0100 26ecfec3 f90003e9/ffc003ff"
+        },
+        {
+          "word": "0x9e86ab9e",
+          "context": "910001ce/ffc003ff d61f0100 9e86ab9e d34cadcf"
+        },
+        {
+          "word": "0xe2a8eba3",
+          "context": "11000099/ffc003ff d61f0200 e2a8eba3 d34cfdce"
+        },
+        {
+          "word": "0x5d5719ab",
+          "context": "f9400108/ffc003ff d61f0120 5d5719ab 529ec649"
+        },
+        {
+          "word": "0x71e139cb",
+          "context": "11000177/ffc003ff d61f0140 71e139cb 5280ade8"
+        },
+        {
+          "word": "0x2ff44cc1",
+          "context": "8b180108 d61f0100 2ff44cc1 d2849088"
+        },
+        {
+          "word": "0xe69ebd0a",
+          "context": "8b090108 d61f0100 e69ebd0a 529e1128"
+        },
+        {
+          "word": "0x89092405",
+          "context": "8b090108 d61f0100 89092405 f94003eb/ffc003ff"
+        },
+        {
+          "word": "0xfb102c07",
+          "context": "b94003f7/ffc003ff d61f0120 fb102c07 52800009"
+        },
+        {
+          "word": "0xc1e6fc4e",
+          "context": "110001b7/ffc003ff d61f0180 c1e6fc4e d2929a09"
+        },
+        {
+          "word": "0x80177e00",
+          "context": "8b100000 d61f0000 80177e00 1100018a/ffc003ff"
+        },
+        {
+          "word": "0x2bef8097",
+          "context": "8b090108 d61f0100 2bef8097 f94003ea/ffc003ff"
+        },
+        {
+          "word": "0x56ebad4f",
+          "context": "72a11317 d61f0100 56ebad4f 529f19a8"
+        },
+        {
+          "word": "0xb394a11c",
+          "context": "8b0b014a d61f0140 b394a11c 5280adea"
+        },
+        {
+          "word": "0xcbc03a86",
+          "context": "8b090108 d61f0100 cbc03a86 529542c8"
+        },
+        {
+          "word": "0x8c882bd2",
+          "context": "8b0a0108 d61f0100 8c882bd2 d294d648"
+        },
+        {
+          "word": "0xd66d46c1",
+          "context": "8b0a0129 d61f0120 d66d46c1 d61f0100"
+        },
+        {
+          "word": "0x9e87b089",
+          "context": "8b090108 d61f0100 9e87b089 51047695"
+        },
+        {
+          "word": "0x5636cb60",
+          "context": "aa1003ed d61f0220 5636cb60 8b150195"
+        },
+        {
+          "word": "0x833fc93a",
+          "context": "f94001ce/ffc003ff d61f01e0 833fc93a 8b0b010f"
+        },
+        {
+          "word": "0x99c260",
+          "context": "8b090108 d61f0100 0099c260 d282a388"
+        },
+        {
+          "word": "0x7e0ac06a",
+          "context": "b94003fc/ffc003ff d61f0100 7e0ac06a 0b0f02a9"
+        },
+        {
+          "word": "0xf9e67e65",
+          "context": "f94003ee/ffc003ff d61f0100 f9e67e65 d2951568"
+        },
+        {
+          "word": "0x47891fe5",
+          "context": "aa0803f4 d61f0120 47891fe5 0b1401a8"
+        },
+        {
+          "word": "0x4660acfa",
+          "context": "8b170129 d61f0120 4660acfa 5280ade8"
+        },
+        {
+          "word": "0x31bcc8ed",
+          "context": "aa0703ec d61f00a0 31bcc8ed b94003e7/ffc003ff"
+        },
+        {
+          "word": "0xfb3d0c90",
+          "context": "8b090108 d61f0100 fb3d0c90 d286ec0b"
+        },
+        {
+          "word": "0xc279e5c8",
+          "context": "5283893a d61f0360 c279e5c8 510011ab"
+        },
+        {
+          "word": "0x1af62803",
+          "context": "528cb86b d61f0140 1af62803 1100030a/ffc003ff"
+        },
+        {
+          "word": "0xa51014d6",
+          "context": "f940016b/ffc003ff d61f0140 a51014d6 8b180cea"
+        },
+        {
+          "word": "0x25d65c61",
+          "context": "aa0c03f8 d61f0140 25d65c61 0b0d00aa"
+        },
+        {
+          "word": "0x814a7eb7",
+          "context": "8b02014a d61f0140 814a7eb7 0b1300a9"
+        },
+        {
+          "word": "0xfbc795b8",
+          "context": "72a11319 d61f0120 fbc795b8 f94003e8/ffc003ff"
+        },
+        {
+          "word": "0x73ec4495",
+          "context": "f94003fa/ffc003ff d61f0100 73ec4495 110002b3/ffc003ff"
+        },
+        {
+          "word": "0xde743ee5",
+          "context": "8b090108 d61f0100 de743ee5 51001a93"
+        },
+        {
+          "word": "0xe42e9048",
+          "context": "b94003f9/ffc003ff d61f0100 e42e9048 529542c8"
+        },
+        {
+          "word": "0xde5f771e",
+          "context": "aa1503f4 d61f0100 de5f771e f9400261/ffc003ff"
+        },
+        {
+          "word": "0xbf460947",
+          "context": "8b0b014a d61f0140 bf460947 11000135/ffc003ff"
+        },
+        {
+          "word": "0x59bf170b",
+          "context": "9100018c/ffc003ff d61f01a0 59bf170b 0b17012d"
+        },
+        {
+          "word": "0x6986d927",
+          "context": "9100018c/ffc003ff d61f01a0 6986d927 52959108"
+        },
+        {
+          "word": "0x19c4bc3f",
+          "context": "8b0a0129 d61f0120 19c4bc3f 0b190108"
+        },
+        {
+          "word": "0xed9a7ae1",
+          "context": "8b090108 d61f0100 ed9a7ae1 529542da"
+        },
+        {
+          "word": "0xa54ff655",
+          "context": "5280002c d61f0100 a54ff655 d100c3ff"
+        },
+        {
+          "word": "0x7d84d88a",
+          "context": "8b090108 d61f0100 7d84d88a 11000289/ffc003ff"
+        },
+        {
+          "word": "0x426a2e4a",
+          "context": "8b090108 d61f0100 426a2e4a 11000288/ffc003ff"
+        },
+        {
+          "word": "0xbf48567d",
+          "context": "8b0d018c d61f0180 bf48567d 0b0b0529"
+        },
+        {
+          "word": "0xc72384f9",
+          "context": "2a0b0194 d61f0140 c72384f9 0b090909"
+        },
+        {
+          "word": "0xfb341273",
+          "context": "72a021d9 d61f0120 fb341273 11000229/ffc003ff"
+        },
+        {
+          "word": "0x63231e1",
+          "context": "f9400318/ffc003ff d61f0100 063231e1 b90003f8/ffc003ff"
+        },
+        {
+          "word": "0xee9d48b2",
+          "context": "8b0b014a d61f0140 ee9d48b2 910003ea/ffc003ff"
+        },
+        {
+          "word": "0x192a178a",
+          "context": "f90003e9/ffc003ff d61f0300 192a178a 7100f91f"
+        },
+        {
+          "word": "0xfa9de481",
+          "context": "72a021d9 d61f0120 fa9de481 11000229/ffc003ff"
+        },
+        {
+          "word": "0x52c783eb",
+          "context": "910003ea/ffc003ff d61f0160 52c783eb 0b13022c"
+        },
+        {
+          "word": "0x6aff741",
+          "context": "72bec34d d61f0180 06aff741 0b130229"
+        },
+        {
+          "word": "0x9d4d751f",
+          "context": "f940016b/ffc003ff d61f0100 9d4d751f b94003e8/ffc003ff"
+        },
+        {
+          "word": "0x1d5ca29c",
+          "context": "110002ba/ffc003ff d61f0120 1d5ca29c 528366aa"
+        },
+        {
+          "word": "0x14d6e53",
+          "context": "aa0803f4 d61f0120 014d6e53 f94003e9/ffc003ff"
+        },
+        {
+          "word": "0x6ec6b797",
+          "context": "91000273/ffc003ff d61f0020 6ec6b797 8b0c0001"
+        },
+        {
+          "word": "0x51d2c391",
+          "context": "8b110021 d61f0020 51d2c391 528ade0c"
+        },
+        {
+          "word": "0x1dc73406",
+          "context": "8b0b014a d61f0140 1dc73406 528366aa"
+        },
+        {
+          "word": "0x8d666105",
+          "context": "1100013a/ffc003ff d61f0100 8d666105 d10243b4"
+        },
+        {
+          "word": "0x44833c71",
+          "context": "8b090108 d61f0100 44833c71 528366a9"
+        },
+        {
+          "word": "0xd9ad4e73",
+          "context": "8b090169 d61f0120 d9ad4e73 f94003e9/ffc003ff"
+        },
+        {
+          "word": "0xa4f9e3e",
+          "context": "72a1131a d61f0100 0a4f9e3e f94003e9/ffc003ff"
+        },
+        {
+          "word": "0x1f0dda6",
+          "context": "72bf36b0 d61f01c0 01f0dda6 d100054a"
+        },
+        {
+          "word": "0xfe92954b",
+          "context": "aa0e03e9 d61f01e0 fe92954b 0b0e0229"
+        },
+        {
+          "word": "0x1b4036df",
+          "context": "72bf36a7 d61f0180 1b4036df 910003e9/ffc003ff"
+        },
+        {
+          "word": "0x41d302a4",
+          "context": "8b0a0129 d61f0120 41d302a4 910003e9/ffc003ff"
+        },
+        {
+          "word": "0x4c4b67ed",
+          "context": "910003ea/ffc003ff d61f0180 4c4b67ed 0b1b0228"
+        },
+        {
+          "word": "0x13a93b3",
+          "context": "72beecee d61f0100 013a93b3 529542cc"
+        },
+        {
+          "word": "0xc7cfe368",
+          "context": "b94003fb/ffc003ff d61f0100 c7cfe368 51084153"
+        },
+        {
+          "word": "0xe938baa8",
+          "context": "72beecee d61f0140 e938baa8 531d712a"
+        },
+        {
+          "word": "0x26ecfec3",
+          "context": "72bf36a7 d61f0180 26ecfec3 0b130228"
+        },
+        {
+          "word": "0x9e86ab9e",
+          "context": "8b090108 d61f0100 9e86ab9e 6b17039f"
+        },
+        {
+          "word": "0xe2a8eba3",
+          "context": "8b0a0129 d61f0120 e2a8eba3 aa0003f6"
+        },
+        {
+          "word": "0x5d5719ab",
+          "context": "8b0a0108 d61f0100 5d5719ab 0b090288"
+        },
+        {
+          "word": "0x71e139cb",
+          "context": "72a8646a d61f0120 71e139cb b9400329/ffc003ff"
+        },
+        {
+          "word": "0x2ff44cc1",
+          "context": "f9000003/ffc003ff d61f0220 2ff44cc1 f9400088/ffc003ff"
+        },
+        {
+          "word": "0xe69ebd0a",
+          "context": "8b0b014a d61f0140 e69ebd0a 51001b8a"
+        },
+        {
+          "word": "0x89092405",
+          "context": "72a1131c d61f0120 89092405 51001388"
+        },
+        {
+          "word": "0xfb102c07",
+          "context": "72a1131c d61f0120 fb102c07 52000209"
+        },
+        {
+          "word": "0xc1e6fc4e",
+          "context": "8b090108 d61f0100 c1e6fc4e d286ba48"
+        },
+        {
+          "word": "0x80177e00",
+          "context": "aa1303fb d61f0100 80177e00 6b17039f"
+        },
+        {
+          "word": "0x2bef8097",
+          "context": "110001dc/ffc003ff d61f0100 2bef8097 aa0303f0"
+        },
+        {
+          "word": "0x56ebad4f",
+          "context": "f9400231/ffc003ff d61f0180 56ebad4f 0b0d002c"
+        },
+        {
+          "word": "0xb394a11c",
+          "context": "72a0c951 d61f0100 b394a11c b90003ea/ffc003ff"
+        },
+        {
+          "word": "0xcbc03a86",
+          "context": "aa1503f4 d61f0100 cbc03a86 f94003e1/ffc003ff"
+        },
+        {
+          "word": "0x8c882bd2",
+          "context": "72af2b50 d61f0220 8c882bd2 8b0d0211"
+        },
+        {
+          "word": "0xd66d46c1",
+          "context": "8b0e01ef d61f01e0 d66d46c1 6b18039f"
+        },
+        {
+          "word": "0x9e87b089",
+          "context": "f94003fa/ffc003ff d61f0120 9e87b089 6b17039f"
+        },
+        {
+          "word": "0x5636cb60",
+          "context": "8b0a0129 d61f0120 5636cb60 11000229/ffc003ff"
+        },
+        {
+          "word": "0x833fc93a",
+          "context": "72bf36a7 d61f0180 833fc93a 0b130228"
+        },
+        {
+          "word": "0x99c260",
+          "context": "8b0a0129 d61f0120 0099c260 11000229/ffc003ff"
+        },
+        {
+          "word": "0x7e0ac06a",
+          "context": "8b090108 d61f0100 7e0ac06a f94003e1/ffc003ff"
+        },
+        {
+          "word": "0xf9e67e65",
+          "context": "8b090108 d61f0100 f9e67e65 f94003e8/ffc003ff"
+        },
+        {
+          "word": "0x47891fe5",
+          "context": "aa0f03f6 d61f0100 47891fe5 910003e2/ffc003ff"
+        },
+        {
+          "word": "0x4660acfa",
+          "context": "8b0d016b d61f0160 4660acfa 51002dcb"
+        },
+        {
+          "word": "0x31bcc8ed",
+          "context": "aa0903ec d61f0140 31bcc8ed 5288f8eb"
+        },
+        {
+          "word": "0xfb3d0c90",
+          "context": "8b0a0129 d61f0120 fb3d0c90 51009d74"
+        },
+        {
+          "word": "0xc279e5c8",
+          "context": "aa1c03e8 d61f0120 c279e5c8 11000274/ffc003ff"
+        },
+        {
+          "word": "0x1af62803",
+          "context": "aa0803fc d61f0120 1af62803 b8bada08"
+        },
+        {
+          "word": "0xa51014d6",
+          "context": "8b090108 d61f0100 a51014d6 51000697"
+        },
+        {
+          "word": "0x25d65c61",
+          "context": "f94003fa/ffc003ff d61f0120 25d65c61 6b19031f"
+        },
+        {
+          "word": "0x814a7eb7",
+          "context": "72a11306 d61f0160 814a7eb7 0b130229"
+        },
+        {
+          "word": "0xfbc795b8",
+          "context": "72bf36a7 d61f0180 fbc795b8 52000109"
+        },
+        {
+          "word": "0x73ec4495",
+          "context": "72bf36a7 d61f0180 73ec4495 0b130228"
+        },
+        {
+          "word": "0xde743ee5",
+          "context": "8b0a0129 d61f0120 de743ee5 529542d6"
+        },
+        {
+          "word": "0xe42e9048",
+          "context": "8b090108 d61f0100 e42e9048 528c15e9"
+        },
+        {
+          "word": "0xde5f771e",
+          "context": "aa0803eb d61f0200 de5f771e 51006913"
+        },
+        {
+          "word": "0xbf460947",
+          "context": "72beecee d61f0120 bf460947 52974e88"
+        },
+        {
+          "word": "0xefff2475",
+          "context": "110001dc/ffc003ff d61f0160 efff2475 aa1b03e9"
+        },
+        {
+          "word": "0xf6a45720",
+          "context": "72a11318 d61f01a0 f6a45720 110002a8/ffc003ff"
+        },
+        {
+          "word": "0x99be343e",
+          "context": "72a17c29 d61f01a0 99be343e b90003ea/ffc003ff"
+        },
+        {
+          "word": "0xa6112f9e",
+          "context": "8b0e01ad d61f01a0 a6112f9e 52000188"
+        },
+        {
+          "word": "0xe5369f7b",
+          "context": "f94003fa/ffc003ff d61f0100 e5369f7b aa1403e0"
+        },
+        {
+          "word": "0xa1065771",
+          "context": "8b0b0129 d61f0120 a1065771 b8aad8a9"
+        },
+        {
+          "word": "0xbf36b767",
+          "context": "8b0b014a d61f0140 bf36b767 f94002ea/ffc003ff"
+        },
+        {
+          "word": "0x670d334c",
+          "context": "72a1131c d61f0100 670d334c d2927a09"
+        },
+        {
+          "word": "0x2fc1d1e6",
+          "context": "f94001ce/ffc003ff d61f01e0 2fc1d1e6 d100056b"
+        },
+        {
+          "word": "0x873b82f7",
+          "context": "9100018c/ffc003ff d61f01e0 873b82f7 d61f02c0"
+        },
+        {
+          "word": "0x5d91f5dc",
+          "context": "aa1b03e9 d61f0320 5d91f5dc 0b1b0228"
+        },
+        {
+          "word": "0xf5ec418d",
+          "context": "aa0e03ea d61f01a0 f5ec418d 0b13022a"
+        },
+        {
+          "word": "0x42a3e4fd",
+          "context": "72beafcd d61f0180 42a3e4fd 0b130229"
+        },
+        {
+          "word": "0x5e6cceed",
+          "context": "72bf36a7 d61f0180 5e6cceed f90003ea/ffc003ff"
+        },
+        {
+          "word": "0x31d70e8e",
+          "context": "8b0c016b d61f0160 31d70e8e b94003eb/ffc003ff"
+        },
+        {
+          "word": "0xa715288d",
+          "context": "aa0103f0 d61f0040 a715288d 0b0b01ee"
+        },
+        {
+          "word": "0x3bd14b63",
+          "context": "8b100231 d61f0220 3bd14b63 510ba5ab"
+        },
+        {
+          "word": "0x73dad940",
+          "context": "72a0c951 d61f0120 73dad940 f94003ea/ffc003ff"
+        },
+        {
+          "word": "0x809925d2",
+          "context": "72beecee d61f0140 809925d2 0b130228"
+        },
+        {
+          "word": "0xc26895f9",
+          "context": "f9400021/ffc003ff d61f0140 c26895f9 5100284d"
+        },
+        {
+          "word": "0x252dfd43",
+          "context": "f9400042/ffc003ff d61f01a0 252dfd43 51002dcd"
+        },
+        {
+          "word": "0x7c48141",
+          "context": "f94003fa/ffc003ff d61f0100 07c48141 d28c3c36"
+        },
+        {
+          "word": "0x9fc022f6",
+          "context": "aa1303e8 d61f01a0 9fc022f6 51035674"
+        },
+        {
+          "word": "0xbb8556ce",
+          "context": "f940014a/ffc003ff d61f0160 bb8556ce 52874c9a"
+        },
+        {
+          "word": "0x9dc1e950",
+          "context": "f940014a/ffc003ff d61f0180 9dc1e950 b8abd8ab"
+        },
+        {
+          "word": "0x4139883",
+          "context": "aa0f03ee d61f0200 04139883 5299e6a9"
+        },
+        {
+          "word": "0x91c5e713",
+          "context": "72ad5768 d61f0120 91c5e713 5286196e"
+        },
+        {
+          "word": "0x6aaaf5df",
+          "context": "72a1a234 d61f0140 6aaaf5df d280000d"
+        },
+        {
+          "word": "0x71eecd71",
+          "context": "8b1001ce d61f01c0 71eecd71 5298b389"
+        },
+        {
+          "word": "0xbb113eb",
+          "context": "8b0a0129 d61f0120 0bb113eb 110002ca/ffc003ff"
+        },
+        {
+          "word": "0x7adf9f54",
+          "context": "72bf36b5 d61f0120 7adf9f54 0b1a028b"
+        },
+        {
+          "word": "0x5b0f415c",
+          "context": "8b0e01ad d61f01a0 5b0f415c 5298b36d"
+        },
+        {
+          "word": "0x57c840ec",
+          "context": "f9400210/ffc003ff d61f0180 57c840ec 0b1a028c"
+        },
+        {
+          "word": "0x5bdac433",
+          "context": "aa0b03f4 d61f0140 5bdac433 5282bca8"
+        },
+        {
+          "word": "0xf65283fc",
+          "context": "b94003fb/ffc003ff d61f0140 f65283fc 110002aa/ffc003ff"
+        },
+        {
+          "word": "0xf9c8e917",
+          "context": "f9400000/ffc003ff d61f0160 f9c8e917 1100028b/ffc003ff"
+        },
+        {
+          "word": "0x405f94ab",
+          "context": "8b090108 d61f0100 405f94ab 0b1a0289"
+        },
+        {
+          "word": "0x680fa411",
+          "context": "72bf36b5 d61f0120 680fa411 0b1a0288"
+        },
+        {
+          "word": "0x458f70e",
+          "context": "72beecee d61f0120 0458f70e 0b1b0228"
+        },
+        {
+          "word": "0xa675a231",
+          "context": "72beecee d61f0120 a675a231 d61f0100"
+        },
+        {
+          "word": "0x426bca0d",
+          "context": "8b0d01ed d61f01a0 426bca0d f94003e8/ffc003ff"
+        },
+        {
+          "word": "0x4b48fbeb",
+          "context": "72a05f57 d61f0160 4b48fbeb 4a000028"
+        },
+        {
+          "word": "0x59bf170b",
+          "context": "11000355/ffc003ff d61f0120 59bf170b 52000109"
+        },
+        {
+          "word": "0x6986d927",
+          "context": "72afc7f5 d61f0100 6986d927 5291fd35"
+        },
+        {
+          "word": "0x19c4bc3f",
+          "context": "8b090108 d61f0100 19c4bc3f d296c9f0"
+        },
+        {
+          "word": "0xed9a7ae1",
+          "context": "8b090108 d61f0100 ed9a7ae1 f94001a8/ffc003ff"
+        },
+        {
+          "word": "0xa54ff655",
+          "context": "8b080168 d61f0100 a54ff655 f9400388/ffc003ff"
+        },
+        {
+          "word": "0x7d84d88a",
+          "context": "8b0b014a d61f0140 7d84d88a f940038a/ffc003ff"
+        },
+        {
+          "word": "0x426a2e4a",
+          "context": "8b0c0129 d61f0120 426a2e4a 0b0a0289"
+        },
+        {
+          "word": "0xbf48567d",
+          "context": "72ab8f13 d61f0100 bf48567d 11000355/ffc003ff"
+        },
+        {
+          "word": "0xc72384f9",
+          "context": "8b0a0129 d61f0120 c72384f9 0b080288"
+        },
+        {
+          "word": "0xfb341273",
+          "context": "8b100129 d61f0120 fb341273 f9400329/ffc003ff"
+        },
+        {
+          "word": "0x63231e1",
+          "context": "aa1003e2 d61f0080 063231e1 5291be6a"
+        },
+        {
+          "word": "0xee9d48b2",
+          "context": "8b0e01ad d61f01a0 ee9d48b2 d10243ad"
+        },
+        {
+          "word": "0x192a178a",
+          "context": "8b0a0108 d61f0100 192a178a 110001a8/ffc003ff"
+        },
+        {
+          "word": "0xfa9de481",
+          "context": "8b090108 d61f0100 fa9de481 5280000a"
+        },
+        {
+          "word": "0x52c783eb",
+          "context": "b90003e8/ffc003ff d61f0160 52c783eb b94003e2/ffc003ff"
+        },
+        {
+          "word": "0x6aff741",
+          "context": "f94003e8/ffc003ff d61f0140 06aff741 5280d5ea"
+        },
+        {
+          "word": "0x9d4d751f",
+          "context": "8b080129 d61f0120 9d4d751f 510011b3"
+        }
+      ]
+    }
+  ]
+}

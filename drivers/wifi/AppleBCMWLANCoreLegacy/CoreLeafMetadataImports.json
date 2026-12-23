@@ -1,0 +1,34 @@
+{
+  "0xfffffff007bdc7a4": {
+    "symbol": "__ZN8OSObjectD2Ev",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007bdc7b0": {
+    "symbol": "__ZN8OSObjectdlEPvm",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007bd97b4": {
+    "symbol": "__ZN11OSMetaClassD2Ev",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007bdc8a0": {
+    "symbol": "__ZN8OSObjectnwEm",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007bdc960": {
+    "symbol": "__ZN8OSObjectC2EPK11OSMetaClass",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007bda200": {
+    "symbol": "__ZNK11OSMetaClass19instanceConstructedEv",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007bd8aac": {
+    "symbol": "__ZN11OSMetaClassC2EPKcPKS_j",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007c0af68": {
+    "symbol": "__ZN8OSSymbol17withCStringNoCopyEPKc",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  }
+}

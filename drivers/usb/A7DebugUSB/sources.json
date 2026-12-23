@@ -1,0 +1,46 @@
+{
+  "repository": "https://github.com/palera1n/PongoOS",
+  "commit": "f7965441393997880df5fd1133a5e6ebe8b4832d",
+  "changes": [
+    "Polled bounded handler without Pongo tasks or interrupts",
+    "PID 4142 and cursor-based read-only log protocol",
+    "Bound EP disable waits to 10 ms",
+    "Abort the previous EP0 IN transaction on every new SETUP before processing STATUS IN",
+    "Record endpoint disable timeout phase in USB status and the screen panic renderer",
+    "Wait for GRSTCTL.TXFFLSH to clear; test immediate, delayed and stuck flush completion",
+    "Independent IOKit kext owns MMIO, contiguous DMA and timer polling; no transport in XNU",
+    "Retain native AppleARMIODevice clock requests using the provider clock-gates indices",
+    "Read the kernel log through three small C interfaces; preserve the existing host protocol",
+    "Stop DMA before releasing its backing memory; retain memory if stop is not acknowledged",
+    "KTRW core soft reset and AHB idle sequence with independent bounded waits",
+    "Explicit mapper-free MMIO and contiguous DMA allocation; no dependency on system mapper discovery",
+    "Read native IOLog/printf from XNU msgbuf under its existing lock, entirely inside the kext",
+    "Panic owner polls the resident controller without IOKit or console locks; cursor-based native panic buffer reads on EP0 0x48/0x49",
+    "Let the native panic path continue past the early framebuffer stop once the resident panic transport is available",
+    "Track actual SET_CONFIGURATION/GET_CONFIGURATION and publish descriptor current only while configured, clocked and not suspended; native accessory current-budget service handles charger policy"
+  ],
+  "ktrw_reference": {
+    "repository": "https://github.com/googleprojectzero/ktrw",
+    "commit": "4296481f94848e9a02ae89363ffd928e60a83366",
+    "paths": [
+      "ktrw_gdb_stub/source/ktrw.c",
+      "ktrw_gdb_stub/source/usb/synopsys_otg.c"
+    ],
+    "adaptation": "Separate resident kext owning its transport and DMA; existing KTRW/PongoOS endpoint implementation retained; N51 uses an IOKit work loop and native clock requests"
+  },
+  "host_power": {
+    "daemon": "tools/a7-boot/shell/n51-usb-power.c",
+    "native_library": "/usr/lib/libIOAccessoryManager.dylib",
+    "native_build": "17H35",
+    "native_api": "IOAccessoryManagerSetUSBCurrentLimitBase, IOAccessoryManagerRestoreUSBCurrentLimitBase; type-0 user client selectors 3/4",
+    "manual_native_api_hardware_verified": true,
+    "automatic_budget_hardware_verified": true,
+    "evidence": "local/cpu-frequency/usb-current-long-late-runtime.log",
+    "observed_net_battery_current_ma": 457,
+    "automatic_runtime_verification": "build/apple/s5l8960x/cpu-frequency/pmu-integrated/usb-power/runtime-verification.json",
+    "unconfiguration_revokes_verified": true,
+    "reconfiguration_restores_verified": true,
+    "physical_cable_reconnect_verified": false,
+    "automatic_net_battery_current_ma": 81
+  }
+}

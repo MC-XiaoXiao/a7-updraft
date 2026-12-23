@@ -1,0 +1,34 @@
+{
+  "build": "17H35",
+  "class": "AGXSharedGartTableBackingG3ThruG9",
+  "shared_range": {
+    "base": "0x800000000",
+    "length": "0x400000",
+    "directory_entries": [
+      0,
+      1
+    ]
+  },
+  "class_size": 240,
+  "native_methods": {
+    "acquire_catalog": {
+      "slot": 16,
+      "address": "0xfffffff00688b190"
+    },
+    "release_catalog": {
+      "slot": 17,
+      "address": "0xfffffff00688b260"
+    },
+    "acquire_leaf": {
+      "slot": 18,
+      "address": "0xfffffff00688b2f4"
+    },
+    "release_leaf": {
+      "slot": 19,
+      "address": "0xfffffff00688b3d8"
+    }
+  },
+  "ownership": "One prepared IOBufferMemoryDescriptor per shared directory entry. Reuse across address spaces; complete and release only on the final detach.",
+  "source": "kernel/AGXG3SharedPageTables.cpp and AGXG3AddressSpace::attachSharedTables",
+  "validation": "tests/test_address_space.py compares original 17H35 leaf descriptor lifecycle events and tests two rebuilt native address spaces, including private neighbor and high physical table addresses"
+}

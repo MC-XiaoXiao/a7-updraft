@@ -1,0 +1,80 @@
+{
+  "0xfffffff005f30230": {
+    "provider": "com.apple.iokit.IONetworkingFamily",
+    "fingerprint": "a9bd57f6 a9014ff4 a9027bfd 910083fd aa0003f4 52800500 94000000/fc000000 aa0003f3 90000015/9f00001f 910002b5/ffc003ff aa1503e1 94000000/fc000000",
+    "darwin_fingerprints": {
+      "21": "a9bd57f6 a9014ff4 a9027bfd 910083fd aa0003f4 90000000/9f00001f 91000000/ffc003ff 52800501 94000000/fc000000 aa0003f3 90000015/9f00001f 910002b5/ffc003ff aa1503e1 94000000/fc000000 90000008/9f00001f 91000108/ffc003ff f9000008 aa1503e0 94000000/fc000000 f9400268 f9403d08 aa1303e0 aa1403e1 d63f0100 370000c0 f9400268 f9401508 aa1303e0 d63f0100 d2800013"
+    }
+  },
+  "0xfffffff005f49508": {
+    "provider": "com.apple.driver.corecapture",
+    "fingerprint": "b9400048 7100111f 54000148 90000009/9f00001f 91000129/ffc003ff 1000008a 3868692b 8b0b094a d61f0140 14000000/fc000000 14000000/fc000000 14000000/fc000000 d2800000 d65f03c0"
+  },
+  "0xfffffff005f56534": {
+    "provider": "com.apple.driver.corecapture",
+    "fingerprint": "d10083ff a9017bfd 910043fd aa0103e3 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 910043a4 52800001"
+  },
+  "0xfffffff005f568b8": {
+    "provider": "com.apple.driver.corecapture",
+    "fingerprint": "d10083ff a9017bfd 910043fd aa0103e3 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 910043a4 52800021"
+  },
+  "0xfffffff005f56918": {
+    "provider": "com.apple.driver.corecapture",
+    "fingerprint": "d10083ff a9017bfd 910043fd aa0203e3 aa0103e2 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 910043a4 52800021"
+  },
+  "0xfffffff005f56978": {
+    "provider": "com.apple.driver.corecapture",
+    "fingerprint": "d10083ff a9017bfd 910043fd aa0103e3 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 910043a4 52800041"
+  },
+  "0xfffffff005f569d8": {
+    "provider": "com.apple.driver.corecapture",
+    "fingerprint": "d10083ff a9017bfd 910043fd aa0203e3 aa0103e2 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 910043a4 52800041"
+  },
+  "0xfffffff005f56a38": {
+    "provider": "com.apple.driver.corecapture",
+    "fingerprint": "d10083ff a9017bfd 910043fd aa0103e3 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 910043a4 52800061"
+  },
+  "0xfffffff005f56af8": {
+    "provider": "com.apple.driver.corecapture",
+    "fingerprint": "d10083ff a9017bfd 910043fd aa0103e3 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 910043a4 52800081"
+  },
+  "0xfffffff005f56b58": {
+    "provider": "com.apple.driver.corecapture",
+    "fingerprint": "d10083ff a9017bfd 910043fd aa0203e3 aa0103e2 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 910043a4 52800081"
+  },
+  "0xfffffff005f56bb8": {
+    "provider": "com.apple.driver.corecapture",
+    "fingerprint": "d10083ff a9017bfd 910043fd aa0103e3 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 910043a4 528000a1"
+  },
+  "0xfffffff005f56c18": {
+    "provider": "com.apple.driver.corecapture",
+    "fingerprint": "d10083ff a9017bfd 910043fd aa0203e3 aa0103e2 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 910043a4 528000a1"
+  },
+  "0xfffffff0061a149c": {
+    "provider": "com.apple.iokit.IOUSBHostFamily",
+    "fingerprint": "528000a3 14000000/fc000000",
+    "tail_target": "a9bd57f6 a9014ff4 a9027bfd 910083fd aa0003f4/fffffffe d2800000 b4000014/ff00001e aa0103f3"
+  },
+  "0xfffffff0061a17d8": {
+    "provider": "com.apple.iokit.IOUSBHostFamily",
+    "fingerprint": "39400c08 7200051f 54000080 39400808 53077d00 d65f03c0"
+  },
+  "0xfffffff0061a17f8": {
+    "provider": "com.apple.iokit.IOUSBHostFamily",
+    "fingerprint": "39400c08 12000500 d65f03c0"
+  },
+  "0xfffffff0061a1804": {
+    "provider": "com.apple.iokit.IOUSBHostFamily",
+    "fingerprint": "39400808 12197100 d65f03c0"
+  },
+  "0xfffffff0061c75f4": {
+    "provider": "com.apple.iokit.IOUSBHostFamily",
+    "fingerprint": "aa0203e3 aa0103e2 aa0003e1 f940dc00 f9400008 f9432d04 d61f0080",
+    "alternate_fingerprint": "aa0203e3 aa0003e8 f940dc00 f9400009 f9432d24 aa0103e2 aa0803e1 d61f0080"
+  },
+  "0xfffffff0063c9ef4": {
+    "provider": "com.apple.driver.AppleUSBHSIC",
+    "fingerprint": "f9404c00 b4000080 f9400008 f9400102/ffc003ff d61f0040 52805b00 72bc0000 d65f03c0",
+    "forwarded_slot": {"parent": "AppleUSBEHCIPort", "relative_slot": 1, "instruction": 3}
+  }
+}

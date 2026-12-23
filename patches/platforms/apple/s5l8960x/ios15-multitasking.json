@@ -1,0 +1,12 @@
+{
+  "boards": {
+    "j85map": [
+      {
+        "path": "/product",
+        "property": "ui-pinned-app",
+        "hex": "",
+        "purpose": "Select the stock iPad multi-app switcher path used by the 19H422 J96 device tree"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "0xfffffff007ff8728": {
+    "owner": "AppleBCMWLANCore",
+    "displacement": 1096,
+    "native_displacement": 1128
+  },
+  "0xfffffff007ffb884": {
+    "owner": "AppleBCMWLANCore",
+    "displacement": 6688,
+    "native_displacement": 6720
+  },
+  "0xfffffff007ffb8a8": {
+    "owner": "AppleBCMWLANCore",
+    "displacement": 6693,
+    "native_displacement": 6725
+  },
+  "0xfffffff007ffb92c": {
+    "owner": "AppleBCMWLANCore",
+    "displacement": 2576,
+    "native_displacement": 2608
+  }
+}

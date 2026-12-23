@@ -1,0 +1,87 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "class": "AGXG3EventMachine",
+  "super": "IOAccelEventMachineFast2",
+  "native_super_instance_size": 3368,
+  "instance_size": 7456,
+  "virtual_count": 62,
+  "native_base": "ioaccel-event-machine-abi.json",
+  "overrides": {
+    "14": "free: release inherited progress storage then native free",
+    "15": "init: actual native init then127-node free list",
+    "48": "oldestPendingObject: original reserved127/power/age policy then retained oldest-object selection",
+    "50": "Original no-op",
+    "56": "stop: detach/release inherited error source then native stop",
+    "57": "writeStamp: stamp/channel output and signed-index node stamp",
+    "58": "initializeBarrierList: clear count only",
+    "59": "supportsBarrierLists: original true return",
+    "60": "writeBarrierElement: original stamp/channel records, overflow log and increment"
+  },
+  "fields": {
+    "free_head": 3368,
+    "free_tail": 3376,
+    "nodes": 3384,
+    "node_size": 32,
+    "node_count": 127,
+    "borrowed_policy": 7448
+  },
+  "node_fields": {
+    "next": 0,
+    "previous_link": 8,
+    "object": 16,
+    "stamp": 24,
+    "preserved_padding": 28
+  },
+  "policy": {
+    "source": "Borrowed live AGXG3EventMachineState, replacing G4P-specific owner offsets",
+    "fields": {
+      "special_object": 0,
+      "last_activity_absolute_ticks": 8,
+      "power_state": 16
+    },
+    "lookup": "Channel127 returns special_object; power_state2 skips age gate. Otherwise subtract ticks modulo2^64, convert to ns with kernel API and compare whole milliseconds to inherited progress interval; younger returns null, otherwise native Fast2 scans owner submitter list."
+  },
+  "barrier_records": "Four-byte count followed by eight-byte stamp/channel entries; append writes only when unsigned count<channelCount, otherwise logs original core error, and increments count even on overflow. Initialize clears only count. Native capability returns true.",
+  "ownership": "Service keeps borrowed policy and completion descriptor alive. Native init owns channel arrays/locks/work-loop/timer and software sources; call stop before final release. G3 overrides reclaim two retained-parent omissions observed in the actual lifetime test. Real scheduling/API implementations remain system-owned.",
+  "source": [
+    "include/IOAccel13EventMachine.h",
+    "include/AGXG3EventMachine.h",
+    "kernel/AGXG3EventMachine.cpp",
+    "tools/export_event_machine_abi.py",
+    "include/AGXG3Channel.h",
+    "kernel/AGXG3Channel.cpp",
+    "tests/test_logical_channel.py"
+  ],
+  "validation": {
+    "test": "tests/test_event_machine.py",
+    "evidence": "local/gpu/tests/event-machine-oracle.json",
+    "hardware_execution": false,
+    "cases": [
+      "Two complete original GPU init comparisons including parent-false,127 linked nodes and preserved padding",
+      "24 complete original stamp/barrier record comparisons; original overflow log/count wrap and capability return",
+      "432 complete original GPU oldest-object wrapper comparisons over power/reserved channel/timebase/progress boundaries and64-bit time wrap",
+      "Actual native173/source174 object creation and native parent init,128 stamp pointers, timer+three software sources, actual native stop/free plus required G3 cleanup; no remaining allocations/source references",
+      "Source service172 returns configured borrowed descriptor and offset0 without retaining; actual client-mapping caller independently identified by its172 call/retain/map sequence",
+      "135 logical-channel comparisons against complete native13 acquisition helper; complete7456-byte state and wait/restart/lock trace;4 complete native TA/render wrapper comparisons using actual source384-byte channels"
+    ],
+    "provided": "Isolated GPU comparisons provide parent init/oldest result and clocks. Native lifecycle uses system work-loop/source/lock/heap/descriptor API providers, family/runtime inputs and loader/hardware fixture state."
+  },
+  "incomplete": [
+    "Actual completion descriptor allocation/GPU mapping and firmware/user-command stamp production",
+    "Live work-loop/timer/interrupt scheduling and stalled-object/recovery integration",
+    "Other concrete service lifecycle/profile/GL/user-client/scheduler interfaces",
+    "Real GPU submission/coherency/invalidation/completion/rendering"
+  ],
+  "logical_channel_acquisition": {
+    "entry": "SInt32 acquireLogicalChannel(IOAccelChannel2 *) (nonvirtual; no layout or vtable change)",
+    "native13": "0xfffffff006886ed0,332 bytes; complete ARM64 including both original tailq assertions",
+    "selection": "Keep channel.index if !=127 and node.object==channel; otherwise select free_head and derive its index",
+    "completion": "If signed32(node.stamp - volatile completionStamp(index)) >=1, call retained wait51(index,stamp,&result)",
+    "wait_failure": "Lock base+136, replace reason148 with4 and channel144 with selected index only if reason is already nonzero; call original restart_channel6_84b554; unlock; return127 without modifying the127-node queue",
+    "success": "Borrow channel pointer without retain/release, remove selected node preserving original queue assertions, append it to tail; return index",
+    "channel_wrapper": "AGXG3Channel::acquireLogicalChannel loops until !=127 then calls actual inherited setChannelIndex17, as native TA44 and render44",
+    "scope": "No sleep, timeout, retry limit, new validation or source recovery policy added; the original13 restart implementation remains native-owned",
+    "evidence": "local/gpu/tests/logical-channel-oracle.json; tests/test_logical_channel.py (135 complete-helper comparisons and4 complete TA/render wrapper comparisons); actual family prefixes and source nodes"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "class": "AGXG3ServiceTimers / AGXG3ParameterRegistry",
+  "source_service_bytes": 4720,
+  "source_B0_bytes": 5792,
+  "source_parameter_manager_bytes": 528,
+  "source_parameter_shrink_slot": 15,
+  "native_prefix_bytes": 3344,
+  "native_service_slots": 228,
+  "native": {
+    "16H88": {
+      "statistics_callback": {
+        "address": "0xfffffff008744330",
+        "size": 224
+      },
+      "statistics_creation": {
+        "address": "0xfffffff008740d04",
+        "size": 88
+      },
+      "parameter_registration": {
+        "address": "0xfffffff00876fbfc",
+        "size": 44
+      },
+      "parameter_unregistration": {
+        "address": "0xfffffff008770590",
+        "size": 112
+      }
+    },
+    "17H35": {
+      "statistics_callback": {
+        "address": "0xfffffff006876f98",
+        "size": 224
+      },
+      "statistics_creation": {
+        "address": "0xfffffff006873598",
+        "size": 88
+      }
+    }
+  },
+  "queue": "Service owns16-byte TAILQ at4704. Managers append after successful init/reset. Free releases hardware ID before unlinking, then cleans resources, matching donor order; links at512/520. No allocation or retain for membership. Failed initialization is not linked. Existing manager fields0..507 and base virtual slots0..14 retained; internal shrink virtual15 matches native callback dispatch semantics.",
+  "timer": "Separate late initStatistics phase clears pending before factory and attaches to native accelerator.getWorkLoop (family loop), distinct from runtime idle/drain loop. Native factory with source action/refcon. Add failure releases timer; free clears/disables/removes/releases statistics timer before idle/drain.",
+  "action": "Always take family lock/accounting, snapshot absolute time once, visit all initialized managers in list order with next prefetched before virtual shrink(now); OR results without short circuit. If any true rearm1000ms and preserve current pending byte, otherwise clear pending. No pending-entry guard. Unlock on exit.",
+  "source": [
+    "include/AGXG3ParameterRegistry.h",
+    "kernel/AGXG3ParameterRegistry.cpp",
+    "include/AGXG3ServiceTimers.h",
+    "kernel/AGXG3ServiceTimers.cpp",
+    "kernel/AGXG3ParameterManagement.cpp"
+  ],
+  "verification": {
+    "status": "passed",
+    "test": "tests/test_statistics_timer.py",
+    "evidence": "local/gpu/tests/statistics-timer.json",
+    "provided": "Native oracle manager outcomes and system locks/clock/timer scheduling; integration runs real source shrink on GL-created managers, with system memory and CPU completion supplied. No real GPU or main service start.",
+    "original_callback_cases": 28,
+    "real_manager_count": 2,
+    "real_shrink_visits": 4,
+    "factory_and_add_failures": 2,
+    "verified": "Real source GL producer arms the owned statistics timer once for five TA/3D submissions; separate family workloop attachment; native timer MS wrapper/getRefcon and family lock; safe next snapshot, pending0/1 and complete sweep; real source idle purge clears pending; live registration, nonhead removal and final empty queue; native GL195/196 and existing cleanup remain in the same integration.",
+    "related_tests": "statistics-timer-related.log:5 tests/8.593s; statistics-timer-cleanup-final.log:2 tests/4.439s after restoring donor hardware-ID release before unlink"
+  },
+  "hardware_execution": false,
+  "Metal_factory_append": "g3-metal-queue-factory-abi.json; borrowed configuration pointer5784, existing fields unchanged"
+}

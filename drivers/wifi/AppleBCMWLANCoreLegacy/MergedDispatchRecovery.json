@@ -1,0 +1,244 @@
+{
+  "author": "Apple Inc. (original Legacy scan,peer,enterprise and concrete VIF helpers)",
+  "abi": "MergedDispatchABI.json",
+  "status": "Six complete Source bodies restored after full virtual-origin CFG proof; remaining Source/data/native/family closure remains unfinished",
+  "functions": [
+    {
+      "entry": "0xfffffff007ff2ab0",
+      "words": 178,
+      "name": "RetrievePfnScanInfo",
+      "original_unknown_dispatches": {
+        "0xfffffff007ff2c9c": {
+          "function": "0xfffffff007ff2ab0",
+          "value": null
+        }
+      },
+      "indirect_calls": {
+        "0xfffffff007ff2c9c": {
+          "virtual_loads": [
+            "0xfffffff007ff2c64",
+            "0xfffffff007ff2c84"
+          ],
+          "unproved": []
+        }
+      }
+    },
+    {
+      "entry": "0xfffffff00802ab20",
+      "words": 147,
+      "name": "PropTxPeersFlush",
+      "original_unknown_dispatches": {
+        "0xfffffff00802ace8": {
+          "function": "0xfffffff00802ab20",
+          "value": null
+        }
+      },
+      "indirect_calls": {
+        "0xfffffff00802ace8": {
+          "virtual_loads": [
+            "0xfffffff00802ace0"
+          ],
+          "unproved": []
+        }
+      }
+    },
+    {
+      "entry": "0xfffffff00802d69c",
+      "words": 157,
+      "name": "AddAppleDeviceIE",
+      "original_unknown_dispatches": {
+        "0xfffffff00802d724": {
+          "function": "0xfffffff00802d69c",
+          "value": null
+        }
+      },
+      "indirect_calls": {
+        "0xfffffff00802d6e4": {
+          "virtual_loads": [
+            "0xfffffff00802d6e0"
+          ],
+          "unproved": []
+        },
+        "0xfffffff00802d6fc": {
+          "virtual_loads": [
+            "0xfffffff00802d6f8"
+          ],
+          "unproved": []
+        },
+        "0xfffffff00802d724": {
+          "virtual_loads": [
+            "0xfffffff00802d718",
+            "0xfffffff00802d720"
+          ],
+          "unproved": []
+        },
+        "0xfffffff00802d850": {
+          "virtual_loads": [
+            "0xfffffff00802d848"
+          ],
+          "unproved": []
+        }
+      }
+    },
+    {
+      "entry": "0xfffffff008062098",
+      "words": 220,
+      "name": "ProgramCustomIE",
+      "original_unknown_dispatches": {
+        "0xfffffff008062114": {
+          "function": "0xfffffff008062098",
+          "value": null
+        }
+      },
+      "indirect_calls": {
+        "0xfffffff0080620d4": {
+          "virtual_loads": [
+            "0xfffffff0080620d0"
+          ],
+          "unproved": []
+        },
+        "0xfffffff0080620ec": {
+          "virtual_loads": [
+            "0xfffffff0080620e8"
+          ],
+          "unproved": []
+        },
+        "0xfffffff008062114": {
+          "virtual_loads": [
+            "0xfffffff008062108",
+            "0xfffffff008062110"
+          ],
+          "unproved": []
+        },
+        "0xfffffff0080623b8": {
+          "virtual_loads": [
+            "0xfffffff0080623ac"
+          ],
+          "unproved": []
+        },
+        "0xfffffff008062328": {
+          "virtual_loads": [
+            "0xfffffff00806231c"
+          ],
+          "unproved": []
+        }
+      }
+    },
+    {
+      "entry": "0xfffffff008062408",
+      "words": 318,
+      "name": "ProgramAppleVendorIE",
+      "original_unknown_dispatches": {
+        "0xfffffff00806248c": {
+          "function": "0xfffffff008062408",
+          "value": null
+        }
+      },
+      "indirect_calls": {
+        "0xfffffff00806244c": {
+          "virtual_loads": [
+            "0xfffffff008062448"
+          ],
+          "unproved": []
+        },
+        "0xfffffff008062464": {
+          "virtual_loads": [
+            "0xfffffff008062460"
+          ],
+          "unproved": []
+        },
+        "0xfffffff00806248c": {
+          "virtual_loads": [
+            "0xfffffff008062480",
+            "0xfffffff008062488"
+          ],
+          "unproved": []
+        },
+        "0xfffffff008062868": {
+          "virtual_loads": [
+            "0xfffffff00806285c"
+          ],
+          "unproved": []
+        },
+        "0xfffffff0080628a8": {
+          "virtual_loads": [
+            "0xfffffff008062898"
+          ],
+          "unproved": []
+        },
+        "0xfffffff00806278c": {
+          "virtual_loads": [
+            "0xfffffff008062780"
+          ],
+          "unproved": []
+        }
+      }
+    },
+    {
+      "entry": "0xfffffff00806ac8c",
+      "words": 93,
+      "name": "ResetProximityInterface",
+      "original_unknown_dispatches": {
+        "0xfffffff00806ad04": {
+          "function": "0xfffffff00806ac8c",
+          "value": null
+        }
+      },
+      "indirect_calls": {
+        "0xfffffff00806ad04": {
+          "virtual_loads": [
+            "0xfffffff00806acd4",
+            "0xfffffff00806ace4"
+          ],
+          "unproved": []
+        },
+        "0xfffffff00806ad60": {
+          "virtual_loads": [
+            "0xfffffff00806ad54"
+          ],
+          "unproved": []
+        }
+      }
+    }
+  ],
+  "verification": {
+    "status": "compiled-and-statically-verified",
+    "functions": 6,
+    "original_words": 1113,
+    "images": [
+      {
+        "path": "build/apple/s5l8960x/wifi-core-auxiliary/core-auxiliary.macho",
+        "original_words": 1113,
+        "unchanged_instruction_checks": 702,
+        "translated_virtual_loads": 24,
+        "actual_source_callers": 2,
+        "live_indirect_targets_preserved": true
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-hsic/hsic-core-partial.macho",
+        "original_words": 1113,
+        "unchanged_instruction_checks": 702,
+        "translated_virtual_loads": 24,
+        "actual_source_callers": 9,
+        "live_indirect_targets_preserved": true
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-kexts/AppleBCMWLANCoreLegacy.kext/AppleBCMWLANCoreLegacy",
+        "original_words": 1113,
+        "unchanged_instruction_checks": 702,
+        "translated_virtual_loads": 24,
+        "actual_source_callers": 9,
+        "live_indirect_targets_preserved": true
+      }
+    ],
+    "scope": "Complete original bodies,exhaustive CFG virtual-target unions,actual Source callers,Source concrete VIF tables and original OUI bytes only; no event,firmware,IE programming,reset,emulation or driver execution",
+    "tests": 0,
+    "scenarios": 0,
+    "hardware_verified": false
+  },
+  "joint_partial_link": {
+    "objects": 54,
+    "remaining_dependencies": 17
+  },
+  "hardware_verified": false
+}

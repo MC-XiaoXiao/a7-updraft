@@ -1,0 +1,185 @@
+{
+  "description": "Offline A7 graphics compatibility edits for arm64 dyld caches",
+  "patches": {
+    "coreimage-family1": {
+      "image": "/System/Library/Frameworks/CoreImage.framework/CoreImage",
+      "symbol": "_CIMetalDeviceIsSupported",
+      "match": {
+        "bytes": "08421cd001510d9122008052c9db9017",
+        "relocation_masks": {
+          "9f00001f": [
+            0
+          ],
+          "ffc003ff": [
+            1
+          ],
+          "fc000000": [
+            3
+          ]
+        },
+        "selector": {
+          "adrp": 0,
+          "add": 1,
+          "value": "supportsFeatureSet:"
+        }
+      },
+      "replace": {
+        "offset": 8,
+        "bytes": "02008052"
+      }
+    },
+    "mobileicons-software-scale": {
+      "image": "/System/Library/PrivateFrameworks/MobileIcons.framework/MobileIcons",
+      "symbol": "__LICGImageCreateCoreImageLanczosScaled",
+      "match": {
+        "prefix": "ff8302d1e923036dfc6f04a9fa6705a9f85f06a9f65707a9f44f08a9fd7b09a9fd430291",
+        "relocation_masks": {
+          "9f00001f": [
+            2,
+            8,
+            12,
+            38,
+            41
+          ],
+          "ffc003ff": [
+            3,
+            9,
+            13,
+            27,
+            30,
+            39,
+            42
+          ],
+          "fc000000": [
+            6,
+            16,
+            19,
+            21,
+            25,
+            33,
+            36
+          ]
+        },
+        "bytes": "081ca04ef50300aa48ec14d0085d45f9080140f9e81700f9f6bafa97f30300aa36c51890c89245f91f0500b18114005437c51890f48e45f9e00314aa410080523ef3eb9700130035e00315aa6ba21796f40300aa1aeeeb971f04007100030054e00314aa16eeeb97a0020034c89245f91f0500b101130054f68e45f9e00316aa410080522df3eb9740110035e00314aa00d953968000003448ec14d0089545f90300001448ec14d0089945f9000140f9"
+      },
+      "replace": {
+        "offset": 36,
+        "branches": {
+          "2": "_CGImageGetWidth",
+          "8": "_CGImageGetHeight",
+          "13": "_CGColorSpaceCreateDeviceRGB",
+          "22": "_CGBitmapContextCreate",
+          "25": "_CGColorSpaceRelease",
+          "30": "_CGContextSetInterpolationQuality",
+          "37": "_CGContextDrawImage",
+          "39": "_CGBitmapContextCreateImage",
+          "42": "_CGContextRelease",
+          "43": "epilogue"
+        },
+        "epilogue": "e00314aafd7b49a9f44f48a9f65747a9f85f46a9fa6745a9fc6f44a9e923436dff830291c0035fd6",
+        "bytes": "f30300aa0840601ed91000940000639e0008681e00c0641e1500799ee00313aacd1000940000639e0008681e00c0641e1600799e53100094f70300aae50300aae0031faae10315aae20316aa030180d2e4031faa460084d22f100094f80300aae00317aa53100094f4031faa180200b4e00318aa610080d27b100094e00318aae10313aae003679ee103679ea202639ec302639e59100094e00318aa21100094f40300aae00318aa5d10009474000014"
+      },
+      "source": {
+        "limitations": [
+          "8-bit device RGB icons; native CoreGraphics high-quality interpolation replaces CI Lanczos"
+        ],
+        "assembly": "sources/mobileicons-software-scale.S"
+      }
+    },
+    "quartzcore-a7-compression-exclusion": {
+      "image": "/System/Library/Frameworks/QuartzCore.framework/QuartzCore",
+      "symbol": "___CADeviceSupportsCIF10_block_invoke",
+      "match": {
+        "bytes": "fd7bbfa9fd03009180532ab000403c91010080d2b52f9497080080d2c907009029613c912a6968f85f0100ebc0000054082100911fc100f161ffff54280080520200001408008052",
+        "relocation_masks": {
+          "9f00001f": [
+            2,
+            7
+          ],
+          "ffc003ff": [
+            3,
+            8
+          ],
+          "fc000000": [
+            5
+          ]
+        },
+        "reference": {
+          "adrp": 7,
+          "add": 8,
+          "bytes": "007000000000000001700000000000000080000000000000038000000000000002800000000000000480000000000000"
+        }
+      },
+      "replace": {
+        "offset": 24,
+        "bytes": "c80080d2c907009029613c912a8540f85f0100eba0000054080500f181ffff54082c91d21f0100ebe8079f1a1f2003d5",
+        "copy_words": {
+          "1": 7,
+          "2": 8
+        }
+      }
+    },
+    "onboarding-four-inch": {
+      "image": "/System/Library/PrivateFrameworks/OnBoardingKit.framework/OnBoardingKit",
+      "symbol": "___25+[OBDevice currentDevice]_block_invoke",
+      "match": {
+        "bytes": "e923bc6df65701a9f44f02a9fd7b03a9fdc30091e8421fd000a541f96443d097758d2090a8f245f9a0f205f9e00308aaaa43d097e0631bd000601391ff31f797f30300aae1631bd021e01391020080d2ca2ad097a8f245f969e7179021cd2c911f0000f1290080522215899ae00308aa7f43d097e00313aa752ad097e0631bd00060149101008052692fd097f30300aae8421fd000c541f908ee17f0017110917343d097fd031daab452d597f40300aa88e917d001610c916d43d097481ca24e691ca34ee00314aa8443d097a0f245f968e7179001b92c916543d0971f0400f1a1010054681600511f390071e801005422008052e90000b029e135918a0000102b6968384a090b8b40011fd68200805202000014c2008052a0f245f9080b189001a904915243d097e0631bd000e01491010080523e2fd0971f080071e2079f1aa0f245f9080b18b001791791fd7b43a9f44f42a9f65741a9e923c46c4443d017a2008052edffff1742008052",
+        "relocation_masks": {
+          "9f00001f": [
+            5,
+            8,
+            13,
+            17,
+            22,
+            31,
+            36,
+            38,
+            44,
+            52,
+            61,
+            63,
+            71,
+            74,
+            81
+          ],
+          "fc000000": [
+            7,
+            12,
+            15,
+            20,
+            28,
+            30,
+            34,
+            40,
+            42,
+            46,
+            50,
+            54,
+            73,
+            77
+          ],
+          "ffc003ff": [
+            14,
+            18,
+            23,
+            32,
+            39,
+            45,
+            53,
+            62,
+            72,
+            75,
+            82
+          ]
+        }
+      },
+      "replace": {
+        "offset": 236,
+        "bytes": "a8030054"
+      },
+      "scope": "N51-only installation; type=phone and missing/unmapped main-screen-class; stock template 5 has the same four-inch metrics as width-derived template 101",
+      "target_model": "N51AP",
+      "production_ui_verified": true
+    }
+  }
+}

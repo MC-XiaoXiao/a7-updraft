@@ -1,0 +1,288 @@
+{
+  "status": "Seven actual native IOReport API bindings reviewed from full functions, native classes and current source boundaries",
+  "functions": {
+    "0xfffffff007cb8fd4": {
+      "symbol": "__ZN10IOReporter16updateAllReportsEP5OSSetP19IOReportChannelListjPvS4_",
+      "native_entry": "0xfffffff00765f01c",
+      "original_bytes": 400,
+      "native_bytes": "fc6fbaa9fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd430191e80300aaf85880521800bc7200170051a80a00b4f50301aa610a00b4f40303aa230a00b4f30304aae40900b45f04007161090054e00308aaac79fd97f60300aa080040f9084540f900013fd6a00700b4f70300aab9146b101f2003d53a0080529bd1ffb0e80240f9081d40f9e00317aa00013fd61f0019eb80000054000840f9a0ffffb530000014f70500b4e04240f928423bd548003837df4303d55c1f680a88d038d5099944b929050011099904b9010140b2087c5fc8680000b45f2003d50700001408fc5fc8880000b5017c08c8a8ffff35050000145f3f03d5638346b9020080d28a8eea97fc7a00b9fa220139e80240f9085140f9e00317aae10315aa22008052e30314aae40313aa00013fd6ff220139e04240f9f77a40b9d58eea97e00317aadd5eee97c80240f9084540f9e00316aa00013fd6f70300aa40f9ffb518008052c80240f9081540f9e00316aa00013fd6e00318aa03000014e05880520000bc72fd7b45a9f44f44a9f65743a9f85f42a9fa6741a9fc6fc6a8c0035fd6",
+      "evidence": "Same five-argument set/list/action/result/destination contract. Invalid required pointers return0xe00002c2, only copy action1 is supported, non-Reporter object returns0xe00002c7, and member update errors are ignored as in the original. Iterate until exhaustion/invalid type, release iterator once and return0 on completed traversal. Native code owns Reporter locks/interrupt restoration and calls native handleUpdateReport slot20; no added iterator-allocation guard"
+    },
+    "0xfffffff007cb9244": {
+      "symbol": "__ZN10IOReporter10addChannelEyPKc",
+      "native_entry": "0xfffffff00765f2a4",
+      "original_bytes": 632,
+      "native_bytes": "ff8301d1fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd430191f30300aa003840f9082c40391f890071010f0054f80302aaf60301aa81d038d508fc5fc8880000b5017c08c8a8ffff35040000145f3f03d502008052a152ee9714008052150080d2a85780520800bc722900805269260139793a40b917ad0011d909f8370800b0123f03086b6009005434070011602240f9080040f9085940f9e10314aa00013fd61f00146ba2000054150080d2b75780521700bc723f000014d80000b4e00318aa62f3fd97f50300aa000100b5f8ffff17080800b0153942f9a80240f9081140f9e00315aa00013fd6680240f9084140f9e00313aae10314aa00013fd660000034f70300aa2b000014604240f928423bd548003837df4303d529008052371d680a88d038d5099944b929050011099904b9010140b2087c5fc8a80000b45f2003d506000014017c08c8e805003408fc5fc8a8ffffb45f3f03d588d1ffb0038146b9020080d2ce8dea97777a00b92800805268220139680240f9084540f9e00313aae10316aae20315aa00013fd6f70300aa7f220139604240f9767a40b9198eea97e00316aa215eee97ff0200713403941a680240f9084940f9e00313aae10314aa00013fd6b50000b4a80240f9081540f9e00315aa00013fd67f260139603a40f98254ee97e00317aafd7b45a9f44f44a9f65743a9f85f42a9fa6741a9ff830191c0035fd6d9ffff17e00300f9e0ceffd0004836919c280194",
+      "evidence": "Same UInt64 channel ID and optional C-string name. Preserve signed channel-count overrun0xe00002e8, allocation errors0xe00002bd, optional shared unnamed-symbol retain, capacity expansion, swap prepare/commit/cleanup, old/new cleanup count and symbol release. Native config/data locks and native Reporter storage remain opaque"
+    },
+    "0xfffffff007cba3c0": {
+      "symbol": "__ZN16IOSimpleReporter4withEP9IOServicety",
+      "native_entry": "0xfffffff00765fcc0",
+      "original_bytes": 276,
+      "native_bytes": "f657bda9f44f01a9fd7b02a9fd830091f40302aaf50301aaf60300aa001180528d6bfd97f30300aa28008052080800b968d2ffd008010691080000f968b26a101f2003d5099100912a7d5f884b0500112b7d0c88acffff356a000035080940f928ffffb5d30100b4680240f9087540f9e00313aae10316aae20315aae30314aa00013fd6c0000037680240f9081540f9e00313aa00013fd6130080d2e00313aafd7b42a9f44f41a9f657c3a8c0035fd6",
+      "evidence": "Same IOSimpleReporter factory with IOService owner, UInt16 categories and UInt64 unit. Actual old and native allocation sizes are136; native vptr and initWith slot29 produce the genuine native object. Both init helpers pack categories into bits16..31 of0x100000001 and call their own IOReporter::init. Initialization failure releases the reporter and returnsNULL; target allocator owns its allocation/accounting behavior"
+    },
+    "0xfffffff007cba4d4": {
+      "symbol": "__ZN16IOSimpleReporter8setValueEyx",
+      "native_entry": "0xfffffff00765fd70",
+      "original_bytes": 292,
+      "native_bytes": "ff8301d1f65703a9f44f04a9fd7b05a9fd430191f50302aaf60301aaf30300aa545880521400bc7200e4004fe08300adff0f00b9e3fdff97680240f9086540f9e2330091e00313aae10316aa00013fd620020035e10f40b9680240f9087140f9e2430091e00313aa00013fd640010035f50b00f9e10f40b9680240f9085d40f9e2430091e00313aa030080d200013fd6f40300aa7f220139604240f9737a40b9a68bea97e00313aaae5bee97e00314aafd7b45a9f44f44a9f65743a9ff830191c0035fd6",
+      "evidence": "Same UInt64 channel ID and Int64 value. Lock, find first element, copy all32 existing value bytes, replace only first8 bytes and call setElementValues with timestamp0. Missing channel/copy failure returns0xe00002c2; otherwise preserve the setter status. Native additionally zeros its local32-byte scratch before the full copy; successful copy overwrites every byte, and failure does not submit it"
+    },
+    "0xfffffff007cba724": {
+      "symbol": "__ZN16IOSimpleReporter8getValueEy",
+      "native_entry": "0xfffffff00765ff00",
+      "original_bytes": 244,
+      "native_bytes": "ffc300d1f44f01a9fd7b02a9fd830091f40301aaf30300aaff0f00b985fdff97680240f9086540f9e2330091e00313aae10314aa00013fd6600000341400f0d208000014e10f40b9680240f9086140f9e00313aa00013fd620ffffb4140040f97f220139604240f9737a40b94f8bea97e00313aa575bee97e00314aafd7b42a9f44f41a9ffc30091c0035fd6",
+      "evidence": "Same UInt64 channel ID and Int64 result. Lock, find first element and return its first8-byte value; invalid index/NULL values returns0x8000000000000000. Preserve the exact sentinel and raw64-bit value; unlock/interrupt handling belongs to the native Reporter"
+    },
+    "0xfffffff007cbf3dc": {
+      "symbol": "__ZN14IOReportLegend17addReporterLegendEP9IOServiceP10IOReporterPKcS5_",
+      "native_entry": "0xfffffff00766321c",
+      "original_bytes": 536,
+      "native_bytes": "fa67bba9f85f01a9f65702a9f44f03a9fd7b04a9fd030191955780521500bc72000b00b4f80301aac10a00b4f60303aaf70302aaf40300aa080040f908a540f9c1d0ffb0213c259100013fd6f30300aa600100b4680240f9081d40f9e00313aa00013fd688f667101f2003d51f0008eba0000054000840f9a0ffffb51a0080d202000014fa0313aa000380521b5efd97f90300aa28008052080800b948d2ffd008011a91080000f9e80769101f2003d5099100912a7d5f884b0500112b7d0c88acffff356a000035080940f928ffffb5f90400b4da0000b4e0031aaa010080522763fd97200b00f9a00500b4e00318aabbf0ff97600100b4f50300aae00319aae10315aae20317aae30316aa2a000094a80240f9081540f9e00315aa00013fd6220b40f9880240f9086540f9c1d0ffb0213c2591e00314aa00013fd6880240f9086d40f9c1d0ffb021782591e00314aa2200805200013fd6280340f9081540f9e00319aa00013fd615008052b30000b4680240f9081540f9e00313aa00013fd6e00315aafd7b44a9f44f43a9f65742a9f85f41a9fa67c5a8c0035fd6280340f9081540f9e00319aa00013fd633feffb5f4ffff17",
+      "evidence": "Same IOService owner, Reporter pointer and two optional group/subgroup C strings. Copy the existing IOReportLegend property, cast it to OSArray, create native24-byte legend and copy array when present; create/add/release reporter legend entry, publish IOReportLegend and IOReportLegendPublic=1, release temporary legend and old copied property. Null inputs/failed legend-array allocation preserve0xe00002bc; normal result0. No new error propagation from ignored addLegendEntry/property results"
+    },
+    "0xfffffff007cb9674": {
+      "symbol": "__ZN10IOReporter12createLegendEv",
+      "native_entry": "0xfffffff00765f5f8",
+      "original_bytes": 260,
+      "native_bytes": "ffc300d1f44f01a9fd7b02a9fd830091f30300aa003840f9082c40391f8900712103005481d038d508fc5fc8880000b5017c08c8a8ffff35040000145f3f03d502008052d151ee972800805268260139680240f9085540f9e00313aa00013fd6f40300aa7f260139603a40f90b54ee97e00314aafd7b42a9f44f41a9ffc30091c0035fd6e00300f9e0ceffd00048369129280194",
+      "evidence": "Same this-only IOReporter::createLegend ABI. Lock the genuine native Reporter config mutex112, set config-lock flag73, invoke handleCreateLegend oldslot20/native21, clear the flag, unlock and return the method result unchanged. The native handler has the same57-instruction flow, apart from actual factory calls, OSArray slot29->30, an equivalent immediate encoding and two independent argument moves. It constructs channel IDs then returns a new OSDictionary from legendWith, or NULL. Native legendWith stores native OSArray under IOReportChannels and native OSDictionary under IOReportChannelInfo; dictionary ownership is transferred to caller. No source-private Reporter fields or mutex implementation are transplanted"
+    }
+  },
+  "classes": {
+    "IOReporter": {
+      "instance_bytes": [
+        136,
+        136
+      ],
+      "virtual_slots": [
+        28,
+        29
+      ],
+      "native_meta_symbol": "__ZN10IOReporter10gMetaClassE",
+      "native_meta": "0xfffffff007735320"
+    },
+    "IOSimpleReporter": {
+      "instance_bytes": [
+        136,
+        136
+      ],
+      "virtual_slots": [
+        29,
+        30
+      ],
+      "native_meta_symbol": "__ZN16IOSimpleReporter10gMetaClassE",
+      "native_meta": "0xfffffff007735348"
+    },
+    "IOReportLegend": {
+      "instance_bytes": [
+        24,
+        24
+      ],
+      "virtual_slots": [
+        14,
+        15
+      ],
+      "native_meta_symbol": "__ZN14IOReportLegend10gMetaClassE",
+      "native_meta": "0xfffffff0077353c0"
+    }
+  },
+  "individual_slots": [
+    {
+      "owner": "IOSimpleReporter",
+      "old_slot": 28,
+      "native_slot": 29,
+      "old_target": "0xfffffff007cb98a0",
+      "symbol": "__ZN16IOSimpleReporter8initWithEP9IOServicety",
+      "native_target": "0xfffffff00765f7b0"
+    },
+    {
+      "owner": "IOReporter",
+      "old_slot": 19,
+      "native_slot": 20,
+      "old_target": "0xfffffff007cb78a8",
+      "symbol": "__ZN10IOReporter18handleUpdateReportEP19IOReportChannelListjPvS2_",
+      "native_target": "0xfffffff00765e038"
+    },
+    {
+      "owner": "IOSimpleReporter",
+      "old_slot": 24,
+      "native_slot": 25,
+      "old_target": "0xfffffff007cb7c00",
+      "symbol": "__ZN10IOReporter20getFirstElementIndexEyPi",
+      "native_target": "0xfffffff00765e340"
+    },
+    {
+      "owner": "IOSimpleReporter",
+      "old_slot": 27,
+      "native_slot": 28,
+      "old_target": "0xfffffff007cb7d30",
+      "symbol": "__ZN10IOReporter17copyElementValuesEiP21IOReportElementValues",
+      "native_target": "0xfffffff00765e470"
+    },
+    {
+      "owner": "IOSimpleReporter",
+      "old_slot": 22,
+      "native_slot": 23,
+      "old_target": "0xfffffff007cb7ac8",
+      "symbol": "__ZN10IOReporter16setElementValuesEiP21IOReportElementValuesy",
+      "native_target": "0xfffffff00765e24c"
+    },
+    {
+      "owner": "IOSimpleReporter",
+      "old_slot": 23,
+      "native_slot": 24,
+      "old_target": "0xfffffff007cb7b88",
+      "symbol": "__ZN10IOReporter16getElementValuesEi",
+      "native_target": "0xfffffff00765e2e0"
+    },
+    {
+      "owner": "IOReporter",
+      "old_slot": 20,
+      "native_slot": 21,
+      "old_target": "0xfffffff007cb79dc",
+      "symbol": "__ZN10IOReporter18handleCreateLegendEv",
+      "native_target": "0xfffffff00765e160"
+    },
+    {
+      "owner": "IOSimpleReporter",
+      "old_slot": 20,
+      "native_slot": 21,
+      "old_target": "0xfffffff007cb79dc",
+      "symbol": "__ZN10IOReporter18handleCreateLegendEv",
+      "native_target": "0xfffffff00765e160"
+    }
+  ],
+  "native_siblings": {
+    "__ZN16IOSimpleReporter8initWithEP9IOServicety": {
+      "symbol": "__ZN16IOSimpleReporter8initWithEP9IOServicety",
+      "native_entry": "0xfffffff00765f7b0",
+      "native_bytes": "e80300b2483c70b3e20308aa15f8ff17"
+    },
+    "__ZN10IOReporter17copyElementValuesEiP21IOReportElementValues": {
+      "symbol": "__ZN10IOReporter17copyElementValuesEiP21IOReportElementValues",
+      "native_entry": "0xfffffff00765e470",
+      "native_bytes": "ff8300d1fd7b01a9fd430091e80300aa805780520000bc72020200b40921413929020034093540b93f01016b4d010054081140f9297c40930819098b01810091e00302aa02048052165ce997000080520200001400180011fd7b41a9ff830091c0035fd6e8d0ffd008590691e80300f9e0d0ffd000dc1191912c0194"
+    },
+    "__ZN10IOReporter12lockReporterEv": {
+      "symbol": "__ZN10IOReporter12lockReporterEv",
+      "native_entry": "0xfffffff00765f530",
+      "native_bytes": "f44fbea9fd7b01a9fd430091f30300aa004040f928423bd548003837df4303d529008052341d680a88d038d5099944b929050011099904b9010140b2087c5fc8a80000b45f2003d506000014017c08c8c801003408fc5fc8a8ffffb45f3f03d588d1ffb0038146b9020080d26a8dea97747a00b92800805268220139fd7b41a9f44fc2a8c0035fd6faffff17"
+    },
+    "__ZN10IOReporter14unlockReporterEv": {
+      "symbol": "__ZN10IOReporter14unlockReporterEv",
+      "native_entry": "0xfffffff00765f5bc",
+      "native_bytes": "f44fbea9fd7b01a9fd4300911f200139084040f9137840b9e00308aab48dea97e00313aafd7b41a9f44fc2a8ba5dee17"
+    },
+    "__ZN10IOReporter18handleCreateLegendEv": {
+      "symbol": "__ZN10IOReporter18handleCreateLegendEv",
+      "native_entry": "0xfffffff00765e160",
+      "native_bytes": "f657bda9f44f01a9fd7b02a9fd830091f40300aa003840b93677fd97a00500b4f30300aa883a40b91f0500712b0300541500805288624079a87e081b891240f92819088b000540f90108805226defd97800300b4f60300aa680240f9087940f9e00313aae10315aae20316aa00013fd6c80240f9081540f9e00316aa00013fd6b5060011883a40b9bf02086b4bfdff54812240f982c240f8833240f9e00313aabb000094f40300aa680240f9081540f9e00313aa00013fd6e00314aa06000014680240f9081540f9e00313aa00013fd6000080d2fd7b42a9f44f41a9f657c3a8c0035fd6"
+    },
+    "__ZN10IOReporter10legendWithEP7OSArrayS1_19IOReportChannelTypey": {
+      "symbol": "__ZN10IOReporter10legendWithEP7OSArrayS1_19IOReportChannelTypey",
+      "native_entry": "0xfffffff00765e4ec",
+      "native_bytes": "fc6fbaa9fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd430191a01000b4f40303aaf50302aaf60301aaf70300aa080040f9084940f900013fd6f80300aa4976fd97f30300aa5809003419008052bc736a101f2003d50e000014680240f9087940f9e00313aae10319aae2031aaa00013fd6480340f9081540f9e0031aaa00013fd6390700113f03186b22070054600080523476fd97fa0300aae80240f9088d40f9e00317aae10319aa00013fd6e20300aa480340f9087940f9e0031aaa0100805200013fd6e00315aa0108805222ddfd97600b00b4fb0300aa480340f9087940f9e0031aaa21008052e2031baa00013fd6680340f9081540f9e0031baa00013fd6d6faffb4c80240f9088d40f9e00316aae10319aa00013fd600faffb4fb0300aa080040f9081d40f900013fd61f001ceb80000054000840f9a0ffffb5c7ffff17080800d0083942f91f011beb60f8ff54480340f9087940f9e0031aaa41008052e2031baa00013fd6bcffff17680240f9084940f9e00313aa00013fd6c0050034200080521288fd97600500b4f50300aae00314aa01088052efdcfd97a00100b4f40300aaa80240f9088140f9e1d0ffd021000a91e00315aae20314aa00013fd6880240f9081540f9e00314aa00013fd620008052fe87fd97f40300aae00100b4880240f9088140f9e1d0ffd021500a91e00314aae20313aa00013fd6880240f9088140f9e1d0ffd021102491e00314aae20315aa00013fd6a80240f9081540f9e00315aa00013fd60c000014140080d20e000014140080d208000014ba0000b4480340f9081540f9e0031aaa00013fd6140080d2b30000b4680240f9081540f9e00313aa00013fd6e00314aafd7b45a9f44f44a9f65743a9f85f42a9fa6741a9fc6fc6a8c0035fd6"
+    }
+  },
+  "simple_values_copy": {
+    "bytes": 32,
+    "old_copy": "0xfffffff007cb7d30",
+    "native_copy": "0xfffffff00765e470",
+    "old_length_instruction": "0xfffffff007cb7d98",
+    "native_length_instruction": "0xfffffff00765e4b4",
+    "first_value_bytes": 8
+  },
+  "forwarded_channel_lists": [
+    {
+      "function": "0xfffffff00805444c",
+      "tail_call": "0xfffffff0080544d0",
+      "preserved_argument_registers": {
+        "x1": "x22",
+        "x2": "x21",
+        "x3": "x20",
+        "x4": "x19"
+      },
+      "contract": "Forward original caller channel-list/action/result/destination pointers and scalar unchanged; Reporter set comes from the source holder"
+    },
+    {
+      "function": "0xfffffff0080784ac",
+      "tail_call": "0xfffffff008078548",
+      "preserved_argument_registers": {
+        "x1": "x21",
+        "x2": "x22",
+        "x3": "x20",
+        "x4": "x19"
+      },
+      "contract": "Forward original caller channel-list/action/result/destination pointers and scalar unchanged; Reporter set comes from the source holder"
+    }
+  ],
+  "ownership": "Reporters are produced by the reviewed genuine native IOSimpleReporter factory; their buffers, locks, metadata and vtables remain native-owned. Legend objects/arrays are created/released by native IOReportLegend. Source holders keep opaque pointers and original retain/release calls",
+  "source_contracts": [
+    "kernel/iokit/Kernel/IOSimpleReporter.cpp:38",
+    "kernel/iokit/Kernel/IOSimpleReporter.cpp:68",
+    "kernel/iokit/Kernel/IOSimpleReporter.cpp:85",
+    "kernel/iokit/Kernel/IOSimpleReporter.cpp:144",
+    "kernel/iokit/Kernel/IOReporter.cpp:103",
+    "kernel/iokit/Kernel/IOReporter.cpp:273",
+    "kernel/iokit/Kernel/IOReportLegend.cpp",
+    "kernel/iokit/IOKit/IOReportTypes.h"
+  ],
+  "scope": "Static full-function/API and ownership review only; no reporting, allocation, locking or driver code executed",
+  "hardware_verified": false,
+  "legend_dictionary_factory": {
+    "return_type": "OSDictionary* (IOReportLegendEntry alias)",
+    "owned": true,
+    "nullable": true,
+    "original_handler": "0xfffffff007cb79dc",
+    "native_handler": "0xfffffff00765e160",
+    "matched_handler_words": 57,
+    "handler_changes": [
+      {
+        "old_pc": "0xfffffff007cb79f4",
+        "native_pc": "0xfffffff00765e178",
+        "kind": "Actual native OSArray/OSNumber/legendWith call"
+      },
+      {
+        "old_pc": "0xfffffff007cb7a28",
+        "native_pc": "0xfffffff00765e1ac",
+        "kind": "Actual native OSArray/OSNumber/legendWith call"
+      },
+      {
+        "old_pc": "0xfffffff007cb7a38",
+        "native_pc": "0xfffffff00765e1bc",
+        "kind": "OSArray::setObject(index,object) slot29 to30"
+      },
+      {
+        "old_pc": "0xfffffff007cb7a3c",
+        "native_pc": "0xfffffff00765e1c0",
+        "kind": "Independent x0=this/x1=index argument moves reordered"
+      },
+      {
+        "old_pc": "0xfffffff007cb7a40",
+        "native_pc": "0xfffffff00765e1c4",
+        "kind": "Independent x0=this/x1=index argument moves reordered"
+      },
+      {
+        "old_pc": "0xfffffff007cb7a7c",
+        "native_pc": "0xfffffff00765e200",
+        "kind": "Actual native OSArray/OSNumber/legendWith call"
+      }
+    ],
+    "config_mutex_offset": 112,
+    "config_lock_flag_offset": 73,
+    "native_public_keys": [
+      "IOReportChannels",
+      "IOReportChannelInfo"
+    ],
+    "actual_source_consumer": "0xfffffff00804e094",
+    "consumer_lifetime": "The original trimming helper does not release the created reporter legend dictionary; retain the original lifetime behavior without adding cleanup",
+    "source_contracts": [
+      "kernel/iokit/Kernel/IOReporter.cpp:342",
+      "kernel/iokit/Kernel/IOReporter.cpp:735",
+      "kernel/iokit/Kernel/IOReporter.cpp:1009"
+    ]
+  }
+}

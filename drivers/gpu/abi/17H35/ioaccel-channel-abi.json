@@ -1,0 +1,210 @@
+{
+  "build": "17H35",
+  "class": "IOAccelFIFOChannel2",
+  "bundle_identifier": "com.apple.iokit.IOAcceleratorFamily2",
+  "instance_size": 232,
+  "virtual_count": 36,
+  "classes": {
+    "IOAccelChannel2": {
+      "instance_size": 112,
+      "vtable_slots": 28,
+      "meta_object": "0xfffffff0078c1148",
+      "vtable": "0xfffffff006f587a8",
+      "metaclass_constructor": "0xfffffff006843464"
+    },
+    "IOAccelFIFOChannel2": {
+      "instance_size": 232,
+      "vtable_slots": 36,
+      "meta_object": "0xfffffff0078c1170",
+      "vtable": "0xfffffff006f58938",
+      "metaclass_constructor": "0xfffffff0068437ec"
+    }
+  },
+  "symbols": {
+    "__ZN15IOAccelChannel210gMetaClassE": "0xfffffff0078c1148",
+    "__ZTV15IOAccelChannel2": "0xfffffff006f587a8",
+    "__ZNK15IOAccelChannel212getMetaClassEv": "0xfffffff006843458",
+    "__ZN15IOAccelChannel24freeEv": "0xfffffff006843524",
+    "__ZN15IOAccelChannel24initEP22IOGraphicsAccelerator2i": "0xfffffff0068434a0",
+    "__ZN15IOAccelChannel215setChannelIndexEi": "0xfffffff006843584",
+    "__ZN15IOAccelChannel223retainedNativeMethod_19Ev": "0xfffffff00684358c",
+    "__ZN15IOAccelChannel212includeEventEP20AGXG3ContextWaitList": "0xfffffff0068435a8",
+    "__ZN15IOAccelChannel212advanceEventEv": "0xfffffff0068435c8",
+    "__ZN15IOAccelChannel217invalidateContextEP15IOAccelContext2": "0xfffffff006844444",
+    "__ZN15IOAccelChannel214fenceOperationEPvj": "0xfffffff006843690",
+    "__ZN15IOAccelChannel214diagnosticNameEv": "0xfffffff0068436b4",
+    "__ZN15IOAccelChannel2C2EPK11OSMetaClass": "0xfffffff00684342c",
+    "__ZN15IOAccelChannel2D2Ev": "0xfffffff00684344c",
+    "__ZN19IOAccelFIFOChannel210gMetaClassE": "0xfffffff0078c1170",
+    "__ZTV19IOAccelFIFOChannel2": "0xfffffff006f58938",
+    "__ZNK19IOAccelFIFOChannel212getMetaClassEv": "0xfffffff0068437e0",
+    "__ZN19IOAccelFIFOChannel24freeEv": "0xfffffff006843b0c",
+    "__ZN19IOAccelFIFOChannel218firstPendingEventsEv": "0xfffffff006844388",
+    "__ZN19IOAccelFIFOChannel214submitCommandsEP26IOAccelCommandDescriptor13": "0xfffffff006844118",
+    "__ZN19IOAccelFIFOChannel27restartEv": "0xfffffff006843e90",
+    "__ZN19IOAccelFIFOChannel217invalidateContextEP15IOAccelContext2": "0xfffffff0068440f0",
+    "__ZN19IOAccelFIFOChannel28initFIFOEP22IOGraphicsAccelerator2ijjj": "0xfffffff006843828",
+    "__ZN19IOAccelFIFOChannel25drainEv": "0xfffffff006843b68",
+    "__ZN19IOAccelFIFOChannel27logRingEv": "0xfffffff006843cf0",
+    "__ZN19IOAccelFIFOChannel211allFinishedEv": "0xfffffff006843da8",
+    "__ZN19IOAccelFIFOChannel29reuseTailEv": "0xfffffff006843e38",
+    "__ZN19IOAccelFIFOChannel2C2EPK11OSMetaClass": "0xfffffff0068437b4",
+    "__ZN19IOAccelFIFOChannel2D2Ev": "0xfffffff0068437d4",
+    "__ZN15IOAccelChannel220writeSubmissionStampEyPv": "0xfffffff0068435e4",
+    "__ZN15IOAccelChannel216buildBarrierListEyPK20AGXG3ContextWaitListPv": "0xfffffff006843608",
+    "__ZN19IOAccelFIFOChannel220writeSubmissionStampEyPv": "0xfffffff0068443f8"
+  },
+  "functions": {
+    "IOAccelChannel2_14": {
+      "address": "0xfffffff006843524",
+      "size": 96
+    },
+    "IOAccelChannel2_15": {
+      "address": "0xfffffff0068434a0",
+      "size": 132
+    },
+    "IOAccelChannel2_17": {
+      "address": "0xfffffff006843584",
+      "size": 8
+    },
+    "IOAccelChannel2_19": {
+      "address": "0xfffffff00684358c",
+      "size": 28
+    },
+    "IOAccelChannel2_20": {
+      "address": "0xfffffff0068435a8",
+      "size": 32
+    },
+    "IOAccelChannel2_21": {
+      "address": "0xfffffff0068435c8",
+      "size": 28
+    },
+    "IOAccelChannel2_22": {
+      "address": "0xfffffff0068435e4",
+      "size": 36
+    },
+    "IOAccelChannel2_23": {
+      "address": "0xfffffff006843608",
+      "size": 28
+    },
+    "IOAccelChannel2_25": {
+      "address": "0xfffffff006844444",
+      "size": 4
+    },
+    "IOAccelChannel2_26": {
+      "address": "0xfffffff006843690",
+      "size": 36
+    },
+    "IOAccelChannel2_27": {
+      "address": "0xfffffff0068436b4",
+      "size": 200
+    },
+    "IOAccelChannel2_C2EPK11OSMetaClass": {
+      "address": "0xfffffff00684342c",
+      "size": 32
+    },
+    "IOAccelChannel2_D2Ev": {
+      "address": "0xfffffff00684344c",
+      "size": 4
+    },
+    "IOAccelChannel2_metaclass": {
+      "address": "0xfffffff006843464",
+      "size": 52
+    },
+    "IOAccelChannel2_getMetaClass": {
+      "address": "0xfffffff006843458",
+      "size": 12
+    },
+    "IOAccelFIFOChannel2_14": {
+      "address": "0xfffffff006843b0c",
+      "size": 92
+    },
+    "IOAccelFIFOChannel2_16": {
+      "address": "0xfffffff006844388",
+      "size": 112
+    },
+    "IOAccelFIFOChannel2_18": {
+      "address": "0xfffffff006844118",
+      "size": 624
+    },
+    "IOAccelFIFOChannel2_22": {
+      "address": "0xfffffff0068443f8",
+      "size": 72
+    },
+    "IOAccelFIFOChannel2_24": {
+      "address": "0xfffffff006843e90",
+      "size": 608
+    },
+    "IOAccelFIFOChannel2_25": {
+      "address": "0xfffffff0068440f0",
+      "size": 648
+    },
+    "IOAccelFIFOChannel2_28": {
+      "address": "0xfffffff006843828",
+      "size": 208
+    },
+    "IOAccelFIFOChannel2_29": {
+      "address": "0xfffffff006843b68",
+      "size": 152
+    },
+    "IOAccelFIFOChannel2_30": {
+      "address": "0xfffffff006843cf0",
+      "size": 184
+    },
+    "IOAccelFIFOChannel2_31": {
+      "address": "0xfffffff006843da8",
+      "size": 144
+    },
+    "IOAccelFIFOChannel2_32": {
+      "address": "0xfffffff006843e38",
+      "size": 88
+    },
+    "IOAccelFIFOChannel2_C2EPK11OSMetaClass": {
+      "address": "0xfffffff0068437b4",
+      "size": 32
+    },
+    "IOAccelFIFOChannel2_D2Ev": {
+      "address": "0xfffffff0068437d4",
+      "size": 4
+    },
+    "IOAccelFIFOChannel2_metaclass": {
+      "address": "0xfffffff0068437ec",
+      "size": 52
+    },
+    "IOAccelFIFOChannel2_getMetaClass": {
+      "address": "0xfffffff0068437e0",
+      "size": 12
+    }
+  },
+  "slot_numbering": "zero based instance virtual slots excluding Itanium two-word header",
+  "pure_slots": [
+    33,
+    34,
+    35
+  ],
+  "descriptor_bytes": 80,
+  "minimum_entry_bytes": 144,
+  "ownership": "accelerator/task/context borrowed; retained submission56 copied to entry112 and retained until native event wait/retire releases it",
+  "scope": "Retained family constructor/free/init/FIFO/event lifecycle. Hardware submit33/reset34/diagnosis35 remain pure; no source hardware channel yet.",
+  "evidence_notes": [
+    "FIFO invalidateContext25 entry68440f0 is inside the incorrectly merged IDA restart function; raw ARM64 range40f0..4118 used.",
+    "FIFO18 event45 takes channel in w1; the decompiler drops the argument. Raw6844228..4240 proves it.",
+    "initFIFO28 count/stride/bytes parameters are32bit; native total0 initializes an empty ring; native nonempty ring requires entries>0 and stride>=144. No additional checks added."
+  ],
+  "symbol_names": "Linkage aliases from reconstructed C++ declarations; addresses bind only the pinned17H35 image",
+  "source_index_accessor": {
+    "signature": "protected SInt32 IOAccelChannel2::channelIndex() const",
+    "native_field_offset": 32,
+    "virtual_slot_added": false,
+    "evidence": "Native setChannelIndex17 writes+32; production TA encoder tests use real setter and compare record channel index against complete A7 TA body"
+  },
+  "submission_dependency_ABI": {
+    "channel22": "void writeSubmissionStamp(UInt64 reserved,void *record): shifts x1/x2 into event40 x2/x3, inserts channel into x1. FIFO increments its+112 counter after the call",
+    "channel23": "bool buildBarrierList(UInt64 reserved,const AGXG3ContextWaitList *,void *list): leaves x1/x2/x3 intact, adds excluded channel in x4, tailcalls event42",
+    "event40": "Ignores reserved x2, calls writeStamp57(channel,record,issuedStamp(channel))",
+    "event42": "Initialize list58, scan eight event entries; omit empty and current channel, refresh cached completions only when needed; append outstanding dependencies with60; return capability59",
+    "native_call_order": "GL TA/3D channel23 -> advanceEvent21 -> channel22; the preceding stage has acquired the logical channel through private44",
+    "evidence": "ARM64 at6_8435e4/6_843608/6_8443f8/6_85bee8/6_85bfbc and GL6_89ab68..6_89aba4/6_89afec..6_89b028"
+  },
+  "submitter_context_type": "IOAccelCommandDescriptor13.context16 and IOAccelFIFOEntry13.context0 are IOAccelSubmitter2*, shared by GL context and Metal command queue; noteGPUReset virtual189 valid on both. Does not change80/144-byte layouts or retained native methods"
+}

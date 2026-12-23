@@ -1,0 +1,9 @@
+{
+  "build": "17H35",
+  "class": "IOSurface",
+  "bundle_identifier": "com.apple.iokit.IOSurface",
+  "instance_size": 984,
+  "virtual_count": 104,
+  "symbols": {},
+  "functions": {}
+}

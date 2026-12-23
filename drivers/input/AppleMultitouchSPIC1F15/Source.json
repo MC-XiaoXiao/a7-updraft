@@ -1,0 +1,6 @@
+{
+  "copyright": "Apple Inc.",
+  "source": "Apple iPad4,1 / iPad4,2 / iPad4,3 12.5.8 (16H88) kernelcache.release.ipad4",
+  "source_bundle": "com.apple.driver.AppleMultitouchSPIC1F15",
+  "scope": "Original codeless C1,J72 personality and bundle metadata; prelink coordinates omitted. No executable code or touch-controller firmware changed."
+}

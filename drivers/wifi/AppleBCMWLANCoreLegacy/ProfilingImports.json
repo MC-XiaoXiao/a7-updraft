@@ -1,0 +1,54 @@
+{
+  "0xfffffff007bdc7a4": {
+    "symbol": "__ZN8OSObjectD2Ev",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007bdc7b0": {
+    "symbol": "__ZN8OSObjectdlEPvm",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007bd97b4": {
+    "symbol": "__ZN11OSMetaClassD2Ev",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007bdc8a0": {
+    "symbol": "__ZN8OSObjectnwEm",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007bdc960": {
+    "symbol": "__ZN8OSObjectC2EPK11OSMetaClass",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007bda200": {
+    "symbol": "__ZNK11OSMetaClass19instanceConstructedEv",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007c03d80": {
+    "symbol": "__ZdaPv",
+    "evidence": "Original factory/OSMetaClass use and native XNU exported signature"
+  },
+  "0xfffffff007bd8aac": {
+    "symbol": "__ZN11OSMetaClassC2EPKcPKS_j",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff00775ecf8": {
+    "symbol": "_mach_absolute_time",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff00775f214": {
+    "symbol": "_absolutetime_to_nanoseconds",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff007c03d10": {
+    "symbol": "__Znam",
+    "evidence": "Original factory/OSMetaClass use and native XNU exported signature"
+  },
+  "0xfffffff0075996c0": {
+    "symbol": "_bzero",
+    "evidence": "Original body/call contract and selected native exported API; MainRecovery.json records review scope"
+  },
+  "0xfffffff007aefec4": {
+    "symbol": "_snprintf",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  }
+}

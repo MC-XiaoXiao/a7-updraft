@@ -1,0 +1,47 @@
+{
+  "author": "Apple Inc.",
+  "build": "16H88",
+  "source_board": "n51ap",
+  "files": {
+    "System/Library/Extensions/AGXMetalA7.bundle/AGXMetalA7": "a98996e93ed810670bea92447616c58fedb59ba5d12bc5bef08dcb5b173341ae",
+    "System/Library/Extensions/AGXMetalA7.bundle/Info.plist": "0889283dc71e5f60f655adfef813da2b9580e94d3d8f48a6f0e1045c0f672197",
+    "System/Library/Extensions/AGXMetalA7.bundle/metal_rt.bc": "35418abca9e97dcd4457872cd46ef06400da2b4038d8e2500bf185dbfef4c1b5",
+    "System/Library/Extensions/AGXMetalA7.bundle/ds.A7": "f8411a218e8daaf8d125809710ea0cdc8a9ebaac848237e925a2bb69d521a2fd",
+    "System/Library/Extensions/AGXMetalA7.bundle/AGXMetalPerfCountersExternal.plist": "ed90e3dca7c4092bad546eb54bc48fbbc3096f3e9808f69a2f19803b6039bb58",
+    "System/Library/Extensions/AGXGLDriver.bundle/AGXGLDriver": "63617fbeb1ac69211500abfe0dd4a315b22dc1a416b6863f34eb95c05a0205e8",
+    "System/Library/Extensions/AGXGLDriver.bundle/Info.plist": "f8b1f918f99edcc620b71888854e6da264a6b4056fc2562f0f3b351966865a2c"
+  },
+  "dyld_cache_uuid": "ab641c55979330a1bf66f86b951d0a03",
+  "branch_targets": {
+    "0x19f2be46c": [
+      "/System/Library/PrivateFrameworks/AggregateDictionary.framework/AggregateDictionary",
+      [
+        "_ADClientAddValueForScalarKey"
+      ]
+    ],
+    "0x19f2beff0": [
+      "/System/Library/PrivateFrameworks/AggregateDictionary.framework/AggregateDictionary",
+      [
+        "_ADClientSetValueForScalarKey"
+      ]
+    ],
+    "0x19f2bf048": [
+      "/System/Library/Frameworks/OpenGLES.framework/libGLImage.dylib",
+      [
+        "_glgConvertType"
+      ]
+    ],
+    "0x19f2bf04c": [
+      "/System/Library/Frameworks/OpenGLES.framework/libGLImage.dylib",
+      [
+        "_glgGetCompressedBlockHeight"
+      ]
+    ],
+    "0x19f2bf050": [
+      "/System/Library/Frameworks/OpenGLES.framework/libGLImage.dylib",
+      [
+        "_glgProcessPixelsWithProcessor"
+      ]
+    ]
+  }
+}

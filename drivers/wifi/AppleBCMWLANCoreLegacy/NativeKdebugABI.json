@@ -1,0 +1,51 @@
+{
+  "author": "Apple Inc.",
+  "function": {
+    "symbol": "_kernel_debug",
+    "reference_entry": "0xfffffff007a53f04",
+    "native_entry": "0xfffffff007491bbc",
+    "words_compared": 8,
+    "argument_contract": "UInt32 debugid plus four uintptr_t payload arguments are preserved. Sixth public argument is unused: both wrappers overwrite x5 with current thread ID and set x6=0 flags",
+    "native_thread_layout": "Actual native wrapper reads thread ID1088 instead of original992; no source caller accesses either thread field",
+    "api_reference": "kernel/bsd/kern/kdebug.c kernel_debug; kernel_debug1 preserves explicit arg5, filtered sets nonzero flags, so neither is substituted"
+  },
+  "global": {
+    "symbol": "_kdebug_enable",
+    "reference": "0xfffffff0088d9490",
+    "native": "0xfffffff007730d30",
+    "width": 4,
+    "source_contract": "kernel/bsd/kern/kdebug.c declares unsigned int kdebug_enable=0. WLAN tests bit0, KDEBUG_ENABLE_TRACE; both actual internal kernel_debug consumers test mask9 (TRACE1|PPT8)",
+    "original_native_consumers": [
+      {
+        "pc": "0xfffffff007a54014",
+        "flag": "0xfffffff0088d9490",
+        "instructions": [
+          "adrp x8, #0xfffffff0088d9000",
+          "ldrb w8, [x8, #0x490]",
+          "mov w9, #9",
+          "tst w8, w9",
+          "b.eq #0xfffffff007a54300"
+        ]
+      },
+      {
+        "pc": "0xfffffff007491c54",
+        "flag": "0xfffffff007730d30",
+        "instructions": [
+          "adrp x8, #0xfffffff007730000",
+          "ldrb w8, [x8, #0xd30]",
+          "mov w9, #9",
+          "tst w8, w9",
+          "b.eq #0xfffffff007491ee8"
+        ]
+      }
+    ],
+    "legacy_wlan_consumers": [
+      "0xfffffff00801bacc",
+      "0xfffffff00801bb08",
+      "0xfffffff00801bbb8",
+      "0xfffffff00801bc70"
+    ]
+  },
+  "verification": "Actual wrapper instruction/branch correspondence and internal flag loads; no tracing executed",
+  "hardware_verified": false
+}

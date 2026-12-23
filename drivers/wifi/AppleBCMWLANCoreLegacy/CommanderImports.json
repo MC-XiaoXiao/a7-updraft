@@ -1,0 +1,302 @@
+{
+  "0xfffffff007c6dad4": {
+    "symbol": "__ZN13IOEventSourceD2Ev",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff007bdc7b0": {
+    "symbol": "__ZN8OSObjectdlEPvm",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007c706f0": {
+    "symbol": "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007bd8c2c": {
+    "symbol": "__ZN15OSMetaClassBase9_ptmf2ptfEPKS_MS_FvvEm",
+    "evidence": "Original call contract and selected native exported API"
+  },
+  "0xfffffff007c760dc": {
+    "symbol": "__ZN18IOTimerEventSource16timerEventSourceEP8OSObjectPFvS1_PS_E",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff008053000": {
+    "symbol": "_n51_wifi_core_code_fffffff008053000",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original private Core/CommandQueue helper; source implementation required"
+  },
+  "0xfffffff007ce5ccc": {
+    "symbol": "_PE_parse_boot_argn",
+    "evidence": "Boot-argument parser wrapper forwards name, output, byte count, and internal flag 0"
+  },
+  "0xfffffff007bd9aa8": {
+    "symbol": "__ZNK11OSMetaClass12getClassNameEv",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007c242e0": {
+    "symbol": "_IOLog",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007f69998": {
+    "symbol": "_n51_wifi_user_native_fffffff005f568b8",
+    "address": "0xfffffff005f568b8",
+    "evidence": "CCLogStream variadic wrapper has identical level/category/va_list forwarding and policy pointer offset; native adds a stack canary"
+  },
+  "0xfffffff007f69ad0": {
+    "symbol": "_n51_wifi_ioctl_native_fffffff005f56af8",
+    "address": "0xfffffff005f56af8",
+    "evidence": "Reviewed CCLogStream variadic wrapper"
+  },
+  "0xfffffff007599740": {
+    "symbol": "_memset",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007be2958": {
+    "symbol": "__ZN6OSData9withBytesEPKvj",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff00803293c": {
+    "symbol": "_n51_wifi_core_code_fffffff00803293c",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original private Core/CommandQueue helper; source implementation required"
+  },
+  "0xfffffff007f5fea8": {
+    "symbol": "_n51_wifi_capture_native_fffffff005f49508",
+    "address": "0xfffffff005f49508",
+    "evidence": "Reviewed stream factory kind0/1/2/4 dispatch, native class allocation/init forwarding and unchanged configuration consumers; CaptureRecovery.json"
+  },
+  "0xfffffff007bd8c40": {
+    "symbol": "__ZN15OSMetaClassBase12safeMetaCastEPKS_PK11OSMetaClass",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff0075a84d0": {
+    "symbol": "___stack_chk_fail",
+    "evidence": "Original call contract and native exported API"
+  },
+  "0xfffffff00775ecf8": {
+    "symbol": "_mach_absolute_time",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff00775f214": {
+    "symbol": "_absolutetime_to_nanoseconds",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff007f69b38": {
+    "symbol": "_n51_wifi_image_native_fffffff005f56bb8",
+    "address": "0xfffffff005f56bb8",
+    "evidence": "Reviewed CCLogStream variadic level/category forwarding"
+  },
+  "0xfffffff008053624": {
+    "symbol": "_n51_wifi_core_code_fffffff008053624",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original private Core/CommandQueue helper; source implementation required"
+  },
+  "0xfffffff007f6968c": {
+    "symbol": "_n51_wifi_image_native_fffffff005f56534",
+    "address": "0xfffffff005f56534",
+    "evidence": "Reviewed CCLogStream variadic level/category forwarding"
+  },
+  "0xfffffff007bd7ddc": {
+    "symbol": "_OSDecrementAtomic",
+    "evidence": "Original call signature and selected XNU 6153 exported API"
+  },
+  "0xfffffff007c6db18": {
+    "symbol": "__ZN13IOEventSource19signalWorkAvailableEv",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff0080535b0": {
+    "symbol": "_n51_wifi_core_code_fffffff0080535b0",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original private Core/CommandQueue helper; source implementation required"
+  },
+  "0xfffffff008030ce0": {
+    "symbol": "_n51_wifi_core_code_fffffff008030ce0",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original private Core/CommandQueue helper; source implementation required"
+  },
+  "0xfffffff007bdc8a0": {
+    "symbol": "__ZN8OSObjectnwEm",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007c712b4": {
+    "symbol": "__ZN9IOCommandC2EPK11OSMetaClass",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff007bda200": {
+    "symbol": "__ZNK11OSMetaClass19instanceConstructedEv",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff0080532ac": {
+    "symbol": "_n51_wifi_core_code_fffffff0080532ac",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original private Core/CommandQueue helper; source implementation required"
+  },
+  "0xfffffff007c712ec": {
+    "symbol": "__ZN9IOCommandD2Ev",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff007778ba0": {
+    "symbol": "_buf_kernel_addrperm_addr",
+    "evidence": "Original call contract and native exported API"
+  },
+  "0xfffffff007ae205c": {
+    "symbol": "_mbuf_data",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff007f69bd0": {
+    "symbol": "_n51_wifi_log_native_fffffff005f56e54",
+    "address": "0xfffffff005f56e54",
+    "evidence": "Dynamic-level/category wrapper forwards x0..3 plus stack va_list to native category predicate 5f5688c"
+  },
+  "0xfffffff008053308": {
+    "symbol": "_n51_wifi_core_code_fffffff008053308",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original private Core/CommandQueue helper; source implementation required"
+  },
+  "0xfffffff00775b0b8": {
+    "symbol": "_current_thread",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff0076327e0": {
+    "symbol": "_thread_tid",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff008003b24": {
+    "symbol": "_n51_wifi_core_code_fffffff008003b24",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original private Core/CommandQueue helper; source implementation required"
+  },
+  "0xfffffff007ae30b0": {
+    "symbol": "_mbuf_pkthdr_len",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff008030fb4": {
+    "symbol": "_n51_wifi_core_code_fffffff008030fb4",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original private Core/CommandQueue helper; source implementation required"
+  },
+  "0xfffffff007f69fc8": {
+    "symbol": "_n51_wifi_capture_code_fffffff007f69fc8",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Restored capture packing helper in AppleBCMWLANLegacyCapture.S; native log helper changes stream ID/comment semantics"
+  },
+  "0xfffffff007f69e8c": {
+    "symbol": "_n51_wifi_capture_code_fffffff007f69e8c",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Restored capture packing helper in AppleBCMWLANLegacyCapture.S; native log helper changes stream ID/comment semantics"
+  },
+  "0xfffffff0075a7ed0": {
+    "symbol": "_strncmp",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007f69b04": {
+    "symbol": "_n51_wifi_user_native_fffffff005f56b58",
+    "address": "0xfffffff005f56b58",
+    "evidence": "CCLogStream variadic wrapper has identical level/category/va_list forwarding and policy pointer offset; native adds a stack canary"
+  },
+  "0xfffffff007ae2dc4": {
+    "symbol": "_mbuf_copydata",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff007ae2a68": {
+    "symbol": "_mbuf_freem",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff0075a7e40": {
+    "symbol": "_strlen",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007ae2ee4": {
+    "symbol": "_mbuf_len",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff007ae2e98": {
+    "symbol": "_mbuf_next",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff00805335c": {
+    "symbol": "_n51_wifi_core_code_fffffff00805335c",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original private Core/CommandQueue helper; source implementation required"
+  },
+  "0xfffffff007bd97b4": {
+    "symbol": "__ZN11OSMetaClassD2Ev",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007c6da9c": {
+    "symbol": "__ZN13IOEventSourceC2EPK11OSMetaClass",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff007c0af68": {
+    "symbol": "__ZN8OSSymbol17withCStringNoCopyEPKc",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007bd8aac": {
+    "symbol": "__ZN11OSMetaClassC2EPKcPKS_j",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff0075dca88": {
+    "symbol": "_clock_interval_to_deadline",
+    "evidence": "Original call signature and selected XNU 6153 exported API"
+  },
+  "0xfffffff007f699cc": {
+    "symbol": "_n51_wifi_commander_native_fffffff005f56918",
+    "address": "0xfffffff005f56918",
+    "evidence": "CCLogStream level1/category stack variadic wrapper"
+  },
+  "0xfffffff007f69a00": {
+    "symbol": "_n51_wifi_ioctl_native_fffffff005f56978",
+    "address": "0xfffffff005f56978",
+    "evidence": "Reviewed CCLogStream variadic wrapper"
+  },
+  "0xfffffff0075a7da0": {
+    "symbol": "_strnlen",
+    "evidence": "Original call contract and native exported API"
+  },
+  "0xfffffff007f6a394": {
+    "symbol": "_n51_wifi_capture_code_fffffff007f6a394",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Restored capture packing helper in AppleBCMWLANLegacyCapture.S; native log helper changes stream ID/comment semantics"
+  },
+  "0xfffffff007aefec4": {
+    "symbol": "_snprintf",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff008030d24": {
+    "symbol": "_n51_wifi_core_code_fffffff008030d24",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original private Core/CommandQueue helper; source implementation required"
+  },
+  "0xfffffff007c2273c": {
+    "symbol": "_IOMalloc",
+    "evidence": "Original call contract and native exported API"
+  },
+  "0xfffffff00774a49c": {
+    "symbol": "_copyout",
+    "evidence": "Original kernel-to-user validation/copy path; three arguments"
+  },
+  "0xfffffff007f69ba0": {
+    "symbol": "_n51_wifi_log_native_fffffff005f56df8",
+    "address": "0xfffffff005f56df8",
+    "evidence": "Dynamic-level CCLogStream wrapper forwards stream, level, -1, format and stack va_list to native 5f56594"
+  },
+  "0xfffffff007599510": {
+    "symbol": "_memmove",
+    "evidence": "Original memcpy/memmove shared implementation; native aliases share one address"
+  },
+  "0xfffffff007c22794": {
+    "symbol": "_IOFree",
+    "evidence": "Original call contract and native exported API"
+  },
+  "0xfffffff00771c6d4": {
+    "symbol": "___strlcpy_chk",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007bd7dc4": {
+    "symbol": "_OSIncrementAtomic",
+    "evidence": "Original call signature and selected XNU 6153 exported API"
+  },
+  "0xfffffff007c08cdc": {
+    "symbol": "__ZN8OSString11withCStringEPKc",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  }
+}

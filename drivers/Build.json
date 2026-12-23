@@ -1,0 +1,206 @@
+{
+  "drivers": [
+    "gpu/AGXFirmwareKextG3",
+    "gpu/AGXG3",
+    "camera/AppleVXE380",
+    "biometric/AppleLegacyMesaAdapter",
+    "usb/A7DebugUSB",
+    "usb/AppleS5L8960XUSBOHCI",
+    "power/AppleS5L8960XPMGR",
+    "power/AppleS5L8960XSOCTuner",
+    "display/AppleSamsungMIPIDSI",
+    "display/AppleSamsungDPTX",
+    "display/AppleChestnutDisplayPMU",
+    "display/ApplePinotLCD",
+    "display/AppleH4DisplayPipe",
+    "input/AppleMultitouchSPIC1F57",
+    "input/AppleMultitouchSPIC1F14",
+    "input/AppleMultitouchSPIC1F15",
+    "power/AppleD2045PMU",
+    "power/AppleD2089PMU",
+    "audio/AppleCS42L67Audio",
+    "wifi/AppleBCMWLANCoreLegacy",
+    "wifi/AppleBCMWLANBusInterfaceHSIC",
+    "wifi/AppleBCMWLANHSICDevice",
+    "wifi/AppleBCMWLANBusInterfaceHSICShim",
+    "power/AppleS5L8960XCLPC",
+    "baseband/AppleBasebandN51"
+  ],
+  "profiles": {
+    "kext": {
+      "flags": [
+        "-march=armv8-a",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-unused-parameter",
+        "-Wno-deprecated-declarations",
+        "-Wno-fuse-ld-path",
+        "-DKERNEL=1",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-isysroot",
+        "{sdk}",
+        "-I",
+        "{headers}",
+        "-I",
+        "{private_headers}",
+        "-I",
+        "{generated}",
+        "-I",
+        "{root}/drivers/include",
+        "-I",
+        "{source}"
+      ],
+      "c": [
+        "-std=gnu11"
+      ],
+      "cxx": [
+        "-std=c++17",
+        "-fapple-kext",
+        "-fcheck-new",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-nostdinc++",
+        "-fno-register-global-dtors-with-atexit",
+        "-mllvm",
+        "-disable-atexit-based-global-dtor-lowering",
+        "-Xclang",
+        "-fdump-vtable-layouts"
+      ],
+      "object": "{objects}/{unit}.o",
+      "generate_kmod": true
+    },
+    "gpu": {
+      "flags": [
+        "-march=armv8-a",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-fuse-ld-path"
+      ],
+      "c": [
+        "-std=c11",
+        "-ffreestanding",
+        "-fno-builtin"
+      ],
+      "cxx": [
+        "-std=c++17",
+        "-Wno-deprecated-declarations",
+        "-DKERNEL=1",
+        "-fapple-kext",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-nostdinc++",
+        "-isysroot",
+        "{sdk}",
+        "-I",
+        "{headers}"
+      ],
+      "include_dirs": [
+        "{root}/drivers/gpu/include"
+      ],
+      "object": "{output}/{stem}.o",
+      "generate_kmod": false
+    }
+  },
+  "options": {
+    "no_atexit": [
+      "-fno-register-global-dtors-with-atexit",
+      "-mllvm",
+      "-disable-atexit-based-global-dtor-lowering"
+    ]
+  },
+  "abi_providers": {
+    "dptx": {
+      "module": "dptx_abi",
+      "extractor": "dptx_bindings",
+      "symbols": "dptx-symbols.txt"
+    },
+    "vxe": {
+      "module": "camera_abi",
+      "extractor": "vxe_bindings",
+      "symbols": "camera-symbols.txt"
+    },
+    "usb": {
+      "module": "usb_abi",
+      "extractor": "usb_bindings",
+      "symbols": "usb-symbols.txt"
+    },
+    "baseband": {
+      "module": "baseband_abi",
+      "extractor": "baseband_bindings",
+      "symbols": "baseband-symbols.txt"
+    },
+    "soc-tuner": {
+      "module": "native_abi",
+      "extractor": "soc_tuner_bindings",
+      "symbols": "native-symbols.txt"
+    },
+    "pmgr": {
+      "module": "pmgr_abi",
+      "extractor": "pmgr_bindings",
+      "symbols": "pmgr-symbols.txt"
+    },
+    "usb-ohci": {
+      "module": "usb_ohci_abi",
+      "extractor": "ohci_bindings",
+      "symbols": "usb-ohci-symbols.txt"
+    },
+    "display": {
+      "module": "display_abi",
+      "extractor": "display_bindings",
+      "includes": ["display-transport"],
+      "symbols": "display-symbols.txt"
+    },
+    "display-transport": {
+      "module": "display_abi",
+      "extractor": "display_transport_bindings",
+      "symbols": "display-transport-symbols.txt"
+    },
+    "d2045-pmu": {
+      "module": "d2045_pmu_abi",
+      "extractor": "pmu_bindings",
+      "symbols": "d2045-pmu-symbols.txt"
+    },
+    "d2089-pmu": {
+      "module": "d2089_pmu_abi",
+      "extractor": "d2089_bindings",
+      "includes": ["d2045-pmu"],
+      "symbols": "d2089-pmu-symbols.txt"
+    },
+    "audio": {
+      "module": "audio_abi",
+      "extractor": "audio_bindings",
+      "symbols": "audio-symbols.txt"
+    },
+    "wifi-device": {
+      "module": "wifi_abi",
+      "extractor": "device_bindings",
+      "symbols": "wifi-device-symbols.txt"
+    },
+    "wifi-shim": {
+      "module": "wifi_abi",
+      "extractor": "shim_bindings",
+      "symbols": "wifi-shim-symbols.txt"
+    },
+    "wifi-core": {
+      "module": "wifi_abi",
+      "extractor": "core_support_bindings",
+      "symbols": "wifi-core-support-symbols.txt"
+    },
+    "wifi-hsic": {
+      "module": "wifi_abi",
+      "extractor": "hsic_bindings",
+      "symbols": "wifi-hsic-symbols.txt"
+    },
+    "gpu": {
+      "module": "gpu_bindings",
+      "extractor": "export_set",
+      "symbols_pattern": "{stem}-symbols.txt"
+    }
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "class": "AGXG3ParameterManagement",
+  "instance_size": 528,
+  "virtual_count": 16,
+  "base": "OSObject",
+  "configuration_size": 40,
+  "source": [
+    "include/AGXG3ParameterManagement.h",
+    "kernel/AGXG3ParameterManagement.cpp"
+  ],
+  "layout": "Source-owned private layout, not a binary replacement for the native G4P Meta manager.13 OSObject, resource, mapping, task, event and56/64-byte block ABIs retained.",
+  "fields": {
+    "owner": 16,
+    "shared": 24,
+    "task": 32,
+    "events": 40,
+    "resources": 48,
+    "pool": 152,
+    "mapping": 232,
+    "active_head": 240,
+    "active_tail_link": 248,
+    "pending": 256,
+    "active_bytes": 320,
+    "minimum_blocks": 324,
+    "capacity": 328,
+    "maximum_blocks": 332,
+    "never_memless_blocks": 336,
+    "dirty": 340,
+    "mutex": 344,
+    "prepared_blocks": 352,
+    "first_immediate": 360,
+    "prepared_count": 368,
+    "previous_tail_META": 372,
+    "growing_head": 376,
+    "growing_tail_link": 384,
+    "retired_head": 392,
+    "retired_tail_link": 400,
+    "statistics": 408,
+    "last_sample_time": 416,
+    "resize_time": 424,
+    "last_submit_time": 432,
+    "recent_peak": 440,
+    "smoothed_peak": 448,
+    "ever_memless_blocks": 456,
+    "adaptive_blocks": 460,
+    "decrease_count": 464,
+    "adaptive_bytes": 468,
+    "growth_META": 472,
+    "shrink_META": 476,
+    "old_tail_META": 480,
+    "adaptive_memless": 484,
+    "deferred_reset": 485,
+    "purged": 486,
+    "frame_waits": 488,
+    "frame_count": 496,
+    "frame_index": 500,
+    "hardware_ID_binding": 504,
+    "service_next": 512,
+    "service_previous": 520
+  },
+  "native": {
+    "16H88": {
+      "functions": {
+        "generic_init": {
+          "address": "0xfffffff00876f5d4",
+          "size": 1640
+        },
+        "physical_init": {
+          "address": "0xfffffff0087792cc",
+          "size": 532
+        },
+        "prepare": {
+          "address": "0xfffffff008770138",
+          "size": 1024
+        },
+        "cleanup": {
+          "address": "0xfffffff008770538",
+          "size": 1040
+        },
+        "adaptive_update": {
+          "address": "0xfffffff008770e20",
+          "size": 944
+        },
+        "reset_parameter_state": {
+          "address": "0xfffffff008770a70",
+          "size": 544
+        },
+        "shrink": {
+          "address": "0xfffffff00876fc3c",
+          "size": 736
+        },
+        "capture_frame_and_lookup": {
+          "address": "0xfffffff008770d54",
+          "size": 204
+        },
+        "physical_frame_address_getters": {
+          "address": "0xfffffff0087794e0",
+          "size": 60
+        }
+      }
+    },
+    "17H35": {
+      "functions": {
+        "prepare": {
+          "address": "0xfffffff0068aebb0",
+          "size": 972
+        },
+        "mapping_changed": {
+          "address": "0xfffffff00685608c",
+          "size": 236
+        },
+        "grow_immediately": {
+          "address": "0xfffffff0068ae1b4",
+          "size": 436
+        },
+        "adaptive_update": {
+          "address": "0xfffffff0068adb34",
+          "size": 984
+        },
+        "changes": {
+          "address": "0xfffffff0068adad8",
+          "size": 36
+        },
+        "did_submit": {
+          "address": "0xfffffff0068adafc",
+          "size": 56
+        },
+        "shrink": {
+          "address": "0xfffffff0068adf0c",
+          "size": 680
+        },
+        "inline_advance_frame": {
+          "address": "0xfffffff006899ee0",
+          "size": 28
+        },
+        "inline_TA_capture": {
+          "address": "0xfffffff00689a9cc",
+          "size": 176
+        },
+        "inline_3D_capture": {
+          "address": "0xfffffff00689aec4",
+          "size": 80
+        },
+        "inline_record_frame_pending_mapping": {
+          "address": "0xfffffff00689acf0",
+          "size": 68
+        },
+        "record_mapping_event": {
+          "address": "0xfffffff0068aa870",
+          "size": 28
+        },
+        "inline_TA_begin_resource_use": {
+          "address": "0xfffffff00689aa7c",
+          "size": 88
+        },
+        "inline_3D_begin_resource_use": {
+          "address": "0xfffffff00689af14",
+          "size": 80
+        },
+        "inline_TA_end_resource_use_and_events": {
+          "address": "0xfffffff00689acac",
+          "size": 136
+        },
+        "inline_3D_end_resource_use_and_events": {
+          "address": "0xfffffff00689b19c",
+          "size": 136
+        },
+        "TA_work_parameter_binding": {
+          "address": "0xfffffff0068af664",
+          "size": 148
+        },
+        "render_work_parameter_binding": {
+          "address": "0xfffffff0068715f4",
+          "size": 124
+        },
+        "report_memory_meta": {
+          "address": "0xfffffff0068aeb94",
+          "size": 28
+        }
+      }
+    }
+  },
+  "initialization": "Allocate/init64-byte waits for every frame; initialize cumulative pending waits; allocate pool arrays; create first3 resources; bind page-list addresses; allocate minimum blocks; create fourth resource and initialize A7 frames; reset parameter records.",
+  "prepare": "Native13 Meta prepare: persistent FrameState25; Lookup/PageLists/FrameBacking25 per invocation; replace aggregate if dirty2 or pending individual preparations; complete/clear individual blocks only after aggregate succeeds; write active PFNs as required; merge growing blocks into active and always write their PFNs. Reverse resource26 rollback retains FrameState, moves remaining growth into active, sets dirty1 and clears growth/shrink META.",
+  "ownership": "owner/shared/task/events borrowed. Caller serializes and retires GPU users, completes per-submission resource/mapping references and records waits before manager release. Final teardown frees mutex, completes pending individual blocks and frees their array, returns block creators while any aggregate still pins pages, then releases resources/pool/map.",
+  "scope": "Physical parameter backing,13 immediate/adaptive growth/shrink, staged/retired queues, A7 reset,13 change bookkeeping and frame-event primitives. Full native Meta private ABI and GL lifecycle remain pending.",
+  "hardware_execution": false,
+  "immediate_growth": "Native13 growImmediately: mutex; lazy capacity*8 array; up to10 additional individually prepared blocks per call within capacity/max-byte equality; write CPU-stepped A7 PFNs; append active; forward META links for the new batch; retain the first new META and previous active tail META. No adaptive threshold or timeout added.",
+  "statistics_size": 16,
+  "adaptive_growth": "Original13 counter[8]!=1/dirty0/4000001-tick gate; consume counters0/1/3;129-sample downward hysteresis; pointer-selected never/ever memoryless bound; stage forward META chain; prepare/merge growth; rebuild A7 lookup after pending events retire; no added policy gates.",
+  "changes": {
+    "returns": "dirty byte",
+    "output_order": [
+      "shrink_META",
+      "growth_META",
+      "old_tail_META"
+    ],
+    "native_entry": "0xfffffff0068adad8",
+    "did_submit": "0xfffffff0068adafc;clear dirty and all3 META words;capture mach_absolute_time"
+  },
+  "configuration_fields": {
+    "resources": 0,
+    "minimum_blocks": 16,
+    "maximum_blocks": 20,
+    "never_memless_blocks": 24,
+    "adaptive_memless": 28,
+    "statistics": 32
+  },
+  "statistics_fields": {
+    "lock": 0,
+    "peak_bytes": 8,
+    "current_bytes": 12
+  },
+  "statistics_contract": "Borrowed nonnull statistics record, optional native IOLock as in the original statistics object. Manager initialization and sampled adaptive changes publish current bytes; counter0<<12 updates the peak.",
+  "shrink": "Native13 weighted demand,1-second resize interval and10-second idle purge via native nanoseconds_to_absolutetime. Pending individual preparation returns early; retirement status gates old aggregate release; tail blocks move into the retired queue and release descriptors while indices/objects wait for original lookup/event retirement. Original return value and purge states4/2 retained.",
+  "frame_events": {
+    "advance": "(index+1)%frames before parameter update, as native13 GL",
+    "capture_TA": "Merge current frame waits, then Lookup metadata selected by resource byte21 if dirty==1 else byte22; use13 event-machine slot35",
+    "capture_3D": "Merge current frame waits only;13 omits the A7 old helper second Lookup merge",
+    "record": "Native13 channel slot20 into current frame waits, cumulative pending and aggregate map+56, in that order; no null-map branch in original physical helper",
+    "retired": "TA caller returns retired indices after recording events;3D caller does not",
+    "ownership": "Manager allocates64*frames and frees after resources; caller serializes frame rotation and retires users before release",
+    "trace": "Normal path with native optional event tracing disabled; trace2050/2051 not implemented",
+    "resource_use": "Native13 resource virtual29/30 now typed: begin PageLists,FrameBacking,Lookup; TA usage1,1,(dirty==1),3D usage0,0,0. End Lookup,FrameBacking,PageLists, then recordFrameEvents. Native resource bodies and branches retained."
+  },
+  "work_binding": {
+    "source_methods": [
+      "bindTAWork",
+      "bindRenderWork"
+    ],
+    "lifetime": "Native13 read-only parameter query at binding. dirty/META/time remain unchanged until didSubmit after TA channel enqueue/events/retired return. Do not use the old consuming AuxiliaryWorkBinding for this owner.",
+    "TA": "A7 work544/552=parameter header/current frame GPU;560/568/576=current frame tile/raster/common;584/588/592=shrink/growth/old-tail META;596=dirty byte. Mother uses672..724 for the corresponding fields.",
+    "3D": "A7 work1064/1072=header/current frame GPU;1080/1088/1096=tile/raster/common;1104=page-state CPU base pointer. Mother uses1104..1151 for corresponding values.",
+    "hardware_queries": "Physical A7 getters read current192-byte frame offsets168/160/176. Source reads the same fields from owned parameter resources; no supplied query values.",
+    "scope": "Actual manager/resource ownership to private A7 work image. Complete GL/channel submission remains pending."
+  },
+  "memory_report": "Source reportMemory(report,pid) wraps native GL224 mutex scope around Meta36: lock source344, if aggregate map232 exists pass its native memory+24 and captured PID to retained13 helper68699a8, unlock. No parameter state, resource refs, mapping lifetime or event state changes.",
+  "hardware_ID": {
+    "binding_offset": 504,
+    "instance_size": 528,
+    "source": "g3-parameter-id-abi.json",
+    "lifetime": "Source acquireHardwareID updates the owner127-slot table; reclamation resets old binding to127. free returns assigned ID after derived block/pool cleanup and before base mutex/resources/mapping cleanup. All preexisting field offsets and15 base slots unchanged; shrink added at source virtual15"
+  },
+  "service_registry": "g3-statistics-timer-abi.json; register after successful init/reset, unlink before free cleanup; source shrink virtual slot15, matching native iterator semantics through a new internal ABI"
+}

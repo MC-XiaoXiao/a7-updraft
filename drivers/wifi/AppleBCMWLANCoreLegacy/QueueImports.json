@@ -1,0 +1,98 @@
+{
+  "0xfffffff007bdc7a4": {
+    "symbol": "__ZN8OSObjectD2Ev",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007bdc7b0": {
+    "symbol": "__ZN8OSObjectdlEPvm",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007752260": {
+    "symbol": "_lck_spin_free",
+    "evidence": "Original body and XNU kern/locks.c or arm/locks_arm.c lock API contract; spin tag17 distinguished from mutex tag34"
+  },
+  "0xfffffff0075faca4": {
+    "symbol": "_lck_attr_free",
+    "evidence": "Original body and XNU kern/locks.c or arm/locks_arm.c lock API contract; spin tag17 distinguished from mutex tag34"
+  },
+  "0xfffffff0075fa8fc": {
+    "symbol": "_lck_grp_free",
+    "evidence": "Original body and XNU kern/locks.c or arm/locks_arm.c lock API contract; spin tag17 distinguished from mutex tag34"
+  },
+  "0xfffffff0075fa678": {
+    "symbol": "_lck_grp_attr_free",
+    "evidence": "Original body and XNU kern/locks.c or arm/locks_arm.c lock API contract; spin tag17 distinguished from mutex tag34"
+  },
+  "0xfffffff0075fa604": {
+    "symbol": "_lck_grp_attr_alloc_init",
+    "evidence": "Original body and XNU kern/locks.c or arm/locks_arm.c lock API contract; spin tag17 distinguished from mutex tag34"
+  },
+  "0xfffffff0075fa5e8": {
+    "symbol": "_lck_grp_attr_setdefault",
+    "evidence": "Original body and XNU kern/locks.c or arm/locks_arm.c lock API contract; spin tag17 distinguished from mutex tag34"
+  },
+  "0xfffffff007bd9aa8": {
+    "symbol": "__ZNK11OSMetaClass12getClassNameEv",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff0075fa698": {
+    "symbol": "_lck_grp_alloc_init",
+    "evidence": "Original body and XNU kern/locks.c or arm/locks_arm.c lock API contract; spin tag17 distinguished from mutex tag34"
+  },
+  "0xfffffff0075fac14": {
+    "symbol": "_lck_attr_alloc_init",
+    "evidence": "Original body and XNU kern/locks.c or arm/locks_arm.c lock API contract; spin tag17 distinguished from mutex tag34"
+  },
+  "0xfffffff0075fa5fc": {
+    "symbol": "_lck_attr_setdefault",
+    "evidence": "Original body and XNU kern/locks.c or arm/locks_arm.c lock API contract; spin tag17 distinguished from mutex tag34"
+  },
+  "0xfffffff0077521a8": {
+    "symbol": "_lck_spin_alloc_init",
+    "evidence": "Original body and XNU kern/locks.c or arm/locks_arm.c lock API contract; spin tag17 distinguished from mutex tag34"
+  },
+  "0xfffffff007bd7ddc": {
+    "symbol": "_OSDecrementAtomic",
+    "evidence": "Original call signature and selected XNU 6153 exported API"
+  },
+  "0xfffffff007bd97b4": {
+    "symbol": "__ZN11OSMetaClassD2Ev",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007bdc8a0": {
+    "symbol": "__ZN8OSObjectnwEm",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007bdc960": {
+    "symbol": "__ZN8OSObjectC2EPK11OSMetaClass",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007bda200": {
+    "symbol": "__ZNK11OSMetaClass19instanceConstructedEv",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007bd8aac": {
+    "symbol": "__ZN11OSMetaClassC2EPKcPKS_j",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007bd7dc4": {
+    "symbol": "_OSIncrementAtomic",
+    "evidence": "Original call signature and selected XNU 6153 exported API"
+  },
+  "0xfffffff007752370": {
+    "symbol": "_lck_spin_lock",
+    "evidence": "Original body and XNU kern/locks.c or arm/locks_arm.c lock API contract; spin tag17 distinguished from mutex tag34"
+  },
+  "0xfffffff0077526fc": {
+    "symbol": "_lck_spin_unlock",
+    "evidence": "Original body and XNU kern/locks.c or arm/locks_arm.c lock API contract; spin tag17 distinguished from mutex tag34"
+  },
+  "0xfffffff0077558d0": {
+    "symbol": "_lck_mtx_unlock",
+    "evidence": "Original body and XNU kern/locks.c or arm/locks_arm.c lock API contract; spin tag17 distinguished from mutex tag34"
+  },
+  "0xfffffff0075e30e8": {
+    "symbol": "_panic",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  }
+}

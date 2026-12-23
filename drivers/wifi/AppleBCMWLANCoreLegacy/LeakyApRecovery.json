@@ -1,0 +1,58 @@
+{
+  "author": "Apple Inc. (original Legacy Leaky AP parser and native IO80211Family callbacks)",
+  "abi": "NativeLeakyApABI.json",
+  "status": "Actual native Leaky AP callback reused after both consumers were proved against Source payloads; complete179-word Source send/log restored; complete WLAN closure unfinished",
+  "functions": [
+    {
+      "entry": "0xfffffff007fe53e4",
+      "words": 100,
+      "name": "printLeakyAPLog"
+    },
+    {
+      "entry": "0xfffffff007fe6110",
+      "words": 79,
+      "name": "sendLeakyApInfo"
+    }
+  ],
+  "verification": {
+    "status": "compiled-and-statically-verified",
+    "functions": 2,
+    "original_words": 179,
+    "images": [
+      {
+        "path": "build/apple/s5l8960x/wifi-core-auxiliary/core-auxiliary.macho",
+        "original_words": 179,
+        "unchanged_instruction_checks": 124,
+        "original_branches": 27,
+        "live_callback_field_preserved": true,
+        "actual_native_Core_getters": 0
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-hsic/hsic-core-partial.macho",
+        "original_words": 179,
+        "unchanged_instruction_checks": 124,
+        "original_branches": 27,
+        "live_callback_field_preserved": true,
+        "actual_native_Core_getters": 2
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-kexts/AppleBCMWLANCoreLegacy.kext/AppleBCMWLANCoreLegacy",
+        "original_words": 179,
+        "unchanged_instruction_checks": 124,
+        "original_branches": 27,
+        "live_callback_field_preserved": true,
+        "actual_native_Core_getters": 2
+      }
+    ],
+    "readonly_payload_consumers": 3,
+    "scope": "Native callback,complete old/new consumer payload CFGs,actual native getter tables,Source marker/rate producers and complete original send/log instructions only; no callback,statistics,packet parsing,heap operations,emulation or driver execution",
+    "tests": 0,
+    "scenarios": 0,
+    "hardware_verified": false
+  },
+  "joint_partial_link": {
+    "objects": 54,
+    "remaining_dependencies": 17
+  },
+  "hardware_verified": false
+}

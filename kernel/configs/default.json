@@ -1,0 +1,21 @@
+{
+  "make": {
+    "KERNEL_CONFIGS": "DEVELOPMENT",
+    "BUILD_WERROR": "0",
+    "BUILD_LTO": "0",
+    "BUILD_DSYM": "1",
+    "DSYMUTIL_FLAGS": "",
+    "RC_XBS": "YES",
+    "RC_ProjectBuildVersion": "1",
+    "VERBOSE": "NO",
+    "_v": "@",
+    "OTHER_CFLAGS": "-DOS_FIREHOSE_SPI=1 -Wno-error",
+    "OTHER_CXXFLAGS": "-fno-register-global-dtors-with-atexit -mllvm -disable-atexit-based-global-dtor-lowering"
+  },
+  "runtime_cflags": [
+    "-O2",
+    "-g",
+    "-mkernel",
+    "-fno-builtin"
+  ]
+}

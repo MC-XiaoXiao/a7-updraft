@@ -1,0 +1,13 @@
+{
+  "abi": "display-transport",
+  "vtable_checks": {
+    "IOService": "IOService",
+    "AppleARMMIPIDSIController": "AppleARMMIPIDSIController",
+    "AppleSamsungMIPIDSIController": "AppleARMMIPIDSIController",
+    "AppleARMFunction": "AppleARMFunction",
+    "SamsungDSIFunction": "AppleARMFunction"
+  },
+  "source_units": [
+    "AppleSamsungMIPIDSI.cpp"
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "description": "Restore native N51 Mav7 personality, BBU factories and original EUR4 loader with complete exception metadata",
+  "patches": [
+    {
+      "type": "commcenter"
+    }
+  ],
+  "bbu_anchors": {
+    "cave": {
+      "header_padding": 16
+    },
+    "native_new": {
+      "stub": "__Znwm"
+    },
+    "native_delete": {
+      "stub": "__ZdlPv"
+    },
+    "communication_mask": {
+      "fingerprint": "52800889 6a09011f 54000000/ff00001f 52800900 94000000/fc000000"
+    },
+    "initializer_dispatch": {
+      "fingerprint": "71002c1f 54000008/ff00001f 52800028 1ac02108 5281d409 6a09011f 54000000/ff00001f 52803d00"
+    },
+    "orig_initializer": {
+      "symbol": "__ZN18BBUEUR5InitializerC2EP11BBUFeedback"
+    },
+    "orig_initializer_return": {
+      "fingerprint": "91004108 f9000268 aa1303e0 a9417bfd a8c24ff4",
+      "offset": 8
+    },
+    "orig_initializer_continue": {
+      "anchor": "initializer_dispatch",
+      "offset": 4
+    },
+    "personalization_mask": {
+      "fingerprint": "52802b89 6a09011f 54000000/ff00001f 90000008/9f00001f 91000108/ffc003ff 14000000/fc000000"
+    },
+    "timeout_range": {
+      "fingerprint": "51000808 7100291f 54000002/ff00001f d2c80008 f2e811e8"
+    },
+    "timeout_dispatch": {
+      "fingerprint": "71002c1f 54000008/ff00001f 52800028 1ac02108 52802b89 6a09011f 54000000/ff00001f aa1303e0"
+    },
+    "orig_timeout": {
+      "symbol": "__ZN11BBUFeedback18addProgressBarItemENS_17ProgressBarStagesEd"
+    },
+    "orig_timeout_continue": {
+      "anchor": "timeout_dispatch",
+      "offset": 4
+    },
+    "programmer_dispatch": {
+      "fingerprint": "aa0003f6 94000000/fc000000 71002c1f 54000008/ff00001f 52800028",
+      "offset": 8
+    },
+    "orig_programmer": {
+      "symbol": "__ZN17BBUEUR4ProgrammerC2EP11BBUFeedbackP26TelephonyUtilTransport_tagP39__TelephonyBasebandControllerHandle_tag"
+    },
+    "programmer_join_branch": {
+      "fingerprint": "7900311f a9007d1f f900091f 14000000/fc000000 52805409",
+      "offset": 12
+    },
+    "orig_programmer_return": {
+      "branch_target": "programmer_join_branch"
+    },
+    "orig_programmer_continue": {
+      "anchor": "programmer_dispatch",
+      "offset": 4
+    },
+    "factory_dispatch": {
+      "fingerprint": "71002c1f 54000008/ff00001f 52800028 1ac02108 5281d409 6a09011f 54000000/ff00001f 52801100"
+    },
+    "factory_epilogue_branch": {
+      "fingerprint": "aa0003f3 aa1403e1 94000000/fc000000 14000000/fc000000 52802309",
+      "offset": 12
+    },
+    "native_ctor": {
+      "symbol": "__ZN12BBUEURLoaderC2EP11BBUFeedback"
+    },
+    "native_factory_epilogue": {
+      "branch_target": "factory_epilogue_branch"
+    },
+    "native_factory_continue": {
+      "anchor": "factory_dispatch",
+      "offset": 4
+    },
+    "personalization_reader": {
+      "symbol": "__ZN12BBUEURLoader13queryChipInfoEP26TelephonyUtilTransport_tagP28BBUPersonalizationParameters"
+    },
+    "native_slot4_continue": {
+      "anchor": "personalization_reader",
+      "offset": 4
+    },
+    "name_getter": {
+      "symbol": "__ZNK12BBUEURLoader12getDebugNameEv"
+    },
+    "native_name": {
+      "data_reference": "name_getter"
+    },
+    "loader_phase_1": {
+      "symbol": "__ZN31BBUEURPersonalizationParameters15EURSerialNumber22createFromSerialNumberEPKhj"
+    },
+    "loader_phase_2": {
+      "symbol": "__ZN31BBUEURPersonalizationParameters9EURChipID16createFromChipIDEj"
+    },
+    "loader_phase_3": {
+      "symbol": "__ZN31BBUEURPersonalizationParameters10EURKeyHash16createFromBufferEPKhj"
+    },
+    "loader_exception_ctor": {
+      "symbol": "__ZN13_BBUExceptionC1E9BBUReturnPKcjS2_z"
+    },
+    "loader_exception_dtor": {
+      "symbol": "__ZN13_BBUExceptionD1Ev"
+    },
+    "loader_exception_rtti": {
+      "symbol": "__ZTI13_BBUException"
+    }
+  },
+  "commcenter_anchors": {
+    "loader_cave": {
+      "header_padding": 16
+    },
+    "personality_cave": {
+      "section": "__TEXT/__eh_frame",
+      "end": true,
+      "alignment": 16
+    },
+    "personality_ctor": {
+      "symbol": "__ZN19GsmRadioPersonalityC2ERKNSt3__110shared_ptrIK8RegistryEE21HardwareConfigurationRKNS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEESF_"
+    },
+    "personality_dispatch": {
+      "fingerprint": "3902de7f 3902c27f 3903267f 14000000/fc000000 94000000/fc000000",
+      "offset": 12
+    },
+    "personality_continue": {
+      "branch_target": "personality_dispatch"
+    },
+    "product_stub": {
+      "stub": "_TelephonyRadiosGetProduct"
+    }
+  },
+  "donor_anchors": {
+    "loader_window": {
+      "fingerprint": "d10703ff a9176ffc a9185ff8 a91957f6 a91a4ff4"
+    },
+    "loader": {
+      "function": "loader_window"
+    },
+    "loader_serial_call": {
+      "fingerprint": "b94007e1 9101a3e0 94000000/fc000000 aa0003f4 14000000/fc000000",
+      "offset": 8
+    },
+    "loader_phase_1": {
+      "branch_target": "loader_serial_call"
+    },
+    "loader_chip_call": {
+      "fingerprint": "34000000/ff00001f b94007e0 94000000/fc000000 aa0003f7 14000000/fc000000",
+      "offset": 8
+    },
+    "loader_phase_2": {
+      "branch_target": "loader_chip_call"
+    },
+    "loader_key_hash_call": {
+      "fingerprint": "53037d01 9101a3e0 94000000/fc000000 aa0003f5 14000000/fc000000",
+      "offset": 8
+    },
+    "loader_phase_3": {
+      "branch_target": "loader_key_hash_call"
+    },
+    "loader_exception_ctor": {
+      "symbol": "__ZN13_BBUExceptionC1E9BBUReturnPKcjS2_z"
+    },
+    "loader_exception_dtor": {
+      "symbol": "__ZN13_BBUExceptionD1Ev"
+    },
+    "loader_exception_rtti": {
+      "symbol": "__ZTI13_BBUException"
+    }
+  },
+  "external_anchors": {
+    "/System/Library/PrivateFrameworks/PhotosUICore.framework/PhotosUICore": {
+      "native_resume": {
+        "stub": "__Unwind_Resume"
+      }
+    },
+    "/usr/lib/libTelephonyBasebandDynamic.dylib": {
+      "native_radio": {
+        "stub": "_TelephonyRadiosGetRadio"
+      }
+    },
+    "/usr/lib/libTelephonyUtilDynamic.dylib": {
+      "hardware_config": {
+        "symbol": "_TelephonyRadiosGetHardwareConfig"
+      }
+    },
+    "/usr/lib/libETLDLOADDynamic.dylib": {
+      "_ETLDLOADCommandCreateChipIDRequest": {
+        "symbol": "_ETLDLOADCommandCreateChipIDRequest"
+      },
+      "_ETLDLOADCommandParseChipIDResponse": {
+        "symbol": "_ETLDLOADCommandParseChipIDResponse"
+      },
+      "_ETLDLOADCommandCreatePkHashRequest": {
+        "symbol": "_ETLDLOADCommandCreatePkHashRequest"
+      },
+      "_ETLDLOADCommandParsePkHashResponse": {
+        "symbol": "_ETLDLOADCommandParsePkHashResponse"
+      }
+    }
+  },
+  "gate_symbols": [
+    "native_new",
+    "native_delete",
+    "orig_initializer",
+    "orig_initializer_return",
+    "orig_initializer_continue",
+    "orig_timeout",
+    "orig_timeout_continue",
+    "orig_programmer",
+    "orig_programmer_return",
+    "orig_programmer_continue",
+    "native_ctor",
+    "native_factory_epilogue",
+    "native_factory_continue",
+    "native_slot4_continue",
+    "native_name"
+  ],
+  "word_patches": {
+    "communication_mask": "c9088052",
+    "personalization_mask": "c92b8052",
+    "timeout_lower_bound": "08040051",
+    "timeout_length": "1f2d0071"
+  },
+  "loader_call_map": [
+    "loader_phase_1",
+    "loader_phase_2",
+    "loader_phase_3",
+    "loader_exception_ctor"
+  ],
+  "loader_data_map": [
+    "loader_exception_dtor",
+    "loader_exception_rtti"
+  ],
+  "loader_bindings": [
+    {
+      "symbol": "___stack_chk_guard",
+      "addend": 0
+    }
+  ],
+  "source_files": [
+    {
+      "path": "patches/platforms/apple/s5l8960x/sources/commcenter-radio-module.c"
+    },
+    {
+      "path": "patches/platforms/apple/s5l8960x/sources/commcenter-radio-module.S"
+    },
+    {
+      "path": "tools/project/build/commcenter.py"
+    }
+  ],
+  "reproduce": {
+    "generator": "tools/project/build/commcenter.py",
+    "cache": "local/gpu/ios13/files/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64",
+    "donor_image": "local/baseband-runtime/libBBUpdaterDynamic.16H88",
+    "output_directory": "local/baseband-runtime/formal-candidate/data-context5"
+  },
+  "provenance": {
+    "original_vendor": "Apple Inc.",
+    "donor_build": "16H88",
+    "target_build": "17H35",
+    "donor_behavior": "Original loader code/LSDA relocated; native17H35 constructors, RTTI, non-radio1 paths and exceptions retained"
+  },
+  "rollback": {
+    "preserved_assets": "local/baseband-runtime/{profile.json,cache-signature.bin,cache.tc,boot-manifest-radio.json,boot.trustcache}",
+    "preserved_profile": "local/baseband-runtime/formal-candidate/rollback-09a-profile.json"
+  },
+  "validation": {
+    "host_generation": "Generated native branch restorations with N51 five-context personality and relocated personality LSDA",
+    "runtime_evidence": "local/baseband-runtime/runtime-state.json",
+    "runtime_scope": "CC759 COW five-context helper; native GetPacketContextCount returned5 with success in three samples; LTE attached but BSP activation remains Provisioned",
+    "unwind_evidence": "local/baseband-runtime/unwind-audit/{bbu-verification.json,personality-unwind-review.json}",
+    "cold_boot_verified": false,
+    "full_radio_service_verified": false,
+    "installed": true,
+    "host_execution": "local/baseband-runtime/cell-data-audit/context-helper-execution.json",
+    "host_unwind": "local/baseband-runtime/cell-data-audit/context-helper-unwind.json",
+    "runtime_count": "local/baseband-runtime/cold-cache-validation/ct-context-count.log",
+    "installation_receipt": "local/baseband-runtime/context5-install.log"
+  }
+}

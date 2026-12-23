@@ -1,0 +1,153 @@
+{
+  "target": "arm64 iOS13.7 / A7 timestamp queues and higher storage lifetime",
+  "source_class": "AGXG3TimeStampQueue",
+  "super": "OSObject",
+  "instance_bytes": 56,
+  "virtual_count": 18,
+  "source_fields": {
+    "borrowed_storage": 16,
+    "element": 24,
+    "cpu": 32,
+    "gpu": 40,
+    "mode": 48,
+    "force_address_bit31": 52
+  },
+  "source_virtuals": {
+    "14": "free(): return element prepare reference if assigned, clear CPU/GPU, actual13 parent free",
+    "15": "bool init(AGXG3FirmwareChannelStorage *, bool forceAddressBit31)",
+    "16": "void setMode(UInt32 enabled): latch only while mode0",
+    "17": "UInt32 reset(): clear12 bytes, native META address and sticky mode flag"
+  },
+  "service": {
+    "class_bytes": 4640,
+    "native_prefix_bytes": 3344,
+    "virtual_count": 228,
+    "timestamp_storage_offset": 4536,
+    "pool_bytes": 104,
+    "unit_bytes": 12,
+    "region": 7,
+    "factory": "Nonvirtual newTimeStampQueue(bool), explicit initFirmwareTimestampStorage/freeFirmwareTimestampStorage; owner free14 also returns storage after clients stop",
+    "preserved_fields": "All existing private/native fields including PM4520/4528/4529 remain at their previous offsets"
+  },
+  "native": {
+    "16H88": {
+      "functions": {
+        "0xfffffff00877db70": {
+          "address": "0xfffffff00877db70",
+          "size": 76
+        },
+        "0xfffffff00877dbbc": {
+          "address": "0xfffffff00877dbbc",
+          "size": 124
+        },
+        "0xfffffff00877dc38": {
+          "address": "0xfffffff00877dc38",
+          "size": 40
+        },
+        "0xfffffff00877dc60": {
+          "address": "0xfffffff00877dc60",
+          "size": 104
+        },
+        "0xfffffff00877dd20": {
+          "address": "0xfffffff00877dd20",
+          "size": 64
+        },
+        "0xfffffff00875d0b8": {
+          "address": "0xfffffff00875d0b8",
+          "size": 484
+        },
+        "0xfffffff00875d29c": {
+          "address": "0xfffffff00875d29c",
+          "size": 384
+        }
+      },
+      "pool_initialization_prefix": {
+        "address": "0xfffffff008754f7c",
+        "size": 148
+      }
+    },
+    "17H35": {
+      "functions": {
+        "0xfffffff0068af7b8": {
+          "address": "0xfffffff0068af7b8",
+          "size": 524
+        },
+        "0xfffffff0068af9c4": {
+          "address": "0xfffffff0068af9c4",
+          "size": 544
+        },
+        "0xfffffff0068afbe4": {
+          "address": "0xfffffff0068afbe4",
+          "size": 40
+        },
+        "0xfffffff0068afc0c": {
+          "address": "0xfffffff0068afc0c",
+          "size": 104
+        },
+        "0xfffffff006891cd4": {
+          "address": "0xfffffff006891cd4",
+          "size": 608
+        },
+        "0xfffffff006892634": {
+          "address": "0xfffffff006892634",
+          "size": 288
+        }
+      },
+      "pool_initialization_prefix": {
+        "address": "0xfffffff00688beb0",
+        "size": 152
+      }
+    }
+  },
+  "native_A7_registration": {
+    "class": "AGXTimeStampQueue",
+    "super": "OSObject",
+    "instance_size": 56,
+    "virtual_count": 17,
+    "meta_object": "0xfffffff008910570",
+    "registration": "0xfffffff00877dd20",
+    "constructor_API": "0xfffffff007bd8aac",
+    "super_meta": "0xfffffff0088dc670",
+    "vtable_address_point": "0xfffffff00758fe78",
+    "evidence": "Actual initializer executed; OSMetaClass constructor arguments/name/size checked. This type was missing from the general donor class catalog."
+  },
+  "record": {
+    "bytes": 12,
+    "words": [
+      "0",
+      "agxg3_firmware_meta_address(gpu,0,force_address_bit31)",
+      "mode==2"
+    ],
+    "mode": "First setMode call while mode0 stores1 for disabled or2 for enabled; enabled writes record word2=1; subsequent calls do not change either state. reset preserves mode and touches exactly12 bytes."
+  },
+  "pool_policy": {
+    "native_A7_region": 6,
+    "source_and_mother_region": 7,
+    "unit_bytes_both_versions": 12,
+    "rounding": "Round2*12 to actual CPU page bytes, not a decompiler-propagated24-byte constant",
+    "borrowed_pool": "Existing higher native resource-manager policy with actual13 allocation/global-task map/prepare/complete and source page tables",
+    "bitmap": "Native64 group summary. Tests use one full1365-element16KB block, holes/reuse and regrowth after its final user; they do not claim allocations beyond the original bitmap representation."
+  },
+  "ownership": "Queue owns exactly one prepared element in the service-owned pool. Stop channel/GPU users and release queues before freeing pool/global task; no caller lifetime checks or additional capacity gates. Original OSObject parent init and storage failure branches retained. No new object layout is copied from the vendor accelerator/firmware.",
+  "source": [
+    "include/AGXG3TimeStampQueue.h",
+    "kernel/AGXG3TimeStampQueue.cpp",
+    "include/AGXG3Accelerator.h",
+    "kernel/AGXG3Accelerator.cpp"
+  ],
+  "validation": {
+    "test": "tests/test_timestamp_queue.py",
+    "evidence": "local/gpu/tests/timestamp-queue-oracle.json",
+    "hardware_execution": false,
+    "cases": [
+      "Actual13 source constructor/56-byte/18-slot layout and native metaclass final release; both full original setMode/reset across arbitrary mode/nonzero flags/GPU boundary/force inputs, compare32 bytes including untouched tail",
+      "Complete mother init/free plus grow/put/resize dynamic manager vs actual source service/storage/objects, all43 bitmap words, holes/reuse, last-user release and regrowth",
+      "Both originals and source fail on missing pool/prepare failure without owned-reference changes",
+      "Real source service pool/queue GPU address into actual G3/native13 FIFO metadata at GPU4K/16K, compared to complete original A7 metadata producer"
+    ]
+  },
+  "incomplete": [
+    "GL195/196/224/229, RenderTargetMemory/ParameterManagement classes and full GL service factory/lifecycle remain incomplete",
+    "No actual user plugin load, shader compilation, GPU timestamps or rendering"
+  ]
+}

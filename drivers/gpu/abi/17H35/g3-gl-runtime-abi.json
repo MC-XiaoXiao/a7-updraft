@@ -1,0 +1,128 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "class": "AGXG3B0Accelerator",
+  "native": {
+    "16H88": {
+      "regions": {
+        "private_profile": {
+          "address": "0xfffffff00717afd0",
+          "size": 16
+        },
+        "minimum_getter": {
+          "address": "0xfffffff008769130",
+          "size": 8
+        },
+        "capacity_getter": {
+          "address": "0xfffffff008769138",
+          "size": 8
+        },
+        "B0_depth": {
+          "address": "0xfffffff008766730",
+          "size": 8
+        }
+      }
+    },
+    "17H35": {
+      "regions": {
+        "private_profile": {
+          "address": "0xfffffff005cd2260",
+          "size": 32
+        },
+        "minimum_getter": {
+          "address": "0xfffffff00689f6d4",
+          "size": 8
+        },
+        "capacity_getter": {
+          "address": "0xfffffff00689f6dc",
+          "size": 8
+        },
+        "copy_private_profile": {
+          "address": "0xfffffff006875260",
+          "size": 28
+        },
+        "B0_depth": {
+          "address": "0xfffffff00689d230",
+          "size": 8
+        },
+        "startup_parameter_defaults": {
+          "address": "0xfffffff0068725d0",
+          "size": 80
+        },
+        "parameter_policy_conversion": {
+          "address": "0xfffffff0068a40c4",
+          "size": 148
+        },
+        "GL_depth": {
+          "address": "0xfffffff006899104",
+          "size": 16
+        },
+        "render_target_depth": {
+          "address": "0xfffffff0068a5d10",
+          "size": 24
+        },
+        "parameter_frames": {
+          "address": "0xfffffff0068a3c98",
+          "size": 16
+        }
+      }
+    }
+  },
+  "input_bytes": 32,
+  "input_fields": {
+    "parameter_cache_mode": 0,
+    "force_address_bit31": 4,
+    "cross_context_stamps": 5,
+    "controller_active": 6,
+    "controller_mode": 7,
+    "synchronous_submission": 8,
+    "statistics_lock": 16,
+    "parameter_statistics_lock": 24
+  },
+  "owned_state_bytes": 208,
+  "owned_state_offset": 5528,
+  "owned_fields": {
+    "runtime": 0,
+    "TA_configuration": 88,
+    "render_configuration": 120,
+    "submission": 152,
+    "statistics": 176,
+    "parameter_statistics": 192
+  },
+  "instance_size": 5792,
+  "normal_policy": {
+    "channel_depth": 36,
+    "render_target_depth": 36,
+    "parameter_frames": 36,
+    "minimum_bytes": 262144,
+    "capacity_bytes": 100663296,
+    "maximum_bytes": 33554432,
+    "minimum_blocks": 2,
+    "maximum_blocks": 256,
+    "never_memless_blocks": 768,
+    "capacity_blocks": 512,
+    "adaptive_memless": true
+  },
+  "policy_origin": "Private native configureDevice profile, not public DeviceInfo88/92 (8). Both original B0 configureDevice overrides set first depth36. GL and RT select private depth; parameter frames select next private word. Original13 startup minimum/capacity/3 and parameter-manager128KiB ceil conversion/capacity midpoint retained.",
+  "binding": "Owned stamp-table GPU addresses, distinct actual prepared TA/render engine-parameter GPU regions1/2 selected from native firmware584/592; general SharedParameters region10 is separate. Live context-manager channel table. Runtime/configuration/statistics records owned; input record consumed, optional lock handles borrowed.",
+  "scope": "Normal non-debug depth/parameter configuration. Cache policy, controller/trace/sync flags and statistics-lock production still come from startup; no synthesized hardware defaults. Full service startup/publication/client attachment remains incomplete.",
+  "source": [
+    "include/AGXG3B0Accelerator.h",
+    "kernel/AGXG3B0Accelerator.cpp",
+    "include/AGXG3Accelerator.h",
+    "kernel/AGXG3Accelerator.cpp"
+  ],
+  "verification": {
+    "test": "tests/test_gl_production_pipeline.py:GLProductionPipelineTests.test_B0_owned_production_dispatch_with_complete_GL_pipeline",
+    "evidence": "local/gpu/tests/gl-production-pipeline.json",
+    "actual": "Original13 private profile copy, GL/RT depth selection, parameter frame selection, startup defaults and parameter-manager conversion blocks. Full source B0/GL/parameter36-frame path and production dispatch. Consumed32-byte resolved inputs overwritten beforeGL195; stamp descriptors/maps/CPU binding now owned by B0.",
+    "provided": "Initialized runtime/family state, system memory/locks/MMIO and CPU firmware/GPU completion; no cold start or real GPU"
+  },
+  "hardware_execution": false,
+  "stamp_tables": "g3-stamp-tables-abi.json",
+  "recovery_reset": "Nonvirtual B0 resetGLContextsForFirmwareRestart walks actual family GL list, invokes complete G3 GL reset stage on source owned children; associated task traversal/reset belongs to common accelerator. No complete firmware restart binding; see g3-recovery-contexts-abi.json",
+  "engine_parameter_ABI": "g3-engine-parameters-abi.json",
+  "Metal_factory_append": "g3-metal-queue-factory-abi.json; borrowed configuration pointer5784, existing fields unchanged",
+  "live_sampler": "Legacy controller_active/controller_mode fields hold live sampler54/52. Service startup sets both0. Runtime updates borrowed TA/render policies and Metal-owned compute policy from sampler controls; active&&(request flags&2) is combined with the original synchronous policy. No layout or vtable count changes.",
+  "live_sampler_validation": "Source compiled and main Kext linked only; no new tests or device access"
+}

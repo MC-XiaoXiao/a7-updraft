@@ -1,0 +1,99 @@
+//===-- metal_quadgroup ---------------------------------------------------===//
+// Copyright (c) 2014-2017 Apple Inc. All rights reserved
+//===----------------------------------------------------------------------===//
+
+#ifndef __METAL_QUADGROUP
+#define __METAL_QUADGROUP
+
+#include <metal_relational>
+
+namespace metal {
+
+#if defined(__HAVE_QUADGROUP__)
+// TODO: Specify the appropriate section for quadgroups.
+// Metal 2.2 s5.<TODO>: Quadgroup Functions.
+
+#pragma METAL internals : enable
+template <typename T, typename _E = void>
+struct __is_valid_quadgroup_type : false_type
+{
+};
+
+template <typename T>
+struct __is_valid_quadgroup_type<T, typename enable_if<is_same_v<make_scalar_t<T>, half> ||
+                                                       is_same_v<make_scalar_t<T>, float> ||
+#if defined(__HAVE_NATIVE_DOUBLE__)
+                                                       is_same_v<make_scalar_t<T>, double> ||
+#endif
+                                                       is_same_v<make_scalar_t<T>, char> ||
+                                                       is_same_v<make_scalar_t<T>, uchar> ||
+                                                       is_same_v<make_scalar_t<T>, signed char> ||
+                                                       is_same_v<make_scalar_t<T>, short> ||
+                                                       is_same_v<make_scalar_t<T>, ushort> ||
+                                                       is_same_v<make_scalar_t<T>, int> ||
+                                                       is_same_v<make_scalar_t<T>, uint>>::type> : true_type
+{
+};
+
+template <typename T, typename _E = void>
+struct __is_valid_quadgroup_integral_type : false_type
+{
+};
+
+template <typename T>
+struct __is_valid_quadgroup_integral_type<T, typename enable_if<is_same_v<make_scalar_t<T>, char> ||
+                                                                is_same_v<make_scalar_t<T>, uchar> ||
+                                                                is_same_v<make_scalar_t<T>, signed char> ||
+                                                                is_same_v<make_scalar_t<T>, short> ||
+                                                                is_same_v<make_scalar_t<T>, ushort> ||
+                                                                is_same_v<make_scalar_t<T>, int> ||
+                                                                is_same_v<make_scalar_t<T>, uint>>::type> : true_type
+{
+};
+#pragma METAL internals : disable
+
+
+
+
+
+template <typename T, typename _E = typename enable_if<__is_valid_quadgroup_type<T>::value>::type>
+METAL_FUNC T quad_broadcast(T data, ushort broadcast_lane_id)
+{
+  return __metal_quad_broadcast(data, broadcast_lane_id);
+}
+
+
+
+
+
+template <typename T, typename _E = typename enable_if<__is_valid_quadgroup_type<T>::value>::type>
+METAL_FUNC T quad_shuffle(T data, ushort quad_lane_id)
+{
+  return __metal_quad_shuffle(data, quad_lane_id);
+}
+
+template <typename T, typename _E = typename enable_if<__is_valid_quadgroup_type<T>::value>::type>
+METAL_FUNC T quad_shuffle_down(T data, ushort delta)
+{
+  return __metal_quad_shuffle_down(data, delta);
+}
+
+template <typename T, typename _E = typename enable_if<__is_valid_quadgroup_type<T>::value>::type>
+METAL_FUNC T quad_shuffle_up(T data, ushort delta)
+{
+  return __metal_quad_shuffle_up(data, delta);
+}
+
+
+
+template <typename T, typename _E = typename enable_if<__is_valid_quadgroup_type<T>::value>::type>
+METAL_FUNC T quad_shuffle_xor(T data, ushort mask)
+{
+  return __metal_quad_shuffle_xor(data, mask);
+}
+
+#endif // defined(__HAVE_QUADGROUP__)
+
+} // namespace metal
+
+#endif // __METAL_QUADGROUP

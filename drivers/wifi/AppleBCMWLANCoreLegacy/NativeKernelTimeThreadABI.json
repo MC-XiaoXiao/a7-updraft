@@ -1,0 +1,372 @@
+{
+  "status": "Three native calendar/thread APIs reviewed. The return-sensitive heartbeat uses a source adapter over the running A7 kernel.",
+  "functions": {
+    "0xfffffff0075dad58": {
+      "symbol": "_clock_get_calendar_microtime",
+      "native_entry": "0xfffffff0070ee198",
+      "original_bytes": 380,
+      "native_bytes": "f657bda9f44f01a9fd7b02a9fd830091f30301aaf50300aa28423bd548003837df4303d529008052341d680a88d038d5099944b929050011099904b9010140b2e82f00b008610891097d5fc8a90000b45f2003d506000014017d09c8c904003409fd5fc8a9ffffb45f3f03d51f2003d5c323d118e02f00b000600891020080d24b520094df3f03d528e03bd589d038d5294942f9294140f92001088b17000094483200b008410991092140a9080101ab2901008b2935899aa90200f908fd60d309488852e901a072087d099b08fd60d3680200b9e02f00b0006008918d520094e00314aafd7b42a9f44f41a9f657c3a892220414e4ffff17",
+      "evidence": "Same void API with UInt64 seconds and UInt32 microseconds outputs; identical fractional conversion by1,000,000. Both current source callers replace x0 before observing it. Native clock owns calendar state, counter access, locks, preemption and interrupt restoration; no old thread/CPU fields copied"
+    },
+    "0xfffffff00763cf88": {
+      "symbol": "_thread_policy_set",
+      "native_entry": "0xfffffff007131178",
+      "original_bytes": 208,
+      "native_bytes": "ff4301d1f85f01a9f65702a9f44f03a9fd7b04a9fd030191ff0700f9600400b4f40303aaf50302aaf70301aaf30300aae82d00b008f149b908030034687642f918450f53f800003408551253f8230129e00313aa1bfdff97f60300aac0020035e00313aae10317aae20315aae30314aa18000094f60300aae0010034d8010034e2230091e00313aa21018052430080521000009408000014688e4e39a8001037ff260071c1fcff54960080520200001476068052e00316aafd7b44a9f44f43a9f65742a9f85f41a9ff430191c0035fd6",
+      "evidence": "Same four-argument native kernel API and wrapper branches: null4, static-policy51, flavor9 restriction, QoS removal and rollback with two32-bit words. Current caller passes flavor3 with one signed32-bit importance word and an opaque native current_thread pointer. Native thread-owned fields931/1256 replace old908/1216 internally; caller transports no private thread layout"
+    },
+    "0xfffffff0075db134": {
+      "symbol": "_clock_get_calendar_nanotime",
+      "native_entry": "0xfffffff0070ee4fc",
+      "original_bytes": 380,
+      "native_bytes": "f657bda9f44f01a9fd7b02a9fd830091f30301aaf50300aa28423bd548003837df4303d529008052341d680a88d038d5099944b929050011099904b9010140b2e82f00b008610891097d5fc8a90000b45f2003d506000014017d09c8c904003409fd5fc8a9ffffb45f3f03d51f2003d5a308d118e02f00b000600891020080d272510094df3f03d528e03bd589d038d5294942f9294140f92001088b3effff97483200b008410991092140a9080101ab2901008b2935899aa90200f908fd60d3094099524973a772087d099b08fd60d3680200b9e02f00b000600891b4510094e00314aafd7b42a9f44f41a9f657c3a8b9210414e4ffff17",
+      "evidence": "Identical void API with UInt64 seconds and UInt32 nanoseconds outputs. Five proved callers replace the residual x0 before using it. The separate heartbeat action forwards x0 on its no-notification path and uses the source bridge."
+    }
+  },
+  "calendar_conversion": [
+    {
+      "old": "0xfffffff0075dadf0",
+      "native": "0xfffffff0070ee244",
+      "native_bytes": "080101ab2901008b2935899aa90200f908fd60d309488852e901a072087d099b08fd60d3680200b9",
+      "scale": 1000000,
+      "contract": "Identical64-bit seconds carry and (high32(fraction)*scale)>>32, then UInt32 fractional output; saved seconds pointer changes x20->x21"
+    },
+    {
+      "old": "0xfffffff0075db1cc",
+      "native": "0xfffffff0070ee5a8",
+      "native_bytes": "080101ab2901008b2935899aa90200f908fd60d3094099524973a772087d099b08fd60d3680200b9",
+      "scale": 1000000000,
+      "contract": "Identical64-bit seconds carry and (high32(fraction)*scale)>>32, then UInt32 fractional output; saved seconds pointer changes x20->x21"
+    }
+  ],
+  "caller_contracts": [
+    {
+      "function": "0xfffffff008006468",
+      "pc": "0xfffffff008006e50",
+      "target": "0xfffffff00763cf88",
+      "contract": "Native current_thread pointer, THREAD_PRECEDENCE_POLICY3, one32-bit importance word at sp+104; return remains the native kern_return_t"
+    },
+    {
+      "function": "0xfffffff00800d5d0",
+      "pc": "0xfffffff00800d620",
+      "target": "0xfffffff0075dad58",
+      "checked_post_call_instructions": 1,
+      "first_x0_definitions": [
+        "0xfffffff00800d624"
+      ],
+      "contract": "Public void result is not consumed; x0 is replaced before any use"
+    },
+    {
+      "function": "0xfffffff00802761c",
+      "pc": "0xfffffff008027670",
+      "target": "0xfffffff0075dad58",
+      "checked_post_call_instructions": 4,
+      "first_x0_definitions": [
+        "0xfffffff0080276a8",
+        "0xfffffff00802767c"
+      ],
+      "contract": "Public void result is not consumed; x0 is replaced before any use"
+    },
+    {
+      "unit": "CoreHelpers",
+      "pc": "0xfffffff007feef7c",
+      "checked_post_call_instructions": 10,
+      "first_x0_definitions": [
+        "0xfffffff007feefa4"
+      ],
+      "live_returns": [],
+      "noreturn": []
+    },
+    {
+      "unit": "CorePrivate",
+      "pc": "0xfffffff008003868",
+      "checked_post_call_instructions": 19,
+      "first_x0_definitions": [
+        "0xfffffff0080038b0",
+        "0xfffffff0080038b8"
+      ],
+      "live_returns": [],
+      "noreturn": []
+    },
+    {
+      "unit": "CorePrivate",
+      "pc": "0xfffffff008017070",
+      "checked_post_call_instructions": 32,
+      "first_x0_definitions": [
+        "0xfffffff0080170b4",
+        "0xfffffff008017124"
+      ],
+      "live_returns": [],
+      "noreturn": []
+    },
+    {
+      "unit": "CoreAuxiliary",
+      "pc": "0xfffffff0080139e8",
+      "checked_post_call_instructions": 21,
+      "first_x0_definitions": [
+        "0xfffffff008013e88"
+      ],
+      "live_returns": [],
+      "noreturn": [
+        "0xfffffff008013f24"
+      ]
+    },
+    {
+      "unit": "CoreFamilyPrimaryEvents",
+      "pc": "0xfffffff007fc832c",
+      "checked_post_call_instructions": 11,
+      "first_x0_definitions": [
+        "0xfffffff007fc8358"
+      ],
+      "live_returns": [],
+      "noreturn": []
+    }
+  ],
+  "native_siblings": {
+    "current_thread": {
+      "symbol": "_current_thread",
+      "native_entry": "0xfffffff0071f8394",
+      "native_bytes": "80d038d5c0035fd6"
+    },
+    "precedence_policy_case": {
+      "native_entry": "0xfffffff007131638",
+      "native_bytes": "d705003428423bd548003837df4303d529008052361d680a77a2019188d038d5099944b929050011099904b9010140b2e87e5fc8a80000b45f2003d506000014e17e08c8280e0034e8fe5fc8a8ffffb45f3f03d51f2003d5837faf18e00317aa020080d22a45ff97a80240b968f600b9e00313aa43feff97",
+      "old_count_guard": "0xfffffff00763d23c",
+      "old_importance_write": "0xfffffff00763d44c",
+      "native_count_guard": "0xfffffff007131638",
+      "native_importance_write": "0xfffffff0071316a0",
+      "contract": "count0 rejected; otherwise one UInt32 importance value is written to the native thread under its native lock, followed by native priority recomputation"
+    }
+  },
+  "source_contracts": [
+    "kernel/osfmk/kern/clock.h:196",
+    "kernel/osfmk/kern/clock.c:423",
+    "kernel/osfmk/kern/thread_policy.c:264",
+    "kernel/osfmk/kern/thread_policy.c:393",
+    "kernel/osfmk/mach/thread_policy.h:174",
+    "kernel/osfmk/kern/clock.c:269",
+    "kernel/osfmk/kern/clock.c:501",
+    "kernel/osfmk/arm/machine_routines_common.c:651",
+    "kernel/osfmk/arm/cpu_common.c:671",
+    "kernel/osfmk/kern/ast.c:99",
+    "kernel/osfmk/kern/sched_prim.c:3018",
+    "kernel/iokit/Kernel/IOCommandGate.cpp:189"
+  ],
+  "scope": "Original return-use control flow, actual clock and scheduler output provenance, and selected-kernel symbol and layout evidence. No device execution.",
+  "hardware_verified": false,
+  "heartbeat": {
+    "source": "AppleBCMWLANCoreHeartbeatClock.S",
+    "symbol": "_n51_wifi_heartbeat_nanotime12",
+    "imports": "CoreHeartbeatClockImports.json",
+    "original_caller": {
+      "unit": "CorePrivate",
+      "pc": "0xfffffff008027728",
+      "checked_post_call_instructions": 24,
+      "first_x0_definitions": [
+        "0xfffffff008027778"
+      ],
+      "live_returns": [
+        "0xfffffff00802778c"
+      ],
+      "noreturn": []
+    },
+    "gate_result": {
+      "property": "IO80211InterfaceHeartBeat",
+      "action": "0xfffffff00802770c",
+      "gate": "IOCommandGate::runAction",
+      "path": "With the heartbeat property present and the callback notification skipped, x0 reaches the action return. The gate returns its IOReturn and the property dispatcher saves x0 in x23. A CFG path with no write to x23 reaches 0x7ff6e94 and 0x7ff6f5c when the respective later property lookups return null. The latter tests IO80211InterfaceFaceTimeWiFiCallingStatusParams. 0x7ff7014 copies x23 to x22 and 0x7ff5d88 returns it through x0.",
+      "instructions": [
+        {
+          "pc": "0xfffffff008027728",
+          "instruction": "bl #0xfffffff0075db134",
+          "bytes": "83ced697"
+        },
+        {
+          "pc": "0xfffffff008027780",
+          "instruction": "ldp x29, x30, [sp, #0x20]",
+          "bytes": "fd7b42a9"
+        },
+        {
+          "pc": "0xfffffff008027784",
+          "instruction": "ldp x20, x19, [sp, #0x10]",
+          "bytes": "f44f41a9"
+        },
+        {
+          "pc": "0xfffffff008027788",
+          "instruction": "add sp, sp, #0x30",
+          "bytes": "ffc30091"
+        },
+        {
+          "pc": "0xfffffff00802778c",
+          "instruction": "ret ",
+          "bytes": "c0035fd6"
+        },
+        {
+          "pc": "0xfffffff007ff5c84",
+          "instruction": "adr x1, #0xfffffff00802770c",
+          "bytes": "41d41810"
+        },
+        {
+          "pc": "0xfffffff007ff5cb8",
+          "instruction": "blr x8",
+          "bytes": "00013fd6"
+        },
+        {
+          "pc": "0xfffffff007ff5cbc",
+          "instruction": "mov x23, x0",
+          "bytes": "f70300aa"
+        },
+        {
+          "pc": "0xfffffff007ff7014",
+          "instruction": "mov x22, x23",
+          "bytes": "f60317aa"
+        },
+        {
+          "pc": "0xfffffff007ff5d88",
+          "instruction": "mov x0, x22",
+          "bytes": "e00316aa"
+        },
+        {
+          "pc": "0xfffffff007ff5da8",
+          "instruction": "ret ",
+          "bytes": "c0035fd6"
+        },
+        {
+          "pc": "0xfffffff008027760",
+          "bytes": "08010036"
+        },
+        {
+          "pc": "0xfffffff00802776c",
+          "bytes": "a1000054"
+        },
+        {
+          "pc": "0xfffffff007ff6e94",
+          "bytes": "800500b4"
+        },
+        {
+          "pc": "0xfffffff007ff6f5c",
+          "bytes": "c00500b4"
+        },
+        {
+          "pc": "0xfffffff007ff7018",
+          "bytes": "56fbff17"
+        }
+      ]
+    },
+    "donor_return": [
+      {
+        "entry": "0xfffffff0075db1bc",
+        "bytes": "46ffff97c89900b008812691092143a9080101ab2901008b2935899a890200f908fd60d3094099524973a772087d099b08fd60d3680200b9dffe9fc8aada0594",
+        "contract": "The old get_scaled_time at 0x75daed4 returns elapsed scaled binary seconds in x0 and fraction in x1. The clock writes the wall-clock base plus elapsed time to the output pointers while preserving x0."
+      },
+      {
+        "entry": "0xfffffff007751cb8",
+        "bytes": "080500716103005433423bd5b3033837",
+        "contract": "The old preemption unlock skips its AST path while IRQ remains masked. Its IRQ-masked and nested-preemption paths leave x0 unchanged."
+      },
+      {
+        "entry": "0xfffffff0075db228",
+        "bytes": "682a42f9088141396803103688d038d50ba140b989d038d52a2942f9496140b9cbfe3f37e9fe17360a1540f988d038d5082942f9096140b98a0000b429791d12096100b9efffff172209001229711d12096100b9000080d2010080d2d7b40094e8ffff17",
+        "contract": "During IRQ restore at preemption level zero, the original loop consumes pending AST bits. Idle clears AST_PREEMPTION; no urgent bit repeats; waitq clears only AST_URGENT. Only blocking replaces x0 with the scheduler result."
+      },
+      {
+        "entry": "0xfffffff007608770",
+        "bytes": "607e40b9",
+        "contract": "The old scheduler returns the resumed thread wait_result word in w0."
+      }
+    ],
+    "local_kernel": {
+      "kind": "Built unstripped A7 XNU executable",
+      "data_references": {
+        "_clock_get_calendar_nanotime": {
+          "_clock_lock": 40,
+          "_clock_calend": 64
+        }
+      },
+      "call_references": {
+        "_clock_get_calendar_nanotime": {
+          "_lck_spin_lock_grp": 56,
+          "_mach_absolute_time": 60,
+          "_scale_delta": 84,
+          "_lck_spin_unlock": 132
+        },
+        "_ast_taken_kernel": {
+          "_ast_pending": 28,
+          "_thread_block_reason": 112,
+          "_ml_get_interrupts_enabled": 116
+        },
+        "_ml_set_interrupts_enabled": {
+          "_get_preemption_level": 124,
+          "_ast_taken_kernel": 136
+        }
+      },
+      "layout_anchors": {
+        "_clock_get_calendar_nanotime": [
+          {
+            "offset": 48,
+            "bytes": "e00316aa010080d2"
+          },
+          {
+            "offset": 72,
+            "bytes": "e12241a9000008cbe20e40a9"
+          },
+          {
+            "offset": 88,
+            "bytes": "e92243a9080101ab2901009a890200f908fd60d3094099524973a772087da99b08fd60d3680200b9"
+          }
+        ],
+        "_ast_taken_kernel": [
+          {
+            "offset": 20,
+            "bytes": "93d038d574c240b9"
+          },
+          {
+            "offset": 36,
+            "bytes": "1401383728011036731a40f9"
+          },
+          {
+            "offset": 88,
+            "bytes": "09711d12090000b96802003602090012"
+          }
+        ],
+        "_ml_set_interrupts_enabled": [
+          {
+            "offset": 128,
+            "bytes": "c000003502000014"
+          },
+          {
+            "offset": 140,
+            "bytes": "886242f908814139"
+          },
+          {
+            "offset": 152,
+            "bytes": "ff4303d50b00001440010035280100b5df4303d5"
+          },
+          {
+            "offset": 200,
+            "bytes": "7f0279f2e0179f1afd7b43a9f44f42a9f65741a9"
+          }
+        ],
+        "_ast_pending": [
+          {
+            "offset": 0,
+            "bytes": "88d038d5086142f900810191c0035fd6"
+          }
+        ],
+        "_get_preemption_level": [
+          {
+            "offset": 0,
+            "bytes": "88d038d500c944b9c0035fd6"
+          }
+        ],
+        "_thread_block_reason": [
+          {
+            "offset": 232,
+            "bytes": "609e40b9fd7b44a9f44f43a9f65742a9f85f41a9ff430191c0035fd6"
+          }
+        ]
+      },
+      "contract": "The local clock enters IRQ-masked, calls the live lock/counter/scale/unlock paths and uses the same calendar widths and carry. The native IRQ restore returns an interrupt Boolean. The compiled DEVELOPMENT AST routine overwrites the scheduler result while checking IRQ state. The adapter preserves the donor DAIF and AST logic, using native thread.state (+0xc0), thread.waitq (+0x30), named current-CPU AST and preemption APIs, and the actual native scheduler wait_result. No raw 17H35 kernel addresses are used."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "copyright": "Apple Inc.",
+  "source": "Apple iPad4,7 / J85mAP 12.5.8 (16H88) kernelcache.release.ipad4bm",
+  "source_bundle": "com.apple.driver.AppleMultitouchSPIC1F14",
+  "scope": "Original codeless J85 personality and bundle metadata; other board personalities and prelink coordinates omitted. No executable code changed."
+}

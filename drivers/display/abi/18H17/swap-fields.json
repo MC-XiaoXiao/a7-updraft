@@ -1,0 +1,98 @@
+{
+  "geometry": {
+    "instructions": "f9403509 91014129 b88003aa/ffe00fff f940190b 9100016b/ffc003ff b88003ac/ffe00fff 3cea7920 3cac7960 f9403509 91020129 b88003aa/ffe00fff b86a792d f9401909 91000129/ffc003ff b88003aa/ffe00fff b82a792d f9403509 91023129 b88003aa/ffe00fff bc6a7921 f9401909 91000129/ffc003ff b88003aa/ffe00fff bc2a7921 f9403509 91026129 b88003aa/ffe00fff f940190b 9100016b/ffc003ff b88003ac/ffe00fff 3cea7920 3cac7960",
+    "fields": {
+      "source": {
+        "instruction": 4,
+        "scale": 1
+      },
+      "window_option": {
+        "instruction": 13,
+        "scale": 1
+      },
+      "sample_phase": {
+        "instruction": 21,
+        "scale": 1
+      },
+      "destination": {
+        "instruction": 28,
+        "scale": 1
+      }
+    }
+  },
+  "enabled": {
+    "instructions": "f9403509 b940c92a f9401909 b900012a/ffc003ff",
+    "fields": {
+      "enabled": {
+        "instruction": 3,
+        "scale": 4
+      }
+    }
+  },
+  "frame": {
+    "instructions": "f9403509 b940d12c f9401909 b900012c/ffc003ff f9403509 b940d52c f9401909 b9023d2c f9403509 b940f52c f9401909 b900012c/ffc003ff f94077e9 b94c292c f940190a b900014c/ffc003ff b94c2d2c f940190a b900014c/ffc003ff",
+    "fields": {
+      "background": {
+        "instruction": 3,
+        "scale": 4
+      },
+      "tag": {
+        "instruction": 11,
+        "scale": 4
+      },
+      "frame_size": {
+        "instruction": 15,
+        "scale": 4
+      },
+      "frame_height": {
+        "instruction": 18,
+        "scale": 4
+      }
+    }
+  },
+  "video_components": {
+    "instructions": "f9403509 f940190a 9100014a/ffc003ff 3cce4120 3d800140",
+    "fields": {
+      "video_components": {
+        "instruction": 2,
+        "scale": 1
+      }
+    }
+  },
+  "surface": {
+    "instructions": "f9408be8 f9401909 91000129/ffc003ff b88003aa/ffe00fff 8b0a0d29 f9000120",
+    "fields": {
+      "surface": {
+        "instruction": 2,
+        "scale": 1
+      }
+    }
+  },
+  "transform": {
+    "instructions": "f9403509 91036129 b88003aa/ffe00fff b86a792b 1200096b f9401909 91000129/ffc003ff b88003aa/ffe00fff b82a792b",
+    "fields": {
+      "transform": {
+        "instruction": 6,
+        "scale": 1
+      }
+    }
+  },
+  "clip_count": {
+    "instructions": "52800088 b90067e8 b94067e8 f9408be9 f940192a 9100014a/ffc003ff b88003ab/ffe00fff b82b7948",
+    "fields": {
+      "clip_count": {
+        "instruction": 5,
+        "scale": 1
+      }
+    }
+  },
+  "clips": {
+    "instructions": "f9403509 91043129 b88003aa/ffe00fff 8b0a1929 b88003aa/ffe00fff f940190b 9100016b/ffc003ff b88003ac/ffe00fff 8b0c196b b88003ac/ffe00fff 3cea7920 3cac7960",
+    "fields": {
+      "clips": {
+        "instruction": 6,
+        "scale": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,564 @@
+{
+  "0xfffffff007fc4194": {
+    "symbol": "_n51_wifi_virtual_parent_free",
+    "address": "0xfffffff0064815d4",
+    "evidence": "Actual P2P free bodies test native-owned role184->192 equal4, invoke the role cleanup and tail-call VirtualInterface::free; caller passes only this and never consumes the return. Native parent owns both private layouts"
+  },
+  "0xfffffff007f69998": {
+    "symbol": "_n51_wifi_user_native_fffffff005f568b8",
+    "address": "0xfffffff005f568b8",
+    "evidence": "CCLogStream variadic wrapper has identical level/category/va_list forwarding and policy pointer offset; native adds a stack canary"
+  },
+  "0xfffffff007599510": {
+    "symbol": "_memmove",
+    "evidence": "Original memcpy/memmove shared implementation; native aliases share one address"
+  },
+  "0xfffffff008062ac4": {
+    "symbol": "_n51_wifi_core_code_fffffff008062ac4",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007f69a00": {
+    "symbol": "_n51_wifi_ioctl_native_fffffff005f56978",
+    "address": "0xfffffff005f56978",
+    "evidence": "Reviewed CCLogStream variadic wrapper"
+  },
+  "0xfffffff0075a7e40": {
+    "symbol": "_strlen",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff008062900": {
+    "symbol": "_n51_wifi_core_code_fffffff008062900",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff0075996c0": {
+    "symbol": "_bzero",
+    "evidence": "Original body/call contract and selected native exported API; MainRecovery.json records review scope"
+  },
+  "0xfffffff007c2273c": {
+    "symbol": "_IOMalloc",
+    "evidence": "Original call contract and native exported API"
+  },
+  "0xfffffff0080629cc": {
+    "symbol": "_n51_wifi_core_code_fffffff0080629cc",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007bd8c2c": {
+    "symbol": "__ZN15OSMetaClassBase9_ptmf2ptfEPKS_MS_FvvEm",
+    "evidence": "Original call contract and selected native exported API"
+  },
+  "0xfffffff008073c70": {
+    "symbol": "_n51_wifi_core_code_fffffff008073c70",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Restored Commander::issueCommand; resolves within the combined Core object"
+  },
+  "0xfffffff007c22794": {
+    "symbol": "_IOFree",
+    "evidence": "Original call contract and native exported API"
+  },
+  "0xfffffff007599740": {
+    "symbol": "_memset",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff0080344e4": {
+    "symbol": "_n51_wifi_core_code_fffffff0080344e4",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007ff4cc0": {
+    "symbol": "_n51_wifi_core_code_fffffff007ff4cc0",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007fe7cec": {
+    "symbol": "_n51_wifi_core_code_fffffff007fe7cec",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff0080617c8": {
+    "symbol": "_n51_wifi_core_code_fffffff0080617c8",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007f69a68": {
+    "symbol": "_n51_wifi_provision_native_fffffff005f56a38",
+    "address": "0xfffffff005f56a38",
+    "evidence": "CCLogStream level/category/stack varargs forwarding"
+  },
+  "0xfffffff007bd7e0c": {
+    "symbol": "_OSBitOrAtomic",
+    "evidence": "Original call contract and selected native exported API"
+  },
+  "0xfffffff007fcc4e0": {
+    "symbol": "_n51_wifi_family_post_virtual12",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "reference_provider": "com.apple.iokit.IO80211Family",
+    "evidence": "CoreFamilyVirtualEventsRecovery.json: actual Legacy upper, gated callback and wire-send bodies restored over23 individually proved native fields/slots; source definition resolves within Core"
+  },
+  "0xfffffff0080618a4": {
+    "symbol": "_n51_wifi_core_code_fffffff0080618a4",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff008061658": {
+    "symbol": "_n51_wifi_core_code_fffffff008061658",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007fcc8d0": {
+    "symbol": "_n51_wifi_native_vif_stop_queues",
+    "address": "0xfffffff006495800",
+    "evidence": "VIFQueueLifecycleABI.json: actual Source APSTA receiver over native P2P prefix, native-owned IOGatedOutputQueue factory/vtable, full old/native helper and queue-method bodies; both flag paths preserve all operations and final-call result"
+  },
+  "0xfffffff00802b2c8": {
+    "symbol": "_n51_wifi_core_code_fffffff00802b2c8",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007bd7df4": {
+    "symbol": "_OSBitAndAtomic",
+    "evidence": "Original call contract and selected native exported API"
+  },
+  "0xfffffff0080019f4": {
+    "symbol": "_n51_wifi_core_code_fffffff0080019f4",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00771c540": {
+    "symbol": "___memcpy_chk",
+    "evidence": "Original and actual native71cbbdc compare UInt64 object capacity x3 with length x2, panic below capacity, otherwise tail-call memcpy with unchanged x0/x1/x2"
+  },
+  "0xfffffff007ff2610": {
+    "symbol": "_n51_wifi_core_code_fffffff007ff2610",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007ff4bc4": {
+    "symbol": "_n51_wifi_core_code_fffffff007ff4bc4",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007fefba0": {
+    "symbol": "_n51_wifi_core_code_fffffff007fefba0",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007fe6738": {
+    "symbol": "_n51_wifi_core_code_fffffff007fe6738",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff008062050": {
+    "symbol": "_n51_wifi_core_code_fffffff008062050",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007752370": {
+    "symbol": "_lck_spin_lock",
+    "evidence": "Original body and XNU kern/locks.c or arm/locks_arm.c lock API contract; spin tag17 distinguished from mutex tag34"
+  },
+  "0xfffffff0077526fc": {
+    "symbol": "_lck_spin_unlock",
+    "evidence": "Original body and XNU kern/locks.c or arm/locks_arm.c lock API contract; spin tag17 distinguished from mutex tag34"
+  },
+  "0xfffffff0080021d8": {
+    "symbol": "_n51_wifi_core_code_fffffff0080021d8",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007ce5ccc": {
+    "symbol": "_PE_parse_boot_argn",
+    "evidence": "Boot-argument parser wrapper forwards name, output, byte count, and internal flag 0"
+  },
+  "0xfffffff007bd9aa8": {
+    "symbol": "__ZNK11OSMetaClass12getClassNameEv",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007c242e0": {
+    "symbol": "_IOLog",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007f69ad0": {
+    "symbol": "_n51_wifi_ioctl_native_fffffff005f56af8",
+    "address": "0xfffffff005f56af8",
+    "evidence": "Reviewed CCLogStream variadic wrapper"
+  },
+  "0xfffffff008062098": {
+    "symbol": "_n51_wifi_core_code_fffffff008062098",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff008062408": {
+    "symbol": "_n51_wifi_core_code_fffffff008062408",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff008061480": {
+    "symbol": "_n51_wifi_core_code_fffffff008061480",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007fcb4f4": {
+    "symbol": "_n51_wifi_native_vif_handle_address",
+    "address": "0xfffffff006494008",
+    "evidence": "NativeInterfaceHelpersABI.json: complete old/native function bodies, actual Source receiver/callers, native parent ownership and exact observed scalar/node fields; no Source private object layout substituted"
+  },
+  "0xfffffff008061a98": {
+    "symbol": "_n51_wifi_core_code_fffffff008061a98",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff0075a84d0": {
+    "symbol": "___stack_chk_fail",
+    "evidence": "Original call contract and native exported API"
+  },
+  "0xfffffff00802ab20": {
+    "symbol": "_n51_wifi_core_code_fffffff00802ab20",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806196c": {
+    "symbol": "_n51_wifi_core_code_fffffff00806196c",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff0080237cc": {
+    "symbol": "_n51_wifi_core_code_fffffff0080237cc",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff008031a58": {
+    "symbol": "_n51_wifi_core_code_fffffff008031a58",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00803a634": {
+    "symbol": "_n51_wifi_core_code_fffffff00803a634",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00802ad6c": {
+    "symbol": "_n51_wifi_core_code_fffffff00802ad6c",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff008030fb4": {
+    "symbol": "_n51_wifi_core_code_fffffff008030fb4",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original private Core/CommandQueue helper; source implementation required"
+  },
+  "0xfffffff008061744": {
+    "symbol": "_n51_wifi_core_code_fffffff008061744",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007f699cc": {
+    "symbol": "_n51_wifi_commander_native_fffffff005f56918",
+    "address": "0xfffffff005f56918",
+    "evidence": "CCLogStream level1/category stack variadic wrapper"
+  },
+  "0xfffffff00805d050": {
+    "symbol": "_n51_wifi_core_code_fffffff00805d050",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007c760dc": {
+    "symbol": "__ZN18IOTimerEventSource16timerEventSourceEP8OSObjectPFvS1_PS_E",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff00806c180": {
+    "symbol": "_n51_wifi_core_code_fffffff00806c180",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007f69b04": {
+    "symbol": "_n51_wifi_user_native_fffffff005f56b58",
+    "address": "0xfffffff005f56b58",
+    "evidence": "CCLogStream variadic wrapper has identical level/category/va_list forwarding and policy pointer offset; native adds a stack canary"
+  },
+  "0xfffffff00771c6d4": {
+    "symbol": "___strlcpy_chk",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007ff5080": {
+    "symbol": "_n51_wifi_core_code_fffffff007ff5080",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007ff5140": {
+    "symbol": "_n51_wifi_core_code_fffffff007ff5140",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806cf54": {
+    "symbol": "_n51_wifi_core_code_fffffff00806cf54",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806b508": {
+    "symbol": "_n51_wifi_core_code_fffffff00806b508",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806b5a0": {
+    "symbol": "_n51_wifi_core_code_fffffff00806b5a0",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806cd28": {
+    "symbol": "_n51_wifi_core_code_fffffff00806cd28",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806c688": {
+    "symbol": "_n51_wifi_core_code_fffffff00806c688",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00802be74": {
+    "symbol": "_n51_wifi_core_code_fffffff00802be74",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff0075a7ed0": {
+    "symbol": "_strncmp",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff00802bf38": {
+    "symbol": "_n51_wifi_core_code_fffffff00802bf38",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007ff50dc": {
+    "symbol": "_n51_wifi_core_code_fffffff007ff50dc",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806cdcc": {
+    "symbol": "_n51_wifi_core_code_fffffff00806cdcc",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007f69b6c": {
+    "symbol": "_n51_wifi_provision_native_fffffff005f56c18",
+    "address": "0xfffffff005f56c18",
+    "evidence": "CCLogStream level/category/stack varargs forwarding"
+  },
+  "0xfffffff00806a0e0": {
+    "symbol": "_n51_wifi_core_code_fffffff00806a0e0",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007ab0f80": {
+    "symbol": "_proc_selfname",
+    "evidence": "Original current_proc/vfork selection followed by strlcpy(proc+592,buffer,size); kern_proc.c proc_selfname and actual native export4ce4a4 use the same buffer/int-size contract and proc+600"
+  },
+  "0xfffffff00806c580": {
+    "symbol": "_n51_wifi_core_code_fffffff00806c580",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007aefec4": {
+    "symbol": "_snprintf",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff00806af1c": {
+    "symbol": "_n51_wifi_core_code_fffffff00806af1c",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007f69b38": {
+    "symbol": "_n51_wifi_image_native_fffffff005f56bb8",
+    "address": "0xfffffff005f56bb8",
+    "evidence": "Reviewed CCLogStream variadic level/category forwarding"
+  },
+  "0xfffffff007751b58": {
+    "symbol": "_memcmp",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff00806a234": {
+    "symbol": "_n51_wifi_core_code_fffffff00806a234",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806a170": {
+    "symbol": "_n51_wifi_core_code_fffffff00806a170",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806cbe4": {
+    "symbol": "_n51_wifi_core_code_fffffff00806cbe4",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806c9b4": {
+    "symbol": "_n51_wifi_core_code_fffffff00806c9b4",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806c4ac": {
+    "symbol": "_n51_wifi_core_code_fffffff00806c4ac",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00803666c": {
+    "symbol": "_n51_wifi_core_code_fffffff00803666c",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00802a640": {
+    "symbol": "_n51_wifi_core_code_fffffff00802a640",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00802a6ac": {
+    "symbol": "_n51_wifi_core_code_fffffff00802a6ac",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806c24c": {
+    "symbol": "_n51_wifi_core_code_fffffff00806c24c",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806c390": {
+    "symbol": "_n51_wifi_core_code_fffffff00806c390",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00775ecf8": {
+    "symbol": "_mach_absolute_time",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff00775f214": {
+    "symbol": "_absolutetime_to_nanoseconds",
+    "evidence": "Original function body, selected native exported API, and XNU call contract"
+  },
+  "0xfffffff00806c0b8": {
+    "symbol": "_n51_wifi_core_code_fffffff00806c0b8",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff008037e74": {
+    "symbol": "_n51_wifi_core_code_fffffff008037e74",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806b90c": {
+    "symbol": "_n51_wifi_core_code_fffffff00806b90c",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806b85c": {
+    "symbol": "_n51_wifi_core_code_fffffff00806b85c",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806bef8": {
+    "symbol": "_n51_wifi_core_code_fffffff00806bef8",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff008035980": {
+    "symbol": "_n51_wifi_core_code_fffffff008035980",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806bf94": {
+    "symbol": "_n51_wifi_core_code_fffffff00806bf94",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806c01c": {
+    "symbol": "_n51_wifi_core_code_fffffff00806c01c",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806bb50": {
+    "symbol": "_n51_wifi_core_code_fffffff00806bb50",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806be9c": {
+    "symbol": "_n51_wifi_core_code_fffffff00806be9c",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806bd10": {
+    "symbol": "_n51_wifi_core_code_fffffff00806bd10",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806bd6c": {
+    "symbol": "_n51_wifi_core_code_fffffff00806bd6c",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff008046b64": {
+    "symbol": "_n51_wifi_core_code_fffffff008046b64",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007fcc350": {
+    "symbol": "_n51_wifi_native_vif_scan_state13",
+    "address": "0xfffffff0064940b8",
+    "evidence": "FamilyPacketPathABI.json: virtual_scan_state"
+  },
+  "0xfffffff008037f38": {
+    "symbol": "_n51_wifi_core_code_fffffff008037f38",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806a490": {
+    "symbol": "_n51_wifi_core_code_fffffff00806a490",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806a610": {
+    "symbol": "_n51_wifi_core_code_fffffff00806a610",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff0080632fc": {
+    "symbol": "_n51_wifi_core_code_fffffff0080632fc",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy Core helper; source definition must resolve in complete Core"
+  },
+  "0xfffffff00806a680": {
+    "symbol": "_n51_wifi_core_code_fffffff00806a680",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806a6f4": {
+    "symbol": "_n51_wifi_core_code_fffffff00806a6f4",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806a768": {
+    "symbol": "_n51_wifi_core_code_fffffff00806a768",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806a7dc": {
+    "symbol": "_n51_wifi_core_code_fffffff00806a7dc",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff007fcc338": {
+    "symbol": "_n51_wifi_virtual_parent_get_workloop",
+    "address": "0xfffffff0064940a0",
+    "evidence": "Both load the native-owned controller192->200 and, if nonnull, tail-call controller getWorkLoop110->111; otherwise return the original null. Same six instructions after the two independently proved load-offset translations"
+  },
+  "0xfffffff00806a83c": {
+    "symbol": "_n51_wifi_core_code_fffffff00806a83c",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  },
+  "0xfffffff00806a8a0": {
+    "symbol": "_n51_wifi_core_code_fffffff00806a8a0",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Legacy implementation; source definition required in complete Core"
+  }
+}

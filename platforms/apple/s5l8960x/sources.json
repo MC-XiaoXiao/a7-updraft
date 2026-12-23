@@ -1,0 +1,96 @@
+{
+  "reference": {
+    "repository": "https://github.com/apple-oss-distributions/xnu.git",
+    "ref": "xnu-4903.270.47",
+    "commit": "494ffe1c29d37ca720c37328feb83069c9641b67"
+  },
+  "iig": {
+    "repository": "https://github.com/Nyktis/iig-port.git",
+    "commit": "ea6d147d668ca15d490da638012243fcd705f30d",
+    "linux_patch_source": "https://github.com/UniXNU/UniXNU/blob/main/scripts/linux/iig-port-darwin-target.patch",
+    "local_abi": "DriverKit 19: four-field IORPC, inline Mach message content, generic OSAction::Create factory",
+    "local_abi_7195": "DriverKit 20 uses four-field IORPC messages with inline content and typed OSAction factories"
+  },
+  "dependencies": "tools/dependencies-a7.json",
+  "ios14_8_kernel": {
+    "product": "iPad5,1",
+    "board": "j96ap",
+    "build": "18H17",
+    "darwin": "20.6.0",
+    "kernel_version": "xnu-7195.140.44~1/RELEASE_ARM64_T7000",
+    "arm_vm_init": "The TTBR1 setter call at 0xfffffff00724a78c is followed by preparation of TTBR0 and its setter call at 0xfffffff00724a79c, with no intervening monitor-enable call.",
+    "cyclone_reference": "Apple xnu-4903.270.47 S5L8960X board configuration and Cyclone register definitions",
+    "pmap_cdhash_storage_reference": "https://github.com/apple-oss-distributions/xnu/blob/xnu-8019.41.5/osfmk/arm/pmap.c"
+  },
+  "ios15_8_8_kernel": {
+    "product": "iPad5,1",
+    "board": "j96ap",
+    "version": "15.8.8",
+    "build": "19H422",
+    "ipsw_url": "https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77369/9704B32E-FACF-4595-93E4-E35EDD25E793/iPad_64bit_TouchID_15.8.8_19H422_Restore.ipsw",
+    "kernelcache_path": "kernelcache.release.ipad5",
+    "darwin": "21.6.0",
+    "kernel_version": "xnu-8020.241.44~1/RELEASE_ARM64_T7000",
+    "kernel_build_time": "2026-03-06T21:01:38-08:00"
+  },
+  "boot_progress_reference": {
+    "repository": "https://github.com/UniXNU/UniXNU.git",
+    "commit": "6b24c06ce487e8c48105b7b4635d0d97f7ec6cdd",
+    "path": "patches/xnu/zzz-boot-progress.patch",
+    "adaptation": "Independent A7/XNU 6153 implementation of early framebuffer checkpoints and console rebind; uses the existing XNU iso_font",
+    "local_source": "../../../kernel/xnu-6153.141.1/osfmk/kern/boot_progress.c"
+  },
+  "clutch": {
+    "thread_groups": {
+      "repository": "https://github.com/apple-oss-distributions/xnu",
+      "ref": "xnu-7195.141.2",
+      "paths": [
+        "osfmk/kern/thread_group.c",
+        "osfmk/kern/thread_group.h"
+      ],
+      "adaptation": "6153 zone/lock APIs; five iOS 13 built-in groups; no iOS 14 auto-join or perf-controller group"
+    },
+    "warp_fix": {
+      "repository": "https://github.com/apple-oss-distributions/xnu",
+      "ref": "xnu-10002.1.13",
+      "path": "osfmk/kern/sched_clutch.c",
+      "function": "sched_clutch_root_bucket_empty",
+      "adaptation": "Preserve finite warp when scrb_warped_deadline is WARP_UNUSED; retain iOS 13 EDF/warp/quantum policies"
+    },
+    "ios13_binary": {
+      "product": "iPad5,1",
+      "build": "17H35",
+      "comparison": "TG layout, five built-ins, clutch backlink, coalition roles, WI joins, voucher membership, priority flags",
+      "additional_policy_checks": {
+        "0xfffffff00710b38c": "interactivity and boost defaults are both 8",
+        "0xfffffff00710cd74": "non-LOW groups and FIXPRI share the same base boost, matching 6153 public source",
+        "0xfffffff00710d17c": "EDF/warp selection matches 6153; no newer root starvation window",
+        "0xfffffff0071102fc": "Native priority keep-running fast path retained; experimental deadline override removed"
+      }
+    },
+    "local_source": "../../../kernel/xnu-6153.141.1/osfmk/kern/sched_clutch.c",
+    "starvation_window": {
+      "repository": "https://github.com/apple-oss-distributions/xnu",
+      "ref": "xnu-7195.141.2",
+      "path": "osfmk/kern/sched_clutch.c",
+      "adaptation": "Preserve overdue EDF deadline across dequeue/re-enqueue for a thread quantum divided by online CPUs; retain 6153 unbound root and bound runqueue layout"
+    },
+    "pending_ageout": {
+      "repository": "https://github.com/apple-oss-distributions/xnu",
+      "ref": "xnu-7195.141.2",
+      "path": "osfmk/kern/sched_clutch.c",
+      "adaptation": "Port pending CPU-history ageout, blocked-history seed, and scheduler-tick priority refresh to the 6153 single-root per-TG buckets; pset lock serializes pending counts and timestamps; retain 6153 boost and interactivity parameters; guard zero pending intervals"
+    },
+    "blocked_history": {
+      "repository": "https://github.com/apple-oss-distributions/xnu",
+      "ref": "xnu-7195.141.2",
+      "path": "osfmk/kern/sched_clutch.c",
+      "functions": [
+        "sched_clutch_bucket_group_run_count_inc",
+        "sched_clutch_bucket_group_run_count_dec"
+      ],
+      "adaptation": "ARM64 128-bit atomic running+runnable count and blocked timestamp; account only zero-to-one and one-to-zero transitions; retain 6153 non-ARM64 path"
+    },
+    "runtime_record": "local/docs/CLUTCH_A7_iOS13_RUNTIME.md"
+  }
+}

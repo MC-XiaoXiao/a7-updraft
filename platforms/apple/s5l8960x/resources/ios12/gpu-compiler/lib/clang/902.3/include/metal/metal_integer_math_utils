@@ -1,0 +1,129 @@
+//===-- metal_integer_math_utils ------------------------------------------===//
+// Copyright (c) 2018 Apple Inc. All rights reserved
+//===----------------------------------------------------------------------===//
+
+#ifndef __METAL_INTEGER_MATH_UTILS
+#define __METAL_INTEGER_MATH_UTILS
+
+#include <metal_integer_utils>
+#include <metal_math_utils>
+
+#pragma METAL internals : enable
+namespace metal
+{
+template <typename T, typename U, typename _E = void>
+struct _integer_math_binary_func_operand_type
+{
+  typedef void type;
+};
+
+// We shipped a version of Metal using overloded functions to implement binary
+// functions instead of template functions. For any pair of scalar or vector
+// types T, U for which a call to the overloaded version of foo
+// `foo(T(x), U(y))` was valid (including via implicit conversion sequences),
+// the call to the templated version must also be valid.
+//
+// The general form of the binary math function is `O foo(T, U)`; O is the
+// integral or floating-point arithmetic type the function operates with. The
+// arguments (of type T and U) are cast to O before being passed to the builtin.
+// The rules to deduce O from the pair <T, U> are as follows:
+//
+// 1) If T and U are both the same integral or floating-point type, identity
+//    conversion is triggered.
+template <typename T>
+struct _integer_math_binary_func_operand_type<T, T, typename enable_if<is_floating_point<T>::value || _is_integral<T>::value>::type>
+{
+  typedef T type;
+};
+
+// 2) If T or U is a vector type, and the other is a scalar type, then O is the
+//    vector type.
+template <typename T, typename U>
+struct _integer_math_binary_func_operand_type<T, U, typename enable_if<((_is_fp_vector<T>::value || _is_integral_vector<T>::value) ^ (_is_fp_vector<U>::value || _is_integral_vector<U>::value)) && (_is_scalar<T>::value ^ _is_scalar<U>::value)>::type>
+{
+  typedef typename conditional<is_vector<T>::value, T, U>::type type;
+};
+
+// 3) If T or U is int, and the other is bool, then O is int.
+template <typename T, typename U>
+struct _integer_math_binary_func_operand_type<T, U, typename enable_if<(is_same<int, T>::value && is_same<bool, U>::value) || (is_same<int, U>::value && is_same<bool, T>::value)>::type>
+{
+  typedef int type;
+};
+
+#if defined(__METAL_VERSION__) && __METAL_VERSION__ <= 210
+// 4) If T or U is a 64bit integral type, and the other is a valid input
+// type, then O is the valid input type.
+template <typename T, typename U>
+// TODO: Do not use `__metal_internal_int64_t`. See rdar://problem/29116680.
+struct _integer_math_binary_func_operand_type<T, U, typename enable_if<((is_same<unsigned __metal_internal_int64_t, T>::value || is_same<__metal_internal_int64_t, T>::value) && (is_floating_point<U>::value || _is_integral<U>::value)) || ((is_same<unsigned __metal_internal_int64_t, U>::value || is_same<__metal_internal_int64_t, U>::value) && (is_floating_point<T>::value || _is_integral<T>::value))>::type>
+{
+  typedef typename conditional<is_same<unsigned __metal_internal_int64_t, T>::value || is_same<__metal_internal_int64_t, T>::value, U, T>::type type;
+};
+#endif
+
+template <typename T, typename U>
+using _integer_math_binary_func_operand_type_t = typename _integer_math_binary_func_operand_type<T, U>::type;
+template <typename T, typename U>
+struct _integer_math_binary_func_enable : bool_constant<!is_same<void, _integer_math_binary_func_operand_type_t<T, U>>::value>
+{
+};
+
+template <typename T, typename U, typename V, typename _E = void>
+struct _integer_math_ternary_func_operand_type
+{
+  typedef void type;
+};
+
+// We shipped a version of Metal using overloded functions to implement ternary
+// functions instead of template functions. For any tria of scalar or vector
+// types T, U, V for which a call to the overloaded version of foo
+// `foo(T(x), U(y), V(z))` was valid (including via implicit conversion
+// sequences), the call to the templated version must also be valid.
+//
+// The general form of the ternary math function is `O foo(T, U, V)`; O is the
+// arithmetic type the function operates with. The arguments (of
+// type T, U, and V) are cast to O before being passed to the builtin.
+// The rules to deduce O from the triad <T, U, V> are as follows:
+//
+// 1) If T, U, and V are the same type, identity conversion is triggered.
+template <typename T>
+struct _integer_math_ternary_func_operand_type<T, T, T, typename enable_if<is_floating_point<T>::value || _is_integral<T>::value>::type>
+{
+  using type = T;
+};
+
+// 2) If only one of T, U, or V is a vector type, and the others are scalar
+//   types, then O is the vector type.
+template <typename T, typename U, typename V>
+struct _integer_math_ternary_func_operand_type<T, U, V, typename enable_if<((_is_fp_vector<T>::value || _is_integral_vector<T>::value) + (_is_fp_vector<U>::value || _is_integral_vector<U>::value) + (_is_fp_vector<V>::value || _is_integral_vector<V>::value)) == 1 && (_is_scalar<T>::value + _is_scalar<U>::value + _is_scalar<V>::value) == 2 && (!is_same<T, U>::value && !is_same<T, V>::value && !is_same<U, V>::value)>::type>
+{
+  using type = typename conditional<(_is_fp_vector<T>::value || _is_integral_vector<T>::value), T, typename conditional<(_is_fp_vector<U>::value || _is_integral_vector<U>::value), U, V>::type>::type;
+};
+
+// 3) If T = U, then O only depends on T and V only; if T = V or U = V, then O
+//    depends on T and U only.
+template <typename T, typename V>
+struct _integer_math_ternary_func_operand_type<T, T, V, typename enable_if<!is_same<T, V>::value>::type> : _integer_math_binary_func_operand_type<T, V>
+{
+};
+template <typename T, typename U>
+struct _integer_math_ternary_func_operand_type<T, U, T, typename enable_if<!is_same<T, U>::value>::type> : _integer_math_binary_func_operand_type<T, U>
+{
+};
+template <typename T, typename U>
+struct _integer_math_ternary_func_operand_type<T, U, U, typename enable_if<!is_same<T, U>::value>::type> : _integer_math_binary_func_operand_type<T, U>
+{
+};
+
+template <typename T, typename U, typename V>
+using _integer_math_ternary_func_operand_type_t = typename _integer_math_ternary_func_operand_type<T, U, V>::type;
+template <typename T, typename U, typename V>
+struct _integer_math_ternary_func_enable : bool_constant<!is_same<void, _integer_math_ternary_func_operand_type_t<T, U, V>>::value>
+{
+};
+
+} // namespace metal
+#pragma METAL internals : disable
+
+#endif // __METAL_INTEGER_MATH_UTILS

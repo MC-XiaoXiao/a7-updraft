@@ -1,0 +1,605 @@
+{
+  "scope": "Reviewed object origins supplementing interprocedural dataflow; no unresolved call is an ABI binding",
+  "fields": [
+    {
+      "owner": "AppleBCMWLANCore",
+      "offset": 7600,
+      "type": "CCLogStream",
+      "evidence": [
+        "0xfffffff008032e74",
+        "0xfffffff008032ed8",
+        "0xfffffff008033020"
+      ],
+      "reason": "Retained stream copied into UserClient logger, passed to the verified CCLogStream log wrapper; policy offset 312 independently verified"
+    },
+    {
+      "owner": "AppleBCMWLANUserClient",
+      "offset": 224,
+      "type": "AppleBCMWLANChipImage",
+      "evidence": [
+        "0xfffffff008033698",
+        "0xfffffff00803369c",
+        "0xfffffff00802a1c8"
+      ],
+      "reason": "Active image comes from the original Core ChipImage factory"
+    },
+    {
+      "owner": "AppleBCMWLANCore",
+      "offset": 7624,
+      "type": "AppleBCMWLANCoreFirmwareLoader",
+      "evidence": [
+        "0xfffffff0080333c8",
+        "0xfffffff0080333dc",
+        "0xfffffff007ff85dc",
+        "0xfffffff00801d344"
+      ],
+      "reason": "Published firmware-loader service retained by Core and terminated on completion"
+    },
+    {
+      "owner": "AppleBCMWLANBusInterface",
+      "offset": 168,
+      "type": "CCLogStream",
+      "evidence": [
+        "0xfffffff007fed390",
+        "0xfffffff007fed3a0",
+        "0xfffffff007fed414"
+      ],
+      "reason": "start copies field256 to168, retains it and uses the verified CCLogStream policy312; stop releases the same stream"
+    },
+    {
+      "owner": "AppleBCMWLANBusInterface",
+      "offset": 256,
+      "type": "CCLogStream",
+      "evidence": [
+        "0xfffffff007fed38c",
+        "0xfffffff007fed390",
+        "0xfffffff007fed3a0",
+        "0xfffffff007fed414"
+      ],
+      "reason": "Stream copied to the retained debug logger168 in start; used with the reviewed CCLogStream formatting and policy interface"
+    },
+    {
+      "owner": "AppleBCMWLANBusInterface",
+      "offset": 192,
+      "type": "OSString",
+      "evidence": [
+        "0xfffffff007fedbd4",
+        "0xfffffff007fedbdc",
+        "0xfffffff007fedfb0"
+      ],
+      "reason": "parseVersionTuple constructs the four fields with OSString::withCString; freeResources releases them and parseOTPTuple calls getCStringNoCopy"
+    },
+    {
+      "owner": "AppleBCMWLANBusInterface",
+      "offset": 200,
+      "type": "OSString",
+      "evidence": [
+        "0xfffffff007fedbd4",
+        "0xfffffff007fedbdc",
+        "0xfffffff007fedf98"
+      ],
+      "reason": "parseVersionTuple constructs the four fields with OSString::withCString; freeResources releases them and parseOTPTuple calls getCStringNoCopy"
+    },
+    {
+      "owner": "AppleBCMWLANBusInterface",
+      "offset": 208,
+      "type": "OSString",
+      "evidence": [
+        "0xfffffff007fedbd4",
+        "0xfffffff007fedbdc",
+        "0xfffffff007fedf80"
+      ],
+      "reason": "parseVersionTuple constructs the four fields with OSString::withCString; freeResources releases them and parseOTPTuple calls getCStringNoCopy"
+    },
+    {
+      "owner": "AppleBCMWLANBusInterface",
+      "offset": 216,
+      "type": "OSString",
+      "evidence": [
+        "0xfffffff007fedbd4",
+        "0xfffffff007fedbdc",
+        "0xfffffff007fedf68"
+      ],
+      "reason": "parseVersionTuple constructs the four fields with OSString::withCString; freeResources releases them and parseOTPTuple calls getCStringNoCopy"
+    },
+    {
+      "owner": "AppleBCMWLANBusInterface",
+      "offset": 224,
+      "type": "AppleBCMWLANLogger",
+      "evidence": [
+        "0xfffffff007fedd58",
+        "0xfffffff007fedd5c",
+        "0xfffffff008032a24",
+        "0xfffffff008032a64"
+      ],
+      "reason": "Factory allocates80-byte AppleBCMWLANLogger, installs its actual vtable and stores the result at224"
+    },
+    {
+      "owner": "AppleBCMWLANCore",
+      "offset": 7072,
+      "type": "AppleBCMWLANProximityInterface",
+      "evidence": [
+        "0xfffffff00800171c",
+        "0xfffffff008001720",
+        "0xfffffff00806d140",
+        "0xfffffff00806d160"
+      ],
+      "reason": "Factory806d118 creates2560 bytes, installs ProximityInterface vtable7489008 and meta88e4ce0; caller stores returned pointer to Core7072"
+    },
+    {
+      "owner": "AppleBCMWLANCore",
+      "offset": 7080,
+      "type": "AppleBCMWLANIO80211APSTAInterface",
+      "evidence": [
+        "0xfffffff00800144c",
+        "0xfffffff008001450",
+        "0xfffffff00805d234",
+        "0xfffffff008062c38"
+      ],
+      "reason": "Core stores factory805d1f4 result to7080; only supported role5 forwards to8062c38, the APSTAInterface factory"
+    },
+    {
+      "owner": "AppleBCMWLANCore",
+      "offset": 7064,
+      "type": "IO80211Interface",
+      "evidence": [
+        "0xfffffff007ff8468",
+        "0xfffffff007ff848c",
+        "0xfffffff007fb72a0",
+        "0xfffffff007d15b1c",
+        "0xfffffff007fb7308",
+        "0xfffffff0088e43a0"
+      ],
+      "reason": "start passes &Core7064 to inherited Controller slot213. Its NetworkController implementation writes the result of slot215 into that pointer after configure/attach. Actual Core215 is the IO80211Controller factory allocating from the IO80211Interface meta object88e43a0; failure leaves the pointer zero. Native parent factory64730ec uses the selected IO80211Interface meta object and corresponding init slot169"
+    },
+    {
+      "owner": "AppleBCMWLANBusInterface",
+      "offset": 240,
+      "type": "CCLogPipe",
+      "evidence": [
+        "LoggerRecovery.json: caller_output_record",
+        "0xfffffff008032a24",
+        "0xfffffff00801d1a4",
+        "0xfffffff00801d1c8"
+      ],
+      "reason": "Actual Logger factory writes DatapathEvents into output record+0; Legacy Bus supplies this+240. Core copies these same handles, retains them and starts the three pipe objects; no alternate allocation/layout supplied"
+    },
+    {
+      "owner": "AppleBCMWLANBusInterface",
+      "offset": 248,
+      "type": "CCLogPipe",
+      "evidence": [
+        "LoggerRecovery.json: caller_output_record",
+        "0xfffffff008032a24",
+        "0xfffffff00801d1a4",
+        "0xfffffff00801d1c8"
+      ],
+      "reason": "Actual Logger factory writes DriverLogs into output record+8; Legacy Bus supplies this+240. Core copies these same handles, retains them and starts the three pipe objects; no alternate allocation/layout supplied"
+    },
+    {
+      "owner": "AppleBCMWLANBusInterface",
+      "offset": 264,
+      "type": "CCDataPipe",
+      "evidence": [
+        "LoggerRecovery.json: caller_output_record",
+        "0xfffffff008032a24",
+        "0xfffffff00801d1a4",
+        "0xfffffff00801d1c8"
+      ],
+      "reason": "Actual Logger factory writes StateSnapshots into output record+24; Legacy Bus supplies this+240. Core copies these same handles, retains them and starts the three pipe objects; no alternate allocation/layout supplied"
+    },
+    {
+      "owner": "AppleBCMWLANBusInterface",
+      "offset": 272,
+      "type": "OSObject",
+      "evidence": [
+        "LoggerRecovery.json: caller_output_record",
+        "0xfffffff008032a24",
+        "0xfffffff00801d1a4",
+        "0xfffffff00801d1c8"
+      ],
+      "reason": "Actual Logger factory writes Snapshot CCDataStream into output record+32; Legacy Bus supplies this+240. Core copies these same handles, retains them and starts the three pipe objects; no alternate allocation/layout supplied"
+    },
+    {
+      "owner": "AppleBCMWLANIO80211VirtualInterface",
+      "offset": 568,
+      "type": "AppleBCMWLANCore",
+      "evidence": [
+        "0xfffffff00805d090"
+      ],
+      "reason": "Actual init stores argument1; Core factories pass their Core argument as x1 to concrete init275 and then805d050"
+    },
+    {
+      "owner": "AppleBCMWLANIO80211VirtualInterface",
+      "offset": 576,
+      "type": "CCLogStream",
+      "evidence": [
+        "0xfffffff00805d098"
+      ],
+      "reason": "Actual init copies source Core+7600 and retains the same CCLogStream"
+    },
+    {
+      "owner": "AppleBCMWLANIO80211VirtualInterface",
+      "offset": 584,
+      "type": "AppleBCMWLANScanManager",
+      "evidence": [
+        "0xfffffff00805d0b4"
+      ],
+      "reason": "Actual init copies source Core+2624; its allocation and stored type are already recovered"
+    },
+    {
+      "owner": "AppleBCMWLANIO80211VirtualInterface",
+      "offset": 592,
+      "type": "AppleBCMWLANCommander",
+      "evidence": [
+        "0xfffffff00805d0bc"
+      ],
+      "reason": "Actual init copies source Core+2600, the already recovered command dispatcher"
+    },
+    {
+      "owner": "AppleBCMWLANProximityInterface",
+      "offset": 2536,
+      "type": "AppleBCMWLANCore",
+      "evidence": [
+        "0xfffffff008069a1c"
+      ],
+      "reason": "Actual concrete init275 retains its Core argument1 and stores the same pointer here, in addition to the base568 reference"
+    }
+  ],
+  "arguments": [
+    {
+      "function": "0xfffffff0080331e0",
+      "index": 0,
+      "type": "AppleBCMWLANUserClient",
+      "evidence": [
+        "0xfffffff007486448",
+        "0xfffffff00803319c"
+      ],
+      "reason": "Original selector table 0..3 and default target selection in the gated externalMethod handler"
+    },
+    {
+      "function": "0xfffffff0080331e4",
+      "index": 0,
+      "type": "AppleBCMWLANUserClient",
+      "evidence": [
+        "0xfffffff007486448",
+        "0xfffffff00803319c"
+      ],
+      "reason": "Original selector table 0..3 and default target selection in the gated externalMethod handler"
+    },
+    {
+      "function": "0xfffffff0080331fc",
+      "index": 0,
+      "type": "AppleBCMWLANUserClient",
+      "evidence": [
+        "0xfffffff007486448",
+        "0xfffffff00803319c"
+      ],
+      "reason": "Original selector table 0..3 and default target selection in the gated externalMethod handler"
+    },
+    {
+      "function": "0xfffffff008033208",
+      "index": 0,
+      "type": "AppleBCMWLANUserClient",
+      "evidence": [
+        "0xfffffff007486448",
+        "0xfffffff00803319c"
+      ],
+      "reason": "Original selector table 0..3 and default target selection in the gated externalMethod handler"
+    },
+    {
+      "function": "0xfffffff0080b6e58",
+      "index": 1,
+      "type": "AppleBCMWLANHSICMbufWrappingAdapter",
+      "evidence": [
+        "0xfffffff0080b68fc",
+        "0xfffffff0080b690c"
+      ],
+      "reason": "IOUSBHostCompletion parameter carries the original mbuf adapter; callback receives owner, parameter, status, remaining bytes"
+    },
+    {
+      "function": "0xfffffff0080bf7f0",
+      "index": 1,
+      "type": "AppleBCMWLANHSICMbufAdapter",
+      "evidence": [
+        "0xfffffff0080be098",
+        "0xfffffff0080be0d8"
+      ],
+      "reason": "IOUSBHostCompletion parameter carries the original mbuf adapter; callback receives owner, parameter, status, remaining bytes"
+    },
+    {
+      "function": "0xfffffff0080bb54c",
+      "index": 1,
+      "type": "AppleBCMWLANHSICMbufAdapter",
+      "evidence": [
+        "0xfffffff0080b8890",
+        "0xfffffff0080bb5b4",
+        "0xfffffff0080bb690"
+      ],
+      "reason": "Completion parameter is a CommandMbufWrappingAdapter from CommandQueue488; finish(mbuf_t*) is original adapter virtual16, then the same node is returned to488"
+    },
+    {
+      "function": "0xfffffff0080c0bbc",
+      "index": 1,
+      "type": "AppleBCMWLANHSICMbufAdapter",
+      "evidence": [
+        "0xfffffff0080c0c68",
+        "0xfffffff0080c0c74"
+      ],
+      "reason": "Completion parameter is the bouncing adapter returned to CommandQueue592, whose producer pool contains only MbufBouncingAdapter; virtual16 is finish(mbuf_t*)"
+    },
+    {
+      "function": "0xfffffff0080c2d80",
+      "index": 2,
+      "type": "OSArray",
+      "evidence": [
+        "0xfffffff0080c1d2c",
+        "0xfffffff0080c1d48",
+        "0xfffffff0080c2138"
+      ],
+      "reason": "stringContainsAnyOf receives the personality value array after an actual OSArray cast in matchPersonalityEntries; matchPersonalityValues forwards it as callback argument2"
+    },
+    {
+      "function": "0xfffffff008025334",
+      "index": 1,
+      "type": "OSData",
+      "evidence": [
+        "0xfffffff008025034",
+        "0xfffffff008025060",
+        "0xfffffff008025204",
+        "0xfffffff008025218"
+      ],
+      "reason": "Trace parser stores the OSData::withBytesNoCopy result at offset24 in each40-byte list node, then removes that node and passes the same field as argument1"
+    },
+    {
+      "function": "0xfffffff00805d050",
+      "index": 1,
+      "type": "AppleBCMWLANCore",
+      "evidence": [
+        "0xfffffff008061158",
+        "0xfffffff0080699b4"
+      ],
+      "reason": "Concrete init275 receives factory Core as x1 and forwards it unchanged. Source stores this pointer then reads its already recovered private logger/ScanManager/Commander fields"
+    },
+    {
+      "function": "0xfffffff008061140",
+      "index": 1,
+      "type": "AppleBCMWLANCore",
+      "evidence": [
+        "0xfffffff008062cac",
+        "0xfffffff00806d188"
+      ],
+      "reason": "Both concrete factory init275 calls pass the preserved Core factory argument as x1; no new runtime type check"
+    },
+    {
+      "function": "0xfffffff008069994",
+      "index": 1,
+      "type": "AppleBCMWLANCore",
+      "evidence": [
+        "0xfffffff008062cac",
+        "0xfffffff00806d188"
+      ],
+      "reason": "Both concrete factory init275 calls pass the preserved Core factory argument as x1; no new runtime type check"
+    },
+    {
+      "function": "0xfffffff00803557c",
+      "index": 0,
+      "type": "AppleBCMWLANScanManager",
+      "evidence": [
+        "0xfffffff008034e9c",
+        "0xfffffff008034ea4"
+      ],
+      "reason": "Source startScan retains its proven ScanManager this in x19 from8034b48; the actual direct call moves this unchanged to x0. No Native WLAN class or new runtime guard substituted"
+    },
+    {
+      "function": "0xfffffff00803574c",
+      "index": 0,
+      "type": "AppleBCMWLANScanManager",
+      "evidence": [
+        "0xfffffff008034eac",
+        "0xfffffff008034eb4"
+      ],
+      "reason": "Source startScan retains its proven ScanManager this in x19 from8034b48; the actual direct call moves this unchanged to x0. No Native WLAN class or new runtime guard substituted"
+    },
+    {
+      "function": "0xfffffff0080358e8",
+      "index": 0,
+      "type": "AppleBCMWLANScanManager",
+      "evidence": [
+        "0xfffffff008034e88",
+        "0xfffffff008034e8c"
+      ],
+      "reason": "Source startScan retains its proven ScanManager this in x19 from8034b48; the actual direct call moves this unchanged to x0. No Native WLAN class or new runtime guard substituted"
+    },
+    {
+      "function": "0xfffffff008028bd0",
+      "index": 1,
+      "type": "OSDictionary",
+      "evidence": [
+        "0xfffffff007ff6abc",
+        "0xfffffff007ff6af0",
+        "0xfffffff007ff6b00",
+        "0xfffffff008028bd4"
+      ],
+      "reason": "Startup first safeMetaCasts IO80211InterfaceBGDynamicProfileParams to actual OSDictionary gMetaClass88dc760,passes that same object as IOCommandGate::runAction arg0,and registers this exact Source wrapper. runAction forwards arg0 as callback x1; wrapper tail-forwards x1 unchanged to BGScanManager. No new cast or runtime validation"
+    },
+    {
+      "function": "0xfffffff0080341b4",
+      "index": 0,
+      "type": "AppleBCMWLANBSSBeacon",
+      "evidence": [
+        "0xfffffff008033ef0",
+        "0xfffffff008033f0c",
+        "0xfffffff008035df4",
+        "0xfffffff008035e54",
+        "0xfffffff0080379a8",
+        "0xfffffff0080379ec",
+        "0xfffffff008037a24"
+      ],
+      "reason": "Actual ScanManager cache/result ordered sets register this comparator; factory-created BSSBeacon objects and BSS-safeMetaCast filtered copies are inserted. OSOrderedSet comparator receives the two stored/candidate objects in x0/x1; no new runtime type check"
+    },
+    {
+      "function": "0xfffffff0080341b4",
+      "index": 1,
+      "type": "AppleBCMWLANBSSBeacon",
+      "evidence": [
+        "0xfffffff008033ef0",
+        "0xfffffff008033f0c",
+        "0xfffffff008035df4",
+        "0xfffffff008035e54",
+        "0xfffffff0080379a8",
+        "0xfffffff0080379ec",
+        "0xfffffff008037a24"
+      ],
+      "reason": "Actual ScanManager cache/result ordered sets register this comparator; factory-created BSSBeacon objects and BSS-safeMetaCast filtered copies are inserted. OSOrderedSet comparator receives the two stored/candidate objects in x0/x1; no new runtime type check"
+    },
+    {
+      "function": "0xfffffff0080444d8",
+      "index": 0,
+      "type": "AppleBCMWLANBSSBeacon",
+      "evidence": [
+        "0xfffffff008044480",
+        "0xfffffff008041748",
+        "0xfffffff00804586c",
+        "0xfffffff00804587c"
+      ],
+      "reason": "Actual PMKSACache ordered set registers this comparator. Its insertion routine receives BSSBeacon; bulk import safeMetaCasts each candidate to BSSBeacon before the same insertion routine. Comparator receives the stored/candidate pair; no new runtime type check"
+    },
+    {
+      "function": "0xfffffff0080444d8",
+      "index": 1,
+      "type": "AppleBCMWLANBSSBeacon",
+      "evidence": [
+        "0xfffffff008044480",
+        "0xfffffff008041748",
+        "0xfffffff00804586c",
+        "0xfffffff00804587c"
+      ],
+      "reason": "Actual PMKSACache ordered set registers this comparator. Its insertion routine receives BSSBeacon; bulk import safeMetaCasts each candidate to BSSBeacon before the same insertion routine. Comparator receives the stored/candidate pair; no new runtime type check"
+    }
+  ],
+  "returns": [
+    {
+      "function": "0xfffffff007cab0c0",
+      "type": "OSObject",
+      "reason": "IOUserClient::copyClientEntitlement retained OSObject, cast to OSBoolean and released at 8033100..8033124"
+    },
+    {
+      "function": "0xfffffff007c2e72c",
+      "type": "IORegistryEntry",
+      "reason": "Original IORegistryEntry::fromPath API; result receives getProperty and release in UserClient open"
+    },
+    {
+      "function": "0xfffffff0080af320",
+      "type": "OSDictionary",
+      "evidence": [
+        "0xfffffff0080af334",
+        "0xfffffff0080af344",
+        "0xfffffff0080af34c"
+      ],
+      "reason": "Recovered Shim copy-product-info getter tail-casts its copied property to the actual OSDictionary meta object"
+    },
+    {
+      "function": "0xfffffff00806d118",
+      "type": "AppleBCMWLANProximityInterface",
+      "evidence": [
+        "0xfffffff00806d140",
+        "0xfffffff00806d160"
+      ],
+      "reason": "Actual2560-byte factory installs ProximityInterface metadata and vptr"
+    },
+    {
+      "function": "0xfffffff00805d1f4",
+      "type": "AppleBCMWLANIO80211APSTAInterface",
+      "evidence": [
+        "0xfffffff00805d234",
+        "0xfffffff008062c38"
+      ],
+      "reason": "Only supported role5 returns the APSTA factory result; unsupported roles return null"
+    },
+    {
+      "function": "0xfffffff007be2a64",
+      "type": "OSData",
+      "evidence": [
+        "0xfffffff007be2adc",
+        "0xfffffff007be2b24",
+        "0xfffffff007be1704"
+      ],
+      "reason": "Factory installs actual OSData vptr, invokes old slot16 initWithBytesNoCopy, releases on init failure; caller passes it to trace record parsing"
+    },
+    {
+      "function": "0xfffffff007c08cdc",
+      "type": "OSString",
+      "evidence": [
+        "0xfffffff007c08d4c",
+        "0xfffffff007c08d90"
+      ],
+      "reason": "Actual OSString vptr/meta object and initWithCString factory; native API binding already reviewed in Commander/BusBase imports"
+    },
+    {
+      "function": "0xfffffff007c31850",
+      "type": "IORegistryEntry",
+      "evidence": [
+        "0xfffffff007c314e0",
+        "0xfffffff007c31858"
+      ],
+      "reason": "Actual registry initializer creates gRegistryRoot from IORegistryEntry meta object, names it Root and installs IORegistryPlanes; getter returns that exact global"
+    },
+    {
+      "function": "0xfffffff007d1cefc",
+      "type": "OSObject",
+      "evidence": [
+        "0xfffffff007d1d3ac",
+        "0xfffffff007d1cf50",
+        "0xfffffff007d1ce2c"
+      ],
+      "reason": "Actual IONetworkMedium56-byte factory and superclassOSObject, confirmed by registration. Only OSObject release prefix is needed; no Medium private layout inferred"
+    },
+    {
+      "function": "0xfffffff007d1afec",
+      "type": "IONetworkData",
+      "evidence": [
+        "0xfffffff007d1afec",
+        "0xfffffff007d1a600",
+        "0xfffffff0088de898",
+        "0xfffffff007d18330"
+      ],
+      "reason": "Original interface wrapper dispatches188; actual interface implementation looks up its data dictionary and dynamically casts the result to the actual80-byte IONetworkData meta object. No retain added"
+    },
+    {
+      "function": "0xfffffff008062c38",
+      "type": "AppleBCMWLANIO80211APSTAInterface",
+      "evidence": [
+        "0xfffffff008062c84"
+      ],
+      "reason": "Actual allocator installs APSTA metadata and vptr; non-null result is this concrete class. Failed initialization retains original null return"
+    },
+    {
+      "function": "0xfffffff007fcc338",
+      "type": "IOWorkLoop",
+      "evidence": "Actual Original7fcc338 loads the IO80211VirtualInterface controller192 and forwards its getWorkLoop slot110, or returns the original null controller; source decomp/instruction proof: CoreVirtualMethodsABIProof.json workloop_getter"
+    }
+  ],
+  "virtual_returns": [
+    {
+      "owner": "IORegistryEntry",
+      "slot": 49,
+      "type": "IORegistryEntry",
+      "evidence": [
+        "0xfffffff007c2c8b0",
+        "0xfffffff0075fe828"
+      ],
+      "reason": "Actual old class table49 and native50 are getChildEntry; XNU signature returns IORegistryEntry*. This is a borrowed entry and no extra retain/release is added"
+    },
+    {
+      "owner": "AppleBCMWLANCore",
+      "slot": 254,
+      "type": "IO80211Interface",
+      "evidence": [
+        "0xfffffff007fb7630",
+        "0xfffffff0064730b8"
+      ],
+      "reason": "Actual inherited getter loads Controller424/456 then safeMetaCasts to the same IO80211Interface gMetaClass. Native getter meta GOT6ed52d0 is781aad0. Return is borrowed or NULL; no retain,guard or Modern WLAN interface substitution"
+    }
+  ]
+}

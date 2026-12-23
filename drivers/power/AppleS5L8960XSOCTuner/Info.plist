@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>com.apple.driver.AppleS5L8960XSOCTuner</string>
+<key>CFBundleExecutable</key><string>AppleS5L8960XSOCTuner</string>
+<key>CFBundleName</key><string>AppleS5L8960XSOCTuner</string>
+<key>CFBundlePackageType</key><string>KEXT</string>
+<key>CFBundleVersion</key><string>1.0.0</string>
+<key>OSBundleCompatibleVersion</key><string>1.0.0</string>
+<key>MinimumOSVersion</key><string>13.0</string>
+<key>OSBundleLibraries</key><dict>
+<key>com.apple.kpi.iokit</key><string>8.0</string>
+<key>com.apple.kpi.libkern</key><string>8.0</string>
+<key>com.apple.kpi.mach</key><string>8.0</string>
+<key>com.apple.driver.AppleT7000SOCTuner</key><string>1.0</string>
+</dict>
+<key>IOKitPersonalities</key><dict><key>AppleS5L8960XSOCTuner</key><dict>
+<key>CFBundleIdentifier</key><string>com.apple.driver.AppleS5L8960XSOCTuner</string>
+<key>IOClass</key><string>AppleS5L8960XSOCTuner</string>
+<key>IOProviderClass</key><string>ApplePMGRNub</string>
+<key>IONameMatch</key><string>soc-tuner,s5l8960x</string>
+<key>IOPlatformQuiesceAction</key><integer>88000</integer>
+<key>IOPlatformActiveAction</key><integer>88000</integer>
+</dict></dict>
+</dict></plist>

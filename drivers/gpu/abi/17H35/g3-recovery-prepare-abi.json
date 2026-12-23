@@ -1,0 +1,49 @@
+{
+  "native": {
+    "16H88": {
+      "restart": {
+        "address": "0xfffffff00875d780",
+        "size": 392
+      },
+      "mark_queued": {
+        "address": "0xfffffff00874adf8",
+        "size": 136
+      },
+      "context_reset": {
+        "address": "0xfffffff00871d730",
+        "size": 156
+      },
+      "completion_signal": {
+        "address": "0xfffffff008731d34",
+        "size": 32
+      }
+    },
+    "17H35": {
+      "mark_queued": {
+        "address": "0xfffffff00687fbb0",
+        "size": 152
+      },
+      "context_reset": {
+        "address": "0xfffffff006849070",
+        "size": 156
+      },
+      "channel_register": {
+        "address": "0xfffffff0068434a0",
+        "size": 132
+      }
+    }
+  },
+  "verification": {
+    "status": "passed",
+    "test": "tests/test_recovery_prepare.py",
+    "evidence": "local/gpu/tests/recovery-prepare.json",
+    "log": "local/gpu/tests/recovery-prepare-final.log",
+    "cases": 1,
+    "elapsed_seconds": 1.885,
+    "comparison": "Full original restart prefix until native stop24; actual source family channel list, native firstPendingEvents16/allFinished31, wrapped FIFO35/0, native context189, cached G3 node stamps versus framework issued45, two complete127-word arrays, reserved127, 127 native notify49 bodies, 254 lower waitq wake endpoints, 127 actual native software error IRQ signals and one fence completion signal; complete GL195/196 pipeline and cleanup",
+    "provided": "Synthetic borrowed pending FIFO context/submission storage; donor lower endpoints; native source factory/lifetime endpoints, work-loop scheduling and kernel waitq primitives supplied. GPU completions CPU supplied by enclosing GL pipeline. No restart stop/power/reset/reboot execution in this test."
+  },
+  "hardware_execution": false,
+  "scope": "Only original recovery prefix: channel marking, stamp repair/notification and fence completion signal. Not a complete kick callback; firmware stop/power cycle/context/task/fence resets/reboot remain required. Source ABI sizes/virtual counts unchanged except renaming/typing existing context189.",
+  "stamps": "Use G3 nodes127 cached stamp, not framework issued45. If A differs set A and B to cached; otherwise preserve B. Notify all127 with currentA; reserved127 untouched."
+}

@@ -1,0 +1,199 @@
+//===-- metal_integer_math ------------------------------------------------===//
+// Copyright (c) 2015-2017 Apple Inc. All rights reserved
+//===----------------------------------------------------------------------===//
+
+#ifndef __METAL_INTEGER_MATH
+#define __METAL_INTEGER_MATH
+
+#include <metal_integer_math_utils>
+
+#pragma METAL internals : enable
+namespace metal
+{
+template <typename T, typename _E = void>
+struct _abs_impl;
+
+template <typename T>
+struct _abs_impl<T, typename enable_if<_is_integral<T>::value>::type>
+{
+  METAL_FUNC T operator()(T x) const thread
+  {
+    return __metal_abs(x);
+  }
+};
+
+template <typename T>
+struct _abs_impl<T, typename enable_if<is_floating_point<T>::value>::type>
+{
+  METAL_FUNC T operator()(T x) const thread
+  {
+    return __metal_fabs(x, _METAL_MAYBE_FAST_MATH);
+  }
+};
+
+template <typename T, typename _E = typename enable_if<_is_integral<T>::value || is_floating_point<T>::value>::type>
+METAL_FUNC T abs(T x)
+{
+  return _abs_impl<T>()(x);
+}
+
+template <typename T, typename _E = void>
+struct _max_impl;
+
+template <typename T>
+struct _max_impl<T, typename enable_if<is_integral<T>::value>::type>
+{
+  METAL_FUNC T operator()(T x, T y) const thread
+  {
+    return __metal_max(x, y);
+  }
+};
+
+template <typename T>
+struct _max_impl<T, typename enable_if<is_floating_point<T>::value>::type>
+{
+  METAL_FUNC T operator()(T x, T y) const thread
+  {
+    return __metal_fmax(x, y, _METAL_MAYBE_FAST_MATH);
+  }
+};
+
+template <typename T, typename U, typename _E = void>
+struct _max_type : _integer_math_binary_func_operand_type<T, U>
+{
+};
+template <>
+struct _max_type<float, bool, void>
+{
+  typedef float type;
+};
+template <typename T, typename U>
+using _max_type_t = typename _max_type<T, U>::type;
+template <typename T, typename U>
+struct _max_enable : bool_constant<!is_same<void, _max_type_t<T, U>>::value>
+{
+};
+
+template <typename T, typename U, typename _O = typename enable_if<_max_enable<T, U>::value, _max_type_t<T, U>>::type>
+METAL_FUNC _O max(T x, U y)
+{
+  return _max_impl<_O>()(_O(x), _O(y));
+}
+
+#if defined(__HAVE_MAX3__)
+template <typename T, typename _E = void>
+struct _max3_impl;
+
+template <typename T>
+struct _max3_impl<T, typename enable_if<_is_integral<T>::value>::type>
+{
+  METAL_FUNC T operator()(T x, T y, T z) const thread
+  {
+    return __metal_max3(x, y, z);
+  }
+};
+
+template <typename T>
+struct _max3_impl<T, typename enable_if<is_floating_point<T>::value>::type>
+{
+  METAL_FUNC T operator()(T x, T y, T z) const thread
+  {
+    return __metal_fmax3(x, y, z, _METAL_MAYBE_FAST_MATH);
+  }
+};
+
+template <typename T, typename _E = typename enable_if<_is_integral<T>::value || is_floating_point<T>::value>::type>
+METAL_FUNC T max3(T x, T y, T z)
+{
+  return _max3_impl<T>()(x, y, z);
+}
+#endif
+
+#if defined(__HAVE_MEDIAN3__)
+template <typename T, typename _E = void>
+struct _median3_impl;
+
+template <typename T>
+struct _median3_impl<T, typename enable_if<_is_integral<T>::value>::type>
+{
+  METAL_FUNC T operator()(T x, T y, T z) const thread
+  {
+    return __metal_median3(x, y, z);
+  }
+};
+
+template <typename T>
+struct _median3_impl<T, typename enable_if<is_floating_point<T>::value>::type>
+{
+  METAL_FUNC T operator()(T x, T y, T z) const thread
+  {
+    return __metal_fmedian3(x, y, z, _METAL_MAYBE_FAST_MATH);
+  }
+};
+
+template <typename T, typename _E = typename enable_if<_is_integral<T>::value || is_floating_point<T>::value>::type>
+METAL_FUNC T median3(T x, T y, T z)
+{
+  return _median3_impl<T>()(x, y, z);
+}
+#endif
+
+template <typename T, typename _E = void>
+struct _min_impl;
+
+template <typename T>
+struct _min_impl<T, typename enable_if<is_integral<T>::value>::type>
+{
+  METAL_FUNC T operator()(T x, T y) const thread
+  {
+    return __metal_min(x, y);
+  }
+};
+
+template <typename T>
+struct _min_impl<T, typename enable_if<is_floating_point<T>::value>::type>
+{
+  METAL_FUNC T operator()(T x, T y) const thread
+  {
+    return __metal_fmin(x, y, _METAL_MAYBE_FAST_MATH);
+  }
+};
+
+template <typename T, typename U, typename _O = typename enable_if<_integer_math_binary_func_enable<T, U>::value, _integer_math_binary_func_operand_type_t<T, U>>::type>
+METAL_FUNC _O min(T x, U y)
+{
+  return _min_impl<_O>()(_O(x), _O(y));
+}
+
+#if defined(__HAVE_MIN3__)
+template <typename T, typename _E = void>
+struct _min3_impl;
+
+template <typename T>
+struct _min3_impl<T, typename enable_if<_is_integral<T>::value>::type>
+{
+  METAL_FUNC T operator()(T x, T y, T z) const thread
+  {
+    return __metal_min3(x, y, z);
+  }
+};
+
+template <typename T>
+struct _min3_impl<T, typename enable_if<is_floating_point<T>::value>::type>
+{
+  METAL_FUNC T operator()(T x, T y, T z) const thread
+  {
+    return __metal_fmin3(x, y, z, _METAL_MAYBE_FAST_MATH);
+  }
+};
+
+template <typename T, typename _E = typename enable_if<_is_integral<T>::value || is_floating_point<T>::value>::type>
+METAL_FUNC T min3(T x, T y, T z)
+{
+  return _min3_impl<T>()(x, y, z);
+}
+#endif
+} // namespace metal
+#pragma METAL internals : disable
+
+#endif // __METAL_INTEGER_MATH

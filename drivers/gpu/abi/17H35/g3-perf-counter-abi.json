@@ -1,0 +1,69 @@
+{
+  "source": [
+    "include/AGXG3PerfCounterSampler.h",
+    "kernel/AGXG3PerfCounterSampler.cpp",
+    "include/AGXG3SharedUserClient.h",
+    "kernel/AGXG3SharedUserClient.cpp",
+    "kernel/AGXG3Shared.cpp",
+    "kernel/AGXG3B0Accelerator.cpp",
+    "kernel/AGXG3MetalRuntime.cpp",
+    "kernel/AGXG3ServiceRuntime.cpp",
+    "kernel/AGXG3Service.cpp"
+  ],
+  "donor": "A7 16H88 AppleEmbeddedGPUDrivers133.6",
+  "parent": "Retained17H35 IOAccelSharedUserClient2; native init/attach/start/stop/close and Shared factory179/210",
+  "control_abi": {
+    "bytes": 24,
+    "selector": 14,
+    "donor_selector": 11,
+    "commands": "0 ownership,1 client buffer,2 reset,3 select,4 commit,5 size,6 copyout,7 mode,8 start,9 stop,10 available,11 consume"
+  },
+  "source_state": "ServiceRuntime owns a source pre-G10 sampler. No donor/G4P sampler object prefix or private owner offsets are consumed. Shared keeps its240-byte native prefix and440-byte source size; private mutex328, buffer map360 and owner marker368 are source-owned.",
+  "partition_table": "16H88 0xfffffff00881e710, seven partitions SOFTWARE/GLOBAL/TA/RAST/HUB_BIFPM/TPU/USC; original register pairs copied verbatim",
+  "counter_encoding": "64 sorted16-byte records, preserving selection order as output index;32-byte firmware records, up to2048 bytes",
+  "firmware_protocol": {
+    "shared_read": 82,
+    "shared_write": 86,
+    "shared_counter_list": 90,
+    "shared_counter_count": 2138,
+    "set_buffer": 4,
+    "mode": 5,
+    "start": 6,
+    "stop": 7,
+    "commit": 8,
+    "snapshot_bytes": 8192
+  },
+  "native_client_buffer_factory": "IOAccelSysMemory::withClientBuffer at0xfffffff00686d3b0; native VM validation, descriptor and allocation creation retained",
+  "memory_lifetime": "Shared owns prepared client map; sampler borrows it and owns prepared snapshot map/allocation. Type4 publication waits for firmware consumption before either mapping is completed/released. Service teardown after firmware stop releases mappings without sending new commands. Counts/indices use original shared fields; processor-cache operations use real native descriptors.",
+  "memory_safety_corrections": [
+    "Reject partition==7 before indexing the seven-partition table",
+    "Include8-byte prefix in copyout capacity check",
+    "Reuse the fixed snapshot while changing sampler ownership rather than overwriting its owning pointer",
+    "Pin a still-prepared buffer after firmware-unbind timeout until a later confirmed unbind or firmware stop; unbind a previous owner before reusing the fixed snapshot"
+  ],
+  "service_control": "Original8747b44 idle timer cancellation/wake and original setGFXDeviceBusy panic branch execute in the native gate. Enqueue/kick execute under that gate; optional consumption wait follows gate release.",
+  "evidence": [
+    "16H88 8778a50/8778a74/8778aa8/8778ab0/8778d98",
+    "16H88 876b6a8/876b7a4/876bc40/876bccc/876bdd0/876be5c/876c010/876c0e4",
+    "16H88 8771384/87718c8/8771aa8/8771b0c/8771b34/8771b48/8771b9c",
+    "16H88 8759bb8/875a748/8747b44",
+    "17H35 6858ad8/6858c4c/685a5f0/685a640/68a9534/68a956c",
+    "16H88 873b71c/873ba8c render stream hooks",
+    "16H88 874bbc4/877d428 CL/TA stream hooks",
+    "16H88 874e558..874e598 and87650f8..876513c synchronous sampler policy",
+    "16H88 877158c..87715b4 and8771810..8771824 request flags -> identity HAL32 -> sampler53",
+    "16H88 873c830/873cc70..873cc80 PerfCtrPartitionInfoList"
+  ],
+  "remaining": [
+    "Optional debug raw-address firmware interface mode"
+  ],
+  "validation": {
+    "compiled_and_linked": true,
+    "runtime_tested": false,
+    "hardware_execution": false,
+    "note": "User forbids tests and device operations during touch testing"
+  },
+  "notification": "Native13 selector15 dispatch registers the real IOAccelBlockFencePort2 at Shared240; native init retains async references and native free releases them. Native block-fence retirement supplies actual completion notifications. The original optional immediate status callback is absent with normal initial flags0.",
+  "submission_state": "Original sampler54/52 drive the live TA/render/CL stream configurations. Normal active=0; controls1/7/8/9 publish state under family serialization. Flags come from request word3 (identity HAL32), not counter count. active&&(flags&2) enables native GL/Metal submitter event waits; original normal synchronous policy is preserved.",
+  "partition_query": "Original property PerfCtrPartitionInfoList via copyProperty(const char*), native13 slot41; returns retained OSArray with current free counts. Unknown keys use the actual inherited IORegistryEntry implementation."
+}

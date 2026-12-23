@@ -1,0 +1,127 @@
+{
+  "0xfffffff0080b0dc4": {
+    "cell": "0xfffffff007482a20",
+    "target": "0xfffffff007fed274",
+    "symbol": "_n51_wifi_core_code_fffffff007fed274"
+  },
+  "0xfffffff0080b0dfc": {
+    "cell": "0xfffffff007482a58",
+    "target": "0xfffffff007fed2a4",
+    "symbol": "_n51_wifi_core_code_fffffff007fed2a4"
+  },
+  "0xfffffff0080b118c": {
+    "cell": "0xfffffff007482c28",
+    "target": "0xfffffff007c5e360",
+    "symbol": "__ZN9IOService18systemWillShutdownEj"
+  },
+  "0xfffffff0080b11f4": {
+    "cell": "0xfffffff007482c60",
+    "target": "0xfffffff007fed364",
+    "symbol": "_n51_wifi_core_code_fffffff007fed364"
+  },
+  "0xfffffff0080b1224": {
+    "cell": "0xfffffff00748fa70",
+    "target": "0xfffffff0088e5330",
+    "symbol": "__ZN18AppleUSBHSICDevice10gMetaClassE"
+  },
+  "0xfffffff0080b1628": {
+    "cell": "0xfffffff0073e0928",
+    "target": "0xfffffff0088dc738",
+    "symbol": "__ZN6OSData10gMetaClassE"
+  },
+  "0xfffffff0080b1c10": {
+    "cell": "0xfffffff007482c68",
+    "target": "0xfffffff007fed538",
+    "symbol": "_n51_wifi_core_code_fffffff007fed538"
+  },
+  "0xfffffff0080b2178": {
+    "cell": "0xfffffff007482e20",
+    "target": "0xfffffff007fed588",
+    "symbol": "_n51_wifi_core_code_fffffff007fed588"
+  },
+  "0xfffffff0080b298c": {
+    "cell": "0xfffffff007482f28",
+    "target": "0xfffffff007fed6a0",
+    "symbol": "_n51_wifi_core_code_fffffff007fed6a0"
+  },
+  "0xfffffff0080b2ad4": {
+    "cell": "0xfffffff007482f30",
+    "target": "0xfffffff007fed794",
+    "symbol": "_n51_wifi_core_code_fffffff007fed794"
+  },
+  "0xfffffff0080b3c90": {
+    "cell": "0xfffffff0073e1120",
+    "target": "0xfffffff0088dc808",
+    "symbol": "__ZN8OSNumber10gMetaClassE"
+  },
+  "0xfffffff0080b42f4": {
+    "cell": "0xfffffff0087cadb8",
+    "target": "0xfffffff00726e046",
+    "symbol": "L_n51_hsic_string_fffffff00726e046"
+  },
+  "0xfffffff0080b430c": {
+    "cell": "0xfffffff007478130",
+    "target": "0xfffffff0088e3a68",
+    "symbol": "__ZN11CCLogStream10gMetaClassE"
+  },
+  "0xfffffff0080b4364": {
+    "cell": "0xfffffff0087cadc0",
+    "target": "0xfffffff00726e056",
+    "symbol": "L_n51_hsic_string_fffffff00726e056"
+  },
+  "0xfffffff0080b43c4": {
+    "cell": "0xfffffff0087cadc8",
+    "target": "0xfffffff00726e060",
+    "symbol": "L_n51_hsic_string_fffffff00726e060"
+  },
+  "0xfffffff0080b50ec": {
+    "cell": "0xfffffff007489ab8",
+    "target": "0xfffffff0088e4d30",
+    "symbol": "_n51_wifi_core_data_fffffff0088e4d30"
+  },
+  "0xfffffff0080bd744": {
+    "cell": "0xfffffff007490aa8",
+    "target": "0xfffffff0088e53c8",
+    "symbol": "_n51_wifi_shim_data_fffffff0088e53c8"
+  },
+  "0xfffffff0080c1bf8": {
+    "cell": "0xfffffff0073e18f8",
+    "target": "0xfffffff0088dc8d0",
+    "symbol": "__ZN8OSString10gMetaClassE"
+  },
+  "0xfffffff0080c1c18": {
+    "cell": "0xfffffff0073e0ad8",
+    "target": "0xfffffff0088dc760",
+    "symbol": "__ZN12OSDictionary10gMetaClassE"
+  },
+  "0xfffffff0080c1c30": {
+    "cell": "0xfffffff0073e0368",
+    "target": "0xfffffff0088dc698",
+    "symbol": "__ZN7OSArray10gMetaClassE"
+  },
+  "0xfffffff0080c1c3c": {
+    "cell": "0xfffffff0073e0258",
+    "target": "0xfffffff0088dc670",
+    "symbol": "__ZN8OSObject10gMetaClassE"
+  },
+  "0xfffffff0080c2000": {
+    "cell": "0xfffffff0073e18f8",
+    "target": "0xfffffff0088dc8d0",
+    "symbol": "__ZN8OSString10gMetaClassE"
+  },
+  "0xfffffff0080c2db0": {
+    "cell": "0xfffffff0073e18f8",
+    "target": "0xfffffff0088dc8d0",
+    "symbol": "__ZN8OSString10gMetaClassE"
+  },
+  "0xfffffff0080c2de8": {
+    "cell": "0xfffffff0073e0368",
+    "target": "0xfffffff0088dc698",
+    "symbol": "__ZN7OSArray10gMetaClassE"
+  },
+  "0xfffffff0080c3140": {
+    "cell": "0xfffffff0073e18f8",
+    "target": "0xfffffff0088dc8d0",
+    "symbol": "__ZN8OSString10gMetaClassE"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "target": "iOS13.7 arm64 / A7 channel power/timer dispatch wrappers",
+  "source_class": "AGXG3ChannelDispatch",
+  "instance_bytes": 72,
+  "native": {
+    "16H88": {
+      "functions": {
+        "0xfffffff008747814": {
+          "address": "0xfffffff008747814",
+          "size": 272
+        },
+        "0xfffffff008747924": {
+          "address": "0xfffffff008747924",
+          "size": 272
+        },
+        "0xfffffff008747a34": {
+          "address": "0xfffffff008747a34",
+          "size": 272
+        },
+        "0xfffffff00876843c": {
+          "address": "0xfffffff00876843c",
+          "size": 12
+        },
+        "0xfffffff008760944": {
+          "address": "0xfffffff008760944",
+          "size": 224
+        },
+        "0xfffffff007c74e08": {
+          "address": "0xfffffff007c74e08",
+          "size": 20
+        },
+        "0xfffffff007c74fa8": {
+          "address": "0xfffffff007c74fa8",
+          "size": 140
+        }
+      }
+    },
+    "17H35": {
+      "functions": {
+        "0xfffffff0076308c8": {
+          "address": "0xfffffff0076308c8",
+          "size": 20
+        },
+        "0xfffffff007630a40": {
+          "address": "0xfffffff007630a40",
+          "size": 140
+        }
+      }
+    }
+  },
+  "native16H88": {
+    "wrappers": {
+      "TA": "0xfffffff008747814",
+      "3D": "0xfffffff008747924",
+      "CL": "0xfffffff008747a34"
+    },
+    "owner_fields": {
+      "firmware": 3416,
+      "idle_timer": 3504,
+      "idle_pending": 3512,
+      "statistics_timer": 3536,
+      "statistics_pending": 3544,
+      "flags": 3560,
+      "power_state": 4713
+    },
+    "firmware_fields": {
+      "busy": 467
+    },
+    "idle_feature_bit": 8,
+    "idle_getter285": "0xfffffff00876843c",
+    "full_wake207": "0xfffffff008743948",
+    "setGFXDeviceBusy69": "0xfffffff008760944"
+  },
+  "timer_ABI": {
+    "16H88": {
+      "setTimeoutMS_slot": 29,
+      "cancelTimeout_slot": 38,
+      "setTimeoutMS": "0xfffffff007c74e08",
+      "cancelTimeout": "0xfffffff007c74fa8"
+    },
+    "17H35": {
+      "vtable_address_point": "0xfffffff0070a4db0",
+      "setTimeoutMS_slot": 30,
+      "cancelTimeout_slot": 39,
+      "setTimeoutMS": "0xfffffff0076308c8",
+      "cancelTimeout": "0xfffffff007630a40"
+    },
+    "instance_bytes": 96,
+    "field_offsets": {
+      "callout_entry": 72,
+      "abstime": 80,
+      "expansion": 88
+    },
+    "period_ms": 1000,
+    "evidence": "Old setTimeoutMS body matched mother after virtual slot displacement, then old cancelTimeout and all wrappers decompiled/exported. Execute actual timer MS/cancel bodies on both versions; lower thread-call scheduling endpoint supplied."
+  },
+  "inputs": {
+    "bytes": 72,
+    "fields": {
+      "accelerator": 0,
+      "runtime": 8,
+      "kick": 16,
+      "state": 24,
+      "event_state": 32,
+      "idle_timer": 40,
+      "statistics_timer": 48,
+      "interval_seconds": 64,
+      "wake": 56
+    }
+  },
+  "state": {
+    "bytes": 4,
+    "fields": {
+      "debug_flags": 0,
+      "idle_timer_pending": 1,
+      "statistics_timer_pending": 2,
+      "firmware_busy": 3
+    }
+  },
+  "flow": [
+    "Skip power block only if (debug_flags & 0x12)==0x10",
+    "If idle timer pending: clear flag then native cancelTimeout; otherwise power_state2 and live idlePowerOff flag invoke concrete AGXG3Wake normal-mode implementation",
+    "Re-read live feature flag after wake; !idlePowerOff && !firmware_busy executes the donor unimplemented setGFXDeviceBusy panic",
+    "Generate descriptor from actual source channel and saved write, then call actual native-gated source runtime.submitWorkChannel",
+    "If statistics timer not pending: set flag then native setTimeoutMS(1000) and return that result; otherwise return firmware submission result"
+  ],
+  "integration": "configure copies borrowed inputs; source owner copies fence environment pointing to static production dispatch callback. Actual fence gate calls production dispatch; inner runtime gate nests normally. Owner/device prefix and source channel layouts unchanged.",
+  "validation": {
+    "test": "tests/test_channel_dispatch.py",
+    "complete_original_wrapper_comparisons": 870,
+    "actual_fifo_fence_transport_cases": 4,
+    "gpu_page_shifts": [
+      12,
+      14
+    ],
+    "provided": "Full wake effects, system thread-call scheduling, IOSurface callback, prepared GPU work/context data, register/firmware responses and CPU consumption/stamps"
+  },
+  "incomplete": "AGXG3Wake implements normal optional-interface-absent wake and is now a typed input at56. Service PM initialization/full scheduler integration, optional firmware interface/debug mode, timer actions/service lifetime, real GL/service creation and hardware remain incomplete.",
+  "wake_ABI": "g3-wake-abi.json",
+  "B0_owner": {
+    "class": "AGXG3B0Accelerator",
+    "dispatch_offset": 4712,
+    "wake_offset": 4784,
+    "evidence": "local/gpu/tests/gl-production-pipeline.json",
+    "scope": "Active submission path and same-state PM; source endpoint and wake are embedded, system dependencies borrowed; cold lifecycle not verified"
+  }
+}

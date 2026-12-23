@@ -1,0 +1,102 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "functions": {
+    "texture_builder": {
+      "address": "0xfffffff0068a6c8c",
+      "size": 472
+    },
+    "texture_resource_producer": {
+      "address": "0xfffffff0068a6a68",
+      "size": 548
+    }
+  },
+  "allocation": {
+    "class": "AGXAllocation",
+    "instance_size": 464,
+    "native_super": "IOAccelSysMemory",
+    "writes": {
+      "mode": 400,
+      "plane0": 408,
+      "plane1": 430,
+      "second_plane": 452,
+      "control": 453,
+      "trailing_bytes": 456
+    },
+    "preserves": "All other allocation fields, including padding at 401..407 and 454..455"
+  },
+  "resource_input": {
+    "class": "IOAccelResource2/AGXResource texture fields",
+    "fields": {
+      "factor": 164,
+      "width_u16": 168,
+      "height_u16": 170,
+      "slices_u16": 172,
+      "block_bytes_u16": 208
+    },
+    "backing": "Caller supplies the active native allocation. The original oracle executes IOAccelResource2 backing selection and chooses +136 when nonzero, otherwise +128; type identities are supplied"
+  },
+  "create_info_prefix": {
+    "used_bytes": 112,
+    "flags_offset": 96,
+    "trailing_bytes_offset": 104,
+    "flags": {
+      "sample_shift": "bits 1..3",
+      "alignment_log": "bits 4..6",
+      "second_plane": "bit 7",
+      "first_plane_block_bytes": "(bits 8..9 + 1) << sample_shift",
+      "second_plane_block_bytes": "(bits 10..11 + 1) << sample_shift",
+      "dimension_flag": "bit 12",
+      "dimension2_flag": "bit 13",
+      "block_width": "bits 15..18",
+      "block_height": "bits 19..22",
+      "levels": "bits 23..26",
+      "mode": "bits 30..31 of low 32 bits",
+      "include_trailing_bytes": "bit 32"
+    }
+  },
+  "builder": {
+    "result_bytes": 22,
+    "input_record_bytes": 28,
+    "original_abi": "X0 output, W1/W2 dimensions, W3/W4 block dimensions, W5 slices, W6 block bytes, W7 levels; packed incoming stack offsets 0 alignment log, 1 dimension flag, 2 dimension2 flag, 4 u32 unit bytes, 8 mode",
+    "page_sizes": "Unit bytes come from GPU page size. Geometry threshold comes from CPU PAGE_SHIFT_CONST",
+    "partial_writes": "Always writes fields 0..8,14..20. Returns without changing factor9/log/tile/dimension fields when native branches select it; byte21 is untouched",
+    "original_early_returns": [
+      "levels >= 2 and slices >= 2 and full u32 unit_bytes > 4096 and mode == 0",
+      "u32(blocks_x * block_bytes * blocks_y) < CPU page bytes, or signed CPU page bytes < u16(unit_bytes)"
+    ],
+    "geometry": "Native block rounding, three-byte element adjustment, ceil-log split, forced minimum five tile bits and signed factor division; u32 multiplication/shift wrapping retained"
+  },
+  "producer": {
+    "initialization": "Zero two 22-byte local records before building",
+    "slices": "Use factor * slices, except factor > 1 and slices > 1 selects factor 1; truncate to u16",
+    "single_plane": "block bytes = u8(resource block bytes << sample_shift); second record remains zero",
+    "dual_plane": "Build both records with the two bit-field block byte values; resource dimensions remain as native input",
+    "trailing": "Write create-info trailing bytes only for bit32; otherwise zero",
+    "control": "Copy caller byte at allocation+453 without assigning unsupported semantics"
+  },
+  "source": [
+    "include/AGXG3Allocation.h",
+    "kernel/AGXG3Allocation.cpp",
+    "include/AGXG3MemoryLayout.h",
+    "kernel/AGXG3MemoryLayout.c"
+  ],
+  "validation": {
+    "test": "tests/test_texture_resource.py",
+    "evidence": "local/gpu/tests/texture-resource-oracle.json",
+    "cases": [
+      "2048 direct native builder comparisons on zero/nonzero output; partial writes preserved",
+      "512 complete native texture resource producer comparisons of all 464 allocation bytes",
+      "32 texture description -> allocation -> native parameter factory -> actual family init/address/wire/release cases; all GPU PTEs compared with original mapper over 4 CPU/GPU page combinations"
+    ],
+    "provided": "Native objects/attributes, prepared descriptor/physical segments, system heap and type identities; hardware inputs/stamps supplied by inherited fixture. No actual GPU execution"
+  },
+  "incomplete": [
+    "Actual resource object/user-client creation and resource association",
+    "Native accelerator/resource factory hooks and submission scheduling",
+    "User client resource creation validation against actual user-mode plugins",
+    "DART/coherency/hardware invalidation and GPU completion/rendering"
+  ],
+  "hardware_execution": false,
+  "allocation_object": "g3-allocation-abi.json"
+}

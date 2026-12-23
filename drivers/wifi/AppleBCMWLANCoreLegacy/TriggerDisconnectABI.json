@@ -1,0 +1,217 @@
+{
+  "author": "Apple Inc. (original Legacy trigger-disconnect policy)",
+  "entry": "0xfffffff008043b1c",
+  "original_words": 282,
+  "boolean_property": {
+    "key": "IO80211InterfaceTriggeredDisconnectEn",
+    "original_string": "0xfffffff0072525b1",
+    "cast_meta": {
+      "cell": "0xfffffff0073e0538",
+      "target": "0xfffffff0088dc6c0",
+      "symbol": "__ZN9OSBoolean10gMetaClassE"
+    },
+    "getter": {
+      "class": "OSBoolean",
+      "old_slot": 14,
+      "native_slot": 15,
+      "original_entry": "0xfffffff007bde6dc",
+      "native_entry": "0xfffffff0075bc184",
+      "common_bytes": "00304039c0035fd6"
+    },
+    "manual_virtual_load": {
+      "0xfffffff008043e30": {
+        "function": "0xfffffff008043b1c",
+        "owner": "OSBoolean",
+        "slot": 14,
+        "evidence": "TriggerDisconnectABI.json: same property actual Source writer safeMetaCasts OSBoolean and stores through public bool setProperty; preserve original unchecked nonnull reader and byte getter14->15"
+      }
+    },
+    "scope": "Actual Source property contract and exact getter; no new runtime cast or assumption about arbitrary external property replacement"
+  },
+  "router_methods": [
+    {
+      "original_entry": "0xfffffff007857734",
+      "native_entry": "0xfffffff0072f9ae0",
+      "symbol": "_ifnet_inet_defrouter_llreachinfo",
+      "family": 2,
+      "original_bytes": "a00000b4e20301aa610000b4e1031f32ab650214c0028052c0035fd6",
+      "native_bytes": "a00000b4e20301aa610000b441008052f7fd0114c0028052c0035fd6"
+    },
+    {
+      "original_entry": "0xfffffff007857750",
+      "native_entry": "0xfffffff0072f9afc",
+      "symbol": "_ifnet_inet6_defrouter_llreachinfo",
+      "family": 30,
+      "original_bytes": "a00000b4e20301aa610000b4e10f1f32a4650214c0028052c0035fd6",
+      "native_bytes": "a00000b4e20301aa610000b4c1038052f0fd0114c0028052c0035fd6"
+    }
+  ],
+  "router_output": {
+    "bytes": 112,
+    "address_offset": 36,
+    "address_capacity": 64,
+    "source_reads": [
+      {
+        "pc": "0xfffffff008043cc4",
+        "offset": 36,
+        "bytes": 2
+      },
+      {
+        "pc": "0xfffffff008043ccc",
+        "offset": 38,
+        "bytes": 2
+      },
+      {
+        "pc": "0xfffffff008043cd4",
+        "offset": 40,
+        "bytes": 2
+      },
+      {
+        "pc": "0xfffffff008043d48",
+        "offset": 36,
+        "bytes": 2
+      },
+      {
+        "pc": "0xfffffff008043d50",
+        "offset": 38,
+        "bytes": 2
+      },
+      {
+        "pc": "0xfffffff008043d58",
+        "offset": 40,
+        "bytes": 2
+      },
+      {
+        "pc": "0xfffffff008043ee8",
+        "offset": 36,
+        "bytes": 2
+      },
+      {
+        "pc": "0xfffffff008043eec",
+        "offset": 38,
+        "bytes": 2
+      },
+      {
+        "pc": "0xfffffff008043ef0",
+        "offset": 40,
+        "bytes": 2
+      },
+      {
+        "pc": "0xfffffff008043f34",
+        "offset": 36,
+        "bytes": 2
+      },
+      {
+        "pc": "0xfffffff008043f38",
+        "offset": 38,
+        "bytes": 2
+      },
+      {
+        "pc": "0xfffffff008043f3c",
+        "offset": 40,
+        "bytes": 2
+      }
+    ],
+    "header": "kernel/bsd/net/kpi_interface.h",
+    "target_layout_source": "local/wifi/router-info-layout.c",
+    "target_layout_object": "local/wifi/router-info-layout.o",
+    "native_common_zero": {
+      "entry": "0xfffffff00737933c",
+      "bytes": "e00313aa010e8052dff0f497"
+    },
+    "original_common_zero": {
+      "entry": "0xfffffff0078f0e64",
+      "bytes": "e10b1c32e00313aa15a2f297"
+    }
+  },
+  "instruction_evidence": [
+    {
+      "pc": "0xfffffff007ff5860",
+      "bytes": "019d42f9",
+      "instruction": "ldr x1, [x8, #0x538]"
+    },
+    {
+      "pc": "0xfffffff007ff5864",
+      "bytes": "f78cef97",
+      "instruction": "bl #0xfffffff007bd8c40"
+    },
+    {
+      "pc": "0xfffffff007ff5878",
+      "bytes": "083940f9",
+      "instruction": "ldr x8, [x8, #0x70]"
+    },
+    {
+      "pc": "0xfffffff007ff587c",
+      "bytes": "00013fd6",
+      "instruction": "blr x8"
+    },
+    {
+      "pc": "0xfffffff007ff5884",
+      "bytes": "086940f9",
+      "instruction": "ldr x8, [x8, #0xd0]"
+    },
+    {
+      "pc": "0xfffffff007ff5894",
+      "bytes": "e2030032",
+      "instruction": "mov w2, #1"
+    },
+    {
+      "pc": "0xfffffff007ff589c",
+      "bytes": "02008052",
+      "instruction": "mov w2, #0"
+    },
+    {
+      "pc": "0xfffffff007ff58a4",
+      "bytes": "00013fd6",
+      "instruction": "blr x8"
+    },
+    {
+      "pc": "0xfffffff008043c88",
+      "bytes": "e20b1c32",
+      "instruction": "mov w2, #0x70"
+    },
+    {
+      "pc": "0xfffffff008043c98",
+      "bytes": "e1230191",
+      "instruction": "add x1, sp, #0x48"
+    },
+    {
+      "pc": "0xfffffff008043c9c",
+      "bytes": "a64ee097",
+      "instruction": "bl #0xfffffff007857734"
+    },
+    {
+      "pc": "0xfffffff008043d0c",
+      "bytes": "e20b1c32",
+      "instruction": "mov w2, #0x70"
+    },
+    {
+      "pc": "0xfffffff008043d1c",
+      "bytes": "e1230191",
+      "instruction": "add x1, sp, #0x48"
+    },
+    {
+      "pc": "0xfffffff008043d20",
+      "bytes": "8c4ee097",
+      "instruction": "bl #0xfffffff007857750"
+    },
+    {
+      "pc": "0xfffffff008043e30",
+      "bytes": "083940f9",
+      "instruction": "ldr x8, [x8, #0x70]"
+    },
+    {
+      "pc": "0xfffffff008043e34",
+      "bytes": "00013fd6",
+      "instruction": "blr x8"
+    }
+  ],
+  "contracts": [
+    "Keep the actual nonnull bool-property reader and native OSBoolean14->15 byte getter; original writer first checks OSBoolean then writes through bool setProperty26. No added type check,guard or flag default",
+    "Both public router wrappers preserve ifnet/output arguments,EINVAL22 on NULL,AF2/30 and common112-byte output. Native route/ifnet private layouts remain inside native networking code",
+    "ARM64 compile-time layout proves112 bytes and MAC offset36/capacity64. The original Source caller zeroes112 bytes and reads only twelve UInt16 MAC positions36/38/40 across IPv4/IPv6 checks and logs; no other output field is reinterpreted",
+    "Preserve original RSSI checks,four-entry32-byte history selection,UInt32 retry/failure arithmetic,ARP/ND counters,reachability thresholds,time comparison,property/force-flag branches and0/1 result; no new bounds or policy"
+  ],
+  "scope": "Complete original282 words,actual Source property writer,native public wrappers/output ABI and Source MAC reads only; no route query,property mutation,disconnect decision execution,emulation or driver code run",
+  "hardware_verified": false
+}

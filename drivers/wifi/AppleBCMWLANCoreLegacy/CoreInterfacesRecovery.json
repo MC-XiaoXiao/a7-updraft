@@ -1,0 +1,276 @@
+{
+  "author": "Apple Inc.",
+  "status": "Eleven main Core methods and five helpers restored, compiled and jointly linked; complete driver remains unfinished",
+  "source_ranges": [
+    [
+      "0xfffffff007ffd460",
+      "0xfffffff007ffd4f0"
+    ],
+    [
+      "0xfffffff007ffde60",
+      "0xfffffff007ffe014"
+    ],
+    [
+      "0xfffffff007ffe52c",
+      "0xfffffff007ffe558"
+    ],
+    [
+      "0xfffffff007ffe998",
+      "0xfffffff007ffec8c"
+    ],
+    [
+      "0xfffffff007ffec8c",
+      "0xfffffff007ffecfc"
+    ],
+    [
+      "0xfffffff008000548",
+      "0xfffffff008000798"
+    ],
+    [
+      "0xfffffff008000798",
+      "0xfffffff008000934"
+    ],
+    [
+      "0xfffffff0080011e4",
+      "0xfffffff00800161c"
+    ],
+    [
+      "0xfffffff00800161c",
+      "0xfffffff008001950"
+    ],
+    [
+      "0xfffffff00805d1f4",
+      "0xfffffff00805d264"
+    ],
+    [
+      "0xfffffff008062c38",
+      "0xfffffff008062ce4"
+    ],
+    [
+      "0xfffffff00806d118",
+      "0xfffffff00806d1c0"
+    ],
+    [
+      "0xfffffff007fcc330",
+      "0xfffffff007fcc338"
+    ],
+    [
+      "0xfffffff007ffa048",
+      "0xfffffff007ffa8a4"
+    ],
+    [
+      "0xfffffff007ffaa0c",
+      "0xfffffff007ffb4a4"
+    ],
+    [
+      "0xfffffff00800003c",
+      "0xfffffff008000548"
+    ],
+    [
+      "0xfffffff007ffa940",
+      "0xfffffff007ffaa0c"
+    ],
+    [
+      "0xfffffff007ffa8a4",
+      "0xfffffff007ffa918"
+    ],
+    [
+      "0xfffffff007ffa918",
+      "0xfffffff007ffa940"
+    ],
+    [
+      "0xfffffff007ffb794",
+      "0xfffffff007ffb844"
+    ],
+    [
+      "0xfffffff007ffb570",
+      "0xfffffff007ffb640"
+    ],
+    [
+      "0xfffffff007ffb6a4",
+      "0xfffffff007ffb770"
+    ],
+    [
+      "0xfffffff007ffb4a4",
+      "0xfffffff007ffb518"
+    ],
+    [
+      "0xfffffff007ffb844",
+      "0xfffffff007ffb86c"
+    ],
+    [
+      "0xfffffff007ffb640",
+      "0xfffffff007ffb6a4"
+    ],
+    [
+      "0xfffffff007ffb518",
+      "0xfffffff007ffb570"
+    ],
+    [
+      "0xfffffff007ffb770",
+      "0xfffffff007ffb794"
+    ]
+  ],
+  "functions": 16,
+  "switch_tables": 11,
+  "main_core_methods": 11,
+  "helper_functions": 5,
+  "original_words": 2750,
+  "switch_table_words": 332,
+  "source_words": 3082,
+  "page_consumers": 129,
+  "virtual_loads": 240,
+  "field_changes": 143,
+  "instance_size_patches": {
+    "0xfffffff008062c5c": [
+      728,
+      736
+    ],
+    "0xfffffff00806d138": [
+      2560,
+      2568
+    ]
+  },
+  "legacy_layout_contracts": {
+    "AppleBCMWLANGASManager": {
+      "reference_instance_bytes": 3808,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANScanManager": {
+      "reference_instance_bytes": 2216,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANBSSBeacon": {
+      "reference_instance_bytes": 1488,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANJoinManager": {
+      "reference_instance_bytes": 456,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANNetManager": {
+      "reference_instance_bytes": 4832,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANConfigManager": {
+      "reference_instance_bytes": 784,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANIO80211APSTAInterface": {
+      "reference_instance_bytes": 728,
+      "base": "AppleBCMWLANIO80211VirtualInterface",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANProximityInterface": {
+      "reference_instance_bytes": 2560,
+      "base": "AppleBCMWLANIO80211VirtualInterface",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    }
+  },
+  "constants": {
+    "0xfffffff00701eb80": {
+      "bytes": 8
+    },
+    "0xfffffff007043c80": {
+      "bytes": 8
+    },
+    "0xfffffff007043998": {
+      "bytes": 16
+    },
+    "0xfffffff0070433d4": {
+      "bytes": 80
+    },
+    "0xfffffff007043990": {
+      "bytes": 4
+    }
+  },
+  "string_tables": {},
+  "pending_global_initializers": {
+    "0xfffffff0088e4c40": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4c40",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007488380": {
+      "symbol": "_n51_wifi_core_data_fffffff007488380",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4ce0": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4ce0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007488ff8": {
+      "symbol": "_n51_wifi_core_data_fffffff007488ff8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    }
+  },
+  "imports": 35,
+  "abi": "LegacyVirtualInterfaceABI.json",
+  "dispatch_proof": "CoreInterfacesDispatchEvidence.json",
+  "switches": "CoreInterfacesSwitches.json",
+  "operations": "Restore interface queries, scan/join restrictions, APSTA and Proximity creation paths, both virtual ioctl dispatchers and country handling. Preserve original role rejection, null checks, cleanup order and allocation failure behavior",
+  "factories": "APSTA allocation728->736 and Proximity2560->2568. Native P2P C2 is reused after unique vptr proof. Legacy subclass tables/meta objects remain explicit source dependencies",
+  "core_services_correction": "New factory type evidence exposed two untyped ID reads in existing Core service method7ff91f4. Both7ff9420/7ff9468 now use232 instead of224; CoreServices source/object/record regenerated",
+  "static_page_audit": {
+    "page_definitions": 129,
+    "unsupported_semantic_reads": {},
+    "possible_call_arguments": {}
+  },
+  "static_indirect_audit": {
+    "calls": 50,
+    "unreviewed_origins": {},
+    "scope": "Original CFG, all switch successors and register clobbers; every target must originate from the explicitly migrated virtual loads"
+  },
+  "verification": {
+    "kind": "Compile, link and static ABI/CFG audit only",
+    "tests": 0,
+    "scenarios": 0,
+    "status": "compiled-and-statically-verified",
+    "switch_tables": 11,
+    "relocated_switch_entries": 332,
+    "native_virtual_loads": 239,
+    "legacy_compatibility_loads": 1,
+    "compiled_field_or_name_offsets": 129,
+    "factory_size_patches": 2,
+    "functions": 16,
+    "scope": "Compilation and linked bytes only; no driver instructions executed, no functional tests or device access",
+    "hardware_verified": false
+  },
+  "joint_partial_link": {
+    "objects": 54,
+    "remaining_virtual_methods": 0,
+    "remaining_helpers_or_data": 17,
+    "scope": "Current source symbol closure after native kernel runtime API bindings; original unit code and static checks unchanged"
+  },
+  "hardware_verified": false,
+  "selection_stage_joint_partial_link": {
+    "objects": 38,
+    "remaining_virtual_methods": 9,
+    "remaining_helpers_or_data": 65
+  }
+}

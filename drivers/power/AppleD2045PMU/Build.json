@@ -1,0 +1,35 @@
+{
+  "abi": "d2045-pmu",
+  "vtable_checks": {
+    "IOService": "IOService",
+    "IOInterruptController": "IOInterruptController",
+    "AppleDialogPMU": "AppleDialogPMU",
+    "AppleD2045PMU": "AppleD2207PMU",
+    "AppleARMFunction": "AppleARMFunction",
+    "AppleARMFunctionCharger": "AppleARMFunctionCharger",
+    "AppleD2045PMUPowerSource": "AppleARMFunctionCharger",
+    "D2045Function": "AppleARMFunction",
+    "AppleD2045PMUGPIOFunction": "AppleARMFunction",
+    "AppleD2045PMUGPIOConfigFunction": "AppleARMFunction",
+    "AppleD2045PMULDOFunction": "AppleARMFunction",
+    "AppleD2045PMUADCFunction": "AppleARMFunction",
+    "AppleD2045PMUSTATFunction": "AppleARMFunction",
+    "AppleARMRTC": "AppleARMRTC",
+    "AppleD2045PMURTC": "AppleARMRTC",
+    "AppleARMPWM": "AppleARMPWM",
+    "AppleD2045PMUPWM": "AppleARMPWM",
+    "AppleD2045PMURegisterFunction": "AppleARMFunction",
+    "AppleD2045PMUUARTFunction": "AppleARMFunction"
+  },
+  "runtime_roots": [
+    "com.apple.driver.AppleTriStar"
+  ],
+  "source_units": [
+    "AppleD2045PMU.cpp",
+    "Functions.cpp",
+    "ChargerEvents.cpp",
+    "PowerSource.cpp",
+    "RTC.cpp",
+    "PWM.cpp"
+  ]
+}

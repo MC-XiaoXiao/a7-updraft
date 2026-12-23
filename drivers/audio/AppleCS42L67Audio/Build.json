@@ -1,0 +1,11 @@
+{
+  "abi": "audio",
+  "vtable_checks": {},
+  "native_libraries": [
+    "com.apple.driver.AppleCS42L81Audio"
+  ],
+  "match_native_library_versions": true,
+  "source_units": [
+    "AppleCS42L67Audio.S"
+  ]
+}

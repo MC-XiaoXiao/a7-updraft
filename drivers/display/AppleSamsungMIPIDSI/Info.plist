@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>org.n51.driver.AppleSamsungMIPIDSI</string>
+	<key>CFBundleExecutable</key>
+	<string>AppleSamsungMIPIDSI</string>
+	<key>CFBundleName</key>
+	<string>AppleSamsungMIPIDSI</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleVersion</key>
+	<string>1.0.0</string>
+	<key>OSBundleCompatibleVersion</key>
+	<string>1.0.0</string>
+	<key>OSBundleRequired</key>
+	<string>Root</string>
+	<key>OSBundleLibraries</key>
+	<dict>
+		<key>com.apple.kpi.iokit</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.libkern</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.mach</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.bsd</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.unsupported</key>
+		<string>8.0</string>
+		<key>com.apple.driver.AppleARMPlatform</key>
+		<string>1.0.0</string>
+	</dict>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>AppleSamsungMIPIDSIController</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>org.n51.driver.AppleSamsungMIPIDSI</string>
+			<key>IOClass</key>
+			<string>AppleSamsungMIPIDSIController</string>
+			<key>IOProviderClass</key>
+			<string>AppleARMIODevice</string>
+			<key>IONameMatch</key>
+			<string>mipi-dsim-1,samsung</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,26 @@
+{
+  "0xfffffff008030494": {
+    "function": "0xfffffff008030478",
+    "owner": "AppleBCMWLANBusInterface",
+    "slot": 5,
+    "native_slot": 5
+  },
+  "0xfffffff0080305a8": {
+    "function": "0xfffffff00803054c",
+    "owner": "AppleBCMWLANBusInterface",
+    "slot": 4,
+    "native_slot": 4
+  },
+  "0xfffffff008032a78": {
+    "function": "0xfffffff008032a24",
+    "owner": "AppleBCMWLANLogger",
+    "slot": 14,
+    "native_slot": 15
+  },
+  "0xfffffff008032a94": {
+    "function": "0xfffffff008032a24",
+    "owner": "AppleBCMWLANLogger",
+    "slot": 5,
+    "native_slot": 5
+  }
+}

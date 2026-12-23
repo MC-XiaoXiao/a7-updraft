@@ -1,0 +1,159 @@
+{
+  "author": "Apple Inc.",
+  "status": "Main Core init/free/stop and two cleanup bodies recovered; full start/state-machine and complete driver remain incomplete",
+  "source_ranges": [
+    [
+      "0xfffffff007ff51fc",
+      "0xfffffff007ff57dc"
+    ],
+    [
+      "0xfffffff007ff86c8",
+      "0xfffffff007ff8728"
+    ],
+    [
+      "0xfffffff00801b400",
+      "0xfffffff00801b95c"
+    ]
+  ],
+  "original_words": 743,
+  "virtual_loads": 61,
+  "shifted_virtual_loads": 26,
+  "field_changes": 152,
+  "page_audit": {
+    "page_definitions": 41,
+    "unsupported_semantic_reads": {},
+    "possible_call_arguments": {}
+  },
+  "layout": {
+    "parent_bytes": [
+      944,
+      976
+    ],
+    "instance_bytes": [
+      9632,
+      9664
+    ],
+    "own_bytes": 8688,
+    "rule": "Translate only proved Core-owned fields/interior pointers by32; no secondary object private layout accessed",
+    "indexed_field": "Original7548-byte unaligned Qword store uses w8 index; change immediate7548 to7580 and preserve indexed store"
+  },
+  "parent_calls": {
+    "free": {
+      "old": "0xfffffff007fb68c0",
+      "native": "0xfffffff00646fd54",
+      "slots": [
+        13,
+        14
+      ]
+    },
+    "init": {
+      "old": "0xfffffff007fb690c",
+      "native": "0xfffffff00646fc28",
+      "slots": [
+        20,
+        21
+      ]
+    },
+    "stop": {
+      "old": "0xfffffff007fb6e04",
+      "native": "0xfffffff00646fda0",
+      "slots": [
+        86,
+        87
+      ]
+    },
+    "evidence": "Actual original/native IO80211Controller table entries. Init prologue leaves x1 unchanged through parent BLR, forwarding the dictionary; stop restores saved provider before parent tail call"
+  },
+  "init": {
+    "entry": "0xfffffff007ff522c",
+    "feature_flags": "bcom.feature.flags copies8bytes when present; otherwise0x800000. bcom.feature.wow=1 clearsbit1,0 setsbit1,other values preserve flags and optionally log",
+    "thread_options": "WTE writes field6776 only when present; bcom.wte.thread-priority writes6780, defaults-50. No thread creation in this method",
+    "panic_options": "factory and socramdump.disable require nonzero values. pqs/oqs/aqs/queuestall/soc are enabled by presence, including0. problem=0 setsmask0x40; nonzero storesfield1056",
+    "watchdog": "nowdogondisassoc disables field6680 by presence, including0",
+    "defaults": "Preserve exact literals and write widths; no blanket object clearing. Buffer6904..6939 and6944..6979 are cleared;6940..6943 remain untouched",
+    "constants": {
+      "0xfffffff007043ed0": "4b0000003c000000ffffffffffffffff",
+      "0xfffffff007043c58": "ffffffff03000000",
+      "0xfffffff007043ee0": "2c010000a0bb0d00ffffffff005c2605",
+      "0xfffffff007043c60": "4b00000087000000",
+      "0xfffffff007043c68": "a2030000d0070000"
+    },
+    "pointer_cells": {
+      "0xfffffff00747b3c8": "_n51_wifi_core_parent_free",
+      "0xfffffff00747b400": "_n51_wifi_core_parent_init",
+      "0xfffffff0087ca140": "L_n51_core_lifecycle_string_fffffff00723caf0",
+      "0xfffffff0087ca148": "L_n51_core_lifecycle_string_fffffff00723cb03",
+      "0xfffffff00747b610": "_n51_wifi_core_parent_stop"
+    },
+    "failure": "Parent failure logs class/method and returns0 before own defaults; original null-bus stop still faults. No new guard or fallback"
+  },
+  "cleanup": {
+    "entry": "0xfffffff00801b400",
+    "log_cleanup": "0xfffffff00801b8ac",
+    "order": "Release owned objects in source order; disable/remove/release interrupt and timer event sources; detach primary interface and release; stop/detach virtual interfaces; free64-byte buffer; disable/remove notifier; release workloop/taskmaster/bus",
+    "uart_boundary": "Keep original8075ca8 source dependency. Call with field2560 object, reread field afterward, release only if still nonnull, then clear; do not fabricate a UART cleanup body",
+    "notifier_field3376": {
+      "type": "IONotifier",
+      "operations": [
+        [
+          "disable",
+          15,
+          16
+        ],
+        [
+          "remove",
+          14,
+          15
+        ]
+      ],
+      "evidence": [
+        "Core start7ff7e28 calls7cdd838 then stores result to Core+3376 at7ff7e2c",
+        "7cdd838 returns root-domain registerInterest(gIOPriorityPowerStateInterest,callback,target,ref)",
+        "Original symbol init7c45624 assigns global88dd1d8 from IOPriorityPowerStateInterest",
+        "kernel/iokit/Kernel/IOPMrootDomain.cpp registerPrioritySleepWakeInterest returns IONotifier* from that exact registerInterest call",
+        "kernel/iokit/IOKit/IONotifier.h declares remove/disable/enable after OSObject; native OSObject inserts Dispatch at12"
+      ],
+      "ownership": "Preserve disable then remove. No extra explicit release is added"
+    },
+    "interface_prefix": "Only IOService-derived stop86->87/detach108->109 and OSObject release5 are used here; no interface private data assumption",
+    "conditional_clear": "Core2200..2215 is cleared only when pointer2208 was nonnull; nested cleanup releases only7568,7592,7608,7560,7576,7584"
+  },
+  "native_time_api": {
+    "old": "0xfffffff00775f250",
+    "native": "0xfffffff0071fb3f0",
+    "symbol": "_nanoseconds_to_absolutetime",
+    "evidence": "Both actual22-word instruction bodies have identical arithmetic and output-pointer contract; only runtime frequency global changes8794000->76b4000. Actual APIs executed from full init at five UInt32 frequencies",
+    "requested_nanoseconds": 2000000000
+  },
+  "verification": {
+    "tests": 9,
+    "scenarios": 245,
+    "scope": "Execute original/restored init/free/stop and both cleanup bodies; compare full8688-byte own state, ordered boundary arguments and original ownership. Parent/framework/UART boundaries are instrumented; no timers, threads or hardware are started"
+  },
+  "joint_partial_link": {
+    "objects": 54,
+    "unimplemented_virtual_methods": 0,
+    "other_helpers": 17,
+    "remaining_helpers": [
+      "_n51_wifi_core_code_fffffff008038790",
+      "_n51_wifi_core_data_fffffff0087ca0c8",
+      "_n51_wifi_core_data_fffffff0087ca108",
+      "_n51_wifi_core_unreviewed_code_fffffff0075db134",
+      "_n51_wifi_core_unreviewed_code_fffffff007fb8bf4",
+      "_n51_wifi_core_unreviewed_code_fffffff007fb8f20",
+      "_n51_wifi_core_unreviewed_code_fffffff007fb9d70",
+      "_n51_wifi_core_unreviewed_code_fffffff007fb9df0",
+      "_n51_wifi_core_unreviewed_code_fffffff007fc0bc8",
+      "_n51_wifi_core_unreviewed_code_fffffff007fc1eb8",
+      "_n51_wifi_core_unreviewed_code_fffffff007fc2990",
+      "_n51_wifi_core_unreviewed_code_fffffff007fcbe04",
+      "_n51_wifi_core_unreviewed_code_fffffff007fcc1ec",
+      "_n51_wifi_core_unreviewed_code_fffffff007fcc288",
+      "_n51_wifi_core_unreviewed_code_fffffff007fcc350",
+      "_n51_wifi_family_post_primary12",
+      "_n51_wifi_family_virtual_debug12"
+    ],
+    "status": "Not a complete loadable kext"
+  },
+  "hardware_verified": false
+}

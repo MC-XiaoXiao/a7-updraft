@@ -1,0 +1,51 @@
+{
+  "0xfffffff007ff6198": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "AppleBCMWLANCore",
+    "slot": 363,
+    "native_slot": 373,
+    "byte_adjustment": 80
+  },
+  "0xfffffff007ff6214": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "AppleBCMWLANCore",
+    "slot": 364,
+    "native_slot": 374,
+    "byte_adjustment": 80
+  },
+  "0xfffffff007ff6290": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "AppleBCMWLANCore",
+    "slot": 365,
+    "native_slot": 375,
+    "byte_adjustment": 80
+  },
+  "0xfffffff007ff63f0": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "AppleBCMWLANCore",
+    "slot": 367,
+    "native_slot": 377,
+    "byte_adjustment": 80
+  },
+  "0xfffffff007ff651c": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "AppleBCMWLANCore",
+    "slot": 368,
+    "native_slot": 378,
+    "byte_adjustment": 80
+  },
+  "0xfffffff007ff6640": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "AppleBCMWLANCore",
+    "slot": 369,
+    "native_slot": 379,
+    "byte_adjustment": 80
+  },
+  "0xfffffff007ff6d88": {
+    "function": "0xfffffff007ff57dc",
+    "owner": "AppleBCMWLANCore",
+    "slot": 366,
+    "native_slot": 376,
+    "byte_adjustment": 80
+  }
+}

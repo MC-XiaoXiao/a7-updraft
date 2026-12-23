@@ -1,0 +1,84 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "accelerator_wrapper": {
+    "class_name": "AGXAcceleratorG4P_B0",
+    "virtual_slot": 291,
+    "address": "0xfffffff0068775d0",
+    "size": 124
+  },
+  "firmware_registration": {
+    "class_name": "AGXFirmware",
+    "virtual_slot": 55,
+    "address": "0xfffffff00688fd80",
+    "size": 72
+  },
+  "gart_catalog": {
+    "class_name": "AGXGartG3ThruG9",
+    "virtual_slot": 34,
+    "address": "0xfffffff006870098",
+    "size": 8
+  },
+  "analysis_only_fields": {
+    "gart_catalog_descriptor": 704,
+    "accelerator_running": 3683,
+    "firmware_catalog_pointer": 1000,
+    "firmware_token_pointer": 984
+  },
+  "shared_data": {
+    "catalog_bytes": 64,
+    "token_bytes": 32,
+    "entry_count": 8,
+    "root": "Raw physical address; no PTE encoding",
+    "token": "Firmware encoded catalog[31:22], directory[21:12], leaf[11:0]"
+  },
+  "flow": [
+    "Resolve raw root, or zero for null space",
+    "Resolve current token according to host version",
+    "Write u64 CatalogAddresses[context], then u32 ContextTags[context]",
+    "If accelerator running: submit type=3/context with flags=1, no consumer wait",
+    "Submission failure does not roll back table writes"
+  ],
+  "host_token_policy": "Wrapper obtains encoded token from GART slot 32; null space clears both root and token. Existing generation is read without publishing or advancing counters",
+  "new_api": "AGXG3FirmwareRuntime::registerContext(context, space, kick, intervalSeconds, running)",
+  "source": [
+    "kernel/AGXG3FirmwareContexts.cpp",
+    "AGXG3FirmwareSharedMemory::setContextCatalog",
+    "AGXG3AddressSpace::generationToken"
+  ],
+  "record": {
+    "bytes": 20,
+    "defined_original_words": {
+      "0": "3 (DeviceSetGARTPhysical)",
+      "1": "context ID"
+    },
+    "tail": "Original caller does not initialize last 12 bytes; new driver zeros its own unused words, no semantic fields assigned"
+  },
+  "contract": "Caller owns valid context ID, serializes registration and retains task/shared mappings. running is accelerator state, separate from alive. Null space is original unbind path. No extra bounds check, wait, rollback or automatic generation publication.",
+  "validation": {
+    "test": "tests/test_firmware_contexts.py",
+    "new_api_comparisons": 30,
+    "original_api_difference_cases_per_version": 20,
+    "original_execution": "Complete accelerator wrapper, GART root/current-generation getter as applicable, firmware registration, submit helper and original ready-state META producer/doorbell",
+    "native_execution": "Compiled register API with actual shared allocations, private task root, shared leaf backing, native command gate, G3 Fender/doorbell and published page-table generations",
+    "provided": "Original physical descriptor getter, member-pointer conversion and gate submission/wake endpoint; new physical pages/provider, register responses and loop locking supplied",
+    "comparison": "Full eight-entry catalog/token arrays and canonical table-store/submit/index/doorbell trace. Only defined first 8 bytes of original record compared; source tail undefined. Actual new detached gate NotReady propagates with writes retained."
+  },
+  "incomplete": "Normal G3 context-ID ownership/eviction and four-ID task storage are now implemented in AGXG3ContextManager with native event-stamp eligibility. Full IOAccel task/service attachment and event-machine creation, fence/invalidation backend, actual GPU completion, recovery and hardware validation remain pending.",
+  "hardware_execution": false,
+  "gart_generation": {
+    "class_name": "AGXGartG3ThruG9",
+    "virtual_slot": 32,
+    "address": "0xfffffff00688a4b8",
+    "size": 24
+  },
+  "return_contract": "New typed API returns IOReturnSuccess when no notification is required, otherwise forwards submission status. Original inactive wrapper x0 is not interpreted as an IOReturn.",
+  "publication_api": {
+    "signature": "bool publishTask(AGXG3ContextTask *device, AGXG3ContextTask *task)",
+    "source": "kernel/AGXG3FirmwareContexts.cpp",
+    "semantics": "Publish device first into actual FirmwareResources shared ContextTags, then target. Return target change only; no root rewrite, context allocation, command notification or hardware invalidation",
+    "native_reference": "gart-publication-abi.json, firmware slot54 of 17H35; old slot51 has same final firmware token encoding",
+    "task_entry": "AGXG3Task::publishPageTables via ContextManager::publishTask",
+    "validation": "tests/test_task.py linked actual task/runtime/manager on 4KB/16KB GPU pages, all state/token words compared with both complete originals"
+  }
+}

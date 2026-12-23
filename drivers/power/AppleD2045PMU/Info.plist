@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleExecutable</key>
+	<string>AppleD2045PMU</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.apple.driver.AppleD2045PMU</string>
+	<key>CFBundleName</key>
+	<string>AppleD2045PMU</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleVersion</key>
+	<string>1.1.0</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>PMU</key>
+		<dict>
+			<key>IOClass</key>
+			<string>AppleD2045PMU</string>
+			<key>IOMatchCategory</key>
+			<string>N51PMU</string>
+			<key>IONameMatch</key>
+			<string>pmu,d2045</string>
+			<key>IOPlatformQuiesceAction</key>
+			<integer>98000</integer>
+			<key>IOPlatformSleepAction</key>
+			<integer>400</integer>
+			<key>IOPlatformWakeAction</key>
+			<integer>400</integer>
+			<key>IOProviderClass</key>
+			<string>AppleARMIICDevice</string>
+		</dict>
+		<key>RTC</key>
+		<dict>
+			<key>IOClass</key>
+			<string>AppleD2045PMURTC</string>
+			<key>IOProviderClass</key>
+			<string>AppleD2045PMU</string>
+		</dict>
+	</dict>
+	<key>OSBundleLibraries</key>
+	<dict>
+		<key>com.apple.driver.AppleARMPMU</key>
+		<string>1.0.0</string>
+		<key>com.apple.driver.AppleARMPlatform</key>
+		<string>1.0.0</string>
+		<key>com.apple.driver.AppleDialogPMU</key>
+		<string>1.0.0</string>
+		<key>com.apple.kpi.iokit</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.libkern</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.mach</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.unsupported</key>
+		<string>8.0</string>
+	</dict>
+	<key>OSBundleRequired</key>
+	<string>Root</string>
+	<key>OSBundleCompatibleVersion</key>
+	<string>1.0.0</string>
+	<key>MinimumOSVersion</key>
+	<string>13.0</string>
+</dict>
+</plist>

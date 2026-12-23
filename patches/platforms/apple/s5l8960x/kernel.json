@@ -1,0 +1,7 @@
+{
+  "recipes": [
+    "legacy-sep.json",
+    "sep-ans-legacy-transport.json",
+    "sep-ans-generic-transfer.json"
+  ]
+}

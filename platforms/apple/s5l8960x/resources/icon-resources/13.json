@@ -1,0 +1,150 @@
+{
+  "source_device": "N69AP/N69UAP",
+  "reason": "J96 asset catalogs omit phone icon renditions despite adjacent 120x120 PNG files; IconServices selects CFBundleIconName from Assets.car",
+  "resources": [
+    {
+      "path": "Applications/AppStore.app/Assets.car",
+      "uid": 0,
+      "gid": 80,
+      "mode": 436
+    },
+    {
+      "path": "private/var/staged_system_apps/Files.app/Assets.car",
+      "uid": 501,
+      "gid": 501,
+      "mode": 420
+    },
+    {
+      "path": "private/var/staged_system_apps/Home.app/Assets.car",
+      "uid": 501,
+      "gid": 501,
+      "mode": 420
+    },
+    {
+      "path": "private/var/staged_system_apps/Maps.app/Assets.car",
+      "uid": 501,
+      "gid": 501,
+      "mode": 420
+    },
+    {
+      "path": "private/var/staged_system_apps/Contacts.app/Assets.car",
+      "uid": 501,
+      "gid": 501,
+      "mode": 420
+    },
+    {
+      "path": "Applications/MobileSMS.app/Assets.car",
+      "uid": 0,
+      "gid": 80,
+      "mode": 436
+    },
+    {
+      "path": "private/var/staged_system_apps/MobileStore.app/Assets.car",
+      "uid": 501,
+      "gid": 501,
+      "mode": 420
+    },
+    {
+      "path": "private/var/staged_system_apps/Music.app/Assets.car",
+      "uid": 501,
+      "gid": 501,
+      "mode": 420
+    },
+    {
+      "path": "private/var/staged_system_apps/VoiceMemos.app/Assets.car",
+      "uid": 501,
+      "gid": 501,
+      "mode": 420
+    },
+    {
+      "path": "Applications/Camera.app/Assets.car",
+      "uid": 0,
+      "gid": 80,
+      "mode": 436
+    },
+    {
+      "path": "private/var/staged_system_apps/FaceTime.app/Assets.car",
+      "uid": 501,
+      "gid": 501,
+      "mode": 420
+    },
+    {
+      "path": "Applications/FindMy.app/Assets.car",
+      "uid": 0,
+      "gid": 80,
+      "mode": 436
+    },
+    {
+      "path": "private/var/staged_system_apps/Books.app/Assets.car",
+      "uid": 501,
+      "gid": 501,
+      "mode": 420
+    },
+    {
+      "path": "private/var/staged_system_apps/MobileMail.app/Assets.car",
+      "uid": 501,
+      "gid": 501,
+      "mode": 420
+    },
+    {
+      "path": "private/var/staged_system_apps/MobileNotes.app/Assets.car",
+      "uid": 501,
+      "gid": 501,
+      "mode": 420
+    },
+    {
+      "path": "Applications/MobileSafari.app/Assets.car",
+      "uid": 0,
+      "gid": 80,
+      "mode": 436
+    },
+    {
+      "path": "Applications/MobileSlideShow.app/Assets.car",
+      "uid": 0,
+      "gid": 80,
+      "mode": 436
+    },
+    {
+      "path": "Applications/MobileTimer.app/Assets.car",
+      "uid": 0,
+      "gid": 80,
+      "mode": 436
+    },
+    {
+      "path": "private/var/staged_system_apps/Podcasts.app/Assets.car",
+      "uid": 501,
+      "gid": 501,
+      "mode": 420
+    },
+    {
+      "path": "private/var/staged_system_apps/Reminders.app/Assets.car",
+      "uid": 501,
+      "gid": 501,
+      "mode": 420
+    },
+    {
+      "path": "private/var/staged_system_apps/Shortcuts.app/Assets.car",
+      "uid": 501,
+      "gid": 501,
+      "mode": 420
+    },
+    {
+      "path": "private/var/staged_system_apps/Stocks.app/Assets.car",
+      "uid": 501,
+      "gid": 501,
+      "mode": 420
+    },
+    {
+      "path": "private/var/staged_system_apps/Tips.app/Assets.car",
+      "uid": 501,
+      "gid": 501,
+      "mode": 420
+    },
+    {
+      "path": "private/var/staged_system_apps/AppleTV.app/Assets.car",
+      "uid": 501,
+      "gid": 501,
+      "mode": 420
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "author": "Apple Inc.",
+  "source_range": [
+    "0xfffffff007f69c34",
+    "0xfffffff007f6a3b4"
+  ],
+  "instructions": 480,
+  "entry_points": {
+    "mbuf_with_options": "0xfffffff007f69c34",
+    "mbuf": "0xfffffff007f69e8c",
+    "option_tlv": "0xfffffff007f69eb0",
+    "header_and_mbuf": "0xfffffff007f69fc8",
+    "raw_with_options": "0xfffffff007f6a130",
+    "raw": "0xfffffff007f6a394"
+  },
+  "native_buffer_api": {
+    "allocate": {
+      "old": "0xfffffff007f677d8",
+      "native": "0xfffffff005f535d0",
+      "arguments": "CCLogPipe*,requested UInt64,out_capacity UInt64*,flags UInt32"
+    },
+    "release": {
+      "old": "0xfffffff007f67a88",
+      "native": "0xfffffff005f538c0",
+      "arguments": "CCLogPipe*,buffer,status UInt32"
+    },
+    "pipe_fields": {
+      "136": "IOSimpleReporter*",
+      "296": "Ring base",
+      "312": "Ring bytes",
+      "336": "Dropped buffer UInt32",
+      "752": "Pool entry count UInt64",
+      "760": "Pool entries pointer;24-byte capacity/state/buffer records"
+    },
+    "ownership": "Native buffer owns ring/pool metadata. Ring allocation returns header+36 modulo ring size. Release publishes tag87 on success,83 on error, or pool state1. Reservation/growth internals and concurrent operation are not covered by the differential fixture"
+  },
+  "commit_virtual": {
+    "old_slot": 181,
+    "native_slot": 182,
+    "arguments": "pipe,stream ID,buffer,captured+custom header+padding,original bytes+custom header,comment bytes",
+    "native": "0xfffffff005f51a94"
+  },
+  "stream_fields": {
+    "136": "IOSimpleReporter*",
+    "144": "UInt32 stream ID; original packing reads only low UInt8",
+    "224": "CCLogPipe*",
+    "312": "Policy pointer, category mask at policy+16"
+  },
+  "preserved_behavior": [
+    "Original packing truncates stream ID to8 bits; native counterparts use full UInt32",
+    "Original header helper accepts first option length below77 then appends a4-byte end option, including80-byte total comments. Native header helper additionally rejects total>=77",
+    "Original option formatter passes full80-byte capacity after a4-byte option header; sufficiently long text overwrites the stack guard. No guard, truncation or cleanup added",
+    "Original raw log size cap102400, category checks, alignment, copy failure, commit failure and buffer release paths retained"
+  ],
+  "native_factory": {
+    "old": "0xfffffff007f5fea8",
+    "native": "0xfffffff005f49508",
+    "arguments": "CCPipe*,name,options*",
+    "types": {
+      "0": [
+        "CCLogStream",
+        2944,
+        3072
+      ],
+      "1": [
+        "CCDataStream",
+        240,
+        240
+      ],
+      "2": [
+        "CCIOReporterLogStream",
+        3016,
+        3144
+      ],
+      "4": [
+        "CCIOReporterDataStream",
+        296,
+        296
+      ]
+    },
+    "unsupported": "Returns0",
+    "init_virtual": [
+      169,
+      170
+    ],
+    "configuration": {
+      "0": "Kind UInt32",
+      "8,12": "Log levels UInt32",
+      "24,32": "Category masks UInt64",
+      "48,56,64": "Callback/owner/context tuple",
+      "88": "Log identifier cstring",
+      "328": "Auxiliary pointer",
+      "336": "Auxiliary UInt32",
+      "344..855": "512-byte category/name data"
+    },
+    "evidence": "Actual original/native dispatch and all four concrete factories. CCStream and CCLogStream init/config consumers executed. IOReporter subclasses statically consume the same parent init and no extra options fields; native methods use their own expanded class layout",
+    "native_owned_difference": "Native CCStream releases a temporary property object after failed property publication; old implementation leaks it. The reused native factory owns those objects, and no additional cleanup was added in the port",
+    "not_verified": "IOReporter hub/runtime initialization and native CCLogStream full startup/setIORegistry internals"
+  },
+  "verification": {
+    "packing_and_buffer_scenarios": 407,
+    "factory_configuration_scenarios": 104,
+    "scope": "Actual original/restored instructions with explicit mbuf, formatting, memory, commit and reporter boundaries; actual old/native buffer APIs with reservation/growth/CAS boundaries; factory allocation/argument forwarding and actual common/log init configuration consumers",
+    "hardware_verified": false,
+    "commander_queue_capture_scenarios": 4,
+    "integration_scope": "Actual Commander, CommandQueue and restored capture packing code linked together; two packet captures per request/reply, custom header, low-byte stream ID and firmware error comments compared. Native allocation/commit/reporting, mbuf and kernel boundaries intercepted"
+  }
+}

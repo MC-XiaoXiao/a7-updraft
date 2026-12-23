@@ -1,0 +1,253 @@
+{
+  "target": "iOS13.7 arm64 / A7 IOFence batch selection, pending channel queues and IOSurface callbacks",
+  "source": [
+    "include/AGXG3Fence.h",
+    "kernel/AGXG3Fence.cpp",
+    "include/IOAccel13Surface.h"
+  ],
+  "data_class": {
+    "name": "AGXG3FenceData",
+    "super": "OSObject",
+    "instance_bytes": 496,
+    "virtual_slots": 15,
+    "override_free": 14
+  },
+  "data_fields": {
+    "environment": 16,
+    "lock": 24,
+    "events": 32,
+    "submissions": 96,
+    "unique_channels": 100,
+    "registrations": 104,
+    "pending_callbacks": 108,
+    "generation": 112,
+    "pool_next": 120,
+    "pool_previous": 128,
+    "channels2": 136,
+    "lanes3": 152,
+    "surface_snapshots10": 248,
+    "surface_count": 488,
+    "surface_requests": 492
+  },
+  "lane": {
+    "bytes": 32,
+    "channel": 0,
+    "write": 8,
+    "next": 16,
+    "previous": 24
+  },
+  "surface_snapshot": {
+    "bytes": 24,
+    "surface": 0,
+    "channel": 8,
+    "operation": 16
+  },
+  "manager": {
+    "bytes": 40,
+    "environment": 0,
+    "head": 8,
+    "tail": 16,
+    "current": 24,
+    "count": 32
+  },
+  "channel_state": {
+    "bytes": 40,
+    "borrowed_native13_channel": 0,
+    "lane": 8,
+    "pending": 16,
+    "tail": 24,
+    "has_been_posted": 32
+  },
+  "environment": {
+    "bytes": 40,
+    "borrowed_events": 0,
+    "borrowed_gate": 8,
+    "stream_id": 16,
+    "dispatch_context": 24,
+    "dispatch_function": 32
+  },
+  "native": {
+    "16H88": {
+      "functions": {
+        "0xfffffff008772b30": {
+          "address": "0xfffffff008772b30",
+          "size": 292
+        },
+        "0xfffffff008772e1c": {
+          "address": "0xfffffff008772e1c",
+          "size": 228
+        },
+        "0xfffffff008772f00": {
+          "address": "0xfffffff008772f00",
+          "size": 324
+        },
+        "0xfffffff008773044": {
+          "address": "0xfffffff008773044",
+          "size": 280
+        },
+        "0xfffffff0087726a4": {
+          "address": "0xfffffff0087726a4",
+          "size": 304
+        },
+        "0xfffffff0087727d4": {
+          "address": "0xfffffff0087727d4",
+          "size": 524
+        },
+        "0xfffffff008772598": {
+          "address": "0xfffffff008772598",
+          "size": 268
+        },
+        "0xfffffff008772530": {
+          "address": "0xfffffff008772530",
+          "size": 100
+        },
+        "0xfffffff008772358": {
+          "address": "0xfffffff008772358",
+          "size": 304
+        },
+        "0xfffffff00874b1c0": {
+          "address": "0xfffffff00874b1c0",
+          "size": 352
+        },
+        "0xfffffff00874b320": {
+          "address": "0xfffffff00874b320",
+          "size": 204
+        },
+        "0xfffffff00874b3f0": {
+          "address": "0xfffffff00874b3f0",
+          "size": 324
+        },
+        "0xfffffff008747788": {
+          "address": "0xfffffff008747788",
+          "size": 108
+        },
+        "0xfffffff0087477f4": {
+          "address": "0xfffffff0087477f4",
+          "size": 32
+        },
+        "0xfffffff0087189e8": {
+          "address": "0xfffffff0087189e8",
+          "size": 48
+        },
+        "0xfffffff00874a9d4": {
+          "address": "0xfffffff00874a9d4",
+          "size": 128
+        },
+        "0xfffffff008748768": {
+          "address": "0xfffffff008748768",
+          "size": 264
+        }
+      }
+    },
+    "17H35": {
+      "functions": {
+        "0xfffffff00687f064": {
+          "address": "0xfffffff00687f064",
+          "size": 1756
+        },
+        "0xfffffff0068a588c": {
+          "address": "0xfffffff0068a588c",
+          "size": 312
+        },
+        "0xfffffff0068a5654": {
+          "address": "0xfffffff0068a5654",
+          "size": 312
+        },
+        "0xfffffff006843690": {
+          "address": "0xfffffff006843690",
+          "size": 36
+        },
+        "0xfffffff006224fb4": {
+          "address": "0xfffffff006224fb4",
+          "size": 72
+        },
+        "0xfffffff006224ffc": {
+          "address": "0xfffffff006224ffc",
+          "size": 1036
+        }
+      }
+    }
+  },
+  "surface_ABI": {
+    "build": "17H35",
+    "instance_bytes": 984,
+    "vtable_base": "0xfffffff006e6fea8",
+    "vptr": "0xfffffff006e6feb8",
+    "slots": 104,
+    "createFence": 77,
+    "createWriteFence": 78,
+    "old_createWriteFence": 76,
+    "callback": "void (*)(context, UInt64 generation, surface)",
+    "flags": 4,
+    "output": "OSObject **, preserve complete64-bit pointer; not IOReturn"
+  },
+  "channel_ABI_correction": {
+    "header": "include/IOAccel13Channel.h",
+    "slot": 26,
+    "return": "OSObject *",
+    "evidence": "Complete native13 base6843690 -> IOSurface createFence -> virtual78 produces fence object pointer; prior32-bit IOReturn declaration was incorrect"
+  },
+  "semantics": [
+    "Borrow native13 events/gate/dispatch endpoints; no fallback dispatch implementation",
+    "Register surface with78 under IOLock. Raw result bit0 clear saves surface/channel/operation, records unique channel and increments two u32 counts; return is raw result xor1",
+    "Reuse retired batch with generation+1; otherwise allocate until original128-object policy, then wait oldest snapshot. Preserve native-written ranges only on reset",
+    "Current batch records one submission per unique channel; pending callback batch is inserted in per-channel intrusive lists and includes native channel event",
+    "Blocked newer write updates last pending batch. Non-head completion propagates its write to predecessor without dispatching",
+    "Callback enters actual13 command gate, ignores stale generation. Last callback with recorded work unblocks CL exclusively, otherwise3D thenTA",
+    "Eligible direct submit marks has_been_posted only after dispatch; callback unblock preserves original absence of that write",
+    "Free waits native events, retains original pending-count panic, frees lock and calls actual13 OSObject::free"
+  ],
+  "scope": "Source common channel virtual26, owner/environment/manager lifecycle and encoded-work submission gate are connected. Full native13 FIFO submit33, GL type work, complete service and power/timer dispatch orchestration and actual GPU execution remain incomplete.",
+  "validation": {
+    "test": "tests/test_fence.py",
+    "evidence": "local/gpu/tests/fence-oracle.json",
+    "hardware_execution": false,
+    "production_test": "tests/test_channel_fence.py",
+    "production_evidence": "local/gpu/tests/channel-fence-oracle.json"
+  },
+  "production_owner": {
+    "class": "AGXG3Accelerator",
+    "instance_bytes": 4640,
+    "owned_environment": 4432,
+    "owned_manager": 4472,
+    "mode": 4512,
+    "initialization": "configureFences copies environment, binds actual native13 eventMachine, retains caller-supplied gate and dispatch lifetime contract",
+    "free": "freeFences before source event/global task teardown; source free14 also frees remaining batches"
+  },
+  "production_channel": {
+    "class": "AGXG3Channel",
+    "instance_bytes": 384,
+    "fence_state": 344,
+    "virtual_override": 26,
+    "mode_branch": "mode>1 uses retained13 parent; else owned manager.addSurface; both set work first_submit true",
+    "submission": "submitEncodedWork snapshots mapped ring.write and enters actual native gate through owner.submitFirmwareChannel",
+    "lane": "Source option byte21 explicitly supplies0/1/2 independently of record type"
+  },
+  "combined_work_registration": {
+    "source": "AGXG3FenceManager::registerChannel, nonvirtual; current batch only, pointer uniqueness, original unchecked channel_count increment",
+    "native13": {
+      "address": "0xfffffff00689b2d4",
+      "size": 160
+    },
+    "verification": "tests/test_fence.py::test_GL_combined_registration_and_single_surface_blocks_both_channels"
+  },
+  "recovery_pool_reset": {
+    "entry": "AGXG3FenceManager::resetForFirmwareRestart",
+    "semantics": "Original owner helper8748768 pool phase: visit head.next120 only and invoke exact existing Data.reset; zero batch counts/channel pointers/lane channel and write/surface pointer and operation/counts, increment64-bit generation with wrap; preserve manager/current, pool links, event snapshots, lane links, surface channel pointers and padding",
+    "serialization": "Caller uses existing runtime gate after context/channel reset; detached current and channel pending lists intentionally not cleared by this helper",
+    "verification": {
+      "status": "passed",
+      "test": "tests/test_fence.py::test_original_recovery_resets_pool_and_rejects_old_callbacks",
+      "evidence": "local/gpu/tests/recovery-fence-reset.json",
+      "log": "local/gpu/tests/recovery-fence-reset.log",
+      "cases": 1,
+      "elapsed_seconds": 1.588,
+      "full496_byte_comparisons": 6,
+      "stale_callbacks": 6,
+      "native_runtime_gate": true,
+      "generation_wrap": true,
+      "native_oracle": "Complete original owner helper executed with empty GL/CL/task lists and borrowed source-created pool storage. No context/task reset verification here"
+    },
+    "complete_recovery_callback_bound": false
+  }
+}

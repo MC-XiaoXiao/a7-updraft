@@ -1,0 +1,42 @@
+--- a/src/boot/stage3.c
++++ b/src/boot/stage3.c
+@@ -162,6 +162,21 @@
+ /* ABI 2 adds an opt-in Non-secure EL1 ERET path (mode 2). */
+ uint32_t a7_native_handoff_abi = 2;
+ 
++static bool a7_stock_handoff_requested(const char *line)
++{
++    const char token[] = "a7.handoff-stock=1";
++    while (*line) {
++        while (*line == ' ' || *line == '\t') ++line;
++        const char *word = line;
++        const char *match = token;
++        while (*match && *line == *match) ++line, ++match;
++        if (!*match && (!*line || *line == ' ' || *line == '\t')) return true;
++        line = word;
++        while (*line && *line != ' ' && *line != '\t') ++line;
++    }
++    return false;
++}
++
+ _Noreturn void stage3_exit_to_el1_image(void *boot_args, void *boot_entry_point, void *trampoline) {
+     if ((a7_native_kernel_handoff && socnum == 0x8960) ||
+         *(uint8_t*)(gboot_args + 8 + 7)) {
+@@ -173,6 +188,17 @@
+         gboot_entry_point = boot_entry_point;
+     } else {
+         // hypv
++        if (socnum == 0x8960 &&
++            a7_stock_handoff_requested(((struct boot_args *)boot_args)->iOS12.CommandLine)) {
++            struct boot_args *inherited = *(struct boot_args **)(gboot_args + 0x20);
++            uint64_t *context = gboot_args;
++            /* Watchtower context ABI: +0x38 is the physical image offset,
++             * +0x40 the virtual slide, and +0x48 the header offset. The
++             * project loader supplies an unslid image at its new virtBase. */
++            uint64_t preferred_link_base = inherited->virtBase + context[7] - context[8];
++            context[7] = preferred_link_base - ((struct boot_args *)boot_args)->virtBase;
++            context[8] = 0;
++        }
+         *(void**)(gboot_args + 0x20) = boot_args;
+         *(void**)(gboot_args + 0x28) = boot_entry_point;
+         __asm__ volatile("smc 0"); // elevate to EL3

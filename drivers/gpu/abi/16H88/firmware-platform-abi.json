@@ -1,0 +1,276 @@
+{
+  "build": "16H88",
+  "architecture": "arm64",
+  "initialize_controller": {
+    "address": "0xfffffff0087560dc",
+    "size": 4600
+  },
+  "g3_hal_methods": {
+    "284": {
+      "address": "0xfffffff008768434",
+      "size": 8
+    },
+    "287": {
+      "address": "0xfffffff008768458",
+      "size": 16
+    },
+    "322": {
+      "address": "0xfffffff0087688d8",
+      "size": 8
+    },
+    "324": {
+      "address": "0xfffffff0087688e0",
+      "size": 36
+    },
+    "325": {
+      "address": "0xfffffff008768904",
+      "size": 8
+    },
+    "326": {
+      "address": "0xfffffff00876890c",
+      "size": 8
+    },
+    "334": {
+      "address": "0xfffffff008768d74",
+      "size": 8
+    },
+    "338": {
+      "address": "0xfffffff008768dec",
+      "size": 48
+    }
+  },
+  "host_input_evidence": [
+    {
+      "old_private_offset": 3232,
+      "normalized_field": "identification",
+      "normalized_offset": 0,
+      "old_width": 8
+    },
+    {
+      "old_private_offset": 3244,
+      "normalized_field": "identification_word3",
+      "normalized_offset": 564,
+      "old_width": 4
+    },
+    {
+      "old_private_offset": 3288,
+      "normalized_field": "variant",
+      "normalized_offset": 568,
+      "old_width": 4
+    },
+    {
+      "old_private_offset": 3284,
+      "normalized_field": "meta_parameter1216",
+      "normalized_offset": 572,
+      "old_width": 4
+    },
+    {
+      "old_private_offset": 3560,
+      "normalized_field": "firmware_flags",
+      "normalized_offset": 560,
+      "old_width": 4
+    },
+    {
+      "old_private_offset": 4012,
+      "normalized_field": "mcache_writes",
+      "normalized_offset": 576,
+      "old_width": 4
+    },
+    {
+      "old_private_offset": 4016,
+      "normalized_field": "pixel_dsid",
+      "normalized_offset": 580,
+      "old_width": 4
+    },
+    {
+      "old_private_offset": 4020,
+      "normalized_field": "meta_parameter672",
+      "normalized_offset": 584,
+      "old_width": 4
+    },
+    {
+      "old_private_offset": 5768,
+      "normalized_field": "shared_word28",
+      "normalized_offset": 596,
+      "old_width": 4
+    },
+    {
+      "old_private_offset": 6872,
+      "normalized_field": "register_offset_source",
+      "normalized_offset": 600,
+      "old_width": 4
+    },
+    {
+      "old_private_offset": 6888,
+      "normalized_field": "meta_word1176",
+      "normalized_offset": 604,
+      "old_width": 4
+    },
+    {
+      "old_private_offset": 3640,
+      "normalized_field": "qos_stall_default",
+      "normalized_offset": 612,
+      "old_width": 2
+    },
+    {
+      "old_private_offset": 3638,
+      "normalized_field": "meta_feature704",
+      "normalized_offset": 592,
+      "old_width": 1
+    },
+    {
+      "old_private_offset": 6604,
+      "normalized_field": "runtime_flags",
+      "normalized_offset": 614,
+      "old_width": 1
+    }
+  ],
+  "other_input_evidence": {
+    "meta_feature676": "G3 HAL slot 287 reads u64 global 0xfffffff00890fda0; nonzero sets META+676, otherwise preserved",
+    "pmp_sw_interrupt": "Native OSData first u32 from pmp-sw-interrupt; nonzero sets META+688, otherwise preserved",
+    "meta_mapping48": "GPU mapping address from old owner+6032, mapping getter slot 16",
+    "meta_mapping392": "G3 HAL slot 324: old owner+6992 mapping only when its flags byte+16 has bit 0, else zero",
+    "hardware_gpu_address": "G3 HAL slot 338 copies old owner+6984 mapping GPU address into the 8-byte hardware region"
+  },
+  "register_regions": {
+    "count": 12,
+    "old_owner_base": 3648,
+    "old_stride": 24,
+    "old_address_u64": 0,
+    "old_length_u32": 8,
+    "meta_base": 400,
+    "wire_stride": 16,
+    "wire_address_u64": 0,
+    "wire_length_u32": 12,
+    "preserved_wire_bytes": [
+      8,
+      11
+    ],
+    "register_offset": "META+1172 = u32(old owner+6872) - u32(region[2].address)",
+    "extra_meta_words": {
+      "1176": "old owner+6888",
+      "1180": 0
+    }
+  },
+  "mapping_descriptors": {
+    "groups": 2,
+    "count_per_group": 7,
+    "words_per_record": 3,
+    "word_bytes": 8,
+    "old_owner_bases": [
+      6040,
+      6208
+    ],
+    "meta_bases": [
+      56,
+      224
+    ],
+    "stride": 24
+  },
+  "normal_defaults": {
+    "global_debug_byte": 0,
+    "boot_arg_overrides": false,
+    "meta_zero_u32": [
+      616,
+      696,
+      608,
+      612,
+      712,
+      1220,
+      708,
+      728,
+      716,
+      684,
+      740,
+      744,
+      748,
+      752,
+      592,
+      604
+    ],
+    "meta_one_u32": [
+      628,
+      636,
+      656,
+      660,
+      668,
+      732,
+      600
+    ],
+    "meta_other_u32": {
+      "640": 24000,
+      "1224": 65535,
+      "1228": 7,
+      "1232": 7,
+      "692": 31,
+      "644": 16
+    },
+    "meta_zero_u64": [
+      756,
+      1192
+    ],
+    "meta_first_six_u64": [
+      "0x500000000",
+      "0x600000000",
+      "0x100000000",
+      "0x100000000",
+      "0x300000000",
+      "0x300000000"
+    ],
+    "shared_zero_u32": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      36,
+      56,
+      60,
+      70
+    ],
+    "shared_temperature_limit_u32": {
+      "52": 120
+    },
+    "qos": "Repeated stock writes all target shared+64 (u16); +66/+68 preserved",
+    "runtime_flags": "Clear bit 5; shared+74 = ((runtime_flags & 3) == 0)",
+    "address_translation": "Normal path forces META address bit31 option to zero"
+  },
+  "firmware_flag_bits_to_meta": {
+    "6": 596,
+    "9": 620,
+    "10": 624,
+    "17": 700,
+    "19": 764,
+    "20": 736
+  },
+  "variant_tail": "When identification low u32 == 7, META+680=variant; variant !=2 additionally clears META+596",
+  "native_host": "AGXG3FirmwareSharedMemory::initializeController uses native iOS 13 mapped descriptors and driver-owned structs. No old private host offsets in production source. Property ABI: ../17H35/firmware-power-abi.json.",
+  "scope": "Entire normal G3 controller parameter initialization; caller-supplied live platform inputs and mapped resources required; reporter bucket returned for native owner",
+  "validation": "tests/test_platform.py executes original full initializer, real G3 HAL accessors and power subcall, compares all 30 regions from nonzero seeds, verifies runtime flag update and reporter bucket. 4K/16K pages, platform bitfields, variant tail and conditional preserved fields covered.",
+  "incomplete": "Live A7 input acquisition, mapping/owning referenced platform resources, accelerator service and real GPU boot/render",
+  "register_region_producer": {
+    "address": "0xfffffff008742ab0",
+    "name_evidence": "AGXAccelerator::configureDevice(AppleARMIODevice *)",
+    "descriptors_start": "0xfffffff00874339c",
+    "names": [
+      "FenderRegs",
+      "AICTimerRegs",
+      "AICSWIntRegs",
+      "RGXRegs",
+      "UVDRegs",
+      "Unused",
+      "DisplayUnderrunWA (unused)",
+      "TempSensorRegs (unused)",
+      "PMPDoorbell (unused)",
+      "MetrologySensorRegs (unused)",
+      "GM GIFAF Registers (unused)",
+      "AICBankedRegisters (unused)"
+    ],
+    "raw_source_note": "Physical register production is executed by test_platform_device.py; AIC/UVD addresses and lengths use runtime CPU page geometry. AGXG3PlatformDevice owns provider CPU maps; AGXG3RegisterMemory maps physical regions to GPU; AGXG3FirmwareResources publishes translated register addresses to META.",
+    "evidence": "local/gpu/ios12/platform-configure-device.decompile.json",
+    "aic_timer_raw_address": "0x20e101000",
+    "validation": "../17H35/platform-probe-abi.json; tests/test_platform_device.py; tests/test_firmware_runtime.py"
+  }
+}

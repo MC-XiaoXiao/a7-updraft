@@ -1,0 +1,116 @@
+{
+  "groups": {
+    "watch-registration": {
+      "source": "phone",
+      "directories": [
+        "System/Library/PrivateFrameworks/NanoTimeKitCompanion.framework/XPCServices/GreenfieldService-Companion.xpc",
+        "System/Library/PrivateFrameworks/NanoTimeKitCompanion.framework/XPCServices/NTKFaceSnapshotService.xpc"
+      ],
+      "changes": [
+        {
+          "type": "plist",
+          "source": "target",
+          "path": "{launchd_cache}",
+          "xpc": [
+            {
+              "source": "phone",
+              "entries": ["/System/Library/PrivateFrameworks/NanoTimeKitCompanion.framework/NanoTimeKitCompanion"]
+            }
+          ],
+          "sign": true
+        }
+      ]
+    },
+    "phone-software": {
+      "source": "phone",
+      "root_manifest": "platforms/{platform}/resources/phone-software/{major}.json",
+      "preserve_directories": true,
+      "changes": [
+        {
+          "type": "plist",
+          "source": "target",
+          "path": "{launchd_cache}",
+          "add_from_manifest": [
+            {
+              "source": "phone",
+              "manifest": "platforms/{platform}/resources/phone-software/{major}.json",
+              "key": "registrations"
+            }
+          ],
+          "xpc": [
+            {
+              "source": "phone",
+              "manifest": "platforms/{platform}/resources/phone-software/{major}.json",
+              "key": "xpc"
+            }
+          ],
+          "sign": true
+        }
+      ]
+    },
+    "fitness": {
+      "source": "phone",
+      "paths": ["System/Library/AppSignatures/com.apple.Fitness"],
+      "directories": ["private/var/staged_system_apps/Fitness.app"],
+      "preserve_directories": true
+    },
+    "motion-capability": {
+      "changes": [
+        {
+          "type": "shared-cache",
+          "source": "dyld-cache",
+          "path": "System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64",
+          "profile": "patches/platforms/{platform}/motion-capability.json"
+        }
+      ]
+    },
+    "radio-location": {
+      "changes": [
+        {
+          "type": "shared-cache",
+          "source": "dyld-cache",
+          "path": "System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64",
+          "profile": "patches/platforms/{platform}/radio-location.json"
+        }
+      ]
+    },
+    "health": {
+      "source": "phone",
+      "paths": [
+        "System/Library/LaunchDaemons/com.apple.healthappd.plist"
+      ],
+      "directories": [
+        "Applications/Health.app",
+        "Applications/HealthPrivacyService.app",
+        "System/Library/Health/Assets",
+        "System/Library/Health/FeedItemPlugins",
+        "System/Library/Health/Plugins/ActivitySharingPlugin.bundle",
+        "System/Library/Health/Plugins/CompanionHealthPlugin.bundle",
+        "System/Library/Health/Plugins/HealthAppPlugin.bundle",
+        "System/Library/PrivateFrameworks/CompanionHealthDaemon.framework",
+        "System/Library/PrivateFrameworks/HealthExperience.framework",
+        "System/Library/PrivateFrameworks/HealthExperienceUI.framework",
+        "System/Library/PrivateFrameworks/HealthExposureNotificationUI.framework",
+        "System/Library/PrivateFrameworks/HealthPluginHost.framework",
+        "System/Library/PrivateFrameworks/HealthProfile.framework",
+        "System/Library/PrivateFrameworks/HealthRecordsUI.framework",
+        "System/Library/PrivateFrameworks/HealthToolbox.framework",
+        "System/Library/PrivateFrameworks/HealthVisualization.framework"
+      ],
+      "changes": [
+        {
+          "type": "plist",
+          "source": "target",
+          "path": "{launchd_cache}",
+          "edits": [
+            {
+              "keys": ["LaunchDaemons", "/System/Library/LaunchDaemons/com.apple.healthappd.plist"],
+              "from": {"source": "phone", "path": "{launchd_cache}"}
+            }
+          ],
+          "sign": true
+        }
+      ]
+    }
+  }
+}

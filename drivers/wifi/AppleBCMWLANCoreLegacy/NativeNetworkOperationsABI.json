@@ -1,0 +1,314 @@
+{
+  "status": "Four actual native networking operations reviewed, preserving source call arguments and native-owned interface state",
+  "functions": {
+    "0xfffffff007d178b0": {
+      "symbol": "_n51_wifi_native_controller_dispatch204",
+      "native_entry": "0xfffffff005f25fb4",
+      "original_bytes": 12,
+      "native_bytes": "080040f9023543f940001fd6",
+      "evidence": "Exact three-instruction forwarding wrapper; preserve x0/x1, replace only method slot204 with independently mapped native205, branch with original LR and return the actual method result"
+    },
+    "0xfffffff007d1c868": {
+      "symbol": "_n51_wifi_native_interface_start_output_thread",
+      "native_entry": "0xfffffff005f2b50c",
+      "original_bytes": 276,
+      "native_bytes": "ff4301d1f65702a9f44f03a9fd7b04a9fd030191f30300aa15c600b0b5620b91a80240b974d5ffd094962091c8010036680240f908f540f9e00313aa010080d200013fd6688640f908a940b9f4a300a9e00300f960d5ffd0005c2091c0160094a80240b9a8010836680240f908f540f9e00313aa010080d200013fd6688640f908a940b9f4a300a9e00300f960d5ffd0005c209123150094604e40f915150094698640f928a940b9280248370a7913122aa900b90a2081521f010a6a400100540a2083120a010a0a2aa900b9c800003768006036604a40f94d160094604a40f9811600941400805203000014345b80521400bc72604e40f907150094e00314aafd7b44a9f44f43a9f65742a9ff430191c0035fd6",
+      "evidence": "Same this-only interface operation. Lock native mutex152, read native expansion264 flags168, return0xe00002d9 when0x200 is set; otherwise clear0x1000, clear0x1900 when0x900 is set and optionally purge/start the actual ifnet144 according to original bits0/12. Unlock once and preserve actual IOReturn. Native diagnostic prologue hoists the unchanged startOutputThread string and uses native debug flag bits0/1 and getName slot61; no Source-private storage read"
+    },
+    "0xfffffff007d1c97c": {
+      "symbol": "_n51_wifi_native_interface_stop_output_thread",
+      "native_entry": "0xfffffff005f2b620",
+      "original_bytes": 8,
+      "native_bytes": "0120805242f8ff17",
+      "evidence": "Same exact mask0x100 tail wrapper to the actual native haltOutputThread. Native-owned mutex152/expansion264/ifnet144/workloop200 and output thread184 remain opaque. Halt clears0x1000, preserves/sets stop0x200 according to mask, observes0x800 halted, recognizes current output thread/work-loop gate, sets request mask, wakes ifnet_start and waits on flags with100*1000000 deadline, preserving100-retry timeout0xe00002d6 and normal0. Debug strings/actions and actual unlock/return paths reviewed across the complete original0x2dc and native0x2a0 functions"
+    },
+    "0xfffffff007d1ccd4": {
+      "symbol": "_n51_wifi_native_interface_report_issues",
+      "native_entry": "0xfffffff005f2bab8",
+      "original_bytes": 136,
+      "native_bytes": "ff0301d1f44f02a9fd7b03a9fdc30091f30301aaf40300aae87300b0089541f9080140f9e80f00f9e023009181018052b2140094f30b00b9880240f9082d43f9e00314aa00013fd661d5ffb021742391e2230091091500944bffff97e80f40f9e97300b0299541f9290140f93f0108eba1000054fd7b43a9f44f42a9ff030191c0035fd691140094",
+      "evidence": "Same interface plus UInt32 issue value. Zero all12 info bytes, write the original first UInt32, get the genuine ifnet via oldslot202/native203, and report the exact same20-byte module ID and12-byte payload through actual native ifnet_report_issues. Native DLIL consumes precisely20/12 bytes. Complete errno-to-IOReturn converter preserves every original branch/value, including unknown error fallback and identity0; one add-to-OR encoding is equivalent because the base is exactly0xe00002bc. Preserve real return and stack guard"
+    }
+  },
+  "native_siblings": {
+    "halt_output_thread": {
+      "original_entry": "0xfffffff007d1abec",
+      "original_bytes": 732,
+      "native_entry": "0xfffffff005f2972c",
+      "native_bytes": "ff0302d1fa6703a9f85f04a9f65705a9f44f06a9fd7b07a9fdc30191f30301aaf40300aa17c600f0f7620b91e80240b996d5ff90d62e2191c8010036880240f908f540f9e00314aa010080d200013fd6888640f908a940b9e84f01a9e05b00a980d5ff9000dc2091351e0094e80240b9a8010836880240f908f540f9e00314aa010080d200013fd6888640f908a940b9e84f01a9e05b00a980d5ff9000dc2091981c0094804e40f98a1c009468021712998640f929ab40b92a7913125a01082a3aab00b949095837355f40f9f50100b4791d00941f0015eb20010054206740f9c00100b4080040f9084d40f900013fd6998640f93aab40b900010034180080521500805202000014180080524803153228ab00b938000014ba0658371800805295d5ff90b572219198030034880240f908f540f9e00314aa010080d200013fd6888640f908a940b9f3e301a9f6a300a9e00300f9e00315aaf91d0094880240f908f540f9e00314aa010080d200013fd6888640f908a940b9f3e301a9f6a300a9e00300f9e00315aa5e1c00941f8f017128080054998640f928ab40b90801132a28ab00b9e2a30091800c805201488852e101a072371d0094804a40f9c21d0094804e40f9888640f901a10291e21740f903008052451c009418070011998640f928a7423928fa1f36020000141800805215008052804e40f93f1c0094e80240b9e8010036880240f908f540f9e00314aa010080d200013fd6888640f908a940b9f3e301a9f6a300a9e00300f980d5ff9000e42191c21d0094e80240b9c8010836880240f908f540f9e00314aa010080d200013fd6888640f908a940b9f3e301a9f6a300a9e00300f980d5ff9000e42191241c0094e00315aafd7b47a9f44f46a9f65745a9f85f44a9fa6743a9ff030291c0035fd6d55a80521500bc72d6ffff17"
+    },
+    "errno_to_io_return": {
+      "original_entry": "0xfffffff007d1cac8",
+      "original_bytes": 208,
+      "native_entry": "0xfffffff005f2b83c",
+      "native_bytes": "1f3c00714c0100541f2c00714c020054e00500341f04007161050054885780520800bc7200990011c0035fd61fb000712c0200541f400071e00200541f58007121040054885780520800bc7200190011c0035fd61f300071600200541f34007121030054885780520800bc7200150011c0035fd61fb40071e00100541ff0007121020054885780520800bc7200690011c0035fd6885780520800bc7200650011c0035fd6885780520800bc7200010032c0035fd6885780520800bc72002d0011c0035fd6805780520000bc72c0035fd6"
+    },
+    "kernel_report_issues": {
+      "original_entry": "0xfffffff00785b898",
+      "original_bytes": 44,
+      "native_entry": "0xfffffff0072fc5cc",
+      "native_bytes": "e80300aac0028052080100b4e10000b4fd7bbfa9fd030091e00308aa3a5eff9700008052fd7bc1a8c0035fd6"
+    },
+    "workloop_in_gate": {
+      "original_entry": "0xfffffff007c6b5e4",
+      "original_bytes": 24,
+      "native_entry": "0xfffffff00762af64",
+      "native_bytes": "080840f9080d40f989d038d51f0109ebe0179f1ac0035fd6"
+    },
+    "current_thread": {
+      "original_entry": "0xfffffff00775b0b8",
+      "original_bytes": 8,
+      "native_entry": "0xfffffff0071f8394",
+      "native_bytes": "80d038d5c0035fd6"
+    }
+  },
+  "classes": {
+    "IOService": {
+      "native_instance_bytes": 136,
+      "native_slots": 168
+    },
+    "IONetworkController": {
+      "native_instance_bytes": 272,
+      "native_slots": 231
+    },
+    "IO80211Controller": {
+      "native_instance_bytes": 976,
+      "native_slots": 298
+    },
+    "IONetworkInterface": {
+      "native_instance_bytes": 272,
+      "native_slots": 221
+    },
+    "IO80211Interface": {
+      "native_instance_bytes": 816,
+      "native_slots": 227
+    },
+    "IOWorkLoop": {
+      "native_instance_bytes": 72,
+      "native_slots": 35
+    }
+  },
+  "individual_slots": [
+    {
+      "owner": "IO80211Controller",
+      "old_slot": 204,
+      "native_slot": 205,
+      "old_target": "0xfffffff007d173d4",
+      "native_target": "0xfffffff005f25ad8"
+    },
+    {
+      "owner": "IOService",
+      "old_slot": 60,
+      "native_slot": 61,
+      "old_target": "0xfffffff007c2d7c0",
+      "native_target": "0xfffffff0075ff60c"
+    },
+    {
+      "owner": "IOWorkLoop",
+      "old_slot": 18,
+      "native_slot": 19,
+      "old_target": "0xfffffff007c6b5e4",
+      "native_target": "0xfffffff00762af64"
+    },
+    {
+      "owner": "IO80211Interface",
+      "old_slot": 202,
+      "native_slot": 203,
+      "old_target": "0xfffffff007d1aff8",
+      "native_target": "0xfffffff005f29afc"
+    }
+  ],
+  "native_imports": [
+    {
+      "stub": "0xfffffff005f31068",
+      "symbol": "_kprintf",
+      "target": "0xfffffff00768d4a8",
+      "cell": "0xfffffff006da8570",
+      "bytes": "b07300f010ba42f900021fd6"
+    },
+    {
+      "stub": "0xfffffff005f30a2c",
+      "symbol": "_IOLog",
+      "target": "0xfffffff0075f830c",
+      "cell": "0xfffffff006da8048",
+      "bytes": "d0730090102640f900021fd6"
+    },
+    {
+      "stub": "0xfffffff005f309fc",
+      "symbol": "_IOLockLock",
+      "target": "0xfffffff0071f3d24",
+      "cell": "0xfffffff006da8028",
+      "bytes": "d0730090101640f900021fd6"
+    },
+    {
+      "stub": "0xfffffff005f30a20",
+      "symbol": "_IOLockUnlock",
+      "target": "0xfffffff0071f4690",
+      "cell": "0xfffffff006da8040",
+      "bytes": "d0730090102240f900021fd6"
+    },
+    {
+      "stub": "0xfffffff005f30f18",
+      "symbol": "_ifnet_purge",
+      "target": "0xfffffff0072cbbc8",
+      "cell": "0xfffffff006da8478",
+      "bytes": "d0730090103e42f900021fd6"
+    },
+    {
+      "stub": "0xfffffff005f30ff0",
+      "symbol": "_ifnet_start",
+      "target": "0xfffffff0072cbae0",
+      "cell": "0xfffffff006da8508",
+      "bytes": "d0730090108642f900021fd6"
+    },
+    {
+      "stub": "0xfffffff005f30db0",
+      "symbol": "_bzero",
+      "target": "0xfffffff0070b56c0",
+      "cell": "0xfffffff006da8348",
+      "bytes": "d073009010a641f900021fd6"
+    },
+    {
+      "stub": "0xfffffff005f30f30",
+      "symbol": "_ifnet_report_issues",
+      "target": "0xfffffff0072fc5cc",
+      "cell": "0xfffffff006da8488",
+      "bytes": "d0730090104642f900021fd6"
+    },
+    {
+      "stub": "0xfffffff005f30d80",
+      "symbol": "___stack_chk_fail",
+      "target": "0xfffffff0070c4650",
+      "cell": "0xfffffff006da8320",
+      "bytes": "d0730090109241f900021fd6"
+    },
+    {
+      "stub": "0xfffffff005f30de0",
+      "symbol": "_current_thread",
+      "target": "0xfffffff0071f8394",
+      "cell": "0xfffffff006da8368",
+      "bytes": "d073009010b641f900021fd6"
+    },
+    {
+      "stub": "0xfffffff005f30dbc",
+      "symbol": "_clock_interval_to_deadline",
+      "target": "0xfffffff0070efd64",
+      "cell": "0xfffffff006da8350",
+      "bytes": "d073009010aa41f900021fd6"
+    },
+    {
+      "stub": "0xfffffff005f30a14",
+      "symbol": "_IOLockSleepDeadline",
+      "target": "0xfffffff0075f8834",
+      "cell": "0xfffffff006da8038",
+      "bytes": "d0730090101e40f900021fd6"
+    }
+  ],
+  "start_state_core": {
+    "original_entry": "0xfffffff007d1c904",
+    "native_entry": "0xfffffff005f2b5a4",
+    "matched_words": 26,
+    "original_bytes": "604e40f96de0e897698640f928a940b9280248370a7913122aa900b90a2081521f010a6a400100540a2083120a010a0a2aa900b9c800003768006036604a40f919f4eb97604a40f97ef3eb971400805203000014345b80521400bc72604e40f9dbe3e897e00314aa",
+    "native_bytes": "604e40f915150094698640f928a940b9280248370a7913122aa900b90a2081521f010a6a400100540a2083120a010a0a2aa900b9c800003768006036604a40f94d160094604a40f9811600941400805203000014345b80521400bc72604e40f907150094e00314aa"
+  },
+  "issues": {
+    "module_original": "0xfffffff0070204a6",
+    "module_native": "0xfffffff0059d88dd",
+    "module_bytes": "e3261e7df215f13d9d9dbc1f754da5a41cac2aab",
+    "module_length": 20,
+    "payload_length": 12,
+    "payload_first_word": "Original UInt32 x1; remaining8 bytes zero",
+    "packet_instruction_changes": [
+      {
+        "old_pc": "0xfffffff007d1ccec",
+        "native_pc": "0xfffffff005f2bad0",
+        "old": "adrp x8, #0xfffffff008893000",
+        "native": "adrp x8, #0xfffffff006da8000"
+      },
+      {
+        "old_pc": "0xfffffff007d1ccf0",
+        "native_pc": "0xfffffff005f2bad4",
+        "old": "nop ",
+        "native": "ldr x8, [x8, #0x328]"
+      },
+      {
+        "old_pc": "0xfffffff007d1ccf4",
+        "native_pc": "0xfffffff005f2bad8",
+        "old": "ldr x8, [x8, #0x80]",
+        "native": "ldr x8, [x8]"
+      },
+      {
+        "old_pc": "0xfffffff007d1cd1c",
+        "native_pc": "0xfffffff005f2bb00",
+        "old": "adrp x1, #0xfffffff007020000",
+        "native": "adrp x1, #0xfffffff0059d8000"
+      },
+      {
+        "old_pc": "0xfffffff007d1cd20",
+        "native_pc": "0xfffffff005f2bb04",
+        "old": "add x1, x1, #0x4a6",
+        "native": "add x1, x1, #0x8dd"
+      },
+      {
+        "old_pc": "0xfffffff007d1cd34",
+        "native_pc": "0xfffffff005f2bb18",
+        "old": "adrp x9, #0xfffffff008893000",
+        "native": "adrp x9, #0xfffffff006da8000"
+      },
+      {
+        "old_pc": "0xfffffff007d1cd38",
+        "native_pc": "0xfffffff005f2bb1c",
+        "old": "nop ",
+        "native": "ldr x9, [x9, #0x328]"
+      },
+      {
+        "old_pc": "0xfffffff007d1cd3c",
+        "native_pc": "0xfffffff005f2bb20",
+        "old": "ldr x9, [x9, #0x80]",
+        "native": "ldr x9, [x9]"
+      }
+    ],
+    "native_stack_guard_cell": "0xfffffff006da8328",
+    "native_stack_guard_symbol": "___stack_chk_guard",
+    "native_dlil_reads": [
+      {
+        "pc": "0xfffffff0072d3f4c",
+        "bytes": "a002c03d",
+        "width": 16,
+        "offset": 0
+      },
+      {
+        "pc": "0xfffffff0072d3f50",
+        "bytes": "a81240b9",
+        "width": 4,
+        "offset": 16
+      },
+      {
+        "pc": "0xfffffff0072d3f60",
+        "bytes": "880240f9",
+        "width": 8,
+        "offset": 0
+      },
+      {
+        "pc": "0xfffffff0072d3f64",
+        "bytes": "890a40b9",
+        "width": 4,
+        "offset": 8
+      }
+    ],
+    "source_contracts": [
+      "kernel/bsd/net/kpi_interface.h:3339",
+      "kernel/bsd/net/kpi_interface.c:2964",
+      "kernel/bsd/net/dlil.c:9129"
+    ]
+  },
+  "current_callers": {
+    "0xfffffff00801ca60": "0xfffffff007d178b0",
+    "0xfffffff008003540": "0xfffffff007d1c868",
+    "0xfffffff0080029c4": "0xfffffff007d1c97c",
+    "0xfffffff00800df48": "0xfffffff007d1ccd4"
+  },
+  "ownership": "The three interface calls load Core primary7064 (migrated7096), the actual native IO80211Interface. Its inherited network prefix, output-thread expansion, mutex, workloop and ifnet are native-owned. The controller wrapper receives the source Core with its complete independently migrated table; Medium input is the borrowed result of the already-reviewed native Medium lookup. No Source WLAN layout replaces a native private object",
+  "scope": "Full native bodies, original CFG/state transition/packet/errno contracts, individual slots and import chains only; no networking/thread/report operations executed",
+  "hardware_verified": false
+}

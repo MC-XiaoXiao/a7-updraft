@@ -1,0 +1,21 @@
+{
+  "reference": "Apple Inc. N51AP 16H88 AppleEmbeddedAudio 432.70",
+  "target": "J96AP 17H35 AppleEmbeddedAudio / AppleARMIISAudio",
+  "block_controls": {
+    "original_base": 437,
+    "native_base": 439,
+    "original_lookup_subtract": "0xfffffff007f11320",
+    "native_lookup_subtract": "0xfffffff0060c94dc",
+    "native_initialization": "0xfffffff0060c8850",
+    "native_initialization_range": [439, 441],
+    "equalizer_bytes": 152
+  },
+  "custom_scalar_controls": {
+    "original_base": 439,
+    "native_base": 441,
+    "count": 223,
+    "native_builtin_array_capacity_instruction": "0xfffffff0060c7c0c"
+  },
+  "adapted_sites": 11,
+  "scope": "Control identifiers only; codec register addresses, coefficient bytes and object allocation sizes are retained"
+}

@@ -1,0 +1,54 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "class": "AGXGartG3ThruG9",
+  "functions": {
+    "retain_range": {
+      "address": "0xfffffff0068899b8",
+      "size": 1112,
+      "virtual_slot": 26
+    },
+    "release_range": {
+      "address": "0xfffffff006889e10",
+      "size": 1036,
+      "virtual_slot": 27
+    }
+  },
+  "new_api": {
+    "class": "AGXG3AddressSpace",
+    "retainRange": "bool(uint64_t address, uint64_t bytes)",
+    "releaseRange": "void(uint64_t address, uint64_t bytes)"
+  },
+  "policy": {
+    "range": "Inclusive last byte address + bytes - 1, one hold per covered catalog entry and per covered leaf table",
+    "retain": "Create missing directory/leaf descriptors; increment the per-range directory and leaf references; zero PTEs remain unmapped",
+    "release": "Last leaf reference completes/releases storage and clears PD entry; last directory reference completes/releases storage and clears catalog entry; dirty counter increments at each level",
+    "failure": "Native normal path panics on descriptor allocation/prepare failure; the explicit retain API preserves panic rather than inventing recovery",
+    "implicit_storage": "Existing implicit mapPage storage and attachSharedTables keep their established whole-address-space lifetime; explicit reservations are additional references, not a transfer of ownership"
+  },
+  "integration": "AGXG3Task::allocateRange obtains G3 VA with its original trailing page policy and retains backings for requested bytes only; deallocateRange returns VA then releases backings. Caller unmaps/fences/invalidates before deallocation. Native IOAccel resource-map virtual front-end still pending.",
+  "source": [
+    "include/AGXG3AddressSpace.h",
+    "kernel/AGXG3AddressSpace.cpp",
+    "kernel/AGXG3PageTableBackings.cpp",
+    "kernel/AGXG3Task.cpp"
+  ],
+  "validation": {
+    "test": "tests/test_page_table_backings.py",
+    "range_operations": 20,
+    "gpu_page_shifts": [
+      12,
+      14
+    ],
+    "fields": "All touched catalog/PD entries, directory/leaf reference counts, all three dirty counters after each operation",
+    "cases": [
+      "Repeated and overlapping holds, leaf boundary, catalog boundary, out-of-order last returns",
+      "Implicit and shared backing lifetime remains unchanged",
+      "Directory and two leaf descriptor allocation/prepare failures in new and native paths both panic"
+    ],
+    "integration_test": "tests/test_task.py::test_resource_ranges_own_page_tables_until_last_return",
+    "provided": "System allocator, physical segments, descriptor prepare/complete/release and panic endpoints; native getBytesNoCopy and G3 directory flags execute"
+  },
+  "analysis_note": "Cached IDA decompilation for address 0xfffffff006889e10 incorrectly returns the preceding allocation function. Function boundary and release behavior here use raw Mach-O instructions, vtable slot 27 and actual ARM64 execution.",
+  "hardware_execution": false
+}

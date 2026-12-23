@@ -1,0 +1,22 @@
+{
+  "build": "18H17",
+  "gart_class": "AGXGartG3ThruG5",
+  "backing_class": "AGXSharedGartTableBackingG3ThruG5",
+  "slots": {
+    "backing_profile": 22,
+    "publish": 31,
+    "generation": 32,
+    "update_leaf": 42,
+    "encode_flags": 48,
+    "firmware_publish": 54,
+    "firmware_register": 55,
+    "firmware_aperture": 56
+  },
+  "after_AGXGart": {
+    "table_pointers": 48,
+    "geometry": 80,
+    "update_counters": 176
+  },
+  "firmware_after_IOGraphicsAccelerator2": 208,
+  "context_ids_after_IOAccelTask": 0
+}

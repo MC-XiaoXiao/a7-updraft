@@ -1,0 +1,14 @@
+{
+  "abi": "baseband",
+  "vtable_checks": {
+    "AppleBasebandN41": "AppleBasebandN41",
+    "AppleBasebandHSICDevice": "AppleBasebandHSICDevice",
+    "IOService": "IOService"
+  },
+  "native_libraries": [
+    "com.apple.driver.AppleBasebandN61"
+  ],
+  "source_units": [
+    "AppleBasebandN41.cpp"
+  ]
+}

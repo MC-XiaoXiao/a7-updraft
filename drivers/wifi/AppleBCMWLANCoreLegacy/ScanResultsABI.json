@@ -1,0 +1,170 @@
+{
+  "author": "Apple Inc. (original Legacy incremental scan-result handler)",
+  "entry": "0xfffffff008036ed4",
+  "original_words": 299,
+  "original_unknown_dispatches": {
+    "0xfffffff008036f80": {
+      "function": "0xfffffff008036ed4",
+      "value": [
+        "addr",
+        18446744005124394024
+      ]
+    },
+    "0xfffffff0080371ac": {
+      "function": "0xfffffff008036ed4",
+      "value": null
+    },
+    "0xfffffff0080371d0": {
+      "function": "0xfffffff008036ed4",
+      "value": null
+    }
+  },
+  "instruction_evidence": [
+    {
+      "pc": "0xfffffff008034b28",
+      "bytes": "f70303aa",
+      "instruction": "mov x23, x3"
+    },
+    {
+      "pc": "0xfffffff008034b2c",
+      "bytes": "f80302aa",
+      "instruction": "mov x24, x2"
+    },
+    {
+      "pc": "0xfffffff008034c10",
+      "bytes": "78de04a9",
+      "instruction": "stp x24, x23, [x19, #0x48]"
+    },
+    {
+      "pc": "0xfffffff007ffebc0",
+      "bytes": "41030d10",
+      "instruction": "adr x1, #0xfffffff008018c28"
+    },
+    {
+      "pc": "0xfffffff007ffebcc",
+      "bytes": "020080d2",
+      "instruction": "mov x2, #0"
+    },
+    {
+      "pc": "0xfffffff007ffebd0",
+      "bytes": "1768ef97",
+      "instruction": "bl #0xfffffff007bd8c2c"
+    },
+    {
+      "pc": "0xfffffff007ffebd4",
+      "bytes": "e20300aa",
+      "instruction": "mov x2, x0"
+    },
+    {
+      "pc": "0xfffffff007ffebe4",
+      "bytes": "e30313aa",
+      "instruction": "mov x3, x19"
+    },
+    {
+      "pc": "0xfffffff007ffebe8",
+      "bytes": "c2d70094",
+      "instruction": "bl #0xfffffff008034af0"
+    },
+    {
+      "pc": "0xfffffff008036f48",
+      "bytes": "622640f9",
+      "instruction": "ldr x2, [x19, #0x48]"
+    },
+    {
+      "pc": "0xfffffff008036f50",
+      "bytes": "602a40f9",
+      "instruction": "ldr x0, [x19, #0x50]"
+    },
+    {
+      "pc": "0xfffffff008036f54",
+      "bytes": "617648b9",
+      "instruction": "ldr w1, [x19, #0x874]"
+    },
+    {
+      "pc": "0xfffffff008036f80",
+      "bytes": "40001fd6",
+      "instruction": "br x2"
+    },
+    {
+      "pc": "0xfffffff0080371a0",
+      "bytes": "601a40f9",
+      "instruction": "ldr x0, [x19, #0x30]"
+    },
+    {
+      "pc": "0xfffffff0080371a8",
+      "bytes": "089940f9",
+      "instruction": "ldr x8, [x8, #0x130]"
+    },
+    {
+      "pc": "0xfffffff0080371c0",
+      "bytes": "682640f9",
+      "instruction": "ldr x8, [x19, #0x48]"
+    },
+    {
+      "pc": "0xfffffff0080371c8",
+      "bytes": "602a40f9",
+      "instruction": "ldr x0, [x19, #0x50]"
+    },
+    {
+      "pc": "0xfffffff0080371cc",
+      "bytes": "617648b9",
+      "instruction": "ldr w1, [x19, #0x874]"
+    },
+    {
+      "pc": "0xfffffff0080371d0",
+      "bytes": "00013fd6",
+      "instruction": "blr x8"
+    }
+  ],
+  "source_callback_loads": {
+    "0xfffffff008036f48:x2": {
+      "function": "0xfffffff008036ed4",
+      "register": "x2",
+      "owner": "AppleBCMWLANScanManager",
+      "offset": 72,
+      "value": [
+        "addr",
+        18446744005124394024
+      ],
+      "instruction": "ldr x2, [x19, #0x48]",
+      "reference_target": "0xfffffff008018c28",
+      "source_symbol": "_n51_wifi_core_code_fffffff008018c28",
+      "contract": "Retain the original live callback/context field loads and argument registers. Only their stored source function addresses are relocated by the existing writer implementations; no runtime callback value is replaced with a constant",
+      "evidence": "ScanResultsABI.json: same live ScanManager72/context80 contract and actual startScan/Core writer as the already restored callback paths"
+    },
+    "0xfffffff0080371c0:x8": {
+      "function": "0xfffffff008036ed4",
+      "register": "x8",
+      "owner": "AppleBCMWLANScanManager",
+      "offset": 72,
+      "value": [
+        "addr",
+        18446744005124394024
+      ],
+      "instruction": "ldr x8, [x19, #0x48]",
+      "reference_target": "0xfffffff008018c28",
+      "source_symbol": "_n51_wifi_core_code_fffffff008018c28",
+      "contract": "Retain the original live callback/context field loads and argument registers. Only their stored source function addresses are relocated by the existing writer implementations; no runtime callback value is replaced with a constant",
+      "evidence": "ScanResultsABI.json: same live ScanManager72/context80 contract and actual startScan/Core writer as the already restored callback paths"
+    }
+  },
+  "manual_virtual_load": {
+    "0xfffffff0080371a8": {
+      "function": "0xfffffff008036ed4",
+      "owner": "IOTimerEventSource",
+      "slot": 38,
+      "evidence": "ScanResultsABI.json: same ScanManager48 timerEventSource factory member as the existing result-error path and InterfaceHelpersABI.json"
+    }
+  },
+  "timer_member_contract": "InterfaceHelpersABI.json",
+  "callback_target": "0xfffffff008018c28",
+  "callback_symbol": "_n51_wifi_core_code_fffffff008018c28",
+  "contracts": [
+    "Retain both live callback72/context80 reads and UInt32 status2164. The error path restores the original frame and tail-branches through x2; the normal completion path calls x8 before the existing epilogue. No callback/context value is substituted",
+    "Actual Source Core callback conversion passes8018c28 as an ordinary direct member target and Core this as context; startScan stores the supplied callback/context pair unchanged. Existing source code and callback registration own the callback address relocation",
+    "Both cleanup paths use the same factory-created ScanManager48 timer. Preserve state2196 and eight-byte completion state2204 clears,all NULL callback branches and all residual return values",
+    "Preserve busy-state6,input errno handling,147-byte cutoff,buffer/count length checks,raw firmware status0/1/2/3 parsing,diagnostic payload records,partial-result retries and original error codes; no new checks,clamps,success values or native scan-result payload assumption"
+  ],
+  "scope": "Complete original299 words and existing timer/callback contracts only; no scan results,firmware query,timer action,callback invocation or driver execution",
+  "hardware_verified": false
+}

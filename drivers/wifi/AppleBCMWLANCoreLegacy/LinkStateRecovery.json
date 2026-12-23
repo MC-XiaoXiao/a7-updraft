@@ -1,0 +1,49 @@
+{
+  "author": "Apple Inc. (original Core link-state helper and native IO80211Interface state methods)",
+  "abi": "LinkStateABI.json",
+  "status": "Complete48-word Source link-state helper restored with actual native scalar getter/setter signatures; ioctl-family payload ABI and complete WLAN closure remain unfinished",
+  "function": {
+    "entry": "0xfffffff0080299e8",
+    "words": 48
+  },
+  "verification": {
+    "status": "compiled-and-statically-verified",
+    "functions": 1,
+    "original_words": 48,
+    "images": [
+      {
+        "path": "build/apple/s5l8960x/wifi-core-auxiliary/core-auxiliary.macho",
+        "functions": 1,
+        "original_words": 48,
+        "source_branches_and_state_checks_preserved": true,
+        "native_setter_slot": 223,
+        "native_getter": "0xfffffff00647a220"
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-hsic/hsic-core-partial.macho",
+        "functions": 1,
+        "original_words": 48,
+        "source_branches_and_state_checks_preserved": true,
+        "native_setter_slot": 223,
+        "native_getter": "0xfffffff00647a220"
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-kexts/AppleBCMWLANCoreLegacy.kext/AppleBCMWLANCoreLegacy",
+        "functions": 1,
+        "original_words": 48,
+        "source_branches_and_state_checks_preserved": true,
+        "native_setter_slot": 223,
+        "native_getter": "0xfffffff00647a220"
+      }
+    ],
+    "scope": "All48 Source words,state branches and panic,getter520 and actual table223 scalar tail call only; both family adapters still unresolved; no link-state request,emulation or driver/hardware execution",
+    "tests": 0,
+    "scenarios": 0,
+    "hardware_verified": false
+  },
+  "joint_partial_link": {
+    "objects": 54,
+    "remaining_dependencies": 17
+  },
+  "hardware_verified": false
+}

@@ -1,0 +1,9 @@
+/* Runtime/compiler versions followed by compiler-only language versions. */
+#include "AGXMetalAvailability.h"
+AGX_METAL_VERSION(2, 2, AGXInstallMetal22, "/System/Library/PrivateFrameworks/MTLCompiler.framework/MTLCompiler", metal22_depth)
+#if AGX_TARGET_HAS_METAL23
+AGX_METAL_VERSION(2, 3, AGXInstallMetal23, "/System/Library/PrivateFrameworks/MTLCompiler.framework/MTLCompiler", none)
+#endif
+#if AGX_TARGET_HAS_METAL24 && defined(AGX_METAL_COMPILER_VERSION)
+AGX_METAL_COMPILER_VERSION(2, 4, "/System/Library/PrivateFrameworks/MTLCompiler.framework/MTLCompiler")
+#endif

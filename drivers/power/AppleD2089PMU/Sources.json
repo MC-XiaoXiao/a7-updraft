@@ -1,0 +1,113 @@
+{
+  "implementation": "Standard IOKit C++ D2089 hardware backend on native iOS 15 AppleDialogPMU, ARMFunction, charger, RTC and sensor frameworks",
+  "original_author": "Apple Inc.",
+  "reference": {
+    "product": "iPad4,7 / J85mAP",
+    "version": "12.5.8",
+    "build": "16H88",
+    "component": "AppleDialogPMU-884.260.9 / AppleD2089PMU",
+    "image_sha256_from_existing_receipt": "76269e79b4715783b95407acbb54df2369116c76709a03f24e0fe95924199eb9",
+    "text": "0xfffffff0086f50b0",
+    "text_bytes": 34704,
+    "text_sha256_from_existing_receipt": "f54948a1ca7b37ba664f71667f52b74f6cb21c435009e5c585ed348a7c4cdca3",
+    "family_evidence": "local/ios15-preparation/ipad-resources/provider-reuse/shared-method-tables.json",
+    "disassembly": "local/ipad4-7-ios15/d2089-pmu/original.disassembly.txt",
+    "decompilation": "local/ipad4-7-ios15/d2089-pmu/decompilation.json"
+  },
+  "native_provider": {
+    "build": "19H422",
+    "bundle": "com.apple.driver.AppleDialogPMU",
+    "binding_generator": "tools/project/analysis/d2089_pmu_abi.py",
+    "base_binding_generator": "tools/project/analysis/d2045_pmu_abi.py",
+    "parent_size": 264,
+    "parent_virtual_count": 204,
+    "subclass_virtual_count": 205,
+    "hardware_subclass_size": 496,
+    "retained": [
+      "I2C transport and recursive register locking",
+      "Command gate and work loop",
+      "Public property and power-state dispatch",
+      "Halt/restart integration",
+      "AppleARMFunction target/data/symbol lifecycle",
+      "AppleARMFunctionCharger framework and consumer callbacks",
+      "AppleARMRTC calendar and wake policy",
+      "AppleEmbeddedTempSensor / AppleEmbeddedPowerSensor publication"
+    ],
+    "additional_interfaces": {
+      "I2C_bus_info": "AppleARMIICDevice second tail slot; old168/new169; copies16 bytes at this+0x90, same old/new getter; rtcTransferDuration uses word1 and original 32-bit arithmetic",
+      "sensor_factory": "Recovered unique native AppleD2207PMU -> AppleEmbeddedTempSensor target, resolving only import stubs; original seven-argument owner/provider/tag/source/name/callback/channel contract",
+      "primary_property": "Native19 D2207 start sets IOPMUPrimary=NSNumber(1); native19 watchdogd matches the same property. Restored at IOPMU publication before IRQ registration; local/ipad4-7-ios15/d2089-pmu/primary-property-xrefs.json"
+    }
+  },
+  "hardware_restored": [
+    "D2089 112-vector interrupt controller and fourteen-byte event/mask banks",
+    "Seventeen GPIOs with native Air/mini DT defaults and pin configuration",
+    "Twenty-two-entry original LDO table, sleep control and LCM boost bits",
+    "WLED enable, IDAC get/set and original automatic-control transition",
+    "Normal/BIST ADC with original interrupt wakeups, thermistor table, fixed-point conversion and current scales",
+    "D2089 charger current code, ramp, five-point calibration, status/EOC/events and register programming",
+    "RTC counter/offset, UTC/date/alarm functions and original four sysctl interfaces",
+    "Boot/error/UPO/debug properties, SHA1 application name and original register dumps",
+    "Platform sleep/quiesce/wake event claims, PMU standby and restart"
+  ],
+  "original_nonfunctional_methods": [
+    "Backlight ramp call returns kIOReturnError",
+    "RAM-access function initialization returns false and calls return kIOReturnUnsupported",
+    "PMU test mode and accumulated ADC remain kIOReturnUnsupported in the original and selected native framework"
+  ],
+  "target_replacements": {
+    "watchdog": "No reconstructed old AppleARMWatchDogTimer/PMUWatchDogTimer. Native19 AppleARMWatchdogTimer matches wdt,s5l8960x. Nine donor PMU nodes lack pmu-watchdog, which the old D2089 watchdog requires. PMUWatchDog personality is omitted; see local/ipad4-7-ios15/d2089-pmu/ios15-provider-contracts.json"
+  },
+  "host_validation": {
+    "command_prefix": "PYTHONPATH=tools .venv/bin/python -m unittest discover -s drivers/power/AppleD2089PMU/tests",
+    "calibration": {
+      "test": "test_calibration.py",
+      "cases": 3025,
+      "method": "Production C++ helper vs unchanged16H88 ARM64; signed/random calibration points, boundary/full32-bit inputs"
+    },
+    "registers": {
+      "test": "test_registers.py",
+      "cases": 634,
+      "method": "Production GPIO/LDO methods vs unchanged16H88 ARM64; return values, register-read/write order/data, input configuration and I/O failure branches"
+    },
+    "adc": {
+      "test": "test_adc.py",
+      "cases": 2865,
+      "method": "Production temperature/voltage/current methods vs unchanged16H88 ARM64; normal/BIST channel space and raw ADC boundaries"
+    },
+    "rtc": {
+      "test": "test_rtc.py",
+      "utc_register_alarm_cases": 852,
+      "method": "Production RTC C++ vs unchanged16H88 ARM64; UTC, signed offset, writes, failure paths and alarm; separate original sysctl protocol checks"
+    }
+  },
+  "scope": {
+    "hardware_verified": false,
+    "runtime_unverified": [
+      "D2089 start and native framework lifecycle on hardware",
+      "Power/IRQ/event behavior and thermal sensor consumers",
+      "Physical USB insertion/removal, charging/EOC and native current budget",
+      "GPIO/LDO/backlight consumers",
+      "RTC time/alarm, sleep/quiesce/wake and standby/restart",
+      "Complete prelink/boot integration"
+    ],
+    "not_claimed": "Host arithmetic/register equivalence and source linkage do not prove hardware operation or all lifecycle/dynamic dispatch paths"
+  },
+  "integration": {
+    "boards": [
+      "j71ap",
+      "j72ap",
+      "j73ap",
+      "j85ap",
+      "j86ap",
+      "j87ap",
+      "j85map",
+      "j86map",
+      "j87map"
+    ],
+    "match": "AppleARMIICDevice / pmu,d2089",
+    "bundle": "com.apple.driver.AppleD2089PMU",
+    "root_scope": "A7 iPad boards only; no iPhone D2045 replacement",
+    "hardware_parameters": "Keep each board original DT interrupts, keepact GPIO and Air/mini power settings"
+  }
+}

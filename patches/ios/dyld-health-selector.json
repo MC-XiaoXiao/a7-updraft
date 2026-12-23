@@ -1,0 +1,12 @@
+{
+  "build": "19H422",
+  "donor_cache_uuid": "30cea1b5-a0e8-3046-83b5-4b7285736d98",
+  "target_cache_uuid": "86791456-4d97-37bd-bbea-4b43f8e4724f",
+  "image": "/System/Library/PrivateFrameworks/HealthRecordsExtraction.framework/HealthRecordsExtraction",
+  "selector": "inspectableValueCollectionWithRatio:error:",
+  "match": "90000008/9f00001f f9478909 912bf728",
+  "consumer_offset": 8,
+  "page_register": 8,
+  "result_register": 8,
+  "evidence": "local/ios15-preparation/iphone-comparison/reconstruction-n69/health-page-review"
+}

@@ -1,0 +1,65 @@
+{
+  "author": "Apple Inc. (original Legacy cleanup bodies)",
+  "status": "Three original cleanup bodies compiled and linked; remaining helpers/data/native/family ABI remain unfinished",
+  "abi": "CleanupABI.json",
+  "type_boundaries": [
+    "Register provenance recovers the same member locations at every disable/remove pair; each member is loaded into x1 for the known IOWorkLoop::removeEventSource(IOEventSource*) call. This supplies the public IOEventSource prefix needed by disable22->23; no concrete timer/gate subclass is assigned to fields696/704",
+    "TestManager field56 and interface field600 keep their original null-guarded vptr+40 dispatch byte-for-byte. Their concrete classes remain unspecified. No receiver field is dereferenced beyond vptr0,and no new virtual method or ownership action is inferred",
+    "TestManager keeps its96-byte Legacy layout over the unchanged16-byte OSObject base. APSTA/Proximity own fields536+ move by8 according to their already verified native P2P prefix/metadata; no nested object fields move",
+    "Preserve every original clear and omission. APSTA fields608/616/624 and Proximity2536 are released without newly clearing them. No parent free,extra release,NULL guard or synthesized return is added"
+  ],
+  "verification": {
+    "status": "compiled-and-statically-verified",
+    "source_functions": 3,
+    "source_words": 208,
+    "images": [
+      {
+        "path": "build/apple/s5l8960x/wifi-core-cleanup/cleanup.macho",
+        "original_words_checked": 208,
+        "legacy_field_translations": 35,
+        "public_virtual_translations": 15,
+        "unchanged_prefix_dispatches": 20,
+        "native_get_workloop_calls": 5
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-hsic/hsic-core-partial.macho",
+        "original_words_checked": 208,
+        "legacy_field_translations": 35,
+        "public_virtual_translations": 15,
+        "unchanged_prefix_dispatches": 20,
+        "native_get_workloop_calls": 5
+      },
+      {
+        "path": "build/apple/s5l8960x/wifi-kexts/AppleBCMWLANCoreLegacy.kext/AppleBCMWLANCoreLegacy",
+        "original_words_checked": 208,
+        "legacy_field_translations": 35,
+        "public_virtual_translations": 15,
+        "unchanged_prefix_dispatches": 20,
+        "native_get_workloop_calls": 5
+      }
+    ],
+    "resolved_existing_direct_calls": [
+      {
+        "pc": "0xfffffff00804d9f8",
+        "target": "0xfffffff00804dbbc"
+      },
+      {
+        "pc": "0xfffffff00804db80",
+        "target": "0xfffffff00804dbbc"
+      }
+    ],
+    "resolved_cleanup_vtable_slots": {
+      "APSTA": 278,
+      "Proximity": 278
+    },
+    "scope": "All208 source words,35 field translations,15 public slot translations,20 unchanged prefix dispatches,5 existing native getters,real callers and both concrete table slots only; no disable,removal,release or driver code executed",
+    "tests": 0,
+    "scenarios": 0,
+    "hardware_verified": false
+  },
+  "joint_partial_link": {
+    "objects": 54,
+    "remaining_dependencies": 17
+  },
+  "hardware_verified": false
+}

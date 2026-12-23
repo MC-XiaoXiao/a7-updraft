@@ -1,0 +1,386 @@
+{
+  "collection": "bluetooth",
+  "kernel_provider": {
+    "path": "local/gpu/ios13/17H35__iPad5,1/kernelcache.release.iPad5,1_2",
+    "native_bundles": [
+      "com.apple.driver.AppleBluetooth",
+      "com.apple.driver.AppleSamsungSerial",
+      "com.apple.driver.AppleOnboardSerial",
+      "com.apple.iokit.IOSerialFamily",
+      "com.apple.iokit.IOUserEthernet"
+    ],
+    "metadata_comparison": {
+      "fields": [
+        "CFBundleVersion",
+        "IOKitPersonalities",
+        "OSBundleLibraries"
+      ],
+      "matching_images": [
+        "local/fs-install/ramdisk12.5.7/kernel.raw",
+        "local/gpu/ios12/kernelcache.release.iphone6.decompressed",
+        "build/apple/s5l8960x/bluetooth/kernelcache.n51-bluetooth"
+      ]
+    },
+    "uart": {
+      "provider_class": "AppleARMIODevice",
+      "provider_name": "uart-1,samsung",
+      "child_class": "AppleSimpleUARTSync",
+      "child_device_tree_path": "/arm-io/uart1/bluetooth",
+      "transport_encoding": 3,
+      "transport_speed": 3000000,
+      "control_socket": "com.apple.uart.bluetooth",
+      "control_registration_16H81": "0xfffffff007ebd754",
+      "control_registration_17H35": "0xfffffff0060f87a4"
+    },
+    "reset": {
+      "class": "BTReset",
+      "provider_name": "bluetooth",
+      "start_16H81": "0xfffffff008526d98",
+      "start_17H35": "0xfffffff0069fb30c",
+      "device_tree_functions": {
+        "/dev/btwake": "function-bt_wake",
+        "/dev/btpoweroff": "function-power_enable"
+      },
+      "power_provider": "IOFunctionParent00000048",
+      "runtime_match": "local/systemui/sixteenth-bt-match.log"
+    }
+  },
+  "userland": {
+    "bluetoothd_compatibility_profile": "patches/platforms/apple/s5l8960x/bluetoothd-xpc-compat.json",
+    "bluetool_16H81": {
+      "path": "local/systemui/bluetooth-legacy/BlueTool.16H81",
+      "uuid": "c063cb36-f92a-36b4-99b3-fb2e80ba3694",
+      "builtin_script_request": "0x100036100",
+      "firmware_selector": "0x100010144",
+      "wifi_vendor_lookup": "0x100034ecc",
+      "script_timeout_seconds": 30,
+      "timer_leeway_seconds": 1,
+      "embedded_chardonnay_firmware": {
+        "Murata": "BCM43342A1_18.3.1099.2583_Chardonnay_OS_MUR_20201117.hcd",
+        "TDK": "BCM43342A1_18.3.1099.2584_Chardonnay_OS_TDK_20201117.hcd",
+        "USI": "BCM43342A1_18.3.1099.2585_Chardonnay_OS_USI_20201117.hcd"
+      }
+    },
+    "mobilegestalt_17H35": {
+      "shared_cache_uuid": "28549273-60d3-3dcd-96b8-cab2f2630c17",
+      "wifi_vendor_lookup": "0x18149528c",
+      "match_function": "IOServiceMatching",
+      "matched_class": "AppleBCMWLANCore",
+      "notification": "IOServiceMatched",
+      "wait_seconds": 5,
+      "property_function": "IORegistryEntrySearchCFProperty",
+      "property_name": "vendor-id",
+      "property_type": "OSString",
+      "plane": "IOService",
+      "options": [
+        "kIORegistryIterateRecursively",
+        "kIORegistryIterateParents"
+      ]
+    },
+    "runtime_wait": {
+      "report": "local/compass/closure-steps-reports/reports/stacks+Compass-2026-11-17-004331.ips",
+      "pid": 320,
+      "thread": 3727,
+      "shared_cache_frames": [
+        "0x18026a1d4",
+        "0x1814a4de4",
+        "0x1814a5094",
+        "0x181495364",
+        "0x1814892ac"
+      ],
+      "bluetool_relative_frames": [
+        "0x34ed0",
+        "0xf57c",
+        "0x103b8",
+        "0x36c3c",
+        "0x35ef0"
+      ],
+      "repeated_exit_log": "local/systemui/seventeenth-live-kernel.log"
+    }
+  },
+  "wlan_vendor_publication": {
+    "core_bundle": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "core_class": "AppleBCMWLANCore",
+    "core_provider_class": "AppleBCMWLANBusInterfaceHSIC",
+    "matching_plist": "drivers/wifi/AppleBCMWLANCoreLegacy/Info.plist",
+    "property_owner_class": "AppleBCMWLANBusInterfaceHSIC",
+    "source_registry_property": "USB Product Name",
+    "source_registry_property_type": "OSString",
+    "original_usb_product_name_reference": "0xfffffff0080c2070",
+    "original_hsic_get_module_info": "0xfffffff0080b3b84",
+    "original_vendor_helper_call": "0xfffffff0080b3eb0",
+    "original_vendor_helper": "0xfffffff007fee0d8",
+    "vendor_mapping_evidence": "drivers/wifi/AppleBCMWLANCoreLegacy/BusUtilityRecovery.json",
+    "consumer_requirement": "A matched AppleBCMWLANCore and its real vendor-id in the IOService ancestry are required for the normal 16H81 BlueTool firmware selection path."
+  },
+  "uart_skywalk": {
+    "pan_interface": {
+      "native_bundle": "com.apple.iokit.IOUserEthernet",
+      "native_version": "1.0.1",
+      "matching_service": "IOUserEthernetResource",
+      "user_client": "IOUserEthernetResourceUserClient",
+      "factory": "IOEthernetControllerCreate",
+      "required_entitlement": "com.apple.networking.ethernet.user-access",
+      "entitlement_present": true,
+      "reported_error": "BT_NETWORK_IF_CREATE_ERROR (3471)",
+      "evidence": "local/bluetooth/skywalk-runtime/pan-interface-recovery.json",
+      "candidate_manifest": "build/apple/s5l8960x/wireless-system-skywalk-pan/boot-manifest.json",
+      "interface_creation_verified": true,
+      "encrypted_acl_verified": true,
+      "profile_establishment_verified": true,
+      "persistent_connection_verified": false,
+      "peer_disconnect_reason": "10431 = 10000 + OI_L2CAP_DISCONNECT_REMOTE_REQUEST (431)",
+      "peer": "Xiaomi 15 Pro",
+      "packet_evidence": "local/bluetooth/skywalk-runtime/hci-connection-final.pan.txt",
+      "bnep_setup_request": "01010211161115",
+      "bnep_setup_response": "01020000",
+      "peer_disconnect_after_setup_ms": [
+        35,
+        26,
+        89
+      ],
+      "peer_service_configuration_confirmed": false
+    },
+    "hci_trace_configuration": {
+      "preference_domain": "com.apple.MobileBluetooth.debug",
+      "section": "HCITraces",
+      "key": "StackDebugEnabled",
+      "path": "/var/mobile/Library/Logs/Bluetooth/bluetoothd-hci-latest.pklg",
+      "native_preference_read_16H81": "0x1001bdb1c",
+      "native_trace_start_16H81": "0x10005a2c4",
+      "logging_state": "local/bluetooth/skywalk-runtime/hci-logging-state.json",
+      "restored": true
+    },
+    "control": "com.apple.uart.sk.bluetooth",
+    "setup_16H81_bluetoothd": {
+      "channel_spec_option": "0x800c5414",
+      "channel_uuid_option": "0x40105412",
+      "request": {
+        "buffer_size": 1024,
+        "tx_slots": 63,
+        "rx_slots": 63
+      },
+      "packet_count": 201,
+      "packet_count_rule": "tx_slots + 12 + 2 * rx_slots",
+      "packet_pool_flags_17H35": "0x01 (quantum)",
+      "io": "os_channel_create, TX/RX rings, sync, and kqueue on the channel fd"
+    },
+    "native_17H35_chain": {
+      "AppleOnboardSerialSkywalkInterface_create": "0xfffffff0060f7d2c",
+      "AppleOnboardSerialSkywalkInterface_configure": "0xfffffff00610231c",
+      "AppleOnboardSerialSkywalkPacketPool_create": "0xfffffff006102064",
+      "IOSkywalkPacketBufferPool_init": "0xfffffff0060e1644",
+      "kern_pbufpool_create": "0xfffffff0075b49e0",
+      "kern_pbufpool_get_memory_info": "0xfffffff0075b4d58",
+      "kern_pbufpool_get_context": "0xfffffff0075b4de8",
+      "kern_pbufpool_alloc": "0xfffffff0075b4e30",
+      "kern_pbufpool_alloc_nosleep": "0xfffffff0075b4eac",
+      "kern_pbufpool_alloc_batch_nosleep": "0xfffffff0075b4fbc",
+      "kern_pbufpool_free": "0xfffffff0075b5050",
+      "kern_pbufpool_free_batch": "0xfffffff0075b5058",
+      "uart_receive_batch_queue_refill": "0xfffffff006102d34",
+      "uart_receive_batch_pool_call": "0xfffffff0060e252c",
+      "uart_receive_batch_pool_drain": "0xfffffff0060e270c",
+      "pp_create": "0xfffffff0075b2250",
+      "pp_close": "0xfffffff0075b207c",
+      "pp_alloc_packet": "0xfffffff0075b3128",
+      "pp_free_packet": "0xfffffff0075b1d30",
+      "pp_metadata_ctor_max_buflet": "0xfffffff0075b2618",
+      "pp_metadata_dtor": "0xfffffff0075b2628",
+      "channel_user_metadata_cookie_init": "0xfffffff00755e220",
+      "skmem_cache_batch_alloc": "0xfffffff00756a008",
+      "skmem_cache_get_obj_info": "0xfffffff007569eb4",
+      "skmem_region_alloc": "0xfffffff00756d068",
+      "skmem_region_free": "0xfffffff00756d6d4",
+      "skmem_region_params_config": "0xfffffff00756c098",
+      "skmem_region_create": "0xfffffff00756c298",
+      "skmem_region_mirror": "0xfffffff00756ce5c",
+      "skmem_region_release": "0xfffffff00756d9f0",
+      "IOSKMemoryBufferCreate": "0xfffffff007674ac4",
+      "IOSKRegionCreate": "0xfffffff007674cc4",
+      "IOSKRegionSetBuffer": "0xfffffff007674d6c",
+      "IOSKRegionClearBuffer": "0xfffffff007674e14",
+      "IOSKArenaCreate": "0xfffffff007674c24",
+      "IOSKMapperCreate": "0xfffffff007674344",
+      "IOSKMapperDestroy": "0xfffffff007674eb8",
+      "IOSKMapperRedirect": "0xfffffff007674f6c",
+      "kern_nexus_register_domain_provider": "0xfffffff0075791f4",
+      "kern_nexus_controller_register_provider": "0xfffffff007579d28",
+      "kern_nexus_controller_alloc_provider_instance": "0xfffffff00757a634",
+      "skmem_arena_create_for_nexus": "0xfffffff007566618",
+      "skmem_arena_slot_regions_create": "0xfffffff007566c00",
+      "kernel_pipe_instance": "0xfffffff0060e56fc",
+      "kernel_pipe_channel_parameters": "0xfffffff0060e4af0",
+      "tx_queue_parameters": "0xfffffff0060e6f30",
+      "rx_queue_parameters": "0xfffffff0060e834c",
+      "provider_name": "IOSkywalkBSDClient",
+      "domain_provider_name": "IOSkywalkNexusDomainProvider"
+    },
+    "channel_17H35_syscalls": {
+      "510 __channel_open": "0xfffffff00756373c",
+      "511 __channel_get_info": "0xfffffff007563c54",
+      "512 __channel_sync": "0xfffffff007563df8",
+      "513 __channel_get_opt": "0xfffffff00756432c",
+      "514 __channel_set_opt": "0xfffffff007564488"
+    },
+    "channel_fd_abi": {
+      "file_type": 10,
+      "fileops_address": "0xfffffff00709d678",
+      "guard_flags": 31,
+      "open_argument_size": 72,
+      "open_return_guard_offset": "0x40",
+      "info_size": 384,
+      "info_mapping_address_offset": "0x120",
+      "info_schema_offset": "0x128",
+      "info_tx_low_watermark_offset": "0x140",
+      "info_rx_low_watermark_offset": "0x148",
+      "kqueue_read_filter_id": 30,
+      "kqueue_write_filter_id": 29,
+      "kqueue_event_filter_id": 31,
+      "libsystem_kernel_os_channel_create": "0x18026e530",
+      "libsystem_kernel_os_channel_destroy": "0x18026e6ac",
+      "build_option": "SKYWALK_KPIPE"
+    },
+    "runtime_panic": "local/wifi/runtime-17H35/hsic-bulk-abi-boot/boot.log",
+    "wlan_vendor_readback": "local/wifi/runtime-17H35/hsic-bulk-abi-boot/registry.log",
+    "recovered_entry_points": "kernel/bsd/skywalk/packet/pbufpool_kern.c",
+    "recovered_pool_lifecycle": "kernel/bsd/skywalk/packet/pbufpool.c",
+    "recovered_region_geometry": "kernel/bsd/skywalk/mem/skmem_region.c",
+    "region_backing_storage": "kernel/bsd/skywalk/mem/skmem_region_storage.c",
+    "region_backed_cache": "kernel/bsd/skywalk/mem/skmem_cache.c",
+    "fixed_quantum": "kernel/bsd/skywalk/packet/pbufpool_quantum.c",
+    "packet_and_buflet_kpi": "kernel/bsd/skywalk/packet/packet_kern.c",
+    "kernel_pipe_registration": "kernel/bsd/skywalk/nexus/nexus_kpipe.c",
+    "kernel_pipe_arena": "kernel/bsd/skywalk/mem/skmem_arena_kpipe.c",
+    "kernel_pipe_channel": "kernel/bsd/skywalk/channel/channel_kpipe_connection.c",
+    "kernel_pipe_rings": "kernel/bsd/skywalk/channel/channel_kpipe.c",
+    "kernel_pipe_fd": "kernel/bsd/skywalk/channel/channel_kpipe_fd.c",
+    "kernel_pipe_layout": {
+      "domain": "0xfffffff0076e3c40",
+      "region_templates": "0xfffffff00709d6e8",
+      "schema_header_size": 352,
+      "schema_per_ring_size": 16,
+      "ring_header_size": 80,
+      "slot_descriptor_size": 8,
+      "uart_slots": "IOSkywalkBSDClient passes TX and RX queue capacities directly to the nexus slot-count attributes. The UART request passes 63 to each constructor.",
+      "mapped_regions_in_order": [
+        "schema",
+        "ring",
+        "buf",
+        "mdu",
+        "txausd",
+        "rxfusd"
+      ],
+      "private_slot_regions": [
+        "txaksd",
+        "rxfksd"
+      ],
+      "mapping": "IOSKMapperCreate takes (arena, task, out_mapper) and returns IOReturn.",
+      "schema": {
+        "initializer": "0xfffffff007574bdc",
+        "version": 11,
+        "metadata_cookie_offset": "0x138",
+        "ring_offsets_offset": "0x160"
+      },
+      "ring_sync": {
+        "initializer": "0xfffffff007575fe0",
+        "tx_prologue": "0xfffffff007562154",
+        "tx_finalize": "0xfffffff007562ec0",
+        "rx_prologue": "0xfffffff007561b44",
+        "rx_finalize": "0xfffffff0075627e4",
+        "quantum_internalize": "0xfffffff00756162c",
+        "kpi_get_next_slot": "0xfffffff00756038c",
+        "kpi_advance_slot": "0xfffffff007560454",
+        "kpi_slot_attach_packet": "0xfffffff0075606c8",
+        "kpi_slot_detach_packet": "0xfffffff007560728"
+      }
+    },
+    "iokit_backing": [
+      "kernel/iokit/bsddev/skywalk/IOSkywalkBuffer.cpp",
+      "kernel/iokit/bsddev/skywalk/IOSkywalkRegion.cpp",
+      "kernel/iokit/bsddev/skywalk/IOSkywalkArena.cpp"
+    ],
+    "later_source_comparison": {
+      "first_confirmed_public_tag": "xnu-8019.80.24",
+      "nxprov_init_size_17H35": "0x60",
+      "nxprov_init_size_8019": "0x78",
+      "provider_instance_8019_added_argument": "context_release before output UUID"
+    },
+    "arm64_comparison": "drivers/bluetooth/tests/test_pbufpool.py",
+    "host_coverage": "A7 ARM64 compilation and native comparison of region sizing, pool and buflet entry points, fixed quantum state and nexus attribute bytes. The harness executes the allocator for all 201 requested packets, the 17H35 v1 provider and channel lifecycle, arena region ordering and failure unwind, and both directions on 63-slot rings across wraparound. IOKit mappings, process identity and other kernel services are hooks during emulation.",
+    "native_uart_replay": {
+      "bsd_client_attach": "0xfffffff0060e5604",
+      "domain_registration": "0xfffffff0060e5348",
+      "provider_registration": "0xfffffff0060e4398",
+      "instance_allocation_call": "0xfffffff0060e56fc",
+      "uart_receive_packet": "0xfffffff006102d00",
+      "uart_enqueue_callback": "0xfffffff0061027d8",
+      "queue_stop": "0xfffffff0060e9160",
+      "queue_drain": "0xfffffff0060ebac8",
+      "scope": "Original 17H35 attach registers the domain and provider and allocates the instance with the recovered packet pool. The original UART receive refill and stop execute recovered packet KPIs, including a wrapped refill and drain in batches of 1 and 10. IOKit objects, locks and framework methods are test fixtures.",
+      "arm64_offline_tests": 21
+    },
+    "host_fd_coverage": "Original 17H35 libsystem_kernel executed os_channel_create, os_channel_sync and os_channel_destroy against the recovered ARM64 syscall and fileops code. The emulator verified all five handlers, guard round trip, close-on-exec and close-on-fork flags, threshold adjustment, and read filter attach/process/detach. Kernel descriptor, channel and VM boundaries were hook fixtures.",
+    "a7_candidate": {
+      "kernelcache": "build/apple/s5l8960x/wireless-skywalk/kernelcache.n51-wireless",
+      "structure_report": "build/apple/s5l8960x/wireless-skywalk/kernelcache.n51-wireless.verification.json",
+      "linkage_report": "build/apple/s5l8960x/wireless-skywalk/skywalk-linkage.json",
+      "linked_kexts": 53,
+      "verified_original_uart_imports": 31
+    },
+    "system_prelink": {
+      "kernelcache": "build/apple/s5l8960x/wireless-system-skywalk/kernelcache.n51-usb.unpatched",
+      "structure_report": "build/apple/s5l8960x/wireless-system-skywalk/kernelcache.n51-usb.unpatched.verification.json",
+      "linkage_report": "build/apple/s5l8960x/wireless-system-skywalk/skywalk-linkage.json",
+      "linked_kexts": 158,
+      "verified_original_uart_imports": 31,
+      "verified_channel_syscalls": [
+        510,
+        511,
+        512,
+        513,
+        514
+      ],
+      "scope": "The base system profile's prelinked bundle list and native library exposures are preserved. Validation covers the prelinked image.",
+      "hardware_verified": false
+    },
+    "runtime_20261120": {
+      "report": "local/bluetooth/skywalk-runtime/verification.json",
+      "channel_create_verified": true,
+      "tx_rx_sync_verified": true,
+      "kqueue_read_verified": true,
+      "hci_reset_tx": "01030c00",
+      "hci_reset_rx": "040e0401030c00",
+      "uart_baud": 3000000,
+      "wake": "The original H4BC transport holds /dev/btwake open with O_RDONLY and waits 50 microseconds before the first send.",
+      "firmware": "The original Murata HCD was explicitly selected and loaded using the stock BlueTool boot sequence. HCI revision 0x171A, LMP subversion 0x2203 and the real DeviceTree MAC were read back.",
+      "automatic_initialization_verified": false,
+      "discovery_pairing_verified": false,
+      "follow_up_report": "local/bluetooth/skywalk-runtime/verification-current.json"
+    },
+    "runtime_20261120_integrated": {
+      "report": "local/bluetooth/skywalk-runtime/verification-current.json",
+      "boot_manifest": "build/apple/s5l8960x/wireless-system-skywalk-current/boot-manifest.json",
+      "boottime_unix": 1795135131,
+      "wifi_core_registered_matched": true,
+      "wifi_vendor": "Murata",
+      "wifi_scan_verified": true,
+      "automatic_initialization_verified": true,
+      "manual_firmware_script_used": false,
+      "skywalk_nexus_uuid": "C0DE46CD-9E3F-40FC-B556-FFE60FE930B8",
+      "bluetoothd_runs": 1,
+      "bluetoothd_crashes": 0,
+      "bluetooth_discovery_verified": true,
+      "pairing_verified": true,
+      "profile_connection_verified": false,
+      "system_root_read_only": true
+    },
+    "wired_into_build": true,
+    "hci_verified": true
+  },
+  "verification": {
+    "prelinked_bundles": 159,
+    "bluetooth_hardware_initialized": true,
+    "scope": "The integrated WLAN build cold-started automatically, published AppleBCMWLANCore with the real Murata vendor, and discovered nearby Bluetooth devices. Wi-Fi scan records contain fresh RSSI and channel data. Adding the original IOUserEthernet Kext repaired PAN interface creation. The Xiaomi 15 Pro connection completed encrypted ACL and PAN establishment, then the peer requested L2CAP teardown with raw reason 431, reported as 10431. Sustained peer connection and Wi-Fi association remain unverified."
+  }
+}

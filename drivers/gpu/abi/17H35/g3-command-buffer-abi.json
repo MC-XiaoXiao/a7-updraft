@@ -1,0 +1,124 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "class": "AGXG3CommandBuffer",
+  "super": "OSObject",
+  "instance_size": 2928,
+  "virtual_count": 19,
+  "native": {
+    "16H88": {
+      "instance_size": 2928,
+      "virtual_count": 18,
+      "functions": {
+        "free": {
+          "address": "0xfffffff00874c004",
+          "size": 120
+        },
+        "init": {
+          "address": "0xfffffff00874c07c",
+          "size": 696
+        },
+        "prepare": {
+          "address": "0xfffffff00874c334",
+          "size": 16
+        },
+        "complete": {
+          "address": "0xfffffff00874c344",
+          "size": 68
+        },
+        "finish": {
+          "address": "0xfffffff00874c388",
+          "size": 308
+        },
+        "firmware_allocate": {
+          "address": "0xfffffff008757c30",
+          "size": 468
+        }
+      }
+    },
+    "17H35": {
+      "instance_size": 2928,
+      "virtual_count": 19,
+      "functions": {
+        "free": {
+          "address": "0xfffffff0068808e0",
+          "size": 120
+        },
+        "init": {
+          "address": "0xfffffff006880958",
+          "size": 692
+        },
+        "prepare": {
+          "address": "0xfffffff006880c0c",
+          "size": 16
+        },
+        "complete": {
+          "address": "0xfffffff006880c1c",
+          "size": 68
+        },
+        "finish": {
+          "address": "0xfffffff006880c60",
+          "size": 308
+        },
+        "firmware_allocate": {
+          "address": "0xfffffff00688e638",
+          "size": 468
+        }
+      }
+    }
+  },
+  "slots": {
+    "14": "void free()",
+    "15": "bool init(AGXG3Accelerator *, AGXG3Shared *)",
+    "16": "bool prepare()",
+    "17": "void complete()",
+    "18": "void finish()"
+  },
+  "fields": {
+    "borrowed_shared": 16,
+    "borrowed_accelerator": 24,
+    "index": 32,
+    "owned_memory_map": 40,
+    "CPU_records": 48,
+    "GPU_records": 336,
+    "event_snapshots": 624
+  },
+  "storage": {
+    "record_count": 36,
+    "record_bytes": 92,
+    "requested_bytes": 3312,
+    "allocation_capacity": "Round3312 to CPU PAGE_SHIFT, as actual Firmware::allocate ARM64 instructions; decompiler const propagation hides this with an uninitialized page-shift global",
+    "memory_options": "Configured cache mode |0x22",
+    "mapping_options": "0x70007: higher region7, ordinary native getMemoryMap; donor used0x60007",
+    "allocation": "Actual13 IOAccelSysMemory withOptions -> source217 -> native descriptor; native memory19 -> source222 -> native map init/prepare and source task/page tables",
+    "clear": "Full rounded capacity, matching Firmware::allocate"
+  },
+  "ownership": "GL/shared client and accelerator are borrowed and must outlive this object. Owns the creator allocation reference plus returned map reference. complete17 invokes native map20 only when native useCount is nonzero. free completes, releases allocation then map, clears the576-byte address arrays, then OSObject::free. GPU use must finish before release; no async list/channel retention is supplied.",
+  "finish": "Increment uint32 index then modulo36; wait native29 on that slot; zero92 bytes; source shared scans original ring with native30 low-bit result, reserves uint32 sequence, writes record0 and clears words2/3. Optional native kernel-debug tracing is not implemented.",
+  "source": [
+    "include/AGXG3CommandBuffer.h",
+    "kernel/AGXG3CommandBuffer.cpp",
+    "include/AGXG3Shared.h",
+    "kernel/AGXG3Shared.cpp"
+  ],
+  "validation": {
+    "test": "tests/test_command_buffer.py",
+    "evidence": "local/gpu/tests/command-buffer-oracle.json",
+    "hardware_execution": false,
+    "cases": [
+      "2100 complete original16H88/17H35 finish comparisons: index/sequence overflow, zero and masked wait counts, retire low-bit results and exhaustion",
+      "Both complete original initializers and firmware allocators at CPU shifts12/14; allocation/map/descriptor and event APIs supplied, actual capacity rounding/clearing and36 CPU/GPU offsets execute",
+      "Actual13 source storage/create/map/PTE/prepare/complete and ownership for GPU4K/16K",
+      "Actual retained native200 -> sourceGL201/81 -> source command18 -> actual G3 events/native29/30, completed stamp9 and repeated pending-ring skips",
+      "Original parent/allocation/map/prepare and shared-ring failure branches release owned state"
+    ]
+  },
+  "incomplete": [
+    "Full GL creation/cleanup and accelerator factory213",
+    "Type-specific payload/shader/command construction229",
+    "Async allocation-list ownership and channel enqueue/scheduler",
+    "GPU completion interrupts, coherency/invalidation, actual plugin loading and rendering"
+  ],
+  "nonvirtual_readiness": "g3-gl-submission-abi.json",
+  "nonvirtual_wait": "g3-gl-wait-abi.json"
+}

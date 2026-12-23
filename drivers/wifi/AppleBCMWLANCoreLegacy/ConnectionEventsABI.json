@@ -1,0 +1,247 @@
+{
+  "author": "Apple Inc. (original Legacy supplicant and link-teardown handlers)",
+  "functions": [
+    {
+      "entry": "0xfffffff00803eaa0",
+      "words": 202,
+      "name": "HandleSupplicantEvent"
+    },
+    {
+      "entry": "0xfffffff008043380",
+      "words": 77,
+      "name": "TearDownLink"
+    },
+    {
+      "entry": "0xfffffff0080434b4",
+      "words": 104,
+      "name": "ClearPMKSACache"
+    },
+    {
+      "entry": "0xfffffff008043654",
+      "words": 29,
+      "name": "ClearPMKSACacheCompletion"
+    }
+  ],
+  "original_words": 412,
+  "primary_getter": {
+    "status": "Actual old/native getter and returned-object contract integrated into ObjectTypes and connection handlers",
+    "existing_mapping": {
+      "native_slot": 255,
+      "old_function": "0xfffffff007fb7630",
+      "native_function": "0xfffffff0064730b8",
+      "evidence": "Both safeMetaCast the primary legacy IO80211Interface at424/456"
+    },
+    "original_entry": "0xfffffff007fb7630",
+    "original_bytes": "00d440f9614900b021800e918185f017",
+    "original_cast_meta": "0xfffffff0088e43a0",
+    "native_entry": "0xfffffff0064730b8",
+    "native_bytes": "00e440f9085300d008410b91010140f9ad2d0114",
+    "native_meta_symbol": "__ZN16IO80211Interface10gMetaClassE",
+    "native_meta": "0xfffffff00781aad0",
+    "native_meta_got": "0xfffffff006ed52d0",
+    "native_cast_stub": [
+      [
+        "0xfffffff0064be77c",
+        "adrp",
+        "x16, #0xfffffff006ed0000"
+      ],
+      [
+        "0xfffffff0064be780",
+        "ldr",
+        "x16, [x16, #0xac0]"
+      ],
+      [
+        "0xfffffff0064be784",
+        "br",
+        "x16"
+      ]
+    ],
+    "hardware_verified": false,
+    "return_type": "IO80211Interface",
+    "native_cast_stub_entry": "0xfffffff0064be77c",
+    "native_cast_stub_bytes": "905000d0106245f900021fd6",
+    "native_cast_got": "0xfffffff006ed0ac0"
+  },
+  "native_public_slots": [
+    {
+      "slot": 26,
+      "native_slot": 27,
+      "owner": "IORegistryEntry",
+      "symbol": "__ZN15IORegistryEntry11setPropertyEPKcb",
+      "original": "0xfffffff007c2b33c",
+      "native": "0xfffffff0075fda84",
+      "contract": "Same inherited public method in both actual primary-interface tables; receiver and original key/bool or event/NULL/zero-size arguments retained",
+      "original_argument_contract": "Actual old body selects gOSBooleanTrue/False using x2,creates OSSymbol from x1 and dispatches setProperty(OSSymbol*,OSObject*); Source passes the original const char key and literal true"
+    },
+    {
+      "slot": 31,
+      "native_slot": 32,
+      "owner": "IORegistryEntry",
+      "symbol": "__ZN15IORegistryEntry14removePropertyEPKc",
+      "original": "0xfffffff007c2b6e4",
+      "native": "0xfffffff0075fdd24",
+      "contract": "Same inherited public method in both actual primary-interface tables; receiver and original key/bool or event/NULL/zero-size arguments retained",
+      "original_argument_contract": "Actual old body creates OSSymbol from x1,dispatches removeProperty(OSSymbol*) and releases the symbol; Source retains the original const char key"
+    },
+    {
+      "slot": 133,
+      "native_slot": 134,
+      "owner": "IOService",
+      "symbol": "__ZN9IOService14messageClientsEjPvm",
+      "original": "0xfffffff007c35994",
+      "native": "0xfffffff007605928",
+      "contract": "Same inherited public method in both actual primary-interface tables; receiver and original key/bool or event/NULL/zero-size arguments retained",
+      "original_argument_contract": "Actual old body stores UInt32 x1,64-bit argument pointer x2 and64-bit size x3 in its client-walk descriptor; Source passes the original event with NULL argument and zero size"
+    }
+  ],
+  "source_callback_loads": {
+    "0xfffffff00803ebd8:x8": {
+      "function": "0xfffffff00803eaa0",
+      "register": "x8",
+      "owner": "AppleBCMWLANJoinManager",
+      "offset": 80,
+      "value": [
+        "addr",
+        18446744005124553956
+      ],
+      "instruction": "ldr x8, [x19, #0x50]",
+      "reference_target": "0xfffffff00803fce4",
+      "source_symbol": "_n51_wifi_core_code_fffffff00803fce4",
+      "contract": "Retain the original live callback/context field loads and argument registers. Only their stored source function addresses are relocated by the existing writer implementations; no runtime callback value is replaced with a constant",
+      "evidence": "ConnectionEventsABI.json: actual known Source writer and existing callback field contract; retain the live load and original context/status registers"
+    },
+    "0xfffffff008043480:x8": {
+      "function": "0xfffffff008043380",
+      "register": "x8",
+      "owner": "AppleBCMWLANNetManager",
+      "offset": 2008,
+      "value": [
+        "addr",
+        18446744005124324228
+      ],
+      "instruction": "ldr x8, [x19, #0x7d8]",
+      "reference_target": "0xfffffff008007b84",
+      "source_symbol": "_n51_wifi_core_code_fffffff008007b84",
+      "contract": "Retain the original live callback/context field loads and argument registers. Only their stored source function addresses are relocated by the existing writer implementations; no runtime callback value is replaced with a constant",
+      "evidence": "ConnectionEventsABI.json: actual known Source writer and existing callback field contract; retain the live load and original context/status registers"
+    }
+  },
+  "instruction_evidence": [
+    {
+      "pc": "0xfffffff00803ecf4",
+      "bytes": "080080d2",
+      "instruction": "mov x8, #0"
+    },
+    {
+      "pc": "0xfffffff00803ecfc",
+      "bytes": "29812b91",
+      "instruction": "add x9, x9, #0xae0"
+    },
+    {
+      "pc": "0xfffffff00803ed00",
+      "bytes": "29210091",
+      "instruction": "add x9, x9, #8"
+    },
+    {
+      "pc": "0xfffffff00803ed0c",
+      "bytes": "2a815fb8",
+      "instruction": "ldur w10, [x9, #-8]"
+    },
+    {
+      "pc": "0xfffffff00803ed18",
+      "bytes": "08050091",
+      "instruction": "add x8, x8, #1"
+    },
+    {
+      "pc": "0xfffffff00803ed1c",
+      "bytes": "29410091",
+      "instruction": "add x9, x9, #0x10"
+    },
+    {
+      "pc": "0xfffffff00803ed20",
+      "bytes": "1f3900f1",
+      "instruction": "cmp x8, #0xe"
+    },
+    {
+      "pc": "0xfffffff00803ed24",
+      "bytes": "49ffff54",
+      "instruction": "b.ls #0xfffffff00803ed0c"
+    },
+    {
+      "pc": "0xfffffff00803ed2c",
+      "bytes": "df460071",
+      "instruction": "cmp w22, #0x11"
+    },
+    {
+      "pc": "0xfffffff00803ed30",
+      "bytes": "02010054",
+      "instruction": "b.hs #0xfffffff00803ed50"
+    },
+    {
+      "pc": "0xfffffff00803ed40",
+      "bytes": "377968f8",
+      "instruction": "ldr x23, [x9, x8, lsl #3]"
+    },
+    {
+      "pc": "0xfffffff00803ed48",
+      "bytes": "370140f9",
+      "instruction": "ldr x23, [x9]"
+    },
+    {
+      "pc": "0xfffffff008043480",
+      "bytes": "68ee43f9",
+      "instruction": "ldr x8, [x19, #0x7d8]"
+    },
+    {
+      "pc": "0xfffffff008043488",
+      "bytes": "01008052",
+      "instruction": "mov w1, #0"
+    },
+    {
+      "pc": "0xfffffff00804348c",
+      "bytes": "02008052",
+      "instruction": "mov w2, #0"
+    },
+    {
+      "pc": "0xfffffff008043490",
+      "bytes": "00013fd6",
+      "instruction": "blr x8"
+    }
+  ],
+  "status_tables": [
+    {
+      "entry": "0xfffffff007485ae0",
+      "count": 15,
+      "stride": 16,
+      "pointer_offset": 8,
+      "bytes": 240
+    },
+    {
+      "entry": "0xfffffff007485bd0",
+      "count": 17,
+      "stride": 8,
+      "pointer_offset": 0,
+      "bytes": 136
+    }
+  ],
+  "contracts": [
+    "Core254->255 returns borrowed IO80211Interface or NULL through actual safeMetaCast; no retain,extra NULL guard or Modern private layout substitution. New facts only add four vptr/public-dispatch sites; every existing typed fact is unchanged",
+    "Supplicant handler preserves event reason/state/flags,UInt16 status446,timer cancellation,live callback80/context88,RSNDone bool property and messageClients event/NULL/zero size. Existing Source success/failure paths and error codes remain unchanged",
+    "Teardown preserves reentry flag1956,actual Beacon lifecycle,all three timer cancellations,Core link-state helper,RSNDone property removal and live callback2008/context2000 with the original zero arguments",
+    "Status-name table has fifteen16-byte records,UInt32 key0/string8,proved by index0..14 and stride16. The existing17-pointer status table is guarded by unsigned status<17; preserve UNKNOWN fallback and all original strings",
+    "The newly unfolded PMKSA helper and its completion are both restored in full (104+29 words): preserve the cache flag/OSOrderedSet flush,original356-byte zeroing,four-byte pmkid_info request,ordinary Source member callback conversion,logging and all original residual return values. No new cache or wire-layout validation"
+  ],
+  "scope": "Original412 words,actual old/native getter,public interface/collection slots,existing Source callbacks and bounded status tables only; no supplicant event,link teardown,property mutation,cache flush or driver execution",
+  "hardware_verified": false,
+  "pmksa_collection": {
+    "class": "PMKSACache",
+    "instance_bytes": 40,
+    "set_slot": 22,
+    "native_set_slot": 23,
+    "native_entry": "0xfffffff0075d5e74",
+    "symbol": "__ZN12OSOrderedSet15flushCollectionEv",
+    "completion_entry": "0xfffffff008043654",
+    "callback_reference": "0xfffffff0080435b4",
+    "contract": "Existing Source40-byte PMKSACache stores a native OSOrderedSet at16; flush uses its public22->23 slot. Source cache flag12 and all existing request/cleanup state remain in the Source-owned layout"
+  }
+}

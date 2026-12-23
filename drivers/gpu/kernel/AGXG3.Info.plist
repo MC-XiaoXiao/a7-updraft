@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleExecutable</key>
+	<string>AGXG3</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.apple.AGXG3</string>
+	<key>CFBundleName</key>
+	<string>AGXG3</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleShortVersionString</key>
+	<string>133.6</string>
+	<key>CFBundleVersion</key>
+	<string>1.0.0</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>AGXG3_B0</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.apple.AGXG3</string>
+			<key>IOClass</key>
+			<string>AGXAcceleratorG3_B0</string>
+			<key>IOGLESBundleName</key>
+			<string>AGXGLDriver</string>
+			<key>IOMatchCategory</key>
+			<string>IOAcceleratorES</string>
+			<key>IONameMatch</key>
+			<array>
+				<string>gpu,s5l8960x</string>
+			</array>
+			<key>IOProviderClass</key>
+			<string>AppleARMIODevice</string>
+			<key>IOSourceVersion</key>
+			<string>133.6</string>
+			<key>MetalPluginName</key>
+			<string>AGXMetalA7</string>
+		</dict>
+	</dict>
+	<key>MinimumOSVersion</key>
+	<string>13.7</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright © 2011 Apple Inc. All rights reserved.</string>
+	<key>OSBundleCompatibleVersion</key>
+	<string>1.0.0</string>
+	<key>OSBundleLibraries</key>
+	<dict>
+		<key>com.apple.AGXFirmwareKextG3</key>
+		<string>1.0.0</string>
+		<key>com.apple.driver.AppleARMPlatform</key>
+		<string>1.0.0</string>
+		<key>com.apple.iokit.IOAcceleratorFamily2</key>
+		<string>2.0.0</string>
+		<key>com.apple.iokit.IOReportFamily</key>
+		<string>1.0</string>
+		<key>com.apple.iokit.IOSurface</key>
+		<string>1.0.0</string>
+		<key>com.apple.kec.Libm</key>
+		<string>1.0.0</string>
+		<key>com.apple.kpi.bsd</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.iokit</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.libkern</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.mach</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.private</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.unsupported</key>
+		<string>8.0</string>
+	</dict>
+</dict>
+</plist>

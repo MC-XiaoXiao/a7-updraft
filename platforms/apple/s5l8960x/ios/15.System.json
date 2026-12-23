@@ -1,0 +1,25 @@
+{
+  "groups": {
+    "iphone-phone-app": {
+      "boards": ["n51ap", "n53ap"],
+      "source": "phone",
+      "directories": ["Applications/MobilePhone.app"],
+      "preserve_directories": true,
+      "artifact": "stock-app-bundle"
+    },
+    "iphone-health-app": {
+      "boards": ["n51ap", "n53ap"],
+      "source": "phone",
+      "directories": ["Applications/Health.app"],
+      "preserve_directories": true,
+      "artifact": "stock-app-bundle"
+    },
+    "iphone-wallet-app": {
+      "boards": ["n51ap", "n53ap"],
+      "source": "phone",
+      "directories": ["Applications/Passbook.app"],
+      "preserve_directories": true,
+      "artifact": "stock-app-bundle"
+    }
+  }
+}

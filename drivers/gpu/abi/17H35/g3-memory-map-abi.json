@@ -1,0 +1,163 @@
+{
+  "build": "17H35",
+  "architecture": "arm64",
+  "class": "AGXG3MemoryMap",
+  "super": "IOAccelMemoryMap",
+  "native_super_instance_size": 264,
+  "instance_size": 360,
+  "virtual_count": 30,
+  "overrides": {
+    "15": "bool init(IOGraphicsAccelerator2 *, IOAccelTask *, IOAccelMemory *, UInt32 options)",
+    "18": "UInt64 retainedNativeMethod_18() (client GPU address)",
+    "24": "UInt64 getLength()",
+    "25": "bool mapGPUPageTable()",
+    "26": "bool unmapGPUPageTable()",
+    "27": "bool updateGPUPageTable()"
+  },
+  "borrowed_native_memory": {
+    "class": "IOAccelSysMemory",
+    "instance_size": 400,
+    "descriptor_offset": 200,
+    "descriptor_getLength_slot": 22,
+    "descriptor_getPhysicalSegment_slot": 19
+  },
+  "parameters": {
+    "size": 96,
+    "layout_offset": 0,
+    "virtual_bytes_offset": 64,
+    "data_bytes_offset": 72,
+    "region_offset": 80,
+    "alignment_offset": 84,
+    "flag16_offset": 88,
+    "relative_client_address_offset": 89
+  },
+  "policy": {
+    "profile": "Normal non-lazy mapping; iOS 13 family ABI, 464-byte allocation fields and geometry, G3 hardware regions/page flags/default alignment",
+    "physical_segments": "Map whole GPU pages of each segment, advance offset by entire segment length; stop at zero PA or transformed VA data clamp",
+    "alias": "Resource mode 3 duplicates each data mapping at VA + descriptor byte length",
+    "padding": "Map the task dummy physical page with flags 1 only over empty trailing PTEs; retain u32 native page count/offset arithmetic",
+    "unmap": "Remove non-hole pages and dummy-page holes; preserve non-dummy hole mappings",
+    "update": "Original method logs and panics; preserve that non-returning behavior, without original build path/function/line prefix",
+    "ownership": "Base retains native memory; descriptor is borrowed per callback. Derived init reads immutable allocation geometry; actual resource prepare owns wire/unwire, address flags, lists, pending reuse and deferred release. Accelerator owns serialization/coherency/invalidation."
+  },
+  "original_evidence": {
+    "17H35": {
+      "functions": {
+        "map": {
+          "address": "0xfffffff0068b3914",
+          "size": 732
+        },
+        "unmap": {
+          "address": "0xfffffff0068b3bf0",
+          "size": 1436
+        },
+        "update": {
+          "address": "0xfffffff0068a1a14",
+          "size": 208
+        },
+        "dummy_allocate": {
+          "address": "0xfffffff00688aafc",
+          "size": 640
+        },
+        "dummy_free": {
+          "address": "0xfffffff00688ad7c",
+          "size": 348
+        },
+        "allocation_data_length": {
+          "address": "0xfffffff0068a1ec0",
+          "size": 1108
+        },
+        "legacy_map_init": {
+          "address": "0xfffffff0068b3790",
+          "size": 296
+        },
+        "allocation_get_size": {
+          "address": "0xfffffff00687de48",
+          "size": 8
+        }
+      }
+    },
+    "16H88": {
+      "functions": {
+        "client_gpu_address": {
+          "address": "0xfffffff00876cc74",
+          "size": 76
+        },
+        "map": {
+          "address": "0xfffffff00876ccc8",
+          "size": 1284
+        },
+        "unmap": {
+          "address": "0xfffffff00876d1cc",
+          "size": 1232
+        },
+        "update": {
+          "address": "0xfffffff00876d69c",
+          "size": 228
+        },
+        "g3_default_alignment": {
+          "address": "0xfffffff008768914",
+          "size": 8
+        }
+      }
+    }
+  },
+  "source": [
+    "include/AGXG3MemoryMap.h",
+    "kernel/AGXG3MemoryMap.cpp",
+    "include/IOAccel13MemoryMap.h"
+  ],
+  "validation": {
+    "test": "tests/test_physical_map.py",
+    "evidence": "local/gpu/tests/physical-map-oracle.json",
+    "hardware_execution": false,
+    "cases": [
+      "1392 native allocation parameter comparisons: source size/strided truncation, mip geometry, one/two planes, tail bytes, CPU rounding, option-derived region/permission and alignment",
+      "40 native allocation factory-to-real-family wire/release cases over all four 4K/16K CPU/GPU page combinations",
+      "96 complete physical map/unmap comparisons; 40 G3 region permission cases; nested wire/deferred release and stock update panic",
+      "Actual resource preparation through memory lookup19, native accelerator181/raw222/derived15; cached/nested prepare, pending reuse and descriptor-pin lifetime (test_resource_object.py)"
+    ]
+  },
+  "incomplete": [
+    "Concrete service start/stop and remaining hardware/event/profile/GL APIs; source memory factories are implemented in g3-accelerator-abi.json",
+    "Formal native user-client/resource entry points, CPU user mapping/import and rebind integration",
+    "Lazy mappings",
+    "Original IOReport byte statistics",
+    "DART/coherency, PTE publication and hardware invalidation before reuse",
+    "Actual GPU submission/completion/rendering"
+  ],
+  "allocation_parameters": {
+    "class": "AGXAllocation",
+    "instance_size": 464,
+    "native_super": "IOAccelSysMemory",
+    "fields": {
+      "allocation_bytes": 64,
+      "descriptor": 200,
+      "mode": 400,
+      "stride_pages_or_plane0": 408,
+      "mapped_pages": 412,
+      "plane1": 430,
+      "second_plane": 452,
+      "trailing_bytes": 456
+    },
+    "length_policy": {
+      "default": "Native allocation bytes",
+      "strided": "(bytes / (u32(mapped_pages << 12)) * u32(mapped_pages << 12) * stride_pages) / mapped_pages; native operation order retained",
+      "texture": "stride(plane0) * slices0 + optional stride(plane1) * slices1 + trailing_bytes",
+      "alias": "bytes << 1"
+    },
+    "virtual_length": "Round data length up by CPU PAGE_SHIFT_CONST, not GPU page shift",
+    "cpu_page_shift_symbol": "_PAGE_SHIFT_CONST",
+    "cpu_page_shift_native_address": "0xfffffff007096148",
+    "region": "(options >> 16) & 15",
+    "flag16": "(options & 0x400000) != 0",
+    "relative_client_address": "G3 map option bit 20 selects a region-relative GPU address in the client reply. GPU mappings use the full address.",
+    "alignment": "stride_pages << 12 for resource mode 1, otherwise G3 native default 0x4000",
+    "factory": "Raw create() supplies accelerator222; actual family181 calls derived virtual init15, which invokes native base init then derives shape from the464-byte allocation. withAllocation uses the same initializer. Explicit-shape withMemory calls qualified base init for borrowed400-byte memory.",
+    "ownership": "Reads native464-byte allocation fields. AGXG3Allocation owns native family/descriptor lifecycle; AGXG3Resource owns native resource construction, allocation binding, metadata and prepare. Formal accelerator service/user-client entry points and retirement scheduling remain external.",
+    "texture_producer": "allocation-layout-abi.json"
+  },
+  "allocation_object": "g3-allocation-abi.json",
+  "resource_object": "g3-resource-abi.json",
+  "accelerator_service": "g3-accelerator-abi.json"
+}

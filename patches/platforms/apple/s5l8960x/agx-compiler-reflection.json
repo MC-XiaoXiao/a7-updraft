@@ -1,0 +1,23 @@
+{
+  "donor_build": "16H88",
+  "purpose": "Emit native argument flags from the original A7 compiler records",
+  "writer": {
+    "bytes": "09691b532101181201290433",
+    "call_offset": 8
+  },
+  "reference": {
+    "image": "/System/Library/PrivateFrameworks/MTLCompiler.framework/MTLCompiler",
+    "bytes": "09651a5321011712012d0433"
+  },
+  "adapter": "21781f53092908532114092a011d0433c0035fd6",
+  "donor_internal": {
+    "kind_shift": 4,
+    "access_shift": 8,
+    "active_shift": 3
+  },
+  "native_wire": {
+    "kind_bits": 5,
+    "access_shift": 5,
+    "active_shift": 9
+  }
+}

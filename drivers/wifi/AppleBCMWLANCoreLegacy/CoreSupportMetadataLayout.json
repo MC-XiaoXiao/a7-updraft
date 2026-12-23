@@ -1,0 +1,1676 @@
+{
+  "author": "Apple Inc.",
+  "parent": "OSObject",
+  "parent_bytes": [
+    16,
+    16
+  ],
+  "parent_virtuals": [
+    14,
+    15
+  ],
+  "meta_bytes": [
+    40,
+    40
+  ],
+  "meta_virtuals": [
+    13,
+    14
+  ],
+  "classes": {
+    "AppleBCMWLANLeakyApParser": {
+      "instance_bytes": 304,
+      "reference_meta_object": "0xfffffff0088e46f8",
+      "reference_vtable": "0xfffffff007482340",
+      "reference_meta_vtable": "0xfffffff0074823d0",
+      "reference_virtual_count": 15,
+      "prefix_overrides": {
+        "0": "0xfffffff007fe50c0",
+        "1": "0xfffffff007fe50c4",
+        "7": "0xfffffff007fe50dc",
+        "13": "0xfffffff007fe50e8"
+      },
+      "tail": [
+        "0xfffffff007fe5128"
+      ],
+      "meta_overrides": {
+        "0": "0xfffffff007fe52b0",
+        "1": "0xfffffff007fe52b4",
+        "13": "0xfffffff007fe52b8"
+      },
+      "initializer": "0xfffffff007fe5308",
+      "terminator": "0xfffffff007fe5348"
+    },
+    "AppleBCMWLANPowerManager": {
+      "instance_bytes": 152,
+      "reference_meta_object": "0xfffffff0088e4720",
+      "reference_vtable": "0xfffffff007482498",
+      "reference_meta_vtable": "0xfffffff007482528",
+      "reference_virtual_count": 15,
+      "prefix_overrides": {
+        "0": "0xfffffff007fe624c",
+        "1": "0xfffffff007fe6250",
+        "7": "0xfffffff007fe6268",
+        "13": "0xfffffff007fe6274"
+      },
+      "tail": [
+        "0xfffffff007fe62a4"
+      ],
+      "meta_overrides": {
+        "0": "0xfffffff007fe6494",
+        "1": "0xfffffff007fe6498",
+        "13": "0xfffffff007fe649c"
+      },
+      "initializer": "0xfffffff007fe64ec",
+      "terminator": "0xfffffff007fe6540"
+    },
+    "AppleBCMWLANGASManager": {
+      "instance_bytes": 3808,
+      "reference_meta_object": "0xfffffff0088e4748",
+      "reference_vtable": "0xfffffff0074825a8",
+      "reference_meta_vtable": "0xfffffff007482638",
+      "reference_virtual_count": 15,
+      "prefix_overrides": {
+        "0": "0xfffffff007fe9cb0",
+        "1": "0xfffffff007fe9cb4",
+        "7": "0xfffffff007fe9ccc",
+        "13": "0xfffffff007fe9cd8"
+      },
+      "tail": [
+        "0xfffffff007fe9d08"
+      ],
+      "meta_overrides": {
+        "0": "0xfffffff007fea618",
+        "1": "0xfffffff007fea61c",
+        "13": "0xfffffff007fea620"
+      },
+      "initializer": "0xfffffff007fea670",
+      "terminator": "0xfffffff007fea6c4"
+    },
+    "AppleBCMWLANBGScanManager": {
+      "instance_bytes": 3904,
+      "reference_meta_object": "0xfffffff0088e47f0",
+      "reference_vtable": "0xfffffff0074837d0",
+      "reference_meta_vtable": "0xfffffff007483860",
+      "reference_virtual_count": 15,
+      "prefix_overrides": {
+        "0": "0xfffffff007fee5f8",
+        "1": "0xfffffff007fee5fc",
+        "7": "0xfffffff007fee614",
+        "13": "0xfffffff007fee620"
+      },
+      "tail": [
+        "0xfffffff007fee650"
+      ],
+      "meta_overrides": {
+        "0": "0xfffffff007ff04e4",
+        "1": "0xfffffff007ff04e8",
+        "13": "0xfffffff007ff04ec"
+      },
+      "initializer": "0xfffffff007ff053c",
+      "terminator": "0xfffffff007ff0590"
+    },
+    "AppleBCMWLANEnterpriseManager": {
+      "instance_bytes": 56,
+      "reference_meta_object": "0xfffffff0088e4890",
+      "reference_vtable": "0xfffffff007484c60",
+      "reference_meta_vtable": "0xfffffff007484cf0",
+      "reference_virtual_count": 15,
+      "prefix_overrides": {
+        "0": "0xfffffff00802c92c",
+        "1": "0xfffffff00802c930",
+        "7": "0xfffffff00802c948",
+        "13": "0xfffffff00802c954"
+      },
+      "tail": [
+        "0xfffffff00802c984"
+      ],
+      "meta_overrides": {
+        "0": "0xfffffff00802cbb8",
+        "1": "0xfffffff00802cbbc",
+        "13": "0xfffffff00802cbc0"
+      },
+      "initializer": "0xfffffff00802cc10",
+      "terminator": "0xfffffff00802cc64"
+    },
+    "AppleBCMWLANScanManager": {
+      "instance_bytes": 2216,
+      "reference_meta_object": "0xfffffff0088e4980",
+      "reference_vtable": "0xfffffff007486528",
+      "reference_meta_vtable": "0xfffffff0074865b8",
+      "reference_virtual_count": 15,
+      "prefix_overrides": {
+        "0": "0xfffffff008033d6c",
+        "1": "0xfffffff008033d70",
+        "7": "0xfffffff008033d88",
+        "13": "0xfffffff008033d94"
+      },
+      "tail": [
+        "0xfffffff008033dc4"
+      ],
+      "meta_overrides": {
+        "0": "0xfffffff008034a34",
+        "1": "0xfffffff008034a38",
+        "13": "0xfffffff008034a3c"
+      },
+      "initializer": "0xfffffff008034a8c",
+      "terminator": "0xfffffff008034ae0"
+    },
+    "AppleBCMWLANBSSBeacon": {
+      "instance_bytes": 1488,
+      "reference_meta_object": "0xfffffff0088e49a8",
+      "reference_vtable": "0xfffffff007486638",
+      "reference_meta_vtable": "0xfffffff0074868a8",
+      "reference_virtual_count": 75,
+      "prefix_overrides": {
+        "0": "0xfffffff0080380a8",
+        "1": "0xfffffff0080380ac",
+        "7": "0xfffffff0080380c4",
+        "13": "0xfffffff0080380d0"
+      },
+      "tail": [
+        "0xfffffff008038114",
+        "0xfffffff0080381f0",
+        "0xfffffff008038224",
+        "0xfffffff00803822c",
+        "0xfffffff008038234",
+        "0xfffffff00803823c",
+        "0xfffffff008038244",
+        "0xfffffff008038358",
+        "0xfffffff008038360",
+        "0xfffffff008038374",
+        "0xfffffff008038388",
+        "0xfffffff008038390",
+        "0xfffffff0080383a4",
+        "0xfffffff0080383b8",
+        "0xfffffff0080383e4",
+        "0xfffffff008038504",
+        "0xfffffff008038538",
+        "0xfffffff008038604",
+        "0xfffffff00803860c",
+        "0xfffffff008038614",
+        "0xfffffff008038624",
+        "0xfffffff00803862c",
+        "0xfffffff008038634",
+        "0xfffffff00803863c",
+        "0xfffffff008038644",
+        "0xfffffff00803864c",
+        "0xfffffff008038674",
+        "0xfffffff008038698",
+        "0xfffffff0080386b0",
+        "0xfffffff0080386e4",
+        "0xfffffff00803873c",
+        "0xfffffff008038790",
+        "0xfffffff0080387d8",
+        "0xfffffff0080387f8",
+        "0xfffffff008038830",
+        "0xfffffff008038868",
+        "0xfffffff008038870",
+        "0xfffffff008038878",
+        "0xfffffff0080388a0",
+        "0xfffffff0080388cc",
+        "0xfffffff0080388d4",
+        "0xfffffff0080388e4",
+        "0xfffffff0080388ec",
+        "0xfffffff0080388f4",
+        "0xfffffff0080388fc",
+        "0xfffffff008038904",
+        "0xfffffff00803890c",
+        "0xfffffff0080389a8",
+        "0xfffffff008038a40",
+        "0xfffffff008038ec4",
+        "0xfffffff0080390c8",
+        "0xfffffff0080390d0",
+        "0xfffffff0080390d8",
+        "0xfffffff0080390e0",
+        "0xfffffff0080390e8",
+        "0xfffffff0080390f0",
+        "0xfffffff0080390f8",
+        "0xfffffff008039100",
+        "0xfffffff008039120",
+        "0xfffffff008039128",
+        "0xfffffff008039130"
+      ],
+      "meta_overrides": {
+        "0": "0xfffffff00803a140",
+        "1": "0xfffffff00803a144",
+        "13": "0xfffffff00803a148"
+      },
+      "initializer": "0xfffffff00803a198",
+      "terminator": "0xfffffff00803a1d8"
+    },
+    "AppleBCMWLANJoinManager": {
+      "instance_bytes": 456,
+      "reference_meta_object": "0xfffffff0088e49d0",
+      "reference_vtable": "0xfffffff007486928",
+      "reference_meta_vtable": "0xfffffff0074869b8",
+      "reference_virtual_count": 15,
+      "prefix_overrides": {
+        "0": "0xfffffff00803a878",
+        "1": "0xfffffff00803a87c",
+        "7": "0xfffffff00803a894",
+        "13": "0xfffffff00803a8a0"
+      },
+      "tail": [
+        "0xfffffff00803a8d0"
+      ],
+      "meta_overrides": {
+        "0": "0xfffffff00803b120",
+        "1": "0xfffffff00803b124",
+        "13": "0xfffffff00803b128"
+      },
+      "initializer": "0xfffffff00803b178",
+      "terminator": "0xfffffff00803b1cc"
+    },
+    "AppleBCMWLANNetManager": {
+      "instance_bytes": 4832,
+      "reference_meta_object": "0xfffffff0088e49f8",
+      "reference_vtable": "0xfffffff007486a38",
+      "reference_meta_vtable": "0xfffffff007486ad8",
+      "reference_virtual_count": 15,
+      "prefix_overrides": {
+        "0": "0xfffffff00803ee70",
+        "1": "0xfffffff00803ee74",
+        "7": "0xfffffff00803ee8c",
+        "13": "0xfffffff00803ee98"
+      },
+      "tail": [
+        "0xfffffff00803eec8"
+      ],
+      "meta_overrides": {
+        "0": "0xfffffff008044310",
+        "1": "0xfffffff008044314",
+        "13": "0xfffffff008044318"
+      },
+      "initializer": "0xfffffff0080445b4",
+      "terminator": "0xfffffff008044640"
+    },
+    "PMKSACache": {
+      "instance_bytes": 40,
+      "reference_meta_object": "0xfffffff0088e4a20",
+      "reference_vtable": "0xfffffff007486b58",
+      "reference_meta_vtable": "0xfffffff007486be8",
+      "reference_virtual_count": 15,
+      "prefix_overrides": {
+        "0": "0xfffffff008044368",
+        "1": "0xfffffff00804436c",
+        "7": "0xfffffff008044384",
+        "13": "0xfffffff008044390"
+      },
+      "tail": [
+        "0xfffffff008044404"
+      ],
+      "meta_overrides": {
+        "0": "0xfffffff00804455c",
+        "1": "0xfffffff008044560",
+        "13": "0xfffffff008044564"
+      },
+      "initializer": "0xfffffff0080445b4",
+      "terminator": "0xfffffff008044640"
+    },
+    "AppleBCMWLANTestManager": {
+      "instance_bytes": 96,
+      "reference_meta_object": "0xfffffff0088e4a98",
+      "reference_vtable": "0xfffffff007486e78",
+      "reference_meta_vtable": "0xfffffff007486f08",
+      "reference_virtual_count": 15,
+      "prefix_overrides": {
+        "0": "0xfffffff00804d9c0",
+        "1": "0xfffffff00804d9c4",
+        "7": "0xfffffff00804d9dc",
+        "13": "0xfffffff00804d9e8"
+      },
+      "tail": [
+        "0xfffffff00804da18"
+      ],
+      "meta_overrides": {
+        "0": "0xfffffff00804dd38",
+        "1": "0xfffffff00804dd3c",
+        "13": "0xfffffff00804dd40"
+      },
+      "initializer": "0xfffffff00804dd90",
+      "terminator": "0xfffffff00804dde4"
+    },
+    "AppleBCMWLANConfigManager": {
+      "instance_bytes": 784,
+      "reference_meta_object": "0xfffffff0088e4b50",
+      "reference_vtable": "0xfffffff007487198",
+      "reference_meta_vtable": "0xfffffff007487228",
+      "reference_virtual_count": 15,
+      "prefix_overrides": {
+        "0": "0xfffffff00804edb4",
+        "1": "0xfffffff00804edb8",
+        "7": "0xfffffff00804edd0",
+        "13": "0xfffffff00804eddc"
+      },
+      "tail": [
+        "0xfffffff00804ee0c"
+      ],
+      "meta_overrides": {
+        "0": "0xfffffff0080503e4",
+        "1": "0xfffffff0080503e8",
+        "13": "0xfffffff0080503ec"
+      },
+      "initializer": "0xfffffff00805043c",
+      "terminator": "0xfffffff00805065c"
+    },
+    "AppleBCMWLANIOReporting": {
+      "instance_bytes": 80,
+      "reference_meta_object": "0xfffffff0088e4ba0",
+      "reference_vtable": "0xfffffff0074873b8",
+      "reference_meta_vtable": "0xfffffff007487448",
+      "reference_virtual_count": 15,
+      "prefix_overrides": {
+        "0": "0xfffffff008053784",
+        "1": "0xfffffff008053788",
+        "7": "0xfffffff0080537a0",
+        "13": "0xfffffff0080537ac"
+      },
+      "tail": [
+        "0xfffffff008053838"
+      ],
+      "meta_overrides": {
+        "0": "0xfffffff008053a10",
+        "1": "0xfffffff008053a14",
+        "13": "0xfffffff008053a18"
+      },
+      "initializer": "0xfffffff008053a68",
+      "terminator": "0xfffffff008053aa8"
+    },
+    "AppleBCMWLANChipLogger": {
+      "instance_bytes": 64,
+      "reference_meta_object": "0xfffffff0088e4cb8",
+      "reference_vtable": "0xfffffff007488ef0",
+      "reference_meta_vtable": "0xfffffff007488f78",
+      "reference_virtual_count": 14,
+      "prefix_overrides": {
+        "0": "0xfffffff008063520",
+        "1": "0xfffffff008063524",
+        "7": "0xfffffff00806353c",
+        "13": "0xfffffff008063548"
+      },
+      "tail": [],
+      "meta_overrides": {
+        "0": "0xfffffff0080635d4",
+        "1": "0xfffffff0080635d8",
+        "13": "0xfffffff0080635dc"
+      },
+      "initializer": "0xfffffff00806362c",
+      "terminator": "0xfffffff008063680"
+    },
+    "AppleBCMWLANPacketTransmitter": {
+      "instance_bytes": 576,
+      "reference_meta_object": "0xfffffff0088e4d80",
+      "reference_vtable": "0xfffffff007489d98",
+      "reference_meta_vtable": "0xfffffff007489e20",
+      "reference_virtual_count": 14,
+      "prefix_overrides": {
+        "0": "0xfffffff00806ef34",
+        "1": "0xfffffff00806ef38",
+        "7": "0xfffffff00806ef50",
+        "13": "0xfffffff00806ef5c"
+      },
+      "tail": [],
+      "meta_overrides": {
+        "0": "0xfffffff00806eff8",
+        "1": "0xfffffff00806effc",
+        "13": "0xfffffff00806f000"
+      },
+      "initializer": "0xfffffff00806f050",
+      "terminator": "0xfffffff00806f0a4"
+    },
+    "AppleBCMWLANChipUART": {
+      "instance_bytes": 264,
+      "reference_meta_object": "0xfffffff0088e4df8",
+      "reference_vtable": "0xfffffff00748a148",
+      "reference_meta_vtable": "0xfffffff00748a1d0",
+      "reference_virtual_count": 14,
+      "prefix_overrides": {
+        "0": "0xfffffff008075bd4",
+        "1": "0xfffffff008075bd8",
+        "7": "0xfffffff008075bf0",
+        "13": "0xfffffff008075bfc"
+      },
+      "tail": [],
+      "meta_overrides": {
+        "0": "0xfffffff008075fe0",
+        "1": "0xfffffff008075fe4",
+        "13": "0xfffffff008075fe8"
+      },
+      "initializer": "0xfffffff008076038",
+      "terminator": "0xfffffff00807608c"
+    }
+  },
+  "storage": {
+    "0xfffffff0088e46f8": {
+      "name": "AppleBCMWLANLeakyApParser",
+      "bytes": 40,
+      "kind": "OSMetaClass",
+      "evidence": "Actual OSMetaClass ctor receives this class object; selected native OSMetaClass remains40 bytes"
+    },
+    "0xfffffff0088e4720": {
+      "name": "AppleBCMWLANPowerManager",
+      "bytes": 40,
+      "kind": "OSMetaClass",
+      "evidence": "Actual OSMetaClass ctor receives this class object; selected native OSMetaClass remains40 bytes"
+    },
+    "0xfffffff0088e4748": {
+      "name": "AppleBCMWLANGASManager",
+      "bytes": 40,
+      "kind": "OSMetaClass",
+      "evidence": "Actual OSMetaClass ctor receives this class object; selected native OSMetaClass remains40 bytes"
+    },
+    "0xfffffff0088e47f0": {
+      "name": "AppleBCMWLANBGScanManager",
+      "bytes": 40,
+      "kind": "OSMetaClass",
+      "evidence": "Actual OSMetaClass ctor receives this class object; selected native OSMetaClass remains40 bytes"
+    },
+    "0xfffffff0088e4890": {
+      "name": "AppleBCMWLANEnterpriseManager",
+      "bytes": 40,
+      "kind": "OSMetaClass",
+      "evidence": "Actual OSMetaClass ctor receives this class object; selected native OSMetaClass remains40 bytes"
+    },
+    "0xfffffff0088e4980": {
+      "name": "AppleBCMWLANScanManager",
+      "bytes": 40,
+      "kind": "OSMetaClass",
+      "evidence": "Actual OSMetaClass ctor receives this class object; selected native OSMetaClass remains40 bytes"
+    },
+    "0xfffffff0088e49a8": {
+      "name": "AppleBCMWLANBSSBeacon",
+      "bytes": 40,
+      "kind": "OSMetaClass",
+      "evidence": "Actual OSMetaClass ctor receives this class object; selected native OSMetaClass remains40 bytes"
+    },
+    "0xfffffff0088e49d0": {
+      "name": "AppleBCMWLANJoinManager",
+      "bytes": 40,
+      "kind": "OSMetaClass",
+      "evidence": "Actual OSMetaClass ctor receives this class object; selected native OSMetaClass remains40 bytes"
+    },
+    "0xfffffff0088e49f8": {
+      "name": "AppleBCMWLANNetManager",
+      "bytes": 40,
+      "kind": "OSMetaClass",
+      "evidence": "Actual OSMetaClass ctor receives this class object; selected native OSMetaClass remains40 bytes"
+    },
+    "0xfffffff0088e4a20": {
+      "name": "PMKSACache",
+      "bytes": 40,
+      "kind": "OSMetaClass",
+      "evidence": "Actual OSMetaClass ctor receives this class object; selected native OSMetaClass remains40 bytes"
+    },
+    "0xfffffff0088e4a98": {
+      "name": "AppleBCMWLANTestManager",
+      "bytes": 40,
+      "kind": "OSMetaClass",
+      "evidence": "Actual OSMetaClass ctor receives this class object; selected native OSMetaClass remains40 bytes"
+    },
+    "0xfffffff0088e4b50": {
+      "name": "AppleBCMWLANConfigManager",
+      "bytes": 40,
+      "kind": "OSMetaClass",
+      "evidence": "Actual OSMetaClass ctor receives this class object; selected native OSMetaClass remains40 bytes"
+    },
+    "0xfffffff0088e4ba0": {
+      "name": "AppleBCMWLANIOReporting",
+      "bytes": 40,
+      "kind": "OSMetaClass",
+      "evidence": "Actual OSMetaClass ctor receives this class object; selected native OSMetaClass remains40 bytes"
+    },
+    "0xfffffff0088e4cb8": {
+      "name": "AppleBCMWLANChipLogger",
+      "bytes": 40,
+      "kind": "OSMetaClass",
+      "evidence": "Actual OSMetaClass ctor receives this class object; selected native OSMetaClass remains40 bytes"
+    },
+    "0xfffffff0088e4d80": {
+      "name": "AppleBCMWLANPacketTransmitter",
+      "bytes": 40,
+      "kind": "OSMetaClass",
+      "evidence": "Actual OSMetaClass ctor receives this class object; selected native OSMetaClass remains40 bytes"
+    },
+    "0xfffffff0088e4df8": {
+      "name": "AppleBCMWLANChipUART",
+      "bytes": 40,
+      "kind": "OSMetaClass",
+      "evidence": "Actual OSMetaClass ctor receives this class object; selected native OSMetaClass remains40 bytes"
+    },
+    "0xfffffff00893c020": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff007fe6504",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c028": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff007fea688",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c040": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff007ff0554",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c140": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff00802cc28",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c178": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff008034aa4",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c188": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff00803b190",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c190": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff0080445d0",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c1b0": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff00804dda8",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c210": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff008050454",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff0088e4b10": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff008050468",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff0088e4b18": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff00805047c",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff0088e4b20": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff008050490",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff0088e4b28": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff0080504a4",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff0088e4b30": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff0080504b8",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff0088e4b38": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff0080504cc",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff0088e4b40": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff0080504e0",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff0088e4b48": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff0080504f4",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c218": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff008050508",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c1c0": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff00805051c",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c1d0": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff008050530",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c1c8": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff008050544",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c1d8": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff008050558",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c1f0": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff00805056c",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c1f8": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff008050580",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c1b8": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff008050594",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c1e0": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff0080505a8",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c220": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff0080505bc",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c1e8": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff0080505d0",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c228": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff0080505e4",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c230": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff0080505f8",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c200": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff00805060c",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c208": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff008050620",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c260": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff008063644",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c290": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff00806f068",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    },
+    "0xfffffff00893c2a8": {
+      "bytes": 8,
+      "kind": "OSSymbol pointer",
+      "original_write": "0xfffffff008076050",
+      "evidence": "Original module initializer writes the withCStringNoCopy result to this zero-initialized pointer cell"
+    }
+  },
+  "functions": [
+    {
+      "entry": "0xfffffff007fe50c0",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANLeakyApParser"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fe50c4",
+      "words": 6,
+      "owners": [
+        "AppleBCMWLANLeakyApParser"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fe50dc",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANLeakyApParser"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fe52b0",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANLeakyApParser"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fe52b4",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANLeakyApParser"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fe52b8",
+      "words": 20,
+      "owners": [
+        "AppleBCMWLANLeakyApParser"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fe5308",
+      "words": 16,
+      "owners": [
+        "AppleBCMWLANLeakyApParser"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fe5348",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANLeakyApParser"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fe624c",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANPowerManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fe6250",
+      "words": 6,
+      "owners": [
+        "AppleBCMWLANPowerManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fe6268",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANPowerManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fe6494",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANPowerManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fe6498",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANPowerManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fe649c",
+      "words": 20,
+      "owners": [
+        "AppleBCMWLANPowerManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fe64ec",
+      "words": 21,
+      "owners": [
+        "AppleBCMWLANPowerManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fe6540",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANPowerManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fe9cb0",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANGASManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fe9cb4",
+      "words": 6,
+      "owners": [
+        "AppleBCMWLANGASManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fe9ccc",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANGASManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fea618",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANGASManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fea61c",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANGASManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fea620",
+      "words": 20,
+      "owners": [
+        "AppleBCMWLANGASManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fea670",
+      "words": 21,
+      "owners": [
+        "AppleBCMWLANGASManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fea6c4",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANGASManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fee5f8",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANBGScanManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fee5fc",
+      "words": 6,
+      "owners": [
+        "AppleBCMWLANBGScanManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007fee614",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANBGScanManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007ff04e4",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANBGScanManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007ff04e8",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANBGScanManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007ff04ec",
+      "words": 20,
+      "owners": [
+        "AppleBCMWLANBGScanManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007ff053c",
+      "words": 21,
+      "owners": [
+        "AppleBCMWLANBGScanManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff007ff0590",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANBGScanManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00802c92c",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANEnterpriseManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00802c930",
+      "words": 6,
+      "owners": [
+        "AppleBCMWLANEnterpriseManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00802c948",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANEnterpriseManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00802cbb8",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANEnterpriseManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00802cbbc",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANEnterpriseManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00802cbc0",
+      "words": 20,
+      "owners": [
+        "AppleBCMWLANEnterpriseManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00802cc10",
+      "words": 21,
+      "owners": [
+        "AppleBCMWLANEnterpriseManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00802cc64",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANEnterpriseManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff008033d6c",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANScanManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff008033d70",
+      "words": 6,
+      "owners": [
+        "AppleBCMWLANScanManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff008033d88",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANScanManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff008034a34",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANScanManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff008034a38",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANScanManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff008034a3c",
+      "words": 20,
+      "owners": [
+        "AppleBCMWLANScanManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff008034a8c",
+      "words": 21,
+      "owners": [
+        "AppleBCMWLANScanManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff008034ae0",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANScanManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff0080380a8",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANBSSBeacon"
+      ]
+    },
+    {
+      "entry": "0xfffffff0080380ac",
+      "words": 6,
+      "owners": [
+        "AppleBCMWLANBSSBeacon"
+      ]
+    },
+    {
+      "entry": "0xfffffff0080380c4",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANBSSBeacon"
+      ]
+    },
+    {
+      "entry": "0xfffffff00803a140",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANBSSBeacon"
+      ]
+    },
+    {
+      "entry": "0xfffffff00803a144",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANBSSBeacon"
+      ]
+    },
+    {
+      "entry": "0xfffffff00803a148",
+      "words": 20,
+      "owners": [
+        "AppleBCMWLANBSSBeacon"
+      ]
+    },
+    {
+      "entry": "0xfffffff00803a198",
+      "words": 16,
+      "owners": [
+        "AppleBCMWLANBSSBeacon"
+      ]
+    },
+    {
+      "entry": "0xfffffff00803a1d8",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANBSSBeacon"
+      ]
+    },
+    {
+      "entry": "0xfffffff00803a878",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANJoinManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00803a87c",
+      "words": 6,
+      "owners": [
+        "AppleBCMWLANJoinManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00803a894",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANJoinManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00803b120",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANJoinManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00803b124",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANJoinManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00803b128",
+      "words": 20,
+      "owners": [
+        "AppleBCMWLANJoinManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00803b178",
+      "words": 21,
+      "owners": [
+        "AppleBCMWLANJoinManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00803b1cc",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANJoinManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00803ee70",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANNetManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00803ee74",
+      "words": 6,
+      "owners": [
+        "AppleBCMWLANNetManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00803ee8c",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANNetManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff008044310",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANNetManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff008044314",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANNetManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff008044318",
+      "words": 20,
+      "owners": [
+        "AppleBCMWLANNetManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff008044368",
+      "words": 1,
+      "owners": [
+        "PMKSACache"
+      ]
+    },
+    {
+      "entry": "0xfffffff00804436c",
+      "words": 6,
+      "owners": [
+        "PMKSACache"
+      ]
+    },
+    {
+      "entry": "0xfffffff008044384",
+      "words": 3,
+      "owners": [
+        "PMKSACache"
+      ]
+    },
+    {
+      "entry": "0xfffffff00804455c",
+      "words": 1,
+      "owners": [
+        "PMKSACache"
+      ]
+    },
+    {
+      "entry": "0xfffffff008044560",
+      "words": 1,
+      "owners": [
+        "PMKSACache"
+      ]
+    },
+    {
+      "entry": "0xfffffff008044564",
+      "words": 20,
+      "owners": [
+        "PMKSACache"
+      ]
+    },
+    {
+      "entry": "0xfffffff0080445b4",
+      "words": 35,
+      "owners": [
+        "AppleBCMWLANNetManager",
+        "PMKSACache"
+      ]
+    },
+    {
+      "entry": "0xfffffff008044640",
+      "words": 9,
+      "owners": [
+        "AppleBCMWLANNetManager",
+        "PMKSACache"
+      ]
+    },
+    {
+      "entry": "0xfffffff00804d9c0",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANTestManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00804d9c4",
+      "words": 6,
+      "owners": [
+        "AppleBCMWLANTestManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00804d9dc",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANTestManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00804dd38",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANTestManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00804dd3c",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANTestManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00804dd40",
+      "words": 20,
+      "owners": [
+        "AppleBCMWLANTestManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00804dd90",
+      "words": 21,
+      "owners": [
+        "AppleBCMWLANTestManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00804dde4",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANTestManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00804edb4",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANConfigManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00804edb8",
+      "words": 6,
+      "owners": [
+        "AppleBCMWLANConfigManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00804edd0",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANConfigManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff0080503e4",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANConfigManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff0080503e8",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANConfigManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff0080503ec",
+      "words": 20,
+      "owners": [
+        "AppleBCMWLANConfigManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00805043c",
+      "words": 136,
+      "owners": [
+        "AppleBCMWLANConfigManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff00805065c",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANConfigManager"
+      ]
+    },
+    {
+      "entry": "0xfffffff008053784",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANIOReporting"
+      ]
+    },
+    {
+      "entry": "0xfffffff008053788",
+      "words": 6,
+      "owners": [
+        "AppleBCMWLANIOReporting"
+      ]
+    },
+    {
+      "entry": "0xfffffff0080537a0",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANIOReporting"
+      ]
+    },
+    {
+      "entry": "0xfffffff008053a10",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANIOReporting"
+      ]
+    },
+    {
+      "entry": "0xfffffff008053a14",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANIOReporting"
+      ]
+    },
+    {
+      "entry": "0xfffffff008053a18",
+      "words": 20,
+      "owners": [
+        "AppleBCMWLANIOReporting"
+      ]
+    },
+    {
+      "entry": "0xfffffff008053a68",
+      "words": 16,
+      "owners": [
+        "AppleBCMWLANIOReporting"
+      ]
+    },
+    {
+      "entry": "0xfffffff008053aa8",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANIOReporting"
+      ]
+    },
+    {
+      "entry": "0xfffffff008063520",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANChipLogger"
+      ]
+    },
+    {
+      "entry": "0xfffffff008063524",
+      "words": 6,
+      "owners": [
+        "AppleBCMWLANChipLogger"
+      ]
+    },
+    {
+      "entry": "0xfffffff00806353c",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANChipLogger"
+      ]
+    },
+    {
+      "entry": "0xfffffff0080635d4",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANChipLogger"
+      ]
+    },
+    {
+      "entry": "0xfffffff0080635d8",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANChipLogger"
+      ]
+    },
+    {
+      "entry": "0xfffffff0080635dc",
+      "words": 20,
+      "owners": [
+        "AppleBCMWLANChipLogger"
+      ]
+    },
+    {
+      "entry": "0xfffffff00806362c",
+      "words": 21,
+      "owners": [
+        "AppleBCMWLANChipLogger"
+      ]
+    },
+    {
+      "entry": "0xfffffff008063680",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANChipLogger"
+      ]
+    },
+    {
+      "entry": "0xfffffff00806ef34",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANPacketTransmitter"
+      ]
+    },
+    {
+      "entry": "0xfffffff00806ef38",
+      "words": 6,
+      "owners": [
+        "AppleBCMWLANPacketTransmitter"
+      ]
+    },
+    {
+      "entry": "0xfffffff00806ef50",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANPacketTransmitter"
+      ]
+    },
+    {
+      "entry": "0xfffffff00806eff8",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANPacketTransmitter"
+      ]
+    },
+    {
+      "entry": "0xfffffff00806effc",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANPacketTransmitter"
+      ]
+    },
+    {
+      "entry": "0xfffffff00806f000",
+      "words": 20,
+      "owners": [
+        "AppleBCMWLANPacketTransmitter"
+      ]
+    },
+    {
+      "entry": "0xfffffff00806f050",
+      "words": 21,
+      "owners": [
+        "AppleBCMWLANPacketTransmitter"
+      ]
+    },
+    {
+      "entry": "0xfffffff00806f0a4",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANPacketTransmitter"
+      ]
+    },
+    {
+      "entry": "0xfffffff008075bd4",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANChipUART"
+      ]
+    },
+    {
+      "entry": "0xfffffff008075bd8",
+      "words": 6,
+      "owners": [
+        "AppleBCMWLANChipUART"
+      ]
+    },
+    {
+      "entry": "0xfffffff008075bf0",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANChipUART"
+      ]
+    },
+    {
+      "entry": "0xfffffff008075fe0",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANChipUART"
+      ]
+    },
+    {
+      "entry": "0xfffffff008075fe4",
+      "words": 1,
+      "owners": [
+        "AppleBCMWLANChipUART"
+      ]
+    },
+    {
+      "entry": "0xfffffff008075fe8",
+      "words": 20,
+      "owners": [
+        "AppleBCMWLANChipUART"
+      ]
+    },
+    {
+      "entry": "0xfffffff008076038",
+      "words": 21,
+      "owners": [
+        "AppleBCMWLANChipUART"
+      ]
+    },
+    {
+      "entry": "0xfffffff00807608c",
+      "words": 3,
+      "owners": [
+        "AppleBCMWLANChipUART"
+      ]
+    }
+  ],
+  "initializers": [
+    "0xfffffff007fe5308",
+    "0xfffffff007fe64ec",
+    "0xfffffff007fea670",
+    "0xfffffff007ff053c",
+    "0xfffffff00802cc10",
+    "0xfffffff008034a8c",
+    "0xfffffff00803a198",
+    "0xfffffff00803b178",
+    "0xfffffff0080445b4",
+    "0xfffffff00804dd90",
+    "0xfffffff00805043c",
+    "0xfffffff008053a68",
+    "0xfffffff00806362c",
+    "0xfffffff00806f050",
+    "0xfffffff008076038"
+  ],
+  "terminators": [
+    "0xfffffff007fe5348",
+    "0xfffffff007fe6540",
+    "0xfffffff007fea6c4",
+    "0xfffffff007ff0590",
+    "0xfffffff00802cc64",
+    "0xfffffff008034ae0",
+    "0xfffffff00803a1d8",
+    "0xfffffff00803b1cc",
+    "0xfffffff008044640",
+    "0xfffffff00804dde4",
+    "0xfffffff00805065c",
+    "0xfffffff008053aa8",
+    "0xfffffff008063680",
+    "0xfffffff00806f0a4",
+    "0xfffffff00807608c"
+  ],
+  "original_words": 992,
+  "page_consumers": 197,
+  "scope": "Only actual class registration, allocation, destruction/getMetaClass wrappers, original symbol-cache initialization and complete table layouts. Other virtual bodies remain explicit source dependencies",
+  "hardware_verified": false
+}

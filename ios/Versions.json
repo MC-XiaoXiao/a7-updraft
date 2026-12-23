@@ -1,0 +1,46 @@
+{
+  "default": "13",
+  "series": {
+    "13": "13.json",
+    "14": "14.json",
+    "15": "15.json"
+  },
+  "default_releases": {
+    "13": "13.7",
+    "14": "14.8",
+    "15": "15.8.8"
+  },
+  "releases": {
+    "13.6.1": {
+      "build": "17G80"
+    },
+    "13.7": {
+      "build": "17H35",
+      "workspace_subdir": "."
+    },
+    "14.8": {
+      "build": "18H17"
+    },
+    "15.8.8": {
+      "build": "19H422"
+    }
+  },
+  "sdks": {
+    "13.7": {
+      "repository": "https://github.com/xybp888/iOS-SDKs.git",
+      "commit": "4a48e5409f8ea6ac422c44d91b86fa0f8ae010ff",
+      "directory": "iPhoneOS13.7.sdk"
+    },
+    "14.5": {
+      "repository": "https://github.com/xybp888/iOS-SDKs.git",
+      "commit": "4a48e5409f8ea6ac422c44d91b86fa0f8ae010ff",
+      "directory": "iPhoneOS14.5.sdk"
+    },
+    "15.5": {
+      "repository": "https://github.com/xybp888/iOS-SDKs.git",
+      "commit": "4a48e5409f8ea6ac422c44d91b86fa0f8ae010ff",
+      "directory": "iPhoneOS15.5.sdk"
+    }
+  },
+  "platform": "apple/s5l8960x"
+}

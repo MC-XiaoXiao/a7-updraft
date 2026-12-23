@@ -1,0 +1,38 @@
+{
+  "0xfffffff0088dd190": {
+    "symbol": "_gIOServicePlane",
+    "evidence": "Original/native IORegistry plane global"
+  },
+  "0xfffffff0088dc738": {
+    "symbol": "__ZN6OSData10gMetaClassE",
+    "evidence": "Actual original class meta object and same named native exported gMetaClass; no Modern WLAN class substituted"
+  },
+  "0xfffffff0088dc8d0": {
+    "symbol": "__ZN8OSString10gMetaClassE",
+    "evidence": "Actual original class meta object and same named native exported gMetaClass; no Modern WLAN class substituted"
+  },
+  "0xfffffff0088dd158": {
+    "symbol": "__ZN9IOService10gMetaClassE",
+    "evidence": "Actual original class meta object and same named native exported gMetaClass; no Modern WLAN class substituted"
+  },
+  "0xfffffff0088dc760": {
+    "symbol": "__ZN12OSDictionary10gMetaClassE",
+    "evidence": "Actual original class meta object and same named native exported gMetaClass; no Modern WLAN class substituted"
+  },
+  "0xfffffff0088d9490": {
+    "symbol": "_kdebug_enable",
+    "evidence": "NativeKdebugABI.json: old/native internal kernel_debug flag loads compare mask9; use actual native exported UInt32 flag, never zero a private replacement"
+  },
+  "0xfffffff0088e3a68": {
+    "symbol": "__ZN11CCLogStream10gMetaClassE",
+    "evidence": "Actual original class meta object and same named native exported gMetaClass; no Modern WLAN class substituted"
+  },
+  "0xfffffff0088dc698": {
+    "symbol": "__ZN7OSArray10gMetaClassE",
+    "evidence": "Actual original class meta object and same named native exported gMetaClass; no Modern WLAN class substituted"
+  },
+  "0xfffffff0088dc808": {
+    "symbol": "__ZN8OSNumber10gMetaClassE",
+    "evidence": "Actual original class meta object and same named native exported gMetaClass; no Modern WLAN class substituted"
+  }
+}

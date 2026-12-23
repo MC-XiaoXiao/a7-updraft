@@ -1,0 +1,514 @@
+{
+  "immediates": [
+    {
+      "fingerprint": "aa0203e4 aa0103e6 b9404008 a942240a d103f14a f100255f 320003eb 9aca216b 5280606c",
+      "instruction": 4,
+      "old": 252,
+      "new": 250,
+      "shift": 10
+    },
+    {
+      "fingerprint": "aa0103e6 b9404008 a942240a d103f14a f100255f 320003eb 9aca216b 5280606c 8a0c016b",
+      "instruction": 4,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "aa0203e4 aa0103e6 b9404008 a942240a d103f14a f100255f 320003eb 9aca216b 5280606c 8a0c016b fa409964 54000000/ff00001f 2950300b 7100819f 7a5f2960 528000ac 8a0c012c",
+      "instruction": 8,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "94000000/fc000000 f9410e68 f940110a 320007e9 d103f14a f100255f 54000008/ff00001f 320003eb 9aca216a",
+      "instruction": 4,
+      "old": 252,
+      "new": 250,
+      "shift": 10
+    },
+    {
+      "fingerprint": "f9410e68 f940110a 320007e9 d103f14a f100255f 54000008/ff00001f 320003eb 9aca216a 5280606b",
+      "instruction": 4,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "f100255f 54000008/ff00001f 320003eb 9aca216a 5280606b ea0b015f 54000000/ff00001f b9404109 f940150a",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "94000000/fc000000 f9414e68 f940110a 320007e9 d103f14a f100255f 54000008/ff00001f 320003eb 9aca216a",
+      "instruction": 4,
+      "old": 252,
+      "new": 250,
+      "shift": 10
+    },
+    {
+      "fingerprint": "f9414e68 f940110a 320007e9 d103f14a f100255f 54000008/ff00001f 320003eb 9aca216a 5280606b",
+      "instruction": 4,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "f100255f 54000008/ff00001f 320003eb 9aca216a 5280606b ea0b015f 54000000/ff00001f 0b15030b b9404109",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "b94092a8 0b050108 b94042a9 f94012aa d103f14a f100255f 320003eb 9aca216b 5280606c",
+      "instruction": 4,
+      "old": 252,
+      "new": 250,
+      "shift": 10
+    },
+    {
+      "fingerprint": "0b050108 b94042a9 f94012aa d103f14a f100255f 320003eb 9aca216b 5280606c 8a0c016b",
+      "instruction": 4,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "d103f14a f100255f 320003eb 9aca216b 5280606c 8a0c016b fa409964 54000000/ff00001f f94016ac",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "9274cd00 14000000/fc000000 b9404008 a942240a d103f14b f100257f 320003ea 9acb214a 5280606c",
+      "instruction": 4,
+      "old": 252,
+      "new": 250,
+      "shift": 10
+    },
+    {
+      "fingerprint": "14000000/fc000000 b9404008 a942240a d103f14b f100257f 320003ea 9acb214a 5280606c 8a0c014a",
+      "instruction": 4,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "d103f14b f100257f 320003ea 9acb214a 5280606c 8a0c014a fa409944 54000000/ff00001f 2950280d",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "a94003ee 14000000/fc000000 b9404008 a942240a d103f14a f100255f 320003eb 9aca216b 5280606c",
+      "instruction": 4,
+      "old": 252,
+      "new": 250,
+      "shift": 10
+    },
+    {
+      "fingerprint": "14000000/fc000000 b9404008 a942240a d103f14a f100255f 320003eb 9aca216b 5280606c 8a0c016b",
+      "instruction": 4,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "a94003ee 14000000/fc000000 b9404008 a942240a d103f14a f100255f 320003eb 9aca216b 5280606c 8a0c016b fa409964 54000000/ff00001f 2950300b 7100817f 7a5f2980 528000ac 8a0c012c",
+      "instruction": 8,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "52800002 aa1403e0 94000000/fc000000 37000000/fff8001f 39449288 34000008/ff00001f b9404289 a9422a88 d103f10b f100257f 320003e8 9acb2108 5280606c 8a0c0108 fa409904 54000000/ff00001f b9408288",
+      "instruction": 8,
+      "old": 252,
+      "new": 250,
+      "shift": 10
+    },
+    {
+      "fingerprint": "aa1403e0 94000000/fc000000 37000000/fff8001f 39449288 34000008/ff00001f b9404289 a9422a88 d103f10b f100257f 320003e8 9acb2108 5280606c 8a0c0108 fa409904 54000000/ff00001f b9408288 7100811f",
+      "instruction": 8,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "d103f10b f100257f 320003e8 9acb2108 5280606c 8a0c0108 fa409904 54000000/ff00001f b9408288",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "54000008/ff00001f f9406a8c 3940c18c 1280000d 1acc21ac 2a2c03ed 0b0d010d 0a0c01ac 14000000/fc000000 52800000 36000000/fff8001f f9401288 d103f108 f100251f 320003e9 9ac82128 52806069 8a090108 fa409904 54000000/ff00001f b9404289 f940168a b9408288 7100811f 54000003/ff00001f",
+      "instruction": 12,
+      "old": 252,
+      "new": 250,
+      "shift": 10
+    },
+    {
+      "fingerprint": "f9406a8c 3940c18c 1280000d 1acc21ac 2a2c03ed 0b0d010d 0a0c01ac 14000000/fc000000 52800000 36000000/fff8001f f9401288 d103f108 f100251f 320003e9 9ac82128 52806069 8a090108 fa409904 54000000/ff00001f b9404289 f940168a b9408288 7100811f 54000003/ff00001f b940868b",
+      "instruction": 12,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "14000000/fc000000 52800000 36000000/fff8001f f9401288 d103f108 f100251f 320003e9 9ac82128 52806069 8a090108 fa409904 54000000/ff00001f b9404289 f940168a b9408288 7100811f 54000003/ff00001f",
+      "instruction": 8,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "52800002 aa1403e0 94000000/fc000000 37000000/fff8001f 39449288 34000008/ff00001f b9404289 a9422a88 d103f10b f100257f 320003e8 9acb2108 5280606c 8a0c0108 fa409904 54000000/ff00001f 2950228c",
+      "instruction": 8,
+      "old": 252,
+      "new": 250,
+      "shift": 10
+    },
+    {
+      "fingerprint": "aa1403e0 94000000/fc000000 37000000/fff8001f 39449288 34000008/ff00001f b9404289 a9422a88 d103f10b f100257f 320003e8 9acb2108 5280606c 8a0c0108 fa409904 54000000/ff00001f 2950228c 7100819f",
+      "instruction": 8,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "d103f10b f100257f 320003e8 9acb2108 5280606c 8a0c0108 fa409904 54000000/ff00001f 2950228c",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "54000008/ff00001f f9406a8c 3940c18c 1280000d 1acc21ac 2a2c03ed 0b0d010d 0a0c01ac 14000000/fc000000 52800000 36000000/fff8001f f9401288 d103f108 f100251f 320003e9 9ac82128 52806069 8a090108 fa409904 54000000/ff00001f b9404289 f940168a 2950228b 7100817f 54000003/ff00001f",
+      "instruction": 12,
+      "old": 252,
+      "new": 250,
+      "shift": 10
+    },
+    {
+      "fingerprint": "f9406a8c 3940c18c 1280000d 1acc21ac 2a2c03ed 0b0d010d 0a0c01ac 14000000/fc000000 52800000 36000000/fff8001f f9401288 d103f108 f100251f 320003e9 9ac82128 52806069 8a090108 fa409904 54000000/ff00001f b9404289 f940168a 2950228b 7100817f 54000003/ff00001f 71007d1f",
+      "instruction": 12,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "14000000/fc000000 52800000 36000000/fff8001f f9401288 d103f108 f100251f 320003e9 9ac82128 52806069 8a090108 fa409904 54000000/ff00001f b9404289 f940168a 2950228b 7100817f 54000003/ff00001f",
+      "instruction": 8,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "54000000/ff00001f 710009df 54000001/ff00001f f940166f d103f110 f100261f 54000008/ff00001f 320003ee 9ad021ce",
+      "instruction": 4,
+      "old": 252,
+      "new": 250,
+      "shift": 10
+    },
+    {
+      "fingerprint": "710009df 54000001/ff00001f f940166f d103f110 f100261f 54000008/ff00001f 320003ee 9ad021ce 52806071",
+      "instruction": 4,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "f100261f 54000008/ff00001f 320003ee 9ad021ce 52806071 ea1101df 54000000/ff00001f b940826e 710081df",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "0b060116 b940882a b940403a a9426c28 d103f117 f10026ff 320003e8 9ad72108 52806069",
+      "instruction": 4,
+      "old": 252,
+      "new": 250,
+      "shift": 10
+    },
+    {
+      "fingerprint": "b940882a b940403a a9426c28 d103f117 f10026ff 320003e8 9ad72108 52806069 8a090108",
+      "instruction": 4,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "d103f117 f10026ff 320003e8 9ad72108 52806069 8a090108 fa409904 b81ac3a5 a93993a3",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "0b0d016d 0a0c01ac 7100059f 1a9f858c b940d80d 0b0c01ac 5100058c 1acd0981 f100255f 54000008/ff00001f 320003ec 9aca218c 5280606d ea0d019f 54000000/ff00001f b940840d 710081bf",
+      "instruction": 8,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "f100255f 54000008/ff00001f 320003ec 9aca218c 5280606d ea0d019f 54000000/ff00001f b940840d 710081bf",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "1a900042 1a900021 3940c1ce 3400000e/ff00001f f100255f 54000008/ff00001f 320003ef 9aca21ea 5280606f",
+      "instruction": 4,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "f100255f 54000008/ff00001f 320003ef 9aca21ea 5280606f ea0f015f 54000000/ff00001f 710081bf 54000003/ff00001f",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "9000000c/9f00001f f940018c/ffc003ff b980018c f82c6a76 f100255f 320003ec 9aca218a 5280606c 8a0c014a",
+      "instruction": 4,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "f82c6a76 f100255f 320003ec 9aca218a 5280606c 8a0c014a fa409944 54000000/ff00001f f94016ac",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "0a0a018a 7100055f 1a9f854c b940d80a f100257f 54000008/ff00001f 320003ee 9acb21cb 5280606e",
+      "instruction": 4,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "f100257f 54000008/ff00001f 320003ee 9acb21cb 5280606e ea0e017f 54000000/ff00001f b940840b 710081bf",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "0b0d016d 0a0c01ac 7100059f 1a9f858c b940d80d 0b0c01ac 5100058c 1acd0981 f100255f 54000008/ff00001f 320003ec 9aca218c 5280606d ea0d019f 54000000/ff00001f b940840d 7100817f",
+      "instruction": 8,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "f100255f 54000008/ff00001f 320003ec 9aca218c 5280606d ea0d019f 54000000/ff00001f b940840d 7100817f",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "1a900021 1a900042 3940c1ce 3400000e/ff00001f f100255f 54000008/ff00001f 320003ef 9aca21ea 5280606f",
+      "instruction": 4,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "f100255f 54000008/ff00001f 320003ef 9aca21ea 5280606f ea0f015f 54000000/ff00001f 7100817f 54000003/ff00001f",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "54000003/ff00001f 510005ef 5ac011ef 4b0f03ef 1acf21ce 1ad325ce 710009df 54000003/ff00001f f100257f 54000008/ff00001f 320003ee 9acb21cb 5280606e ea0e017f 54000000/ff00001f 7100811f 54000003/ff00001f",
+      "instruction": 8,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "f100257f 54000008/ff00001f 320003ee 9acb21cb 5280606e ea0e017f 54000000/ff00001f 7100811f 54000003/ff00001f",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "54000003/ff00001f 510005ef 5ac011ef 4b0f03ef 1acf21ce 1ad325ce 710009df 54000003/ff00001f f100257f 54000008/ff00001f 320003ee 9acb21cb 5280606e ea0e017f 54000000/ff00001f b940828b 7100817f",
+      "instruction": 8,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "f100257f 54000008/ff00001f 320003ee 9acb21cb 5280606e ea0e017f 54000000/ff00001f b940828b 7100817f",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "0b000220 6b00019f 54000008/ff00001f aa0e03e0 f100261f 54000008/ff00001f 320003e0 9ad02001 52806062",
+      "instruction": 4,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "f100261f 54000008/ff00001f 320003e0 9ad02001 52806062 aa0e03e0 ea02003f 54000000/ff00001f 710081df",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "1a9f8400 0b000220 aa0e03e1 1acc0800 f100261f 54000008/ff00001f 320003e1 9ad02022 52806063",
+      "instruction": 4,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "f100261f 54000008/ff00001f 320003e1 9ad02022 52806063 aa0e03e1 ea03005f 54000000/ff00001f 710081df",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "1acc0a31 51000631 6a00023f 54000001/ff00001f f100261f 54000008/ff00001f 320003f1 9ad02231 52806060",
+      "instruction": 4,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "f100261f 54000008/ff00001f 320003f1 9ad02231 52806060 ea00023f 54000000/ff00001f b9408671 710081df",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "0b010001 6b0101bf 54000008/ff00001f aa1103e1 f100261f 54000008/ff00001f 320003e1 9ad02022 52806063",
+      "instruction": 4,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "f100261f 54000008/ff00001f 320003e1 9ad02022 52806063 aa1103e1 ea03005f 54000000/ff00001f 710081df",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "7100043f 1a9f8421 0b010001 1acd0821 f100261f 54000008/ff00001f 320003e2 9ad02050 52806062",
+      "instruction": 4,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "f100261f 54000008/ff00001f 320003e2 9ad02050 52806062 ea02021f 54000000/ff00001f 710081df 54000003/ff00001f",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "6b14011f 1a948108 7100041f 1a88028a f10026ff b90067ea 54000008/ff00001f 320003e8 9ad72108",
+      "instruction": 4,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    },
+    {
+      "fingerprint": "b90067ea 54000008/ff00001f 320003e8 9ad72108 52806069 ea09011f 54000000/ff00001f b94086a8 7100833f",
+      "instruction": 4,
+      "old": 771,
+      "new": 3085,
+      "shift": 5
+    },
+    {
+      "fingerprint": "f94033f7 aa1703e0 aa1403e1 94000000/fc000000 d103f008 f100251f 54000008/ff00001f 90000009/9f00001f 91000129/ffc003ff",
+      "instruction": 4,
+      "old": 252,
+      "new": 250,
+      "shift": 10
+    },
+    {
+      "fingerprint": "aa1703e0 aa1403e1 94000000/fc000000 d103f008 f100251f 54000008/ff00001f 90000009/9f00001f 91000129/ffc003ff f8687928",
+      "instruction": 4,
+      "old": 9,
+      "new": 11,
+      "shift": 10
+    }
+  ],
+  "calls": [
+    {
+      "fingerprint": "5284000a 72a0004a b942aa6d b942ae6c b982b26b aa1502ee b400000e/ff00001f 321b03e8 710009bf",
+      "instruction": 4,
+      "before": "b982b26b",
+      "target": "_AGXD16ZLS"
+    },
+    {
+      "fingerprint": "aa1503e0 94000000/fc000000 34000014/ff00001f b9409b08 52800649 33005528 b9009b08 f9413e68 f9400d08",
+      "instruction": 4,
+      "before": "52800649",
+      "target": "_AGXD16Attachment"
+    },
+    {
+      "fingerprint": "2930a3a7 394043b3 7100005f 528001a8 528006e9 9a880120 94000000/fc000000 aa0003eb 910552b9",
+      "instruction": 4,
+      "before": "528006e9",
+      "target": "_AGXD16Aspect"
+    },
+    {
+      "fingerprint": "290c6e61 290d4269 290e7271 b9007a76 29105677 29116274 b900927c a909b66e f900566c",
+      "instruction": 4,
+      "before": "29105677",
+      "target": "_AGXD16TileLayout"
+    },
+    {
+      "fingerprint": "f9400008 f9400908 d63f0100 f8786a68 91056108 90000009/9f00001f f9400129/ffc003ff b9800129 3dc00100",
+      "instruction": 4,
+      "before": "91056108",
+      "target": "_AGXD16TileSampler"
+    },
+    {
+      "fingerprint": "f9400908 aa1703e0 d63f0100 f8796a68 91056108 90000009/9f00001f f9400129/ffc003ff b9800129 3dc00100",
+      "instruction": 4,
+      "before": "91056108",
+      "target": "_AGXD16TileSampler"
+    }
+  ],
+  "swizzle": {
+    "fingerprint": "94000000/fc000000 d103f008 f100251f 54000008/ff00001f 90000009/9f00001f 91000129/ffc003ff f8687928 14000000/fc000000 52800000",
+    "instruction": 4
+  },
+  "format_table": {
+    "fingerprint": "f1086d1f 54000008/ff00001f 90000000/9f00001f 91000000/ffc003ff 90000009/9f00001f 91000129/ffc003ff b8a87928 8b090108 d61f0100",
+    "instruction": 4,
+    "index": 249,
+    "fallback": "90000000/9f00001f 91000000/ffc003ff d65f03c0"
+  }
+}

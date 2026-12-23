@@ -1,0 +1,163 @@
+{
+  "target": "arm64 iOS13.7 / A7 FastRenderTarget state and register production",
+  "source_class": "AGXG3FastRenderTarget",
+  "super": "OSObject",
+  "instance_bytes": 160,
+  "virtual_count": 17,
+  "service_factory": "Nonvirtual AGXG3Accelerator::newFastRenderTarget(), returns the uninitialized new object as both native factories do; GL calls public inherited init13",
+  "fields": {
+    "parameters": 12,
+    "parameters_bytes": 96,
+    "untouched_padding_before_registers": 108,
+    "encoded_registers": 112,
+    "packed_samples": 112,
+    "sample_mode": 120,
+    "tile_extent": 124,
+    "zero_register_words": 128,
+    "tile_origin": 152,
+    "untouched_tail_padding": 156
+  },
+  "parameters": {
+    "bytes": 96,
+    "fields": {
+      "x": 0,
+      "y": 4,
+      "width": 8,
+      "height": 12,
+      "samples": 16,
+      "positions16": 20,
+      "reserved3_words": 84
+    },
+    "evidence": "Source follows mother13 six16-byte copies to object12..107 before validation on the copied parameters; invalid input remains copied, encoded registers and padding stay unchanged. A7 payload offset560; mother13 standalone offset592.",
+    "A7_standalone_payload_offset": 560
+  },
+  "virtuals": {
+    "13": "Inherited actual13 OSObject::init exposed publicly",
+    "14": "Inherited actual13 OSObject::free; no private allocations",
+    "15": "bool validateRegion(const AGXG3FastRenderTargetParameters *): u32(x+width)<=16384 and u32(y+height)<=16384",
+    "16": "UInt32 update(): tile/sample encodings and original scaled-width return"
+  },
+  "encoding": {
+    "hardware_samples": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "non_power_sample_tests": [
+      3,
+      5,
+      7,
+      9,
+      15
+    ],
+    "sample_table_entries": 4,
+    "sample_modes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "table_index": "31-CLZ32(samples), following original profile; no added count checks or fallback",
+    "coordinates": "OR zero-extended u32 positions shifted0,4,...60 without per-position nibble masks; read2/4/8/16 coordinates for sample count1/2/4/8, none for other counts",
+    "tiles": "All origin/extent arithmetic is u32; compute32-pixel coverage, scale height for4/8 and width for8, pack10-bit dimensions. Zero input count becomes1 before masking; nonzero1024 masks to0. Origin y OR (x<<16) without extra masking",
+    "unchanged_bytes": "Parameters except load96 and both padding gaps; update clears only24 bytes128..151 after writing sample mode/extent/positions/origin"
+  },
+  "native": {
+    "16H88": {
+      "functions": {
+        "0xfffffff00876a4fc": {
+          "address": "0xfffffff00876a4fc",
+          "size": 52
+        },
+        "0xfffffff00876a530": {
+          "address": "0xfffffff00876a530",
+          "size": 164
+        },
+        "0xfffffff00876a5d4": {
+          "address": "0xfffffff00876a5d4",
+          "size": 292
+        }
+      },
+      "sample_modes_table": {
+        "address": "0xfffffff00701f560",
+        "bytes": 16,
+        "values": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "IDA_note": "Complete original function exports are available"
+    },
+    "17H35": {
+      "functions": {
+        "0xfffffff0068a100c": {
+          "address": "0xfffffff0068a100c",
+          "size": 52
+        },
+        "0xfffffff0068a1040": {
+          "address": "0xfffffff0068a1040",
+          "size": 164
+        },
+        "0xfffffff0068a10e4": {
+          "address": "0xfffffff0068a10e4",
+          "size": 296
+        },
+        "0xfffffff0068a5b54": {
+          "address": "0xfffffff0068a5b54",
+          "size": 16
+        },
+        "0xfffffff0068a5b64": {
+          "address": "0xfffffff0068a5b64",
+          "size": 16
+        }
+      },
+      "sample_modes_table": {
+        "address": "0xfffffff005cd2440",
+        "bytes": 16,
+        "values": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "IDA_note": "Mother validator/update are not defined as separate functions in the existing database; boundaries established from vtable entries and complete raw ARM64 control flow"
+    }
+  },
+  "A7_GL_caller_fragment": {
+    "address": "0xfffffff008763ea8",
+    "size": 92,
+    "success_boundary": "0xfffffff008763f04",
+    "failure_boundary": "0xfffffff008764358",
+    "scope": "Only original validate/copy/update section executes. Later list/channel/GPU work does not execute."
+  },
+  "ownership": "Scalar96-byte parameters and encoded registers own no mappings/resources. GL195/196 owns this object through submission and cleanup. Source load follows native13 copy/validate/update order with A7 geometry and payload560; no added checks or fallback.",
+  "source": [
+    "include/AGXG3FastRenderTarget.h",
+    "kernel/AGXG3FastRenderTarget.cpp",
+    "kernel/AGXG3Accelerator.cpp",
+    "include/AGXG3Accelerator.h"
+  ],
+  "validation": {
+    "test": "tests/test_fast_render_target.py",
+    "evidence": "local/gpu/tests/fast-render-target-oracle.json",
+    "hardware_execution": false,
+    "coverage": [
+      "Actual source160-byte/17-slot/parameters12/registers112 on native13 OSObject, real constructor/metaclass counts and parent final release",
+      "Both complete native rectangle validators and update+helper including unmasked bits, u32 overflow, 16384 limits, partial tiles and zero-vs-masked1024 distinction; compare148 bytes and update return",
+      "Mother13 GL caller slice through actual virtual15/16 with success/failure boundaries, A7 payload560 translated to native13 payload592; compare all148 state bytes, including invalid parameters copied before rejection",
+      "Source binding into complete original render-work register consumer and full native register-record producer, compare entire work and firmware record"
+    ]
+  },
+  "incomplete": [
+    "Full service213/startup/publication and real user-plugin load/render remain unverified"
+  ],
+  "higher_GL_caller_fragment": {
+    "address": "0xfffffff00689a218",
+    "size": 88
+  },
+  "higher_load": "tests/test_fast_render_target.py::test_13_GL_copy_before_validate_with_A7_payload_and_render_work"
+}

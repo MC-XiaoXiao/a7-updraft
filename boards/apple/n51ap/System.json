@@ -1,0 +1,68 @@
+{
+  "variables": {
+    "board_source": "n51"
+  },
+  "sources": {
+    "n51": {
+      "type": "tar",
+      "path": "boards/apple/n51ap/resources/ios12/System.tar.gz",
+      "board": "n51ap",
+      "build": "16H81"
+    },
+    "motion": {
+      "type": "directory",
+      "path": "platforms/{platform}/resources/ios12/motion",
+      "build": "{ios12_build}"
+    },
+    "camera": {
+      "type": "directory",
+      "path": "drivers/camera/resources/N51",
+      "board": "n51ap",
+      "build": "17H35"
+    }
+  },
+  "default_groups": ["board", "touch", "audio", "camera", "wifi", "motion"],
+  "groups": {
+    "board": {
+      "source": "n51",
+      "paths": [
+        "System/Library/LaunchDaemons/com.apple.jetsamproperties.N51.plist",
+        "System/Library/Watchdog/ThermalMonitor.bundle/N51AP.bundle/Info.plist"
+      ],
+      "directories": [
+        "System/Library/PrivateFrameworks/ACTFramework.framework/N51",
+        "System/Library/ProductDocuments/RegulatoryImages"
+      ]
+    },
+    "touch": {
+      "source": "n51",
+      "paths": ["usr/share/firmware/multitouch/N51.mtprops"]
+    },
+    "audio": {
+      "source": "n51",
+      "directories": ["Library/Audio/Tunings/N51"]
+    },
+    "camera": {
+      "source": "camera",
+      "files": [
+        {
+          "source_path": "AVCaptureSession.plist",
+          "path": "System/Library/Frameworks/MediaToolbox.framework/N51/AVCaptureSession.plist",
+          "uid": 0,
+          "gid": 0,
+          "mode": "0644"
+        }
+      ]
+    },
+    "wifi": {
+      "source": "n51",
+      "manifest": "drivers/wifi/Firmware.json",
+      "manifest_key": "files"
+    },
+    "motion": {
+      "source": "motion",
+      "manifest": "drivers/input/AppleOscar/Sources.json",
+      "manifest_key": "firmware"
+    }
+  }
+}

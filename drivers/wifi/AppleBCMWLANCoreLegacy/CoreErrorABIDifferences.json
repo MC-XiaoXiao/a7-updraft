@@ -1,0 +1,153 @@
+{
+  "status": "differences",
+  "cases": {
+    "0xfffffff007ff89cc": 16384,
+    "0xfffffff007ff8a00": 16384
+  },
+  "mismatches": {
+    "0xfffffff007ff89cc": [
+      {
+        "code": "0xe082220e",
+        "original": "AWDL RealTime Peer deleted while RealTime session",
+        "native": "AW Sanity Failure"
+      },
+      {
+        "code": "0xe082220f",
+        "original": "unknown Apple80211 ReturnToString",
+        "native": "AWDL Back to Back sequence numbers"
+      },
+      {
+        "code": "0xe0822210",
+        "original": "unknown Apple80211 ReturnToString",
+        "native": "AWDL sequence numbers not updated by FW"
+      },
+      {
+        "code": "0xe0822211",
+        "original": "unknown Apple80211 ReturnToString",
+        "native": "AWDL Continous Sync Error with TimeSyncPeer"
+      },
+      {
+        "code": "0xe0822212",
+        "original": "unknown Apple80211 ReturnToString",
+        "native": "AWDL AW Start events missing During RealTime"
+      },
+      {
+        "code": "0xe0822213",
+        "original": "unknown Apple80211 ReturnToString",
+        "native": "AWDL high Tx failure"
+      },
+      {
+        "code": "0xe0822214",
+        "original": "unknown Apple80211 ReturnToString",
+        "native": "AWDL Scan request During RealTime"
+      },
+      {
+        "code": "0xe0822215",
+        "original": "unknown Apple80211 ReturnToString",
+        "native": "Sidecar had issues"
+      },
+      {
+        "code": "0xe0822216",
+        "original": "unknown Apple80211 ReturnToString",
+        "native": "FW peer caching issues"
+      },
+      {
+        "code": "0xe0822218",
+        "original": "unknown Apple80211 ReturnToString",
+        "native": "AWDL RealTime Peer deleted while RealTime session"
+      },
+      {
+        "code": "0xe0822806",
+        "original": "unknown Apple80211 ReturnToString",
+        "native": "Slow WiFi"
+      },
+      {
+        "code": "0xe0823c06",
+        "original": "unknown Apple80211 ReturnToString",
+        "native": "Assoc Failed"
+      }
+    ],
+    "0xfffffff007ff8a00": [
+      {
+        "code": "0xe082220e",
+        "original": 83,
+        "native": 5
+      },
+      {
+        "code": "0xe082220f",
+        "original": 0,
+        "native": 83
+      },
+      {
+        "code": "0xe0822210",
+        "original": 0,
+        "native": 83
+      },
+      {
+        "code": "0xe0822211",
+        "original": 0,
+        "native": 83
+      },
+      {
+        "code": "0xe0822212",
+        "original": 0,
+        "native": 5
+      },
+      {
+        "code": "0xe0822213",
+        "original": 0,
+        "native": 83
+      },
+      {
+        "code": "0xe0822214",
+        "original": 0,
+        "native": 5
+      },
+      {
+        "code": "0xe0822215",
+        "original": 0,
+        "native": 5
+      },
+      {
+        "code": "0xe0822216",
+        "original": 0,
+        "native": 5
+      },
+      {
+        "code": "0xe0822218",
+        "original": 0,
+        "native": 83
+      },
+      {
+        "code": "0xe0822806",
+        "original": 0,
+        "native": 35
+      },
+      {
+        "code": "0xe0823c06",
+        "original": 0,
+        "native": 5
+      }
+    ]
+  },
+  "author": "Apple Inc.",
+  "scope": "Actual original Core->original parent vs Core->selected native parent over all16384 Apple80211 namespace values for each of string and errno conversion; no mocks on either conversion path",
+  "resolution": "Retain original IO80211Family conversion bodies and all three tables locally; do not substitute the two native parent error converters",
+  "hardware_verified": false,
+  "apis": {
+    "string": {
+      "original_core": "0xfffffff007ff89cc",
+      "original_parent": "0xfffffff007fb6f34",
+      "original_helper": "0xfffffff007fdfb94",
+      "native_parent": "0xfffffff006473560",
+      "native_helper": "0xfffffff0064b5f2c"
+    },
+    "errno": {
+      "original_core": "0xfffffff007ff8a00",
+      "original_parent": "0xfffffff007fb6f78",
+      "original_helper": "0xfffffff007fdfc60",
+      "native_parent": "0xfffffff0064735a0",
+      "native_helper": "0xfffffff0064b6074"
+    }
+  }
+}

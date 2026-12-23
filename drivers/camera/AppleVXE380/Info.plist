@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>H264 Video Encoder</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleVersion</key>
+	<string>445.6.0</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleShortVersionString</key>
+	<string>445.6.0</string>
+	<key>CFBundleSupportedPlatforms</key>
+	<array>
+		<string>iPhoneOS</string>
+	</array>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleExecutable</key>
+	<string>AppleVXE380</string>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>arm64</string>
+	</array>
+	<key>MinimumOSVersion</key>
+	<string>13.7</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.apple.driver.AppleVXE380</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>s5l8920x</key>
+		<dict>
+			<key>IOClass</key>
+			<string>AppleVXE380Driver</string>
+			<key>IOProviderClass</key>
+			<string>AppleARMIODevice</string>
+			<key>IONameMatch</key>
+			<array>
+				<string>vxe,s5l8940x</string>
+				<string>vxe,s5l8945x</string>
+			</array>
+			<key>CFBundleIdentifier</key>
+			<string>com.apple.driver.AppleVXE380</string>
+		</dict>
+	</dict>
+	<key>CFBundleSignature</key>
+	<string>aapl</string>
+	<key>OSBundleLibraries</key>
+	<dict>
+		<key>com.apple.kpi.mach</key>
+		<string>8.4.1</string>
+		<key>com.apple.kpi.libkern</key>
+		<string>8.4.1</string>
+		<key>com.apple.kpi.bsd</key>
+		<string>8.4.1</string>
+		<key>com.apple.iokit.IOSurface</key>
+		<string>52.6.0</string>
+		<key>com.apple.kpi.iokit</key>
+		<string>8.4.1</string>
+		<key>com.apple.kpi.unsupported</key>
+		<string>8.0</string>
+		<key>com.apple.driver.AppleARMPlatform</key>
+		<string>1.0.0</string>
+	</dict>
+	<key>UIDeviceFamily</key>
+	<array>
+		<integer>1</integer>
+	</array>
+	<key>CFBundleGetInfoString</key>
+	<string>Copyright Apple Inc.</string>
+</dict>
+</plist>

@@ -1,0 +1,458 @@
+{
+  "engine": "legacy_sep",
+  "description": "Existing N56 iOS13 DataB decryption compatibility from the working kernel",
+  "source_repository": "https://github.com/appleiPodTouch4/n61-patcher",
+  "source_commit": "a17df74681800840670757671990327444d3a2ee",
+  "authors": [
+    "CelestialSayuki (Celestial紗雪)",
+    "appleiPodTouch4/n61-patcher contributors"
+  ],
+  "anchors": [
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a90a6ffc a90b67fa a90c5ff8 a90d57f6 a90e4ff4 a90f7bfd 9103c3fd aa0703f3 aa0603f4 aa0503f5"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "d103c3ff a90a67fa a90b5ff8 a90c57f6"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "d104c3ff a90d6ffc a90e67fa a90f5ff8 a91057f6 a9114ff4 a9127bfd 910483fd aa0703f5 aa0603f6"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "d10503ff a90e6ffc a90f67fa a9105ff8 a91157f6 a9124ff4 a9137bfd 9104c3fd a90103e7 29011be5"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "d10543ff a90f6ffc a91067fa a9115ff8 a91257f6 a9134ff4 a9147bfd 910503fd aa0703f5 aa0603f6"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "94000000/fc000000 a9497bfd a9484ff4 a94757f6"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "d10543ff a90f6ffc a91067fa a9115ff8 a91257f6 a9134ff4 a9147bfd 910503fd 29041fe6 b9001fe5"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "94000000/fc000000 35000000/ff00001f f94013a8 b9405be9"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "d10583ff a9106ffc a91167fa a9125ff8 a91357f6 a9144ff4 a9157bfd 910543fd b9000fe7 aa0603f6"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "94000000/fc000000 b4000018/ff00001f 52980268 72bc00e8"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a90e6ffc a90f67fa a9105ff8 a91157f6 a9124ff4 a9137bfd 9104c3fd a90103e7 b9000fe6 aa0503f7"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "14000000/fc000000 52805780 72bc0000 14000000/fc000000 d10183ff"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "f9001bff b9002fff f94023e4 b9403fe5"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "2a1803f9 f940d660 94000000/fc000000 f940d278"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "94000000/fc000000 385dc3a8 36080008/fff8001f b9401ea8"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a90a6ffc a90b67fa a90c5ff8 a90d57f6 a90e4ff4 a90f7bfd 9103c3fd aa0703f3 aa0603f4 aa0503f6"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "94000000/fc000000 385dc3a8 36080008/fff8001f b9401e68"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a94a67fa 9103c3ff d65f03c0 94000000/fc000000"
+    },
+    {
+      "bundle": "com.apple.filesystems.apfs",
+      "segment": "__TEXT_EXEC",
+      "match": "7100001f 528000e8 1a9f0508 790023e8"
+    },
+    {
+      "bundle": "com.apple.filesystems.apfs",
+      "segment": "__TEXT_EXEC",
+      "match": "d10103ff a9037bfd 9100c3fd 90000008/9f00001f"
+    },
+    {
+      "bundle": "com.apple.filesystems.apfs",
+      "segment": "__TEXT_EXEC",
+      "match": "34000000/ff00001f f94016a8 b4000008/ff00001f 79402269"
+    },
+    {
+      "bundle": "com.apple.filesystems.apfs",
+      "segment": "__TEXT_EXEC",
+      "match": "b4000008/ff00001f 94000000/fc000000 f9406e68 91134108"
+    },
+    {
+      "bundle": "com.apple.filesystems.apfs",
+      "segment": "__TEXT_EXEC",
+      "match": "b90027e8 32120509 7100011f 1a8903f4"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPCredentialManager",
+      "segment": "__TEXT_EXEC",
+      "match": "910043fd 52800028 f90003e8 d10007a1"
+    }
+  ],
+  "required_providers": [
+    "com.apple.driver.AppleSEPKeyStore",
+    "com.apple.filesystems.apfs",
+    "com.apple.driver.AppleSEPCredentialManager"
+  ],
+  "adapter": {
+    "after": "ff8300d1fd7b01a9fd430091e30305aae40306aae50307aae61f42a9e82743a9e82700a900000094fd7b41a9ff830091c0035fd6ff8300d1fd7b01a9fd430091e50307aae61f42a9e82743a9e82700a900000094fd7b41a9ff830091c0035fd6ff0301d1fd7b03a9fdc30091e40306aae50307aae61f4829e8a744a9eaaf45a9ec3740f9e82700a9ea2f01a9ec1300f900000094fd7b43a9ff030191c0035fd6ff0301d1fd7b03a9fdc30091e30305aae40306aae50307aae64340b9e72740f9e82745a9ea6340b9ebb346a9ed3f40f9e82700a9ea1300b9ebb301a9ed1700f900000094fd7b43a9ff030191c0035fd6ff4301d1fd7b04a9fd030191e40306aae50307aae62b40f9e75b40b9e82746a9ea2f47a9ec3748a9ee3f49a9e82700a9ea2f01a9ec3702a9ee3f03a900000094fd7b44a9ff430191c0035fd6",
+    "references": [
+      {
+        "kind": "bl",
+        "offset": 36,
+        "target": {
+          "anchor": 0,
+          "offset": -4
+        }
+      },
+      {
+        "kind": "bl",
+        "offset": 80,
+        "target": {
+          "anchor": 1
+        }
+      },
+      {
+        "kind": "bl",
+        "offset": 144,
+        "target": {
+          "anchor": 2
+        }
+      },
+      {
+        "kind": "bl",
+        "offset": 224,
+        "target": {
+          "anchor": 3
+        }
+      },
+      {
+        "kind": "bl",
+        "offset": 300,
+        "target": {
+          "anchor": 4
+        }
+      }
+    ]
+  },
+  "patches": [
+    {
+      "owner": "com.apple.driver.AppleSEPKeyStore/__TEXT_EXEC",
+      "before": "00000094",
+      "after": "00000094",
+      "name": "native-1",
+      "location": {
+        "anchor": 5,
+        "offset": -4
+      },
+      "before_references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "anchor": 6
+          }
+        }
+      ],
+      "references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "patch": "adapter",
+            "offset": 160
+          }
+        }
+      ]
+    },
+    {
+      "owner": "com.apple.driver.AppleSEPKeyStore/__TEXT_EXEC",
+      "before": "00000094",
+      "after": "00000094",
+      "name": "native-2",
+      "location": {
+        "anchor": 7,
+        "offset": -4
+      },
+      "before_references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "anchor": 8
+          }
+        }
+      ],
+      "references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "patch": "adapter",
+            "offset": 240
+          }
+        }
+      ]
+    },
+    {
+      "owner": "com.apple.driver.AppleSEPKeyStore/__TEXT_EXEC",
+      "before": "00000094",
+      "after": "00000094",
+      "name": "native-3",
+      "location": {
+        "anchor": 9,
+        "offset": -4
+      },
+      "before_references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "anchor": 10,
+            "offset": -4
+          }
+        }
+      ],
+      "references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "patch": "adapter",
+            "offset": 96
+          }
+        }
+      ]
+    },
+    {
+      "owner": "com.apple.driver.AppleSEPKeyStore/__TEXT_EXEC",
+      "before": "00000094",
+      "after": "00000094",
+      "name": "native-4",
+      "location": {
+        "anchor": 11,
+        "offset": -4
+      },
+      "before_references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "anchor": 10,
+            "offset": -4
+          }
+        }
+      ],
+      "references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "patch": "adapter",
+            "offset": 96
+          }
+        }
+      ]
+    },
+    {
+      "owner": "com.apple.driver.AppleSEPKeyStore/__TEXT_EXEC",
+      "before": "00000054",
+      "after": "00000014",
+      "name": "native-5",
+      "location": {
+        "anchor": 12,
+        "offset": -4
+      },
+      "before_references": [
+        {
+          "kind": "b.cond",
+          "offset": 0,
+          "target": {
+            "anchor": 13
+          }
+        }
+      ],
+      "references": [
+        {
+          "kind": "b",
+          "offset": 0,
+          "target": {
+            "anchor": 13
+          }
+        }
+      ]
+    },
+    {
+      "owner": "com.apple.driver.AppleSEPKeyStore/__TEXT_EXEC",
+      "before": "00000094",
+      "after": "00000094",
+      "name": "native-6",
+      "location": {
+        "anchor": 14,
+        "offset": -4
+      },
+      "before_references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "anchor": 15,
+            "offset": -4
+          }
+        }
+      ],
+      "references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "patch": "adapter",
+            "offset": 0
+          }
+        }
+      ]
+    },
+    {
+      "owner": "com.apple.driver.AppleSEPKeyStore/__TEXT_EXEC",
+      "before": "00000094",
+      "after": "00000094",
+      "name": "native-7",
+      "location": {
+        "anchor": 16,
+        "offset": -4
+      },
+      "before_references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "anchor": 17,
+            "offset": 16
+          }
+        }
+      ],
+      "references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "patch": "adapter",
+            "offset": 52
+          }
+        }
+      ]
+    },
+    {
+      "owner": "com.apple.filesystems.apfs/__TEXT_EXEC",
+      "before": "00000094",
+      "after": "20008052",
+      "name": "native-8",
+      "location": {
+        "anchor": 18,
+        "offset": -4
+      },
+      "before_references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "anchor": 19
+          }
+        }
+      ],
+      "references": []
+    },
+    {
+      "owner": "com.apple.filesystems.apfs/__TEXT_EXEC",
+      "before": "00000094",
+      "after": "20008052",
+      "name": "native-9",
+      "location": {
+        "anchor": 20,
+        "offset": -4
+      },
+      "before_references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "anchor": 19
+          }
+        }
+      ],
+      "references": []
+    },
+    {
+      "owner": "com.apple.filesystems.apfs/__TEXT_EXEC",
+      "before": "686a40f9088d42f9",
+      "after": "0800805200000014",
+      "name": "native-10",
+      "location": {
+        "anchor": 21,
+        "offset": -8
+      },
+      "before_references": [],
+      "references": [
+        {
+          "kind": "b",
+          "offset": 4,
+          "target": {
+            "anchor": 22
+          }
+        }
+      ]
+    },
+    {
+      "owner": "com.apple.driver.AppleSEPCredentialManager/__TEXT_EXEC",
+      "before": "ff8300d1fd7b01a9",
+      "after": "00008052c0035fd6",
+      "name": "native-11",
+      "location": {
+        "anchor": 23,
+        "offset": -8
+      },
+      "before_references": [],
+      "references": []
+    }
+  ]
+}

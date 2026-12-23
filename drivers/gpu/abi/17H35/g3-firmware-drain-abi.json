@@ -1,0 +1,132 @@
+{
+  "target": "iOS13.7 arm64 / normal A7 diagnostic drains and firmware stop24",
+  "source_class": "AGXG3FirmwareDrain",
+  "instance_bytes": 96,
+  "buffers_bytes": 56,
+  "native": {
+    "16H88": {
+      "functions": {
+        "0xfffffff00877c630": {
+          "address": "0xfffffff00877c630",
+          "size": 1888
+        },
+        "0xfffffff00875a284": {
+          "address": "0xfffffff00875a284",
+          "size": 896
+        },
+        "0xfffffff00875a86c": {
+          "address": "0xfffffff00875a86c",
+          "size": 276
+        },
+        "0xfffffff00875e75c": {
+          "address": "0xfffffff00875e75c",
+          "size": 496
+        },
+        "0xfffffff008760898": {
+          "address": "0xfffffff008760898",
+          "size": 172
+        },
+        "0xfffffff007ab0b7c": {
+          "address": "0xfffffff007ab0b7c",
+          "size": 800
+        }
+      }
+    },
+    "17H35": {
+      "functions": {
+        "0xfffffff00765fe34": {
+          "address": "0xfffffff00765fe34",
+          "size": 204
+        },
+        "0xfffffff00765fd70": {
+          "address": "0xfffffff00765fd70",
+          "size": 196
+        },
+        "0xfffffff007662a4c": {
+          "address": "0xfffffff007662a4c",
+          "size": 300
+        },
+        "0xfffffff00766155c": {
+          "address": "0xfffffff00766155c",
+          "size": 324
+        },
+        "0xfffffff007491868": {
+          "address": "0xfffffff007491868",
+          "size": 676
+        },
+        "0xfffffff0074ce360": {
+          "address": "0xfffffff0074ce360",
+          "size": 324
+        }
+      }
+    }
+  },
+  "buffers_fields": {
+    "log_indices": 0,
+    "log_records": 8,
+    "log_text": 16,
+    "trace_indices": 24,
+    "trace_records": 32,
+    "statistics_indices": 40,
+    "statistics_records": 48
+  },
+  "fields": {
+    "statistics": 56,
+    "trace_lock": 64,
+    "trace_core": 72,
+    "last_sequences": 76
+  },
+  "shared_regions": {
+    "LogIndices": 12,
+    "LogRecords": 16,
+    "LogText": 17,
+    "TraceIndices": 13,
+    "TraceRecords": 18,
+    "StatisticsIndices": 14,
+    "StatisticsRecords": 19
+  },
+  "logs": {
+    "native84": "0xfffffff00875a284",
+    "lanes": 4,
+    "index_stride": 48,
+    "record_stride": 44,
+    "text_stride": 216,
+    "text_bytes": 200,
+    "cell_index": "U64(U32(record.word4+1))*U32(record.word8+256*lane); then base+216*index",
+    "merge": "Snapshot four write indices; choose smallest64-bit cell timestamp, ties retain lower lane. Emit sequence-gap and original severity/text, truncate199 plus(cut) for length>=200; zero entire216B cell, DMB ISH then publish8-bit read."
+  },
+  "trace": {
+    "native": "0xfffffff00875a86c",
+    "API": "kernel_debug_enter(uint32 core,uint32 id,uint64 time,uintptr arg1,arg2,arg3,arg4,threadid)",
+    "mother": "0xfffffff007491868",
+    "debugid": "4*(flags&0x3fff) | word32 | (((flags<<8)&0xff0000)+0x900000) | 0x85000000",
+    "threadid": "U32(S32(flags)>>24), zero-extended to64; native arithmetic shift, not logical shift",
+    "flow": "If nonempty snapshot write, acquire original trace lock, emit each44B record, DMB then advance read as8bit; unlock. New writes do not extend snapshot."
+  },
+  "statistics": "Snapshot write, copy each36B record to local storage, call concrete AGXG3Statistics, DMB then publish8-bit read. Report callbacks may mutate shared source without changing current copied message.",
+  "runtime": {
+    "bytes": 256,
+    "diagnostics_offset": 160,
+    "configureDiagnostics": "Construct borrowed buffers from actual owned shared regions. Caller supplies live registered statistics state, trace lock and trace-core ID before stopFirmware.",
+    "stopFirmware": "Original normal optional-interface-absent stop24: logs -> trace -> statistics -> if powerState1 or(debug&0x12)==0x10, META write0x4800000=-2 and stock100000us idle poll -> clear alive only; ready persists.",
+    "timeout": "Original10us intervals, elapsed>100000; retain both final diagnostic status reads; continue to clear alive. No new error result, retry or timeout.",
+    "scope": "Caller holds runtime gate. AGXG3Wake::stopIfIdle now implements normal idle eligibility, event-source disable and native clock/power transitions; full service PM dispatch remains separate."
+  },
+  "header": {
+    "path": "kernel/xnu-6153.141.1/bsd/sys/kdebug_kernel.h"
+  },
+  "validation": {
+    "tests": [
+      "tests/test_firmware_drain.py",
+      "tests/test_firmware_stop.py"
+    ],
+    "log_cases": 96,
+    "trace_cases": 128,
+    "whole_stop24_cases": 36,
+    "whole_stats_copy": true,
+    "roundtrip": "Actual shared statistic -> real stop drain/META/alive clear -> source event-source disable/native power0 -> concrete normal wake/native power1/reset/real IRQ new alive.",
+    "provided": "Formatting/kdebug/reporters/lock endpoints in differential tests; idle eligibility, device status, timing and new firmware message in integration. No GPU execution."
+  },
+  "incomplete": "IOReport factories/publication, service PM initialization/full scheduler integration, timer actions, other firmware-message handling, debug interface and real hardware remain incomplete.",
+  "idle_ABI": "g3-wake-abi.json"
+}

@@ -1,0 +1,27 @@
+{
+  "kernel_overrides": [
+    "platforms/apple/s5l8960x/kernel/configs/14.json"
+  ],
+  "native_driver_replacements": {
+    "com.apple.driver.AppleS5L8960XGPIOIC": "com.apple.driver.AppleGPIOICController",
+    "com.apple.driver.AppleSamsungPKE": null
+  },
+  "patches": {
+    "kernel": [
+      "patches/platforms/apple/s5l8960x/kernel.json"
+    ],
+    "system": []
+  },
+  "system_default_groups": [
+    "jetsam",
+    "wifi-loader",
+    "wallpaper"
+  ],
+  "gpu": {
+    "probe_entitlements": "AGXMetalProbe14.entitlements.plist",
+    "adapt_gl_protocol": true,
+    "gl_protocol_version": 14,
+    "compiler_reflection": true
+  },
+  "wifi_loader_job": "/System/Library/LaunchDaemons/com.apple.wifiFirmwareLoader.plist"
+}

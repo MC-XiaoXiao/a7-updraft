@@ -1,0 +1,528 @@
+{
+  "author": "Apple Inc.",
+  "status": "Main Core service method bodies restored and compiled; helper/class/global dependencies and complete driver remain unfinished",
+  "source_ranges": [
+    [
+      "0xfffffff007ff8a34",
+      "0xfffffff007ff8a90"
+    ],
+    [
+      "0xfffffff007ff8a90",
+      "0xfffffff007ff8b00"
+    ],
+    [
+      "0xfffffff007ff8b08",
+      "0xfffffff007ff8b24"
+    ],
+    [
+      "0xfffffff007ff8cc0",
+      "0xfffffff007ff8d4c"
+    ],
+    [
+      "0xfffffff007ff8dbc",
+      "0xfffffff007ff9044"
+    ],
+    [
+      "0xfffffff007ff9044",
+      "0xfffffff007ff9054"
+    ],
+    [
+      "0xfffffff007ff9054",
+      "0xfffffff007ff90cc"
+    ],
+    [
+      "0xfffffff007ff90cc",
+      "0xfffffff007ff91f4"
+    ],
+    [
+      "0xfffffff007ff91f4",
+      "0xfffffff007ff94f8"
+    ],
+    [
+      "0xfffffff007ff94f8",
+      "0xfffffff007ff9770"
+    ],
+    [
+      "0xfffffff007ffbcfc",
+      "0xfffffff007ffc0e0"
+    ],
+    [
+      "0xfffffff007ffc0e0",
+      "0xfffffff007ffc510"
+    ],
+    [
+      "0xfffffff007ffc510",
+      "0xfffffff007ffcb64"
+    ],
+    [
+      "0xfffffff007ffcb64",
+      "0xfffffff007ffcbd0"
+    ],
+    [
+      "0xfffffff007ffcbd0",
+      "0xfffffff007ffcf74"
+    ],
+    [
+      "0xfffffff007ffcf74",
+      "0xfffffff007ffcfc4"
+    ],
+    [
+      "0xfffffff007ffcfc4",
+      "0xfffffff007ffd154"
+    ],
+    [
+      "0xfffffff007ffd154",
+      "0xfffffff007ffd190"
+    ],
+    [
+      "0xfffffff007ffd190",
+      "0xfffffff007ffd460"
+    ],
+    [
+      "0xfffffff007ffd4f0",
+      "0xfffffff007ffd548"
+    ],
+    [
+      "0xfffffff007ffd548",
+      "0xfffffff007ffd57c"
+    ],
+    [
+      "0xfffffff007ffd57c",
+      "0xfffffff007ffd5c0"
+    ],
+    [
+      "0xfffffff007ffd5c0",
+      "0xfffffff007ffd5d4"
+    ],
+    [
+      "0xfffffff007ffd5d4",
+      "0xfffffff007ffd99c"
+    ],
+    [
+      "0xfffffff007ffd99c",
+      "0xfffffff007ffd9c0"
+    ],
+    [
+      "0xfffffff007ffd9c0",
+      "0xfffffff007ffd9e0"
+    ],
+    [
+      "0xfffffff007ffd9e0",
+      "0xfffffff007ffda2c"
+    ],
+    [
+      "0xfffffff007ffda2c",
+      "0xfffffff007ffda58"
+    ],
+    [
+      "0xfffffff007ffda58",
+      "0xfffffff007ffdb20"
+    ],
+    [
+      "0xfffffff007ffdb20",
+      "0xfffffff007ffdb78"
+    ],
+    [
+      "0xfffffff007ffdb78",
+      "0xfffffff007ffdbb0"
+    ],
+    [
+      "0xfffffff007ffdbb0",
+      "0xfffffff007ffdbc0"
+    ],
+    [
+      "0xfffffff007ffdbc0",
+      "0xfffffff007ffdbdc"
+    ],
+    [
+      "0xfffffff007ffdbdc",
+      "0xfffffff007ffdc40"
+    ],
+    [
+      "0xfffffff007ffdc40",
+      "0xfffffff007ffdd58"
+    ],
+    [
+      "0xfffffff007ffdd58",
+      "0xfffffff007ffde60"
+    ],
+    [
+      "0xfffffff007ffe014",
+      "0xfffffff007ffe024"
+    ],
+    [
+      "0xfffffff007ffe024",
+      "0xfffffff007ffe034"
+    ],
+    [
+      "0xfffffff007ffe034",
+      "0xfffffff007ffe070"
+    ],
+    [
+      "0xfffffff007ffe070",
+      "0xfffffff007ffe088"
+    ],
+    [
+      "0xfffffff007ffe088",
+      "0xfffffff007ffe2ec"
+    ],
+    [
+      "0xfffffff007ffe2ec",
+      "0xfffffff007ffe4a8"
+    ],
+    [
+      "0xfffffff007ffe4a8",
+      "0xfffffff007ffe524"
+    ],
+    [
+      "0xfffffff007ffe558",
+      "0xfffffff007ffe5f8"
+    ],
+    [
+      "0xfffffff007ffe5f8",
+      "0xfffffff007ffe688"
+    ],
+    [
+      "0xfffffff007ffe688",
+      "0xfffffff007ffe6a8"
+    ],
+    [
+      "0xfffffff007ffe6a8",
+      "0xfffffff007ffe6d8"
+    ],
+    [
+      "0xfffffff007ffe6d8",
+      "0xfffffff007ffe70c"
+    ],
+    [
+      "0xfffffff007ffe70c",
+      "0xfffffff007ffe74c"
+    ],
+    [
+      "0xfffffff007ffe74c",
+      "0xfffffff007ffe858"
+    ],
+    [
+      "0xfffffff007ffe858",
+      "0xfffffff007ffe870"
+    ],
+    [
+      "0xfffffff007ffe870",
+      "0xfffffff007ffe8ac"
+    ],
+    [
+      "0xfffffff007ffe8ac",
+      "0xfffffff007ffe8d4"
+    ],
+    [
+      "0xfffffff007ffe8d4",
+      "0xfffffff007ffe998"
+    ],
+    [
+      "0xfffffff007ffecfc",
+      "0xfffffff007fff02c"
+    ],
+    [
+      "0xfffffff007fff02c",
+      "0xfffffff007fff260"
+    ],
+    [
+      "0xfffffff007fff260",
+      "0xfffffff007fff434"
+    ],
+    [
+      "0xfffffff007fff434",
+      "0xfffffff007fff538"
+    ],
+    [
+      "0xfffffff007fff540",
+      "0xfffffff007fff5ec"
+    ],
+    [
+      "0xfffffff007fff5ec",
+      "0xfffffff007fff6d0"
+    ],
+    [
+      "0xfffffff007fff6d0",
+      "0xfffffff007fff768"
+    ],
+    [
+      "0xfffffff007fff768",
+      "0xfffffff007fff7b4"
+    ],
+    [
+      "0xfffffff007fff7b4",
+      "0xfffffff007fff8fc"
+    ],
+    [
+      "0xfffffff007fff8fc",
+      "0xfffffff007fff9f4"
+    ],
+    [
+      "0xfffffff007fff9f4",
+      "0xfffffff007fffaf4"
+    ],
+    [
+      "0xfffffff007fffaf4",
+      "0xfffffff007fffc7c"
+    ],
+    [
+      "0xfffffff007fffc7c",
+      "0xfffffff007fffeb4"
+    ],
+    [
+      "0xfffffff007fffeb4",
+      "0xfffffff007ffff0c"
+    ],
+    [
+      "0xfffffff007ffff0c",
+      "0xfffffff007ffff1c"
+    ],
+    [
+      "0xfffffff007ffff1c",
+      "0xfffffff007ffff2c"
+    ],
+    [
+      "0xfffffff007ffff3c",
+      "0xfffffff007ffffa8"
+    ],
+    [
+      "0xfffffff007ffffa8",
+      "0xfffffff00800003c"
+    ],
+    [
+      "0xfffffff008000934",
+      "0xfffffff0080009a0"
+    ],
+    [
+      "0xfffffff0080009a0",
+      "0xfffffff008000a80"
+    ],
+    [
+      "0xfffffff008000a80",
+      "0xfffffff008000b60"
+    ],
+    [
+      "0xfffffff008000b60",
+      "0xfffffff008000c40"
+    ],
+    [
+      "0xfffffff008000c40",
+      "0xfffffff008000d28"
+    ],
+    [
+      "0xfffffff008000d28",
+      "0xfffffff008000e04"
+    ],
+    [
+      "0xfffffff008000e04",
+      "0xfffffff008000ee0"
+    ],
+    [
+      "0xfffffff008000ee0",
+      "0xfffffff008000fbc"
+    ],
+    [
+      "0xfffffff008000fbc",
+      "0xfffffff0080011e4"
+    ]
+  ],
+  "methods": 81,
+  "original_words": 5193,
+  "page_consumers": 337,
+  "virtual_loads": 73,
+  "field_changes": 324,
+  "legacy_layout_contracts": {
+    "AppleBCMWLANGASManager": {
+      "reference_instance_bytes": 3808,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANBusInterface": {
+      "reference_instance_bytes": 376,
+      "base": "IOService",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANScanManager": {
+      "reference_instance_bytes": 2216,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANBSSBeacon": {
+      "reference_instance_bytes": 1488,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANJoinManager": {
+      "reference_instance_bytes": 456,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANNetManager": {
+      "reference_instance_bytes": 4832,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANConfigManager": {
+      "reference_instance_bytes": 784,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANProximityInterface": {
+      "reference_instance_bytes": 2560,
+      "base": "AppleBCMWLANIO80211VirtualInterface",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANPacketTransmitter": {
+      "reference_instance_bytes": 576,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    }
+  },
+  "constants": {
+    "0xfffffff007043c70": {
+      "bytes": 8
+    },
+    "0xfffffff007043990": {
+      "bytes": 4
+    },
+    "0xfffffff0087ca758": {
+      "bytes": 6
+    },
+    "0xfffffff007043998": {
+      "bytes": 16
+    },
+    "0xfffffff00701ea88": {
+      "bytes": 8
+    },
+    "0xfffffff00701eb80": {
+      "bytes": 8
+    },
+    "0xfffffff007043450": {
+      "bytes": 16
+    },
+    "0xfffffff0070433d4": {
+      "bytes": 80
+    }
+  },
+  "string_tables": {
+    "0xfffffff007484ea0": 3,
+    "0xfffffff007484ec0": 10
+  },
+  "pending_global_initializers": {
+    "0xfffffff00893c058": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c058",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c060": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c060",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e49a8": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e49a8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c068": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c068",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    }
+  },
+  "imports": 65,
+  "field_translation": "Core parent944->976: shift proved own fields/interior pointers by32. Preserve other Legacy classes against their native base; no Modern WLAN private layout substituted",
+  "indexed_access": "Eleven register-indexed Core accesses follow immediate MOV of a proved own-field offset. Add32 to the index immediately before access; restore its original value after stores. Loads overwrite the index destination themselves. Condition flags remain unchanged",
+  "virtual_translation": "Use reviewed IO80211Controller correspondence below288 and+10 for own tail. Other selected objects inherit the single OSObject Dispatch insertion at12",
+  "native_slot_contracts": {
+    "IOCommandGate": {
+      "instance_bytes": [
+        80,
+        80
+      ],
+      "slots": {
+        "28": {
+          "native": 29,
+          "api": "runAction"
+        }
+      }
+    },
+    "IOWorkLoop": {
+      "instance_bytes": [
+        72,
+        72
+      ],
+      "slots": {
+        "4": {
+          "native": 4,
+          "api": "retain"
+        },
+        "17": {
+          "native": 18,
+          "api": "onThread"
+        },
+        "18": {
+          "native": 19,
+          "api": "inGate"
+        }
+      }
+    },
+    "OSOrderedSet": {
+      "instance_bytes": [
+        72,
+        72
+      ],
+      "slots": {
+        "17": {
+          "native": 18,
+          "api": "getCount"
+        },
+        "36": {
+          "native": 37,
+          "api": "getObject(unsigned int)"
+        }
+      }
+    }
+  },
+  "data": "Relocate string arrays with3/10 entries; preserve80-byte UInt16 threshold table (loop limit39 plus next element), exact scalar constants and six-byte address. Four mutable/meta globals remain external rather than inventing allocation or initialization",
+  "static_audit": {
+    "page_definitions": 326,
+    "unsupported_semantic_reads": {},
+    "possible_call_arguments": {}
+  },
+  "verification": {
+    "kind": "Compile, partial link and static ABI audit only",
+    "tests": 0,
+    "scenarios": 0,
+    "scope": "No functional test matrix added; subsequent device testing remains required"
+  },
+  "joint_partial_link": {
+    "objects": 54,
+    "remaining_virtual_methods": 0,
+    "remaining_helpers_or_data": 17,
+    "scope": "Current source symbol closure after native kernel runtime API bindings; original unit code and static checks unchanged"
+  },
+  "hardware_verified": false,
+  "selection_stage_joint_partial_link": {
+    "objects": 38,
+    "remaining_virtual_methods": 9,
+    "remaining_helpers_or_data": 65
+  }
+}

@@ -1,0 +1,1041 @@
+{
+  "author": "Apple Inc.",
+  "status": "Support-helper source bodies compiled and jointly linked; complete support classes, metadata, remaining methods/data and native adapters are unfinished",
+  "source_ranges": [
+    [
+      "0xfffffff007fe5358",
+      "0xfffffff007fe53e4"
+    ],
+    [
+      "0xfffffff007fe5dc8",
+      "0xfffffff007fe6110"
+    ],
+    [
+      "0xfffffff007fe654c",
+      "0xfffffff007fe65ec"
+    ],
+    [
+      "0xfffffff007fe65ec",
+      "0xfffffff007fe6738"
+    ],
+    [
+      "0xfffffff007fe7e0c",
+      "0xfffffff007fe7f40"
+    ],
+    [
+      "0xfffffff007fe7f40",
+      "0xfffffff007fe8088"
+    ],
+    [
+      "0xfffffff007fe8088",
+      "0xfffffff007fe81ec"
+    ],
+    [
+      "0xfffffff007fe8368",
+      "0xfffffff007fe847c"
+    ],
+    [
+      "0xfffffff007fe96d4",
+      "0xfffffff007fe97a0"
+    ],
+    [
+      "0xfffffff007fe97a0",
+      "0xfffffff007fe9868"
+    ],
+    [
+      "0xfffffff007fea6d4",
+      "0xfffffff007fea93c"
+    ],
+    [
+      "0xfffffff007fea93c",
+      "0xfffffff007feae04"
+    ],
+    [
+      "0xfffffff007feae04",
+      "0xfffffff007feaf00"
+    ],
+    [
+      "0xfffffff007feb850",
+      "0xfffffff007feba0c"
+    ],
+    [
+      "0xfffffff007febc74",
+      "0xfffffff007febdc4"
+    ],
+    [
+      "0xfffffff007febdc4",
+      "0xfffffff007febe90"
+    ],
+    [
+      "0xfffffff007febe90",
+      "0xfffffff007febf5c"
+    ],
+    [
+      "0xfffffff007feed8c",
+      "0xfffffff007fef000"
+    ],
+    [
+      "0xfffffff007fefba0",
+      "0xfffffff007fefea8"
+    ],
+    [
+      "0xfffffff007ff05a0",
+      "0xfffffff007ff08ec"
+    ],
+    [
+      "0xfffffff007ff08ec",
+      "0xfffffff007ff0c68"
+    ],
+    [
+      "0xfffffff007ff0c68",
+      "0xfffffff007ff1570"
+    ],
+    [
+      "0xfffffff007ff1570",
+      "0xfffffff007ff174c"
+    ],
+    [
+      "0xfffffff007ff1c60",
+      "0xfffffff007ff218c"
+    ],
+    [
+      "0xfffffff007ff218c",
+      "0xfffffff007ff2308"
+    ],
+    [
+      "0xfffffff007ff2610",
+      "0xfffffff007ff2788"
+    ],
+    [
+      "0xfffffff007ff28cc",
+      "0xfffffff007ff2ab0"
+    ],
+    [
+      "0xfffffff007ff2d7c",
+      "0xfffffff007ff2fa8"
+    ],
+    [
+      "0xfffffff007ff2fa8",
+      "0xfffffff007ff3090"
+    ],
+    [
+      "0xfffffff007ff3090",
+      "0xfffffff007ff3210"
+    ],
+    [
+      "0xfffffff007ff3ad8",
+      "0xfffffff007ff3bf0"
+    ],
+    [
+      "0xfffffff007ff4ab0",
+      "0xfffffff007ff4b48"
+    ],
+    [
+      "0xfffffff007ff4b48",
+      "0xfffffff007ff4bc4"
+    ],
+    [
+      "0xfffffff007ff4bc4",
+      "0xfffffff007ff4cc0"
+    ],
+    [
+      "0xfffffff007ff5080",
+      "0xfffffff007ff50dc"
+    ],
+    [
+      "0xfffffff007ff50dc",
+      "0xfffffff007ff5140"
+    ],
+    [
+      "0xfffffff008029990",
+      "0xfffffff0080299e8"
+    ],
+    [
+      "0xfffffff00802cc70",
+      "0xfffffff00802cd7c"
+    ],
+    [
+      "0xfffffff00802e22c",
+      "0xfffffff00802e3b4"
+    ],
+    [
+      "0xfffffff00802e3b4",
+      "0xfffffff00802e5f4"
+    ],
+    [
+      "0xfffffff00802fa08",
+      "0xfffffff00802fb0c"
+    ],
+    [
+      "0xfffffff00802fb0c",
+      "0xfffffff00802fbc4"
+    ],
+    [
+      "0xfffffff00802fd2c",
+      "0xfffffff00802fe00"
+    ],
+    [
+      "0xfffffff008030124",
+      "0xfffffff008030228"
+    ],
+    [
+      "0xfffffff008030228",
+      "0xfffffff00803031c"
+    ],
+    [
+      "0xfffffff00803031c",
+      "0xfffffff008030450"
+    ],
+    [
+      "0xfffffff008030ce0",
+      "0xfffffff008030d24"
+    ],
+    [
+      "0xfffffff00803237c",
+      "0xfffffff008032828"
+    ],
+    [
+      "0xfffffff0080348ec",
+      "0xfffffff0080349c0"
+    ],
+    [
+      "0xfffffff008037380",
+      "0xfffffff0080374f4"
+    ],
+    [
+      "0xfffffff0080377f0",
+      "0xfffffff008037964"
+    ],
+    [
+      "0xfffffff008037b78",
+      "0xfffffff008037c20"
+    ],
+    [
+      "0xfffffff008037c20",
+      "0xfffffff008037d58"
+    ],
+    [
+      "0xfffffff008037d5c",
+      "0xfffffff008037db4"
+    ],
+    [
+      "0xfffffff008037fac",
+      "0xfffffff0080380a8"
+    ],
+    [
+      "0xfffffff00803a1e4",
+      "0xfffffff00803a2a0"
+    ],
+    [
+      "0xfffffff00803d2a0",
+      "0xfffffff00803d930"
+    ],
+    [
+      "0xfffffff00803d930",
+      "0xfffffff00803db54"
+    ],
+    [
+      "0xfffffff00803df54",
+      "0xfffffff00803e034"
+    ],
+    [
+      "0xfffffff00803e0c4",
+      "0xfffffff00803e268"
+    ],
+    [
+      "0xfffffff00803e268",
+      "0xfffffff00803e410"
+    ],
+    [
+      "0xfffffff00803edc8",
+      "0xfffffff00803ee70"
+    ],
+    [
+      "0xfffffff008040404",
+      "0xfffffff008040634"
+    ],
+    [
+      "0xfffffff00804123c",
+      "0xfffffff0080413d8"
+    ],
+    [
+      "0xfffffff0080424e8",
+      "0xfffffff00804278c"
+    ],
+    [
+      "0xfffffff00804314c",
+      "0xfffffff008043380"
+    ],
+    [
+      "0xfffffff008044668",
+      "0xfffffff0080446fc"
+    ],
+    [
+      "0xfffffff0080446fc",
+      "0xfffffff008044784"
+    ],
+    [
+      "0xfffffff008044788",
+      "0xfffffff0080448bc"
+    ],
+    [
+      "0xfffffff0080448c0",
+      "0xfffffff008044c38"
+    ],
+    [
+      "0xfffffff008044c3c",
+      "0xfffffff008044c74"
+    ],
+    [
+      "0xfffffff0080455fc",
+      "0xfffffff008045690"
+    ],
+    [
+      "0xfffffff0080458c8",
+      "0xfffffff0080459dc"
+    ],
+    [
+      "0xfffffff008045ac8",
+      "0xfffffff008045b4c"
+    ],
+    [
+      "0xfffffff008045b50",
+      "0xfffffff008045bc4"
+    ],
+    [
+      "0xfffffff008045bc4",
+      "0xfffffff008045da4"
+    ],
+    [
+      "0xfffffff008045da4",
+      "0xfffffff008045f14"
+    ],
+    [
+      "0xfffffff0080463a4",
+      "0xfffffff008046ac8"
+    ],
+    [
+      "0xfffffff008046ac8",
+      "0xfffffff008046b64"
+    ],
+    [
+      "0xfffffff008046c08",
+      "0xfffffff008046c98"
+    ],
+    [
+      "0xfffffff008046c9c",
+      "0xfffffff008046dd8"
+    ],
+    [
+      "0xfffffff008046dd8",
+      "0xfffffff00804716c"
+    ],
+    [
+      "0xfffffff00804716c",
+      "0xfffffff008047488"
+    ],
+    [
+      "0xfffffff008047488",
+      "0xfffffff008047654"
+    ],
+    [
+      "0xfffffff008047654",
+      "0xfffffff008047780"
+    ],
+    [
+      "0xfffffff008047780",
+      "0xfffffff008047834"
+    ],
+    [
+      "0xfffffff00804ddf4",
+      "0xfffffff00804de98"
+    ],
+    [
+      "0xfffffff00805066c",
+      "0xfffffff008050700"
+    ],
+    [
+      "0xfffffff008050700",
+      "0xfffffff008050824"
+    ],
+    [
+      "0xfffffff00805159c",
+      "0xfffffff008051664"
+    ],
+    [
+      "0xfffffff008051664",
+      "0xfffffff0080516d4"
+    ],
+    [
+      "0xfffffff0080516d4",
+      "0xfffffff008051950"
+    ],
+    [
+      "0xfffffff0080521dc",
+      "0xfffffff008052358"
+    ],
+    [
+      "0xfffffff008052508",
+      "0xfffffff0080526a8"
+    ],
+    [
+      "0xfffffff0080526a8",
+      "0xfffffff008052768"
+    ],
+    [
+      "0xfffffff008052768",
+      "0xfffffff008052830"
+    ],
+    [
+      "0xfffffff00805286c",
+      "0xfffffff0080528fc"
+    ],
+    [
+      "0xfffffff0080528fc",
+      "0xfffffff00805294c"
+    ],
+    [
+      "0xfffffff00805294c",
+      "0xfffffff008052b64"
+    ],
+    [
+      "0xfffffff008052c30",
+      "0xfffffff008052d34"
+    ],
+    [
+      "0xfffffff008053ab8",
+      "0xfffffff008053b5c"
+    ],
+    [
+      "0xfffffff008053d58",
+      "0xfffffff008054010"
+    ],
+    [
+      "0xfffffff008054010",
+      "0xfffffff008054240"
+    ],
+    [
+      "0xfffffff008054240",
+      "0xfffffff00805444c"
+    ],
+    [
+      "0xfffffff00805444c",
+      "0xfffffff0080544d4"
+    ],
+    [
+      "0xfffffff008063690",
+      "0xfffffff00806371c"
+    ],
+    [
+      "0xfffffff008063c74",
+      "0xfffffff008063cac"
+    ],
+    [
+      "0xfffffff00806f0b4",
+      "0xfffffff00806f15c"
+    ],
+    [
+      "0xfffffff00806f508",
+      "0xfffffff00806f6f4"
+    ],
+    [
+      "0xfffffff00806fadc",
+      "0xfffffff00806fb90"
+    ],
+    [
+      "0xfffffff00806fc94",
+      "0xfffffff00806fd4c"
+    ],
+    [
+      "0xfffffff00806fd4c",
+      "0xfffffff00806fe98"
+    ],
+    [
+      "0xfffffff0080700b8",
+      "0xfffffff0080702f4"
+    ],
+    [
+      "0xfffffff00807042c",
+      "0xfffffff008070670"
+    ],
+    [
+      "0xfffffff008070670",
+      "0xfffffff008070a20"
+    ],
+    [
+      "0xfffffff008070a20",
+      "0xfffffff008070d1c"
+    ],
+    [
+      "0xfffffff008071300",
+      "0xfffffff0080714a8"
+    ],
+    [
+      "0xfffffff008075ca8",
+      "0xfffffff008075f3c"
+    ],
+    [
+      "0xfffffff00807609c",
+      "0xfffffff008076138"
+    ],
+    [
+      "0xfffffff0080762b0",
+      "0xfffffff008076780"
+    ],
+    [
+      "0xfffffff00807833c",
+      "0xfffffff0080784a8"
+    ],
+    [
+      "0xfffffff0080784ac",
+      "0xfffffff008078564"
+    ]
+  ],
+  "functions": 122,
+  "switch_tables": 0,
+  "switch_table_words": 0,
+  "original_words": 12552,
+  "page_consumers": 807,
+  "virtual_loads": 184,
+  "member_virtuals": 0,
+  "field_changes": 55,
+  "legacy_layout_contracts": {
+    "AppleBCMWLANLeakyApParser": {
+      "reference_instance_bytes": 304,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANPowerManager": {
+      "reference_instance_bytes": 152,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANGASManager": {
+      "reference_instance_bytes": 3808,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANParseRing": {
+      "reference_instance_bytes": 120,
+      "base": "AppleBCMWLANRxByteRing",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANBGScanManager": {
+      "reference_instance_bytes": 3904,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANChanSpec": {
+      "reference_instance_bytes": 16,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANEnterpriseManager": {
+      "reference_instance_bytes": 56,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANScanManager": {
+      "reference_instance_bytes": 2216,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANBSSBeacon": {
+      "reference_instance_bytes": 1488,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANJoinManager": {
+      "reference_instance_bytes": 456,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANNetManager": {
+      "reference_instance_bytes": 4832,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "PMKSACache": {
+      "reference_instance_bytes": 40,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANTestManager": {
+      "reference_instance_bytes": 96,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANStopwatch": {
+      "reference_instance_bytes": 32,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANConfigManager": {
+      "reference_instance_bytes": 784,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANIOReporting": {
+      "reference_instance_bytes": 80,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANIO80211APSTAInterface": {
+      "reference_instance_bytes": 728,
+      "base": "AppleBCMWLANIO80211VirtualInterface",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANChipLogger": {
+      "reference_instance_bytes": 64,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANProximityInterface": {
+      "reference_instance_bytes": 2560,
+      "base": "AppleBCMWLANIO80211VirtualInterface",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANPacketTransmitter": {
+      "reference_instance_bytes": 576,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANCommander": {
+      "reference_instance_bytes": 280,
+      "base": "IOEventSource",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    },
+    "AppleBCMWLANChipUART": {
+      "reference_instance_bytes": 264,
+      "base": "OSObject",
+      "field_rule": "Preserve Legacy private layout; restore class against native base rather than substituting same-named Modern WLAN class"
+    }
+  },
+  "constants": {
+    "0xfffffff007043c30": {
+      "bytes": 8
+    },
+    "0xfffffff007043990": {
+      "bytes": 4
+    },
+    "0xfffffff007043998": {
+      "bytes": 16
+    },
+    "0xfffffff00701ebd8": {
+      "bytes": 8
+    },
+    "0xfffffff007043f90": {
+      "bytes": 16
+    },
+    "0xfffffff007043fa0": {
+      "bytes": 16
+    },
+    "0xfffffff007043fb0": {
+      "bytes": 16
+    },
+    "0xfffffff007043fc0": {
+      "bytes": 16
+    },
+    "0xfffffff007043fd0": {
+      "bytes": 16
+    }
+  },
+  "string_tables": {},
+  "pending_global_initializers": {
+    "0xfffffff0088e46f8": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e46f8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007482340": {
+      "symbol": "_n51_wifi_core_data_fffffff007482340",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070433c6": {
+      "symbol": "_n51_wifi_core_data_fffffff0070433c6",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4840": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4840",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043536": {
+      "symbol": "_n51_wifi_core_data_fffffff007043536",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e49a8": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e49a8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007486638": {
+      "symbol": "_n51_wifi_core_data_fffffff007486638",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00704389f": {
+      "symbol": "_n51_wifi_core_data_fffffff00704389f",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070438a4": {
+      "symbol": "_n51_wifi_core_data_fffffff0070438a4",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070438f8": {
+      "symbol": "_n51_wifi_core_data_fffffff0070438f8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070438da": {
+      "symbol": "_n51_wifi_core_data_fffffff0070438da",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007485bd0": {
+      "symbol": "_n51_wifi_core_data_fffffff007485bd0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0070438fe": {
+      "symbol": "_n51_wifi_core_data_fffffff0070438fe",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007486ac8": {
+      "symbol": "_n51_wifi_core_data_fffffff007486ac8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043900": {
+      "symbol": "_n51_wifi_core_data_fffffff007043900",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043903": {
+      "symbol": "_n51_wifi_core_data_fffffff007043903",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043906": {
+      "symbol": "_n51_wifi_core_data_fffffff007043906",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e49f8": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e49f8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007486a38": {
+      "symbol": "_n51_wifi_core_data_fffffff007486a38",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007043909": {
+      "symbol": "_n51_wifi_core_data_fffffff007043909",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__TEXT",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4a20": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4a20",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007486b58": {
+      "symbol": "_n51_wifi_core_data_fffffff007486b58",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4a98": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4a98",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007486e78": {
+      "symbol": "_n51_wifi_core_data_fffffff007486e78",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4b50": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4b50",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007487198": {
+      "symbol": "_n51_wifi_core_data_fffffff007487198",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c228": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c228",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00893c230": {
+      "symbol": "_n51_wifi_core_data_fffffff00893c230",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__bss"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4ba0": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4ba0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0074873b8": {
+      "symbol": "_n51_wifi_core_data_fffffff0074873b8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007487548": {
+      "symbol": "_n51_wifi_core_data_fffffff007487548",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007483158": {
+      "symbol": "_n51_wifi_core_data_fffffff007483158",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007485280": {
+      "symbol": "_n51_wifi_core_data_fffffff007485280",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4cb8": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4cb8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007488ef0": {
+      "symbol": "_n51_wifi_core_data_fffffff007488ef0",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4d80": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4d80",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff007489d98": {
+      "symbol": "_n51_wifi_core_data_fffffff007489d98",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff0088e4df8": {
+      "symbol": "_n51_wifi_core_data_fffffff0088e4df8",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA",
+        "__common"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    },
+    "0xfffffff00748a148": {
+      "symbol": "_n51_wifi_core_data_fffffff00748a148",
+      "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+      "section": [
+        "__DATA_CONST",
+        "__const"
+      ],
+      "status": "Original storage/initialization required; no guessed data allocation or native address binding"
+    }
+  },
+  "imports": 156,
+  "source": "AppleBCMWLANCoreHelpers.S",
+  "source_functions": 122,
+  "candidate_scope": {
+    "starting_missing_source_entries": 153,
+    "implemented": 122,
+    "excluded": 31,
+    "pending": "CoreHelpersPendingABI.json"
+  },
+  "layout_contract": "Keep Legacy support class private layouts. Translate Core own area by32 and only independently proved concrete virtual-interface fields by8. Retain selected native OSOrderedSet/Set, Reporter, SerialSync and USBHSIC classes; only vptr fields are accessed there",
+  "native_field_reads": "CCLogStream policy312 and primary Interface ID500 already independently proved; all other native object memory reads are vptr0. No field location inferred from total size",
+  "register_indices": "Twenty-one Core root indices proved by original finite integer CFG propagation. Preserve index, scale and stored value; shift only the address origin",
+  "static_page_audit": {
+    "definitions": 803,
+    "unsupported_semantic_reads": {},
+    "possible_call_arguments": {}
+  },
+  "static_indirect_audit": {
+    "indirect_calls": 184,
+    "unreviewed_origins": {}
+  },
+  "verification": {
+    "kind": "Compilation, link bytes and original CFG/type provenance only",
+    "tests": 0,
+    "scenarios": 0,
+    "status": "compiled-and-statically-verified",
+    "functions": 122,
+    "relocated_direct_members": 0,
+    "native_virtual_loads": 184,
+    "fixed_field_offsets": 34,
+    "indexed_private_origins": 21,
+    "unchanged_interior_indices": 0,
+    "preserved_register_arithmetic": 0,
+    "switch_tables": 0,
+    "switch_entries": 0,
+    "userclient_table_export_resolved": true,
+    "scope": "Compilation, link bytes and source/CFG provenance only. No driver instructions or functional test matrix executed",
+    "hardware_verified": false
+  },
+  "joint_partial_link": {
+    "objects": 54,
+    "remaining_dependencies": 17
+  },
+  "hardware_verified": false
+}

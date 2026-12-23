@@ -1,0 +1,36 @@
+{
+  "0xfffffff007bd97b4": {
+    "symbol": "__ZN11OSMetaClassD2Ev",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007c0af68": {
+    "symbol": "__ZN8OSSymbol17withCStringNoCopyEPKc",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007bd8aac": {
+    "symbol": "__ZN11OSMetaClassC2EPKcPKS_j",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007fc4a94": {
+    "symbol": "_n51_wifi_p2p_d2",
+    "address": "0xfffffff006481338",
+    "evidence": "Actual P2P D2 identified by unique selected native parent constructor/vptr store and adjacent tail destructor; LegacyVirtualInterfaceABI.json"
+  },
+  "0xfffffff007bdc7b0": {
+    "symbol": "__ZN8OSObjectdlEPvm",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007bdc8a0": {
+    "symbol": "__ZN8OSObjectnwEm",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  },
+  "0xfffffff007fc4a6c": {
+    "symbol": "_n51_wifi_p2p_c2",
+    "address": "0xfffffff006481318",
+    "evidence": "Actual selected native IO80211P2PInterface C2; verified in existing core_interfaces_bindings"
+  },
+  "0xfffffff007bda200": {
+    "symbol": "__ZNK11OSMetaClass19instanceConstructedEv",
+    "evidence": "Original API and native 13.7 arm64 kernel export"
+  }
+}

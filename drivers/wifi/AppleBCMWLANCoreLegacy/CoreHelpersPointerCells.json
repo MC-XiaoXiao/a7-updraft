@@ -1,0 +1,17 @@
+{
+  "0xfffffff007ff0600": {
+    "cell": "0xfffffff0073e1120",
+    "target": "0xfffffff0088dc808",
+    "symbol": "__ZN8OSNumber10gMetaClassE"
+  },
+  "0xfffffff007ff078c": {
+    "cell": "0xfffffff0073e0368",
+    "target": "0xfffffff0088dc698",
+    "symbol": "__ZN7OSArray10gMetaClassE"
+  },
+  "0xfffffff008050764": {
+    "cell": "0xfffffff0073e0928",
+    "target": "0xfffffff0088dc738",
+    "symbol": "__ZN6OSData10gMetaClassE"
+  }
+}

@@ -1,0 +1,854 @@
+{
+  "tables": [
+    {
+      "function": "0xfffffff00801f8dc",
+      "instruction": "0xfffffff00801fe5c",
+      "table": "0xfffffff0080213f8",
+      "count": 27,
+      "width": 4,
+      "flags": 8663556,
+      "shift": 0,
+      "has_elbase": true,
+      "elbase": "0xfffffff0080213f8",
+      "lowcase": 0,
+      "indirect": false,
+      "sparse": false,
+      "custom": false,
+      "subtract": false,
+      "values": "0x0",
+      "jcases": 0,
+      "default": "0xfffffff00801ff94",
+      "start": "0xfffffff00801fe40",
+      "bytes": "68eaffff20f3ffff20f3ffffb8ecffff20f3ffff20f3ffff24edffff90edffff20f3fffffcedffff20f3ffff20f3ffff68eeffff20f3ffff20f3ffff20f3ffffd4eeffff54efffff20f3ffffc0efffff20f3ffff20f3ffff20f3ffff3cf0ffff20f3ffff20f3ffffbcf0ffff",
+      "case_groups": [
+        {
+          "values": [
+            0
+          ],
+          "target": "0xfffffff00801fe60"
+        },
+        {
+          "values": [
+            3
+          ],
+          "target": "0xfffffff0080200b0"
+        },
+        {
+          "values": [
+            6
+          ],
+          "target": "0xfffffff00802011c"
+        },
+        {
+          "values": [
+            7
+          ],
+          "target": "0xfffffff008020188"
+        },
+        {
+          "values": [
+            9
+          ],
+          "target": "0xfffffff0080201f4"
+        },
+        {
+          "values": [
+            12
+          ],
+          "target": "0xfffffff008020260"
+        },
+        {
+          "values": [
+            16
+          ],
+          "target": "0xfffffff0080202cc"
+        },
+        {
+          "values": [
+            17
+          ],
+          "target": "0xfffffff00802034c"
+        },
+        {
+          "values": [
+            19
+          ],
+          "target": "0xfffffff0080203b8"
+        },
+        {
+          "values": [
+            23
+          ],
+          "target": "0xfffffff008020434"
+        },
+        {
+          "values": [
+            26
+          ],
+          "target": "0xfffffff0080204b4"
+        },
+        {
+          "values": [
+            1,
+            2,
+            4,
+            5,
+            8,
+            10,
+            11,
+            13,
+            14,
+            15,
+            18,
+            20,
+            21,
+            22,
+            24,
+            25
+          ],
+          "target": "0xfffffff008020718"
+        }
+      ],
+      "targets": [
+        "0xfffffff00801fe60",
+        "0xfffffff008020718",
+        "0xfffffff008020718",
+        "0xfffffff0080200b0",
+        "0xfffffff008020718",
+        "0xfffffff008020718",
+        "0xfffffff00802011c",
+        "0xfffffff008020188",
+        "0xfffffff008020718",
+        "0xfffffff0080201f4",
+        "0xfffffff008020718",
+        "0xfffffff008020718",
+        "0xfffffff008020260",
+        "0xfffffff008020718",
+        "0xfffffff008020718",
+        "0xfffffff008020718",
+        "0xfffffff0080202cc",
+        "0xfffffff00802034c",
+        "0xfffffff008020718",
+        "0xfffffff0080203b8",
+        "0xfffffff008020718",
+        "0xfffffff008020718",
+        "0xfffffff008020718",
+        "0xfffffff008020434",
+        "0xfffffff008020718",
+        "0xfffffff008020718",
+        "0xfffffff0080204b4"
+      ]
+    },
+    {
+      "function": "0xfffffff00801f8dc",
+      "instruction": "0xfffffff00801ff30",
+      "table": "0xfffffff0080214a8",
+      "count": 15,
+      "width": 4,
+      "flags": 8663556,
+      "shift": 0,
+      "has_elbase": true,
+      "elbase": "0xfffffff0080214a8",
+      "lowcase": 69,
+      "indirect": false,
+      "sparse": false,
+      "custom": false,
+      "subtract": false,
+      "values": "0x45",
+      "jcases": 0,
+      "default": "0xfffffff008020718",
+      "start": "0xfffffff00801ff14",
+      "bytes": "8ceaffff70f2ffff70f2ffff70f2ffff70f2ffff1cf0ffff2cf0ffff40f0ffff70f2ffff70f2ffff70f2ffff84f0ffff98f0ffff70f2ffffacf0ffff",
+      "case_groups": [
+        {
+          "values": [
+            69
+          ],
+          "target": "0xfffffff00801ff34"
+        },
+        {
+          "values": [
+            74
+          ],
+          "target": "0xfffffff0080204c4"
+        },
+        {
+          "values": [
+            75
+          ],
+          "target": "0xfffffff0080204d4"
+        },
+        {
+          "values": [
+            76
+          ],
+          "target": "0xfffffff0080204e8"
+        },
+        {
+          "values": [
+            80
+          ],
+          "target": "0xfffffff00802052c"
+        },
+        {
+          "values": [
+            81
+          ],
+          "target": "0xfffffff008020540"
+        },
+        {
+          "values": [
+            83
+          ],
+          "target": "0xfffffff008020554"
+        },
+        {
+          "values": [
+            70,
+            71,
+            72,
+            73,
+            77,
+            78,
+            79,
+            82
+          ],
+          "target": "0xfffffff008020718"
+        }
+      ],
+      "targets": [
+        "0xfffffff00801ff34",
+        "0xfffffff008020718",
+        "0xfffffff008020718",
+        "0xfffffff008020718",
+        "0xfffffff008020718",
+        "0xfffffff0080204c4",
+        "0xfffffff0080204d4",
+        "0xfffffff0080204e8",
+        "0xfffffff008020718",
+        "0xfffffff008020718",
+        "0xfffffff008020718",
+        "0xfffffff00802052c",
+        "0xfffffff008020540",
+        "0xfffffff008020718",
+        "0xfffffff008020554"
+      ]
+    },
+    {
+      "function": "0xfffffff00801f8dc",
+      "instruction": "0xfffffff00801ffb0",
+      "table": "0xfffffff008021464",
+      "count": 17,
+      "width": 4,
+      "flags": 8663556,
+      "shift": 0,
+      "has_elbase": true,
+      "elbase": "0xfffffff008021464",
+      "lowcase": 41,
+      "indirect": false,
+      "sparse": false,
+      "custom": false,
+      "subtract": false,
+      "values": "0x29",
+      "jcases": 0,
+      "default": "0xfffffff008020098",
+      "start": "0xfffffff00801ff94",
+      "bytes": "50ebffffb4f2ffffb4f2ffffb4f2ffffb4f2ffff74f1ffffe0f1ffffb4f2ffff24f2ffffb4f2ffffb4f2ffff94f2ffffb4f2ffffb4f2ffffb4f2ffffa4f2ffffb0e6ffff",
+      "case_groups": [
+        {
+          "values": [
+            57
+          ],
+          "target": "0xfffffff00801fb14"
+        },
+        {
+          "values": [
+            41
+          ],
+          "target": "0xfffffff00801ffb4"
+        },
+        {
+          "values": [
+            46
+          ],
+          "target": "0xfffffff0080205d8"
+        },
+        {
+          "values": [
+            47
+          ],
+          "target": "0xfffffff008020644"
+        },
+        {
+          "values": [
+            49
+          ],
+          "target": "0xfffffff008020688"
+        },
+        {
+          "values": [
+            52
+          ],
+          "target": "0xfffffff0080206f8"
+        },
+        {
+          "values": [
+            56
+          ],
+          "target": "0xfffffff008020708"
+        },
+        {
+          "values": [
+            42,
+            43,
+            44,
+            45,
+            48,
+            50,
+            51,
+            53,
+            54,
+            55
+          ],
+          "target": "0xfffffff008020718"
+        }
+      ],
+      "targets": [
+        "0xfffffff00801ffb4",
+        "0xfffffff008020718",
+        "0xfffffff008020718",
+        "0xfffffff008020718",
+        "0xfffffff008020718",
+        "0xfffffff0080205d8",
+        "0xfffffff008020644",
+        "0xfffffff008020718",
+        "0xfffffff008020688",
+        "0xfffffff008020718",
+        "0xfffffff008020718",
+        "0xfffffff0080206f8",
+        "0xfffffff008020718",
+        "0xfffffff008020718",
+        "0xfffffff008020718",
+        "0xfffffff008020708",
+        "0xfffffff00801fb14"
+      ]
+    },
+    {
+      "function": "0xfffffff008022134",
+      "instruction": "0xfffffff0080226dc",
+      "table": "0xfffffff0080233f8",
+      "count": 18,
+      "width": 4,
+      "flags": 8663556,
+      "shift": 0,
+      "has_elbase": true,
+      "elbase": "0xfffffff0080233f8",
+      "lowcase": 1,
+      "indirect": false,
+      "sparse": false,
+      "custom": false,
+      "subtract": false,
+      "values": "0x1",
+      "jcases": 0,
+      "default": "0xfffffff008022784",
+      "start": "0xfffffff0080226c4",
+      "bytes": "e8f2ffff7cf5ffffacf6ffffc4f7ffff78feffffb4f4ffff28f6ffffd4f3ffff5cf4ffff5cf7fffffcf8ffff9cf3ffff20f9ffff9cf3ffff78feffffd4f9ffff9cf3ffff88f8ffff",
+      "case_groups": [
+        {
+          "values": [
+            1
+          ],
+          "target": "0xfffffff0080226e0"
+        },
+        {
+          "values": [
+            12,
+            14,
+            17
+          ],
+          "target": "0xfffffff008022794"
+        },
+        {
+          "values": [
+            8
+          ],
+          "target": "0xfffffff0080227cc"
+        },
+        {
+          "values": [
+            9
+          ],
+          "target": "0xfffffff008022854"
+        },
+        {
+          "values": [
+            6
+          ],
+          "target": "0xfffffff0080228ac"
+        },
+        {
+          "values": [
+            2
+          ],
+          "target": "0xfffffff008022974"
+        },
+        {
+          "values": [
+            7
+          ],
+          "target": "0xfffffff008022a20"
+        },
+        {
+          "values": [
+            3
+          ],
+          "target": "0xfffffff008022aa4"
+        },
+        {
+          "values": [
+            10
+          ],
+          "target": "0xfffffff008022b54"
+        },
+        {
+          "values": [
+            4
+          ],
+          "target": "0xfffffff008022bbc"
+        },
+        {
+          "values": [
+            18
+          ],
+          "target": "0xfffffff008022c80"
+        },
+        {
+          "values": [
+            11
+          ],
+          "target": "0xfffffff008022cf4"
+        },
+        {
+          "values": [
+            13
+          ],
+          "target": "0xfffffff008022d18"
+        },
+        {
+          "values": [
+            16
+          ],
+          "target": "0xfffffff008022dcc"
+        },
+        {
+          "values": [
+            5,
+            15
+          ],
+          "target": "0xfffffff008023270"
+        }
+      ],
+      "targets": [
+        "0xfffffff0080226e0",
+        "0xfffffff008022974",
+        "0xfffffff008022aa4",
+        "0xfffffff008022bbc",
+        "0xfffffff008023270",
+        "0xfffffff0080228ac",
+        "0xfffffff008022a20",
+        "0xfffffff0080227cc",
+        "0xfffffff008022854",
+        "0xfffffff008022b54",
+        "0xfffffff008022cf4",
+        "0xfffffff008022794",
+        "0xfffffff008022d18",
+        "0xfffffff008022794",
+        "0xfffffff008023270",
+        "0xfffffff008022dcc",
+        "0xfffffff008022794",
+        "0xfffffff008022c80"
+      ]
+    },
+    {
+      "function": "0xfffffff008024d04",
+      "instruction": "0xfffffff008024d20",
+      "table": "0xfffffff008024d68",
+      "count": 5,
+      "width": 4,
+      "flags": 8663556,
+      "shift": 0,
+      "has_elbase": true,
+      "elbase": "0xfffffff008024d68",
+      "lowcase": 0,
+      "indirect": false,
+      "sparse": false,
+      "custom": false,
+      "subtract": false,
+      "values": "0x0",
+      "jcases": 0,
+      "default": "0xfffffff008024d34",
+      "start": "0xfffffff008024d04",
+      "bytes": "bcffffffd8fffffff0ffffffccffffffc8ffffff",
+      "case_groups": [
+        {
+          "values": [
+            0
+          ],
+          "target": "0xfffffff008024d24"
+        },
+        {
+          "values": [
+            4
+          ],
+          "target": "0xfffffff008024d30"
+        },
+        {
+          "values": [
+            3
+          ],
+          "target": "0xfffffff008024d34"
+        },
+        {
+          "values": [
+            1
+          ],
+          "target": "0xfffffff008024d40"
+        },
+        {
+          "values": [
+            2
+          ],
+          "target": "0xfffffff008024d58"
+        }
+      ],
+      "targets": [
+        "0xfffffff008024d24",
+        "0xfffffff008024d40",
+        "0xfffffff008024d58",
+        "0xfffffff008024d34",
+        "0xfffffff008024d30"
+      ]
+    },
+    {
+      "function": "0xfffffff008025334",
+      "instruction": "0xfffffff0080253a8",
+      "table": "0xfffffff0080256c0",
+      "count": 4,
+      "width": 4,
+      "flags": 8663556,
+      "shift": 0,
+      "has_elbase": true,
+      "elbase": "0xfffffff0080256c0",
+      "lowcase": 66,
+      "indirect": false,
+      "sparse": false,
+      "custom": false,
+      "subtract": false,
+      "values": "0x42",
+      "jcases": 0,
+      "default": "0xfffffff008025454",
+      "start": "0xfffffff00802538c",
+      "bytes": "ecfdffffecfcffff64feffffecfcffff",
+      "case_groups": [
+        {
+          "values": [
+            67,
+            69
+          ],
+          "target": "0xfffffff0080253ac"
+        },
+        {
+          "values": [
+            66
+          ],
+          "target": "0xfffffff0080254ac"
+        },
+        {
+          "values": [
+            68
+          ],
+          "target": "0xfffffff008025524"
+        }
+      ],
+      "targets": [
+        "0xfffffff0080254ac",
+        "0xfffffff0080253ac",
+        "0xfffffff008025524",
+        "0xfffffff0080253ac"
+      ]
+    },
+    {
+      "function": "0xfffffff0080256d0",
+      "instruction": "0xfffffff008025868",
+      "table": "0xfffffff0080259a8",
+      "count": 16,
+      "width": 4,
+      "flags": 8663556,
+      "shift": 0,
+      "has_elbase": true,
+      "elbase": "0xfffffff0080259a8",
+      "lowcase": 0,
+      "indirect": false,
+      "sparse": false,
+      "custom": false,
+      "subtract": false,
+      "values": "0x0",
+      "jcases": 0,
+      "default": "0xfffffff0080258fc",
+      "start": "0xfffffff008025850",
+      "bytes": "c4feffffccfeffffd4feffffdcfeffffc4feffffccfeffffd4feffffdcfeffffc4feffffccfeffffd4feffffdcfeffffc4feffffccfeffffd4feffffdcfeffff",
+      "case_groups": [
+        {
+          "values": [
+            0,
+            4,
+            8,
+            12
+          ],
+          "target": "0xfffffff00802586c"
+        },
+        {
+          "values": [
+            1,
+            5,
+            9,
+            13
+          ],
+          "target": "0xfffffff008025874"
+        },
+        {
+          "values": [
+            2,
+            6,
+            10,
+            14
+          ],
+          "target": "0xfffffff00802587c"
+        },
+        {
+          "values": [
+            3,
+            7,
+            11,
+            15
+          ],
+          "target": "0xfffffff008025884"
+        }
+      ],
+      "targets": [
+        "0xfffffff00802586c",
+        "0xfffffff008025874",
+        "0xfffffff00802587c",
+        "0xfffffff008025884",
+        "0xfffffff00802586c",
+        "0xfffffff008025874",
+        "0xfffffff00802587c",
+        "0xfffffff008025884",
+        "0xfffffff00802586c",
+        "0xfffffff008025874",
+        "0xfffffff00802587c",
+        "0xfffffff008025884",
+        "0xfffffff00802586c",
+        "0xfffffff008025874",
+        "0xfffffff00802587c",
+        "0xfffffff008025884"
+      ]
+    },
+    {
+      "function": "0xfffffff008025f58",
+      "instruction": "0xfffffff0080261c4",
+      "table": "0xfffffff008026724",
+      "count": 7,
+      "width": 4,
+      "flags": 8663556,
+      "shift": 0,
+      "has_elbase": true,
+      "elbase": "0xfffffff008026724",
+      "lowcase": 0,
+      "indirect": false,
+      "sparse": false,
+      "custom": false,
+      "subtract": false,
+      "values": "0x0",
+      "jcases": 0,
+      "default": "0xfffffff0080261dc",
+      "start": "0xfffffff0080261b4",
+      "bytes": "e0faffff50fbffffa4faffff64fbffffecfbffff00fcffffa4faffff",
+      "case_groups": [
+        {
+          "values": [
+            2,
+            6
+          ],
+          "target": "0xfffffff0080261c8"
+        },
+        {
+          "values": [
+            0
+          ],
+          "target": "0xfffffff008026204"
+        },
+        {
+          "values": [
+            1
+          ],
+          "target": "0xfffffff008026274"
+        },
+        {
+          "values": [
+            3
+          ],
+          "target": "0xfffffff008026288"
+        },
+        {
+          "values": [
+            4
+          ],
+          "target": "0xfffffff008026310"
+        },
+        {
+          "values": [
+            5
+          ],
+          "target": "0xfffffff008026324"
+        }
+      ],
+      "targets": [
+        "0xfffffff008026204",
+        "0xfffffff008026274",
+        "0xfffffff0080261c8",
+        "0xfffffff008026288",
+        "0xfffffff008026310",
+        "0xfffffff008026324",
+        "0xfffffff0080261c8"
+      ]
+    },
+    {
+      "function": "0xfffffff008026fc8",
+      "instruction": "0xfffffff008027034",
+      "table": "0xfffffff008027504",
+      "count": 26,
+      "width": 4,
+      "flags": 8663556,
+      "shift": 0,
+      "has_elbase": true,
+      "elbase": "0xfffffff008027504",
+      "lowcase": 0,
+      "indirect": false,
+      "sparse": false,
+      "custom": false,
+      "subtract": false,
+      "values": "0x0",
+      "jcases": 0,
+      "default": "0xfffffff0080270f0",
+      "start": "0xfffffff00802701c",
+      "bytes": "34fbffff34fbffff68fdffffccfbffffbcfcffffbcfcffff0cfcffff0cfcffff0cfcffff24fcffffdcfbffff24fcffff34fbffffccfbffffccfcffff0cfcffff0cfcfffff4fcfffff4fcffffb4fdffff34fbffff0cfcffffdcfbffffccfcffffdcfbffff24fcffff",
+      "case_groups": [
+        {
+          "values": [
+            0,
+            1,
+            12,
+            20
+          ],
+          "target": "0xfffffff008027038"
+        },
+        {
+          "values": [
+            3,
+            13
+          ],
+          "target": "0xfffffff0080270d0"
+        },
+        {
+          "values": [
+            10,
+            22,
+            24
+          ],
+          "target": "0xfffffff0080270e0"
+        },
+        {
+          "values": [
+            6,
+            7,
+            8,
+            15,
+            16,
+            21
+          ],
+          "target": "0xfffffff008027110"
+        },
+        {
+          "values": [
+            9,
+            11,
+            25
+          ],
+          "target": "0xfffffff008027128"
+        },
+        {
+          "values": [
+            4,
+            5
+          ],
+          "target": "0xfffffff0080271c0"
+        },
+        {
+          "values": [
+            14,
+            23
+          ],
+          "target": "0xfffffff0080271d0"
+        },
+        {
+          "values": [
+            17,
+            18
+          ],
+          "target": "0xfffffff0080271f8"
+        },
+        {
+          "values": [
+            2
+          ],
+          "target": "0xfffffff00802726c"
+        },
+        {
+          "values": [
+            19
+          ],
+          "target": "0xfffffff0080272b8"
+        }
+      ],
+      "targets": [
+        "0xfffffff008027038",
+        "0xfffffff008027038",
+        "0xfffffff00802726c",
+        "0xfffffff0080270d0",
+        "0xfffffff0080271c0",
+        "0xfffffff0080271c0",
+        "0xfffffff008027110",
+        "0xfffffff008027110",
+        "0xfffffff008027110",
+        "0xfffffff008027128",
+        "0xfffffff0080270e0",
+        "0xfffffff008027128",
+        "0xfffffff008027038",
+        "0xfffffff0080270d0",
+        "0xfffffff0080271d0",
+        "0xfffffff008027110",
+        "0xfffffff008027110",
+        "0xfffffff0080271f8",
+        "0xfffffff0080271f8",
+        "0xfffffff0080272b8",
+        "0xfffffff008027038",
+        "0xfffffff008027110",
+        "0xfffffff0080270e0",
+        "0xfffffff0080271d0",
+        "0xfffffff0080270e0",
+        "0xfffffff008027128"
+      ]
+    }
+  ]
+}

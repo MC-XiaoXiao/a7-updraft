@@ -1,0 +1,26 @@
+{
+  "0xfffffff007f69b38": {
+    "symbol": "_n51_wifi_image_native_fffffff005f56bb8",
+    "address": "0xfffffff005f56bb8",
+    "evidence": "Reviewed CCLogStream variadic level/category forwarding"
+  },
+  "0xfffffff0075a7e40": {
+    "symbol": "_strlen",
+    "evidence": "Original function body and XNU API contract; selected native export"
+  },
+  "0xfffffff007f69998": {
+    "symbol": "_n51_wifi_user_native_fffffff005f568b8",
+    "address": "0xfffffff005f568b8",
+    "evidence": "CCLogStream variadic wrapper has identical level/category/va_list forwarding and policy pointer offset; native adds a stack canary"
+  },
+  "0xfffffff008073c70": {
+    "symbol": "_n51_wifi_core_code_fffffff008073c70",
+    "provider": "com.apple.driver.AppleBCMWLANCoreLegacy",
+    "evidence": "Original Commander::issueCommand implementation remains required"
+  },
+  "0xfffffff007f69b04": {
+    "symbol": "_n51_wifi_user_native_fffffff005f56b58",
+    "address": "0xfffffff005f56b58",
+    "evidence": "CCLogStream variadic wrapper has identical level/category/va_list forwarding and policy pointer offset; native adds a stack canary"
+  }
+}

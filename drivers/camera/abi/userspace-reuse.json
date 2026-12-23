@@ -1,0 +1,357 @@
+{
+  "target": {
+    "board": "N51AP",
+    "soc": "S5L8960X / A7",
+    "os": "iOS 13.7",
+    "build": "17H35"
+  },
+  "evidence_status": {
+    "analysis": "Static evidence plus prior 17H35 USB runtime evidence",
+    "new_runtime_readback": true,
+    "camera_frame_received": true,
+    "hardware_jpeg_encoded": true,
+    "hardware_movie_encoded": false,
+    "historical_installation_is_current_boot_evidence": false,
+    "runtime_record": "local/docs/CAMERA_A7_iOS13_RUNTIME.md",
+    "avfoundation_capture_passed": false,
+    "system_camera_photo_passed": false
+  },
+  "capture_backend": {
+    "decision": "Retain native 17H35 H6 single-output hardware path; iOS 13 Celestial requires a userspace protocol adapter because A7 rejects MultipleOutputSupportEnabled with -12787",
+    "cache": "local/gpu/ios13/files/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64",
+    "image": "/System/Library/MediaCapture/H6ISP.mediacapture",
+    "cache_vmaddr": "0x1b74a1000",
+    "source_version": "AppleH6CameraInterface-14.31",
+    "extracted_image_bytes": 1491305,
+    "service": {
+      "class": "AppleH6CamIn",
+      "matching_function": "IOServiceMatching",
+      "matching_call": "0x1b74cd5a8",
+      "user_client_open_call": "0x1b74ca96c",
+      "user_client_type": 42
+    },
+    "celestial": {
+      "image": "/System/Library/PrivateFrameworks/Celestial.framework/Celestial",
+      "h6_plugin_path_literal": "0x18e426ed5",
+      "service_literal": "0x18e426c43"
+    },
+    "sensor_selection": {
+      "registry_plane": "IOService",
+      "property": "sensor-type",
+      "read_address": "0x1b74ca33c",
+      "value": "first byte indexes a platform table",
+      "donor_and_target_platform_ids_equal": true,
+      "platform_ids": [
+        17,
+        26,
+        27,
+        32,
+        33,
+        34,
+        42,
+        48,
+        49,
+        50,
+        56,
+        57,
+        133,
+        134,
+        140,
+        141,
+        59,
+        60,
+        61,
+        62,
+        128,
+        130,
+        136,
+        132,
+        37,
+        240,
+        149,
+        150,
+        156,
+        157,
+        35,
+        36
+      ]
+    },
+    "disassembly": "local/camera/userland/17H35/H6ISP.disasm.txt",
+    "single_output_runtime": {
+      "record": "local/camera/h6-capture/1b9ab44602fd",
+      "rear_frames": 30,
+      "front_frames": 30,
+      "width": 640,
+      "height": 480,
+      "pixel_format": "420v",
+      "rear_fps": 59.89667307542462,
+      "front_fps": 29.98559400039737,
+      "pts_strictly_increasing": true,
+      "usb_raw_hashes_match": true,
+      "native_multiple_output_status": -12787
+    }
+  },
+  "firmware": {
+    "selection_function": "ISP_PowerOnCamera",
+    "selection_function_address": "0x1b74cace4",
+    "native_path": "/System/Library/PrivateFrameworks/H6ISPServices.framework/adc-athena.bin.gz",
+    "native_path_selection": "0x1b74cb0b0",
+    "source_image": "/tmp/5s13-ipad-root/root.dmg",
+    "gzip_bytes": 1256274,
+    "inflated_bytes": 2703368,
+    "native_kernel_allowlist_address": "0xfffffff005c9d110",
+    "native_kernel_allowlist": [
+      "d2775f8db51adbf391a4cacb4da0030917d12dd1c39367963359b4051669ed45",
+      "4b498101261b24c3211c26f35fbda40d1480cc008b7452de7907b54bc3977f6b",
+      "35a6cd6e73e681a99b215b9798e523e1f1fa3dfd55fe2db90f1c2dfb86d34117"
+    ],
+    "matches_native_kernel_allowlist": true,
+    "download": {
+      "selector": 4,
+      "scalar_inputs": [
+        "task_virtual_address",
+        "inflated_byte_count",
+        "sensor_type"
+      ],
+      "call_address": "0x1b74cb1e8",
+      "subsequent_selector": 8
+    },
+    "optional_overrides": [
+      "/usr/local/share/firmware/isp/ISPUnitInfo.plist",
+      "/usr/local/share/firmware/isp/h6_isp_fw.bin",
+      "/usr/local/share/firmware/isp/cam%dsetfile.dat"
+    ],
+    "override_absence_is_missing_release_firmware": false,
+    "current_device_nvm_verified": false,
+    "nvm_note": "Default plugin obtains sensor/module parameters from the ISP path. Static inventories do not establish the current device calibration NVM."
+  },
+  "n51_sensor_setfiles": {
+    "selector_function": "H6ISPSetfileSelector",
+    "selector_address": "0x1b74db484",
+    "back_sensor": {
+      "id": "0x0164",
+      "name": "IMX164"
+    },
+    "front_sensor": {
+      "id": "0x9762",
+      "name": "OV9762"
+    },
+    "donor_build": "16H88",
+    "native_build": "17H35",
+    "all_five_full_buffers_byte_identical": true,
+    "tables": [
+      {
+        "name": "IMX164_setfile_8121_01XX",
+        "size": 13368
+      },
+      {
+        "name": "IMX164_setfile_8122_01XX",
+        "size": 13368
+      },
+      {
+        "name": "OV9762_setfile_7151_01XX",
+        "size": 42996
+      },
+      {
+        "name": "OV9762_setfile_7152_01XX",
+        "size": 42996
+      },
+      {
+        "name": "OV9762_setfile_7153_01XX",
+        "size": 42996
+      }
+    ],
+    "table_address_note": "Addresses in the local comparison JSON are DyldExtractor rebuilt-image addresses, not original cache data addresses.",
+    "comparison_record": "local/camera/userland/resource-comparison.json"
+  },
+  "n51_board_resources": {
+    "source_system": "16H81 SystemA",
+    "source_archive": "local/fs-install/systema-resources.tar",
+    "original_j96_image_has_n51_directory": false,
+    "historical_systemb_installation": {
+      "status": "Previously installed and digest-verified; not read back in the current camera boot",
+      "directory": "/System/Library/Frameworks/MediaToolbox.framework/N51",
+      "mount_at_verification": "/mnt6",
+      "records": [
+        "local/fs-install/board-resource-verification.json",
+        "local/fs-install/systemb-tree.jsonl",
+        "local/fs-install/systemb-board-digest-verification.json"
+      ],
+      "digest_record_total_verified_files": 189,
+      "digest_record_mismatches": []
+    },
+    "current_boot_readback": {
+      "status": "All listed resources read back over USB and byte/hash matched",
+      "record": "local/camera/live-resources/readback.json"
+    },
+    "files": [
+      {
+        "path": "/System/Library/Frameworks/MediaToolbox.framework/N51/CameraSetup.plist",
+        "size": 11111
+      },
+      {
+        "path": "/System/Library/Frameworks/MediaToolbox.framework/N51/AVCaptureSession.plist",
+        "size": 12971
+      }
+    ],
+    "presets": {
+      "back_device_id": "built-in_video:0",
+      "front_device_id": "built-in_video:1",
+      "back_still": [
+        3264,
+        2448
+      ],
+      "back_video": [
+        1920,
+        1080
+      ]
+    },
+    "current_single_output_configuration": {
+      "path": "/System/Library/Frameworks/MediaToolbox.framework/N51/AVCaptureSession.plist",
+      "source": "local/camera/multistream/N51-single-output-640x480.plist",
+      "original_backup": "/var/tmp/N51-AVCaptureSession.original.plist"
+    }
+  },
+  "jpeg_producer": {
+    "native_image": "/System/Library/VideoEncoders/JPEGH1.videoencoder",
+    "cache_vmaddr": "0x1b459f000",
+    "function": "H1JPEGEncoder_CreateInstance",
+    "function_address": "0x1b45a07f8",
+    "matching_function": "IOServiceNameMatching",
+    "service_name": "AppleJPEGDriver",
+    "matching_call": "0x1b45a08a4",
+    "open_call": "0x1b45a08ec",
+    "open_type": 0,
+    "missing_service_result": "Native encoder creation failure; translated to VideoToolbox -0x22b8",
+    "required_kernel_root": "com.apple.driver.AppleJPEGDriver",
+    "native_kernel_version": "4.4.13",
+    "n51_device_tree_match": "jpeg,s5l8920x",
+    "disassembly": "local/camera/userland/17H35/JPEGH1.disasm.txt",
+    "runtime": {
+      "record": "local/camera/jpeg/f0ec8d8ce741/manifest.json",
+      "source": "Actual rear and front H6 single-output 640x480 420v frames",
+      "rear_jpeg_bytes": 18348,
+      "front_jpeg_bytes": 23599,
+      "usb_readback_decoded": true,
+      "driver_frame_counters_before": [
+        4,
+        2
+      ],
+      "driver_frame_counters_after_rear": [
+        5,
+        3
+      ],
+      "driver_frame_counters_after_front": [
+        6,
+        4
+      ],
+      "vt_hardware_property_status": -12900,
+      "vt_hardware_property_is_hardware_proof": false
+    }
+  },
+  "movie_encoder": {
+    "status": "Native J96 17H35 userland lacks the A7 VXE H.264 plugin; no hardware movie pass is asserted",
+    "donor": {
+      "build": "16H88",
+      "image": "/System/Library/VideoEncoders/H264H4.videoencoder",
+      "cache_vmaddr": "0x1a8145000",
+      "source_version": "AppleVXE380-445.6",
+      "function": "AppleVXE380VA_DriverCreate",
+      "function_address": "0x1a81463c4",
+      "service_class": "AppleVXE380Driver",
+      "matching_function": "IOServiceMatching",
+      "matching_call": "0x1a8146574",
+      "open_call": "0x1a81465a4",
+      "disassembly": "local/camera/userland/16H88/H264H4.disasm.txt",
+      "sdk_import_review": {
+        "import_count": 290,
+        "all_names_present_in_ios13_7_sdk": true,
+        "record": "local/camera/vxe/H264H4-userland-imports.json",
+        "behavior_abi_verified": false
+      }
+    },
+    "native_j96": {
+      "build": "17H35",
+      "encoder_images": [
+        "/System/Library/VideoEncoders/JPEGH1.videoencoder",
+        "/System/Library/VideoEncoders/VCH263.videoencoder",
+        "/System/Library/VideoEncoders/H264H7.videoencoder"
+      ],
+      "h264_image": "/System/Library/VideoEncoders/H264H7.videoencoder",
+      "cache_vmaddr": "0x1ba209000",
+      "source_version": "AppleAVE-200.3",
+      "service_class": "AppleAVEDriver",
+      "matching_function": "IOServiceMatching",
+      "matching_call": "0x1ba221be4",
+      "open_call": "0x1ba221c14",
+      "h264h4_image_present_in_cache": false,
+      "vxe380_image_present_in_rootfs_inventory": false,
+      "rootfs_inventory": "local/fs-install/j96-inventory.jsonl",
+      "disassembly": "local/camera/userland/17H35/H264H7.disasm.txt",
+      "video_toolbox_registration": {
+        "function": "VTLoadVideoEncoders",
+        "address": "0x1947fc3c4",
+        "path_load": "0x1947fc434",
+        "register_symbol": "H264H4EncoderRegister",
+        "load_call": "0x1947fc440",
+        "native_registration_present": true,
+        "source": "local/camera/userland/17H35/VideoToolbox.disasm.txt"
+      }
+    },
+    "remaining_work": [
+      "A7 AppleVXE380 kernel driver iOS 13 ABI adaptation or reconstruction",
+      "A7 H264H4 userland integration and exported-symbol ABI review",
+      "VideoToolbox encoder registration and selection review",
+      "Real A7 hardware H.264 output verification"
+    ],
+    "ave_is_a7_vxe_replacement": false,
+    "decoder_note": "Movie decode drivers are playback dependencies; no evidence in this record makes them prerequisites for receiving capture frames or encoding a still image."
+  },
+  "mi6_reference": {
+    "camera_implementation": false,
+    "evidence": "MI6_iOS README marks camera unavailable; Build.json and IOService/IOUserClient patterns are structural references only."
+  },
+  "runtime": {
+    "build": "17H35",
+    "model": "N51AP",
+    "firmware_loaded": true,
+    "sensor_ids": [
+      "0x0164",
+      "0x9762"
+    ],
+    "video_devices": 2,
+    "authorization": 3,
+    "capture_source_info": "Two vide sources plus soun; original FormatIndex 1 for rear/front",
+    "foreground_preview": {
+      "client": "org.n51.camera-probe",
+      "client_state": "Application / ForegroundRunning",
+      "source_pixel_format": "420f",
+      "requested_pixel_format": "BGRA",
+      "app_frames": 0,
+      "drop_reason": "PixelTransferFailure",
+      "rotation_transfer_status": -12914,
+      "rotation_hardware_required_classes": [
+        "AppleM2ScalerCSCDriver",
+        "AppleCLCD"
+      ],
+      "n51_display_class_matches_appleclcd": false,
+      "same_process_service_lookup_verified": false,
+      "client_pool_mode": "Active pixel rows and attachments copied from H6 DMA output; PTS preserved",
+      "native_420f_probe_deployed": false,
+      "evidence": [
+        "local/camera/vendor-integration/17fffc6c3b52/error-app-live.log",
+        "local/camera/vendor-integration/17fffc6c3b52/error-trace-live.log",
+        "local/gpu/device-runtime/ui-framebuffer-ioreg.clean.log"
+      ]
+    },
+    "evidence": [
+      "local/camera/boot.log",
+      "local/camera/enumeration-live/enum-system.log",
+      "local/camera/enumeration-live/mobile-celestial.plist",
+      "local/camera/vendor-integration/17fffc6c3b52/list-system.log",
+      "local/camera/vendor-integration/17fffc6c3b52/source-info-system.log"
+    ],
+    "hardware_capture_verified": true,
+    "avfoundation_capture_verified": false
+  }
+}

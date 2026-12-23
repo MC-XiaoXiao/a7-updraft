@@ -1,0 +1,415 @@
+{
+  "author": "Apple Inc. (original Legacy scan,peer,enterprise and concrete VIF helpers)",
+  "status": "Six complete Source functions selected after exhaustive virtual-target origin proof",
+  "functions": [
+    {
+      "entry": "0xfffffff007ff2ab0",
+      "words": 178,
+      "name": "RetrievePfnScanInfo",
+      "original_unknown_dispatches": {
+        "0xfffffff007ff2c9c": {
+          "function": "0xfffffff007ff2ab0",
+          "value": null
+        }
+      },
+      "indirect_calls": {
+        "0xfffffff007ff2c9c": {
+          "virtual_loads": [
+            "0xfffffff007ff2c64",
+            "0xfffffff007ff2c84"
+          ],
+          "unproved": []
+        }
+      }
+    },
+    {
+      "entry": "0xfffffff00802ab20",
+      "words": 147,
+      "name": "PropTxPeersFlush",
+      "original_unknown_dispatches": {
+        "0xfffffff00802ace8": {
+          "function": "0xfffffff00802ab20",
+          "value": null
+        }
+      },
+      "indirect_calls": {
+        "0xfffffff00802ace8": {
+          "virtual_loads": [
+            "0xfffffff00802ace0"
+          ],
+          "unproved": []
+        }
+      }
+    },
+    {
+      "entry": "0xfffffff00802d69c",
+      "words": 157,
+      "name": "AddAppleDeviceIE",
+      "original_unknown_dispatches": {
+        "0xfffffff00802d724": {
+          "function": "0xfffffff00802d69c",
+          "value": null
+        }
+      },
+      "indirect_calls": {
+        "0xfffffff00802d6e4": {
+          "virtual_loads": [
+            "0xfffffff00802d6e0"
+          ],
+          "unproved": []
+        },
+        "0xfffffff00802d6fc": {
+          "virtual_loads": [
+            "0xfffffff00802d6f8"
+          ],
+          "unproved": []
+        },
+        "0xfffffff00802d724": {
+          "virtual_loads": [
+            "0xfffffff00802d718",
+            "0xfffffff00802d720"
+          ],
+          "unproved": []
+        },
+        "0xfffffff00802d850": {
+          "virtual_loads": [
+            "0xfffffff00802d848"
+          ],
+          "unproved": []
+        }
+      }
+    },
+    {
+      "entry": "0xfffffff008062098",
+      "words": 220,
+      "name": "ProgramCustomIE",
+      "original_unknown_dispatches": {
+        "0xfffffff008062114": {
+          "function": "0xfffffff008062098",
+          "value": null
+        }
+      },
+      "indirect_calls": {
+        "0xfffffff0080620d4": {
+          "virtual_loads": [
+            "0xfffffff0080620d0"
+          ],
+          "unproved": []
+        },
+        "0xfffffff0080620ec": {
+          "virtual_loads": [
+            "0xfffffff0080620e8"
+          ],
+          "unproved": []
+        },
+        "0xfffffff008062114": {
+          "virtual_loads": [
+            "0xfffffff008062108",
+            "0xfffffff008062110"
+          ],
+          "unproved": []
+        },
+        "0xfffffff0080623b8": {
+          "virtual_loads": [
+            "0xfffffff0080623ac"
+          ],
+          "unproved": []
+        },
+        "0xfffffff008062328": {
+          "virtual_loads": [
+            "0xfffffff00806231c"
+          ],
+          "unproved": []
+        }
+      }
+    },
+    {
+      "entry": "0xfffffff008062408",
+      "words": 318,
+      "name": "ProgramAppleVendorIE",
+      "original_unknown_dispatches": {
+        "0xfffffff00806248c": {
+          "function": "0xfffffff008062408",
+          "value": null
+        }
+      },
+      "indirect_calls": {
+        "0xfffffff00806244c": {
+          "virtual_loads": [
+            "0xfffffff008062448"
+          ],
+          "unproved": []
+        },
+        "0xfffffff008062464": {
+          "virtual_loads": [
+            "0xfffffff008062460"
+          ],
+          "unproved": []
+        },
+        "0xfffffff00806248c": {
+          "virtual_loads": [
+            "0xfffffff008062480",
+            "0xfffffff008062488"
+          ],
+          "unproved": []
+        },
+        "0xfffffff008062868": {
+          "virtual_loads": [
+            "0xfffffff00806285c"
+          ],
+          "unproved": []
+        },
+        "0xfffffff0080628a8": {
+          "virtual_loads": [
+            "0xfffffff008062898"
+          ],
+          "unproved": []
+        },
+        "0xfffffff00806278c": {
+          "virtual_loads": [
+            "0xfffffff008062780"
+          ],
+          "unproved": []
+        }
+      }
+    },
+    {
+      "entry": "0xfffffff00806ac8c",
+      "words": 93,
+      "name": "ResetProximityInterface",
+      "original_unknown_dispatches": {
+        "0xfffffff00806ad04": {
+          "function": "0xfffffff00806ac8c",
+          "value": null
+        }
+      },
+      "indirect_calls": {
+        "0xfffffff00806ad04": {
+          "virtual_loads": [
+            "0xfffffff00806acd4",
+            "0xfffffff00806ace4"
+          ],
+          "unproved": []
+        },
+        "0xfffffff00806ad60": {
+          "virtual_loads": [
+            "0xfffffff00806ad54"
+          ],
+          "unproved": []
+        }
+      }
+    }
+  ],
+  "original_words": 1113,
+  "virtual_loads": {
+    "0xfffffff007ff2c64": {
+      "function": "0xfffffff007ff2ab0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 287
+    },
+    "0xfffffff007ff2c84": {
+      "function": "0xfffffff007ff2ab0",
+      "owner": "AppleBCMWLANCore",
+      "slot": 287
+    },
+    "0xfffffff00802ace0": {
+      "function": "0xfffffff00802ab20",
+      "owner": "AppleBCMWLANProximityInterface",
+      "slot": 249
+    },
+    "0xfffffff00802d6e0": {
+      "function": "0xfffffff00802d69c",
+      "owner": "AppleBCMWLANBusInterface",
+      "slot": 184
+    },
+    "0xfffffff00802d6f8": {
+      "function": "0xfffffff00802d69c",
+      "owner": "AppleBCMWLANBusInterface",
+      "slot": 182
+    },
+    "0xfffffff00802d718": {
+      "function": "0xfffffff00802d69c",
+      "owner": "AppleBCMWLANBusInterface",
+      "slot": 184
+    },
+    "0xfffffff00802d720": {
+      "function": "0xfffffff00802d69c",
+      "owner": "AppleBCMWLANBusInterface",
+      "slot": 182
+    },
+    "0xfffffff00802d848": {
+      "function": "0xfffffff00802d69c",
+      "owner": "AppleBCMWLANCore",
+      "slot": 141
+    },
+    "0xfffffff0080620d0": {
+      "function": "0xfffffff008062098",
+      "owner": "AppleBCMWLANBusInterface",
+      "slot": 184
+    },
+    "0xfffffff0080620e8": {
+      "function": "0xfffffff008062098",
+      "owner": "AppleBCMWLANBusInterface",
+      "slot": 182
+    },
+    "0xfffffff008062108": {
+      "function": "0xfffffff008062098",
+      "owner": "AppleBCMWLANBusInterface",
+      "slot": 184
+    },
+    "0xfffffff008062110": {
+      "function": "0xfffffff008062098",
+      "owner": "AppleBCMWLANBusInterface",
+      "slot": 182
+    },
+    "0xfffffff0080623ac": {
+      "function": "0xfffffff008062098",
+      "owner": "AppleBCMWLANIO80211APSTAInterface",
+      "slot": 141
+    },
+    "0xfffffff00806231c": {
+      "function": "0xfffffff008062098",
+      "owner": "AppleBCMWLANIO80211APSTAInterface",
+      "slot": 141
+    },
+    "0xfffffff008062448": {
+      "function": "0xfffffff008062408",
+      "owner": "AppleBCMWLANBusInterface",
+      "slot": 184
+    },
+    "0xfffffff008062460": {
+      "function": "0xfffffff008062408",
+      "owner": "AppleBCMWLANBusInterface",
+      "slot": 182
+    },
+    "0xfffffff008062480": {
+      "function": "0xfffffff008062408",
+      "owner": "AppleBCMWLANBusInterface",
+      "slot": 184
+    },
+    "0xfffffff008062488": {
+      "function": "0xfffffff008062408",
+      "owner": "AppleBCMWLANBusInterface",
+      "slot": 182
+    },
+    "0xfffffff00806285c": {
+      "function": "0xfffffff008062408",
+      "owner": "AppleBCMWLANIO80211APSTAInterface",
+      "slot": 141
+    },
+    "0xfffffff008062898": {
+      "function": "0xfffffff008062408",
+      "owner": "AppleBCMWLANIO80211APSTAInterface",
+      "slot": 141
+    },
+    "0xfffffff008062780": {
+      "function": "0xfffffff008062408",
+      "owner": "AppleBCMWLANIO80211APSTAInterface",
+      "slot": 141
+    },
+    "0xfffffff00806acd4": {
+      "function": "0xfffffff00806ac8c",
+      "owner": "AppleBCMWLANProximityInterface",
+      "slot": 170
+    },
+    "0xfffffff00806ace4": {
+      "function": "0xfffffff00806ac8c",
+      "owner": "AppleBCMWLANProximityInterface",
+      "slot": 170
+    },
+    "0xfffffff00806ad54": {
+      "function": "0xfffffff00806ac8c",
+      "owner": "AppleBCMWLANProximityInterface",
+      "slot": 141
+    }
+  },
+  "shared_peer_dispatch": {
+    "load": "0xfffffff00802ace0",
+    "call": "0xfffffff00802ace8",
+    "concrete_classes": {
+      "AppleBCMWLANIO80211APSTAInterface": {
+        "original_slot": 249,
+        "source_slot": 251,
+        "original_entry": "0xfffffff00806030c",
+        "evidence": "Both concrete Source VIF tables use the existing191->193 parent boundary; own virtual249 moves to251. Shared vptr0 read does not depend on a concrete private layout"
+      },
+      "AppleBCMWLANProximityInterface": {
+        "original_slot": 249,
+        "source_slot": 251,
+        "original_entry": "0xfffffff0080672b0",
+        "evidence": "Both concrete Source VIF tables use the existing191->193 parent boundary; own virtual249 moves to251. Shared vptr0 read does not depend on a concrete private layout"
+      }
+    }
+  },
+  "instruction_evidence": [
+    {
+      "pc": "0xfffffff0080621cc",
+      "bytes": "7baf2491",
+      "instruction": "add x27, x27, #0x92b"
+    },
+    {
+      "pc": "0xfffffff0080621d0",
+      "bytes": "e2070032",
+      "instruction": "mov w2, #3"
+    },
+    {
+      "pc": "0xfffffff0080621dc",
+      "bytes": "5fbedb97",
+      "instruction": "bl #0xfffffff007751b58"
+    },
+    {
+      "pc": "0xfffffff008062540",
+      "bytes": "39972491",
+      "instruction": "add x25, x25, #0x925"
+    },
+    {
+      "pc": "0xfffffff008062544",
+      "bytes": "e2070032",
+      "instruction": "mov w2, #3"
+    },
+    {
+      "pc": "0xfffffff008062550",
+      "bytes": "82bddb97",
+      "instruction": "bl #0xfffffff007751b58"
+    },
+    {
+      "pc": "0xfffffff008062590",
+      "bytes": "08a12491",
+      "instruction": "add x8, x8, #0x928"
+    },
+    {
+      "pc": "0xfffffff008062594",
+      "bytes": "09094039",
+      "instruction": "ldrb w9, [x8, #2]"
+    },
+    {
+      "pc": "0xfffffff00806259c",
+      "bytes": "08014079",
+      "instruction": "ldrh w8, [x8]"
+    }
+  ],
+  "oui_records": [
+    {
+      "entry": "0xfffffff007043925",
+      "bytes": 3
+    },
+    {
+      "entry": "0xfffffff00704392b",
+      "bytes": 3
+    }
+  ],
+  "capability_record": {
+    "entry": "0xfffffff007043928",
+    "bytes": 3,
+    "evidence": "ProgramAppleVendorIE copies UInt16 at0 and byte at2 into its original capability element; exactly three bytes"
+  },
+  "contracts": [
+    "RetrievePfnScanInfo retains original event31,120-byte stack record,two-entry batching,44-byte firmware input stride,destructive source count decrement and the exact per-branch payload lengths. Both merged targets are the same Source Core287->297 method",
+    "PropTxPeersFlush retains the optional lock,160-byte snapshot/clear,eight20-byte peer records,bit0x40 check and460-byte per-peer message. Both concrete Source VIFs share249->251; their private ID224 translates independently to232",
+    "Enterprise and both APSTA vendor-IE builders retain each original Bus182/184 capacity choice,UInt64 arithmetic/underflow,allocations,unchecked firmware counts,wire bytes,copies,diagnostics,cleanup order and residual return registers. No new capacity or length checks",
+    "Proximity reset retains both self170->171 receiver paths,original power state1/2 selection,sync1 argument,Core field translations and Source reset error handling. The runtime self pointer and loaded target remain live",
+    "Complete target-origin CFG proof resolves selection-stage joins only; no new API binding,callback constant,forced return value or Native Modern WLAN object substitution"
+  ],
+  "scope": "Original1113 words,typed object provenance,finite field indices,all indirect origins and three-byte OUI consumers only; no events,firmware requests,interface reset or driver execution",
+  "hardware_verified": false
+}

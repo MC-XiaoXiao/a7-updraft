@@ -1,0 +1,143 @@
+{
+  "reference": {
+    "author": "Apple Inc.",
+    "product": "iPhone6,1 / N51AP",
+    "version": "12.5.8",
+    "build": "16H88"
+  },
+  "native": {
+    "author": "Apple Inc.",
+    "product": "iPad5,1 / J96AP",
+    "version": "13.7",
+    "build": "17H35"
+  },
+  "structure_reference": {
+    "project": "MI6_iOS",
+    "paths": [
+      "drivers/audio/QcomAudio",
+      "tools/project/build/drivers.py"
+    ],
+    "scope": "Component directories, source attribution and shared build entry; no Qualcomm hardware protocol copied"
+  },
+  "native_providers": [
+    "com.apple.driver.AppleAE2Audio",
+    "com.apple.driver.AppleCS35L19Amp",
+    "com.apple.driver.AppleEmbeddedAudio",
+    "com.apple.driver.AppleCSEmbeddedAudio",
+    "com.apple.driver.AppleCS42L81Audio",
+    "com.apple.driver.AppleEmbeddedAudioLibs",
+    "com.apple.iokit.AppleARMIISAudio",
+    "com.apple.iokit.IOAudio2Family",
+    "com.apple.driver.AppleSamsungSPI"
+  ],
+  "device_tree": {
+    "codec": "/arm-io/spi3/audio-codec",
+    "codec_compatible": "audio-control,cs42l67",
+    "speaker": "/arm-io/i2c0/audio-speaker",
+    "speaker_compatible": "audio-control,cs35l19"
+  },
+  "evidence": {
+    "AppleCS42L67Audio": {
+      "vtable": "0xfffffff00756ee70",
+      "instance_size": 616,
+      "virtual_count": 339,
+      "super": "AppleCSSPIAudio",
+      "super_size_ios12": 440,
+      "super_size_ios13": 424,
+      "super_virtual_count_ios12": 337,
+      "super_virtual_count_ios13": 341
+    },
+    "AppleCS42L67Mikey": {
+      "vtable": "0xfffffff00756f9f8",
+      "instance_size": 432,
+      "virtual_count": 277,
+      "super": "AppleCSHTDCodecMikey",
+      "super_size_ios12": 424,
+      "super_size_ios13": 424,
+      "super_virtual_count_ios12": 277,
+      "super_virtual_count_ios13": 281
+    },
+    "AppleCS42L67MikeyBus": {
+      "vtable": "0xfffffff007570338",
+      "instance_size": 1264,
+      "virtual_count": 319,
+      "super": "AppleCSCodecLineOutMikeyBus",
+      "super_size_ios12": 1256,
+      "super_size_ios13": 1256,
+      "super_virtual_count_ios12": 319,
+      "super_virtual_count_ios13": 320
+    },
+    "codec_probe": "0xfffffff008635b50",
+    "codec_init_hardware": "0xfffffff008635c1c",
+    "codec_set_volumes": "0xfffffff008635ef4"
+  },
+  "additional_native_images_checked": [
+    {
+      "product": "iPhone8,4",
+      "build": "17H35",
+      "has_cs42l67": false
+    },
+    {
+      "product": "iPad5,3 / iPad5,4",
+      "build": "17H35",
+      "has_cs42l67": false
+    },
+    {
+      "product": "iPod9,1",
+      "build": "17H35",
+      "has_cs42l67": false,
+      "source_url": "https://updates.cdn-apple.com/2020SummerFCS/fullrestores/001-42261/20DBEACA-4855-4AA4-9D5E-FC602EDBC180/iPodtouch_7_13.7_17H35_Restore.ipsw"
+    }
+  ],
+  "implementation": {
+    "language": "ARM64 assembly reconstructed from the pinned Apple implementation",
+    "native_target": "17H35 audio providers with the local XNU 6153.141.1 kernel",
+    "virtual_loads_audited": 335,
+    "virtual_loads_changed": 317,
+    "spi_nub_loads_changed": 6,
+    "spi_nub_offset_ios12": 424,
+    "spi_nub_offset_ios13": 408,
+    "codec_private_members_offset": 440,
+    "new_instance_virtual_counts": {
+      "AppleCS42L67Audio": 343,
+      "AppleCS42L67Mikey": 281,
+      "AppleCS42L67MikeyBus": 320
+    },
+    "new_meta_virtual_count": 14,
+    "generic_mikeybus_parent_provider": "com.apple.driver.AppleCS42L81Audio",
+    "generic_mikeybus_library_compatible_version": "436.20",
+    "external_data_address_sites": 41,
+    "external_data_symbols": 19,
+    "external_data_addressing": "Mach-O GOT relocations for imported data and aliased parent vtable entries",
+    "control_identifier_adaptations": 11,
+    "control_identifier_evidence": "ControlABI.json"
+  },
+  "system_tunings": {
+    "author": "Apple Inc.",
+    "product": "iPhone6,1 / N51AP",
+    "build": "16H81",
+    "path": "/Library/Audio/Tunings/N51",
+    "files": 140,
+    "scope": "140 files read back over USB and matched against the original staged board data; iOS 13 audio userspace retained"
+  },
+  "verification": {
+    "static_virtual_entries": 986,
+    "device_tree_nodes": 9,
+    "differential_scenarios": 284,
+    "module_initialization_data_bytes": 1952,
+    "framework_callbacks": "Mocked at explicit boundaries in tests; native providers used in the built package",
+    "not_executed": [
+      "Headset insertion/removal interrupts",
+      "Receiver audibility",
+      "All microphone selections",
+      "Sleep and resume"
+    ],
+    "parent_matching_delegate_checked": true,
+    "metaclass_superclass_addresses_checked": 3,
+    "block_size_and_default_cases": 6,
+    "runtime_evidence": "build/apple/s5l8960x/audio-runtime/audio-runtime-verification.json",
+    "runtime_scope": "Full merged boot, native audio provider registration, speaker audibility confirmed by user, 44.1 kHz AudioQueue playback and built-in microphone PCM capture"
+  },
+  "status": "hardware-playback-and-capture-verified",
+  "hardware_verified": true
+}

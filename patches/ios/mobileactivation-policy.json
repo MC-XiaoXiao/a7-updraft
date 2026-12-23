@@ -1,0 +1,74 @@
+{
+  "description": "Retain the existing native development-activation policy edits; select native code windows by content",
+  "signature_policy": "Rehash original CodeDirectories; preserve native identifiers, special slots and entitlements; remove stale CMS",
+  "variants": [
+    {
+      "patches": [
+        {
+          "section": "__TEXT/__text",
+          "before": "e00315aabf540694f50300aaff3f013975f0ff9740050034a00e00d000283191220f00b0",
+          "after": "e00315aabf540694f50300aaff3f01392000805240050034a00e00d000283191220f00b0",
+          "reason": "Use the native development activation branch at this call site"
+        },
+        {
+          "section": "__TEXT/__text",
+          "before": "1f2003d5191d46f9080f00b01f2003d503b545f9e00313aa010080d2e20319aa04008052",
+          "after": "1f2003d5191d46f9080f00b01f2003d503b945f9e00313aa010080d2e20319aa04008052",
+          "reason": "Load FactoryActivated instead of Activated from the existing constant table"
+        },
+        {
+          "section": "__TEXT/__text",
+          "before": "03b545f9e00313aa010080d2e20319aa040080527acbff97080f00b01f2003d5163946f9",
+          "after": "03b545f9e00313aa010080d2e20319aa240080527acbff97080f00b01f2003d5163946f9",
+          "reason": "Persist ActivationState through data_ark_set"
+        },
+        {
+          "section": "__TEXT/__text",
+          "before": "e00313aa010080d2e20316aae30317aa0400805268cbff97e00317aa93540694180080d2",
+          "after": "e00313aa010080d2e20316aae30317aa2400805268cbff97e00317aa93540694180080d2",
+          "reason": "Persist BrickState=false through data_ark_set"
+        },
+        {
+          "section": "__TEXT/__text",
+          "before": "280f0090010946f9e00313aad42a069420010034600e009000043591c20e00f042600691",
+          "after": "280f0090010946f9e00313aad42a069409000014600e009000043591c20e00f042600691",
+          "reason": "Skip only the factory activation timeout reboot, retaining ARC cleanup"
+        }
+      ]
+    },
+    {
+      "patches": [
+        {
+          "section": "__TEXT/__text",
+          "before": "e00315aa1fb20694f50300aaff3f013990eeff97e0030034800f00b0008c1d9142100090",
+          "after": "e00315aa1fb20694f50300aaff3f013920008052e0030034800f00b0008c1d9142100090",
+          "reason": "Use the native development activation branch only at dealwith_activation"
+        },
+        {
+          "section": "__TEXT/__text",
+          "before": "1f2003d51a1140f9e80f00d01f2003d5030547f9e00313aa010080d2e2031aaa04008052",
+          "after": "1f2003d51a1140f9e80f00d01f2003d5030947f9e00313aa010080d2e2031aaa04008052",
+          "reason": "Load FactoryActivated from the existing adjacent constant table entry"
+        },
+        {
+          "section": "__TEXT/__text",
+          "before": "030547f9e00313aa010080d2e2031aaa040080527ac3ff97e80f00f01f2003d5023940f9",
+          "after": "030547f9e00313aa010080d2e2031aaa240080527ac3ff97e80f00f01f2003d5023940f9",
+          "reason": "Persist ActivationState through data_ark_set"
+        },
+        {
+          "section": "__TEXT/__text",
+          "before": "e30f00d0637440f9e00313aa010080d20400805271c3ff97180080d2160080d239008052",
+          "after": "e30f00d0637440f9e00313aa010080d22400805271c3ff97180080d2160080d239008052",
+          "reason": "Persist native kCFBooleanFalse BrickState through data_ark_set"
+        },
+        {
+          "section": "__TEXT/__text",
+          "before": "8810009001b941f9e00313aa759f069420010034600f00b000943e91221000b042401191",
+          "after": "8810009001b941f9e00313aa759f069409000014600f00b000943e91221000b042401191",
+          "reason": "Skip only the factory activation timeout reboot, retaining ARC cleanup"
+        }
+      ]
+    }
+  ]
+}
