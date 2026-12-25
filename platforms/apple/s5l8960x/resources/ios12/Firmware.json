@@ -11,6 +11,11 @@
     "darwin_version": "Darwin Kernel Version 18.7.0: Fri Aug 19 23:28:24 PDT 2022; root:xnu-4903.272.5~1/RELEASE_ARM64_S5L8960X"
   },
   "components": {
+    "H264H4": {
+      "file": "H264H4.extracted",
+      "path_in_rootfs": "System/Library/VideoEncoders/H264H4.videoencoder",
+      "size": 312775
+    },
     "AGXFirmwareKextG3": {
       "file": "AGXG3Firmware",
       "bundle_identifier": "com.apple.AGXFirmwareKextG3",

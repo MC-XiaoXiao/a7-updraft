@@ -191,8 +191,16 @@ CVReturn copyToClientPool(Queue *queue, CVPixelBufferRef source, CVPixelBufferRe
     CVPixelBufferUnlockBaseAddress(source, kCVPixelBufferLock_ReadOnly);
     const CVAttachmentMode modes[] = {kCVAttachmentMode_ShouldNotPropagate, kCVAttachmentMode_ShouldPropagate};
     for (CVAttachmentMode mode : modes) {
+#if __IPHONE_OS_VERSION_MIN_REQUIRED >= 150000
+        CFDictionaryRef attachments = CVBufferCopyAttachments(source, mode);
+        if (attachments) {
+            CVBufferSetAttachments(destination, attachments, mode);
+            CFRelease(attachments);
+        }
+#else
         CFDictionaryRef attachments = CVBufferGetAttachments(source, mode);
         if (attachments) CVBufferSetAttachments(destination, attachments, mode);
+#endif
     }
     return 0;
 }

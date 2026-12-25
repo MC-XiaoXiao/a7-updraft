@@ -40,6 +40,10 @@
     }
   },
   "overlay": {
+    "resources": {
+      "N51": "N51", "N53": "N51",
+      "J85m": "J85m", "J86m": "J85m", "J87m": "J85m"
+    },
     "config": "resources/N51/AVCaptureSession.plist",
     "config_target": "System/Library/Frameworks/MediaToolbox.framework/N51/AVCaptureSession.plist"
   }
