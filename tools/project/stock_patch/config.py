@@ -41,6 +41,9 @@ def load_config(board=None, config_path=None):
     path = Path(config_path) if config_path is not None else PROFILES / f'{board or "n51ap"}.json'
     path = path.resolve()
     spec = json.loads(path.read_text())
+    if 'extends' in spec:
+        base = path.parent / spec.pop('extends')
+        spec = {**json.loads(base.read_text()), **spec}
     if set(spec) != {'drivers', 'mother_drivers', 'patches'}:
         raise ValueError('profile must contain exactly drivers, mother_drivers and patches')
     patches = spec['patches']
