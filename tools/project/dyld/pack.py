@@ -14,14 +14,13 @@ import struct
 import tempfile
 import uuid
 
-from project.build.debug_shell import sign_cache
 from project.dyld.cache import read_cache, string, trie
 from project.dyld.closure import append_image_array, from_placement, trie_encode
 from project.dyld.fixups import ExportImage, export_terminal, resolve_export, write_slide_pointers
 from project.dyld.image import Image
 from project.dyld.local_symbols import append_local_symbols, image_symbols
 from project.dyld.patch_table import ALWAYS_PATCH_SYMBOLS, PatchTable
-from project.build.ramdisk import code_directory_hashes
+from project.build.signing import code_directory_hashes, sign_cache
 from project.dyld.slide import slide_range, write_mapping_slides
 
 

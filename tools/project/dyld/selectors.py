@@ -7,7 +7,8 @@ and native function boundaries replace cache-version and offset profiles.
 from bisect import bisect_right
 import struct
 
-from project.dyld.recover import DonorCache, _SwiftDescriptors, _function_starts
+from project.dyld.recover import DonorCache, _SwiftDescriptors
+from project.dyld.image import function_starts
 
 
 def restore_selector_aliases(raw, donor_path, library, pending):
@@ -31,7 +32,7 @@ def restore_selector_aliases(raw, donor_path, library, pending):
             pointer, = struct.unpack_from('<Q', data, file(slot))
             start = file(pointer)
             names.setdefault(bytes(data[start:data.index(0, start)]), slot)
-    starts = sorted(_function_starts(donor.data, donor.offset(donor.images[library])))
+    starts = sorted(function_starts(donor.data, donor.offset(donor.images[library])))
     functions = {}
 
     def pages(original, wanted):

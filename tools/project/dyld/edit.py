@@ -14,7 +14,7 @@ from project.dyld.fixups import trie_entries
 from project.dyld.image import commands, export_data
 from project.dyld.pack import Mapping, address_offset, align, finish_signature, signature_capacity
 from project.dyld.patch_table import ALWAYS_PATCH_SYMBOLS, PatchTable
-from project.build.ramdisk import code_directory_hashes
+from project.build.signing import code_directory_hashes
 
 
 def edit_manifest(path):

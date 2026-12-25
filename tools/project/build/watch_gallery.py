@@ -14,8 +14,7 @@ from project import ROOT
 from project.build.context import PATCH_DIR
 from project.dyld.edit_image import image_location
 from project.dyld.fixups import ExportImage, resolve_export
-from project.dyld.image import export_data
-from project.dyld.recover import _function_starts, _stub_symbols, layout
+from project.dyld.image import export_data, function_starts, stub_symbols, layout
 from project.build.releases import RELEASES, build_ios_major, ios_profile
 from project.build.signing import code_directory_hashes, sign_entitlement
 from project.build.shared_cache_patch import cache_offset, rehash
@@ -73,9 +72,9 @@ def format_instruction(data, rule: dict) -> tuple[int, int, bytes]:
     base = next(item['vm'] for item in segments if item['file'] == header and item['length'])
     exports = ExportImage(base, export_data(data, header), [], [])
     function = resolve_export(lambda _: exports, rule['image'], rule['function']).address
-    end = next((address for address in _function_starts(data, header) if address > function),
+    end = next((address for address in function_starts(data, header) if address > function),
                text['vm'] + text['size'])
-    stubs = _stub_symbols(data, header)
+    stubs = stub_symbols(data, header)
     before, after = bytes.fromhex(rule['before']), bytes.fromhex(rule['after'])
     start, stop = cache_offset(data, function), cache_offset(data, end - 4) + 4
     offsets = []

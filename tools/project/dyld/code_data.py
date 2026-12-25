@@ -81,9 +81,9 @@ def native_stub_targets(donor, header):
 
 
 def _native_entries(audit, header, regions):
-    from project.dyld.recover import _function_starts
+    from project.dyld.image import function_starts
     donor,data = audit.donor,audit.donor.data
-    roots = set(_function_starts(data,header))
+    roots = set(function_starts(data,header))
     pages = set()
     for address,size,flags,_ in _sections(data,header):
         if not flags&0x80000400:  # PURE_INSTRUCTIONS or SOME_INSTRUCTIONS

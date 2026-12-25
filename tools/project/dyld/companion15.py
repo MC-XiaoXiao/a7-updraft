@@ -16,13 +16,16 @@ import sys
 import tarfile
 import tempfile
 
+from project import ROOT
 from project.dyld.toolchain import extractor_python, prepare_tools
 from project.build.binary_patch import verify
-from project.build.ramdisk import code_directory_hashes
+from project.build.signing import code_directory_hashes
 
-REFERENCE_COMMIT = '26cf67d8283ebac0e9254e7d17df7c10d5040169'
+REFERENCE = json.loads((ROOT / 'tools/source-origins.json').read_text())['dyld_sources']['n56-patcher']
+REFERENCE_URL = REFERENCE['repository']
+REFERENCE_COMMIT = REFERENCE['commit']
+REFERENCE_ID = '/'.join(REFERENCE_URL.removesuffix('.git').split('/')[-2:]) + '@' + REFERENCE_COMMIT
 TOOLCHAIN_PATH = 'patches/shared/impl/rootfs/companion/lib'
-REFERENCE_ID = 'CelestialSayuki/n56-patcher@' + REFERENCE_COMMIT
 
 
 def write_json(path, value):

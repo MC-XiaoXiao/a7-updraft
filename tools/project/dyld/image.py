@@ -42,6 +42,66 @@ def commands(data, image=0):
         position += size
 
 
+def layout(data, image=0):
+    segments, sections = [], []
+    for at, kind, _ in commands(data, image):
+        if kind != 0x19:
+            continue
+        name = data[at+8:at+24].rstrip(b'\0').decode()
+        vm, size, file, length = struct.unpack_from('<4Q', data, at+24)
+        seg = dict(name=name, vm=vm, size=size, file=file, length=length)
+        segments.append(seg)
+        for i in range(struct.unpack_from('<I', data, at+64)[0]):
+            pos = at+72+i*80
+            label = data[pos:pos+16].rstrip(b'\0').decode()
+            addr, count, offset = struct.unpack_from('<QQI', data, pos+32)
+            sections.append(dict(segment=name, name=label, vm=addr, size=count, file=offset))
+    return segments, sections
+
+
+def function_starts(data, image=0):
+    base = next(s['vm'] for s in layout(data, image)[0] if s['file'] == image and s['length'])
+    for at, kind, _ in commands(data, image):
+        if kind == 0x26:
+            cursor, size = struct.unpack_from('<2I', data, at+8)
+            end, address = cursor+size, base
+            while cursor < end:
+                delta, cursor = uleb(data, cursor)
+                if not delta:
+                    break
+                address += delta
+                yield address
+
+
+def stub_symbols(data, image=0, *, ordinals=False):
+    symbols = strings = indirect = 0
+    stubs = []
+    for at, kind, _ in commands(data, image):
+        if kind == 2:
+            symbols, _, strings, _ = struct.unpack_from('<4I', data, at+8)
+        elif kind == 0xb:
+            indirect, = struct.unpack_from('<I', data, at+56)
+        elif kind == 0x19:
+            for index in range(struct.unpack_from('<I', data, at+64)[0]):
+                section = at+72+80*index
+                flags, first, width = struct.unpack_from('<3I', data, section+64)
+                if flags & 255 == 8:
+                    address, size = struct.unpack_from('<2Q', data, section+32)
+                    stubs.append((address, size, first, width))
+    result = {}
+    for address, size, first, width in stubs:
+        for index in range(size//width):
+            symbol, = struct.unpack_from('<I', data, indirect+4*(first+index))
+            if symbol & 0xc0000000:
+                continue
+            name, = struct.unpack_from('<I', data, symbols+16*symbol)
+            start = strings + name
+            name = data[start:data.find(b'\0', start)].decode()
+            ordinal = struct.unpack_from('<H', data, symbols+16*symbol+6)[0] >> 8
+            result[address+index*width] = (name, ordinal) if ordinals else name
+    return result
+
+
 def dependencies(data, image=0):
     return [string(data, pos+struct.unpack_from('<I', data, pos+8)[0], pos+size)
             for pos, kind, size in commands(data, image) if kind in DEPENDENCIES]

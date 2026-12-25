@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import mmap
 from pathlib import Path
 import plistlib
@@ -16,9 +17,13 @@ from project import ROOT
 from project.dyld.image import commands
 from project.dyld.slide import slide_range
 
-REFERENCE_COMMIT = 'a17df74681800840670757671990327444d3a2ee'
-EXTRACTOR_COMMIT = '0e1b35a5f60e7041c51b57a54cc36d815fe7adf2'
-REFERENCE_ID = 'appleiPodTouch4/n61-patcher@' + REFERENCE_COMMIT
+SOURCES = json.loads((ROOT / 'tools/source-origins.json').read_text())['dyld_sources']
+REFERENCE = SOURCES['n61-patcher']
+EXTRACTOR_URL = SOURCES['DyldExtractor']['repository']
+EXTRACTOR_COMMIT = SOURCES['DyldExtractor']['commit']
+REFERENCE_URL = REFERENCE['repository']
+REFERENCE_COMMIT = REFERENCE['commit']
+REFERENCE_ID = '/'.join(REFERENCE_URL.removesuffix('.git').split('/')[-2:]) + '@' + REFERENCE_COMMIT
 EXTRACTOR_PYTHON = ROOT / 'tools/venv/dyldextractor/bin/python3'
 
 

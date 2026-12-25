@@ -10,11 +10,14 @@ import subprocess
 import sys
 from pathlib import Path
 
+from project import ROOT
 from project.dyld.toolchain import EXTRACTOR_COMMIT, extractor_python, prepare_tools, prepare_runtime_toolchain
 
 
-REFERENCE_COMMIT = '26cf67d8283ebac0e9254e7d17df7c10d5040169'
-REFERENCE_ID = 'CelestialSayuki/n56-patcher@' + REFERENCE_COMMIT
+REFERENCE = json.loads((ROOT / 'tools/source-origins.json').read_text())['dyld_sources']['n56-patcher']
+REFERENCE_URL = REFERENCE['repository']
+REFERENCE_COMMIT = REFERENCE['commit']
+REFERENCE_ID = '/'.join(REFERENCE_URL.removesuffix('.git').split('/')[-2:]) + '@' + REFERENCE_COMMIT
 
 
 def rebuild(base, donor, paths, destination, reference):

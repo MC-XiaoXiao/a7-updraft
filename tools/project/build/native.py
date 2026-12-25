@@ -163,7 +163,7 @@ def bootstrap_python_dependencies(manifest):
             run([sys.executable, '-m', 'venv', environment])
         installed = environment / '.installed'
         packages = spec.get('python_packages', [])
-        stamp = json.dumps(packages) + '\n'
+        stamp = json.dumps({'ref': spec.get('ref'), 'archive': spec.get('archive'), 'packages': packages}) + '\n'
         if not installed.exists() or installed.read_text() != stamp:
             run([python, '-m', 'pip', 'install', *packages,
                  build_state.DEPS / name])

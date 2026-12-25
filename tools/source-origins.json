@@ -23,6 +23,20 @@
       "source": "Apple XNU 8020.140.41 with S5L8960X and Cyclone hardware support carried forward from the project's XNU 7195 port and Apple's xnu-4903.270.47"
     }
   },
+  "dyld_sources": {
+    "n61-patcher": {
+      "repository": "https://github.com/appleiPodTouch4/n61-patcher.git",
+      "commit": "a17df74681800840670757671990327444d3a2ee"
+    },
+    "n56-patcher": {
+      "repository": "https://github.com/CelestialSayuki/n56-patcher.git",
+      "commit": "26cf67d8283ebac0e9254e7d17df7c10d5040169"
+    },
+    "DyldExtractor": {
+      "repository": "https://github.com/arandomdev/DyldExtractor.git",
+      "commit": "0e1b35a5f60e7041c51b57a54cc36d815fe7adf2"
+    }
+  },
   "external_sources": [
     "tools/dependencies-a7.json",
     "ios/Versions.json",
