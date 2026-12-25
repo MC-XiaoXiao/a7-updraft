@@ -15,7 +15,7 @@ from project import ROOT
 from project.analysis import armv8
 from project.analysis.kernel_anchors import AnchorMismatch, anchored_address, linked_regions, locate, stock_regions
 from project.analysis.kernel_patch import relocate
-from project.analysis.native_abi import ProviderImage
+from project.abi.core import ProviderImage
 
 PROFILE = ROOT / 'patches/platforms/apple/s5l8960x/legacy-sep.json'
 KEYSTORE = 'com.apple.driver.AppleSEPKeyStore'
@@ -102,23 +102,3 @@ def audit(data: bytes, kernel, images: dict, source: Path | None = None, *, requ
                 reference=profile['source_repository'] + '@' + profile['source_commit'],
                 patch_count=len(changes), adapter_address=hex(cave), adapter_bytes=len(code),
                 providers=sorted(profile['required_providers']), hardware_verified=False)
-
-
-def apply(path: Path, source: Path) -> dict:
-    profile = json.loads(PROFILE.read_text())
-    locate(profile['anchors'], stock_regions(ProviderImage(source)))
-    data, kernel, images = armv8.context(path)
-    need(MARKER not in data, 'image is already patched; audit instead')
-    changes, cave, body = layout(data, kernel, images)
-    result = bytearray(data)
-    offset = kernel.offset(cave, len(body))
-    need(not any(data[offset:offset + len(body)]), 'adapter padding is not zero')
-    for patch in changes:
-        off = patch['offset']
-        need(data[off:off + len(patch['before'])] == patch['before'],
-             f"unexpected original bytes at {patch['address']:#x}")
-        result[off:off + len(patch['after'])] = patch['after']
-    result[offset:offset + len(body)] = body
-    report = audit(result, kernel, images, required=True)
-    path.write_bytes(result)
-    return report

@@ -1,0 +1,11 @@
+{
+  "kernel_provider": {
+    "native_bundles": [
+      "com.apple.driver.AppleBluetooth",
+      "com.apple.driver.AppleSamsungSerial",
+      "com.apple.driver.AppleOnboardSerial",
+      "com.apple.iokit.IOSerialFamily",
+      "com.apple.iokit.IOUserEthernet"
+    ]
+  }
+}

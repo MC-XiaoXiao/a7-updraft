@@ -1,5 +1,5 @@
 {
-  "abi": "display",
+  "abi_requires": ["apple.display_transport", "apple.mobile_graphics"],
   "additional_native_libraries_by_ios": {
     "14": ["com.apple.iokit.IOSurface"],
     "15": ["com.apple.iokit.IOSurface"]

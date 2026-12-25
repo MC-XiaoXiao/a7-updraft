@@ -93,7 +93,6 @@ static BOOL supportsMPSFamily(id device, SEL selector, MTLGPUFamily family)
                 "_ZN9MPSDevice12GetMPSDeviceEPU19objcproto9MTLDevice11objc_object");
             dlclose(core);
             // The lowest family query selects the native A8 implementation.
-            // See abi/{18H17,19H422}/mpsgraph-abi.json for the original calls.
 #if AGX_TARGET_HAS_METAL24
             const uintptr_t apple2Return = 0x518;
 #else

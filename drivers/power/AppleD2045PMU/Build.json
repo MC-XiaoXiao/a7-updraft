@@ -1,5 +1,5 @@
 {
-  "abi": "d2045-pmu",
+  "abi_requires": ["apple.d2045_pmu"],
   "vtable_checks": {
     "IOService": "IOService",
     "IOInterruptController": "IOInterruptController",

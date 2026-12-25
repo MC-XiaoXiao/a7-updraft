@@ -13,8 +13,8 @@ import time
 
 from project import ROOT
 from project.build.context import BUILD, KERNEL_FILE
-from project.analysis import clpc, legacy_sep, smartio
-from project.analysis.audio import MachOFile
+from project.abi.adapters import apply_build_adapters
+from project.abi.core import MachOFile
 from project.analysis.verify_kernelcache import validate
 from project.build.drivers import prepare
 
@@ -60,9 +60,7 @@ def package(base_manifest: Path, kernel: Path, output: Path) -> dict:
                        check=True, env=dict(os.environ, PYTHONPATH=str(ROOT / 'tools')),
                        stdout=log, stderr=subprocess.STDOUT)
     shutil.copy2(raw, image)
-    record['legacy_sep'] = legacy_sep.apply(image, source)
-    record['a7_smartio'] = smartio.apply(image, source)
-    record['a7_clpc'] = clpc.apply(image, source)
+    record.update(apply_build_adapters(('legacy-sep', 'smartio', 'clpc'), image, source))
     local = []
     for bundle in rebuilt:
         info = plistlib.loads((bundle / 'Info.plist').read_bytes())

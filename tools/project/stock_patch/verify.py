@@ -8,7 +8,7 @@ from xml.etree.ElementTree import ParseError
 from project.analysis import armv8, clpc, integrity, smartio
 from project.analysis import verify_kernelcache as structural
 from project.analysis.kernelcache import architecture_libraries
-from project.analysis.native_abi import inspect_classes
+from project.abi.core import inspect_classes
 
 from . import legacy_mesa, legacy_sep
 from project.build.firmware import load as load_firmware

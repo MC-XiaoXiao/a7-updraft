@@ -109,8 +109,7 @@
     "external_data_address_sites": 41,
     "external_data_symbols": 19,
     "external_data_addressing": "Mach-O GOT relocations for imported data and aliased parent vtable entries",
-    "control_identifier_adaptations": 11,
-    "control_identifier_evidence": "ControlABI.json"
+    "control_identifier_adaptations": 11
   },
   "system_tunings": {
     "author": "Apple Inc.",

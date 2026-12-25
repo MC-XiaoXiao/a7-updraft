@@ -3,7 +3,7 @@
 #include <libkern/c++/OSSymbol.h>
 #include <IOKit/IOLib.h>
 
-const OSSymbol *N51_WLAN_CHIP_FILES_DB __asm__("_n51_wifi_core_data_fffffff00893c240") =
+const OSSymbol *N51_WLAN_CHIP_FILES_DB __asm__("_wl_chip_files_db") =
     OSSymbol::withCStringNoCopy("FilesDB");
 
 OSDefineMetaClassAndAbstractStructors(AppleBCMWLANChipManager, OSObject)

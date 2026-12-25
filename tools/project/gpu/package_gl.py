@@ -266,15 +266,18 @@ def build_gl_components(driver: Path, support: Path, output: Path, *,
     files = {str(path.relative_to(root)): {
         'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'size': path.stat().st_size}
         for path in images}
+    cache_sha256 = None
+    cache_uuid = None
     if cache_path:
         with cache_path.open('rb') as stream:
             cache_sha256 = hashlib.file_digest(stream, 'sha256').hexdigest()
-    else:
-        cache_sha256 = branches.source['cache_sha256']
+    elif branches.source:
+        cache_uuid = branches.source.get('cache_uuid')
     return dict(source_driver_sha256=hashlib.sha256(driver.read_bytes()).hexdigest(),
         source_support_sha256=hashlib.sha256(support.read_bytes()).hexdigest(),
         baseline_sha256=hashlib.sha256(baseline.read_bytes()).hexdigest() if baseline else None,
-        source_cache_sha256=cache_sha256, target_build=target_build, files=files, gpum_imports=len(gpum),
+        source_cache_sha256=cache_sha256, source_cache_uuid=cache_uuid, target_build=target_build,
+        files=files, gpum_imports=len(gpum),
         resource_descriptor_size=descriptor_size,
         compiler_connection=connection, compiler_service=str(service_path),
         normalization=dict(driver=driver_record, support=support_record, compiler_service=service_record),

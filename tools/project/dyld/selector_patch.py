@@ -10,7 +10,7 @@ import json
 import struct
 
 from project import ROOT
-from project.analysis.native_abi import adrp_target, match_instructions
+from project.abi.core import adrp_target, match_instructions
 from project.dyld.image import commands
 from project.dyld.fixups import rebase_locations
 from project.dyld.recover import layout

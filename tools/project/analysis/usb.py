@@ -13,7 +13,7 @@ from project.build.context import BOARDS, BUILD, DEFAULT_BOARD
 from project.build.ipsw import mother_kernelcache
 from project.build.releases import ios_abi_major
 from project.analysis.kernelcache import architecture_libraries, architecture_property, closure, image_architecture, inspect
-from project.analysis.native_abi import ProviderImage, inspect_classes
+from project.abi.core import ProviderImage, inspect_classes
 from project.build.ios13 import parse
 
 

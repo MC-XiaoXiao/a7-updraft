@@ -1,4 +1,4 @@
-// Apple Inc. Legacy/native WLAN power report layouts. See PowerStatisticsABI.json.
+// Apple Inc. Legacy/native WLAN power report layouts.
 #include <stdint.h>
 #include <stddef.h>
 #include "NativeWiFiPowerStatistics.h"

@@ -304,7 +304,7 @@ def check_local_constants(images, inputs):
     return checked
 
 
-def validate(path, expected_ids=(), source=None, local=None, local_kexts=(), allow_empty_kexts=False, native_libraries=(), require_sep_ans19=False, kernel_recipes=()):
+def validate(path, expected_ids=(), source=None, local=None, local_kexts=(), allow_empty_kexts=False, native_libraries=(), require_sep_ans19=False, kernel_recipes=(), before_adapters=False):
     need(not native_libraries or source is not None, "private native library exposure requires the original source cache")
     data = path.read_bytes()
     kernel = Image(data)
@@ -394,12 +394,11 @@ def validate(path, expected_ids=(), source=None, local=None, local_kexts=(), all
         checks.append("local Kext scalar constants preserved outside explicit pointer relocation sites")
     check_kcgen_walk(data, kernel, images)
     checks.append("XNU KCGEN Kext header walk and terminal zero padding")
-    isa_report = isa.audit(data, kernel, images)
+    isa_report = isa.audit(data, kernel, images, source)
     checks.append("Kext ARMv8-A+CRC+Crypto ISA and regenerated static helpers")
     integrity_report = integrity.audit(data, images, source)
     checks.append("corecrypto final executable-section HMAC")
-    from project.analysis import legacy_sep
-    sep_report = legacy_sep.audit(data, kernel, images, source)
+    from project.abi.adapters import audit_build_adapters
     from project.analysis import kernel_patch
     recipes = list(kernel_recipes)
     if require_sep_ans19 and kernel_patch.PROFILE not in recipes:
@@ -408,16 +407,8 @@ def validate(path, expected_ids=(), source=None, local=None, local_kexts=(), all
                       for recipe in recipes]
     if recipe_reports:
         checks.append('Native SEP/ANS/APFS adapters regenerated from manifest source spans')
-    from project.analysis import clpc
-    clpc_report = clpc.audit(data, kernel, images, source)
-    if clpc_report['applied']:
-        checks.append("N51 CLPC event profile and relocated normal/analysis AMC adapters regenerated")
-    if sep_report['applied']:
-        checks.append("legacy SEP/APFS patches and relocated RPC adapters regenerated")
-    from project.analysis import smartio
-    smartio_report = smartio.audit(data, kernel, images, source)
-    if smartio_report['applied']:
-        checks.append("SmartIO embedded N51 firmware, loader length and pointer verified")
+    adapter_reports, adapter_checks = audit_build_adapters(data, kernel, images, source, local_kexts, before_adapters)
+    checks.extend(adapter_checks)
     if local:
         original = local.read_bytes()
         template = Image(original)
@@ -521,10 +512,11 @@ def validate(path, expected_ids=(), source=None, local=None, local_kexts=(), all
             "kext_count": len(kexts), "bundle_ids": sorted(by_id), "entry": hex(entry), "checks": checks,
             "isa": isa_report,
             "integrity": integrity_report,
-            "legacy_sep": sep_report,
+            "legacy_sep": adapter_reports["legacy_sep"],
+            "legacy_mesa": adapter_reports["legacy_mesa"],
             'kernel_patches': recipe_reports,
-            "a7_clpc": clpc_report,
-            "a7_smartio": smartio_report,
+            "a7_clpc": adapter_reports["a7_clpc"],
+            "a7_smartio": adapter_reports["a7_smartio"],
             "local_constants": local_constants,
             "native_library_exposures": sorted(native_libraries),
             "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest() if source else None,
@@ -535,6 +527,7 @@ def validate(path, expected_ids=(), source=None, local=None, local_kexts=(), all
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("kernelcache", type=Path)
+    parser.add_argument("--before-adapters", action="store_true")
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--expected-id", action="append", default=[])
     parser.add_argument("--source-kernelcache", type=Path)
@@ -546,7 +539,8 @@ def main():
     args = parser.parse_args()
     try:
         result = validate(args.kernelcache, args.expected_id, args.source_kernelcache, args.local_kernel,
-                          args.local_kext, args.allow_empty_kexts, args.native_library)
+                          args.local_kext, args.allow_empty_kexts, args.native_library,
+                          before_adapters=args.before_adapters)
     except (ValueError, KeyError, struct.error, OSError, UnicodeError, ETError) as error:
         result = {"status": "failed", "errors": [str(error)]}
     args.report.parent.mkdir(parents=True, exist_ok=True)

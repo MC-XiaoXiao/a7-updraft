@@ -1,5 +1,5 @@
 {
-  "abi": "baseband",
+  "abi_requires": ["apple.baseband"],
   "vtable_checks": {
     "AppleBasebandN41": "AppleBasebandN41",
     "AppleBasebandHSICDevice": "AppleBasebandHSICDevice",

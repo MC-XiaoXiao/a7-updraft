@@ -24,7 +24,7 @@
   "native_provider": {
     "class": "ApplePMGR",
     "bundle": "com.apple.driver.ApplePMGR",
-    "bindings": "Recovered from the selected image by tools/project/analysis/pmgr_abi.py",
+    "bindings": "Recovered from the selected image by tools/project/abi/families/power.py",
     "layout": "OSMetaClass size and recovered virtual count; compiler output checked against the selected provider",
     "retained_methods": "Opaque generated declarations link to original native bodies; no generic PMGR stubs",
     "dynamic_contracts": [

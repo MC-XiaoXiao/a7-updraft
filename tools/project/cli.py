@@ -21,7 +21,7 @@ BUILD_MODULES = {
     'drivers': 'project.build.drivers',
     'gpu': 'project.gpu.build',
     'gpu-userspace': 'project.gpu.package_stack',
-    'gpu-bindings': 'project.analysis.gpu_bindings',
+    'gpu-bindings': 'project.abi.families.ioaccel',
     'graphics-patch': 'project.build.graphics_patch',
     'ramdisk': 'project.build.ramdisk',
     'runtime-system': 'project.build.runtime_system',

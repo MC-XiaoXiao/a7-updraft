@@ -5,6 +5,7 @@
 #include "Template.h"
 #include <IOKit/IOLib.h>
 #include <libkern/libkern.h>
+#include <mach/vm_param.h>
 #include <sys/kdebug_kernel.h>
 
 void AppleVXE380DumpEncoderContext(void *context);
@@ -12,6 +13,14 @@ void AppleVXE380DumpEncoderContext(void *context);
 #pragma clang fp contract(off)
 
 #include "VXEAllocator.h"
+
+#if !VXE_HAS_KERN_OS_MALLOC
+extern "C" void *n51_vxe_alloc(size_t size) asm("_n51_vxe_alloc");
+extern "C" void *operator_new_impl(size_t size) asm("__Znwm");
+extern "C" void *n51_vxe_alloc(size_t size) {
+    return size ? operator_new_impl(size) : nullptr;
+}
+#endif
 
 namespace {
 inline UInt8 *at(void *p, UInt32 offset) { return static_cast<UInt8 *>(p) + offset; }
@@ -524,7 +533,7 @@ IOReturn AppleVXE380Driver::preinitializeContext(void *client, UInt16 width, UIn
         if (pipes) {
             UInt32 size = UInt32(SInt32(3U * width * height) >> 1);
             if (size <= 0x18000) size = 0x18000;
-            size = (size + 4095) & 0xfffff000;
+            size = (size + page_size - 1) & ~(page_size - 1);
             UInt64 index = 0;
             do {
                 auto *memory = reinterpret_cast<VXE380MemoryInfo *>(static_cast<UInt8 *>(client) + 6280 + index * 40);

@@ -131,11 +131,14 @@ def layout(image, source, directory):
                          dispatch={k: hex(v) for k, v in dispatch.items()})
 
 
-def audit(image, source, directory):
+def audit(image, source, directory, *, before_adapters=False):
     changes, report = layout(image, source, directory)
-    for pc, _, after in changes:
-        off = image.va_to_off(pc, len(after))
-        need(image.data[off:off + len(after)] == after, f'linked bytes differ at {pc:#x}')
+    for pc, before, after in changes:
+        expected = before if before_adapters else after
+        off = image.va_to_off(pc, len(expected))
+        need(image.data[off:off + len(expected)] == expected, f'linked bytes differ at {pc:#x}')
+    if before_adapters:
+        return dict(applied=False, imports=report["imports"])
     return report
 
 

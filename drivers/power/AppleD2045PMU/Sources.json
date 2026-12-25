@@ -45,7 +45,7 @@
     "class_size": 264,
     "virtual_count": 201,
     "subclass_virtual_count": 202,
-    "bindings": "tools/project/analysis/d2045_pmu_abi.py plus arm_function_abi.py, rtc_abi.py, pwm_abi.py and battery_abi.py; all native addresses are derived from the selected provider",
+    "bindings": "tools/project/abi/families/power.py; all native addresses are derived from the selected provider",
     "retained": [
       "I2C transport",
       "register locking",

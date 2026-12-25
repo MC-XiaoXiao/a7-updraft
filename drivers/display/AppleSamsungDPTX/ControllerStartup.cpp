@@ -131,7 +131,7 @@ bool AppleSamsungDPTXControllerS5L8960X::handleStart(IOService *provider)
         !addDebugProperty("ASSREnabled", this, dptx_debug_assr, nullptr)) return false;
     // The original S5L8960X capability methods expose no HDCP engine.
     setNativeField<UInt32>(DPTXNativeLayout::hdcpMask, 0);
-#if VERSION_MAJOR == 21
+#if DPTX_HAS_ROOT_DOMAIN
     IOPMrootDomain *root = getPMRootDomain();
     setNativeField(DPTXNativeLayout::rootDomain, root);
     if (!root || !root->registerInterestedDriver(this)) return false;

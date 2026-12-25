@@ -1,5 +1,4 @@
-/* Factory213/newContext216 follow the17H35 family ABI. See
- * abi/17H35/g3-gl-factory-abi.json for native bodies and binding provenance.
+/* Factory213/newContext216 follow the17H35 family ABI.
  */
 #include "AGXG3B0Accelerator.h"
 #include "IOAccel13EventMachine.h"

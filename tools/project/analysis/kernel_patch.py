@@ -15,7 +15,7 @@ import struct
 from project import ROOT
 from project.analysis import armv8, clpc
 from project.analysis.kernel_anchors import AnchorMismatch, anchored_address, linked_regions, locate, stock_regions
-from project.analysis.native_abi import adrp_target
+from project.abi.core import adrp_target
 
 PROFILE = ROOT / 'patches/platforms/apple/s5l8960x/sep-ans-generic-transfer.json'
 CATALOG = ROOT / 'patches/platforms/apple/s5l8960x/kernel.json'
@@ -32,7 +32,7 @@ def digest(data):
 
 def select(source: Path, members, catalogs=None) -> list[Path]:
     """Select provider layouts by their instruction records, independent of release."""
-    from project.analysis.native_abi import ProviderImage
+    from project.abi.core import ProviderImage
     from project.build.releases import ios_profile
 
     available = {member['bundle'] if isinstance(member, dict) else member for member in members}
@@ -249,22 +249,4 @@ def audit(data, kernel, images, source=None, *, required=False, profile_path=PRO
                   patches=[dict(name=p['name'], address=hex(p['address']), bytes=len(p['after']),
                                 sha256=digest(p['after'])) for p in changes],
                   source_recipe_headers_preserved=True, hardware_verified=False)
-    return report
-
-
-def apply(path: Path, source: Path, profile_path=PROFILE):
-    if json.loads(profile_path.read_text()).get('engine') == 'legacy_sep':
-        from project.analysis import legacy_sep
-
-        return legacy_sep.apply(path, source)
-    data, kernel, images = armv8.context(path)
-    changes, _ = layout(data, kernel, images, profile_path)
-    result = bytearray(data)
-    for change in changes:
-        offset, before = change['offset'], change['before']
-        need(data[offset:offset + len(before)] == before,
-             f"unexpected original bytes: {change['name']} at {change['address']:#x}")
-        result[offset:offset + len(change['after'])] = change['after']
-    report = audit(result, kernel, images, source, required=True, profile_path=profile_path)
-    path.write_bytes(result)
     return report

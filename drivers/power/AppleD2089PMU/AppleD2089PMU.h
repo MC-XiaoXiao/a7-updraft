@@ -1,9 +1,5 @@
 /* Apple Inc. AppleDialogPMU-884.260.9 / 16H88 D2089 hardware backend. */
 #pragma once
-#include <libkern/version.h>
-#if VERSION_MAJOR != 19 && VERSION_MAJOR != 21
-#error AppleD2089PMU requires Darwin 19 or 21 AppleDialogPMU ABI
-#endif
 #include "NativeD2045PMU.h"
 #include <IOKit/IOInterruptEventSource.h>
 

@@ -1,6 +1,5 @@
 /* AppleEmbeddedGPUDrivers133.6/158.9.8 binary-derived fence behavior.
  * A7 batch/queue semantics; IOKit, IOSurface and events use17H35.
- * Native provenance and private field layout: abi/17H35/g3-fence-abi.json.
  */
 #include "AGXG3Fence.h"
 #include <IOKit/IOLib.h>

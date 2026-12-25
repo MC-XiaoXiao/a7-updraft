@@ -12,7 +12,7 @@ import struct
 
 from project import ROOT
 from project.analysis import armv8
-from project.analysis.native_abi import ProviderImage, adrp_target, branch_target, match_instructions
+from project.abi.core import ProviderImage, adrp_target, branch_target, match_instructions
 
 PROFILE = ROOT / 'patches/platforms/apple/s5l8960x/clpc.json'
 BUNDLE = 'com.apple.driver.AppleT7000CLPC'
@@ -239,23 +239,3 @@ def audit(data: bytes, kernel, images: dict, source: Path | None = None, *, requ
                 patch_count=len(changes), adapter_address=hex(cave),
                 adapter_bytes=len(body) - len(MARKER) - LAYOUT_FIELDS.size,
                 reference=profile['reference'], native_abi_retained=True, hardware_verified=False)
-
-
-def apply(path: Path, source: Path) -> dict:
-    data, kernel, images = armv8.context(path)
-    need(BUNDLE in images and MARKER not in data, 'driver missing or already patched')
-    profile = native_profile(source)
-    changes, cave, body = layout(kernel, images, profile)
-    result = bytearray(data)
-    off = kernel.offset(cave, len(body))
-    need(not any(data[off:off + len(body)]), 'adapter padding is occupied')
-    for change in changes:
-        off = change['offset']
-        need(data[off:off + len(change['before'])] == change['before'],
-             f"unexpected native bytes at {change['address']:#x}")
-        result[off:off + len(change['after'])] = change['after']
-    off = kernel.offset(cave, len(body))
-    result[off:off + len(body)] = body
-    report = audit(result, kernel, images, required=True, profile=profile)
-    path.write_bytes(result)
-    return report

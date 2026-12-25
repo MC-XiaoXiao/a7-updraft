@@ -1,9 +1,9 @@
 """Restore a named function from the selected original firmware cache."""
 import struct
 
-from project.analysis.native_abi import adrp_target, branch_target
+from project.abi.core import adrp_target, branch_target
 from project.dyld.edit_image import image_location
-from project.dyld.recover import _function_starts, layout
+from project.dyld.image import function_starts, layout
 from project.build.graphics_patch import _symbol
 
 
@@ -16,8 +16,8 @@ def restore_function(data, reference, rule):
     source_text = next(s for s in source_sections if s['name'] == '__text')
     start = _symbol(data, header, rule['symbol'], text)
     source_start = _symbol(reference, source_header, rule['symbol'], source_text)
-    end = next(pc for pc in _function_starts(data, header) if pc > start)
-    source_end = next(pc for pc in _function_starts(reference, source_header) if pc > source_start)
+    end = next(pc for pc in function_starts(data, header) if pc > start)
+    source_end = next(pc for pc in function_starts(reference, source_header) if pc > source_start)
     if end - start != source_end - source_start:
         raise ValueError('The reference and selected function have different layouts')
 

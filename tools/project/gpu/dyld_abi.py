@@ -6,7 +6,7 @@ import json
 import mmap
 from pathlib import Path
 import struct
-from kernel_abi import MachO
+from project.abi.macho import MachO
 
 
 def _align(value, unit=0x1000):

@@ -9,7 +9,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 import struct
 from pathlib import Path
-from kernel_abi import MachO
+from project.abi.macho import MachO
 
 PAGE = 16384
 

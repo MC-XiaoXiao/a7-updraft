@@ -1,10 +1,14 @@
 {
-  "abi": "usb-ohci",
+  "abi_requires": [
+    "apple.usb_host"
+  ],
   "vtable_checks": {},
   "native_libraries": [
     "com.apple.driver.usb.AppleUSBHostT7000"
   ],
   "source_units": [
-    "AppleS5L8960XUSBOHCI.S"
+    {
+      "binary": "AppleS5L8960XUSBOHCI"
+    }
   ]
 }

@@ -1,5 +1,4 @@
 /* Common semantics of A7 dispatch wrappers8747814/8747924/8747a34.
- * Provenance and the native13 timer ABI are in g3-channel-dispatch-abi.json.
  */
 #include "AGXG3ChannelDispatch.h"
 #include "AGXG3Accelerator.h"

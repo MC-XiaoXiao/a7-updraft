@@ -1,7 +1,11 @@
 {
-  "abi": "wifi-device",
+  "abi_requires": [
+    "apple.usb_host"
+  ],
   "vtable_checks": {},
   "source_units": [
-    "AppleBCMWLANHSICDevice.S"
+    {
+      "binary": "AppleBCMWLANHSICDevice"
+    }
   ]
 }

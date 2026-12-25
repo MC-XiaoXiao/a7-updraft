@@ -3,6 +3,8 @@ import json
 import re
 import struct
 
+from project.abi.adapters import ADAPTERS
+
 from .identify import tcr_sites
 from .macho import (adrp_add, branch, branch_target, movwide, orr_imm, orr_mask, sysreg, u32, words)
 from .models import BinaryEdit, CustomPatchRecipe, PatchApplication
@@ -211,7 +213,7 @@ class PmapRegionOrder(Patch):
 KERNEL_PATCHES = frozenset(('bootstrap-aperture', 'pmap-region-order', 'tcr-ips36', 'hid1-cyclone',
                             't7001-hid8-trim', 'pe-identify-s5l8960x', 'monitor-call-stub',
                             'cpmu-cyclone', 'hid7-guard'))
-KEXT_PATCHES = frozenset(('legacy-sep', 'legacy-mesa', 'clpc', 'smartio'))
+KEXT_PATCHES = frozenset(ADAPTERS)
 
 
 def patches(soc, selected=None):

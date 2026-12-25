@@ -8,9 +8,7 @@ import tempfile
 from kernel_abi import MachO
 from gl_native import resolve_site
 from project import ROOT
-from project.analysis.native_abi import adrp_target, match_instructions
-
-from project import ROOT
+from project.abi.core import adrp_target, match_instructions
 
 SOURCE = ROOT / 'drivers/gpu/user/AGXMetal22Depth.S'
 PROFILE = ROOT / 'patches/platforms/apple/s5l8960x/metal-depth16-native.json'

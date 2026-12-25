@@ -1,0 +1,230 @@
+{
+  "family": "apple.embedded_audio",
+  "bindings": {
+    "__abi_audio_h01": {
+      "provider": "com.apple.driver.AppleARMPlatform",
+      "variants": [
+        {
+          "darwin": 21,
+          "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0003f4 aa0103e0 94000000/fc000000 b4000180 aa0003f3 aa1403e0 aa1303e1 92800002 94000000/fc000000 aa0003f4 f9400268 f9401508 aa1303e0 d63f0100 aa1403e0 a9417bfd"
+        },
+        {
+          "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0003f4 aa0103e0 94000000/fc000000 b4000160 aa0003f3 aa1403e0 aa1303e1 94000000/fc000000 aa0003f4 f9400268 f9401508 aa1303e0 d63f0100 aa1403e0 a9417bfd"
+        }
+      ]
+    },
+    "__abi_audio_h02": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "query": {
+        "strings": ["function-%s_master", "function-%s_active"]
+      }
+    },
+    "__abi_audio_h03": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "query": {
+        "symbols": ["__ZN27AppleSecondaryAudioFunction9metaClassE"],
+        "calls": ["__ZN15OSMetaClassBase12safeMetaCastEPKS_PK11OSMetaClass"],
+        "tail_shape": "ldr64_chain_2",
+        "max_size": 80
+      }
+    },
+    "__abi_audio_h04": {
+      "provider": "com.apple.driver.AppleCSEmbeddedAudio",
+      "variants": [
+        {
+          "darwin": 21,
+          "fingerprint": "a9bd57f6 a9014ff4 a9027bfd 910083fd aa0003f3 f9400008 f9441508 d63f0100 aa0003f4 f9400268 f9441908 aa1303e0 d63f0100 aa0003f5 f9400268 f943ed08 aa1303e0 d63f0100"
+        },
+        {
+          "fingerprint": "a9bd57f6 a9014ff4 a9027bfd 910083fd aa0003f3 f9400008 f9440d08 d63f0100 aa0003f4 f9400268 f9441108 aa1303e0 d63f0100 aa0003f5 f9400268 f943e508 aa1303e0 d63f0100"
+        }
+      ]
+    },
+    "__abi_audio_h05": {
+      "provider": "com.apple.driver.AppleCSEmbeddedAudio",
+      "variants": [
+        {
+          "darwin": 21,
+          "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0103f3 aa0003f4 34000141 3946aa88 34000108 aa1403e0 94000000/fc000000 32170001 f9400288 f943c508 aa1403e0 d63f0100 aa1403e0"
+        },
+        {
+          "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0103f3 aa0003f4 34000141 39468a88 34000108 aa1403e0 94000000/fc000000 32170001 f9400288 f943c508 aa1403e0 d63f0100 aa1403e0 aa1303e1 94000000/fc000000",
+          "alternate_fingerprint": "a9be4ff4 a9017bfd 910043fd aa0103f4 aa0003f3 34000141 39468a68 34000108 aa1303e0 94000000/fc000000 32170001 f9400268 f943c508 aa1303e0 d63f0100 aa1403e1 aa1303e0 94000000/fc000000"
+        }
+      ]
+    },
+    "__abi_audio_h07": {
+      "provider": "com.apple.driver.AppleCSEmbeddedAudio",
+      "query": {
+        "vslots": [33, 237, 239],
+        "max_calls": 0
+      }
+    },
+    "__abi_audio_h08": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "query": {
+        "symbols": ["__ZN27AppleSecondaryAudioFunction9metaClassE"],
+        "calls": ["__ZN15OSMetaClassBase12safeMetaCastEPKS_PK11OSMetaClass"],
+        "tail_shape": "cbz_indexed_load",
+        "max_size": 80
+      }
+    },
+    "__abi_audio_h09": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "fingerprint": "a9bf7bfd 910003fd f9407800 f9400008 f9409508 d63f0100 90000008/9f00001f f9400108/ffc003ff f9400101 94000000/fc000000 b4000060 a8c17bfd 14000000/fc000000 a8c17bfd d65f03c0"
+    },
+    "__abi_audio_h10": {
+      "provider": "com.apple.driver.AppleCS42L81Audio",
+      "fingerprint": "f9425800 d65f03c0"
+    },
+    "__abi_audio_h11": {
+      "provider": "com.apple.driver.AppleCS42L81Audio",
+      "fingerprint": "f9425808 b4000168 b944b808 52800049 7100091f 5280002a 1a88014a 7100051f 1a8a0129 7100003f 1a890100 d65f03c0"
+    },
+    "__abi_audio_h12": {
+      "provider": "com.apple.driver.AppleCS42L81Audio",
+      "fingerprint": "f9400000/ffc003ff f9400008 f9400101/ffc003ff d61f0020"
+    },
+    "__abi_audio_h13": {
+      "provider": "com.apple.iokit.AppleARMIISAudio",
+      "query": {
+        "strings": ["sample rate"],
+        "calls": ["__ZN15OSMetaClassBase12safeMetaCastEPKS_PK11OSMetaClass"]
+      }
+    },
+    "__abi_audio_h14": {
+      "provider": "com.apple.driver.AppleCS42L81Audio",
+      "variants": [
+        {
+          "darwin": 20,
+          "fingerprint": "d100c3ff a9014ff4 a9027bfd 910083fd aa0103f4 aa0003f3 b9000fff 910033e1 aa0203e0 94000000/fc000000 90000008/9f00001f f9400108/ffc003ff b9400108 121c7908 340001e0 34000128 52980780 72a0a480 aa1303e1 52800022 d2800003 52800044 d2800005 94000000/fc000000 b9400fe2 aa1303e0 aa1403e1 94000000/fc000000"
+        },
+        {
+          "darwin": 21,
+          "fingerprint": "d100c3ff a9014ff4 a9027bfd 910083fd aa0103f4 aa0003f3 b9000fff 910033e1 aa0203e0 94000000/fc000000 90000008/9f00001f f9400108/ffc003ff b9400108 121c7908 340001e0 34000128 52980780 72a0a480 aa1303e1 52800022 d2800003 52800044 d2800005 94000000/fc000000 b9400fe2 aa1303e0 aa1403e1 94000000/fc000000"
+        },
+        {
+          "fingerprint": "d100c3ff a9014ff4 a9027bfd 910083fd aa0103f4 aa0003f3 910033e1 aa0203e0 94000000/fc000000 90000008/9f00001f f9400108/ffc003ff b9400108 121c7908 340001e0 34000128 52980780 72a0a480 aa1303e1"
+        }
+      ]
+    },
+    "__abi_audio_h15": {
+      "provider": "com.apple.driver.AppleCS42L81Audio",
+      "fingerprint": "7100043f 540001c0 7100083f 540002e1 b9400008/ffc003ff 6b02011f 54000289 f9400008/ffc003ff 8b224009 39400121/ffc003ff f9400109 f9437123 aa0803e0 52800042 d61f0060",
+      "alternate_fingerprint": "7100043f 540001c0 7100083f 540002e1 b9400008/ffc003ff 6b02011f 54000289 f9400008/ffc003ff 8b224009 39400121/ffc003ff f9400109 f9437123 52800042 aa0803e0 d61f0060"
+    },
+    "__abi_audio_h16": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "variants": [
+        {
+          "darwin": 20,
+          "fingerprint": "d10103ff a90157f6 a9024ff4 a9037bfd 9100c3fd aa0403f3 aa0303f4 aa0203f5 f9407400 f9400008 f9409508 d63f0100 90000008/9f00001f 91000108/ffc003ff f9400101 94000000/fc000000 b9000fff b4000120 910033e3"
+        },
+        {
+          "darwin": 21,
+          "fingerprint": "d10103ff a90157f6 a9024ff4 a9037bfd 9100c3fd aa0403f3 aa0303f4 aa0203f5 f9407400 f9400008 f9409508 d63f0100 90000008/9f00001f 91000108/ffc003ff f9400101 94000000/fc000000 b9000fff b4000120 910033e3"
+        },
+        {
+          "fingerprint": "d10103ff a90157f6 a9024ff4 a9037bfd 9100c3fd aa0403f3 aa0303f4 aa0203f5 f9407400 f9400008 f9409508 d63f0100 90000008/9f00001f 91000108/ffc003ff f9400101 94000000/fc000000 b4000120 910033e3"
+        }
+      ]
+    },
+    "__abi_audio_h17": {
+      "provider": "com.apple.driver.AppleCS42L81Audio",
+      "fingerprint": "a9bd57f6 a9014ff4 a9027bfd 910083fd aa0203f3 aa0103f5 aa0003f4 90000008/9f00001f f9400108/ffc003ff b9400108 721c791f 54000120 3952aa84 3952a683 3952a282 52980680 72a0a480 aa1403e1"
+    },
+    "__abi_audio_h18": {
+      "provider": "com.apple.driver.AppleCSEmbeddedAudio",
+      "fingerprint": "b9416c00 d65f03c0"
+    },
+    "__abi_audio_h19": {
+      "provider": "com.apple.driver.AppleCSEmbeddedAudio",
+      "variants": [
+        {
+          "darwin": 21,
+          "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0003f3 f9400008 f943f908 52801001 52800002 d63f0100 90000008/9f00001f f9400108/ffc003ff b9400108 721c791f 54000120 52960200 72a0a480 aa1303e1 d2800002"
+        },
+        {
+          "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0003f3 f9400008 f943f108 52801001 52800002 d63f0100 90000008/9f00001f f9400108/ffc003ff b9400108 721c791f 54000120 52960200 72a0a480 aa1303e1 d2800002"
+        }
+      ]
+    },
+    "__abi_audio_h20": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "query": {
+        "strings": ["at-scale-xxxx"]
+      }
+    },
+    "__abi_audio_h21": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "query": {
+        "strings": ["MikeyBus channel 1N"]
+      }
+    },
+    "__abi_audio_h22": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "fingerprint": "a9bd57f6 a9014ff4 a9027bfd 910083fd aa0403f3 aa0303f4 aa0203f5 aa0103f6 b40002c5 34000355 d3607ec8 93407ea9 9ac90d08 340000d3 93407e89 9b097ca9 93407e6a 9aca0d29"
+    },
+    "__abi_audio_h23": {
+      "provider": "com.apple.iokit.IOMikeyBusFamily",
+      "fingerprint": "aa0103e2 d2c00021 14000000/fc000000"
+    },
+    "__abi_ctor_AppleCSSPIAudio": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "structor": {
+        "class": "AppleCSSPIAudio",
+        "index": 0
+      }
+    },
+    "__abi_dtor_AppleCSSPIAudio": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "structor": {
+        "class": "AppleCSSPIAudio",
+        "index": 1
+      }
+    },
+    "__abi_ctor_AppleCSHTDCodecMikey": {
+      "provider": "com.apple.driver.AppleCSEmbeddedAudio",
+      "structor": {
+        "class": "AppleCSHTDCodecMikey",
+        "index": 0
+      }
+    },
+    "__abi_dtor_AppleCSHTDCodecMikey": {
+      "provider": "com.apple.driver.AppleCSEmbeddedAudio",
+      "structor": {
+        "class": "AppleCSHTDCodecMikey",
+        "index": 1
+      }
+    },
+    "__abi_ctor_AppleCSCodecLineOutMikeyBus": {
+      "provider": "com.apple.driver.AppleCS42L81Audio",
+      "structor": {
+        "class": "AppleCSCodecLineOutMikeyBus",
+        "index": 0
+      }
+    },
+    "__abi_dtor_AppleCSCodecLineOutMikeyBus": {
+      "provider": "com.apple.driver.AppleCS42L81Audio",
+      "structor": {
+        "class": "AppleCSCodecLineOutMikeyBus",
+        "index": 1
+      }
+    },
+    "__abi_audio_h24": {
+      "provider": "com.apple.driver.AppleCS42L81Audio",
+      "variants": [
+        {
+          "darwin": 21,
+          "fingerprint": "a9bb67fa a9015ff8 a90257f6 a9034ff4 a9047bfd 910103fd aa0203f7 aa0003f3 f9400008 f9433908 d2800002 d63f0100 aa0003f4 94000000/fc000000 b4000760 aa0003f5 d3507ef8"
+        },
+        {
+          "fingerprint": "a9bb67fa a9015ff8 a90257f6 a9034ff4 a9047bfd 910103fd aa0203f7 aa0003f3 f9400008 f9433908 d2800002 d63f0100 aa0003f4 94000000/fc000000 b4000760 aa0003f5 52800018 d3507ef9"
+        }
+      ]
+    },
+    "__mh_execute_header": {
+      "symbol": "__mh_execute_header"
+    }
+  }
+}

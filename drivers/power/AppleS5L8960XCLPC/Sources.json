@@ -20,7 +20,7 @@
   "native_provider": {
     "bundle": "com.apple.driver.AppleT7000CLPC",
     "class": "AppleCLPC",
-    "bindings": "tools/project/analysis/clpc_abi.py",
+    "bindings": "tools/project/analysis/clpc.py (native_profile())",
     "status": "Complete native object graph retained; Cyclone event IDs and N51 normal/analysis AMC differences adapted after prelink"
   },
   "hardware_verified": true,

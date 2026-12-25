@@ -1,4 +1,4 @@
-// Apple Inc. Legacy/native IOReport counter layouts; ChipStatisticsABI.json.
+// Apple Inc. Legacy/native IOReport counter layouts.
 #include <stdint.h>
 #include "NativeWiFiChipStatistics.h"
 

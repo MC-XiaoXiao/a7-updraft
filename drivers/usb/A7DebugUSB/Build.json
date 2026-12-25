@@ -1,5 +1,31 @@
 {
-  "abi": "usb",
+  "abi_requires": ["apple.usb_debug"],
+  "vtable_checks": {
+    "IOService": "IOService",
+    "A7DebugUSB": "IOService"
+  },
+  "conflicts_with": [
+    "com.apple.driver.AppleSynopsysOTGDevice"
+  ],
+  "variants": {
+    "peripheral": {
+      "replaces_native": [
+        "com.apple.driver.AppleSynopsysOTGDevice"
+      ],
+      "personality_overrides": {
+        "A7DebugUSB": {
+          "set": {
+            "IOProviderClass": "AppleEmbeddedUSBNub",
+            "IONameMatch": "usb-device,s5l8960x",
+            "A7DebugUSBPeripheralOnly": true
+          },
+          "remove": [
+            "IOProbeScore"
+          ]
+        }
+      }
+    }
+  },
   "source_units": [
     "A7DebugUSB.c",
     "ConsoleLog.c",

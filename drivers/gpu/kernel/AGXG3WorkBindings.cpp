@@ -1,4 +1,4 @@
-/* A7 work attachment methods; binary provenance in g3-work-abi.json.
+/* A7 work attachment methods.
  * Public memory-map and clock interfaces use17H35, with source-owned inputs.
  */
 #include "AGXG3WorkBindings.h"

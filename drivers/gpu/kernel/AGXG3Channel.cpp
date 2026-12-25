@@ -1,5 +1,4 @@
-/* AppleEmbeddedGPUDrivers133.6 G3 channel data/lifetime; binary provenance
- * is pinned in abi/17H35/g3-channel-abi.json.
+/* AppleEmbeddedGPUDrivers133.6 G3 channel data/lifetime.
  */
 #include "AGXG3Channel.h"
 #include "AGXG3Service.h"

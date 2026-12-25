@@ -1,5 +1,10 @@
 {
-  "abi": "pmgr",
+  "abi_requires": ["apple.pmgr"],
+  "vtable_checks": {
+    "IOService": "IOService",
+    "ApplePMGR": "ApplePMGR",
+    "AppleS5L8960XPMGR": "ApplePMGR"
+  },
   "source_units": [
     "AppleS5L8960XPMGR.cpp"
   ]

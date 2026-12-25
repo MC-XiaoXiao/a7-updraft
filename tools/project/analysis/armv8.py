@@ -9,7 +9,7 @@ Embedded records let the verifier regenerate and check every replacement.
 """
 from project import ROOT
 from project.analysis.kernelcache import darwin_version
-from project.analysis.native_abi import match_instructions
+from project.abi.core import ProviderImage, match_instructions
 from project.build.context import SRC
 from project.build.releases import ios_abi_major
 import argparse
@@ -458,11 +458,35 @@ def known_data(blob, bundle, address=0, *, ios_major=None):
     return sorted(generic + result)
 
 
-def scan(data, images):
+def direct_entries(blob):
+    entries = set()
+    for i, (word,) in enumerate(struct.iter_unpack('<I', blob)):
+        if word & 0x7c000000 == 0x14000000:
+            imm, bits = word & 0x3ffffff, 26
+        elif word & 0xff000010 == 0x54000000 or word & 0x7e000000 == 0x34000000:
+            imm, bits = (word >> 5) & 0x7ffff, 19
+        elif word & 0x7e000000 == 0x36000000:
+            imm, bits = (word >> 5) & 0x3fff, 14
+        else:
+            continue
+        entries.add(4 * (i + imm - ((imm >> (bits - 1)) << bits)))
+    return entries
+
+
+def branch_gap(blob, off, baseline):
+    # Only an isolated non-baseline word after a non-fallthrough B or BR.
+    if not off or off + 8 > len(blob):
+        return False
+    prev, _, following = struct.unpack_from('<3I', blob, off - 4)
+    return (prev & 0xfffffc1f == 0xd61f0000 or prev & 0xfc000000 == 0x14000000) and baseline.decode(following)
+
+
+def scan(data, images, source=None):
     ios_major = ios_abi_major(darwin_version(data))
     baseline, extended = Decoder(), Decoder(True)
     changes, exclusions = [], []
     count = 0
+    provider = None
     for bundle, image in sorted(images.items()):
         for sec in image.sections:
             if not sec['flags'] & 0x80000400:
@@ -474,6 +498,7 @@ def scan(data, images):
                            + native_encoding_constraints(blob, bundle, ios_major))
             for off, size, label in spans:
                 exclusions.append(dict(bundle=bundle, address=sec['vm']+off, size=size, kind=label))
+            stock = None
             for off in range(0, len(blob), 4):
                 if any(a <= off < a+n for a, n, _ in spans):
                     continue
@@ -481,6 +506,17 @@ def scan(data, images):
                 word = struct.unpack_from('<I', blob, off)[0]
                 if baseline.decode(word):
                     continue
+                if source and branch_gap(blob, off, baseline):
+                    if provider is None:
+                        provider = ProviderImage(source)
+                    if bundle in provider.kexts:
+                        if stock is None:
+                            stock = provider.read(*provider.section(bundle, sec['segment'].encode(), sec['name'].encode()))
+                            entries = direct_entries(stock) | direct_entries(blob)
+                        if (off not in entries or extended.decode(word) is None) and stock[off-4:off+4] == blob[off-4:off+4]:
+                            exclusions.append(dict(bundle=bundle, address=sec['vm']+off, size=4, kind='stock-branch-gap'))
+                            count -= 1
+                            continue
                 asm = extended.decode(word)
                 require(asm is not None, f'{bundle}: undecodable executable word {word:#010x} at {sec["vm"]+off:#x}')
                 require(instruction_kind(word) is not None,
@@ -504,10 +540,10 @@ def align(n, a=16384):
     return (n+a-1) & -a
 
 
-def lower(path):
+def lower(path, source=None):
     data, kernel, images = context(path)
     require(not any(s['name'] == SEGMENT for s in kernel.segments), 'cache already has ARMv8 helpers; verify instead of rewriting')
-    changes, exclusions, scanned = scan(data, images)
+    changes, exclusions, scanned = scan(data, images, source)
     if not changes:
         return dict(profile=PROFILE, patched=0, scanned_words=scanned)
     require(b'MI6_ARMV8_AOT_V1\0' in data,
@@ -544,8 +580,8 @@ def lower(path):
                 helpers_bytes=len(code), counts=dict(collections.Counter(r['mnemonic'] for r in changes)))
 
 
-def audit(data, kernel, images):
-    changes, exclusions, count = scan(data, images)
+def audit(data, kernel, images, source=None):
+    changes, exclusions, count = scan(data, images, source)
     require(not changes, f'ISA gate: {len(changes)} unlowered ARMv8.1+ instructions')
     segment = next((s for s in kernel.segments if s['name'] == SEGMENT), None)
     if segment is None:
@@ -581,7 +617,7 @@ def audit(data, kernel, images):
         cursor += len(body)
     require(cursor == code['vm']+code['size'] and seen, 'unaccounted/empty ARMv8 helper code')
     # Re-scan the restored image so deleting a record cannot hide an instruction.
-    originals, original_exclusions, original_count = scan(restored, images)
+    originals, original_exclusions, original_count = scan(restored, images, source)
     require(originals == [{k: r[k] for k in ('bundle', 'address', 'offset', 'word', 'mnemonic')} for r in manifest['patches']],
             'ARMv8 manifest does not cover the original instruction set')
     return dict(profile=PROFILE, patched=len(seen), scanned_words=count, helpers_bytes=code['size'],
@@ -597,7 +633,7 @@ def audit_source(data, kernel, images, original, source_meta, source_kexts):
     verified separately from constant data and never treated as AOT patches.
     """
     ios_major = ios_abi_major(source_meta['darwin_version'])
-    baseline = Decoder()
+    baseline, extended = Decoder(), Decoder(True)
     meta_section = next((s for s in kernel.sections if s['segment'] == SEGMENT and s['name'] == '__patches'), None)
     records = []
     if meta_section:
@@ -644,6 +680,7 @@ def audit_source(data, kernel, images, original, source_meta, source_kexts):
                                 f'{bundle}: ISA-preserved source span {label} was modified')
                     constants += len(data_spans)
                     native_constraints += len(constraint_spans)
+                    entries = None
                     for relative in range(0, len(blob), 4):
                         if any(a <= relative < a+n for a, n, _ in spans):
                             continue
@@ -651,6 +688,13 @@ def audit_source(data, kernel, images, original, source_meta, source_kexts):
                         if baseline.decode(word):
                             continue
                         site = (bundle, target['vm']+relative)
+                        if branch_gap(blob, relative, baseline):
+                            if entries is None:
+                                entries = direct_entries(blob)
+                            dest = images[bundle].offset(site[1]-4, 8)
+                            if (relative not in entries or extended.decode(word) is None) and data[dest:dest+8] == blob[relative-4:relative+4]:
+                                native_constraints += 1
+                                continue
                         r = records_by_site.get(site)
                         require(r is not None and r['word'] == word,
                                 f'{bundle}: source ISA extension lacks matching static patch at {site[1]:#x}')
@@ -666,15 +710,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode', choices=('scan', 'lower', 'verify'))
     parser.add_argument('kernelcache', type=Path)
+    parser.add_argument('--source-kernelcache', type=Path)
     args = parser.parse_args()
+    source = args.source_kernelcache
     if args.mode == 'lower':
-        result = lower(args.kernelcache)
+        result = lower(args.kernelcache, source)
     else:
         data, kernel, images = context(args.kernelcache)
         if args.mode == 'verify':
-            result = audit(data, kernel, images)
+            result = audit(data, kernel, images, source)
         else:
-            changes, exclusions, count = scan(data, images)
+            changes, exclusions, count = scan(data, images, source)
             result = dict(profile=PROFILE, scanned_words=count, patches=changes, exclusions=exclusions,
                           counts=dict(collections.Counter(r['mnemonic'] for r in changes)))
     print(json.dumps(result, indent=2))

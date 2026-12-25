@@ -19,13 +19,7 @@ struct SamsungDPTXInterruptBus {
     }
     void serviceIRQ(IODPDevice *device) { device->handleServiceIRQ(0); }
     bool immediateHPD() { return controller->nativeField<bool>(DPTXNativeLayout::immediateHPD); }
-    UInt32 timerMode() {
-#if VERSION_MAJOR == 19
-        return controller->nativeSlot194();
-#else
-        return controller->nativeSlot193();
-#endif
-    }
+    UInt32 timerMode() { return controller->getDisplayType(); }
     IOAVAsyncEventSource *hpd() { return controller->nativeField<IOAVAsyncEventSource *>(DPTXNativeLayout::hpd); }
     IOAVAsyncEventSource *addition() { return controller->nativeField<IOAVAsyncEventSource *>(DPTXNativeLayout::addition); }
     void cancelAddition() { addition()->cancelPending(); }

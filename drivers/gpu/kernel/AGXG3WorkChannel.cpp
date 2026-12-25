@@ -1,5 +1,4 @@
-/* A7 submit31 semantics on the 17H35 family slot33. See g3-channel-abi.json
- * and the complete donor TA/render functions pinned by the work ABI records.
+/* A7 submit31 semantics on the 17H35 family slot33.
  */
 #include "AGXG3WorkChannel.h"
 #include "AGXG3Accelerator.h"

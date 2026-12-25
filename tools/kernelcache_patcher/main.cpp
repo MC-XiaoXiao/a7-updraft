@@ -77,7 +77,8 @@ static bool verify_and_publish(const char* output, const char* source, const cha
     fflush(nullptr);
     pid_t lowering_child = fork();
     if (lowering_child == 0) {
-        execlp("python3", "python3", lowerer.c_str(), "lower", temporary.data(), static_cast<char*>(nullptr));
+        execlp("python3", "python3", lowerer.c_str(), "lower", temporary.data(),
+            "--source-kernelcache", source, static_cast<char*>(nullptr));
         perror("Cannot execute required ARMv8 ISA lowerer");
         _exit(127);
     }
@@ -119,6 +120,7 @@ static bool verify_and_publish(const char* output, const char* source, const cha
     if (kernel_only)
         arguments.push_back("--allow-empty-kexts");
     else {
+        arguments.push_back("--before-adapters");
         arguments.push_back("--source-kernelcache");
         arguments.push_back(source);
     }

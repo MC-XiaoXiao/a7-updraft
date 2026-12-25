@@ -1,5 +1,4 @@
 /* Complete16H88 G3_B0 render record/dependency/register/stream stages; retained13 logging API.
- * Exact native ranges and hashes: abi/17H35/g3-render-firmware-work-abi.json.
  */
 #include "AGXG3RenderFirmwareWork.h"
 #include "AGXG3FirmwareImage.h"

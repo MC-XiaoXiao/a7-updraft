@@ -3,7 +3,7 @@
   "source_dir": "../kernel",
   "include_dirs": ["{generated}"],
   "info_plist": "AGXG3.Info.plist",
-  "abi": "gpu",
+  "abi_requires": ["apple.ioaccel"],
   "source_units": [
     "AGXG3MemoryLayout.c",
     "AGXG3Packets.c",

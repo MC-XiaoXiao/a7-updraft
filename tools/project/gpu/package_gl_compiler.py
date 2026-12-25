@@ -14,6 +14,7 @@ from package_compiler import (COMPILER_RESOURCES, compiler_branches, legacy_depe
                               private_pipeline_library)
 from package_user import unpack_trust_container
 from private_llvm_symbols import isolate_image
+from project.abi.core import macho_segments
 from project.build.binary_patch import sign
 from project.build.ios13 import trust_container
 from project.build.ramdisk import overlay_trustcache
@@ -27,9 +28,13 @@ def redirect_glvm(core, backend):
     data = core.read_bytes()
     assert data.count(SYSTEM_GLVM) == 1
     assert len(PRIVATE_GLVM) <= len(SYSTEM_GLVM)
+    offset = data.index(SYSTEM_GLVM)
+    address = next(vm + (offset - foff) for vm, _, foff, fsz in macho_segments(data).values()
+                   if foff <= offset < foff + fsz)
     backend.write_bytes(data.replace(SYSTEM_GLVM, PRIVATE_GLVM.ljust(len(SYSTEM_GLVM), b'\0')))
     sign(backend)
     backend.chmod(0o755)
+    return address
 
 
 def package(core, llvm, frontend, cache, isolation, boot_manifest, output):
@@ -50,7 +55,7 @@ def package(core, llvm, frontend, cache, isolation, boot_manifest, output):
     # 1a2932d34 dlopen(...,5), 1a2932d9c invokes GenerateIR(context,...).
     # System13 GLVM 1aab59280 parses into that context with LLVM13;
     # donor GLVM 1a25360e0 uses LLVM12. No IR objects may cross versions.
-    redirect_glvm(core, backend)
+    backend_address = redirect_glvm(core, backend)
 
     provider = framework / 'A7LLVM'
     shutil.copyfile(llvm, provider)
@@ -84,7 +89,7 @@ def package(core, llvm, frontend, cache, isolation, boot_manifest, output):
         size=p.stat().st_size, sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in images},
         sources={str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in (core, llvm, frontend)},
         normalization=dict(frontend=frontend_record, llvm=llvm_record,
-            backend=dict(address='0x1a29d0244', before=SYSTEM_GLVM[:-1].decode(),
+            backend=dict(address=hex(backend_address), before=SYSTEM_GLVM[:-1].decode(),
                          after=PRIVATE_GLVM[:-1].decode(), instructions_changed=False)),
         code_directories=hashes, trust_modules=len(modules), installed=False,
         hardware_verified=False, authorship='Original Apple 16H88 code; private compiler closure metadata')

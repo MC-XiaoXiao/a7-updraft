@@ -1,5 +1,5 @@
-/* A7 work-image reconstruction. Binary provenance and exact write ranges:
- * abi/17H35/g3-work-abi.json. Public IOKit objects remain on the iOS13 ABI.
+/* A7 work-image reconstruction.
+ * Public IOKit objects remain on the iOS13 ABI.
  */
 #include "AGXG3Work.h"
 #include <string.h>

@@ -9,7 +9,7 @@ class IOGraphicsAccelerator2;
 class IOAccelMemoryMap;
 
 /* 17H35 IOAcceleratorFamily2 private base. Definitions are retained native
- * bodies, bound by project.analysis.gpu_bindings. Opaque declarations reserve
+ * bodies. Opaque declarations reserve
  * the real virtual slots for unrecovered methods.
  */
 class IOAccelTask : public OSObject {

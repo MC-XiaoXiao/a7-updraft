@@ -2,7 +2,7 @@
 import re
 import struct
 
-from project.analysis.native_abi import inspect_classes
+from project.abi.core import inspect_classes
 from .macho import adrp_add, decode_movwide, u32
 from .models import MotherKernelInfo
 

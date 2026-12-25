@@ -187,12 +187,17 @@ def source_path(spec: dict) -> Path:
     return firmware_input(spec['input']) if 'input' in spec else (ROOT / spec['path']).resolve()
 
 
+def _manifest_records(path, key):
+    manifest = json.loads((ROOT / path).read_text())
+    records = manifest[key]
+    return manifest, records if isinstance(records, list) else [records]
+
+
 def _references(group: dict) -> list[dict]:
     references = [*group.get('files', ()), *({'path': path} for path in group.get('paths', ()))]
     if 'manifest' in group:
-        manifest = json.loads((ROOT / group['manifest']).read_text())
-        records = manifest[group['manifest_key']]
-        references.extend(records if isinstance(records, list) else [records])
+        _, records = _manifest_records(group['manifest'], group['manifest_key'])
+        references.extend(records)
     return references
 
 

@@ -12,7 +12,7 @@ Single integrated IOKit kext replacing the standalone PMU, RTC, PWM, and charger
 ## Platform Functions & ABI
 
 - `Functions.cpp` / `Regulators.h` implement `GPIO`, `GPIc`, `pmuL`, `pmuA`, `adcI/T/V`, `STAT`, `pmuR`, `chrg`, and the 19-entry LDO table (including touch LDO15).
-- Parent layouts and vtable counts are extracted dynamically from the target kernelcache (`tools/project/analysis/d2045_pmu_abi.py`); never copy `16H88` object offsets or vtable slots into iOS 13+.
+- Parent layouts and vtable counts are extracted dynamically from the target kernelcache (`tools/project/abi/families/power.py`); never copy `16H88` object offsets or vtable slots into iOS 13+.
 
 ## Build
 

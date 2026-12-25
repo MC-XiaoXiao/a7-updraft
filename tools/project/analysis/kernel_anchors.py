@@ -1,7 +1,7 @@
 """Locate native instruction windows inside selected kext segments."""
 from functools import cache
 
-from project.analysis.native_abi import match_instructions
+from project.abi.core import match_instructions
 
 
 class AnchorMismatch(ValueError):

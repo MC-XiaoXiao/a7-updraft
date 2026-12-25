@@ -1,5 +1,5 @@
 {
-  "abi_by_ios": {"13": "dptx", "15": "dptx"},
+  "abi_requires": ["apple.dptx"],
   "native_libraries": [
     "com.apple.driver.AppleANXDPTX"
   ],

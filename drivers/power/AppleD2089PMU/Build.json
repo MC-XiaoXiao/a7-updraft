@@ -1,5 +1,5 @@
 {
-  "abi_by_ios": {"13": "d2089-pmu", "15": "d2089-pmu"},
+  "abi_requires": ["apple.d2045_pmu", "apple.d2089_pmu"],
   "vtable_checks": {
     "IOService": "IOService",
     "IOInterruptController": "IOInterruptController",

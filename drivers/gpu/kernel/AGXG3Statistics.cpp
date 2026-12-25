@@ -1,5 +1,4 @@
 /* A7 statistics message handler877c630 on native13 IOReporter APIs.
- * Binary provenance and source/native field mapping: g3-statistics-abi.json.
  */
 #include "AGXG3Statistics.h"
 #include <IOKit/IOKernelReporters.h>

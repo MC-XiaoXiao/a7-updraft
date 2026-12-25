@@ -16,7 +16,7 @@
     "class": "AppleSOCTuner",
     "bundle": "com.apple.driver.AppleT7000SOCTuner",
     "library_metadata": "The shared packager explicitly declares this selected native bundle as a private library at its own CFBundleVersion; the source cache lacks OSBundleCompatibleVersion",
-    "bindings": "Recovered from the selected iOS 13 image at build time by tools/project/analysis/native_abi.py",
+    "bindings": "Recovered from the selected iOS 13 image at build time by tools/project/abi/families/power.py",
     "layout": "Size from OSMetaClass; inherited slots from XNU headers; five added virtual methods verified against the provider"
   },
   "validation": {

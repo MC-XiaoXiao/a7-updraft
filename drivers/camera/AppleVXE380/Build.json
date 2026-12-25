@@ -1,5 +1,7 @@
 {
-  "abi": "vxe",
+  "abi_requires": [
+    "apple.iosurface"
+  ],
   "vtable_checks": {
     "IOService": "IOService",
     "IOUserClient": "IOUserClient",
@@ -14,7 +16,7 @@
     "ClientSessions.cpp",
     "Commands.cpp",
     "Context.cpp",
-    "ContextEntry.S",
+    {"binary": "ContextEntry"},
     "DPB.cpp",
     "DPBCommon.cpp",
     "DPBSoftwareRC.cpp",
@@ -30,7 +32,7 @@
     "MemoryInfo.cpp",
     "Power.cpp",
     "RateControl.cpp",
-    "RateControlSetup.S",
+    {"binary": "RateControlSetup"},
     "Scheduling.cpp",
     "Security.cpp",
     "Start.cpp",

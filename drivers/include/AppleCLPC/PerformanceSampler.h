@@ -1,5 +1,5 @@
 /* Input records for the retained native CLPC performance sampler.
- * tools/project/analysis/clpc_abi.py validates the selected provider's
+ * tools/project/analysis/clpc.py (native_profile()) validates the selected provider's
  * record-reading contract before these bindings may be used by a driver.
  */
 #pragma once

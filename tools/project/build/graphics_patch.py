@@ -8,11 +8,10 @@ import struct
 import tempfile
 
 from project import ROOT
-from project.analysis.native_abi import adrp_target
+from project.abi.core import adrp_target
 from project.build.context import PATCH_DIR
 from project.dyld.edit_image import image_location
-from project.dyld.image import commands
-from project.dyld.recover import _function_starts, _stub_symbols, layout
+from project.dyld.image import commands, function_starts, stub_symbols, layout
 
 
 DEFAULT_PROFILE = PATCH_DIR / 'graphics.json'
@@ -85,7 +84,7 @@ def _branch(word, address, target):
 
 
 def _epilogue(data, header, text, symbol, function, offset, body_end, expected):
-    starts = list(_function_starts(data, header))
+    starts = list(function_starts(data, header))
     function_end = next((start for start in starts if start > function), text['vm'] + text['size'])
     stop = offset + function_end - function
     if function not in starts or body_end > stop:
@@ -138,7 +137,7 @@ def resolve_patch(data, rule, directory):
         after[at:at + 4] = data[start:start + 4]
 
     branches = replace.get('branches', {})
-    stubs = _stub_symbols(data, header) if branches else {}
+    stubs = stub_symbols(data, header) if branches else {}
     for index, name in branches.items():
         branch_at = 4 * int(index)
         if not 0 <= branch_at < len(after):

@@ -1,5 +1,5 @@
 /* A7 start8740734..87408ac and stop87425f8..8742648; higher13 page
- * rounding/normal sizing from6872e08..687308c. See g3-stamp-tables-abi.json.
+ * rounding/normal sizing from6872e08..687308c.
  */
 #include "AGXG3StampTables.h"
 #include "AGXG3Accelerator.h"

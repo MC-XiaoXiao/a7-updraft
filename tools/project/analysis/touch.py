@@ -10,7 +10,7 @@ import struct
 
 from project import ROOT
 from project.analysis.kernelcache import architecture_property, matching_personalities
-from project.analysis.native_abi import ProviderImage, match_instructions
+from project.abi.core import ProviderImage, match_instructions
 from project.build.context import BUILD, board_profile
 from project.build.ios13 import parse
 from project.build.touch_firmware import read_mtprops, stage as stage_watchdog

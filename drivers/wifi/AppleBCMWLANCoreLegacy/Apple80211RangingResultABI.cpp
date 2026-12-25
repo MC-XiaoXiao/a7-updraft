@@ -4,8 +4,10 @@
 #include "NativeWiFiCoreLayout.h"
 
 #if N51_WLAN_RANGING_RECORD_BYTES > 288
-extern "C" uintptr_t n51_wifi_family_post_primary_legacy(void *, uint64_t, void *, size_t);
-extern "C" uintptr_t n51_wifi_family_post_virtual_legacy(void *, uint64_t, void *, size_t);
+extern "C" uintptr_t n51_wifi_family_post_primary_legacy(void *, uint64_t, void *, size_t)
+    __asm__("_n51_wifi_family_post_primary_legacy_d" N51_WLAN_EVENT_ABI);
+extern "C" uintptr_t n51_wifi_family_post_virtual_legacy(void *, uint64_t, void *, size_t)
+    __asm__("_n51_wifi_family_post_virtual_legacy_d" N51_WLAN_EVENT_ABI);
 extern "C" uintptr_t n51_wifi_native_primary_ranging_event(void *, uint64_t, void *, size_t);
 extern "C" uintptr_t n51_wifi_native_virtual_ranging_event(void *, uint64_t, void *, size_t);
 

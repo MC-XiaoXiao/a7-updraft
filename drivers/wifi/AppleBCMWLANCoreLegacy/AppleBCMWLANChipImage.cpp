@@ -3,7 +3,7 @@
 #include <IOKit/IOLib.h>
 
 extern "C" void n51_wifi_chip_log(OSObject *, const char *, ...)
-    __asm__("_n51_wifi_user_native_fffffff005f568b8");
+    __asm__("_wl_log_level1");
 
 OSDefineMetaClassAndStructors(AppleBCMWLANChipImage, OSObject)
 
@@ -164,24 +164,24 @@ IOReturn AppleBCMWLANChipImage::invoke(OSObject *owner, Action action)
 extern "C" {
 AppleBCMWLANChipImage *n51_create_chip_image(UInt64 capacity, const LegacyImageRanges *ranges,
                                            OSObject *logger, UInt64 alignment)
-    __asm__("_n51_wifi_core_code_fffffff00806e5b8");
+    __asm__("_wl_chip_image_create");
 AppleBCMWLANChipImage *n51_create_chip_image(UInt64 capacity, const LegacyImageRanges *ranges,
                                            OSObject *logger, UInt64 alignment)
 { return AppleBCMWLANChipImage::create(capacity, ranges, logger, alignment); }
 IOReturn n51_prepare_image_mapping(AppleBCMWLANChipImage *object, task_t task, LegacyImageMap *output)
-    __asm__("_n51_wifi_core_code_fffffff00806e688");
+    __asm__("_wl_chip_image_prepare_mapping");
 IOReturn n51_prepare_image_mapping(AppleBCMWLANChipImage *object, task_t task, LegacyImageMap *output)
 { return object->prepareMapping(task, output); }
 IOReturn n51_complete_image_mapping(AppleBCMWLANChipImage *object, const LegacyImageMap *input)
-    __asm__("_n51_wifi_core_code_fffffff00806e8bc");
+    __asm__("_wl_chip_image_complete_mapping");
 IOReturn n51_complete_image_mapping(AppleBCMWLANChipImage *object, const LegacyImageMap *input)
 { return object->completeMapping(input); }
 IOReturn n51_invoke_chip_image(AppleBCMWLANChipImage *object, OSObject *owner, AppleBCMWLANChipImage::Action action)
-    __asm__("_n51_wifi_core_code_fffffff00806ea8c");
+    __asm__("_wl_chip_image_invoke");
 IOReturn n51_invoke_chip_image(AppleBCMWLANChipImage *object, OSObject *owner, AppleBCMWLANChipImage::Action action)
 { return object->invoke(owner, action); }
 IOReturn n51_inspect_chip_image(AppleBCMWLANChipImage *object, OSObject *owner, AppleBCMWLANChipImage::Action action)
-    __asm__("_n51_wifi_core_code_fffffff00806eaa4");
+    __asm__("_wl_chip_image_inspect");
 IOReturn n51_inspect_chip_image(AppleBCMWLANChipImage *object, OSObject *owner, AppleBCMWLANChipImage::Action action)
 { return object->invoke(owner, action); }
 }

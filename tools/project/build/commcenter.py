@@ -12,19 +12,18 @@ import mmap
 from pathlib import Path
 import struct
 import subprocess
-import sys
 
-ROOT = Path(__file__).resolve().parents[3]
-sys.path[:0] = [str(ROOT/'tools/project/gpu'), str(ROOT/'tools')]
-from dyld_abi import Cache
-from kernel_abi import MachO
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
-from standalone_macho import PAGE, align
+
+from project import ROOT
+from project.abi.macho import MachO
+from project.gpu.dyld_abi import Cache
+from project.gpu.standalone_macho import PAGE, align
 
 from project.build.context import PATCH_DIR
 from project.dyld.cache import uleb
 from project.dyld.fixups import bindings, encode_uleb
-from project.dyld.recover import _function_starts
+from project.dyld.image import function_starts
 from project.build.macho_locations import Image
 
 HERE = PATCH_DIR
@@ -176,7 +175,7 @@ def personality_lsda(image, locations, address):
 
 
 def loader_extent(donor, origin):
-    return next(pc for pc in _function_starts(donor.data) if pc > origin) - origin
+    return next(pc for pc in function_starts(donor.data) if pc > origin) - origin
 
 
 def relocate_loader(old, new, origin, start, targets, data_targets, external):
@@ -382,7 +381,7 @@ def generate(cache, donor, out, *, profile=None):
 
 def prepare_candidate(source, patches, out, donor, profile):
     from project.build.shared_cache_patch import rehash
-    from project.build.ramdisk import code_directory_hashes
+    from project.build.signing import code_directory_hashes
 
     with source.open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_COPY) as data:
         signature_offset, capacity = struct.unpack_from('<QQ', data, 40)

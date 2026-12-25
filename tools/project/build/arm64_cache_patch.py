@@ -3,10 +3,9 @@ from __future__ import annotations
 
 import struct
 
-from project.analysis.native_abi import adrp_target, branch_target, match_instructions
+from project.abi.core import adrp_target, branch_target, match_instructions
 from project.dyld.edit_image import image_location
-from project.dyld.image import commands
-from project.dyld.recover import _function_starts, _stub_symbols, layout
+from project.dyld.image import commands, function_starts, stub_symbols, layout
 from project.build.graphics_patch import _branch, _symbol
 
 
@@ -32,7 +31,7 @@ def resolve_injection(data, rule):
             start, end = region['vm'], region['vm'] + region['size']
             if 'symbol' in anchor:
                 start = _symbol(data, header, anchor['symbol'], text)
-                end = next((address for address in _function_starts(data, header) if address > start), end)
+                end = next((address for address in function_starts(data, header) if address > start), end)
             matches = match_instructions([(start, data[offset(start):offset(start) + end - start])],
                                          anchor['fingerprint'])
             if len(matches) != 1:
@@ -44,7 +43,7 @@ def resolve_injection(data, rule):
                               if (s['segment'], s['name']) == ('__TEXT', '__text'))
             address = _symbol(data, other, anchor['symbol'], other_text)
         elif 'stub' in anchor:
-            matches = [address for address, symbol in _stub_symbols(data, header).items()
+            matches = [address for address, symbol in stub_symbols(data, header).items()
                        if symbol == anchor['stub']]
             if len(matches) != 1:
                 raise ValueError(f'{name}: expected one imported stub, found {len(matches)}')

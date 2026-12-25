@@ -17,8 +17,8 @@
   "native_provider": {
     "build": "19H422",
     "bundle": "com.apple.driver.AppleDialogPMU",
-    "binding_generator": "tools/project/analysis/d2089_pmu_abi.py",
-    "base_binding_generator": "tools/project/analysis/d2045_pmu_abi.py",
+    "binding_generator": "tools/project/abi/families/power.py",
+    "base_binding_generator": "tools/project/abi/families/power.py",
     "parent_size": 264,
     "parent_virtual_count": 204,
     "subclass_virtual_count": 205,

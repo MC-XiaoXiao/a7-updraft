@@ -1,5 +1,4 @@
 /* Recovered from iPhone6,1 16H88 AGXG3, with an ABI-independent writer.
- * Sources and instruction addresses: abi/16H88/firmware-packets.json.
  * This emits A7 firmware words; submission is owned by the iOS 13 queue.
  */
 #include "AGXG3Packets.h"

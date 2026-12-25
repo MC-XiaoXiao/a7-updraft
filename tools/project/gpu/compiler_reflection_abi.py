@@ -3,7 +3,7 @@ import json
 import struct
 
 from project import ROOT
-from project.analysis.native_abi import match_text
+from project.abi.core import match_text
 
 
 PROFILE = ROOT / 'patches/platforms/apple/s5l8960x/agx-compiler-reflection.json'

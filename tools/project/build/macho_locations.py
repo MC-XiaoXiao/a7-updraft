@@ -1,9 +1,8 @@
 """Resolve patch locations and ARM64 operands in the supplied Mach-O image."""
 import struct
 
-from project.analysis.native_abi import adrp_target, branch_target, match_instructions
-from project.dyld.image import commands
-from project.dyld.recover import _function_starts, _stub_symbols, layout
+from project.abi.core import adrp_target, branch_target, match_instructions
+from project.dyld.image import commands, function_starts, stub_symbols, layout
 
 
 class Image:
@@ -59,7 +58,7 @@ class Image:
                 start, end = section['vm'], section['vm'] + section['size']
                 if 'symbol' in rule:
                     start = self.symbol(rule['symbol'])
-                    end = next((pc for pc in _function_starts(self.data, self.header) if pc > start), end)
+                    end = next((pc for pc in function_starts(self.data, self.header) if pc > start), end)
                 raw = self.read(start, end - start)
                 if 'fingerprint' in rule:
                     matches = match_instructions([(start, raw)], rule['fingerprint'])
@@ -91,7 +90,7 @@ class Image:
             elif 'symbol' in rule:
                 address = self.symbol(rule['symbol'])
             elif 'stub' in rule:
-                address, = (pc for pc, symbol in _stub_symbols(self.data, self.header).items()
+                address, = (pc for pc, symbol in stub_symbols(self.data, self.header).items()
                             if symbol == rule['stub'])
             elif 'section' in rule:
                 section = self.section(rule['section'])
@@ -118,7 +117,7 @@ class Image:
                 address = pc + ((displacement ^ 0x100000) - 0x100000)
             elif 'function' in rule:
                 point = resolve(rule['function'])
-                address = max(pc for pc in _function_starts(self.data, self.header) if pc <= point)
+                address = max(pc for pc in function_starts(self.data, self.header) if pc <= point)
             else:
                 address = resolve(rule['anchor'])
             address += rule.get('offset', 0)

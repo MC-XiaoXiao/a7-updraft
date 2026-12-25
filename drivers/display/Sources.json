@@ -121,7 +121,6 @@
       "Events.cpp",
       "Frames.cpp"
     ],
-    "test": "drivers/display/tests/test_pipeline_build.py",
     "compiled_arm64_executions": 146,
     "startup_and_cleanup_cases": 30,
     "dma_pages_allocated_zeroed_completed_and_released": 448,
@@ -279,7 +278,6 @@
       "SwapValidation.cpp",
       "Capabilities.cpp"
     ],
-    "test": "drivers/display/tests/test_pipeline_build.py",
     "iokit_structors": "OSDeclareAbstractStructors / OSDefineMetaClassAndAbstractStructors",
     "primary_virtual_slots_checked": 367,
     "native_parent_bytes": 37400,
@@ -647,7 +645,6 @@
       "H4DisplayPipe.h",
       "H4DisplayPipe.cpp"
     ],
-    "test": "drivers/display/tests/test_panel_completion.py",
     "original_function": "0xfffffff0081fba78",
     "selected_common_function": "0xfffffff006d7787c",
     "native_swap_gate_field": 2936,
@@ -682,7 +679,6 @@
     ],
     "entry": "N51H4DisplayPipe::startH4Hardware",
     "original_function": "0xfffffff0081e01dc",
-    "test": "drivers/display/tests/test_pipeline_build.py",
     "compiled_startup_cases": 8,
     "cases": [
       "No inherited iBoot timings",
@@ -738,8 +734,7 @@
       "ControllerTiming.cpp",
       "ControllerCapabilities.cpp"
     ],
-    "abi_generator": "tools/project/analysis/mobile_controller_abi.py",
-    "test": "drivers/display/tests/test_mobile_backlight.py",
+    "abi_generator": "tools/project/abi/families/display/mobile_controller.py",
     "original_submission": "0xfffffff0081f5638",
     "original_backlight": "0xfffffff0081f838c",
     "original_backlight_lookup": "0xfffffff0081f298c",
@@ -804,7 +799,7 @@
     "hardware_verified": false,
     "h4_power_packets_compared_with_stock_mmio": true,
     "controller_object_cases": 12,
-    "controller_objects_abi_generator": "tools/project/analysis/controller_objects_abi.py",
+    "controller_objects_abi_generator": "tools/project/abi/families/display/controller_objects.py",
     "controller_objects_common_aliases": 12,
     "native_aap_dpb_dither_factories_and_initializers_executed": true,
     "native_ioav_subclass_initializer_executed": true,
@@ -821,7 +816,7 @@
     "controller_boot_snapshot_fields_and_mmio_match_stock": true,
     "controller_boot_snapshot_applied_to_runtime_configuration": false,
     "controller_boot_snapshot_applied_to_initial_runtime_state": true,
-    "controller_runtime_abi_generator": "tools/project/analysis/controller_runtime_abi.py",
+    "controller_runtime_abi_generator": "tools/project/abi/families/display/controller_runtime.py",
     "controller_runtime_entry": "N51MobileDisplayPipe::startHardware",
     "controller_runtime_cases": 9,
     "controller_runtime_original_executions": 9,
@@ -882,7 +877,7 @@
     "gamma_table_cache_outputs_and_mmio_match_stock": true,
     "gamma_table_native_dpb_packing_and_unpacking_executed": true,
     "gamma_table_startup_restore_connected_after_runtime_initialization": true,
-    "controller_startup_abi_generator": "tools/project/analysis/controller_startup_abi.py",
+    "controller_startup_abi_generator": "tools/project/abi/families/display/controller_startup.py",
     "controller_pm_registration_cases": 4,
     "controller_pm_registration_original_executions": 4,
     "controller_pm_registration_order_and_two_state_payload_match_stock": true,
@@ -1257,7 +1252,6 @@
     "pixel_backlight_joined_source_executions": 20,
     "pixel_backlight_joined_original_executions": 20,
     "pixel_backlight_policy_backend_test_h4_frame_submission_executed": false,
-    "pixel_backlight_h4_frame_submission_connection_test": "drivers/display/tests/test_pipeline_build.py",
     "pixel_backlight_h4_frame_submission_connection_scope": "Current and mixed pending/current BGRA UI0/UI1/NV12 frames, followed by actual selected iOS 13 successful completion/current ownership transfer and current-only resubmission; source H4/Mobile policy, native DPB, source/stock MMU and FIFO executed; native trace/reporting, descriptor completion, public IOKit and existing DPB resources isolated",
     "controller_ioav_factory_before_boot_arguments": true,
     "controller_ioav_native_reference_factory": "0xfffffff00667c200",
@@ -1565,7 +1559,7 @@
       "ColorDriver.h",
       "ColorDriver.cpp"
     ],
-    "abi_generator": "tools/project/analysis/color_abi.py",
+    "abi_generator": "tools/project/abi/families/display/color.py",
     "native_class": "IOMFBColorManagerDriver_Impl",
     "native_instance_bytes": 1120,
     "source_instance_bytes": 1168,
@@ -1588,9 +1582,7 @@
     ],
     "gain_capability_slot_54": 1,
     "original_gain_capability_slot_52": 1,
-    "capability_comparison_test": "drivers/display/tests/test_mobile_backlight.py",
     "native_initializer_with_corrected_capabilities_executed": true,
-    "corrected_capabilities_initializer_test": "drivers/display/tests/test_mobile_backlight.py",
     "corrected_capabilities_initializer_cases": 1,
     "corrected_capabilities_initializer_final_encoding": [
       6,
@@ -1632,7 +1624,7 @@
       "A7Profile.h",
       "A7Profile.cpp"
     ],
-    "abi_generator": "tools/project/analysis/profile_abi.py",
+    "abi_generator": "tools/project/abi/families/display/profile.py",
     "interface_slots": 31,
     "native_profile_bytes": 36568,
     "native_override_counter": 36560,
@@ -1728,7 +1720,6 @@
     "original_program": "0xfffffff0081e3f5c",
     "original_inactive_helper": "0xfffffff0081e98b8",
     "original_disable_fetch_helper": "0xfffffff0081e7300",
-    "test": "drivers/display/tests/test_pipeline_build.py",
     "compiled_original_comparison_cases": 6,
     "ordinary_transaction_states": [
       "Idle",
@@ -1828,8 +1819,7 @@
   },
   "swap_validation_restoration": {
     "source": "AppleH4DisplayPipe/SwapValidation.cpp",
-    "abi_generator": "tools/project/analysis/swap_validation_abi.py",
-    "test": "drivers/display/tests/test_mobile_backlight.py",
+    "abi_generator": "tools/project/abi/families/display/swap_validation.py",
     "original_entry": "0xfffffff0081e69c8",
     "original_helpers": {
       "regions": "0xfffffff0081e68a4",
@@ -1878,8 +1868,7 @@
       "AppleH4DisplayPipe/ControllerCapabilities.cpp",
       "AppleH4DisplayPipe/ControllerObjects.cpp"
     ],
-    "abi_generator": "tools/project/analysis/controller_objects_abi.py",
-    "test": "drivers/display/tests/test_mobile_backlight.py",
+    "abi_generator": "tools/project/abi/families/display/controller_objects.py",
     "original_yflip_publication": "0xfffffff0081e7af0",
     "original_subtitle_capacity_publication": "0xfffffff0081f2f68",
     "original_block_query": "0xfffffff0081f8f80",
@@ -1915,7 +1904,6 @@
     "native_common_start_hardware_scope": "Default A7 profile state; actual common startHardware/stop/free, with public IOKit resources, function-parent registration, object base lifecycle, reporter factory and H4 acquisition/halt isolated"
   },
   "native_framework_lifecycle": {
-    "test": "drivers/display/tests/test_mobile_backlight.py",
     "source_entry_points": [
       "N51MobileDisplayPipe::init",
       "N51MobileDisplayPipe::start",
@@ -1977,7 +1965,6 @@
       "idle_timer": 37376
     },
     "scope": "Default A7 profile state; actual common startHardware/stop/free, with public IOKit resources, function-parent registration, object base lifecycle, reporter factory and H4 acquisition/halt isolated",
-    "joined_source_h4_stop_test": "drivers/display/tests/test_pipeline_build.py",
     "joined_source_h4_and_native_parent_stop_executed": true,
     "joined_stop_current_surface_release_is_native": true,
     "joined_stop_full_native_startup_executed": false,
@@ -1986,7 +1973,6 @@
   },
   "h4_video_component_query": {
     "source": "AppleH4DisplayPipe/Capabilities.cpp",
-    "test": "drivers/display/tests/test_mobile_backlight.py",
     "original_entry": "0xfffffff0081e3408",
     "original_slot": 321,
     "ios13_slot": 281,
@@ -2008,7 +1994,7 @@
       "AppleH4DisplayPipe/IOAV.h",
       "AppleH4DisplayPipe/IOAV.cpp"
     ],
-    "abi_generator": "tools/project/analysis/ioav_abi.py",
+    "abi_generator": "tools/project/abi/families/display/ioav.py",
     "abi_provider": "iPad5,1 iOS 13.7 17H35 arm64",
     "native_class": "IOAVHandlerInternalDisplay",
     "native_prefix_bytes": 80,
@@ -2036,7 +2022,6 @@
     },
     "source_ownership": "Retain provider and queued handler/interface; remove notifiers and close under gate at stop; skip late matches; release each task hold after dispatch",
     "native_reuse": "Interface match/termination, preferred color/timing selection, configuration and cleanup; existing IOAsynchronousScheduler factory/default-action start",
-    "test": "drivers/display/tests/test_pipeline_build.py",
     "verification": "local/display/tests/native-pipeline/verification.json",
     "source_adapter_native_shutdown_and_free_executed": true,
     "provider_and_notifier_references_balanced": true,
@@ -2058,7 +2043,7 @@
   },
   "controller_pm_notifier_ownership": {
     "source": "AppleH4DisplayPipe/ControllerStartup.cpp",
-    "abi_generator": "tools/project/analysis/controller_startup_abi.py",
+    "abi_generator": "tools/project/abi/families/display/controller_startup.py",
     "abi_provider": "iPad5,1 iOS 13.7 17H35 arm64",
     "source_member_cleared_before_remove": true,
     "source_calls_remove_without_extra_release": true,
@@ -2083,7 +2068,7 @@
   },
   "native_framebuffer_stop_connection": {
     "source_entry": "N51MobileDisplayPipe::stop",
-    "abi_generator": "tools/project/analysis/framebuffer_abi.py",
+    "abi_generator": "tools/project/abi/families/display/framebuffer.py",
     "native_contract": {
       "pipe_stop": "0xfffffff006d79b60",
       "framebuffer_stop": "0xfffffff006680c8c",
@@ -2101,7 +2086,6 @@
       "source_requires_physical_halt_before_native_stop": true,
       "private_aliases_added": 0
     },
-    "test": "drivers/display/tests/test_pipeline_build.py",
     "verification": "local/display/tests/native-pipeline/verification.json",
     "source_physical_halt_and_dma_release_before_native_stop": true,
     "current_reference_preserved_until_native_stop": true,
@@ -2121,8 +2105,7 @@
     "backing_descriptor_materialization_isolated": true
   },
   "native_boot_region_connection": {
-    "abi_generator": "tools/project/analysis/boot_framebuffer_abi.py",
-    "test": "drivers/display/tests/test_pipeline_build.py",
+    "abi_generator": "tools/project/abi/families/display/boot_framebuffer.py",
     "native_contract": {
       "root_field": 2928,
       "cache_field": 3248,
@@ -2205,10 +2188,6 @@
     "direct_mmio_not_parameter_fifo": true,
     "separate_from_h6_output_dither": true,
     "original_arm64_differential_executions": 6,
-    "tests": [
-      "drivers/display/tests/test_original_h4_video.py",
-      "drivers/display/tests/test_pipeline_build.py"
-    ],
     "connection": {
       "property_cases": 6,
       "source_slot": 266,
@@ -2241,7 +2220,6 @@
     "debug_permission_endpoint": "PE_i_can_has_debugger",
     "debug_disallowed_result": "Success with zero register value",
     "unpowered_result": "kIOReturnNoPower, no MMIO",
-    "test": "drivers/display/tests/test_pipeline_build.py",
     "evidence": {
       "cases": 8,
       "source_slot": 280,
@@ -2258,8 +2236,7 @@
   "native_frequency_owner_connection": {
     "source": "AppleH4DisplayPipe/Startup.cpp::initializeH4Hardware",
     "override": "AppleH4DisplayPipe/H4DisplayPipe.cpp::updateDownscaleLimit",
-    "abi_generator": "tools/project/analysis/display_startup_abi.py",
-    "test": "drivers/display/tests/test_pipeline_build.py",
+    "abi_generator": "tools/project/abi/families/display/display_startup.py",
     "native_contract": {
       "entry": "0xfffffff006d780a0",
       "provider_field": 2976,
@@ -2327,7 +2304,6 @@
       "calibration_property": "primary-calibration-matrix",
       "gamut_property": "artwork-display-gamut"
     },
-    "test": "drivers/display/tests/test_native_profile_abi.py::test_source_profile_factories_routing_and_attachment",
     "native_color_initializer_cases": 3,
     "n51_product": {
       "gamut": "sRGB",
@@ -2398,7 +2374,6 @@
       "ApplePinotLCD/ApplePinotLCD.cpp",
       "ApplePinotLCD/Sequence.h"
     ],
-    "test": "drivers/display/tests/test_pipeline_build.py",
     "evidence": {
       "source_search_and_gated_publish_executed": true,
       "source_pinot_start_and_function_publication_executed": true,
@@ -2547,14 +2522,13 @@
       "AppleH4DisplayPipe/MobileDisplayPipe.h"
     ],
     "abi_generators": [
-      "tools/project/analysis/controller_runtime_abi.py",
-      "tools/project/analysis/framebuffer_abi.py"
+      "tools/project/abi/families/display/controller_runtime.py",
+      "tools/project/abi/families/display/framebuffer.py"
     ],
     "original_query": "0xfffffff0081f23b0",
     "original_function": "0xfffffff0081f32cc",
     "original_setter": "0xfffffff0081f230c",
     "original_aap_strength": "0xfffffff0082007f0",
-    "test": "drivers/display/tests/test_mobile_backlight.py",
     "verification": "local/display/tests/mobile-controller/verification.json",
     "evidence": {
       "contract": {
@@ -2747,13 +2721,12 @@
   "clcd_state_query": {
     "source": "AppleH4DisplayPipe/ControllerCapabilities.cpp",
     "abi_generators": [
-      "tools/project/analysis/framebuffer_abi.py",
-      "tools/project/analysis/controller_runtime_abi.py"
+      "tools/project/abi/families/display/framebuffer.py",
+      "tools/project/abi/families/display/controller_runtime.py"
     ],
     "original_function": "0xfffffff0081f2510",
     "original_slot": 324,
     "native_slot": 284,
-    "test": "drivers/display/tests/test_mobile_backlight.py",
     "verification": "local/display/tests/mobile-controller/verification.json",
     "log": "local/display/tests/clcd-state-build.log",
     "evidence": {
@@ -3556,7 +3529,6 @@
     ],
     "production_build_entry": "./project.sh build drivers --board n51ap --driver AppleS5L8960XPMGR --driver AppleS5L8960XSOCTuner --driver AppleD2045PMU --driver AppleSamsungMIPIDSI --driver AppleChestnutDisplayPMU --driver ApplePinotLCD --driver AppleH4DisplayPipe",
     "test_production_compiler": "project.build.drivers.build_sources",
-    "test": "drivers/display/tests/test_pipeline_build.py",
     "verification": "local/display/tests/native-pipeline/verification.json",
     "verification_key": "h4_source_service_base.full_mobile_lifecycle",
     "log": "local/display/tests/full-mobile-lifecycle-build.log",
@@ -3714,7 +3686,7 @@
       "AppleH4DisplayPipe/ControllerPower.cpp",
       "AppleH4DisplayPipe/MobileDisplayPipe.h"
     ],
-    "abi_generator": "tools/project/analysis/controller_objects_abi.py",
+    "abi_generator": "tools/project/abi/families/display/controller_objects.py",
     "original_save_entry": "0xfffffff0081f54d0",
     "original_save_slot": 359,
     "original_restore_entry": "0xfffffff0081f5524",
@@ -3750,8 +3722,8 @@
       "AppleH4DisplayPipe/H6Driver.h"
     ],
     "abi_generators": [
-      "tools/project/analysis/controller_timing_abi.py",
-      "tools/project/analysis/adbe_abi.py"
+      "tools/project/abi/families/display/controller_timing.py",
+      "tools/project/abi/families/display/adbe.py"
     ],
     "original_entry": "0xfffffff0081f60dc",
     "original_slot": 351,
@@ -3796,8 +3768,8 @@
   "common_color_state_connection": {
     "source": "AppleH4DisplayPipe/ControllerColor.cpp",
     "abi_generators": [
-      "tools/project/analysis/framebuffer_abi.py",
-      "tools/project/analysis/controller_runtime_abi.py"
+      "tools/project/abi/families/display/framebuffer.py",
+      "tools/project/abi/families/display/controller_runtime.py"
     ],
     "original_entries": {
       "apply": "0xfffffff0081f6fc4",

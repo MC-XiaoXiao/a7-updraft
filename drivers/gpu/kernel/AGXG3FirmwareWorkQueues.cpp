@@ -1,5 +1,4 @@
 /* AppleEmbeddedGPUDrivers133.6 TA/3D/CL wire format, on native13 memory/gate.
- * Exact original functions are pinned in g3-firmware-work-queues-abi.json.
  */
 #include "AGXG3FirmwareWorkQueues.h"
 #include "AGXG3FirmwareImage.h"

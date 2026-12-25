@@ -12,8 +12,7 @@ import json
 from pathlib import Path
 import struct
 
-from project.analysis import armv8
-from project.analysis.native_abi import ProviderImage, adrp_target, canonical_mov, canonical_moves, match_instructions
+from project.abi.core import ProviderImage, adrp_target, canonical_mov, canonical_moves, match_instructions
 from project.build.firmware import load
 
 BUNDLE = 'com.apple.driver.AppleT7000SmartIO'
@@ -173,26 +172,6 @@ def _audit(data, kernel, images, host, *, required=False, packaged=None) -> dict
 def audit(data, kernel, images, source: Path | None = None, *, required=False) -> dict:
     host = _host(source) if source and BUNDLE in images else None
     return _audit(data, kernel, images, host, required=required)
-
-
-def apply(path: Path, source: Path) -> dict:
-    data, kernel, images = armv8.context(path)
-    need(BUNDLE in images, 'native SmartIO provider is missing')
-    host = _host(source)
-    before = _audit(data, kernel, images, host)
-    need(not before['applied'], 'firmware already replaced')
-    section, changes = layout(data, kernel, images)
-    packaged = load(COMPONENT)
-    body, _ = packaged
-    need(len(body) == FIRMWARE_SIZE, 'platform firmware size differs from the N51 loader contract')
-    result = bytearray(data)
-    off = kernel.offset(section['vm'], section['size'])
-    result[off:off + section['size']] = body + bytes(section['size'] - len(body))
-    for c in changes:
-        result[c['offset']:c['offset'] + 4] = c['after']
-    report = _audit(result, kernel, images, host, required=True, packaged=packaged)
-    path.write_bytes(result)
-    return report
 
 
 def main(argv=None) -> int:

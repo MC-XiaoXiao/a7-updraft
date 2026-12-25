@@ -1,5 +1,10 @@
 {
-  "abi": "soc-tuner",
+  "abi_requires": ["apple.soc_tuner"],
+  "vtable_checks": {
+    "IOService": "IOService",
+    "AppleSOCTuner": "AppleSOCTuner",
+    "AppleS5L8960XSOCTuner": "AppleSOCTuner"
+  },
   "native_libraries": [
     "com.apple.driver.AppleT7000SOCTuner"
   ],

@@ -1,0 +1,419 @@
+{
+  "family": "apple.io80211_bus",
+  "bindings": {
+    "__abi_wifi_bus_packet_queue_create": {
+      "provider": "com.apple.iokit.IONetworkingFamily",
+      "query": {
+        "symbols": ["__ZN13IOPacketQueue10gMetaClassE"],
+        "calls": [
+          "__ZN8OSObjectC2EPK11OSMetaClass",
+          "__ZNK11OSMetaClass19instanceConstructedEv"
+        ],
+        "not_vtable": true,
+        "vslots": [15]
+      }
+    },
+    "__abi_wifi_bus_capture_stream_create": {
+      "provider": "com.apple.driver.corecapture",
+      "fingerprint": "b9400048 7100111f 54000148 90000009/9f00001f 91000129/ffc003ff 1000008a 3868692b 8b0b094a d61f0140 14000000/fc000000 14000000/fc000000 14000000/fc000000 d2800000 d65f03c0"
+    },
+    "__abi_wifi_bus_log_level0": {
+      "provider": "com.apple.driver.corecapture",
+      "fingerprint": "d10083ff a9017bfd 910043fd aa0103e3 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 910043a4 52800001"
+    },
+    "__abi_wifi_bus_log_level1": {
+      "provider": "com.apple.driver.corecapture",
+      "fingerprint": "d10083ff a9017bfd 910043fd aa0103e3 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 910043a4 52800021"
+    },
+    "__abi_wifi_bus_log_level1_category": {
+      "provider": "com.apple.driver.corecapture",
+      "fingerprint": "d10083ff a9017bfd 910043fd aa0203e3 aa0103e2 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 910043a4 52800021"
+    },
+    "__abi_wifi_bus_log_level2": {
+      "provider": "com.apple.driver.corecapture",
+      "fingerprint": "d10083ff a9017bfd 910043fd aa0103e3 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 910043a4 52800041"
+    },
+    "__abi_wifi_bus_log_level2_category": {
+      "provider": "com.apple.driver.corecapture",
+      "fingerprint": "d10083ff a9017bfd 910043fd aa0203e3 aa0103e2 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 910043a4 52800041"
+    },
+    "__abi_wifi_bus_log_level3": {
+      "provider": "com.apple.driver.corecapture",
+      "fingerprint": "d10083ff a9017bfd 910043fd aa0103e3 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 910043a4 52800061"
+    },
+    "__abi_wifi_bus_log_level4": {
+      "provider": "com.apple.driver.corecapture",
+      "fingerprint": "d10083ff a9017bfd 910043fd aa0103e3 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 910043a4 52800081"
+    },
+    "__abi_wifi_bus_log_level4_category": {
+      "provider": "com.apple.driver.corecapture",
+      "fingerprint": "d10083ff a9017bfd 910043fd aa0203e3 aa0103e2 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 910043a4 52800081"
+    },
+    "__abi_wifi_bus_log_level5": {
+      "provider": "com.apple.driver.corecapture",
+      "fingerprint": "d10083ff a9017bfd 910043fd aa0103e3 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 910043a4 528000a1"
+    },
+    "__abi_wifi_bus_log_level5_category": {
+      "provider": "com.apple.driver.corecapture",
+      "fingerprint": "d10083ff a9017bfd 910043fd aa0203e3 aa0103e2 90000008/9f00001f f9400108/ffc003ff f9400108 f90007e8 910043a8 f90003e8 910043a4 528000a1"
+    },
+    "__abi_wifi_bus_next_endpoint": {
+      "provider": "com.apple.iokit.IOUSBHostFamily",
+      "fingerprint": "528000a3 14000000/fc000000",
+      "tail_target": "a9bd57f6 a9014ff4 a9027bfd 910083fd aa0003f4/fffffffe d2800000 b4000014/ff00001e aa0103f3"
+    },
+    "__abi_wifi_bus_endpoint_direction": {
+      "provider": "com.apple.iokit.IOUSBHostFamily",
+      "fingerprint": "39400c08 7200051f 54000080 39400808 53077d00 d65f03c0"
+    },
+    "__abi_wifi_bus_endpoint_transfer_type": {
+      "provider": "com.apple.iokit.IOUSBHostFamily",
+      "fingerprint": "39400c08 12000500 d65f03c0"
+    },
+    "__abi_wifi_bus_endpoint_address": {
+      "provider": "com.apple.iokit.IOUSBHostFamily",
+      "fingerprint": "39400808 12197100 d65f03c0"
+    },
+    "__abi_wifi_bus_interface_abort": {
+      "provider": "com.apple.iokit.IOUSBHostFamily",
+      "fingerprint": "aa0203e3 aa0103e2 aa0003e1 f940dc00 f9400008 f9432d04 d61f0080",
+      "alternate_fingerprint": "aa0203e3 aa0003e8 f940dc00 f9400009 f9432d24 aa0103e2 aa0803e1 d61f0080"
+    },
+    "__abi_wifi_bus_hsic_port_forward": {
+      "provider": "com.apple.driver.AppleUSBHSIC",
+      "fingerprint": "f9404c00 b4000080 f9400008 f9400102/ffc003ff d61f0040 52805b00 72bc0000 d65f03c0",
+      "forwarded_slot": {
+        "parent": "AppleUSBEHCIPort",
+        "relative_slot": 1,
+        "instruction": 3
+      }
+    },
+    "_IOFree": {
+      "symbol": "_IOFree"
+    },
+    "_IOLog": {
+      "symbol": "_IOLog"
+    },
+    "_IOMalloc": {
+      "symbol": "_IOMalloc"
+    },
+    "_IOSimpleLockAlloc": {
+      "symbol": "_IOSimpleLockAlloc"
+    },
+    "_IOSimpleLockFree": {
+      "symbol": "_IOSimpleLockFree"
+    },
+    "_IOSimpleLockInit": {
+      "symbol": "_IOSimpleLockInit"
+    },
+    "_IOSleep": {
+      "symbol": "_IOSleep"
+    },
+    "_OSBitAndAtomic": {
+      "symbol": "_OSBitAndAtomic"
+    },
+    "_OSBitOrAtomic": {
+      "symbol": "_OSBitOrAtomic"
+    },
+    "_OSCompareAndSwap": {
+      "symbol": "_OSCompareAndSwap"
+    },
+    "_OSDecrementAtomic": {
+      "symbol": "_OSDecrementAtomic"
+    },
+    "_OSDecrementAtomic16": {
+      "symbol": "_OSDecrementAtomic16"
+    },
+    "_OSIncrementAtomic": {
+      "symbol": "_OSIncrementAtomic"
+    },
+    "_OSIncrementAtomic16": {
+      "symbol": "_OSIncrementAtomic16"
+    },
+    "_OSTestAndClear": {
+      "symbol": "_OSTestAndClear"
+    },
+    "_PAGE_SHIFT_CONST": {
+      "symbol": "_PAGE_SHIFT_CONST"
+    },
+    "_PE_parse_boot_argn": {
+      "symbol": "_PE_parse_boot_argn"
+    },
+    "__ZN11OSMetaClassC2EPKcPKS_j": {
+      "symbol": "__ZN11OSMetaClassC2EPKcPKS_j"
+    },
+    "__ZN11OSMetaClassD2Ev": {
+      "symbol": "__ZN11OSMetaClassD2Ev"
+    },
+    "__ZN12OSDictionary10gMetaClassE": {
+      "symbol": "__ZN12OSDictionary10gMetaClassE"
+    },
+    "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E": {
+      "symbol": "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E"
+    },
+    "__ZN13IOCommandPool12withWorkLoopEP10IOWorkLoop": {
+      "symbol": "__ZN13IOCommandPool12withWorkLoopEP10IOWorkLoop"
+    },
+    "__ZN13IOEventSource19signalWorkAvailableEv": {
+      "symbol": "__ZN13IOEventSource19signalWorkAvailableEv"
+    },
+    "__ZN15OSMetaClassBase12safeMetaCastEPKS_PK11OSMetaClass": {
+      "symbol": "__ZN15OSMetaClassBase12safeMetaCastEPKS_PK11OSMetaClass"
+    },
+    "__ZN18IOUSBHostInterface10gMetaClassE": {
+      "symbol": "__ZN18IOUSBHostInterface10gMetaClassE"
+    },
+    "__ZN20OSCollectionIterator14withCollectionEPK12OSCollection": {
+      "symbol": "__ZN20OSCollectionIterator14withCollectionEPK12OSCollection"
+    },
+    "__ZN21IOSubMemoryDescriptor12withSubRangeEP18IOMemoryDescriptoryyj": {
+      "symbol": "__ZN21IOSubMemoryDescriptor12withSubRangeEP18IOMemoryDescriptoryyj"
+    },
+    "__ZN22IOInterruptEventSource20interruptEventSourceEP8OSObjectPFvS1_PS_iEP9IOServicei": {
+      "symbol": "__ZN22IOInterruptEventSource20interruptEventSourceEP8OSObjectPFvS1_PS_iEP9IOServicei"
+    },
+    "__ZN24IOBufferMemoryDescriptor11withOptionsEjmm": {
+      "symbol": "__ZN24IOBufferMemoryDescriptor11withOptionsEjmm"
+    },
+    "__ZN24IOBufferMemoryDescriptor17inTaskWithOptionsEP4taskjmm": {
+      "symbol": "__ZN24IOBufferMemoryDescriptor17inTaskWithOptionsEP4taskjmm"
+    },
+    "__ZN6OSData12withCapacityEj": {
+      "symbol": "__ZN6OSData12withCapacityEj"
+    },
+    "__ZN6OSData9withBytesEPKvj": {
+      "symbol": "__ZN6OSData9withBytesEPKvj"
+    },
+    "__ZN8OSNumber10withNumberEyj": {
+      "symbol": "__ZN8OSNumber10withNumberEyj"
+    },
+    "__ZN8OSObjectdlEPvm": {
+      "symbol": "__ZN8OSObjectdlEPvm"
+    },
+    "__ZN8OSObjectnwEm": {
+      "symbol": "__ZN8OSObjectnwEm"
+    },
+    "__ZN8OSString10withStringEPKS_": {
+      "symbol": "__ZN8OSString10withStringEPKS_"
+    },
+    "__ZN8OSString11withCStringEPKc": {
+      "symbol": "__ZN8OSString11withCStringEPKc"
+    },
+    "__ZN8OSSymbol17withCStringNoCopyEPKc": {
+      "symbol": "__ZN8OSSymbol17withCStringNoCopyEPKc"
+    },
+    "__ZN9IOCommandC2EPK11OSMetaClass": {
+      "symbol": "__ZN9IOCommandC2EPK11OSMetaClass"
+    },
+    "__ZN9IOService10gMetaClassE": {
+      "symbol": "__ZN9IOService10gMetaClassE"
+    },
+    "__ZN9IOService15serviceMatchingEPKcP12OSDictionary": {
+      "symbol": "__ZN9IOService15serviceMatchingEPKcP12OSDictionary"
+    },
+    "__ZN9IOService18systemWillShutdownEj": {
+      "symbol": "__ZN9IOService18systemWillShutdownEj"
+    },
+    "__ZN9IOService23addMatchingNotificationEPK8OSSymbolP12OSDictionaryPFbPvS5_PS_P10IONotifierES5_S5_i": {
+      "symbol": "__ZN9IOService23addMatchingNotificationEPK8OSSymbolP12OSDictionaryPFbPvS5_PS_P10IONotifierES5_S5_i"
+    },
+    "__ZN9IOService24registerInterestedDriverEPS_": {
+      "symbol": "__ZN9IOService24registerInterestedDriverEPS_"
+    },
+    "__ZN9IOService26deRegisterInterestedDriverEPS_": {
+      "symbol": "__ZN9IOService26deRegisterInterestedDriverEPS_"
+    },
+    "__ZN9IOServiceC2EPK11OSMetaClass": {
+      "symbol": "__ZN9IOServiceC2EPK11OSMetaClass"
+    },
+    "__ZN9IOServiceD2Ev": {
+      "symbol": "__ZN9IOServiceD2Ev"
+    },
+    "__ZNK11OSMetaClass12getClassNameEv": {
+      "symbol": "__ZNK11OSMetaClass12getClassNameEv"
+    },
+    "__ZNK11OSMetaClass19instanceConstructedEv": {
+      "symbol": "__ZNK11OSMetaClass19instanceConstructedEv"
+    },
+    "__ZdaPv": {
+      "symbol": "__ZdaPv"
+    },
+    "__Znam": {
+      "symbol": "__Znam"
+    },
+    "___cxa_pure_virtual": {
+      "symbol": "___cxa_pure_virtual"
+    },
+    "___stack_chk_fail": {
+      "symbol": "___stack_chk_fail"
+    },
+    "___stack_chk_guard": {
+      "symbol": "___stack_chk_guard"
+    },
+    "_absolutetime_to_nanoseconds": {
+      "symbol": "_absolutetime_to_nanoseconds"
+    },
+    "_buf_kernel_addrperm_addr": {
+      "symbol": "_buf_kernel_addrperm_addr"
+    },
+    "_bzero": {
+      "symbol": "_bzero"
+    },
+    "_clock_interval_to_deadline": {
+      "symbol": "_clock_interval_to_deadline"
+    },
+    "_current_thread": {
+      "symbol": "_current_thread"
+    },
+    "_gIOPublishNotification": {
+      "symbol": "_gIOPublishNotification"
+    },
+    "_gIOServicePlane": {
+      "symbol": "_gIOServicePlane"
+    },
+    "_gIOTerminatedNotification": {
+      "symbol": "_gIOTerminatedNotification"
+    },
+    "_kernel_task": {
+      "symbol": "_kernel_task"
+    },
+    "_lck_spin_lock": {
+      "symbol": "_lck_spin_lock"
+    },
+    "_lck_spin_unlock": {
+      "symbol": "_lck_spin_unlock"
+    },
+    "_mach_absolute_time": {
+      "symbol": "_mach_absolute_time"
+    },
+    "_mbuf_adj": {
+      "symbol": "_mbuf_adj"
+    },
+    "_mbuf_allocpacket": {
+      "symbol": "_mbuf_allocpacket"
+    },
+    "_mbuf_copyback": {
+      "symbol": "_mbuf_copyback"
+    },
+    "_mbuf_copydata": {
+      "symbol": "_mbuf_copydata"
+    },
+    "_mbuf_data": {
+      "symbol": "_mbuf_data"
+    },
+    "_mbuf_freem": {
+      "symbol": "_mbuf_freem"
+    },
+    "_mbuf_freem_list": {
+      "symbol": "_mbuf_freem_list"
+    },
+    "_mbuf_get_traffic_class": {
+      "symbol": "_mbuf_get_traffic_class"
+    },
+    "_mbuf_len": {
+      "symbol": "_mbuf_len"
+    },
+    "_mbuf_maxlen": {
+      "symbol": "_mbuf_maxlen"
+    },
+    "_mbuf_next": {
+      "symbol": "_mbuf_next"
+    },
+    "_mbuf_nextpkt": {
+      "symbol": "_mbuf_nextpkt"
+    },
+    "_mbuf_pkthdr_len": {
+      "symbol": "_mbuf_pkthdr_len"
+    },
+    "_mbuf_pkthdr_setlen": {
+      "symbol": "_mbuf_pkthdr_setlen"
+    },
+    "_mbuf_prepend": {
+      "symbol": "_mbuf_prepend"
+    },
+    "_mbuf_set_status": {
+      "symbol": "_mbuf_set_status"
+    },
+    "_mbuf_set_timestamp": {
+      "symbol": "_mbuf_set_timestamp"
+    },
+    "_mbuf_setdata": {
+      "symbol": "_mbuf_setdata"
+    },
+    "_mbuf_setlen": {
+      "symbol": "_mbuf_setlen"
+    },
+    "_mbuf_setnext": {
+      "symbol": "_mbuf_setnext"
+    },
+    "_mbuf_setnextpkt": {
+      "symbol": "_mbuf_setnextpkt"
+    },
+    "_memcmp": {
+      "symbol": "_memcmp"
+    },
+    "_memmove": {
+      "symbol": "_memmove"
+    },
+    "_memset": {
+      "symbol": "_memset"
+    },
+    "_panic": {
+      "symbol": "_panic"
+    },
+    "_snprintf": {
+      "symbol": "_snprintf"
+    },
+    "_strlen": {
+      "symbol": "_strlen"
+    },
+    "_strncmp": {
+      "symbol": "_strncmp"
+    },
+    "_thread_tid": {
+      "symbol": "_thread_tid"
+    },
+    "__abi_wifi_bus_service_slot_14": {
+      "vtable": [
+        "IOService",
+        14
+      ]
+    },
+    "__abi_wifi_bus_service_slot_76": {
+      "vtable": [
+        "IOService",
+        76
+      ]
+    },
+    "__abi_wifi_bus_service_slot_77": {
+      "vtable": [
+        "IOService",
+        77
+      ]
+    },
+    "__abi_wifi_bus_service_slot_86": {
+      "vtable": [
+        "IOService",
+        86
+      ]
+    },
+    "__abi_wifi_bus_service_slot_87": {
+      "vtable": [
+        "IOService",
+        87
+      ]
+    },
+    "__abi_wifi_bus_service_slot_94": {
+      "vtable": [
+        "IOService",
+        94
+      ]
+    },
+    "__abi_wifi_bus_service_slot_109": {
+      "vtable": [
+        "IOService",
+        109
+      ]
+    }
+  }
+}

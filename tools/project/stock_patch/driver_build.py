@@ -2,13 +2,15 @@
 import plistlib
 import shutil
 
-from project.analysis.kernelcache import architecture_libraries, closure
-from project.build.drivers import configuration, extract_abi, imported_bindings, select_abi
-from project.build.firmware import stage as stage_firmware
-from project.build.kext import build_kext, info_plist
+from project.analysis.kernelcache import architecture_libraries, architecture_property, closure
+from project.build.drivers import compile_kexts, configuration
+from project.build.kext import info_plist
 from .config import StockConfig, load_config
 from .headers import HEADERS, SDK, prepare_headers
 from .models import BuiltKext, DriverPlan, write_json
+
+# Apple split AppleMultitouchDriver out of AppleMultitouchSPI in iOS 13.4.
+NATIVE_ROOT_FALLBACKS = {'com.apple.driver.AppleMultitouchDriver': 'com.apple.driver.AppleMultitouchSPI'}
 
 REPLACED_PROVIDERS = ('com.apple.driver.AppleT7000', 'com.apple.driver.AppleT7000PMGR',
                       'com.apple.driver.AppleT7001', 'com.apple.driver.AppleT7001PMGR')
@@ -44,38 +46,21 @@ def add_kext(path, directory):
 
 def build_drivers(plan, source, image, directory, jobs=8):
     directory = directory.resolve()
-    generated = directory / 'generated'
-    generated.mkdir(parents=True, exist_ok=True)
-    config = configuration()
-    by_name = {entry['name']: entry for entry in config['drivers']}
-    entries = []
-    for name in plan.rebuilt:
-        entry = select_abi(by_name[name], 13)
-        info = plistlib.loads(info_plist(entry).read_bytes())
-        if info['CFBundleIdentifier'] not in plan.excluded:
-            entries.append({**entry, 'info': info})
     providers = {k['CFBundleIdentifier']: k for k in image.kexts if k['CFBundleIdentifier'] not in plan.excluded}
-    records, symbol_sets, parts = extract_abi(config, entries, source, source, generated)
-    framework = prepare_headers(jobs=jobs) if entries else None
+    entries = {plistlib.loads(info_plist(entry).read_bytes())['CFBundleIdentifier']: entry
+               for entry in configuration()['drivers'] if entry['name'] in plan.rebuilt}
+    framework = prepare_headers(jobs=jobs) if entries.keys() - set(plan.excluded) else None
+    bundles, symbols, _ = compile_kexts(
+        source, source, directory, list(plan.rebuilt), jobs=jobs, ios_major=13,
+        excluded=plan.excluded, providers=providers, framework=framework,
+        kmod_dir=HEADERS / 'kmod', sdk=SDK, syslibroot=SDK)
     built, libraries, runtime = [], set(), []
-    for entry in entries:
-        info = entry['info']
-        libs = entry.get('native_libraries', ())
-        libraries.update(libs)
+    for bundle in bundles:
+        identifier = plistlib.loads((bundle / 'Info.plist').read_bytes())['CFBundleIdentifier']
+        entry = entries[identifier]
+        libraries.update(entry.get('native_libraries', ()))
         runtime.extend(entry.get('runtime_roots', ()))
-        exact = list(libs) if entry.get('match_native_library_versions') else []
-        exact.extend(entry.get('additional_native_libraries_by_ios', {}).get('13', ()))
-        for name in exact:
-            architecture_libraries(info)[name] = providers[name]['CFBundleVersion']
-        if 'firmware_component' in entry:
-            stage_firmware(entry['firmware_component'], generated)
-        bundle, _ = build_kext(entry, config, directory, records.get(entry.get('abi')),
-                               framework=framework, info=info, kmod_dir=HEADERS / 'kmod',
-                               sdk=SDK, syslibroot=SDK, jobs=jobs)
-        built.append(BuiltKext(info['CFBundleIdentifier'], bundle, 'rebuilt'))
-        symbols = symbol_sets.get(entry.get('abi'), ())
-        if symbols:
-            parts.append(imported_bindings([bundle], symbols))
+        built.append(BuiltKext(identifier, bundle, 'rebuilt'))
     injected = [add_kext(path, directory) for path in plan.additions]
     built.extend(injected)
     local = {k.bundle: k.path for k in built}
@@ -85,19 +70,19 @@ def build_drivers(plan, source, image, directory, jobs=8):
         providers[name] = plistlib.loads((path / 'Info.plist').read_bytes())
     for kext in injected:
         libraries.update(architecture_libraries(providers[kext.bundle]))
-    # Apple split AppleMultitouchDriver out of AppleMultitouchSPI in iOS 13.4.
-    native_roots = [n for n in plan.native if not (
-        n == 'com.apple.driver.AppleMultitouchDriver'
-        and n not in providers and 'com.apple.driver.AppleMultitouchSPI' in providers)]
+    native_roots = [n for n in plan.native if n in providers or NATIVE_ROOT_FALLBACKS.get(n) not in providers]
     selection = closure(providers, [*native_roots, *local, *runtime])
     if selection['missing']:
         raise ValueError(f"missing kext dependencies: {selection['missing']}")
     order = selection['dependency_order']
     (directory / 'kexts.txt').write_text(''.join((local[n].name if n in local else n) + '\n' for n in order))
+    exposed = [name for name in sorted(libraries)
+               if name not in local and architecture_property(providers[name], 'OSBundleCompatibleVersion') is None]
+    (directory / 'native-libraries.txt').write_text(''.join(name + '\n' for name in exposed))
     bindings = directory / 'native-symbols.txt'
-    bindings.write_text(''.join(parts))
+    bindings.write_text(symbols.read_text() if symbols else '')
     kept = tuple(n for n in order if n not in local)
     report = dict(plan=plan, directory=directory, built=tuple(built), kept=kept,
-                  libraries=tuple(sorted(libraries)), bindings=bindings)
+                  libraries=tuple(exposed), bindings=bindings)
     write_json(directory / 'drivers-manifest.json', report)
     return report

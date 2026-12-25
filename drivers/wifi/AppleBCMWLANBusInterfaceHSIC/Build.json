@@ -2,11 +2,15 @@
   "include_dirs": [
     "../AppleBCMWLANCoreLegacy"
   ],
-  "abi": "wifi-hsic",
+  "abi_requires": [
+    "apple.io80211_bus"
+  ],
   "vtable_checks": {},
   "source_units": [
     "AppleBCMWLANHSICKernelABI.S",
-    "AppleBCMWLANBusInterfaceHSIC.S",
+    {
+      "binary": "AppleBCMWLANBusInterfaceHSIC"
+    },
     "AppleBCMWLANCallbackEventSource.cpp",
     "AppleBCMWLANChipManagerHSIC.cpp",
     "AppleBCMWLANHSICMbufAdapter.cpp",

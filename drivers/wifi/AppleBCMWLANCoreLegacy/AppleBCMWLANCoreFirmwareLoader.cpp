@@ -6,10 +6,10 @@ OSDefineMetaClassAndStructors(AppleBCMWLANCoreFirmwareLoader, IOService)
 // Original assembly callers use these addresses for this same rebuilt class.
 // Keep one MetaClass and one instance table, including the native Dispatch slot.
 __asm__(
-    ".globl _n51_wifi_core_data_fffffff0088e4868\n"
-    ".set _n51_wifi_core_data_fffffff0088e4868, __ZN30AppleBCMWLANCoreFirmwareLoader10gMetaClassE\n"
-    ".globl _n51_wifi_core_data_fffffff0074845f0\n"
-    ".set _n51_wifi_core_data_fffffff0074845f0, __ZTV30AppleBCMWLANCoreFirmwareLoader\n");
+    ".globl _wl_firmware_metaclass\n"
+    ".set _wl_firmware_metaclass, __ZN30AppleBCMWLANCoreFirmwareLoader10gMetaClassE\n"
+    ".globl _wl_firmware_vtable\n"
+    ".set _wl_firmware_vtable, __ZTV30AppleBCMWLANCoreFirmwareLoader\n");
 
 AppleBCMWLANCoreFirmwareLoader *AppleBCMWLANCoreFirmwareLoader::create(IOService *provider)
 {
@@ -55,31 +55,31 @@ bool AppleBCMWLANCoreFirmwareLoader::initializeCore167(IOService *provider)
 
 // Original Core call targets share the rebuilt service's implementation and metadata.
 extern "C" AppleBCMWLANCoreFirmwareLoader *
-n51_wifi_core_code_fffffff00801d344(IOService *provider)
+wl_firmware_create(IOService *provider)
 {
     return AppleBCMWLANCoreFirmwareLoader::create(provider);
 }
 
 extern "C" void
-n51_wifi_core_code_fffffff00801d3f8(AppleBCMWLANCoreFirmwareLoader *service)
+wl_firmware_free(AppleBCMWLANCoreFirmwareLoader *service)
 {
     service->AppleBCMWLANCoreFirmwareLoader::free();
 }
 
 extern "C" bool
-n51_wifi_core_code_fffffff00801d444(AppleBCMWLANCoreFirmwareLoader *service, IOService *provider)
+wl_firmware_attach(AppleBCMWLANCoreFirmwareLoader *service, IOService *provider)
 {
     return service->AppleBCMWLANCoreFirmwareLoader::attach(provider);
 }
 
 extern "C" void
-n51_wifi_core_code_fffffff00801d4a0(AppleBCMWLANCoreFirmwareLoader *service, IOService *provider)
+wl_firmware_detach(AppleBCMWLANCoreFirmwareLoader *service, IOService *provider)
 {
     service->AppleBCMWLANCoreFirmwareLoader::detach(provider);
 }
 
 extern "C" bool
-n51_wifi_core_code_fffffff00801d4b0(AppleBCMWLANCoreFirmwareLoader *service, IOService *provider)
+wl_firmware_init(AppleBCMWLANCoreFirmwareLoader *service, IOService *provider)
 {
     return service->AppleBCMWLANCoreFirmwareLoader::initializeCore167(provider);
 }

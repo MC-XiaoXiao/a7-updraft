@@ -3,15 +3,15 @@
 #include "NativeWiFiCoreLayout.h"
 
 extern "C" uint64_t n51_legacy_ioctl_body(void *, void *, void *, void *, uint64_t, void *)
-    __asm__("_n51_wifi_core_code_fffffff007ff9778");
+    __asm__("_wl_legacy_ioctl");
 extern "C" uint64_t n51_native_family_ioctl(void *, void *, void *, void *, uint64_t, void *)
     __asm__("_n51_wifi_native_family_ioctl");
 extern "C" uint64_t n51_legacy_request_body(void *, uint32_t, uint32_t, void *, void *)
-    __asm__("_n51_wifi_core_code_fffffff007ffa048");
+    __asm__("_wl_legacy_request");
 extern "C" uint64_t n51_legacy_virtual_request_body(void *, uint32_t, uint32_t, void *, void *)
-    __asm__("_n51_wifi_core_code_fffffff007ffaa0c");
+    __asm__("_wl_legacy_virtual_request");
 extern "C" uint64_t n51_legacy_debug_request(void *, void *)
-    __asm__("_n51_wifi_core_code_fffffff00800251c");
+    __asm__("_wl_legacy_debug");
 
 namespace {
 struct __attribute__((packed)) LegacyApple80211DebugTail {
@@ -68,7 +68,7 @@ static uint32_t legacyRequestCommand(uint32_t command)
 
 #ifdef N51_WLAN_NATIVE_INLINE_SCAN_RESULT
 extern "C" LegacyApple80211ScanResult n51_legacy_scan_result
-    __asm__("_n51_wifi_core_data_fffffff00893c068");
+    __asm__("_wl_scan_result");
 
 // Both request paths borrow the donor's single static record under the Core gate.
 static InlineApple80211ScanResult inlineScanResult;

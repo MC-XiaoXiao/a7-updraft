@@ -1,5 +1,4 @@
 /* Recovered16H88 TA submit31, G3_B0 register50 and program51.
- * abi/17H35/g3-ta-firmware-work-abi.json records exact binary provenance.
  */
 #include "AGXG3TAFirmwareWork.h"
 #include "AGXG3FirmwareImage.h"

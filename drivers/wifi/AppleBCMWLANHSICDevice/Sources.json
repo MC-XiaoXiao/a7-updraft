@@ -11,21 +11,6 @@
     "version": "13.7",
     "build": "17H35"
   },
-  "instance_size": 168,
-  "parent": "AppleUSBHostCompositeDevice",
-  "instance_overrides": {
-    "0": "0xfffffff008445540",
-    "1": "0xfffffff008445544",
-    "7": "0xfffffff00844555c",
-    "167": "0xfffffff008445568",
-    "169": "0xfffffff008445614",
-    "170": "0xfffffff0084456b8"
-  },
-  "meta_overrides": {
-    "0": "0xfffffff0084456d4",
-    "1": "0xfffffff0084456d8",
-    "12": "0xfffffff0084456dc"
-  },
   "implementation": {
     "code_range": [
       "0xfffffff008445540",

@@ -1,5 +1,5 @@
 /* A7 systemDidWake8743948, event-source transition874418c and normal
- * firmware power8760738 with optional interface absent. See g3-wake-abi.json.
+ * firmware power8760738 with optional interface absent.
  */
 #include "AGXG3Wake.h"
 #include "AGXG3Accelerator.h"

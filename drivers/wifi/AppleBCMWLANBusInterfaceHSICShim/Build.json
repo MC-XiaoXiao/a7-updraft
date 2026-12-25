@@ -1,7 +1,11 @@
 {
-  "abi": "wifi-shim",
+  "abi_requires": [
+    "apple.io80211_bus"
+  ],
   "vtable_checks": {},
   "source_units": [
-    "AppleBCMWLANBusInterfaceHSICShim.S"
+    {
+      "binary": "AppleBCMWLANBusInterfaceHSICShim"
+    }
   ]
 }

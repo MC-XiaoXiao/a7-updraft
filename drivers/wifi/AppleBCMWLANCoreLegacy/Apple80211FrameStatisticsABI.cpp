@@ -1,5 +1,4 @@
 // Apple Inc. Legacy/native control-management frame counter layouts.
-// FrameStatisticsABI.json records the two actual firmware converters.
 #include <stdint.h>
 
 extern "C" uint64_t n51_wifi_native_report_frame_statistics13(

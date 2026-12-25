@@ -1,5 +1,5 @@
 {
-  "abi": "display-transport",
+  "abi_requires": ["apple.display_transport"],
   "vtable_checks": {
     "IOService": "IOService",
     "ApplePinotLCD": "IOService"

@@ -6,6 +6,7 @@ from pathlib import Path
 import plistlib
 import shutil
 
+from project.abi.adapters import apply_build_adapters, select_build_adapters
 from project.build import context as state, native
 
 
@@ -92,12 +93,12 @@ def package(jobs, workspace, *, board=state.DEFAULT_BOARD, drivers_directory=Non
     output = workspace / 'output' / record['driver_plan']['output']
     output.parent.mkdir(parents=True, exist_ok=True)
     patcher = build_patcher(jobs, log)
-    clpc_selected = any(member['bundle'] == 'com.apple.driver.AppleS5L8960XCLPC' for member in record['members'])
-    smartio_firmware = record.get('a7_smartio_firmware')
-    from project.analysis import kernel_patch
+    adapters = select_build_adapters(record)
+
+    from project.build import kernel_patch
 
     recipes = drivers.kernel_recipes
-    linked_output = output.with_suffix(output.suffix + '.unpatched') if clpc_selected or smartio_firmware or recipes else output
+    linked_output = output.with_suffix(output.suffix + '.unpatched') if adapters or recipes else output
     binding_argument = '@' + str(drivers.bindings) if drivers.bindings else '-'
     native.run([patcher, drivers.kernel, drivers.source, binding_argument, drivers.directory, linked_output],
                cwd=state.ROOT, log=log, env=env)
@@ -111,14 +112,7 @@ def package(jobs, workspace, *, board=state.DEFAULT_BOARD, drivers_directory=Non
             if recipes:
                 result['kernel_patches'] = [kernel_patch.apply(pending, drivers.source, recipe)
                                             for recipe in recipes]
-            if smartio_firmware:
-                from project.analysis import smartio
-
-                result['a7_smartio'] = smartio.apply(pending, drivers.source)
-            if clpc_selected:
-                from project.analysis import clpc
-
-                result['a7_clpc'] = clpc.apply(pending, drivers.source)
+            result.update(apply_build_adapters(adapters, pending, drivers.source, drivers.directory))
             verification = drivers.verify(pending)
             pending.replace(output)
             verification_path(output).write_text(json.dumps(verification, indent=2) + '\n')

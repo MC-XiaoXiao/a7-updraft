@@ -2,10 +2,6 @@
  * Framework objects use the selected native C++ ABI.
  */
 #pragma once
-#include <libkern/version.h>
-#if VERSION_MAJOR != 19 && VERSION_MAJOR != 21
-#error AppleSamsungDPTX requires Darwin 19 or 21 DP controller and PHY ABI
-#endif
 #include "DPTXTypes.h"
 #include "NativeDPTX.h"
 #include "LinkCalibration.h"

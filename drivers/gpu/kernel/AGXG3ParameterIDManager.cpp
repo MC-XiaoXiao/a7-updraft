@@ -1,5 +1,4 @@
-/* AppleEmbeddedGPUDrivers158.9.8 parameter ID allocation. Native functions
- * and startup/cleanup instruction ranges: abi/17H35/g3-parameter-id-abi.json.
+/* AppleEmbeddedGPUDrivers158.9.8 parameter ID allocation.
  */
 #include "AGXG3ParameterIDManager.h"
 #include "IOAccel13EventMachine.h"

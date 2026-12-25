@@ -7,6 +7,7 @@ import shutil
 import subprocess
 
 from project import ROOT
+from project.abi.relink import relink_binary
 from project.build import context
 
 
@@ -82,7 +83,32 @@ def build_kext(entry, config, directory, abi, *, framework: Path | None = None,
         units.extend({'source': path} for path in kmod_units(plist_data, objects, kmod_dir))
     generated_sources = abi.get('generated_sources', {}) if abi else {}
 
+    def compile_asm(path):
+        compiler = context.BIN / 'clang-arm64'
+        flags = [flag.format(**paths) for flag in profile['flags']]
+        obj = Path(profile['object'].format(**paths, stem=path.stem, unit=path.name))
+        unit_log = objects / (path.name + '.log')
+        with unit_log.open('w') as log:
+            subprocess.run([compiler, *flags, '-c', path, '-o', obj],
+                           stdout=log, stderr=subprocess.STDOUT, check=True)
+        return path, obj, unit_log
+
     def compile_unit(unit):
+        if 'binary' in unit:
+            path = source / unit['binary']
+            obj = Path(profile['object'].format(**paths, stem=path.stem, unit=path.name))
+            unit_log = objects / (path.name + '.log')
+            vtable_asm = objects / (path.name + '.vtables.S')
+            extra_bindings = abi.setdefault('bindings', {}) if abi is not None else {}
+            _, emitted_vtables = relink_binary(
+                path, obj, abi or {}, vtable_asm_out=vtable_asm, extra_bindings=extra_bindings
+            )
+            unit_log.write_text('')
+            items = []
+            if emitted_vtables is not None:
+                items.append(compile_asm(emitted_vtables))
+            items.append((path, obj, unit_log))
+            return items
         path = source / unit['source']
         if unit['source'] in generated_sources:
             path = directory / 'generated' / generated_sources[unit['source']]
@@ -104,13 +130,14 @@ def build_kext(entry, config, directory, abi, *, framework: Path | None = None,
         with unit_log.open('w') as log:
             subprocess.run([compiler, *flags, '-c', path, '-o', obj],
                            stdout=log, stderr=subprocess.STDOUT, check=True)
-        return path, obj, unit_log
+        return [(path, obj, unit_log)]
 
     if jobs > 1:
         with ThreadPoolExecutor(jobs) as pool:
-            products = list(pool.map(compile_unit, units))
+            nested = list(pool.map(compile_unit, units))
     else:
-        products = [compile_unit(unit) for unit in units]
+        nested = [compile_unit(unit) for unit in units]
+    products = [item for group in nested for item in group]
 
     log_path = objects / 'build.log'
     log_path.write_bytes(b''.join(unit_log.read_bytes() for _, _, unit_log in products))
@@ -125,12 +152,8 @@ def build_kext(entry, config, directory, abi, *, framework: Path | None = None,
     link_cmd.extend(['-kext', '-undefined', 'dynamic_lookup', *ldflags, '-o', binary, *linked])
     with log_path.open('ab') as log:
         subprocess.run(link_cmd, stdout=log, stderr=subprocess.STDOUT, check=True)
-    if abi is not None:
-        if 'vtable_checks' in entry:
-            checks = {name: abi['classes'][parent]['virtual_count'] for name, parent in entry['vtable_checks'].items()}
-        else:
-            checks = {'IOService': abi['super_virtual_count'], abi['class']: abi['virtual_count'],
-                      entry['name']: abi['virtual_count']}
+    if entry.get('vtable_checks'):
+        checks = {name: abi['classes'][parent]['virtual_count'] for name, parent in entry['vtable_checks'].items()}
         validate_virtual_counts(log_path, checks)
     if info is not None:
         (bundle / 'Info.plist').write_bytes(plistlib.dumps(plist_data, sort_keys=False))

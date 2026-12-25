@@ -4,12 +4,12 @@ import struct
 
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from capstone.arm64 import ARM64_OP_IMM, ARM64_OP_MEM, ARM64_OP_REG, ARM64_REG_W2, ARM64_REG_X0
-from kernel_abi import MachO
-from gl_native import imported_stub, resolve_site
+from project.abi.macho import MachO
+from project.gpu.gl_native import imported_stub, resolve_site
 from project import ROOT
-from project.analysis.native_abi import match_text
-from project.dyld.recover import _stub_symbols
-from standalone_macho import align
+from project.abi.core import match_text
+from project.dyld.image import stub_symbols
+from project.gpu.standalone_macho import align
 
 
 DONOR_RESOURCE_SIZE = 112
@@ -62,7 +62,7 @@ def _branch_target(site, word):
 def native_resource_descriptor_size(path):
     """Read the fixed descriptor length loaded by the native GL resource caller."""
     image = MachO(path)
-    stubs = {address for address, symbol in _stub_symbols(image.data).items()
+    stubs = {address for address, symbol in stub_symbols(image.data).items()
              if symbol == '_IOAccelResourceCreate'}
     section = next(s for s in image.sections if s['name'] == '__text')
     base = section['address']

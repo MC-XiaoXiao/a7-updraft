@@ -16,28 +16,11 @@ import mmap
 from pathlib import Path
 import struct
 
-from project.dyld.image import commands, export_data
+from project.dyld.image import commands, export_data, function_starts, layout, stub_symbols
 from project.dyld.fixups import ExportImage, bindings, rebase_locations, trie_entries, encode_uleb, resolve_export
 from project.dyld.cache import macho, uleb
 from project.dyld.relocation import recover_relocations
 from project.dyld.slide import slide_range
-
-
-def layout(data, image=0):
-    segments, sections = [], []
-    for at, kind, _ in commands(data, image):
-        if kind != 0x19:
-            continue
-        name = data[at+8:at+24].rstrip(b'\0').decode()
-        vm, size, file, length = struct.unpack_from('<4Q', data, at+24)
-        seg = dict(name=name, vm=vm, size=size, file=file, length=length)
-        segments.append(seg)
-        for i in range(struct.unpack_from('<I', data, at+64)[0]):
-            pos = at+72+i*80
-            label = data[pos:pos+16].rstrip(b'\0').decode()
-            addr, count, offset = struct.unpack_from('<QQI', data, pos+32)
-            sections.append(dict(segment=name, name=label, vm=addr, size=count, file=offset))
-    return segments, sections
 
 
 class DonorCache:
@@ -548,49 +531,6 @@ def _code_references(data, embedded=()):
                 yield file, pc, pc+(_signed(word >> 5 & 0x7ffff, 19) << 2), 'conditional'
 
 
-def _function_starts(data, image=0):
-    base = next(s['vm'] for s in layout(data, image)[0] if s['file'] == image and s['length'])
-    for at, kind, _ in commands(data, image):
-        if kind == 0x26:
-            cursor, size = struct.unpack_from('<2I', data, at+8)
-            end, address = cursor+size, base
-            while cursor < end:
-                delta, cursor = uleb(data, cursor)
-                if not delta:
-                    break
-                address += delta
-                yield address
-
-
-def _stub_symbols(data, image=0, *, ordinals=False):
-    symbols = strings = indirect = 0
-    stubs = []
-    for at, kind, _ in commands(data, image):
-        if kind == 2:
-            symbols, _, strings, _ = struct.unpack_from('<4I', data, at+8)
-        elif kind == 0xb:
-            indirect, = struct.unpack_from('<I', data, at+56)
-        elif kind == 0x19:
-            for index in range(struct.unpack_from('<I', data, at+64)[0]):
-                section = at+72+80*index
-                flags, first, width = struct.unpack_from('<3I', data, section+64)
-                if flags & 255 == 8:
-                    address, size = struct.unpack_from('<2Q', data, section+32)
-                    stubs.append((address, size, first, width))
-    result = {}
-    for address, size, first, width in stubs:
-        for index in range(size//width):
-            symbol, = struct.unpack_from('<I', data, indirect+4*(first+index))
-            if symbol & 0xc0000000:
-                continue
-            name, = struct.unpack_from('<I', data, symbols+16*symbol)
-            start = strings + name
-            name = data[start:data.find(b'\0', start)].decode()
-            ordinal = struct.unpack_from('<H', data, symbols+16*symbol+6)[0] >> 8
-            result[address+index*width] = (name, ordinal) if ordinals else name
-    return result
-
-
 def _call_roots(data, references):
     """Follow constant addresses and argument forwarding to typed Swift calls.
 
@@ -609,8 +549,8 @@ def _call_roots(data, references):
     text = next((s for s in sections if s['name'] == '__text'), None)
     if text is None:
         return [], []
-    starts = sorted(set([text['vm'], *_function_starts(data), text['vm']+text['size']]))
-    stubs = _stub_symbols(data)
+    starts = sorted(set([text['vm'], *function_starts(data), text['vm']+text['size']]))
+    stubs = stub_symbols(data)
     calls = [ref for ref in references if ref[3] == 'branch']
 
     def file_of(pc):
@@ -847,7 +787,7 @@ def _dead_address_results(audit, references, call_cache):
     from functools import lru_cache
     from project.dyld.dead_code import RegisterUse
     data, donor = audit.data, audit.donor
-    stubs = _stub_symbols(data, ordinals=True)
+    stubs = stub_symbols(data, ordinals=True)
     dependencies = donor.exported_image(audit.relative).dependencies
     lookup = lru_cache(None)(call_cache.exported_image)
     calls = {}

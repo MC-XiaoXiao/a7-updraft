@@ -1,5 +1,4 @@
 /* Full16H88 compute submit31/register50/stream49 on caller-owned storage.
- * Binary provenance: abi/17H35/g3-cl-firmware-work-abi.json.
  */
 #include "AGXG3CLFirmwareWork.h"
 #include "AGXG3FirmwareImage.h"
