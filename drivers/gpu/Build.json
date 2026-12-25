@@ -30,6 +30,7 @@
         "AGXMetalA7Compat.m",
         "AGXASTCTextureLayout.m",
         "AGXCoreImageA7Compat.m",
+        "AGXStridedClampCompat.m",
         "AGXMetal22.m",
         "AGXMetal23.m",
         "AGXMPSGraphA7Compat.m"

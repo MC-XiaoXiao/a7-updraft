@@ -23,6 +23,7 @@ static Ivar pipelineLibraryDevice;
 static IMP nativeNewRenderPipeline;
 static const char *pipelineTracePath;
 extern void agx_a7_install_coreimage_compatibility(void);
+extern void AGXInstallStridedClampWorkaround(void);
 extern void AGXASTCTextureLayoutInstall(void);
 extern id AGXASTCTextureLayoutCreate(id device, id descriptor, BOOL backed);
 
@@ -324,5 +325,6 @@ void agx_a7_plugin_initialize(const struct mach_header_64 *header)
 #undef AGX_METAL_VERSION
         installPipelineCompatibility();
         agx_a7_install_coreimage_compatibility();
+        AGXInstallStridedClampWorkaround();
     }
 }
