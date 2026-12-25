@@ -516,12 +516,13 @@ static void apply_ios12_ans_region(unsigned char *tree, uint32_t *length, uint32
 
 /* The old GPIO function payload already contains pin and configuration.
  * EDT GPIO descriptors append the controller role to those same eight bytes. */
-static void apply_ios14_i2c_gpio(unsigned char *tree, uint32_t *length, uint32_t capacity, unsigned count)
+static void apply_ios14_i2c_gpio(unsigned char *tree, uint32_t *length, uint32_t capacity)
 {
     const char *paths[] = {"/arm-io/i2c0", "/arm-io/i2c1", "/arm-io/i2c2", "/arm-io/i2c3"};
     const char *old_names[] = {"function-iic_sda", "function-iic_scl"};
     const char *names[] = {"gpio-iic_sda", "gpio-iic_scl"};
-    for (unsigned i = 0; i < count; ++i) {
+    for (unsigned i = 0; i < sizeof(paths) / sizeof(paths[0]); ++i) {
+        if (!dt_find((void *)tree, paths[i])) continue;
         for (unsigned j = 0; j < 2; ++j) {
             const unsigned char *old = dt_prop(dt_find((void *)tree, paths[i]), old_names[j], 0);
             unsigned char descriptor[12];
@@ -827,11 +828,7 @@ static void load_kernel(const char *command, char *args)
         apply_ios14_dram(dt, &next->deviceTreeLength, dt_size);
         apply_ios14_nvram(dt, &next->deviceTreeLength, dt_size);
         set_dt_property(dt, &next->deviceTreeLength, dt_size, "/arm-io/gpio", "role", "AP", sizeof("AP"));
-        unsigned i2c_count = 2;
-        if (has_boot_token(line, "a7.ios15=1") &&
-            !strcmp(dt_prop((void *)dt, "compatible", NULL), "J85mAP"))
-            i2c_count = 4;
-        apply_ios14_i2c_gpio(dt, &next->deviceTreeLength, dt_size, i2c_count);
+        apply_ios14_i2c_gpio(dt, &next->deviceTreeLength, dt_size);
         apply_ios14_jpeg_mapping(dt, &next->deviceTreeLength, dt_size);
     }
     if (has_boot_token(line, "a7.ios15=1")) {
