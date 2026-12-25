@@ -19,7 +19,7 @@ REQUIRED = (KEYSTORE, APFS, CRED_MGR)
 MARKER = b'A7_LEGACY_SEP_V1\0'
 RECEIPT = b'A7SITES\0'.ljust(32, b'\0')
 
-# Five legacy-RPC argument-shifting thunks (offsets 0, 52, 96, 160, 240).
+# The first five thunks use BL and restore the caller frame.
 # Each drops the two extra iOS 13 persona/flags parameters and calls the
 # retained legacy RPC marshaler for opcodes 0x31, 0x32, 0x09, 0x0f, 0x10.
 ADAPTER_TEMPLATE = bytes.fromhex(
@@ -28,14 +28,19 @@ ADAPTER_TEMPLATE = bytes.fromhex(
     'ff0301d1fd7b03a9fdc30091e40306aae50307aae61f4829e8a744a9eaaf45a9ec3740f9e82700a9ea2f01a9ec1300f900000094fd7b43a9ff030191c0035fd6'
     'ff0301d1fd7b03a9fdc30091e30305aae40306aae50307aae64340b9e72740f9e82745a9ea6340b9ebb346a9ed3f40f9e82700a9ea1300b9ebb301a9ed1700f900000094fd7b43a9ff030191c0035fd6'
     'ff4301d1fd7b04a9fd030191e40306aae50307aae62b40f9e75b40b9e82746a9ea2f47a9ec3748a9ee3f49a9e82700a9ea2f01a9ec3702a9ee3f03a900000094fd7b44a9ff430191c0035fd6'
+    '470000b4ff0000f900000014'  # stash_load: clear optional output, tail-call legacy
+    'e20304aae30305aae40306aae50307aa00000014'  # op 0x3d: drop x2/x3
 )
-# (opcode, thunk_offset, bl_offset_in_adapter, expected_caller_counts)
+# (opcode, thunk offset, branch offset, expected caller counts). None means direct BL.
 RPC_SPECS = (
     (0x31, 0, 36, (1,)),
     (0x32, 52, 80, (1,)),
     (0x09, 96, 144, (1, 2)),
     (0x0f, 160, 224, (1,)),
     (0x10, 240, 300, (1,)),
+    (0x14, 316, 324, (1,)),
+    (0x3d, 328, 344, (3,)),
+    (0x1b, None, None, (1,)),
 )
 
 
@@ -114,7 +119,7 @@ def _locate_keystore(image):
         if any(item[0] == rel for item in found[mi[1]]):
             continue
         frame = (u32(data, fn_off) >> 10) & 0xfff
-        if frame < 0xc0:
+        if frame < (0xb0 if mi[1] == 0x1b else 0xc0):
             continue
         is_new = any(_mov_imm_w(u32(data, pos)) == (8, 1) for pos in range(fn_off, off, 4))
         found[mi[1]].append((rel, is_new))
@@ -127,9 +132,22 @@ def _locate_keystore(image):
         _need(len(legacy) == 1 and len(modern) == 1, f'expected one legacy/new RPC pair for opcode {op:#x}')
         sites = callers.get(seg.vm + modern[0], ())
         _need(len(sites) in counts, f'unexpected caller count {len(sites)} for RPC opcode {op:#x}')
+        if thunk_off is None:
+            direct = sites[0], modern[0], legacy[0]
+            continue
         rpc_targets[bl_off] = legacy[0]
         for site_rel in sites:
             rpc_calls.append((site_rel, modern[0], thunk_off))
+
+    # sel 0x68: subcommand 0xe is absent on iOS 12. Keep the cleanup branch.
+    epilogues = []
+    for off in range(seg.off, seg.off + seg.size - 28, 4):
+        w0, w1, w2, w3, w4, w5, w6 = struct.unpack_from('<7I', data, off)
+        if ((w0, w1, w2, w3) == (0x528001c3, 0xaa1503e4, 0xaa1603e5, 0xd2800007)
+                and w4 >> 26 == 0x25 and w5 >> 26 == 0x25 and w6 >> 26 == 0x05):
+            epilogues.append((off + 16 - seg.off, data[off + 16:off + 24]))
+    _need(len(epilogues) == 1, f'expected one sel 0x68 epilogue site, got {len(epilogues)}')
+    epilogue = epilogues[0]
 
     # Volume-mapping persona skip: cmn wN, #1; b.eq <skip> -> b <skip>.
     sva = _find_string(image, text, b'allowing identical volume mapping')
@@ -146,7 +164,7 @@ def _locate_keystore(image):
                 if pc < target <= seg.vm + (off - seg.off):
                     skips.append((pos + 4 - seg.off, target - seg.vm))
     _need(len(skips) == 1, f'expected one volume-mapping persona branch, got {len(skips)}')
-    return rpc_targets, rpc_calls, skips[0]
+    return rpc_targets, rpc_calls, direct, epilogue, skips[0]
 
 
 def _locate_apfs(image):
@@ -240,10 +258,11 @@ def discover(source):
     image = MachO(source.read_bytes())
     bundles = {k['CFBundleIdentifier'] for k in image.kexts}
     _need(set(REQUIRED) <= bundles, 'required SEP/APFS providers are missing from source')
-    rpc_targets, rpc_calls, persona_skip = _locate_keystore(image)
+    rpc_targets, rpc_calls, direct, epilogue, persona_skip = _locate_keystore(image)
     is_md_rel, apfs_movs, apfs_mount = _locate_apfs(image)
     cred_mode, cred_sites = _locate_cred_mgr(image)
-    return dict(rpc_targets=rpc_targets, rpc_calls=rpc_calls, persona_skip=persona_skip,
+    return dict(rpc_targets=rpc_targets, rpc_calls=rpc_calls, direct=direct, epilogue=epilogue,
+                persona_skip=persona_skip,
                 is_md_rel=is_md_rel, apfs_movs=apfs_movs, apfs_mount=apfs_mount,
                 cred_mode=cred_mode, cred_sites=cred_sites)
 
@@ -265,7 +284,8 @@ def layout(kernel, images, plan):
 
     body = bytearray(ADAPTER_TEMPLATE)
     for bl_off, legacy_rel in plan['rpc_targets'].items():
-        struct.pack_into('<I', body, bl_off, branch(cave + bl_off, ks_seg['vm'] + legacy_rel, link=True))
+        struct.pack_into('<I', body, bl_off, branch(cave + bl_off, ks_seg['vm'] + legacy_rel,
+                                                    link=u32(body, bl_off) == 0x94000000))
 
     changes = []
     ks_vm = ks_seg['vm']
@@ -274,6 +294,15 @@ def layout(kernel, images, plan):
         changes.append(dict(owner=KEYSTORE, address=addr, offset=kernel.offset(addr, 4),
                             before=words(branch(addr, ks_vm + modern_rel, link=True)),
                             after=words(branch(addr, cave + thunk_off, link=True))))
+    site, modern, legacy = plan['direct']
+    addr = ks_vm + site
+    changes.append(dict(owner=KEYSTORE, address=addr, offset=kernel.offset(addr, 4),
+                        before=words(branch(addr, ks_vm + modern, link=True)),
+                        after=words(branch(addr, ks_vm + legacy, link=True))))
+    site, before = plan['epilogue']
+    addr = ks_vm + site
+    changes.append(dict(owner=KEYSTORE, address=addr, offset=kernel.offset(addr, 8),
+                        before=before, after=words(0x52800000, 0xd503201f)))
     skip_rel, skip_target_rel = plan['persona_skip']
     skip_addr = ks_vm + skip_rel
     changes.append(dict(owner=KEYSTORE, address=skip_addr, offset=kernel.offset(skip_addr, 4),
@@ -332,9 +361,24 @@ def audit(data, kernel, images, source, *, required=False, plan=None):
                 providers=sorted(REQUIRED))
 
 
+def stock_context(data):
+    # Stock split segments use outer VM mappings. KPI pseudo-images have no kmod.
+    from types import SimpleNamespace
+    from project.analysis.verify_kernelcache import Image
+
+    stock = MachO(data)
+    images = {}
+    for record in stock.kexts:
+        if record.get('_PrelinkKmodInfo'):
+            name = record['CFBundleIdentifier']
+            images[name] = SimpleNamespace(segments=[vars(seg) for seg in stock.embedded(name).segments.values()])
+    return data, Image(data), images
+
+
 def apply(path, source):
     plan = discover(source)
-    data, kernel, images = armv8.context(path)
+    data = path.read_bytes()
+    data, kernel, images = stock_context(data) if data == source.read_bytes() else armv8.context(path)
     _need(MARKER not in data, 'image is already patched')
     changes, cave, body = layout(kernel, images, plan)
     result = bytearray(data)

@@ -4,7 +4,7 @@
   "source_repository": "https://github.com/appleiPodTouch4/n61-patcher",
   "source_commit": "a17df74681800840670757671990327444d3a2ee",
   "authors": [
-    "CelestialSayuki (Celestial紗雪)",
+    "CelestialSayuki (Celestial\u7d17\u96ea)",
     "appleiPodTouch4/n61-patcher contributors"
   ],
   "anchors": [
@@ -127,6 +127,76 @@
       "bundle": "com.apple.driver.AppleSEPCredentialManager",
       "segment": "__TEXT_EXEC",
       "match": "910043fd 52800028 f90003e8 d10007a1"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "b400007b b9400368 b90083e8 910003e2 aa1403e0 52800341 d63f02a0"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "11008808 7100891f 54000108 b2704be9 f29fe3e9 9ac82529"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "aa1303e2 528001c3 aa1503e4 aa1603e5 d2800007"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "b4000073 b9400268 b90073e8 910003e2 aa1603e0 52800361 d63f02e0"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "d102c3ff a90857f6 a9094ff4 a90a7bfd 910283fd aa0203f5 aa0103f3 aa0003f4"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "910063e3 910043e4 910033e5 d2800001"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "b90063f8 f90037f7 290e57f6 910003e2 aa1303e0 52800281 d63f0280"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "b4000173 f9400268 f9003fe8 910003e2 aa1503e0 52800281 d63f0280"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "910063e7 d2800001 aa1703e2 aa1603e3 aa1403e6"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "d10343ff a9095ff8 a90a57f6 a90b4ff4 a90c7bfd 910303fd aa0503f3 aa0403f4 aa0303f7 aa0203f8"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "b4000073 b9400268 b90083e8 910003e2 aa1503e0 528007a1 d63f02c0"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a9bf7bfd 910003fd aa0603e7 aa0503e6 aa0403e5 aa0303e4 aa0203e3 aa0103e2"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "9100c3e6 9100b3e7 d2800001 aa1503e2 aa1403e3"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "9101c3e6 9101b3e7 d2800001 aa1303e2"
     }
   ],
   "required_providers": [
@@ -135,7 +205,7 @@
     "com.apple.driver.AppleSEPCredentialManager"
   ],
   "adapter": {
-    "after": "ff8300d1fd7b01a9fd430091e30305aae40306aae50307aae61f42a9e82743a9e82700a900000094fd7b41a9ff830091c0035fd6ff8300d1fd7b01a9fd430091e50307aae61f42a9e82743a9e82700a900000094fd7b41a9ff830091c0035fd6ff0301d1fd7b03a9fdc30091e40306aae50307aae61f4829e8a744a9eaaf45a9ec3740f9e82700a9ea2f01a9ec1300f900000094fd7b43a9ff030191c0035fd6ff0301d1fd7b03a9fdc30091e30305aae40306aae50307aae64340b9e72740f9e82745a9ea6340b9ebb346a9ed3f40f9e82700a9ea1300b9ebb301a9ed1700f900000094fd7b43a9ff030191c0035fd6ff4301d1fd7b04a9fd030191e40306aae50307aae62b40f9e75b40b9e82746a9ea2f47a9ec3748a9ee3f49a9e82700a9ea2f01a9ec3702a9ee3f03a900000094fd7b44a9ff430191c0035fd6",
+    "after": "ff8300d1fd7b01a9fd430091e30305aae40306aae50307aae61f42a9e82743a9e82700a900000094fd7b41a9ff830091c0035fd6ff8300d1fd7b01a9fd430091e50307aae61f42a9e82743a9e82700a900000094fd7b41a9ff830091c0035fd6ff0301d1fd7b03a9fdc30091e40306aae50307aae61f4829e8a744a9eaaf45a9ec3740f9e82700a9ea2f01a9ec1300f900000094fd7b43a9ff030191c0035fd6ff0301d1fd7b03a9fdc30091e30305aae40306aae50307aae64340b9e72740f9e82745a9ea6340b9ebb346a9ed3f40f9e82700a9ea1300b9ebb301a9ed1700f900000094fd7b43a9ff030191c0035fd6ff4301d1fd7b04a9fd030191e40306aae50307aae62b40f9e75b40b9e82746a9ea2f47a9ec3748a9ee3f49a9e82700a9ea2f01a9ec3702a9ee3f03a900000094fd7b44a9ff430191c0035fd6470000b4ff0000f900000014e20304aae30305aae40306aae50307aa00000014",
     "references": [
       {
         "kind": "bl",
@@ -171,6 +241,21 @@
         "offset": 300,
         "target": {
           "anchor": 4
+        }
+      },
+      {
+        "kind": "b",
+        "offset": 324,
+        "target": {
+          "anchor": 30,
+          "offset": -128
+        }
+      },
+      {
+        "kind": "b",
+        "offset": 344,
+        "target": {
+          "anchor": 33
         }
       }
     ]
@@ -453,6 +538,183 @@
       },
       "before_references": [],
       "references": []
+    },
+    {
+      "owner": "com.apple.driver.AppleSEPKeyStore/__TEXT_EXEC",
+      "before": "0000009400000094",
+      "after": "000080521f2003d5",
+      "name": "change-secret-epilogue",
+      "location": {
+        "anchor": 26,
+        "offset": 20
+      },
+      "before_references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "anchor": 24,
+            "offset": -176
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 4,
+          "target": {
+            "anchor": 25
+          }
+        }
+      ],
+      "references": []
+    },
+    {
+      "owner": "com.apple.driver.AppleSEPKeyStore/__TEXT_EXEC",
+      "before": "00000094",
+      "after": "00000094",
+      "name": "rpc-1b",
+      "location": {
+        "anchor": 29,
+        "offset": 16
+      },
+      "before_references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "anchor": 27,
+            "offset": -156
+          }
+        }
+      ],
+      "references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "anchor": 28
+          }
+        }
+      ]
+    },
+    {
+      "owner": "com.apple.driver.AppleSEPKeyStore/__TEXT_EXEC",
+      "before": "00000094",
+      "after": "00000094",
+      "name": "rpc-14-1",
+      "location": {
+        "anchor": 32,
+        "offset": 20
+      },
+      "before_references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "anchor": 31,
+            "offset": -152
+          }
+        }
+      ],
+      "references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "patch": "adapter",
+            "offset": 316
+          }
+        }
+      ]
+    },
+    {
+      "owner": "com.apple.driver.AppleSEPKeyStore/__TEXT_EXEC",
+      "before": "00000094",
+      "after": "00000094",
+      "name": "rpc-3d-1",
+      "location": {
+        "anchor": 35,
+        "offset": 44
+      },
+      "before_references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "anchor": 34,
+            "offset": -172
+          }
+        }
+      ],
+      "references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "patch": "adapter",
+            "offset": 328
+          }
+        }
+      ]
+    },
+    {
+      "owner": "com.apple.driver.AppleSEPKeyStore/__TEXT_EXEC",
+      "before": "00000094",
+      "after": "00000094",
+      "name": "rpc-3d-2",
+      "location": {
+        "anchor": 36,
+        "offset": 20
+      },
+      "before_references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "anchor": 34,
+            "offset": -172
+          }
+        }
+      ],
+      "references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "patch": "adapter",
+            "offset": 328
+          }
+        }
+      ]
+    },
+    {
+      "owner": "com.apple.driver.AppleSEPKeyStore/__TEXT_EXEC",
+      "before": "00000094",
+      "after": "00000094",
+      "name": "rpc-3d-3",
+      "location": {
+        "anchor": 37,
+        "offset": 16
+      },
+      "before_references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "anchor": 34,
+            "offset": -172
+          }
+        }
+      ],
+      "references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "patch": "adapter",
+            "offset": 328
+          }
+        }
+      ]
     }
   ]
 }
