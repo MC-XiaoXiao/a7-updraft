@@ -338,9 +338,7 @@ func (r *DMGReader) parsePartition(block *blkxEntry) (*DMGPartition, error) {
 		if !dmgRange(chunk.DiskOffset, chunk.DiskLength, blockData.SectorCount) {
 			return nil, fmt.Errorf("chunk exceeds partition bounds")
 		}
-		// The limit bounds allocation, so it applies to chunks that must be
-		// decoded into memory. Raw extents are served straight from the source
-		// and zero fill is written without a buffer, whatever their size.
+		// Raw extents can be split before caching. Zero fill needs no buffer.
 		if chunk.Type != chunkTypeUncompressed && chunk.Type != chunkTypeZeroFill && chunk.Type != chunkTypeIgnored &&
 			(chunk.DiskLength > r.limits.ChunkBytes/sectorSize || chunk.CompressedLength > r.limits.ChunkBytes) {
 			return nil, fmt.Errorf("chunk exceeds allocation limit")
@@ -356,6 +354,15 @@ func (r *DMGReader) parsePartition(block *blkxEntry) (*DMGPartition, error) {
 		}
 		if chunk.Type == chunkTypeUncompressed && chunk.CompressedLength != chunk.DiskLength {
 			return nil, fmt.Errorf("uncompressed chunk length mismatch")
+		}
+		for chunk.Type == chunkTypeUncompressed && chunk.DiskLength > r.limits.ChunkBytes {
+			part := chunk
+			part.DiskLength, part.CompressedLength = r.limits.ChunkBytes, r.limits.ChunkBytes
+			partition.Chunks = append(partition.Chunks, part)
+			chunk.DiskOffset += part.DiskLength
+			chunk.CompressedOffset += part.CompressedLength
+			chunk.DiskLength -= part.DiskLength
+			chunk.CompressedLength -= part.CompressedLength
 		}
 		partition.Chunks = append(partition.Chunks, chunk)
 	}
@@ -523,18 +530,11 @@ func (r *DMGReader) ReadAt(buf []byte, off int64) (n int, err error) {
 		}
 		from, to := max(off, start), min(off+int64(len(buf)), end)
 		out := buf[from-off : to-off]
-		if chunk.Type == chunkTypeUncompressed {
-			read, err := r.reader.ReadAt(out, int64(chunk.CompressedOffset)+from-start)
-			if err != nil {
-				return int(from-off) + read, err
-			}
-		} else {
-			data, err := r.getChunk(i)
-			if err != nil {
-				return int(from - off), fmt.Errorf("unable to decompress chunk: %w", err)
-			}
-			copy(out, data[from-start:to-start])
+		data, err := r.getChunk(i)
+		if err != nil {
+			return int(from - off), fmt.Errorf("unable to decompress chunk: %w", err)
 		}
+		copy(out, data[from-start:to-start])
 	}
 	if len(buf) < want {
 		return len(buf), io.EOF
@@ -609,6 +609,7 @@ func (r *DMGReader) decompressChunk(chunk *DMGChunk) ([]byte, error) {
 	var stream io.Reader = compressed
 	switch chunk.Type {
 	case chunkTypeUncompressed:
+		return input, nil
 	case chunkTypeCompressZLIB:
 		z, err := zlib.NewReader(compressed)
 		if err != nil {
