@@ -1,7 +1,0 @@
-{
-  "provider": "com.apple.driver.AppleBasebandN51",
-  "selector_dispatch": [
-    "7100001f/ffc0001f 54000008/ff00001f 90000008/9f00001f 91000108/ffc003ff 321d07e9 9ba92014/fffffc1f",
-    "7100001f/ffc0001f 54000008/ff00001f 90000008/9f00001f 91000108/ffc003ff 52800309 9ba92014/fffffc1f"
-  ]
-}

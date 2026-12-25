@@ -7,7 +7,7 @@ import tarfile
 
 from project import ROOT
 from project.build import binary_patch
-from project.build.context import BUILD, PATCH_DIR, SDK_SOURCE
+from project.build.context import BUILD, PATCH_DIR, SDK_SOURCE, board_profile
 from project.build.programs import build_programs
 from project.build.signing import overlay_trustcache
 from project.build.usb_ssh import add_trust
@@ -57,7 +57,7 @@ def build(directory, donor, sdk, base_manifest):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--base-manifest', type=Path, required=True)
-    parser.add_argument('--bluetoothd', type=Path, default=ROOT / 'boards/apple/n51ap/resources/ios12/bluetoothd')
+    parser.add_argument('--bluetoothd', type=Path, default=ROOT / board_profile()['bluetoothd'])
     parser.add_argument('--sdk', type=Path, default=SDK_SOURCE)
     parser.add_argument('--output-directory', type=Path, default=BUILD / 'airdrop')
     args = parser.parse_args(argv)

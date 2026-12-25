@@ -7,6 +7,7 @@ from copy import copy
 from dataclasses import dataclass
 import hashlib
 import io
+from itertools import groupby
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -149,12 +150,15 @@ def system_configuration(board: str = DEFAULT_BOARD, ios: str | None = None) -> 
     for path in paths:
         if path.is_file():
             layer = json.loads(path.read_text())
-            for key in ('sources', 'groups', 'variables'):
+            for key in ('sources', 'variables'):
                 config[key].update(layer.get(key, {}))
+            config['groups'].update({
+                name: group for name, group in layer.get('groups', {}).items()
+                if 'boards' not in group or profile['board'] in group['boards']
+            })
             config['default_groups'].extend(layer.get('default_groups', []))
     config['default_groups'].extend(release.get('system_default_groups', []))
-    config['groups'] = {name: group for name, group in config['groups'].items()
-                        if 'boards' not in group or profile['board'] in group['boards']}
+    config['default_groups'] = list(dict.fromkeys(config['default_groups']))
     donors = release.get('donors', {})
     phone = donors.get('phone', {})
     ios12 = donors.get('ios12', {})
@@ -187,6 +191,18 @@ def source_path(spec: dict) -> Path:
     return firmware_input(spec['input']) if 'input' in spec else (ROOT / spec['path']).resolve()
 
 
+def _source_groups(group: dict):
+    """Keep file overrides in declaration order and compute extraction roots per source."""
+    default = group['source']
+    current = {**group, 'files': []}
+    for alias, entries in groupby(group.get('files', ()), key=lambda item: item.get('source', default)):
+        if alias != current['source']:
+            yield current
+            current = {'source': alias}
+        current['files'] = list(entries)
+    yield current
+
+
 def _manifest_records(path, key):
     manifest = json.loads((ROOT / path).read_text())
     records = manifest[key]
@@ -209,7 +225,7 @@ def _listed_roots(group: dict) -> set[str]:
 
 
 def group_files(source: Path | tarfile.TarFile, group: dict) -> list[SystemFile]:
-    references = _references(group)
+    references = []
     members = ({PurePosixPath(member.name.lstrip('/')).as_posix(): member for member in source.getmembers()}
                if isinstance(source, tarfile.TarFile) else None)
     preserve_dirs = group.get('preserve_directories', False)
@@ -249,6 +265,7 @@ def group_files(source: Path | tarfile.TarFile, group: dict) -> list[SystemFile]
             raise ValueError(f'No System files under {directory}')
         references.extend({'path': path} for path in sorted(subtree))
 
+    references.extend(_references(group))
     files = []
     for reference in references:
         if members is None:
@@ -355,10 +372,18 @@ def build(board: str, config: dict, output: Path, selected: list[str], overrides
 
         for number, name in enumerate(selected):
             group = groups[name]
+            if name == 'camera' and release['major'] == 13:
+                from project.build.camera import ENCODER, ENCODER_SOURCE, build_encoder
+                encoder = build_encoder(pending)
+                donor = release['donors']['ios12']
+                provenance['h264h4'] = {'path': str(ENCODER_SOURCE), 'build': donor['build']}
+                stage(name, 'h264h4', directory_file(encoder, {'path': ENCODER}))
             if 'source' in group:
-                alias = group['source']
-                for file in group_files(open_source(alias, _roots(group)), group):
-                    stage(name, alias, file)
+                for selection in _source_groups(group):
+                    alias = selection['source']
+                    source = open_source(alias, _roots(selection))
+                    for file in group_files(source, selection):
+                        stage(name, alias, file)
             for index, change in enumerate(group.get('changes', [])):
                 alias = change['source']
                 path = _system_path(change['path'])
@@ -435,8 +460,8 @@ def build_stock_app_bundles(board: str, config: dict, output: Path, selected: li
         root = pending / 'stock-app-bundles'
         root.mkdir()
         opened, provenance, files = {}, {}, {}
-        for name in selected:
-            group = config['groups'][name]
+        selections = [(name, group) for name in selected for group in _source_groups(config['groups'][name])]
+        for name, group in selections:
             alias = group['source']
             if alias not in opened:
                 spec = config['sources'][alias]
@@ -447,9 +472,8 @@ def build_stock_app_bundles(board: str, config: dict, output: Path, selected: li
                     opened[alias] = inputs.enter_context(tarfile.open(source))
                 else:
                     archive = pending / f'{alias}.tar'
-                    roots = sorted({path for chosen in selected
-                                    if config['groups'][chosen]['source'] == alias
-                                    for path in _roots(config['groups'][chosen])})
+                    roots = sorted({path for _, selection in selections
+                                    if selection['source'] == alias for path in _roots(selection)})
                     rootfs.extract(source, spec['board'], roots, archive)
                     opened[alias] = inputs.enter_context(tarfile.open(archive))
                 provenance[alias] = {'path': str(source),

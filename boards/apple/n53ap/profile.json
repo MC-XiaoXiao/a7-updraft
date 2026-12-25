@@ -1,4 +1,8 @@
 {
   "drivers": "boards/apple/n53ap/Drivers.json",
-  "system_resources": "boards/apple/n53ap/System.json"
+  "system_resources": "boards/apple/n53ap/System.json",
+  "device_tree": "boards/apple/n53ap/resources/ios12/DeviceTree.n53ap",
+  "matching_reference": "boards/apple/n51ap/resources/ios12/IOKitPersonalities.json",
+  "smartio": true,
+  "wifi_firmware_manifest": "boards/apple/n53ap/resources/ios12/WiFiFirmware.json"
 }

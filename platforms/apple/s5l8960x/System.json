@@ -1,5 +1,10 @@
 {
   "sources": {
+    "motion": {
+      "type": "directory",
+      "path": "platforms/{platform}/resources/ios12/motion",
+      "build": "{ios12_build}"
+    },
     "phone": {
       "type": "ipsw",
       "path": "{firmware_directory}/{phone_donor_archive}",
@@ -40,6 +45,11 @@
     }
   },
   "groups": {
+    "motion": {
+      "source": "motion",
+      "manifest": "drivers/input/AppleOscar/Sources.json",
+      "manifest_key": "firmware"
+    },
     "jetsam": {
       "changes": [
         {

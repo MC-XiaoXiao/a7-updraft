@@ -5,6 +5,22 @@
     "workspace": "build/apple/s5l8960x/{board}",
     "evidence": "https://github.com/libimobiledevice/libirecovery/blob/1.2.0/src/libirecovery.c"
   },
+  "families": {
+    "iphone-a7": {
+      "bluetoothd": "boards/apple/n51ap/resources/ios12/bluetoothd",
+      "base_board_drivers": "boards/apple/families/iphone-a7/Drivers.json"
+    },
+    "ipad-air-a7": {
+      "drivers": "boards/apple/families/ipad-air-a7/Drivers.json",
+      "device_tree": "boards/apple/{board}/resources/ios12/DeviceTree.{board}",
+      "system_resources": "boards/apple/families/ipad-a7/System.json"
+    },
+    "ipad-mini-a7": {
+      "drivers": "boards/apple/families/ipad-mini-a7/Drivers.json",
+      "device_tree": "boards/apple/{board}/resources/ios12/DeviceTree.{board}",
+      "system_resources": "boards/apple/families/ipad-a7/System.json"
+    }
+  },
   "boards": {
     "n51ap": {
       "product": "iPhone6,1",

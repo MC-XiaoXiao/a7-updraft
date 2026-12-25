@@ -3,6 +3,10 @@
     "board_source": "j85m"
   },
   "sources": {
+    "j85m-camera": {
+      "type": "directory",
+      "path": "drivers/camera/resources/J85m"
+    },
     "j85m": {
       "type": "tar",
       "path": "boards/apple/j85map/resources/ios12/System.tar.gz",
@@ -48,20 +52,20 @@
     },
     "camera": {
       "source": "j85m",
-      "directories": [
-        "System/Library/Frameworks/MediaToolbox.framework/J85m"
-      ]
+      "directories": ["System/Library/Frameworks/MediaToolbox.framework/J85m"],
+      "files": [{
+        "source_path": "System/Library/Frameworks/MediaToolbox.framework/J85m/CameraSetup.plist",
+        "path": "System/Library/PrivateFrameworks/CMCapture.framework/J85m/CameraSetup.plist"
+      }, {
+        "source": "j85m-camera",
+        "source_path": "AVCaptureSession.plist",
+        "path": "System/Library/PrivateFrameworks/CMCapture.framework/J85m/AVCaptureSession.plist"
+      }]
     },
     "wifi": {
       "source": "j85m",
       "manifest": "boards/apple/j85map/resources/ios12/WiFiFirmware.json",
       "manifest_key": "files"
-    },
-    "motion": {
-      "source": "j85m",
-      "directories": [
-        "usr/standalone/firmware/oscar"
-      ]
     },
     "jetsam": {
       "changes": [

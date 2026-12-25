@@ -1,0 +1,19 @@
+{
+  "groups": {
+    "camera": {
+      "boards": ["j85map"],
+      "source": "j85m",
+      "directories": ["System/Library/Frameworks/MediaToolbox.framework/J85m"],
+      "files": [{
+        "source": "j85m-camera",
+        "source_path": "AVCaptureSession.plist",
+        "path": "System/Library/Frameworks/MediaToolbox.framework/J85m/AVCaptureSession.plist"
+      }]
+    },
+    "wallpaper": {
+      "source": "phone",
+      "paths": ["Library/Wallpaper/Wallpapers~iphone.plist"],
+      "directories": ["Library/Wallpaper/Stills/iPhone"]
+    }
+  }
+}

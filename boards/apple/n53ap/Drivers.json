@@ -1,32 +1,9 @@
 {
   "default": {
     "rebuilt": [
-      "AppleS5L8960XUSBOHCI",
-      "AppleBCMWLANCoreLegacy",
-      "AppleBCMWLANBusInterfaceHSIC",
-      "AppleBCMWLANHSICDevice",
-      "AppleBCMWLANBusInterfaceHSICShim",
       "AppleBasebandN51"
     ],
-    "native": [
-      "com.apple.iokit.IOAccessoryPortUSB",
-      "com.apple.driver.AppleTriStar",
-      "com.apple.driver.AppleUSBDeviceMux",
-      "com.apple.driver.AppleUSBDeviceNCM",
-      "com.apple.driver.AppleUSBEthernetDevice",
-      "com.apple.driver.AppleUSBMike",
-      "com.apple.driver.AppleIDAMInterface",
-      "com.apple.driver.AppleUSBAudio",
-      "com.apple.driver.AppleUSBCardReader",
-      "com.apple.driver.USBStorageDeviceSpecifics",
-      "com.apple.driver.usb.AppleUSBHostPacketFilter",
-      "com.apple.driver.usb.IOUSBHostHIDDeviceSafeBoot",
-      "com.apple.driver.AppleUSBEthernetHost",
-      "com.apple.driver.usb.cdc.ecm",
-      "com.apple.driver.usb.cdc.ncm",
-      "com.apple.driver.usb.ethernet.asix",
-      "com.apple.driver.usb.hsic.cellular"
-    ]
+    "native": []
   },
   "optional": {
     "rebuilt": [],

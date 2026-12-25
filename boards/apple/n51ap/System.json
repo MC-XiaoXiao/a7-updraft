@@ -9,11 +9,6 @@
       "board": "n51ap",
       "build": "16H81"
     },
-    "motion": {
-      "type": "directory",
-      "path": "platforms/{platform}/resources/ios12/motion",
-      "build": "{ios12_build}"
-    },
     "camera": {
       "type": "directory",
       "path": "drivers/camera/resources/N51",
@@ -21,7 +16,7 @@
       "build": "17H35"
     }
   },
-  "default_groups": ["board", "touch", "audio", "camera", "wifi", "motion"],
+  "default_groups": ["board", "touch", "audio", "camera", "wifi", "motion", "wallpaper"],
   "groups": {
     "board": {
       "source": "n51",
@@ -56,13 +51,8 @@
     },
     "wifi": {
       "source": "n51",
-      "manifest": "drivers/wifi/Firmware.json",
+      "manifest": "boards/apple/n51ap/resources/ios12/WiFiFirmware.json",
       "manifest_key": "files"
-    },
-    "motion": {
-      "source": "motion",
-      "manifest": "drivers/input/AppleOscar/Sources.json",
-      "manifest_key": "firmware"
     }
   }
 }

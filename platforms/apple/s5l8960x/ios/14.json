@@ -1,11 +1,22 @@
 {
+  "board_overrides": {
+    "j85map": {
+      "kernel_recipes": [
+        "patches/platforms/apple/s5l8960x/m2-scaler-csc-18H17.json"
+      ]
+    }
+  },
   "kernel_overrides": [
     "platforms/apple/s5l8960x/kernel/configs/14.json"
   ],
   "native_driver_replacements": {
     "com.apple.driver.AppleS5L8960XGPIOIC": "com.apple.driver.AppleGPIOICController",
-    "com.apple.driver.AppleSamsungPKE": null
+    "com.apple.driver.AppleSamsungPKE": null,
+    "com.apple.driver.AppleBiometricServices": null
   },
+  "optional_rebuilt_drivers": [
+    "AppleLegacyMesaAdapter"
+  ],
   "patches": {
     "kernel": [
       "patches/platforms/apple/s5l8960x/kernel.json"
@@ -14,8 +25,7 @@
   },
   "system_default_groups": [
     "jetsam",
-    "wifi-loader",
-    "wallpaper"
+    "wifi-loader"
   ],
   "gpu": {
     "probe_entitlements": "AGXMetalProbe14.entitlements.plist",

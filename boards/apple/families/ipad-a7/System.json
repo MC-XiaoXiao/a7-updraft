@@ -31,10 +31,6 @@
       "manifest": "boards/apple/{board}/resources/ios12/WiFiFirmware.json",
       "manifest_key": "files"
     },
-    "motion": {
-      "source": "ipad",
-      "paths": ["usr/standalone/firmware/oscar/CoreMotionOscarFirmware.image"]
-    },
     "camera": {
       "source": "ipad",
       "directories": ["System/Library/Frameworks/MediaToolbox.framework/{board_code}"]

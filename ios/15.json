@@ -9,8 +9,6 @@
   "kernel_config": "kernel/configs/xnu-8020.140.41.json",
   "patches": {
     "kernel": [],
-    "system": [
-      "patches/ios/System.json"
-    ]
+    "system": []
   }
 }

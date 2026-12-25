@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "profile": "A7 native M2Scaler CSC manager",
+  "reference": {
+    "repository": "Apple J85mAP and J96AP restore kernelcaches",
+    "commit": "16H88/18H17",
+    "attribution": "Restore the A7 CSC register writer after the native controller moved matrix submission into IosaColorManager. SOC1 selects the native IosaColorManagerMSR2 implementation; all other component selectors and the MSR hardware profile remain unchanged."
+  },
+  "required_providers": ["com.apple.driver.AppleM2ScalerCSCDriver"],
+  "kernel_exports": [],
+  "patches": [
+    {
+      "namespace": "s5l8960x",
+      "name": "m2-scaler-csc-manager",
+      "cave": false,
+      "location": {"anchor": 0, "offset": -4},
+      "before": "01000000",
+      "after": "03000000",
+      "spans": [{"offset": 0, "size": 4, "kind": "data"}],
+      "before_references": [],
+      "references": []
+    }
+  ],
+  "recipe_headers": [{"patch": "m2-scaler-csc-manager", "offset": 0, "bytes": "03000000"}],
+  "cave_allocation_order": [],
+  "object_references": [],
+  "anchors": [
+    {
+      "bundle": "com.apple.driver.AppleM2ScalerCSCDriver",
+      "segment": "__TEXT",
+      "match": "00000002 00000000 00000000 00000002 00000000 00000004 00000000 0000000a 00000006"
+    },
+    {
+      "bundle": "com.apple.driver.AppleM2ScalerCSCDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "f9400008 f9406d08 52800142 52800143 d63f0100"
+    }
+  ]
+}

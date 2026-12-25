@@ -4,13 +4,13 @@
   },
   "sources": {
     "n53": {
-      "type": "ipsw",
-      "path": "{firmware_directory}/{ios12_phone_archive}",
+      "type": "tar",
+      "path": "boards/apple/n53ap/resources/ios12/System.tar.gz",
       "board": "n53ap",
-      "build": "{ios12_build}"
+      "build": "16H88"
     }
   },
-  "default_groups": ["board", "touch", "audio", "camera", "wifi", "motion"],
+  "default_groups": ["board", "touch", "audio", "camera", "wifi", "motion", "wallpaper"],
   "groups": {
     "board": {
       "source": "n53",
@@ -40,11 +40,8 @@
     },
     "wifi": {
       "source": "n53",
-      "directories": ["usr/share/firmware/wifi/43342a0"]
-    },
-    "motion": {
-      "source": "n53",
-      "directories": ["usr/standalone/firmware/oscar"]
+      "manifest": "boards/apple/n53ap/resources/ios12/WiFiFirmware.json",
+      "manifest_key": "files"
     }
   }
 }

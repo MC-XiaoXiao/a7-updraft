@@ -6,13 +6,15 @@
       "AppleD2089PMU",
       "AppleSamsungDPTX",
       "AppleMultitouchSPIC1F14",
+      "AppleLegacyMesaAdapter",
       "AppleBCMWLANCoreLegacy",
       "AppleBCMWLANBusInterfaceHSIC",
       "AppleBCMWLANHSICDevice",
       "AppleBCMWLANBusInterfaceHSICShim",
       "AppleS5L8960XCLPC",
       "AGXG3",
-      "AGXFirmwareKextG3"
+      "AGXFirmwareKextG3",
+      "AppleVXE380"
     ],
     "native": [
       "com.apple.driver.AppleNANDConfigAccess",
@@ -23,6 +25,7 @@
       "com.apple.driver.ASPSupportNodes",
       "com.apple.driver.AppleSEPKeyStore",
       "com.apple.driver.AppleSEPCredentialManager",
+      "com.apple.driver.AppleBiometricServices",
       "com.apple.driver.AppleSSE",
       "com.apple.driver.AppleSamsungPKE",
       "com.apple.driver.AppleHDQGasGaugeControl",
@@ -56,6 +59,7 @@
       "com.apple.driver.AppleH6CameraInterface",
       "com.apple.driver.AppleS5L8960XDART",
       "com.apple.driver.AppleJPEGDriver",
+      "com.apple.driver.AppleVXD393",
       "com.apple.driver.AppleCS42L81Audio",
       "com.apple.driver.AppleDPDisplay"
     ]

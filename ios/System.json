@@ -6,5 +6,17 @@
       "board": "{mother_board}",
       "build": "{build}"
     }
+  },
+  "groups": {
+    "activation-policy": {
+      "changes": [
+        {
+          "type": "binary",
+          "source": "target",
+          "path": "usr/libexec/mobileactivationd",
+          "profile": "patches/ios/mobileactivation-policy.json"
+        }
+      ]
+    }
   }
 }
