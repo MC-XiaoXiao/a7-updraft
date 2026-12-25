@@ -13,8 +13,8 @@ from project.build.context import BIN, BUILD
 OUTPUT = BUILD / 'loader/a7-loader'
 
 
-def build(output=OUTPUT, secondary_reset=False):
-    output=Path(output)
+def build(output=None, secondary_reset=True):
+    output = Path(output) if output is not None else (OUTPUT if secondary_reset else OUTPUT.with_name('a7-loader-basic'))
     output.parent.mkdir(parents=True, exist_ok=True)
     pongo = ROOT / 'boot/pongoOS'
     command = ['clang', '--target=arm64-apple-ios12.0', '-Wall', '-Werror', '-O2',
@@ -36,8 +36,8 @@ def build(output=OUTPUT, secondary_reset=False):
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output',type=Path,default=OUTPUT)
-    parser.add_argument('--secondary-reset',action='store_true',
+    parser.add_argument('--output',type=Path)
+    parser.add_argument('--secondary-reset',action=argparse.BooleanOptionalAction, default=True,
                         help='Require the isolated Pongo Secure EL1 reset service')
     args=parser.parse_args()
     print(build(args.output,args.secondary_reset))

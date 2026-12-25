@@ -15,7 +15,8 @@ import sys
 
 from touch import ROOT, TouchConsole, sign_entitlement
 from runtime_trust import upload
-from project.build.ramdisk import code_directory_hashes
+from project.build.context import RELEASE, SDK_SOURCE
+from project.build.signing import code_directory_hashes
 
 TARGET = '/usr/local/n51/bin/n51-sched-test'
 
@@ -26,11 +27,12 @@ def build(directory: Path) -> tuple[Path, Path]:
     if not linker:
         raise RuntimeError('ld64.lld is required')
     binary = directory / 'n51-sched-test'
+    sdk = RELEASE['sdk']
     subprocess.run([
         str(ROOT / 'tools/prefix/bin/clang-arm64'), '-isysroot',
-        str(ROOT / 'tools/sdk/iPhoneOS13.7.sdk'), '-O2', '-std=c11',
+        str(SDK_SOURCE), '-O2', '-std=c11',
         '-Wall', '-Wextra', '-Werror', '-Wno-fuse-ld-path', '-fuse-ld=' + linker,
-        '-Wl,-platform_version,ios,13.7,13.7,-adhoc_codesign',
+        f'-Wl,-platform_version,ios,{sdk},{sdk},-adhoc_codesign',
         str(Path(__file__).with_name('shell') / 'n51-sched-test.c'), '-o', str(binary)
     ], check=True)
     sign_entitlement(binary, {'com.apple.private.kernel.work-interval': True,
