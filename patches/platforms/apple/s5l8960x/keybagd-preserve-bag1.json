@@ -1,0 +1,20 @@
+{
+  "description": "17H35 keybagd: preserve the shared BAG1 effaceable slot across system and public backup saves",
+  "patches": [
+    {
+      "section": "__TEXT/__text",
+      "before": "22e688522248a8720400805212000094",
+      "after":  "22e688522248a8722400805212000094"
+    },
+    {
+      "section": "__TEXT/__text",
+      "before": "fd030191ffc310d1f30304aaf70303aa",
+      "after":  "fd030191ffc310d133008052f70303aa"
+    },
+    {
+      "section": "__TEXT/__text",
+      "before": "a99c2e101f2003d59f0000712111889a",
+      "after":  "a99c2e101f2003d57f0200712111889a"
+    }
+  ]
+}
