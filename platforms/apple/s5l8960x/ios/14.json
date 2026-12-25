@@ -19,6 +19,9 @@
   ],
   "gpu": {
     "probe_entitlements": "AGXMetalProbe14.entitlements.plist",
+    "compat_sources": [
+      "A7HomeScreenBlurCompat.m"
+    ],
     "adapt_gl_protocol": true,
     "gl_protocol_version": 14,
     "compiler_reflection": true

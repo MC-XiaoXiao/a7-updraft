@@ -17,6 +17,9 @@
     "system": []
   },
   "gpu": {
+    "compat_sources": [
+      "A7HomeScreenBlurCompat.m"
+    ],
     "adapt_gl_protocol": false,
     "compiler_reflection": false
   },
