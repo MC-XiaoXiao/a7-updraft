@@ -8,4 +8,4 @@
 std::vector<std::pair<size_t, size_t>> find_sha256_tables(const uint8_t* bytes, size_t size);
 // Exact complete audited literal pools. Never classify data by undecodable
 // instructions, numeric-looking words, or a broad executable address range.
-std::vector<std::pair<size_t, size_t>> find_verified_code_data(const uint8_t* bytes, size_t size, const char* bundle);
+std::vector<std::pair<size_t, size_t>> find_verified_code_data(const uint8_t* bytes, size_t size, const char* = nullptr);

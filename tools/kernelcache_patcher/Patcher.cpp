@@ -386,6 +386,71 @@ static int page_register(csh handle, uint32_t reg)
     return -1;
 }
 
+// Indexed dispatch can leave one non-instruction word after BR. Never
+// treat a direct entry or a load-based import thunk as dispatch padding.
+static bool dispatch_padding(csh handle, const cs_insn* insn, size_t i, size_t count)
+{
+    if (!i || insn[i-1].id != ARM64_INS_BR || insn[i-1].address + 4 != insn[i].address)
+        return false;
+    for (size_t j = 0; j < count; ++j) {
+        const auto& op = insn[j];
+        if (op.id == ARM64_INS_B || op.id == ARM64_INS_BL || op.id == ARM64_INS_CBZ
+            || op.id == ARM64_INS_CBNZ || op.id == ARM64_INS_TBZ || op.id == ARM64_INS_TBNZ
+            || op.id == ARM64_INS_ADR) {
+            const auto& a = op.detail->arm64;
+            if (uint64_t(a.operands[a.op_count-1].imm) == insn[i].address) return false;
+        }
+    }
+    if (insn[i].id == ARM64_INS_ADRP) {
+        // The next dispatch materializes the block base at PC+4. A live
+        // page consumer before that dispatch rules out the padding word.
+        const int reg = page_register(handle, insn[i].detail->arm64.operands[0].reg);
+        auto dispatch = ARM64_REG_INVALID;
+        for (size_t j = i+1; j < count && insn[j].detail; ++j) {
+            const auto& op = insn[j];
+            cs_regs reads, writes; uint8_t nr, nw;
+            if (cs_regs_access(handle, &op, reads, &nr, writes, &nw)) return false;
+            for (unsigned n = 0; n < nr; ++n)
+                if (page_register(handle, reads[n]) == reg) return false;
+            if (op.id == ARM64_INS_BR) return op.detail->arm64.operands[0].reg == dispatch;
+            if (op.id == ARM64_INS_BL || op.id == ARM64_INS_BLR) continue;
+            if (cs_insn_group(handle, &op, CS_GRP_JUMP) || op.id == ARM64_INS_RET) return false;
+            if (op.id == ARM64_INS_ADD && insn[j-1].id == ARM64_INS_ADRP
+                && insn[j-2].id == ARM64_INS_LDRSW && j+1 < count && insn[j+1].id == ARM64_INS_ADD) {
+                const auto& load = insn[j-2].detail->arm64.operands;
+                const auto& sum = insn[j+1].detail->arm64.operands;
+                const auto& a = op.detail->arm64.operands;
+                if (a[1].reg == insn[j-1].detail->arm64.operands[0].reg && a[2].type == ARM64_OP_IMM
+                    && !a[2].shift.value && getSingleIMM(handle, &insn[j-1]) + a[2].imm == insn[i].address + 4)
+                    if (load[1].type == ARM64_OP_MEM && load[1].mem.index != ARM64_REG_INVALID
+                        && sum[1].reg == load[0].reg && sum[2].type == ARM64_OP_REG && sum[2].reg == a[0].reg)
+                        dispatch = sum[0].reg;
+            }
+        }
+        return false;
+    }
+    // Trace BR's target through the table offset addition or pointer bias.
+    auto reg = insn[i-1].detail->arm64.operands[0].reg;
+    for (size_t j = i-1; j-- && insn[j].detail;) {
+        const auto& op = insn[j];
+        if (cs_insn_group(handle, &op, CS_GRP_JUMP) || cs_insn_group(handle, &op, CS_GRP_CALL)
+            || op.id == ARM64_INS_RET) break;
+        cs_regs reads, writes; uint8_t nr, nw;
+        if (cs_regs_access(handle, &op, reads, &nr, writes, &nw)) return false;
+        bool defines = false;
+        for (unsigned n = 0; n < nw; ++n)
+            defines |= page_register(handle, writes[n]) == page_register(handle, reg);
+        if (!defines) continue;
+        const auto& a = op.detail->arm64.operands;
+        if ((op.id == ARM64_INS_ADD || op.id == ARM64_INS_SUB) && a[1].type == ARM64_OP_REG)
+            reg = a[1].reg;
+        else
+            return (op.id == ARM64_INS_LDRSW || op.id == ARM64_INS_LDR)
+                && a[1].type == ARM64_OP_MEM && a[1].mem.index != ARM64_REG_INVALID;
+    }
+    return false;
+}
+
 // Clang also emits unsigned byte/halfword offsets in a separate read-only
 // segment: CMP/B.HI/ADRP/ADD/ADR/LDR[BH]/ADD(LSL #2)/BR. The table entries
 // are instruction counts relative to ADR, not absolute function pointers.
@@ -1193,11 +1258,8 @@ size_t patch_kext_to_kernel(KernelMacho& y_kernel, KernelMacho& i_kernel,
 {
     size_t unresolved_externals = 0;
     if (y_kernel.is_newer_ver) {
-        const bool preserve_text_pageoff = i_kernel.source_version_major() == 8020;
-        const auto text_layout = preserve_text_pageoff
-            ? y_kernel.get_prelink_text_layout() : PrelinkTextLayout{};
-        uint32_t prelink_text_size = preserve_text_pageoff
-            ? text_layout.size : y_kernel.get_prelink_text_size();
+        const auto text_layout = y_kernel.get_prelink_text_layout();
+        uint32_t prelink_text_size = text_layout.size;
         uint32_t prelink_text_exec_size = y_kernel.get_prelink_segment_size("__TEXT_EXEC", 1 << 12);
         uint32_t prelink_data_size = y_kernel.get_prelink_data_size(SEG_ALIGN);
         uint32_t prelink_data_const_size = y_kernel.get_prelink_segment_size("__DATA_CONST", SEG_ALIGN);
@@ -1216,75 +1278,15 @@ size_t patch_kext_to_kernel(KernelMacho& y_kernel, KernelMacho& i_kernel,
         void* prelink_text_exec_buf = calloc(prelink_text_exec_size, sizeof(char));
         void* prelink_data_buf = calloc(prelink_data_size, sizeof(char));
         void* prelink_data_const_buf = calloc(prelink_data_const_size, sizeof(char));
-        if (preserve_text_pageoff && !y_kernel.copy_prelink_text(text_layout, prelink_text_buf))
+        if (!y_kernel.copy_prelink_text(text_layout, prelink_text_buf))
             return SIZE_MAX;
 
         // 将对应kext拷贝到目标段缓冲区中
-        uint64_t kerenl_text_off = 0;
         uint64_t kerenl_text_exec_off = 0;
         uint64_t kerenl_data_off = 0;
         uint64_t kerenl_data_const_off = 0;
-        uint32_t size = 0;
 
         for (auto kext : y_kernel.kexts) {
-            if (kext->exec_macho && !preserve_text_pageoff) {
-                kext->text_off = kerenl_text_off;
-                segment_command_64_t* text_seg = (segment_command_64_t*)(kext->exec_macho->find_segment("__TEXT"));
-                if (text_seg && text_seg->filesize > 0) {
-                    memset((void*)((uint64_t)prelink_text_buf + kerenl_text_off), 0, text_seg->filesize);
-                    memcpy((char*)((uint64_t)prelink_text_buf + kerenl_text_off),
-                        (char*)(uint64_t)kext->exec_macho->file_buf + text_seg->fileoff,
-                        text_seg->filesize);
-                    // printf("Copy 0x%016llx -> 0x%016llx\n", text_seg->fileoff, kerenl_text_off);
-                    kerenl_text_off += ALIGN_UP(text_seg->filesize, SEG_ALIGN);
-                } else {
-                    if (kext->exec_macho->header->sizeofcmds) {
-                        size = ALIGN_UP(sizeof(mach_header_64_t) + kext->exec_macho->header->sizeofcmds, SEG_ALIGN);
-                        memcpy((char*)((uint64_t)prelink_text_buf + kerenl_text_off),
-                            (char*)(uint64_t)kext->exec_macho->file_buf,
-                            size);
-
-                        // Resource-only KPI headers in this firmware advertise
-                        // an omitted UUID command, overlapping the next header.
-                        // Normalize only the serialized copy; retain the source
-                        // symbol tables for resolving kernel exports.
-                        auto* resource = plist_get_item(kext->kextInfoElement, "OSKernelResource");
-                        if (!resource || strcmp(resource->Name(), "true")) {
-                            printf("Unsupported executable Kext without __TEXT: %s\n", kext->kext_id);
-                            return SIZE_MAX;
-                        }
-                        auto* packed = reinterpret_cast<mach_header_64_t*>(
-                            static_cast<char*>(prelink_text_buf) + kerenl_text_off);
-                        uint32_t valid = 0, used = sizeof(*packed);
-                        while (valid < packed->ncmds && used + sizeof(load_command) <= size) {
-                            auto* command = reinterpret_cast<load_command*>(reinterpret_cast<char*>(packed) + used);
-                            if (command->cmdsize < 8 || (command->cmdsize & 7)
-                                || command->cmdsize > size - used)
-                                break;
-                            used += command->cmdsize;
-                            ++valid;
-                        }
-                        if (!valid)
-                            return SIZE_MAX;
-                        packed->ncmds = valid;
-                        packed->sizeofcmds = used - sizeof(*packed);
-                        packed->reserved = 0;
-                        memset(reinterpret_cast<char*>(packed) + used, 0, size - used);
-                        kext->serialized_text_size = used;
-
-                        // XNU KCGEN walks resource headers using aligned
-                        // sizeofcmds (not the stale source allocation or
-                        // sizeof(header)+sizeofcmds). No interior zero gap is
-                        // permitted: zero magic means end-of-all-Kexts.
-                        uint32_t stride = ALIGN_UP(packed->sizeofcmds, SEG_ALIGN);
-                        if (stride < used || stride > size) {
-                            printf("Resource header cannot satisfy XNU KCGEN walk: %s\n", kext->kext_id);
-                            return SIZE_MAX;
-                        }
-                        kerenl_text_off += stride;
-                    }
-                }
-            }
             if (kext->exec_macho) {
                 kext->text_exec_off = kerenl_text_exec_off;
                 copy_segment_from_kext(kext, i_kernel, "__TEXT_EXEC", "__PLK_TEXT_EXEC", prelink_text_exec_buf, kerenl_text_exec_off, 1 << 12);
@@ -1690,7 +1692,7 @@ size_t patch_kext_to_kernel(KernelMacho& y_kernel, KernelMacho& i_kernel,
                     cs_insn* insn;
                     uint64_t kext_text_exec_buf_addr = (uint64_t)prelink_text_exec_buf + kext->text_exec_off;
                     const auto data_ranges = find_verified_code_data(
-                        reinterpret_cast<const uint8_t*>(kext_text_exec_buf_addr), kext_text_exec_seg->filesize, kext->kext_id);
+                        reinterpret_cast<const uint8_t*>(kext_text_exec_buf_addr), kext_text_exec_seg->filesize);
                     for (const auto& range : data_ranges)
                         printf("Verified complete constant data at 0x%" PRIx64 " (%zu bytes)\n",
                             kext_text_exec_seg->vmaddr + range.first, range.second);
@@ -1711,16 +1713,13 @@ size_t patch_kext_to_kernel(KernelMacho& y_kernel, KernelMacho& i_kernel,
                                 continue;
                             if (same_kernel && !kext->is_from_file
                                 && (insn[i].bytes[3] & 0x7c) == 0x14) {
-                                // FairPlayIOKit emits an obfuscated dead word directly after BR xN.
-                                if (kext->kext_id && !strcmp(kext->kext_id, "com.apple.driver.FairPlayIOKit")
-                                    && i > 0 && insn[i - 1].id == ARM64_INS_BR
-                                    && insn[i - 1].address + 4 == insn[i].address)
-                                    continue;
                                 // B/BL to another image changes displacement even
                                 // when the destination is fixed inside XNU.
                                 const uint64_t source = getSingleIMM(handle, &insn[i]);
                                 if (IN_SEGMENT_RANGE(source, kext_text_exec_seg)
                                     || (!i_kernel.is_executable_address(source) && !i_kernel.addr_in_segment("__KLD", source)))
+                                    continue;
+                                if (dispatch_padding(handle, insn, i, count))
                                     continue;
                                 uint64_t target;
                                 if (!resolve_external(kext, source, target)) {
@@ -1750,9 +1749,7 @@ size_t patch_kext_to_kernel(KernelMacho& y_kernel, KernelMacho& i_kernel,
                                     std::map<int, uint32_t> off_indexs;
                                     uint32_t off = 0;
                                     std::set<int> ambiguous;
-                                    // A complete file-backed page in any single affine
-                                    // segment retains all PAGEOFF12 values. This also
-                                    // covers HFS/APFS dispatchers with live page bases.
+                                    // Native __TEXT retains PAGEOFF12 even on its two edge pages.
                                     bool uniform_page = !kext->is_from_file && in_xnu(imm);
                                     if (uniform_page)
                                         patch_addr = imm;
@@ -1763,17 +1760,25 @@ size_t patch_kext_to_kernel(KernelMacho& y_kernel, KernelMacho& i_kernel,
                                         {kext_data_const_seg, new_prelink_data_const_base + kext->data_const_off}
                                     };
                                     for (const auto& mapping : page_segments) {
-                                        if (mapping.first && patcher_detail::rebase_uniform_page(imm,
-                                                mapping.first->vmaddr, mapping.first->filesize,
+                                        if (!mapping.first) continue;
+                                        const auto& seg = *mapping.first;
+                                        if (!kext->is_from_file && mapping.first == kext_text_seg
+                                            && seg.filesize && imm >= (seg.vmaddr & ~0xfffULL)
+                                            && imm < seg.vmaddr + seg.filesize
+                                            && !((mapping.second - seg.vmaddr) & 0xfff)) {
+                                            patch_addr = imm + (mapping.second - seg.vmaddr);
+                                            uniform_page = true;
+                                            break;
+                                        }
+                                        if (patcher_detail::rebase_uniform_page(imm, seg.vmaddr, seg.filesize,
                                                 mapping.second, patch_addr)) {
                                             uniform_page = true;
                                             break;
                                         }
                                     }
-                                    // FairPlay also materializes numeric constants with
-                                    // ADRP. A page disjoint from every source segment
-                                    // has no image relocation; retain its absolute value
-                                    // while re-encoding against the new instruction PC.
+                                    if (!uniform_page && !kext->is_from_file && dispatch_padding(handle, insn, i, count))
+                                        continue;
+                                    // A live numeric page outside the image retains its absolute value.
                                     bool address_constant = !kext->is_from_file && imm != 0;
                                     for (const auto* segment : i_kernel.segments()) {
                                         if (segment->vmsize && imm < segment->vmaddr + segment->vmsize
@@ -2110,7 +2115,7 @@ size_t patch_kext_to_kernel(KernelMacho& y_kernel, KernelMacho& i_kernel,
 
         // 修改内核基址
         patch_seg_base((segment_command_64_t*)y_kernel.find_segment("__PRELINK_TEXT"), new_prelink_text_fileoff, new_prelink_text_base, prelink_text_size);
-        if (preserve_text_pageoff) {
+        if (text_layout.section_offset) {
             // The initial resource headers stay consecutive. Their leading
             // alignment space is outside kalloc_type_view_parse's header walk.
             auto* section = static_cast<section_64_t*>(y_kernel.find_section("__PRELINK_TEXT", "__text"));

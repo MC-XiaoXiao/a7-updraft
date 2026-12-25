@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <AppleMathTables.inc>
 
-std::vector<std::pair<size_t, size_t>> find_verified_code_data(const uint8_t* bytes, size_t size, const char* bundle)
+std::vector<std::pair<size_t, size_t>> find_verified_code_data(const uint8_t* bytes, size_t size, const char*)
 {
     auto result = find_sha256_tables(bytes, size);
     // Algorithmic constant pools are recognized by complete mathematical
@@ -61,8 +61,6 @@ std::vector<std::pair<size_t, size_t>> find_verified_code_data(const uint8_t* by
             break;
         }
     }
-    if (!bundle || strcmp(bundle, "com.apple.kec.Libm"))
-        return result;
     for (const auto& pattern : kMathConstantPatterns) {
         if (pattern.size > size)
             continue;
