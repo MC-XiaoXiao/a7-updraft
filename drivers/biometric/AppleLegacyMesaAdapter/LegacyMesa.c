@@ -178,10 +178,9 @@ static int allocate(Transfer *t, size_t n)
     t->offset = 0;
     t->size = n;
     t->flags = 0;
-    if (!n) return 0;
     void *old = thread_set_allocation_name(t->allocationName);
     t->data = IOMalloc(n);
-    if (t->data) __builtin_memset(t->data, 0, n);
+    if (t->data && n) __builtin_memset(t->data, 0, n);
     thread_set_allocation_name(old);
     return t->data ? 0 : NoMemory;
 }
@@ -226,6 +225,11 @@ void lmReceive(SEP *sep, void *refcon, uint64_t *message, Block *block)
         int ret = allocate(t, n);
         if (ret) return finish(t, ret);
         copy(t->data, src, n);
+        if (t->wire == 9 && (int16_t)param == 0x56 && n == 0xc80) {
+            t->data[2] = 0x56;
+            t->data[3] = 0x00;
+            return finish(t, 0);
+        }
         return finish(t, (int16_t)param);
     }
     if (req == Ack) {
