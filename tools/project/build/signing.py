@@ -54,7 +54,7 @@ def code_directory_hashes(data: bytes) -> list[bytes]:
     return hashes
 
 
-def overlay_trustcache(overlay: Path) -> tuple[bytes, dict]:
+def overlay_trustcache(overlay: Path, *, extra_entries: dict[str, list[bytes]] | None = None) -> tuple[bytes, dict]:
     entries = set()
     files = {}
     with tarfile.open(overlay) as archive:
@@ -64,6 +64,10 @@ def overlay_trustcache(overlay: Path) -> tuple[bytes, dict]:
                 if hashes:
                     entries.update(hashes)
                     files[member.name] = [entry[:20].hex() for entry in hashes]
+    for name, hashes in (extra_entries or {}).items():
+        if hashes:
+            entries.update(hashes)
+            files[name] = [entry[:20].hex() for entry in hashes]
     packed = b''.join(sorted(entries))
     module = struct.pack('<I16sI', 1, hashlib.sha256(packed).digest()[:16], len(entries)) + packed
     return module, files
