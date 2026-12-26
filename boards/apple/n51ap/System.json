@@ -21,8 +21,13 @@
     "board": {
       "source": "n51",
       "paths": [
-        "System/Library/LaunchDaemons/com.apple.jetsamproperties.N51.plist",
-        "System/Library/Watchdog/ThermalMonitor.bundle/N51AP.bundle/Info.plist"
+        "System/Library/LaunchDaemons/com.apple.jetsamproperties.N51.plist"
+      ],
+      "files": [
+        {
+          "source_path": "System/Library/Watchdog/ThermalMonitor.bundle/N51AP.bundle/Info.plist",
+          "path": "System/Library/ThermalMonitor/N51AP-Info.plist"
+        }
       ],
       "directories": [
         "System/Library/PrivateFrameworks/ACTFramework.framework/N51",
