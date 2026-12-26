@@ -149,7 +149,7 @@ def prepare(directory: Path, kernelcache: Path, *, ipsw: Path, cpu_idle_callback
     trust.write_bytes(trust_container([raw['StaticTrustCache'], overlay.read_bytes()]))
     bootargs = (f'rd={system_device} -v keepsyms=1 debug=0x2014e serial=0 '
                 'a7.usb=1 a7.boot-stop=0 radar_20804515=0 a7.handoff-ns=1 '
-                'a7.no-monitor=1 cpus=1 wfi=0 jtag=1 a7.ios13=1 '
+                'cpus=1 wfi=0 jtag=1 a7.ios13=1 '
                 'a7.debug-enabled=1 '
                 'amfi_get_out_of_my_way=1 cs_enforcement_disable=1 wdt=24')
     if cpu_idle_callbacks:

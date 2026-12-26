@@ -20,17 +20,17 @@ If `Checkmate!` loops back to Recovery instead of PongoOS, verify `auto-boot` vi
 ## Boot Modes & Key Boot-Args
 
 - **USB**: native USB is the default (`a7.usb=0`). `A7DebugUSB` (`05ac:4142`) activates only when built into the kernelcache and booted with `a7.usb=1`.
-- **Handoff**: `a7.handoff-ns=1` (mode 2, default for custom kernels) drops from Pongo EL3 to Non-secure EL1t (`SCR=0x631`, `HID1` bit 2, `HCR.RW`), bypassing the stock EL3 wrapper. `a7.handoff-stock=1` (mode 0) keeps the stock EL3 wrapper (used for SSHRD / stock kernels; do not combine with `a7.handoff-ns=1`).
-- **Pages & Monitor**: `radar_20804515=0` selects 16 KB logical pages (`PAGE_RATIO=4`, never combine with `-use_hwpagesize`). `a7.no-monitor=1` skips EL3 `MONITOR_SET_ENTRY`/`LOCKDOWN` and EL3-reset WFI (`wfi=0`).
+- **Handoff & Monitor**: `a7.handoff-ns=1` (mode 2, default for iOS 13–15 custom and stock-patch kernels) drops from Pongo EL3 to Non-secure EL1t (`SCR=0x631`, `HID1` bit 2, `HCR.RW`), stubs `monitor_call` (`smc #0x11; ret` → `mov x0, #0; ret`) in memory, and installs both CPU0/CPU1 EL3 reset vectors so native XNU WFI works by default without `a7.no-monitor=1`, `a7.secondary-reset=1`, or `wfi=1` (pass `wfi=0` to disable WFI, or `a7.secondary-reset=0` to opt out of RVBAR setup). `a7.handoff-stock=1` (mode 0) keeps the stock EL3 wrapper (used for SSHRD / iOS 12; do not combine with `a7.handoff-ns=1`).
+- **Pages**: `radar_20804515=0` selects 16 KB logical pages (`PAGE_RATIO=4`, never combine with `-use_hwpagesize`).
 - **Console**: `a7.screen-log=0` disables early framebuffer console acquisition after `K20`.
 
-## Dual-Core Secondary Reset (ABI 2)
+## Dual-Core & WFI Reset (ABI 2)
 
-Optional Secure EL1 → EL3 RVBAR programming service for bringing up CPU 1 without a full EL3 monitor:
+Secure EL1 → EL3 RVBAR programming service for bringing up CPU 1 and enabling non-retention WFI reset without a full EL3 monitor:
 - Sources: `boot/a7-loader/secondary_reset{,_plan}.c`, `patches/platforms/apple/s5l8960x/pongo-el3-secondary-reset.patch`.
 - Build loader with `python3 tools/a7-boot/build_loader.py --secondary-reset --output <path>`.
-- Required boot-args: `a7.secondary-reset=1 cpus=2 wfi=0 a7.no-monitor=1 a7.handoff-ns=1`.
-- Derives CPU 1 RVBAR from `reg-private + 0x40000` and kernel entry from `_LowResetVectorBase`, preserved in a 16 KB static DRAM page (`chosen/memory-map/A7SecondaryReset`). Does not implement sleep/resume or DVFS.
+- Enabled automatically under `a7.handoff-ns=1` unless `a7.secondary-reset=0` is set; no extra `a7.no-monitor=1`, `a7.secondary-reset=1`, or `wfi=1` tokens are required.
+- Derives CPU 1 and CPU 0 RVBAR from `reg-private + 0x40000` and kernel entry from `_LowResetVectorBase` (falling back to `LC_UNIXTHREAD` `entry & ~0xfff`), preserved in a 16 KB static DRAM page (`chosen/memory-map/A7SecondaryReset`). Does not implement system sleep/resume or DVFS.
 
 ## A7 SEP Notes
 

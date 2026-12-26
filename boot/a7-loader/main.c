@@ -682,6 +682,45 @@ static uint64_t relocate_sep_firmware(uint64_t *length)
     return physical;
 }
 
+/* Under non-secure handoff there is no Watchtower EL3 monitor. Stub the single
+ * monitor_call (smc #0x11; ret) to mov x0, #0; ret so stock and custom kernels
+ * run their native idle/WFI paths without a7.no-monitor=1 or custom DT gates. */
+static int patch_monitor_call(const struct mach_header_64 *header,
+                              unsigned char *image, uint64_t base)
+{
+    const unsigned char *p = (const unsigned char *)(header + 1);
+    uint64_t found_va = 0;
+    uint32_t *found_ptr = NULL;
+    unsigned count = 0;
+    for (uint32_t i = 0; i < header->ncmds; i++) {
+        const struct load_command *lc = (const void *)p;
+        if (lc->cmd == LC_SEGMENT_64) {
+            const struct segment_command_64 *seg = (const void *)p;
+            if (!strncmp(seg->segname, "__TEXT_EXEC", 16) && seg->filesize >= 8) {
+                uint32_t *words = (uint32_t *)(image + (seg->vmaddr - base));
+                uint64_t nwords = seg->filesize / 4;
+                for (uint64_t j = 0; j + 1 < nwords; ++j) {
+                    if (words[j] == 0xd4000223U && words[j + 1] == 0xd65f03c0U) {
+                        found_va = seg->vmaddr + j * 4;
+                        found_ptr = &words[j];
+                        ++count;
+                    }
+                }
+            }
+        }
+        p += lc->cmdsize;
+    }
+    if (count > 1) {
+        puts("a7load: unexpected multiple monitor_call sites");
+        return -1;
+    }
+    if (count == 1) {
+        *found_ptr = 0xd2800000U;
+    }
+    print_value("monitor_call.patched", found_va);
+    return 0;
+}
+
 static void load_kernel(const char *command, char *args)
 {
     (void)command;
@@ -736,12 +775,13 @@ static void load_kernel(const char *command, char *args)
         }
         p += lc->cmdsize;
     }
-    const char *line = *args ? args : "-v keepsyms=1 debug=0x14e serial=0 a7.usb=0 a7.boot-stop=0 radar_20804515=0 a7.handoff-ns=1 a7.no-monitor=1 cpus=1 wfi=0 jtag=1";
+    const char *line = *args ? args : "-v keepsyms=1 debug=0x14e serial=0 a7.usb=0 a7.boot-stop=0 radar_20804515=0 a7.handoff-ns=1 cpus=1 wfi=0 jtag=1";
     uint64_t sepfw_size = 0, sepfw_pa = 0;
     uint64_t image_size = round_up(end - base, 0x4000);
     uint64_t dt_size = round_up(gBootArgs->deviceTreeLength + filesystem_patch_size + 4096, 0x4000);
     unsigned char *allocation = alloc_static(image_size + dt_size + 0x208000);
-    if (has_boot_token(line, "a7.ios13=1") || has_boot_token(line, "a7.disk=1") || has_boot_token(line, "a7.sep=1"))
+    if (has_boot_token(line, "a7.ios12=1") || has_boot_token(line, "a7.ios13=1") ||
+        has_boot_token(line, "a7.disk=1") || has_boot_token(line, "a7.sep=1"))
         sepfw_pa = relocate_sep_firmware(&sepfw_size);
     uint64_t allocation_pa = vatophys_static(allocation);
     uint64_t kernel_pa = image_physical_base(allocation_pa, base);
@@ -864,40 +904,41 @@ static void load_kernel(const char *command, char *args)
         strstr(line, "a7.handoff-ns=1") ? 2 : 1;
     if (prepared_handoff_mode == 2 && a7_native_handoff_abi != 2)
         panic("Non-secure handoff requires Pongo A7 ABI 2");
-    if (has_boot_token(line, "a7.secondary-reset=1")) {
+    if (socnum == 0x8960 && prepared_handoff_mode == 2) {
+        if (patch_monitor_call(header, image, base)) return;
+    }
+    int want_reset = has_boot_token(line, "a7.secondary-reset=1") ||
+        (socnum == 0x8960 && prepared_handoff_mode == 2 &&
+         !has_boot_token(line, "a7.secondary-reset=0"));
+    if (want_reset) {
 #ifdef A7_SECONDARY_RESET
-        bool wfi = has_boot_token(line, "wfi=1");
-        if (socnum != 0x8960 || prepared_handoff_mode != 2 ||
-            (!wfi && !has_boot_token(line, "wfi=0")) ||
-            !has_boot_token(line, "a7.no-monitor=1")) {
-            puts("a7load: secondary reset requires the A7 no-monitor dual-core contract");
+        if (socnum != 0x8960 || prepared_handoff_mode != 2) {
+            puts("a7load: secondary reset requires A7 non-secure handoff");
             return;
         }
-        uint64_t reset_page=0;
-        if (wfi) {
-            prepared_args = NULL;
-            prepared_args_view = NULL;
-            prepared_tree = NULL;
-        }
+        uint64_t reset_page = 0;
+        prepared_args = NULL;
+        prepared_args_view = NULL;
+        prepared_tree = NULL;
         if (a7_install_secondary_reset(header, loader_xfer_recv_count, dt,
-                next->deviceTreeLength, base, end, kernel_pa,wfi,&reset_page)) return;
-        struct memmap reset_range={reset_page,0x4000};
-        set_dt_property(dt,&next->deviceTreeLength,dt_size,"/chosen/memory-map",
-                        "A7SecondaryReset",&reset_range,sizeof(reset_range));
-        if (wfi) {
-            uint32_t ready = 1;
-            set_dt_property(dt, &next->deviceTreeLength, dt_size, "/chosen",
-                            "a7-wfi-reset", &ready, sizeof(ready));
-            dt_node_t *chosen = dt_find((void *)dt, "/chosen");
-            dt_node_t *memory_map = dt_find((void *)dt, "/chosen/memory-map");
-            const unsigned char *marker = dt_prop(chosen, "a7-wfi-reset", NULL);
-            const unsigned char *range = dt_prop(memory_map, "A7SecondaryReset", NULL);
-            print_value("secondary_reset.ready_offset", marker - dt);
-            print_value("secondary_reset.range_offset", range - dt);
-        }
+                next->deviceTreeLength, base, end, kernel_pa, true, &reset_page)) return;
+        struct memmap reset_range = {reset_page, 0x4000};
+        set_dt_property(dt, &next->deviceTreeLength, dt_size, "/chosen/memory-map",
+                        "A7SecondaryReset", &reset_range, sizeof(reset_range));
+        uint32_t ready = 1;
+        set_dt_property(dt, &next->deviceTreeLength, dt_size, "/chosen",
+                        "a7-wfi-reset", &ready, sizeof(ready));
+        dt_node_t *chosen = dt_find((void *)dt, "/chosen");
+        dt_node_t *memory_map = dt_find((void *)dt, "/chosen/memory-map");
+        const unsigned char *marker = dt_prop(chosen, "a7-wfi-reset", NULL);
+        const unsigned char *range = dt_prop(memory_map, "A7SecondaryReset", NULL);
+        print_value("secondary_reset.ready_offset", marker - dt);
+        print_value("secondary_reset.range_offset", range - dt);
 #else
-        puts("a7load: this loader has no secondary reset service");
-        return;
+        if (has_boot_token(line, "a7.secondary-reset=1")) {
+            puts("a7load: this loader has no secondary reset service");
+            return;
+        }
 #endif
     }
     strlcpy(next->CommandLine, line, sizeof(next->CommandLine));

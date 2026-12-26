@@ -86,6 +86,7 @@ int a7_plan_cpu_reset(const void *input,size_t size,const void *tree,
     if (!extent(32,command_size,size) || commands>command_size/8) return -1;
     size_t position=32,command_end=32+(size_t)command_size;
     const unsigned char *symbols=NULL;
+    uint64_t entry=0;
     for (uint32_t i=0;i<commands;i++) {
         if (!extent(position,8,command_end)) return -1;
         uint32_t kind=u32(image+position),length=u32(image+position+4);
@@ -94,30 +95,34 @@ int a7_plan_cpu_reset(const void *input,size_t size,const void *tree,
             if (symbols || length<24) return -1;
             symbols=image+position;
         }
+        if (kind==5 && length>=16+34*8) entry=u64(image+position+16+32*8);
         if (kind==0x19 && length<72) return -1;
         position+=length;
     }
-    if (position!=command_end || !symbols) return -1;
-    size_t symoff=u32(symbols+8),count=u32(symbols+12);
-    size_t stroff=u32(symbols+16),strings=u32(symbols+20);
-    if (symoff>size || count>(size-symoff)/16 || !strings ||
-        !extent(stroff,strings,size)) return -1;
+    if (position!=command_end) return -1;
     uint64_t reset=0;
-    for (size_t i=0;i<count;i++) {
-        const unsigned char *symbol=image+symoff+16*i;
-        size_t index=u32(symbol);
-        if (index>=strings) return -1;
-        const char *name=(const char *)image+stroff+index;
-        size_t available=strings-index;
-        const char *terminator=memchr(name,0,available);
-        if (!terminator) return -1;
-        if ((size_t)(terminator-name)==sizeof("_LowResetVectorBase")-1 &&
-            !memcmp(name,"_LowResetVectorBase",sizeof("_LowResetVectorBase"))) {
-            if (reset || (symbol[4]&0xe0) || (symbol[4]&0x0e)!=0x0e ||
-                !symbol[5]) return -1;
-            reset=u64(symbol+8);
+    if (symbols) {
+        size_t symoff=u32(symbols+8),count=u32(symbols+12);
+        size_t stroff=u32(symbols+16),strings=u32(symbols+20);
+        if (symoff>size || count>(size-symoff)/16 || !strings ||
+            !extent(stroff,strings,size)) return -1;
+        for (size_t i=0;i<count;i++) {
+            const unsigned char *symbol=image+symoff+16*i;
+            size_t index=u32(symbol);
+            if (index>=strings) return -1;
+            const char *name=(const char *)image+stroff+index;
+            size_t available=strings-index;
+            const char *terminator=memchr(name,0,available);
+            if (!terminator) return -1;
+            if ((size_t)(terminator-name)==sizeof("_LowResetVectorBase")-1 &&
+                !memcmp(name,"_LowResetVectorBase",sizeof("_LowResetVectorBase"))) {
+                if (reset || (symbol[4]&0xe0) || (symbol[4]&0x0e)!=0x0e ||
+                    !symbol[5]) return -1;
+                reset=u64(symbol+8);
+            }
         }
     }
+    if (!reset && entry) reset=entry&~0xfffULL;
     if (!reset || (reset&0x7ff) || reset<base || reset>=end ||
         physical>UINT64_MAX-(reset-base)) return -1;
     uint64_t reset_pa=physical+(reset-base);
