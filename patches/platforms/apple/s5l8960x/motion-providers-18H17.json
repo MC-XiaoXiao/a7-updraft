@@ -1,0 +1,194 @@
+{
+  "description": "Restore 17H35 A7 CLPlatformInfo::motionProviders() and capabilities() in 18H17 CoreMotion and CoreLocation",
+  "scope": "A7 iPhones (0x21-0x22): providers=0xf, cap=0x000a0481; A7 iPads (0x25-0x27, 0x2b-0x30): providers=0x7, cap=0x00020601 (0x00020781 for 0x2e/0x30)",
+  "patches": [
+    {
+      "type": "arm64-inject",
+      "image": "/System/Library/Frameworks/CoreMotion.framework/CoreMotion",
+      "anchors": {
+        "dispatch": {
+          "fingerprint": "d2800000 90000008/9f00001f b9400114/ffc003ff 7102c69f 54000608 90000008/9f00001f 91000108/ffc003ff 10000089 3874690a 8b0a0929 d61f0120 90000008/9f00001f f9400108/ffc003ff b100051f 54000bc1"
+        },
+        "entry": {
+          "anchor": "dispatch",
+          "offset": 44
+        },
+        "ret_zero": {
+          "anchor": "entry",
+          "offset": 104
+        },
+        "epilogue_branch": {
+          "anchor": "entry",
+          "offset": 108
+        },
+        "epilogue": {
+          "branch_target": "epilogue_branch"
+        },
+        "cap_dispatch": {
+          "fingerprint": "d2800008 90000009/9f00001f b9400134/ffc003ff 7102c69f 540004e8 d285cfc9 f2a018c9 f2c04009 5284ffca 72b4d7ca 9000000b/9f00001f 9100016b/ffc003ff 1000008c 3874696d 8b0d098c d61f0180"
+        },
+        "cap_entry": {
+          "anchor": "cap_dispatch",
+          "offset": 64
+        },
+        "cap_epilogue": {
+          "anchor": "cap_entry",
+          "offset": 108
+        }
+      },
+      "expect": [
+        {
+          "at": "ret_zero",
+          "bytes": "000080d20e000014e00280520c000014"
+        },
+        {
+          "at": "cap_epilogue",
+          "bytes": "ea0308aa79000014"
+        }
+      ],
+      "writes": [
+        {
+          "at": "entry",
+          "bytes": "888600511f05007129010054889600511f0900710901005488ae00511f150071a90000540000805200000014e001805200000014e000805200000014",
+          "relocations": [
+            {
+              "offset": 40,
+              "type": "branch",
+              "target": "epilogue"
+            },
+            {
+              "offset": 48,
+              "type": "branch",
+              "target": "epilogue"
+            },
+            {
+              "offset": 56,
+              "type": "branch",
+              "target": "epilogue"
+            }
+          ]
+        },
+        {
+          "at": "cap_entry",
+          "bytes": "888600511f050071c9010054889600511f090071c901005488ae00511f150071c80000549fba0071800100549fc2007140010054060000140800805200000014289080524801a0720000001428c080524800a0720000001428f080524800a07200000014",
+          "relocations": [
+            {
+              "offset": 60,
+              "type": "branch",
+              "target": "cap_epilogue"
+            },
+            {
+              "offset": 72,
+              "type": "branch",
+              "target": "cap_epilogue"
+            },
+            {
+              "offset": 84,
+              "type": "branch",
+              "target": "cap_epilogue"
+            },
+            {
+              "offset": 96,
+              "type": "branch",
+              "target": "cap_epilogue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "arm64-inject",
+      "image": "/System/Library/Frameworks/CoreLocation.framework/CoreLocation",
+      "anchors": {
+        "dispatch": {
+          "fingerprint": "d2800000 90000008/9f00001f b9400114/ffc003ff 7102c69f 54000608 90000008/9f00001f 91000108/ffc003ff 10000089 3874690a 8b0a0929 d61f0120 90000008/9f00001f f9400108/ffc003ff b100051f 54000bc1"
+        },
+        "entry": {
+          "anchor": "dispatch",
+          "offset": 44
+        },
+        "ret_zero": {
+          "anchor": "entry",
+          "offset": 104
+        },
+        "epilogue_branch": {
+          "anchor": "entry",
+          "offset": 108
+        },
+        "epilogue": {
+          "branch_target": "epilogue_branch"
+        },
+        "cap_dispatch": {
+          "fingerprint": "d2800008 90000009/9f00001f b9400134/ffc003ff 7102c69f 540004e8 d285cfc9 f2a018c9 f2c04009 5284ffca 72b4d7ca 9000000b/9f00001f 9100016b/ffc003ff 1000008c 3874696d 8b0d098c d61f0180"
+        },
+        "cap_entry": {
+          "anchor": "cap_dispatch",
+          "offset": 64
+        },
+        "cap_epilogue": {
+          "anchor": "cap_entry",
+          "offset": 108
+        }
+      },
+      "expect": [
+        {
+          "at": "ret_zero",
+          "bytes": "000080d20e000014e00280520c000014"
+        },
+        {
+          "at": "cap_epilogue",
+          "bytes": "ea0308aa79000014"
+        }
+      ],
+      "writes": [
+        {
+          "at": "entry",
+          "bytes": "888600511f05007129010054889600511f0900710901005488ae00511f150071a90000540000805200000014e001805200000014e000805200000014",
+          "relocations": [
+            {
+              "offset": 40,
+              "type": "branch",
+              "target": "epilogue"
+            },
+            {
+              "offset": 48,
+              "type": "branch",
+              "target": "epilogue"
+            },
+            {
+              "offset": 56,
+              "type": "branch",
+              "target": "epilogue"
+            }
+          ]
+        },
+        {
+          "at": "cap_entry",
+          "bytes": "888600511f050071c9010054889600511f090071c901005488ae00511f150071c80000549fba0071800100549fc2007140010054060000140800805200000014289080524801a0720000001428c080524800a0720000001428f080524800a07200000014",
+          "relocations": [
+            {
+              "offset": 60,
+              "type": "branch",
+              "target": "cap_epilogue"
+            },
+            {
+              "offset": 72,
+              "type": "branch",
+              "target": "cap_epilogue"
+            },
+            {
+              "offset": 84,
+              "type": "branch",
+              "target": "cap_epilogue"
+            },
+            {
+              "offset": 96,
+              "type": "branch",
+              "target": "cap_epilogue"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

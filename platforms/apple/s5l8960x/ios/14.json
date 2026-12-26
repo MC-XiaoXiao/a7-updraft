@@ -21,7 +21,13 @@
     "kernel": [
       "patches/platforms/apple/s5l8960x/kernel.json"
     ],
-    "system": []
+    "system": [],
+    "shared_cache": [
+      "patches/platforms/apple/s5l8960x/motion-providers-18H17.json"
+    ],
+    "binaries": [
+      "patches/platforms/apple/s5l8960x/locationd-motion-providers-18H17.json"
+    ]
   },
   "system_default_groups": [
     "jetsam",

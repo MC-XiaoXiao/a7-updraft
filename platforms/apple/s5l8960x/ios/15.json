@@ -31,7 +31,13 @@
       "patches/platforms/apple/s5l8960x/device-tree.json",
       "patches/platforms/apple/s5l8960x/ios15-multitasking.json"
     ],
-    "system": []
+    "system": [],
+    "shared_cache": [
+      "patches/platforms/apple/s5l8960x/motion-providers-19H422.json"
+    ],
+    "binaries": [
+      "patches/platforms/apple/s5l8960x/locationd-motion-providers-19H422.json"
+    ]
   },
   "gpu": {
     "probe_entitlements": "AGXMetalProbe14.entitlements.plist",

@@ -1,0 +1,202 @@
+{
+  "description": "Restore 17H35 A7 CLPlatformInfo::motionProviders() and capabilities() in 19H422 CoreMotion and CoreLocation",
+  "scope": "A7 iPhones (0x21-0x22): providers=0xf, cap=0x00240481; A7 iPads (0x25-0x27, 0x2b-0x30): providers=0x7, cap=0x00040601 (0x00040781 for 0x2e/0x30)",
+  "patches": [
+    {
+      "type": "arm64-inject",
+      "image": "/System/Library/Frameworks/CoreMotion.framework/CoreMotion",
+      "anchors": {
+        "dispatch": {
+          "fingerprint": "52800000 90000008/9f00001f b9400114/ffc003ff 7103269f 540007a8 90000008/9f00001f 91000108/ffc003ff 10000009 b8b4790a 8b0a0129 d61f0120 90000008/9f00001f f9400108/ffc003ff b100051f 54000da1"
+        },
+        "entry": {
+          "anchor": "dispatch",
+          "offset": 44
+        },
+        "ret_zero": {
+          "anchor": "entry",
+          "offset": 156
+        },
+        "epilogue_branch": {
+          "anchor": "entry",
+          "offset": 160
+        },
+        "epilogue": {
+          "branch_target": "epilogue_branch"
+        },
+        "cap_dispatch": {
+          "fingerprint": "d2800008 90000009/9f00001f b9400134/ffc003ff 7103269f 54001b08 90000009/9f00001f 91000129/ffc003ff 1000000a b8b4792b 8b0b014a d61f0140 90000008/9f00001f f9400108/ffc003ff b100051f 54001d61"
+        },
+        "cap_entry": {
+          "anchor": "cap_dispatch",
+          "offset": 44
+        },
+        "cap_epilogue_branch": {
+          "anchor": "cap_entry",
+          "offset": 108
+        },
+        "cap_epilogue": {
+          "branch_target": "cap_epilogue_branch"
+        }
+      },
+      "expect": [
+        {
+          "at": "ret_zero",
+          "bytes": "000080520e000014e00280520c000014"
+        },
+        {
+          "at": "cap_entry",
+          "offset": 104,
+          "bytes": "080080d2"
+        }
+      ],
+      "writes": [
+        {
+          "at": "entry",
+          "bytes": "888600511f05007129010054889600511f0900710901005488ae00511f150071a90000540000805200000014e001805200000014e000805200000014",
+          "relocations": [
+            {
+              "offset": 40,
+              "type": "branch",
+              "target": "epilogue"
+            },
+            {
+              "offset": 48,
+              "type": "branch",
+              "target": "epilogue"
+            },
+            {
+              "offset": 56,
+              "type": "branch",
+              "target": "epilogue"
+            }
+          ]
+        },
+        {
+          "at": "cap_entry",
+          "bytes": "888600511f050071c9010054889600511f090071c901005488ae00511f150071c80000549fba0071800100549fc2007140010054060000140800805200000014289080528804a0720000001428c080528800a0720000001428f080528800a07200000014",
+          "relocations": [
+            {
+              "offset": 60,
+              "type": "branch",
+              "target": "cap_epilogue"
+            },
+            {
+              "offset": 72,
+              "type": "branch",
+              "target": "cap_epilogue"
+            },
+            {
+              "offset": 84,
+              "type": "branch",
+              "target": "cap_epilogue"
+            },
+            {
+              "offset": 96,
+              "type": "branch",
+              "target": "cap_epilogue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "arm64-inject",
+      "image": "/System/Library/Frameworks/CoreLocation.framework/CoreLocation",
+      "anchors": {
+        "dispatch": {
+          "fingerprint": "52800000 90000008/9f00001f b9400114/ffc003ff 7103269f 540007a8 90000008/9f00001f 91000108/ffc003ff 10000009 b8b4790a 8b0a0129 d61f0120 90000008/9f00001f f9400108/ffc003ff b100051f 54000da1"
+        },
+        "entry": {
+          "anchor": "dispatch",
+          "offset": 44
+        },
+        "ret_zero": {
+          "anchor": "entry",
+          "offset": 156
+        },
+        "epilogue_branch": {
+          "anchor": "entry",
+          "offset": 160
+        },
+        "epilogue": {
+          "branch_target": "epilogue_branch"
+        },
+        "cap_dispatch": {
+          "fingerprint": "d2800008 90000009/9f00001f b9400134/ffc003ff 7103269f 54001b08 90000009/9f00001f 91000129/ffc003ff 1000000a b8b4792b 8b0b014a d61f0140 90000008/9f00001f f9400108/ffc003ff b100051f 54001d61"
+        },
+        "cap_entry": {
+          "anchor": "cap_dispatch",
+          "offset": 44
+        },
+        "cap_epilogue_branch": {
+          "anchor": "cap_entry",
+          "offset": 108
+        },
+        "cap_epilogue": {
+          "branch_target": "cap_epilogue_branch"
+        }
+      },
+      "expect": [
+        {
+          "at": "ret_zero",
+          "bytes": "000080520e000014e00280520c000014"
+        },
+        {
+          "at": "cap_entry",
+          "offset": 104,
+          "bytes": "080080d2"
+        }
+      ],
+      "writes": [
+        {
+          "at": "entry",
+          "bytes": "888600511f05007129010054889600511f0900710901005488ae00511f150071a90000540000805200000014e001805200000014e000805200000014",
+          "relocations": [
+            {
+              "offset": 40,
+              "type": "branch",
+              "target": "epilogue"
+            },
+            {
+              "offset": 48,
+              "type": "branch",
+              "target": "epilogue"
+            },
+            {
+              "offset": 56,
+              "type": "branch",
+              "target": "epilogue"
+            }
+          ]
+        },
+        {
+          "at": "cap_entry",
+          "bytes": "888600511f050071c9010054889600511f090071c901005488ae00511f150071c80000549fba0071800100549fc2007140010054060000140800805200000014289080528804a0720000001428c080528800a0720000001428f080528800a07200000014",
+          "relocations": [
+            {
+              "offset": 60,
+              "type": "branch",
+              "target": "cap_epilogue"
+            },
+            {
+              "offset": 72,
+              "type": "branch",
+              "target": "cap_epilogue"
+            },
+            {
+              "offset": 84,
+              "type": "branch",
+              "target": "cap_epilogue"
+            },
+            {
+              "offset": 96,
+              "type": "branch",
+              "target": "cap_epilogue"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
