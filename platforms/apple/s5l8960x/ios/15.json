@@ -39,6 +39,9 @@
       "patches/platforms/apple/s5l8960x/locationd-motion-providers-19H422.json"
     ]
   },
+  "system_default_groups": [
+    "jetsam"
+  ],
   "gpu": {
     "probe_entitlements": "AGXMetalProbe14.entitlements.plist",
     "compat_sources": [

@@ -95,6 +95,18 @@ def _edit_plist(change, original, current_file, read):
     return result
 
 
+def _edit_jetsam(change, original, read):
+    from project.build import jetsam
+
+    baseline = plistlib.loads(original.data)
+    ref_spec = change['reference']
+    reference = plistlib.loads(read(ref_spec['source'], _system_path(ref_spec['path'])).data)
+    document = jetsam.merge(baseline, reference)
+    data = (plistlib.dumps(document, fmt=plistlib.FMT_BINARY, sort_keys=False)
+            if document != baseline else original.data)
+    return [with_contents(original, data)]
+
+
 def _materialize(file: SystemFile, directory: Path) -> Path:
     return file.contents if isinstance(file.contents, Path) else file.stage(directory)
 
@@ -103,6 +115,8 @@ def apply(change, original, current_file, read, workspace, ios):
     kind = change['type']
     if kind == 'plist':
         return _edit_plist(change, original, current_file, read)
+    if kind == 'jetsam':
+        return _edit_jetsam(change, original, read)
 
     source = _materialize(original, workspace / 'input')
     target = workspace / 'output' / original.member.name

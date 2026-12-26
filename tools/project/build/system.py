@@ -187,6 +187,19 @@ def system_configuration(board: str = DEFAULT_BOARD, ios: str | None = None) -> 
     return _expand(config, fields)
 
 
+def configuration_digest(board: str = DEFAULT_BOARD, ios: str | None = None,
+                         config: dict | None = None) -> str:
+    """Hash the resolved System configuration and edit logic for cache invalidation."""
+    resolved = system_configuration(board, ios) if config is None else config
+    hasher = hashlib.sha256()
+    hasher.update(json.dumps(resolved, sort_keys=True, default=str).encode())
+    for helper in ('system_edits.py', 'jetsam.py'):
+        path = Path(__file__).with_name(helper)
+        if path.is_file():
+            hasher.update(path.read_bytes())
+    return hasher.hexdigest()
+
+
 def source_path(spec: dict) -> Path:
     return firmware_input(spec['input']) if 'input' in spec else (ROOT / spec['path']).resolve()
 
@@ -426,6 +439,7 @@ def build(board: str, config: dict, output: Path, selected: list[str], overrides
         with archive.open('rb') as stream:
             digest = hashlib.file_digest(stream, 'sha256').hexdigest()
         result = {'board': board, 'ios': release['version'], 'build': release['build'],
+                  'config_sha256': configuration_digest(board, ios, config),
                   'groups': selected, 'sources': provenance,
                   'archive': str(output / archive.name), 'installation_performed': False,
                   'archive_sha256': digest, 'files': entries}

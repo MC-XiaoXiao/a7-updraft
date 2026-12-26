@@ -53,19 +53,13 @@
     "jetsam": {
       "changes": [
         {
-          "type": "plist",
+          "type": "jetsam",
           "source": "{board_source}",
           "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{board_code}.plist",
-          "edits": [
-            {
-              "keys": ["Version4", "Daemon", "Override", "com.apple.SpringBoard", "InactiveHardMemoryLimit"],
-              "from": {"source": "phone", "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{phone_donor_code}.plist"}
-            },
-            {
-              "keys": ["Version4", "Daemon", "Override", "com.apple.SpringBoard", "InactiveSoftMemoryLimit"],
-              "from": {"source": "phone", "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{phone_donor_code}.plist"}
-            }
-          ]
+          "reference": {
+            "source": "phone",
+            "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{phone_donor_code}.plist"
+          }
         }
       ]
     },

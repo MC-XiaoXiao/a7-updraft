@@ -8,6 +8,9 @@
     ],
     "system": []
   },
+  "system_default_groups": [
+    "jetsam"
+  ],
   "gpu": {
     "compat_sources": [
       "A7HomeScreenBlurCompat.m"

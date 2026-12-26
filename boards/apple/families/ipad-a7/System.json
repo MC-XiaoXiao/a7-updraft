@@ -37,19 +37,13 @@
     },
     "jetsam": {
       "changes": [{
-        "type": "plist",
+        "type": "jetsam",
         "source": "ipad",
         "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{board_code}.plist",
-        "edits": [
-          {
-            "keys": ["Version4", "Daemon", "Override", "com.apple.SpringBoard", "InactiveHardMemoryLimit"],
-            "from": {"source": "target", "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{mother_code}.plist"}
-          },
-          {
-            "keys": ["Version4", "Daemon", "Override", "com.apple.SpringBoard", "InactiveSoftMemoryLimit"],
-            "from": {"source": "target", "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{mother_code}.plist"}
-          }
-        ]
+        "reference": {
+          "source": "target",
+          "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{mother_code}.plist"
+        }
       }]
     }
   }
