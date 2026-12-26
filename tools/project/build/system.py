@@ -327,6 +327,7 @@ def build(board: str, config: dict, output: Path, selected: list[str], overrides
     profile = board_profile(board, ios)
     groups = config['groups']
     sources = config['sources']
+    explicit = bool(selected)
     selected = selected or config['default_groups']
     stock_apps = [name for name in selected if groups[name].get('artifact') == 'stock-app-bundle']
     if stock_apps:
@@ -390,8 +391,14 @@ def build(board: str, config: dict, output: Path, selected: list[str], overrides
             path = file.stage(root)
             files[file.member.name] = (group, alias, SystemFile(file.member, path if file.member.isfile() else None))
 
+        applied_groups = []
         for number, name in enumerate(selected):
             group = groups[name]
+            if (not explicit and group.get('optional') and 'source' in group
+                    and group['source'] not in overrides
+                    and not source_path(sources[group['source']]).exists()):
+                continue
+            applied_groups.append(name)
             if name == 'camera' and release['major'] == 13:
                 from project.build.camera import ENCODER, ENCODER_SOURCE, build_encoder
                 encoder = build_encoder(pending)
@@ -447,7 +454,7 @@ def build(board: str, config: dict, output: Path, selected: list[str], overrides
             digest = hashlib.file_digest(stream, 'sha256').hexdigest()
         result = {'board': board, 'ios': release['version'], 'build': release['build'],
                   'config_sha256': configuration_digest(board, ios, config),
-                  'groups': selected, 'sources': provenance,
+                  'groups': applied_groups, 'sources': provenance,
                   'archive': str(output / archive.name), 'installation_performed': False,
                   'archive_sha256': digest, 'files': entries}
         if trusted:

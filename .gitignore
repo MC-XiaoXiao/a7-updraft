@@ -51,6 +51,7 @@ venv/
 *.tar
 *.tar.gz
 !/boards/apple/*/resources/ios12/System.tar.gz
+!/platforms/apple/s5l8960x/resources/shader-cache/*.tar.gz
 *.tar.xz
 *.tgz
 

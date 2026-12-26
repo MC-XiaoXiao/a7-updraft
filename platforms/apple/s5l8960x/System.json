@@ -1,4 +1,7 @@
 {
+  "default_groups": [
+    "gpu-pipeline-cache"
+  ],
   "sources": {
     "motion": {
       "type": "directory",
@@ -40,8 +43,9 @@
       "path": "{platform_workspace}/gpu/userspace/overlay.tar"
     },
     "gpu-pipeline-cache": {
-      "type": "directory",
-      "path": "{platform_workspace}/gpu/pipeline-cache/root"
+      "type": "tar",
+      "path": "platforms/{platform}/resources/shader-cache/{build}.tar.gz",
+      "build": "{build}"
     }
   },
   "groups": {
@@ -174,7 +178,8 @@
     "gpu-pipeline-cache": {
       "source": "gpu-pipeline-cache",
       "all": true,
-      "preserve_directories": true
+      "preserve_directories": true,
+      "optional": true
     },
     "fairplay": {
       "source": "phone",
