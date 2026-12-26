@@ -4,16 +4,14 @@
 #import <objc/message.h>
 #import <objc/runtime.h>
 #include <dlfcn.h>
-#if AGX_TARGET_HAS_METAL24
 #include <mach-o/getsect.h>
-#endif
+#include <stdatomic.h>
 #include <stdint.h>
 
 static BOOL (*nativeSupportsFamily)(id, SEL, MTLGPUFamily);
-#if AGX_TARGET_HAS_METAL24
 static uintptr_t metalTextStart;
 static unsigned long metalTextSize;
-#endif
+static _Atomic uintptr_t mpsApple2Return;
 static __thread id computeLinkedFunctions;
 static uintptr_t computeCompileReturn;
 static IMP nativeCompute, nativeComputeAsync, nativeComputeOptions, nativeComputeOptionsAsync;
@@ -81,36 +79,39 @@ static BOOL supportsMPSFamily(id device, SEL selector, MTLGPUFamily family)
 {
     if (family == MTLGPUFamilyApple2) {
         uintptr_t caller = (uintptr_t)__builtin_return_address(0);
-#if AGX_TARGET_HAS_METAL24
         // Metal's own capability queries cannot be the MPSCore factory gate.
         if (caller - metalTextStart < metalTextSize)
             return nativeSupportsFamily(device, selector, family);
-#endif
-        const char *path = "/System/Library/Frameworks/MetalPerformanceShaders.framework/Frameworks/MPSCore.framework/MPSCore";
-        void *core = dlopen(path, RTLD_LAZY | RTLD_LOCAL | RTLD_NOLOAD);
-        if (core) {
-            void *factory = dlsym(core,
-                "_ZN9MPSDevice12GetMPSDeviceEPU19objcproto9MTLDevice11objc_object");
-            dlclose(core);
-            // The lowest family query selects the native A8 implementation.
+        uintptr_t target = atomic_load_explicit(&mpsApple2Return, memory_order_relaxed);
+        if (!target) {
+            const char *path = "/System/Library/Frameworks/MetalPerformanceShaders.framework/Frameworks/MPSCore.framework/MPSCore";
+            void *core = dlopen(path, RTLD_LAZY | RTLD_LOCAL | RTLD_NOLOAD);
+            if (core) {
+                void *factory = dlsym(core,
+                    "_ZN9MPSDevice12GetMPSDeviceEPU19objcproto9MTLDevice11objc_object");
+                dlclose(core);
+                // The lowest family query selects the native A8 implementation.
 #if AGX_TARGET_HAS_METAL24
-            const uintptr_t apple2Return = 0x518;
+                const uintptr_t apple2Return = 0x518;
 #else
-            const uintptr_t apple2Return = 0x3e0;
+                const uintptr_t apple2Return = 0x3e0;
 #endif
-            if (caller == (uintptr_t)factory + apple2Return) return YES;
+                if (factory) {
+                    target = (uintptr_t)factory + apple2Return;
+                    atomic_store_explicit(&mpsApple2Return, target, memory_order_relaxed);
+                }
+            }
         }
+        if (target && caller == target) return YES;
     }
     return nativeSupportsFamily(device, selector, family);
 }
 
 void AGXInstallMPSGraphCompatibility(void)
 {
-#if AGX_TARGET_HAS_METAL24
     Dl_info metal;
     if (dladdr((const void *)MTLCreateSystemDefaultDevice, &metal))
         metalTextStart = (uintptr_t)getsectiondata(metal.dli_fbase, "__TEXT", "__text", &metalTextSize);
-#endif
     Class device = objc_getClass("AGXA7Device");
     SEL selector = @selector(supportsFamily:);
     Method method = class_getInstanceMethod(device, selector);

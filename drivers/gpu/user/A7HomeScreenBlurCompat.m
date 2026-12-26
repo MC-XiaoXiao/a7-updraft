@@ -10,17 +10,29 @@ typedef NSArray<NSString *> *(*DeviceList)(id, SEL);
 static DeviceList nativeHomeScreenLowDevices;
 static DeviceList nativeHomeScreenMediumDevices;
 static DeviceList nativeAnimatedBlurMediumDevices;
+static DeviceList nativeFeatherBlurLowDevices;
 static DeviceList nativeFeatherBlurMediumDevices;
 static NSString *a7IPadMachine;
 
-static BOOL readA7IPadMachine(char *machine, size_t size)
+static BOOL readA7Machine(char *machine, size_t size, BOOL *isIPad)
 {
     if (sysctlbyname("hw.machine", machine, &size, NULL, 0) != 0)
         return NO;
-    return size == 8
+    if (size == 8
         && strncmp(machine, "iPad4,", 6) == 0
         && machine[6] >= '1' && machine[6] <= '9'
-        && machine[7] == '\0';
+        && machine[7] == '\0') {
+        *isIPad = YES;
+        return YES;
+    }
+    if (size == 10
+        && strncmp(machine, "iPhone6,", 8) == 0
+        && (machine[8] == '1' || machine[8] == '2')
+        && machine[9] == '\0') {
+        *isIPad = NO;
+        return YES;
+    }
+    return NO;
 }
 
 static NSArray<NSString *> *devicesWithCurrentIPad(NSArray<NSString *> *devices)
@@ -43,6 +55,11 @@ static NSArray<NSString *> *homeScreenMediumDevices(id device, SEL selector)
 static NSArray<NSString *> *animatedBlurMediumDevices(id device, SEL selector)
 {
     return devicesWithCurrentIPad(nativeAnimatedBlurMediumDevices(device, selector));
+}
+
+static NSArray<NSString *> *featherBlurLowDevices(id device, SEL selector)
+{
+    return devicesWithCurrentIPad(nativeFeatherBlurLowDevices(device, selector));
 }
 
 static NSArray<NSString *> *featherBlurMediumDevices(id device, SEL selector)
@@ -121,10 +138,17 @@ __attribute__((constructor))
 static void installA7GraphicsTiers(void)
 {
     char machine[64];
-    if (!readA7IPadMachine(machine, sizeof(machine)))
+    BOOL isIPad = NO;
+    if (!readA7Machine(machine, sizeof(machine), &isIPad))
         return;
 
+    // 16H88 MaterialKit placed iPhone6,1/6,2 in medium dynamic blur alongside A8 iPads,
+    // which iOS 13-15 CoreMaterial collapsed into MTDynamicBlurRadiusGraphicsQuality -> 10.
     installCoreMaterialDynamicBlurTier();
+
+    // 16H88 SpringBoardFoundation kept iPhone 5s at 100 for home-screen blurs; only A7 iPads downgrade.
+    if (!isIPad)
+        return;
 
     Class device = objc_getClass("UIDevice");
     if (!device)
@@ -151,6 +175,17 @@ static void installA7GraphicsTiers(void)
                 a7IPadMachine = [[NSString alloc] initWithUTF8String:machine];
             *lists[i].native = (DeviceList)method_getImplementation(method);
             method_setImplementation(method, lists[i].replacement);
+        }
+    }
+    // iOS 14.8 exposes only _lowQualityDevicesForFeatherBlur (no medium feather list).
+    if (!nativeFeatherBlurMediumDevices) {
+        Method featherLow = class_getInstanceMethod(device,
+            sel_registerName("_lowQualityDevicesForFeatherBlur"));
+        if (featherLow) {
+            if (!a7IPadMachine)
+                a7IPadMachine = [[NSString alloc] initWithUTF8String:machine];
+            nativeFeatherBlurLowDevices = (DeviceList)method_getImplementation(featherLow);
+            method_setImplementation(featherLow, (IMP)featherBlurLowDevices);
         }
     }
 
