@@ -103,12 +103,19 @@ def slide_page_pointers(cache, page_index):
 
 def image_location(cache, path):
     regions = _mappings(cache)
-    trie_address, trie_size = struct.unpack_from('<QQ', cache, 264)
-    trie_at = _address_offset(regions, trie_address)
-    image_index = trie(cache[trie_at:trie_at + trie_size])[path]
-    images_at, = struct.unpack_from('<I', cache, 24)
-    image_address, = struct.unpack_from('<Q', cache, images_at + image_index * 32)
-    return regions, image_index, _address_offset(regions, image_address)
+    images_at, images_count = struct.unpack_from('<II', cache, 24)
+    if images_count:
+        trie_address, trie_size = struct.unpack_from('<QQ', cache, 264)
+        trie_at = _address_offset(regions, trie_address)
+        image_index = trie(cache[trie_at:trie_at + trie_size])[path]
+        image_address, = struct.unpack_from('<Q', cache, images_at + image_index * 32)
+        return regions, image_index, _address_offset(regions, image_address)
+    images_at, images_count = struct.unpack_from('<II', cache, 0x1c0)
+    for image_index in range(images_count):
+        image_address, _, _, name_offset, _ = struct.unpack_from('<3Q2I', cache, images_at + image_index * 32)
+        if string(cache, name_offset, len(cache)) == path:
+            return regions, image_index, _address_offset(regions, image_address)
+    raise KeyError(path)
 
 
 def has_extracted_objc(cache, header):
