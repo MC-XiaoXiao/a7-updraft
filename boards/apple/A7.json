@@ -8,7 +8,8 @@
   "families": {
     "iphone-a7": {
       "bluetoothd": "boards/apple/n51ap/resources/ios12/bluetoothd",
-      "base_board_drivers": "boards/apple/families/iphone-a7/Drivers.json"
+      "base_board_drivers": "boards/apple/families/iphone-a7/Drivers.json",
+      "rootfs_manifest": "boards/apple/families/iphone-a7/Rootfs.json"
     },
     "ipad-air-a7": {
       "drivers": "boards/apple/families/ipad-air-a7/Drivers.json",

@@ -166,7 +166,7 @@ def system_configuration(board: str = DEFAULT_BOARD, ios: str | None = None) -> 
     phone_template = phone.get('archive', '')
     if phone_template:
         phone_archive = phone_template.format(version=release['version'], build=release['build'] or '*')
-        if not (fw_dir / phone_archive).is_file():
+        if 'rootfs_manifest' not in profile and not (fw_dir / phone_archive).is_file():
             discovered = discover_ipsw(fw_dir, phone_template, release['series'],
                                        release['version'] if release.get('version_pinned') else None)
             if discovered is not None:
@@ -324,6 +324,7 @@ def build(board: str, config: dict, output: Path, selected: list[str], overrides
     from project.build import rootfs, system_edits
 
     release = ios_profile(ios)
+    profile = board_profile(board, ios)
     groups = config['groups']
     sources = config['sources']
     selected = selected or config['default_groups']
@@ -356,6 +357,12 @@ def build(board: str, config: dict, output: Path, selected: list[str], overrides
                     kind = 'ipsw'
                 else:
                     kind = 'tar' if tarfile.is_tarfile(source) else 'file'
+            elif alias == 'phone' and not source.exists() and 'rootfs_manifest' in profile:
+                manifest = rootfs.load_rootfs_manifest(profile, release)
+                if all(any(path == base or path.startswith(base + '/') for base in manifest['copy'])
+                       for path in roots):
+                    source = rootfs.ensure_donor_tar(profile, release)
+                    kind = 'tar'
             key = (alias, tuple(roots)) if kind == 'ipsw' else alias
             if key not in opened:
                 if kind == 'ipsw':

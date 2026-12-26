@@ -40,7 +40,8 @@
     ]
   },
   "system_default_groups": [
-    "jetsam"
+    "jetsam",
+    "wifi-loader"
   ],
   "gpu": {
     "probe_entitlements": "AGXMetalProbe14.entitlements.plist",

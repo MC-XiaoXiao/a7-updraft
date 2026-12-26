@@ -12,75 +12,137 @@ import (
 )
 
 func tarAPFS(volume *apfs.Volume, names []string, stream io.Writer) error {
-	root, err := volume.RootDirectory()
+	output := tar.NewWriter(stream)
+	for i, name := range names {
+		names[i] = path.Clean(strings.TrimPrefix(name, "/"))
+	}
+	err := walkAPFS(volume, names, nil, func(entry *apfs.FileEntry, header *tar.Header, _ streamRecord) error {
+		if err := output.WriteHeader(header); err != nil {
+			return err
+		}
+		if header.Size > 0 {
+			_, err := io.CopyN(output, entry, header.Size)
+			return err
+		}
+		return nil
+	})
 	if err != nil {
 		return err
-	}
-	output := tar.NewWriter(stream)
-	links := make(map[uint64]string)
-	resolved := map[string]*apfs.FileEntry{".": root}
-	for _, name := range names {
-		name = path.Clean(strings.TrimPrefix(name, "/"))
-		entry, prefix := root, "."
-		for _, part := range strings.Split(name, "/") {
-			prefix = path.Join(prefix, part)
-			if item, exists := resolved[prefix]; exists {
-				entry = item
-				continue
-			}
-			entry = apfsChild(entry, part)
-			resolved[prefix] = entry
-		}
-		if err := writeEntry(output, entry, name, links); err != nil {
-			return fmt.Errorf("%s: %w", name, err)
-		}
 	}
 	return output.Close()
 }
 
-func writeEntry(output *tar.Writer, entry *apfs.FileEntry, name string, links map[uint64]string) error {
-	inode := entry.Inode
-	header := &tar.Header{Name: name, Uid: int(inode.OwnerIdentifier), Gid: int(inode.GroupIdentifier),
-		Mode: int64(inode.FileMode & 07777), ModTime: time.Unix(0, int64(inode.ModificationTime)), Format: tar.FormatPAX}
-	var err error
-	switch inode.FileMode & 0170000 {
-	case 0040000:
-		header.Typeflag = tar.TypeDir
-	case 0120000:
-		header.Typeflag = tar.TypeSymlink
-		header.Linkname, err = entry.SymbolicLinkTarget()
-	case 0100000:
-		header.Typeflag = tar.TypeReg
-		if previous, exists := links[inode.Identifier]; exists {
-			header.Typeflag, header.Linkname = tar.TypeLink, previous
-		} else {
-			var size uint64
-			size, err = entry.Size()
-			header.Size = int64(size)
-			links[inode.Identifier] = name
-		}
-	default:
-		return fmt.Errorf("%s: unsupported mode %o", name, inode.FileMode)
-	}
+func walkAPFS(volume *apfs.Volume, roots []string, excludes map[string]bool, visit func(*apfs.FileEntry, *tar.Header, streamRecord) error) error {
+	root, err := volume.RootDirectory()
 	if err != nil {
 		return err
 	}
-	if err := output.WriteHeader(header); err != nil {
-		return err
-	}
-	if header.Size > 0 {
-		_, err = io.CopyN(output, entry, header.Size)
-		return err
-	}
-	if header.Typeflag == tar.TypeDir {
-		for _, child := range apfsChildren(entry) {
-			label, err := child.UTF8Name()
+	links := map[uint64]string{}
+
+	var walk func(*apfs.FileEntry, string) error
+	walk = func(e *apfs.FileEntry, name string) error {
+		if excludes[strings.TrimPrefix(name, "/")] {
+			return nil
+		}
+		inode := e.Inode
+		r := streamRecord{
+			Path: name,
+			UID:  inode.OwnerIdentifier,
+			GID:  inode.GroupIdentifier,
+			Mode: inode.FileMode,
+		}
+		h := &tar.Header{
+			Name:    name,
+			Uid:     int(r.UID),
+			Gid:     int(r.GID),
+			Mode:    int64(r.Mode & 07777),
+			ModTime: time.Unix(0, int64(inode.ModificationTime)),
+			Format:  tar.FormatPAX,
+		}
+		switch inode.FileMode & 0170000 {
+		case 0040000:
+			h.Typeflag = tar.TypeDir
+		case 0120000:
+			h.Typeflag = tar.TypeSymlink
+			r.Link, err = e.SymbolicLinkTarget()
+			if err != nil {
+				return fmt.Errorf("%s: %w", name, err)
+			}
+			h.Linkname = r.Link
+		case 0100000:
+			h.Typeflag = tar.TypeReg
+			size, err := e.Size()
+			if err != nil {
+				return fmt.Errorf("%s: %w", name, err)
+			}
+			h.Size = int64(size)
+			r.Size = h.Size
+			if previous, ok := links[inode.Identifier]; ok {
+				h.Typeflag = tar.TypeLink
+				h.Linkname = previous
+				h.Size = 0
+			} else {
+				links[inode.Identifier] = name
+			}
+		case 0020000:
+			h.Typeflag = tar.TypeChar
+			h.Devmajor = int64(inode.DeviceIdentifier >> 24)
+			h.Devminor = int64(inode.DeviceIdentifier & 0xffffff)
+		case 0060000:
+			h.Typeflag = tar.TypeBlock
+			h.Devmajor = int64(inode.DeviceIdentifier >> 24)
+			h.Devminor = int64(inode.DeviceIdentifier & 0xffffff)
+		case 0010000:
+			h.Typeflag = tar.TypeFifo
+		default:
+			return fmt.Errorf("%s: unsupported mode %o", name, inode.FileMode)
+		}
+		if err := visit(e, h, r); err != nil {
+			return err
+		}
+		if h.Typeflag == tar.TypeDir {
+			n, err := e.NumberOfSubFileEntries()
 			if err != nil {
 				return err
 			}
-			if err := writeEntry(output, child, path.Join(name, label), links); err != nil {
-				return err
+			for i := 0; i < n; i++ {
+				item, err := e.SubFileEntryByIndex(i)
+				if err != nil {
+					return err
+				}
+				s, err := item.UTF8Name()
+				if err != nil {
+					return err
+				}
+				if err := walk(item, path.Join(name, s)); err != nil {
+					return err
+				}
 			}
+		}
+		return nil
+	}
+
+	resolved := map[string]*apfs.FileEntry{".": root}
+	for _, name := range roots {
+		name = strings.TrimPrefix(name, "/")
+		if name == "" {
+			name = "."
+		}
+		entry := root
+		if name != "." {
+			prefix := ""
+			for _, part := range strings.Split(name, "/") {
+				prefix = path.Join(prefix, part)
+				if cached, ok := resolved[prefix]; ok {
+					entry = cached
+					continue
+				}
+				entry = apfsChild(entry, part)
+				resolved[prefix] = entry
+			}
+		}
+		if err := walk(entry, name); err != nil {
+			return err
 		}
 	}
 	return nil

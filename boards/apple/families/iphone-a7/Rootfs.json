@@ -1,0 +1,78 @@
+{
+  "donor": {
+    "product": "iPhone8,4",
+    "board": "n69ap"
+  },
+  "copy": {
+    "common": [
+      "usr/sbin/fairplayd.H2",
+      "System/Library/LaunchDaemons/com.apple.fairplayd.H2.plist",
+      "{launchd_cache}"
+    ],
+    "13": [
+      "Library/Wallpaper/Wallpapers~iphone.plist",
+      "Library/Wallpaper/Stills/iPhone"
+    ],
+    "14": [
+      "System/Library/LaunchDaemons/com.apple.jetsamproperties.N69.plist",
+      "Library/Wallpaper/DefaultWallpapers~iphone.plist",
+      "Library/Wallpaper/Wallpapers~iphone.plist",
+      "Library/Wallpaper/Stills/iPhone"
+    ],
+    "15": [
+      "Library/Wallpaper/DefaultWallpapers~iphone.plist",
+      "Library/Wallpaper/Wallpapers~iphone.plist",
+      "Library/Wallpaper/Stills/iPhone"
+    ]
+  },
+  "exclude": {
+    "common": [
+      "usr/sbin/fairplayd.A2",
+      "System/Library/LaunchDaemons/com.apple.fairplayd.A2.plist",
+      "Library/Wallpaper/Stills/iPad",
+      "Library/Wallpaper/Wallpapers~ipad.plist",
+      "usr/share/firmware/wifi/C-4350__s-C2",
+      "usr/share/firmware/wifi/C-4350__s-C4",
+      "usr/share/firmware/wifi/C-4350__s-C5",
+      "System/Library/Carrier Bundles/iPad",
+      "System/Library/LaunchDaemons/com.apple.jetsamproperties.J81.plist",
+      "System/Library/LaunchDaemons/com.apple.jetsamproperties.J82.plist",
+      "System/Library/LaunchDaemons/com.apple.jetsamproperties.J96.plist",
+      "System/Library/LaunchDaemons/com.apple.jetsamproperties.J97.plist",
+      "usr/share/firmware/multitouch/J81.mtprops",
+      "usr/share/firmware/multitouch/J82.mtprops",
+      "usr/share/firmware/multitouch/J96.mtprops",
+      "usr/share/firmware/multitouch/J97.mtprops",
+      "Library/Audio/Tunings/J81",
+      "Library/Audio/Tunings/J82",
+      "Library/Audio/Tunings/J96",
+      "Library/Audio/Tunings/J97",
+      "System/Library/ThermalMonitor/J81AP-Info.plist",
+      "System/Library/ThermalMonitor/J82AP-Info.plist",
+      "System/Library/ThermalMonitor/J96AP-Info.plist",
+      "System/Library/ThermalMonitor/J97AP-Info.plist",
+      "System/Library/PrivateFrameworks/ACTFramework.framework/J81",
+      "System/Library/PrivateFrameworks/ACTFramework.framework/J82",
+      "System/Library/PrivateFrameworks/ACTFramework.framework/J96",
+      "System/Library/PrivateFrameworks/ACTFramework.framework/J97",
+      "System/Library/Frameworks/MediaToolbox.framework/J81",
+      "System/Library/Frameworks/MediaToolbox.framework/J82",
+      "System/Library/Frameworks/MediaToolbox.framework/J96",
+      "System/Library/Frameworks/MediaToolbox.framework/J97"
+    ],
+    "14": [
+      "Library/Wallpaper/DefaultWallpapers~ipad.plist",
+      "System/Library/PrivateFrameworks/CMCapture.framework/J81",
+      "System/Library/PrivateFrameworks/CMCapture.framework/J82",
+      "System/Library/PrivateFrameworks/CMCapture.framework/J96",
+      "System/Library/PrivateFrameworks/CMCapture.framework/J97"
+    ],
+    "15": [
+      "Library/Wallpaper/DefaultWallpapers~ipad.plist",
+      "System/Library/PrivateFrameworks/CMCapture.framework/J81",
+      "System/Library/PrivateFrameworks/CMCapture.framework/J82",
+      "System/Library/PrivateFrameworks/CMCapture.framework/J96",
+      "System/Library/PrivateFrameworks/CMCapture.framework/J97"
+    ]
+  }
+}

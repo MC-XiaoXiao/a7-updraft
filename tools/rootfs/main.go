@@ -19,6 +19,7 @@ import (
 	"github.com/deploymenttheory/go-apfs-v2/pkg/apfs"
 	"github.com/deploymenttheory/go-apfs-v2/pkg/disk"
 	"github.com/deploymenttheory/go-apfs-v2/pkg/hfsplus"
+	"howett.net/plist"
 )
 
 type remote struct {
@@ -66,10 +67,15 @@ func check(err error) {
 func main() {
 	source := flag.String("ipsw", "", "local IPSW or HTTPS URL")
 	dmgName := flag.String("dmg", "", "OS DMG member")
+	board := flag.String("board", "", "device class for OS DMG lookup")
+	excludeFile := flag.String("exclude-file", "", "relative paths to skip, one per line")
 	out := flag.String("out", "build/rootfs/files", "destination")
 	cache := flag.String("cache", "build/rootfs/range-cache", "HTTP range cache")
 	list := flag.Bool("list", false, "list requested directories")
 	tarOutput := flag.Bool("tar", false, "stream selected APFS files with metadata")
+	streamMode := flag.String("stream-mode", "", "stream full APFS rootfs: plain, compressed, logical, inventory, or stats")
+	manifestPath := flag.String("manifest", "", "write transferred source metadata JSONL during -stream-mode")
+	skipCompressedHash := flag.Bool("skip-compressed-hash", false, "omit per-file logical hashes for compressed stream")
 	flag.Parse()
 	var reader io.ReaderAt
 	var size int64
@@ -100,6 +106,26 @@ func main() {
 	}
 	archive, err := zip.NewReader(reader, size)
 	check(err)
+	if *dmgName == "" && *board != "" {
+		data, err := fs.ReadFile(archive, "BuildManifest.plist")
+		check(err)
+		var manifest struct {
+			BuildIdentities []struct {
+				Info     struct{ DeviceClass string }
+				Manifest struct {
+					OS struct{ Info struct{ Path string } }
+				}
+			}
+		}
+		_, err = plist.Unmarshal(data, &manifest)
+		check(err)
+		for _, identity := range manifest.BuildIdentities {
+			if identity.Info.DeviceClass == *board {
+				*dmgName = identity.Manifest.OS.Info.Path
+				break
+			}
+		}
+	}
 	var image *zip.File
 	for _, f := range archive.File {
 		if f.Name == *dmgName {
@@ -134,6 +160,27 @@ func main() {
 		v, err := hfsplus.New(dmg)
 		check(err)
 		volume = v
+	}
+	if *streamMode != "" {
+		if apfsVolume == nil {
+			check(fmt.Errorf("stream output requires an APFS image"))
+		}
+		excludes := make(map[string]bool)
+		if *excludeFile != "" {
+			data, err := os.ReadFile(*excludeFile)
+			check(err)
+			for _, line := range strings.Split(string(data), "\n") {
+				if name := strings.TrimLeft(strings.TrimSuffix(line, "\r"), "/"); name != "" {
+					excludes[name] = true
+				}
+			}
+		}
+		roots := flag.Args()
+		if len(roots) == 0 {
+			roots = []string{"."}
+		}
+		check(streamAPFS(apfsVolume, roots, excludes, *streamMode, *manifestPath, *skipCompressedHash, os.Stdout))
+		return
 	}
 	if *tarOutput {
 		if apfsVolume == nil {
