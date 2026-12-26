@@ -65,7 +65,8 @@ def parser():
     child.add_argument('action', choices=['bootstrap', 'info', 'status', 'boot', 'shell', 'console', 'ssh', 'kernel', 'monitor', 'loader', 'trustcache', 'update', 'system', 'touch', 'scheduler'])
     install = commands.add_parser('install', help='apply a package to offline mounted volumes')
     install.add_argument('component', choices=['system'])
-    commands.add_parser('dyld-cache', help='extract, pack and rebuild iOS 13 arm64 dyld caches')
+    commands.add_parser('flash', help='prepare, boot SSHRD, flash APFS volumes, and boot/verify A7 devices')
+    commands.add_parser('dyld-cache', help='extract, pack and rebuild iOS 13–15 arm64 dyld caches')
     commands.add_parser('stock-patch', help='patch a stock arm64 4KB kernelcache for A7 offline')
     return root
 
@@ -108,6 +109,12 @@ def main(argv=None):
         os.environ['A7_IOS_TARGET'] = selection.ios
         if 'project.build.context' in sys.modules:
             sys.modules['project.build.context'].activate(selection.ios)
+    if not arguments:
+        parser().print_help()
+        return 0
+    if arguments[:1] == ['flash']:
+        from project.device.flash import main as flash_main
+        return flash_main(arguments[1:])
     if len(arguments) >= 2 and arguments[0] in ('build', 'verify') and arguments[1] == 'kernelcache':
         return kernelcache_command(arguments[0], arguments[2:])
     if arguments[:1] == ['dyld-cache']:
