@@ -6,24 +6,41 @@ on:
       - main
     paths:
       - 'patches/kernel/**'
-      - 'patches/platforms/**'
       - 'patches/host/**'
       - 'kernel/configs/**'
-      - 'drivers/**'
-      - 'abi/**'
+      - 'platforms/apple/s5l8960x/kernel/**'
       - 'ios/**'
+      - 'drivers/**'
+      - '!drivers/bluetooth/**'
+      - '!drivers/camera/Build.json'
+      - '!drivers/camera/resources/**'
+      - '!drivers/camera/userspace/**'
+      - '!drivers/gpu/Build.json'
+      - '!drivers/gpu/user/**'
+      - '!drivers/input/AppleOscar/**'
+      - '!drivers/wifi/userspace/**'
+      - 'abi/**'
       - 'boards/**/Drivers.json'
       - 'boards/apple/A7.json'
       - 'platforms/apple/s5l8960x/Drivers.json'
-      - 'platforms/apple/s5l8960x/Platform.json'
-      - 'platforms/apple/s5l8960x/ios/**'
-      - 'platforms/apple/s5l8960x/kernel/**'
       - 'platforms/apple/s5l8960x/resources/ios12/**'
+      - 'tools/compat/**'
       - 'tools/dependencies-a7.json'
       - 'tools/kernelcache_patcher/**'
       - 'tools/project/abi/**'
-      - 'tools/project/build/**'
+      - 'tools/project/build/a7.py'
+      - 'tools/project/build/cache.py'
+      - 'tools/project/build/context.py'
+      - 'tools/project/build/drivers.py'
+      - 'tools/project/build/firmware.py'
+      - 'tools/project/build/ipsw.py'
+      - 'tools/project/build/kernel.py'
+      - 'tools/project/build/kext.py'
+      - 'tools/project/build/native.py'
+      - 'tools/project/build/prebuilt.py'
+      - 'tools/project/build/toolchain.py'
       - '.github/workflows/prebuilt.yml'
+      - '!**/*.md'
   workflow_dispatch:
     inputs:
       ios:
@@ -183,7 +200,6 @@ jobs:
           files = [
               ROOT / 'ios/Versions.json',
               ROOT / rel['config'],
-              ROOT / rel['platform_config'],
               ROOT / 'tools/dependencies-a7.json',
               ROOT / 'tools/project/build/a7.py',
               ROOT / 'tools/project/build/kernel.py',
