@@ -872,7 +872,8 @@ static void load_kernel(const char *command, char *args)
         apply_ios14_jpeg_mapping(dt, &next->deviceTreeLength, dt_size);
     }
     if (has_boot_token(line, "a7.ios15=1")) {
-        if (!strcmp(dt_prop((void *)dt, "compatible", NULL), "J85mAP"))
+        const char *compatible = dt_prop((void *)dt, "compatible", NULL);
+        if (compatible[0] == 'J' && (compatible[1] == '7' || compatible[1] == '8'))
             set_dt_property(dt, &next->deviceTreeLength, dt_size,
                             "/product", "ui-pinned-app", "", 0);
         uint32_t nvram_size;
