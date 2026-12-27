@@ -1,51 +1,73 @@
 # a7-updraft
 
-Experimental port of iOS / iPadOS 13–15 to Apple A7 (`s5l8960x`) devices. It restores A7 support in XNU and combines rebuilt hardware drivers with stock OS components.
+Experimental port of iOS / iPadOS 13–15 to Apple A7 (`s5l8960x`) devices, combining A7 XNU support, rebuilt hardware drivers, stock OS components, and a tethered flashing/boot toolchain.
 
-> **Work in progress:** This project is incomplete and **not ready for general use**. End-to-end reproducibility from a clean build has not yet been verified. There is no turnkey installer or restore IPSW; running it requires manual APFS volume setup, board-specific system overlays, and tethered booting via PongoOS.
+> **Work in progress:** Experimental and **not ready for general use**. Every reboot requires tethered booting from DFU via checkra1n and PongoOS. Back up important data before modifying APFS volumes; native System A (`disk0s1s1` / `disk0s1s2`) is left untouched by default.
 
-## Tested devices and versions
+## Tested devices
 
 | Device | Tested releases |
 | --- | --- |
-| iPhone 5s (`n51ap` / `n53ap`) | iOS 13, iOS 14 |
-| iPad mini 3 (`j85map`) | iPadOS 13, iPadOS 15 |
+| iPhone 5s (`n51ap` / `n53ap`) | iOS 13.7, iOS 14.8 |
+| iPad mini 3 (`j85map`) | iPadOS 13.7, iPadOS 14.8, iPadOS 15.8.8 |
 
-Other A7 boards (iPad Air, iPad mini 2, and cellular iPad mini 3) have partial board definitions and resources in the repository, but have not been tested on hardware.
+Other A7 boards (iPad Air, iPad mini 2, and cellular iPad mini 3) have board definitions and resources in the repository, but have not been tested on hardware.
 
 ## Current status
 
-Core hardware and system basics are largely ported and working on tested devices, including display and touch, GPU (Metal and OpenGL ES), Wi-Fi, AirDrop, audio, battery/charging, motion and ambient light sensors, camera/flashlight (iPhone 5s), and USB.
+**Working on tested devices:**
 
-**Not yet implemented / unresolved:**
+- Display, touch, GPU (Metal and OpenGL ES, with precompiled A7 shader caches for iOS 13–15), audio, battery/charging, motion and ambient light sensors, and USB
+- Wi-Fi, AirDrop, and Bluetooth (iOS / iPadOS 13–14)
+- Camera on iPhone 5s (with flashlight) and iPad mini 3
+- Apple online device activation
+- Touch ID on iPad mini 3 (tested on iPadOS 13.7)
 
-- Touch ID (fingerprint)
-- Passcode and data protection encryption
+**Not yet implemented / partial:**
+
+- Touch ID, passcode, and data protection on iOS / iPadOS 14–15 (iOS 13.7 has legacy SEP / `keybagd` support; full passcode and data protection coverage remains incomplete)
+- Bluetooth on iOS / iPadOS 15
 - Cellular baseband (calls, SMS, mobile data)
 - Jailbreak
-- Apple online device activation
-- Camera on iPad mini 3
 
-## Building
+## Usage
 
-Building requires a Linux host with Python 3.11+ and standard C/C++/LLVM build tools.
+Requires a Linux host with Python 3.11+, C/C++/LLVM build tools (`clang`, `ld64.lld`), `usbmuxd`, and USB access to DFU / SSHRD devices.
 
-Place the matching **iPad mini 4 Wi-Fi (`iPad5,1`)** restore IPSW for the target release (`13.7`, `14.8`, or `15.8.8`) in `firmware/`, or set `A7_IPSW` to its path:
+Base firmware uses the matching **iPad mini 4 Wi-Fi (`iPad5,1`)** restore IPSW (`13.7`, `14.8`, or `15.8.8`), downloaded by the tool or placed in `firmware/` (or via `A7_IPSW`). iPhone 5s donor files are fetched on demand.
+
+**Interactive menu (recommended):**
+
+```sh
+./project.sh
+```
+
+Launches a bilingual (English / Simplified Chinese; override with `A7_LANG=en|zh`) menu covering toolchain setup, IPSW download/import, firmware preparation, SSHRD flashing with resume, APFS volume management, and DFU booting.
+
+**CLI workflow:**
 
 ```sh
 ./project.sh --ios 13.7 bootstrap -j 8
-./project.sh --ios 13.7 build kernel -j 8
-./project.sh --ios 13.7 build drivers --board n51ap
-./project.sh --ios 13.7 build kernelcache --board n51ap -j 8
-./project.sh --ios 13.7 verify kernelcache --board n51ap
-./project.sh --ios 13.7 build system --board n51ap
+./project.sh device bootstrap -j 8
+./project.sh --ios 13.7 flash prepare --board n51ap -j 8
+./project.sh --ios 13.7 flash sshrd --board n51ap
+./project.sh --ios 13.7 flash install --board n51ap --unmount
+./project.sh --ios 13.7 flash boot --board n51ap
 ```
 
-Adjust `--ios` (`13.7`, `14.8`, `15.8.8`) and `--board` (`n51ap`, `n53ap`, `j85map`, etc.) as needed.
+Useful `flash` subcommands: `ipsw {status,download,import}`, `install --resume`, `update-system`, `volumes {list,unmount,delete}`, and `status`. For standalone kernel/driver builds, use `build {kernel,drivers,kernelcache,system}` and `verify kernelcache` with `--ios` (`13.7`, `14.8`, `15.8.8`) and `--board`.
 
 ## Credits
 
-- Apple for publishing [XNU](https://github.com/apple-oss-distributions/xnu), and the [LLVM project](https://llvm.org/) for the compiler toolchain.
-- [cctools-port](https://github.com/tpoechtrager/cctools-port), [iig-port](https://github.com/Nyktis/iig-port), and [UniXNU](https://github.com/UniXNU/UniXNU) for Linux build tools and porting work.
-- The checkra1n and palera1n teams for PongoOS and its USB support, and the [kernelcache_patcher contributors](https://github.com/MC-XiaoXiao/kernelcache_patcher) for the kernelcache tools.
-- [CelestialSayuki/n56-patcher](https://github.com/CelestialSayuki/n56-patcher) for its work on running newer iOS releases as a second system on the iPhone 6 Plus and its dyld shared cache extraction tooling. Upstream revisions and attribution are recorded in [tools/source-origins.json](tools/source-origins.json).
+- Apple for [XNU](https://github.com/apple-oss-distributions/xnu) and the [LLVM project](https://llvm.org/) for the compiler toolchain.
+- [cctools-port](https://github.com/tpoechtrager/cctools-port), [iig-port](https://github.com/Nyktis/iig-port), and [UniXNU](https://github.com/UniXNU/UniXNU) for Linux build tooling and porting work.
+- The checkra1n and palera1n teams for PongoOS and USB support.
+- [CelestialSayuki/n56-patcher](https://github.com/CelestialSayuki/n56-patcher) for APFS/decmpfs/systembag tooling, legacy SEP/XPC patches, and dyld shared cache work.
+- [deploymenttheory/go-apfs-v2](https://github.com/deploymenttheory/go-apfs-v2) (vendored in `tools/rootfs/third_party/go-apfs`) for DMG/APFS reading.
+- Full upstream revisions and attribution are tracked in [tools/source-origins.json](tools/source-origins.json).
+
+## License
+
+Licensed under the **GNU General Public License v3.0 (GPL-3.0)**; see [LICENSE](LICENSE).
+
+Components with explicit headers or bundled notices keep their original licenses: files marked `SPDX-License-Identifier: MIT` and vendored `tools/rootfs/third_party/go-apfs` remain **MIT**; XNU kernel patches (`patches/kernel/xnu-*/`) and Apple `dyld`/`objc4`-derived code (`tools/project/dyld/`) remain **APSL-2.0**.
