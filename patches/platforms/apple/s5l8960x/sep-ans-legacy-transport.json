@@ -18,7 +18,8 @@
   "cave_allocation_order": [
     "sep-endpoint",
     "sep-rpc",
-    "ans-endpoint-map-and-dispatch"
+    "ans-endpoint-map-and-dispatch",
+    "apfs-cave"
   ],
   "patches": [
     {
@@ -1785,6 +1786,117 @@
         "anchor": 65,
         "offset": -4
       }
+    },
+    {
+      "namespace": "apfs",
+      "name": "apfs-hook",
+      "cave": false,
+      "before": "e00318aa",
+      "after": "00000014",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "references": [
+        {
+          "kind": "b",
+          "offset": 0,
+          "target": {
+            "patch": "apfs-cave"
+          }
+        }
+      ],
+      "before_references": [],
+      "location": {
+        "anchor": 66,
+        "offset": -4
+      }
+    },
+    {
+      "namespace": "apfs",
+      "name": "apfs-cave",
+      "cave": true,
+      "before": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "after": "3f040071000000543f00017100000054e00318aa00000014e0031aaa01000010e21f40f903048052000000940000003500000014e18f407900000014766f6c2e66735f73706563000000000000000000",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 60,
+          "kind": "code"
+        },
+        {
+          "offset": 60,
+          "size": 20,
+          "kind": "data"
+        }
+      ],
+      "references": [
+        {
+          "kind": "b.eq",
+          "offset": 4,
+          "target": {
+            "patch": "apfs-cave",
+            "offset": 24
+          }
+        },
+        {
+          "kind": "b.eq",
+          "offset": 12,
+          "target": {
+            "patch": "apfs-cave",
+            "offset": 24
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 20,
+          "target": {
+            "anchor": 66
+          }
+        },
+        {
+          "kind": "adr",
+          "offset": 28,
+          "target": {
+            "patch": "apfs-cave",
+            "offset": 60
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 40,
+          "target": {
+            "anchor": 67
+          }
+        },
+        {
+          "kind": "cbnz",
+          "offset": 44,
+          "target": {
+            "patch": "apfs-cave",
+            "offset": 52
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 48,
+          "target": {
+            "anchor": 68
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 56,
+          "target": {
+            "patch": "apfs-cave",
+            "offset": 16
+          }
+        }
+      ],
+      "before_references": []
     }
   ],
   "object_references": [],
@@ -2125,6 +2237,21 @@
       "bundle": "com.apple.driver.RTBuddy",
       "segment": "__TEXT_EXEC",
       "match": "f9400008 f9408d08 90000001/9f00001f 91000021/ffc003ff d63f0100 90000008/9f00001f f9468108 f9400101 94000000/fc000000 f9400008"
+    },
+    {
+      "bundle": "com.apple.filesystems.apfs",
+      "segment": "__TEXT_EXEC",
+      "match": "94000000/fc000000 b4000000/ff00001f f9400008 f9408d08"
+    },
+    {
+      "bundle": "com.apple.filesystems.apfs",
+      "segment": "__TEXT_EXEC",
+      "match": "d10183ff a9025ff8 a90357f6 a9044ff4 a9057bfd 910143fd aa0303f4 aa0203f3"
+    },
+    {
+      "bundle": "com.apple.filesystems.apfs",
+      "segment": "__TEXT_EXEC",
+      "match": "b94043fc f9401bfa aa1903e0 94000000/fc000000"
     }
   ]
 }
