@@ -1,0 +1,103 @@
+{
+  "family": "apple.usb_host",
+  "require": {
+    "arm64": true
+  },
+  "checks": [
+    {
+      "kind": "class",
+      "name": "OSMetaClass",
+      "instance_size": 40
+    }
+  ],
+  "meta_vtable_slots": "OSMetaClass",
+  "native_symbol_prefix": "_abi_usb_native_",
+  "export_provider": true,
+  "sections": [
+    {
+      "when": {
+        "class_present": "AppleUSBOHCIARM",
+        "kext_present": "com.apple.driver.usb.AppleUSBHostT7000"
+      },
+      "vars": {
+        "start_slot": {"vtable_index": ["IOService", "__ZN9IOService5startEPS_"]},
+        "stop_slot": {"vtable_index": ["IOService", "__ZN9IOService4stopEPS_"]}
+      },
+      "probes": {
+        "log_flags": {
+          "kind": "word_pair_field",
+          "class": "AppleUSBOHCIARM",
+          "slot": {"var": "start_slot"},
+          "first_mask": "ffc003ff",
+          "first_val": "39400288",
+          "second_mask": "fff8001f",
+          "second_val": "36180008",
+          "shift": 10,
+          "bits": 4095
+        }
+      },
+      "bindings": {
+        "__ZN15AppleUSBOHCIARM10gMetaClassE": {"symbol": "__ZN15AppleUSBOHCIARM10gMetaClassE"},
+        "__ZN20AppleS5L8960XUSBEHCI10gMetaClassE": {"symbol": "__ZN20AppleS5L8960XUSBEHCI10gMetaClassE"},
+        "__abi_ctor_AppleUSBOHCIARM": {
+          "provider": "com.apple.driver.usb.AppleUSBHostT7000",
+          "structor": {"class": "AppleUSBOHCIARM", "index": 0}
+        },
+        "__abi_dtor_AppleUSBOHCIARM": {
+          "provider": "com.apple.driver.usb.AppleUSBHostT7000",
+          "structor": {"class": "AppleUSBOHCIARM", "index": 1}
+        },
+        "__abi_super_AppleUSBOHCIARM_start": {"vtable_slot": ["AppleUSBOHCIARM", {"var": "start_slot"}]},
+        "__abi_super_AppleUSBOHCIARM_stop": {"vtable_slot": ["AppleUSBOHCIARM", {"var": "stop_slot"}]}
+      },
+      "constants": {
+        "ohci_instance_size": {"add": [{"class_size": "AppleUSBOHCIARM"}, 8]},
+        "ohci_companion": {"class_size": "AppleUSBOHCIARM"},
+        "ohci_log_flags": {"probe": "log_flags"},
+        "ohci_log_id": {"add": [{"probe": "log_flags"}, 8]},
+        "ohci_get_property": {"mul": [8, {"vtable_index": ["AppleUSBOHCIARM", "__ZNK15IORegistryEntry11getPropertyEPK8OSSymbol"]}]},
+        "ohci_get_name": {"mul": [8, {"vtable_index": ["AppleUSBOHCIARM", "__ZNK15IORegistryEntry7getNameEPK15IORegistryPlane"]}]},
+        "ohci_get_location": {"mul": [8, {"vtable_index": ["AppleUSBOHCIARM", "__ZNK15IORegistryEntry11getLocationEPK15IORegistryPlane"]}]},
+        "ohci_stop": {"mul": [8, {"var": "stop_slot"}]},
+        "ohci_retain": {"mul": [8, {"vtable_index": ["AppleUSBOHCIARM", "__ZNK8OSObject6retainEv"]}]},
+        "ohci_release": {"mul": [8, {"vtable_index": ["AppleUSBOHCIARM", "__ZNK8OSObject7releaseEv"]}]},
+        "ehci_open_companion": {"mul": [8, {"class_slots": "AppleUSBEHCI"}]},
+        "ehci_close_companion": {"mul": [8, {"add": [{"class_slots": "AppleUSBEHCI"}, 1]}]}
+      },
+      "slot_maps": {
+        "AppleUSBOHCIARM": {"identity": {"class": "AppleUSBOHCIARM"}}
+      }
+    },
+    {
+      "when": {
+        "class_present": "AppleUSBHostCompositeDevice",
+        "kext_present": "com.apple.driver.usb.AppleUSBHostCompositeDevice"
+      },
+      "checks": [
+        {
+          "kind": "class",
+          "name": "AppleUSBHostCompositeDevice",
+          "instance_size": 168,
+          "vtable_slots": 171
+        }
+      ],
+      "bindings": {
+        "__abi_ctor_AppleUSBHostCompositeDevice": {
+          "provider": "com.apple.driver.usb.AppleUSBHostCompositeDevice",
+          "structor": {"class": "AppleUSBHostCompositeDevice", "index": 0}
+        },
+        "__abi_dtor_AppleUSBHostCompositeDevice": {
+          "provider": "com.apple.driver.usb.AppleUSBHostCompositeDevice",
+          "structor": {"class": "AppleUSBHostCompositeDevice", "index": 1}
+        },
+        "__ZTV27AppleUSBHostCompositeDevice": {"symbol": "__ZTV27AppleUSBHostCompositeDevice"},
+        "__ZN27AppleUSBHostCompositeDevice10gMetaClassE": {"symbol": "__ZN27AppleUSBHostCompositeDevice10gMetaClassE"}
+      },
+      "slot_maps": {
+        "AppleUSBHostCompositeDevice": {
+          "shift_after": {"count": 170, "threshold": 12, "delta": 1}
+        }
+      }
+    }
+  ]
+}

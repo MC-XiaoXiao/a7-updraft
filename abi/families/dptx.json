@@ -1,0 +1,4 @@
+{
+  "family": "apple.dptx",
+  "resolver": "project.abi.analyzers.display:dptx"
+}

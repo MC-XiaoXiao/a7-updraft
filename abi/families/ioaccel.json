@@ -1,4 +1,6 @@
 {
+  "family": "apple.ioaccel",
+  "resolver": "project.abi.analyzers.ioaccel:resolve",
   "layouts": {
     "IOAccelBlockFence": {
       "size": 240,

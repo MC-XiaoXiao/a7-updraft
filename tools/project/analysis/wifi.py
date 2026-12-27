@@ -9,12 +9,10 @@ import plistlib
 import struct
 
 from project import ROOT
-from project.abi.families import resolve_families
-from project.abi.families.io80211 import slot_maps
+from project.abi import resolve_families
 from project.abi.relink import _emit_vtables, _extract_and_strip_spec
-from project.abi.core import inspect_classes, MachOFile, relocated_native, relocated_symbol, ProviderImage
+from project.abi.core import darwin_major, inspect_classes, MachOFile, relocated_native, relocated_symbol, ProviderImage
 from project.analysis.kernelcache import architecture_property, inspect, matching_personalities
-from project.abi.families.io80211.core import CoreNativeImports
 from project.build import context
 from project.build.context import board_profile
 from project.build.ios13 import parse
@@ -164,8 +162,7 @@ def verify_wireless(directory: Path, source: Path, kernel: Path, candidate: Path
     core = MachOFile(directory / 'AppleBCMWLANCoreLegacy.kext/AppleBCMWLANCoreLegacy')
     spec = _driver_spec(driver)
     layout, = (t for t in spec['vtables'] if t['class'] == 'AppleBCMWLANCore')
-    abi = inspect_classes(source, kernel, directory / 'generated')
-    selected = CoreNativeImports(native, abi)
+    wifi_abi = resolve_families(['apple.io80211'], source, kernel, directory / 'generated')
 
     def table(address, length):
         return list(struct.unpack(f'<{length}Q', packed.read(address + 16, length * 8)))
@@ -173,11 +170,11 @@ def verify_wireless(directory: Path, source: Path, kernel: Path, candidate: Path
     def core_symbol(name):
         return relocated_symbol(packed, core, identifier, name)
 
-    parent = relocated_native(native, packed, abi['symbols']['__ZTV17IO80211Controller'])
-    expected = table(parent, len(selected.classes['IO80211Controller']['slots']))
-    slots = slot_maps(selected)[layout['parent']]
+    parent = relocated_native(native, packed, wifi_abi['provider_exports']['__ZTV17IO80211Controller'])
+    expected = table(parent, len(wifi_abi['provider_classes']['IO80211Controller']['slots']))
+    slots = wifi_abi['slot_maps'][layout['parent']]
     overrides = dict(layout['overrides'])
-    if selected.darwin == 21:
+    if darwin_major(native) == 21:
         overrides.update(layout['conditional_overrides']['legacy_primary'])
     for old, symbol in overrides.items():
         slot = slots[int(old)]

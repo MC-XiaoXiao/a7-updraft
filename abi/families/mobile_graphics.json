@@ -1,0 +1,4 @@
+{
+  "family": "apple.mobile_graphics",
+  "resolver": "project.abi.analyzers.display:mobile_graphics"
+}

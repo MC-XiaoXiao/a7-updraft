@@ -98,7 +98,7 @@ def _apply_instruction_patch(buf: bytearray, file_off: int, patch: dict, constan
         #   slot0 = ldr x<scratch>, [x<base>, #outer]
         #   slot1 = orig_inst with base=scratch and imm=constants[inner]
         # Otherwise:
-        #   slot0 stays nop; slot1 optionally updated with constants[direct] if specified.
+        #   slot0 stays nop; slot1 optionally updated with constants[direct or inner].
         actual2 = struct.unpack_from('<I', buf, file_off + 4)[0]
         exp2 = int(patch['exp2'], 16) if isinstance(patch['exp2'], str) else patch['exp2']
         if actual2 != exp2:
@@ -115,8 +115,8 @@ def _apply_instruction_patch(buf: bytearray, file_off: int, patch: dict, constan
             rewritten = patch_instruction(rewritten, patch.get('k2', 'ldst'), inner_val)
             struct.pack_into('<I', buf, file_off, ldr_state)
             struct.pack_into('<I', buf, file_off + 4, rewritten)
-        elif 'direct' in patch and patch['direct'] in constants:
-            dval = constants[patch['direct']] + patch.get('direct_add', 0)
+        elif (direct := patch.get('direct', patch['inner'])) in constants:
+            dval = constants[direct] + patch.get('direct_add', 0)
             struct.pack_into('<I', buf, file_off + 4, patch_instruction(actual2, patch.get('k2', 'ldst'), dval))
     elif kind == 'cond_u32':
         flag = bool(constants.get(patch['flag']))

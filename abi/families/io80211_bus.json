@@ -1,16 +1,52 @@
 {
   "family": "apple.io80211_bus",
+  "require": {
+    "arm64": true
+  },
+  "export_provider": true,
+  "bind_renamed_exports": true,
+  "meta_vtable_slots": {
+    "symbol": "__ZTV11OSMetaClass",
+    "count": 14
+  },
+  "inherit_vtable_exports": [
+    "IOService",
+    "OSMetaClass"
+  ],
+  "probes": {
+    "log_policy": {
+      "kind": "slot_fields",
+      "when": {"darwin": 21},
+      "default": {"state": 0, "policy": 312},
+      "class": "CCLogStream",
+      "slots": [174, 179],
+      "fields": {
+        "state": {"offset": 0, "shift": 10, "mask": 4095, "scale": 8},
+        "policy": {"offset": 4, "shift": 10, "mask": 4095, "scale": 8}
+      }
+    },
+    "packet_slot": {
+      "kind": "vtable_find_slots",
+      "class": "IO80211Controller",
+      "pattern": "aa0203e1 f9400008 f943a102 d61f0040",
+      "single": true
+    }
+  },
   "bindings": {
     "__abi_wifi_bus_packet_queue_create": {
       "provider": "com.apple.iokit.IONetworkingFamily",
       "query": {
-        "symbols": ["__ZN13IOPacketQueue10gMetaClassE"],
+        "symbols": [
+          "__ZN13IOPacketQueue10gMetaClassE"
+        ],
         "calls": [
           "__ZN8OSObjectC2EPK11OSMetaClass",
           "__ZNK11OSMetaClass19instanceConstructedEv"
         ],
         "not_vtable": true,
-        "vslots": [15]
+        "vslots": [
+          15
+        ]
       }
     },
     "__abi_wifi_bus_capture_stream_create": {
@@ -413,6 +449,76 @@
       "vtable": [
         "IOService",
         109
+      ]
+    }
+  },
+  "constants": {
+    "capture_stream_state": {
+      "probe": [
+        "log_policy",
+        "state"
+      ]
+    },
+    "capture_log_policy": {
+      "probe": [
+        "log_policy",
+        "policy"
+      ]
+    },
+    "shim_pipe_base": {
+      "mul": [
+        8,
+        {
+          "class_slots": "IOUSBHostIOSource"
+        }
+      ]
+    },
+    "hsic_capture_pipes_method": {
+      "mul": [
+        8,
+        {
+          "add": [
+            {
+              "probe": "packet_slot"
+            },
+            28
+          ]
+        }
+      ]
+    }
+  },
+  "slot_maps": {
+    "IOService": {
+      "shift_after": {
+        "count": 167,
+        "threshold": 12,
+        "delta": 1
+      }
+    }
+  },
+  "symbol_renames": {
+    "N51_SHIM_MEMBER_FUNCTION": {
+      "member_function_symbol": true
+    },
+    "N51_HSIC_MEMBER_FUNCTION": {
+      "member_function_symbol": true
+    },
+    "N51_HSIC_ALLOC": {
+      "if": [
+        {
+          "darwin": 21
+        },
+        "__Znam",
+        "_kern_os_malloc"
+      ]
+    },
+    "N51_HSIC_FREE": {
+      "if": [
+        {
+          "darwin": 21
+        },
+        "__ZdaPv",
+        "_kern_os_free"
       ]
     }
   }

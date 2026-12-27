@@ -1,0 +1,298 @@
+{
+  "family": "apple.d2045_pmu",
+  "vars": {
+    "start_slot": {"vtable_index": ["IOService", "__ZN9IOService5startEPS_"]},
+    "rtc_state_bytes": {"sub": [{"class_size": "AppleARMRTC"}, {"class_size": "IOService"}]},
+    "charger_delta_bytes": {"sub": [{"class_size": "AppleARMFunctionCharger"}, {"class_size": "AppleARMFunction"}]}
+  },
+  "probes": {
+    "charger": {
+      "kind": "pattern_match",
+      "provider": "com.apple.driver.AppleARMPMU",
+      "section": true,
+      "canonical": true,
+      "variants": [
+        {
+          "patterns": [
+            "f9400009/ffc003ff b9000121/ffc003ff f9400003/ffc003ff b4000003/ff00001f aa0003e8 f9400000/ffc003ff aa0803e1 52800042 d61f0060 d65f03c0",
+            "f9400009/ffc003ff b9000121/ffc003ff f9400003/ffc003ff b4000003/ff00001f aa0003e8 f9400000/ffc003ff 52800042 aa0803e1 d61f0060 d65f03c0"
+          ],
+          "fields": {
+            "chargerState": {"offset": 0, "shift": 10, "mask": 4095, "scale": 8, "sub": {"class_size": "AppleARMFunction"}},
+            "callback": {"offset": 8, "shift": 10, "mask": 4095, "scale": 8, "sub": {"class_size": "AppleARMFunction"}},
+            "callbackTarget": {"offset": 20, "shift": 10, "mask": 4095, "scale": 8, "sub": {"class_size": "AppleARMFunction"}},
+            "state_field": {"offset": 4, "shift": 10, "mask": 4095, "scale": 4}
+          }
+        },
+        {
+          "patterns": [
+            "a9400c09/ffc07fff b9000121/ffc003ff b4000003/ff00001f aa0003e8 f9400000/ffc003ff aa0803e1 52800042 d61f0060 d65f03c0",
+            "a9400c09/ffc07fff b9000121/ffc003ff b4000003/ff00001f aa0003e8 f9400000/ffc003ff 52800042 aa0803e1 d61f0060 d65f03c0"
+          ],
+          "fields": {
+            "chargerState": {"offset": 0, "shift": 15, "mask": 127, "scale": 8, "sub": {"class_size": "AppleARMFunction"}},
+            "callback": {"offset": 0, "shift": 15, "mask": 127, "scale": 8, "add": 8, "sub": {"class_size": "AppleARMFunction"}},
+            "callbackTarget": {"offset": 16, "shift": 10, "mask": 4095, "scale": 8, "sub": {"class_size": "AppleARMFunction"}},
+            "state_field": {"offset": 4, "shift": 10, "mask": 4095, "scale": 4}
+          }
+        }
+      ]
+    },
+    "rtc_date_to_seconds": {
+      "kind": "single_call",
+      "class": "AppleARMRTC",
+      "slot": {"add": [{"class_slots": "IOService"}, 5]}
+    },
+    "function_with_provider": {
+      "kind": "call_by_string",
+      "classes": ["AppleS5L8960XWatchDogTimer", "AppleARMWatchdogTimer"],
+      "slot": {"var": "start_slot"},
+      "string": "function-panic_halt_helper"
+    }
+  },
+  "bindings": {
+    "__ZN16AppleARMFunctionC2EPK11OSMetaClass": {
+      "provider": "com.apple.driver.AppleARMPlatform",
+      "structor": {"class": "AppleARMFunction", "index": 0}
+    },
+    "__ZN16AppleARMFunctionD2Ev": {
+      "provider": "com.apple.driver.AppleARMPlatform",
+      "structor": {"class": "AppleARMFunction", "index": 1}
+    },
+    "__ZN16AppleARMFunction12initFunctionEP9IOServiceP6OSDataPK8OSSymbol": {
+      "vtable_slot": ["AppleARMFunction", {"class_slots": "OSObject"}]
+    },
+    "__ZN16AppleARMFunction12callFunctionEPvS0_S0_": {
+      "vtable_slot": ["AppleARMFunction", {"add": [{"class_slots": "OSObject"}, 1]}]
+    },
+    "__ZN23AppleARMFunctionChargerC2EPK11OSMetaClass": {
+      "provider": "com.apple.driver.AppleARMPMU",
+      "structor": {"class": "AppleARMFunctionCharger", "index": 0}
+    },
+    "__ZN23AppleARMFunctionChargerD2Ev": {
+      "provider": "com.apple.driver.AppleARMPMU",
+      "structor": {"class": "AppleARMFunctionCharger", "index": 1}
+    },
+    "__ZN23AppleARMFunctionCharger12callFunctionEPvS0_S0_": {
+      "vtable_slot": ["AppleARMFunctionCharger", {"sub": [{"class_slots": "AppleARMFunction"}, 1]}]
+    },
+    "__ZN11AppleARMRTCC2EPK11OSMetaClass": {
+      "provider": "com.apple.driver.AppleARMPlatform",
+      "structor": {"class": "AppleARMRTC", "index": 0}
+    },
+    "__ZN11AppleARMRTCD2Ev": {
+      "provider": "com.apple.driver.AppleARMPlatform",
+      "structor": {"class": "AppleARMRTC", "index": 1}
+    },
+    "_n51_rtc_date_to_seconds": {"probe": "rtc_date_to_seconds"},
+    "__ZN11AppleARMPWMC2EPK11OSMetaClass": {
+      "provider": "com.apple.driver.AppleARMPlatform",
+      "structor": {"class": "AppleARMPWM", "index": 0}
+    },
+    "__ZN11AppleARMPWMD2Ev": {
+      "provider": "com.apple.driver.AppleARMPlatform",
+      "structor": {"class": "AppleARMPWM", "index": 1}
+    },
+    "__ZN14AppleDialogPMUC2EPK11OSMetaClass": {
+      "provider": "com.apple.driver.AppleDialogPMU",
+      "structor": {"class": "AppleDialogPMU", "index": 0}
+    },
+    "__ZN14AppleDialogPMUD2Ev": {
+      "provider": "com.apple.driver.AppleDialogPMU",
+      "structor": {"class": "AppleDialogPMU", "index": 1}
+    },
+    "_n51_pmu_function_with_provider": {"probe": "function_with_provider"},
+    "_n51_pmu_iic_polled": {
+      "vtable_slot": ["AppleARMIICDevice", {"add": [{"class_slots": "IOService"}, 3]}]
+    }
+  },
+  "overrides": [
+    {
+      "class": "AppleARMFunction",
+      "service": "OSObject",
+      "validate_against": "OSObject",
+      "pairs": [
+        ["__ZN8OSObject4freeEv", "__ZN16AppleARMFunction4freeEv"]
+      ]
+    },
+    {
+      "class": "AppleARMRTC",
+      "service": "IOService",
+      "validate_against": "IOService",
+      "pairs": [
+        ["__ZN9IOService4initEP12OSDictionary", "__ZN11AppleARMRTC4initEP12OSDictionary"],
+        ["__ZN9IOService4freeEv", "__ZN11AppleARMRTC4freeEv"],
+        ["__ZN9IOService5startEPS_", "__ZN11AppleARMRTC5startEP9IOService"],
+        ["__ZN9IOService4stopEPS_", "__ZN11AppleARMRTC4stopEP9IOService"],
+        ["__ZN15IORegistryEntry13setPropertiesEP8OSObject", "__ZN11AppleARMRTC13setPropertiesEP8OSObject"],
+        ["__ZN9IOService20callPlatformFunctionEPK8OSSymbolbPvS3_S3_S3_", "__ZN11AppleARMRTC20callPlatformFunctionEPK8OSSymbolbPvS3_S3_S3_"]
+      ]
+    },
+    {
+      "class": "AppleARMPWM",
+      "service": "IOService",
+      "validate_against": "IOService",
+      "pairs": [
+        ["__ZN9IOService5startEPS_", "__ZN11AppleARMPWM5startEP9IOService"],
+        ["__ZN9IOService15configureReportEP19IOReportChannelListjPvS2_", "__ZN11AppleARMPWM15configureReportEP19IOReportChannelListjPvS2_"],
+        ["__ZN9IOService12updateReportEP19IOReportChannelListjPvS2_", "__ZN11AppleARMPWM12updateReportEP19IOReportChannelListjPvS2_"],
+        ["__ZN9IOService20callPlatformFunctionEPK8OSSymbolbPvS3_S3_S3_", "__ZN11AppleARMPWM20callPlatformFunctionEPK8OSSymbolbPvS3_S3_S3_"]
+      ]
+    },
+    {
+      "class": "AppleDialogPMU",
+      "service": "IOService",
+      "validate_against": "IOInterruptController",
+      "pairs": [
+        ["__ZN9IOService4freeEv", "__ZN14AppleDialogPMU4freeEv"],
+        ["__ZNK15IORegistryEntry12copyPropertyEPKc", "__ZNK14AppleDialogPMU12copyPropertyEPKc"],
+        ["__ZN9IOService5startEPS_", "__ZN14AppleDialogPMU5startEP9IOService"],
+        ["__ZNK9IOService11getWorkLoopEv", "__ZNK14AppleDialogPMU11getWorkLoopEv"],
+        ["__ZN9IOService13setPowerStateEmPS_", "__ZN14AppleDialogPMU13setPowerStateEmP9IOService"]
+      ]
+    }
+  ],
+  "tail_slots": [
+    {
+      "class": "AppleARMFunctionCharger",
+      "parent": "AppleARMFunction",
+      "pure": true,
+      "emit_var": "charger_tail",
+      "methods": [
+        ["bool", "startCharger", "IOService *", "EP9IOService"],
+        ["IOReturn", "enableStatusInterrupts", "bool", "Eb"],
+        ["IOReturn", "enableErrorInterrupts", "bool", "Eb"],
+        ["IOReturn", "unsupportedControl", "UInt32", "Ej"],
+        ["IOReturn", "enableEOCInterrupt", "bool", "Eb"],
+        ["bool", "registerCallback", "void (*)(void *, void *, UInt32), void *", "EPFvPvS0_jES0_"],
+        ["OSSet *", "copyAdapterTypes", "bool", "Eb"],
+        ["bool", "externalConnected", "", "Ev"],
+        ["IOReturn", "getChargerStatus", "bool *, bool *, bool *, const char **", "EPbS0_S0_PPKc"],
+        ["void", "nativeSlot26", "", "Ev"],
+        ["IOReturn", "setInputCurrent", "UInt32", "Ej"],
+        ["UInt32", "inputCurrentSetting", "UInt32, UInt32 *, UInt32 *", "EjPjS0_"],
+        ["UInt32", "maxInputCurrent", "", "Ev"],
+        ["UInt32", "rampInputCurrent", "UInt32, UInt32, UInt32", "Ejjj"],
+        ["IOReturn", "nativeSlot31", "UInt32", "Ej"],
+        ["IOReturn", "setChargeCurrentLimit", "UInt32, UInt32", "Ejj"],
+        ["IOReturn", "resetCharger", "", "Ev"],
+        ["IOReturn", "resetEndOfCharge", "UInt32", "Ej"],
+        ["IOReturn", "unsupportedEOC", "UInt32", "Ej"],
+        ["UInt32", "getChargeCurrent", "", "Ev"],
+        ["UInt32", "nativeSlot37", "", "Ev"],
+        ["IOReturn", "readVBUS", "SInt32 *", "EPi"],
+        ["IOReturn", "readChargerTemperature", "SInt32 *", "EPi"],
+        ["IOReturn", "readInputVoltage", "SInt32 *", "EPi"],
+        ["IOReturn", "readInputCurrent", "SInt32 *", "EPi"],
+        ["IOReturn", "readBatteryVoltage", "SInt32 *", "EPi"],
+        ["void", "nativeSlot43", "OSDictionary *", "EP12OSDictionary"],
+        ["void", "setDebugProperties", "OSDictionary *", "EP12OSDictionary"],
+        ["OSObject *", "copyDebugProperty", "const char *", "EPKc"]
+      ]
+    },
+    {
+      "class": "AppleARMRTC",
+      "parent": "IOService",
+      "pure": true,
+      "emit_var": "rtc_tail",
+      "methods": [
+        ["bool", "handleStart", "IOService *", "EP9IOService"],
+        ["bool", "getCurrentDateTime", "void *", "EPv"],
+        ["bool", "setCurrentDateTime", "const void *", "EPKv"],
+        ["IOReturn", "setAlarm", "const void *", "EPKv"],
+        ["void", "disableAlarm", "", "Ev"],
+        ["UInt64", "getGMTTimeOfDay", "", "Ev"],
+        ["void", "setGMTTimeOfDay", "UInt64", "Ey"],
+        ["void", "getUTCTimeOfDay", "UInt64 *, UInt32 *", "EPyPj"],
+        ["void", "setUTCTimeOfDay", "UInt64, UInt32", "Eyj"]
+      ]
+    },
+    {
+      "class": "AppleARMPWM",
+      "parent": "IOService",
+      "pure": true,
+      "emit_var": "pwm_tail",
+      "methods": [
+        ["void", "createChildNubs", "IORegistryEntry *", "EP15IORegistryEntry"],
+        ["UInt64", "getFrequency", "", "Ev"],
+        ["IOReturn", "startPWM", "const UInt8 *, UInt64, UInt64, UInt32", "EPKhyyj"],
+        ["IOReturn", "startPWM", "const UInt8 *, UInt64, UInt64, UInt64, UInt32", "EPKhyyyj"],
+        ["IOReturn", "stopPWM", "", "Ev"],
+        ["IOReturn", "enablePWM", "const UInt8 *, bool", "EPKhb"],
+        ["IOReturn", "nativePWM6", "", "Ev"],
+        ["IOReturn", "nativePWM7", "", "Ev"],
+        ["IOReturn", "nativePWM8", "", "Ev"],
+        ["IOReturn", "nativePWM9", "", "Ev"],
+        ["IOReturn", "nativePWM10", "", "Ev"],
+        ["IOReturn", "nativePWM11", "", "Ev"],
+        ["IOReturn", "nativePWM12", "", "Ev"],
+        ["IOReturn", "nativePWM13", "", "Ev"]
+      ]
+    },
+    {
+      "class": "AppleDialogPMU",
+      "parent": "IOInterruptController",
+      "pure": false,
+      "emit_var": "pmu_tail",
+      "methods": [
+        ["IOReturn", "readRegisters", "UInt32, void *, UInt32", "EjPvj"],
+        ["IOReturn", "writeRegisters", "UInt32, const void *, UInt32", "EjPKvj"],
+        ["OSObject *", "copyDebugProperty", "const char *", "EPKc"],
+        ["void", "setDebugProperties", "OSDictionary *", "EP12OSDictionary"],
+        ["IOReturn", "testMode", "bool, bool", "Ebb"],
+        ["IOReturn", "readADCGated", "UInt32, UInt32, UInt32 *", "EjjPj"],
+        ["void", "nativeOption6", "", "Ev"],
+        ["void", "nativeOption7", "", "Ev"],
+        ["void", "nativeOption8", "", "Ev"],
+        ["bool", "finishStart", "IOService *", "EP9IOService"],
+        ["IOReturn", "readEvents", "UInt8 *", "EPh"],
+        ["const UInt8 *", "getConfig", "IOService *", "EP9IOService"],
+        ["IOReturn", "readCurrent", "UInt32, SInt32 *", "EjPi"],
+        ["IOReturn", "readVoltage", "UInt32, SInt32 *", "EjPi"],
+        ["IOReturn", "readTemperature", "UInt32, SInt32 *", "EjPi"],
+        ["IOReturn", "accumulatedGated", "UInt8, UInt64 *", "EhPy"],
+        ["IOReturn", "setPowerStateGated", "unsigned long", "Em"],
+        ["IOReturn", "shutdownGated", "", "Ev"],
+        ["bool", "restartGated", "bool", "Eb"]
+      ]
+    }
+  ],
+  "classes": {
+    "IOService": {"super": true, "size": true, "virtual_count": true},
+    "IOInterruptController": {"super": true, "size": true, "virtual_count": true},
+    "AppleDialogPMU": {"super": true, "size": true, "virtual_count": true},
+    "AppleD2207PMU": {"super": true, "size": true, "virtual_count": true},
+    "AppleARMFunction": {"super": true, "size": true, "virtual_count": true},
+    "AppleARMFunctionCharger": {
+      "super": true,
+      "size": true,
+      "virtual_count": true,
+      "end_of_charge_in_state": {"probe": ["charger", "state_field"]},
+      "end_of_charge_helper": {"probe": ["charger", "hex"]}
+    },
+    "AppleARMRTC": {"super": true, "size": true, "virtual_count": true},
+    "AppleARMPWM": {"super": true, "size": true, "virtual_count": true}
+  },
+  "headers": [
+    {
+      "file": "NativeARMFunction.h",
+      "template": "/* Generated from the selected native iOS 13 AppleARMFunction. */\n#pragma once\n#include <IOKit/IOService.h>\n#include <libkern/c++/OSData.h>\n#include <libkern/c++/OSSymbol.h>\nclass AppleARMFunction : public OSObject {{\n    OSDeclareAbstractStructors(AppleARMFunction)\nprotected:\n    IOService *functionProvider;\n    OSData *functionData;\n    const OSSymbol *functionName;\npublic:\n    void free() override;\n    virtual bool initFunction(IOService *, OSData *, const OSSymbol *);\n    virtual IOReturn callFunction(void *, void *, void *);\n}};\nstatic_assert(sizeof(IOService) == {IOService_size}, \"native IOService layout\");\nstatic_assert(sizeof(OSObject) == {OSObject_size}, \"native OSObject layout\");\nstatic_assert(sizeof(AppleARMFunction) == {AppleARMFunction_size}, \"native AppleARMFunction layout\");\n"
+    },
+    {
+      "file": "NativeD2045Charger.h",
+      "template": "/* Generated from the selected AppleARMPMU charger provider. */\n#pragma once\n#include \"NativeARMFunction.h\"\n#include <libkern/c++/OSSet.h>\n#include <libkern/c++/OSDictionary.h>\nclass AppleARMFunctionCharger : public AppleARMFunction {{\n    OSDeclareAbstractStructors(AppleARMFunctionCharger)\nprotected:\n    struct {{ UInt8 prefix[{charger_state_field}]; UInt32 endOfCharge; }} *chargerState;\n\n    void (*callback)(void *, void *, UInt32);\n    void *callbackTarget;\npublic:\n    IOReturn callFunction(void *, void *, void *) override;\n{charger_tail}\n#pragma clang diagnostic push\n#pragma clang diagnostic ignored \"-Winvalid-offsetof\"\n    static void assertNativeLayout() {{\n        static_assert(__builtin_offsetof(AppleARMFunctionCharger, chargerState) == sizeof(AppleARMFunction) + {charger_chargerState}, \"native chargerState\");\n        static_assert(__builtin_offsetof(AppleARMFunctionCharger, callback) == sizeof(AppleARMFunction) + {charger_callback}, \"native callback\");\n        static_assert(__builtin_offsetof(AppleARMFunctionCharger, callbackTarget) == sizeof(AppleARMFunction) + {charger_callbackTarget}, \"native callbackTarget\");\n\n    }}\n#pragma clang diagnostic pop\n}};\nstatic_assert(sizeof(AppleARMFunctionCharger) == sizeof(AppleARMFunction) + {charger_delta_bytes}, \"native charger layout\");\n"
+    },
+    {
+      "file": "NativeD2045RTC.h",
+      "template": "/* Generated from the selected native iOS 13 AppleARMRTC. */\n#pragma once\n#include <IOKit/IOService.h>\n#include <IOKit/IOLocks.h>\nclass AppleARMRTC : public IOService {{\n    OSDeclareAbstractStructors(AppleARMRTC)\nprotected:\n    UInt8 nativeState[{rtc_state_bytes}];\npublic:\n    bool init(OSDictionary *) override;\n    bool start(IOService *) override;\n    void stop(IOService *) override;\n    void free() override;\n    IOReturn setProperties(OSObject *) override;\n    IOReturn callPlatformFunction(const OSSymbol *, bool, void *, void *, void *, void *) override;\n{rtc_tail}\n}};\nstatic_assert(sizeof(AppleARMRTC) == {AppleARMRTC_size}, \"native RTC layout\");\nextern \"C\" UInt64 n51_rtc_date_to_seconds(const void *);\n"
+    },
+    {
+      "file": "NativeD2045PWM.h",
+      "template": "/* Generated from the selected native iOS 13 AppleARMPWM. */\n#pragma once\n#include <IOKit/IOService.h>\nclass AppleARMPWM : public IOService {{\n    OSDeclareAbstractStructors(AppleARMPWM)\npublic:\n    bool start(IOService *) override;\n    IOReturn configureReport(IOReportChannelList *, IOReportConfigureAction, void *, void *) override;\n    IOReturn updateReport(IOReportChannelList *, IOReportUpdateAction, void *, void *) override;\n    IOReturn callPlatformFunction(const OSSymbol *, bool, void *, void *, void *, void *) override;\n{pwm_tail}\n}};\nstatic_assert(sizeof(AppleARMPWM) == {AppleARMPWM_size}, \"native PWM layout\");\n"
+    },
+    {
+      "file": "NativeD2045PMU.h",
+      "template": "/* Generated from the selected native iOS 13 AppleDialogPMU provider. */\n#pragma once\n#include <IOKit/IOInterruptController.h>\n#include <libkern/c++/OSDictionary.h>\n#include <IOKit/IOCommandGate.h>\n#include <IOKit/IOWorkLoop.h>\n#include <IOKit/IOLib.h>\n#include \"NativeARMFunction.h\"\nclass AppleDialogPMU : public IOInterruptController {{\n    OSDeclareAbstractStructors(AppleDialogPMU)\nprotected:\n    UInt32 debugFlags;\n    bool debugWake;\n    UInt8 reserved165[3];\n    IOCommandGate *commandGate;\n    bool halting;\n    UInt8 reserved177[3];\n    UInt32 interruptHack;\n    UInt32 adcState;\n    UInt8 adcMode;\n    bool adcSleeping;\n    UInt8 reserved190[2];\n    void *traceBuffer;\n    const UInt8 *pmuConfig;\n    IOWorkLoop *nativeLoop;\n    IOService *iic;\n    IOLock *registerLock;\n    void *registerThread;\n    UInt64 reserved240;\n    AppleDialogPMU *proxy;\n    bool hasPanicReset;\n    UInt8 reserved257[7];\npublic:\n    void free() override;\n    OSObject *copyProperty(const char *) const override;\n    bool start(IOService *) override;\n    IOWorkLoop *getWorkLoop() const override;\n    IOReturn setPowerState(unsigned long, IOService *) override;\n{pmu_tail}\n#pragma clang diagnostic push\n#pragma clang diagnostic ignored \"-Winvalid-offsetof\"\n    static void assertNativeLayout() {{\n        static_assert(__builtin_offsetof(AppleDialogPMU, commandGate) == 168, \"native commandGate offset\");\n        static_assert(__builtin_offsetof(AppleDialogPMU, halting) == 176, \"native halting offset\");\n        static_assert(__builtin_offsetof(AppleDialogPMU, adcState) == 184, \"native adcState offset\");\n        static_assert(__builtin_offsetof(AppleDialogPMU, traceBuffer) == 192, \"native traceBuffer offset\");\n        static_assert(__builtin_offsetof(AppleDialogPMU, pmuConfig) == 200, \"native pmuConfig offset\");\n        static_assert(__builtin_offsetof(AppleDialogPMU, nativeLoop) == 208, \"native nativeLoop offset\");\n        static_assert(__builtin_offsetof(AppleDialogPMU, iic) == 216, \"native iic offset\");\n        static_assert(__builtin_offsetof(AppleDialogPMU, registerLock) == 224, \"native registerLock offset\");\n        static_assert(__builtin_offsetof(AppleDialogPMU, registerThread) == 232, \"native registerThread offset\");\n        static_assert(__builtin_offsetof(AppleDialogPMU, proxy) == 248, \"native proxy offset\");\n        static_assert(__builtin_offsetof(AppleDialogPMU, hasPanicReset) == 256, \"native hasPanicReset offset\");\n    }}\n#pragma clang diagnostic pop\n}};\nstatic_assert(sizeof(IOService) == {IOService_size}, \"native IOService layout\");\nstatic_assert(sizeof(IOInterruptController) == {IOInterruptController_size}, \"native IOInterruptController layout\");\nstatic_assert(sizeof(AppleDialogPMU) == {AppleDialogPMU_size}, \"native AppleDialogPMU layout\");\nextern \"C\" AppleARMFunction *n51_pmu_function_with_provider(IOService *, const char *);\nextern \"C\" IOReturn n51_pmu_iic_polled(IOService *, UInt32);\n"
+    }
+  ]
+}

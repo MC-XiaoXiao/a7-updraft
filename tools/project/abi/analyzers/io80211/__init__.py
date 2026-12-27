@@ -71,8 +71,7 @@ def resolve(source: Path, kernel: Path, directory: Path, ctx: ProviderContext | 
         'heartbeat_cont20': darwin == 20 or (darwin == 19 and continuous_heartbeat),
         **{f'darwin{version}': version == darwin for version in (19, 20, 21)},
     }
-    if indirect:
-        constants.update({'capture_' + k: v for k, v in native.capture_log_layout.items()})
+    constants.update({'capture_' + k: v for k, v in native.capture_log_layout.items()})
     transport = native.virtual_event_transport
     if transport:
         constants['event_state'] = transport['state']

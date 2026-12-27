@@ -1,0 +1,4 @@
+{
+  "family": "apple.pmgr",
+  "resolver": "project.abi.analyzers.pmgr:pmgr"
+}

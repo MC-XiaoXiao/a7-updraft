@@ -1,0 +1,53 @@
+{
+  "family": "apple.usb_debug",
+  "checks": [
+    {
+      "kind": "class",
+      "name": "AppleARMIODevice",
+      "super": "IOService"
+    },
+    {
+      "kind": "vtable_pattern",
+      "class": "AppleEmbeddedUSBNub",
+      "slot": {"add": [{"class_slots": "IOService"}, 2]},
+      "pattern": [
+        "34000061", "b940a002", "14000002", "52800002",
+        "f9400008", {"or": [4181721347, {"shl": [172, 10]}]}, "aa0003e1", "d61f0060"
+      ]
+    },
+    {
+      "kind": "vtable_pattern",
+      "class": "AppleEmbeddedUSBNub",
+      "slot": {"add": [{"class_slots": "IOService"}, 3]},
+      "pattern": [
+        "34000061", "b940a002", "14000002", "52800002",
+        "f9400008", {"or": [4181721347, {"shl": [173, 10]}]}, "aa0003e1", "d61f0060"
+      ]
+    }
+  ],
+  "vars": {
+    "clock_slot": {"add": [{"class_slots": "IOService"}, 2]},
+    "power_slot": {"add": [{"class_slots": "IOService"}, 3]}
+  },
+  "probes": {
+    "clock_gate": {
+      "kind": "vtable_trace_call",
+      "parent": "IOService",
+      "class": "AppleARMIODevice",
+      "platform": "AppleS5L8960XIO",
+      "trace_id": "0x05070000"
+    }
+  },
+  "bindings": {
+    "_n51_usb_set_clock": {"probe": "clock_gate"}
+  },
+  "classes": {
+    "IOService": {"virtual_count": true}
+  },
+  "headers": [
+    {
+      "file": "NativeUSBLayout.h",
+      "template": "/* Generated from the selected provider. */\n#pragma once\n#define NATIVE_USB_SERVICE_SIZE {IOService_size}\n#define NATIVE_USB_NUB_CLOCK_SLOT {clock_slot}\n#define NATIVE_USB_NUB_POWER_SLOT {power_slot}\n"
+    }
+  ]
+}

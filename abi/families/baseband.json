@@ -1,0 +1,93 @@
+{
+  "family": "apple.baseband",
+  "probes": {
+    "structors": {
+      "kind": "structor_branches",
+      "provider": "com.apple.driver.AppleBasebandN61",
+      "class": "AppleBasebandN61",
+      "c2_offset": 8,
+      "d2_offset": 0
+    },
+    "hsic_init": {
+      "kind": "override_call_by_string",
+      "parent": "IOService",
+      "base": "AppleBasebandHSICDevice",
+      "subclass": "AppleBasebandN61",
+      "string": "function-hsic_ready"
+    },
+    "power_pin": {
+      "kind": "call_after_parent",
+      "provider": "com.apple.driver.AppleBasebandN61",
+      "base": "AppleBasebandHSICDevice",
+      "subclass": "AppleBasebandN61",
+      "slot": {"probe": ["hsic_init", "slot"]},
+      "arg_index": 1,
+      "arg_value": 1
+    },
+    "diagnostics": {
+      "kind": "selector_dispatch",
+      "class": "AppleBasebandUserClient",
+      "selectors": [16, 17]
+    }
+  },
+  "bindings": {
+    "__ZN23AppleBasebandHSICDeviceC2EPK11OSMetaClass": {"probe": ["structors", "c2"]},
+    "__ZN23AppleBasebandHSICDeviceD2Ev": {"probe": ["structors", "d2"]},
+    "_n51_baseband_function": {"probe": ["hsic_init", "target"]},
+    "_n51_baseband_set_power_pin": {"probe": "power_pin"}
+  },
+  "overrides": [
+    {
+      "class": "AppleBasebandHSICDevice",
+      "service": "IOService",
+      "validate_against": "IOService",
+      "pairs": [
+        ["__ZN9IOService4freeEv", "__ZN23AppleBasebandHSICDevice4freeEv"],
+        ["__ZNK15IORegistryEntry11getPropertyEPKc", "__ZNK23AppleBasebandHSICDevice11getPropertyEPKc"],
+        ["__ZN9IOService5startEPS_", "__ZN23AppleBasebandHSICDevice5startEP9IOService"],
+        ["__ZN9IOService4stopEPS_", "__ZN23AppleBasebandHSICDevice4stopEP9IOService"],
+        ["__ZNK9IOService11getWorkLoopEv", "__ZNK23AppleBasebandHSICDevice11getWorkLoopEv"]
+      ]
+    }
+  ],
+  "dynamic_tail": [
+    {
+      "class": "AppleBasebandHSICDevice",
+      "parent": "IOService",
+      "prefix": "__ZN23AppleBasebandHSICDevice",
+      "emit_var": "baseband_slots",
+      "typed": [
+        {
+          "slot": {"probe": ["diagnostics", "16"]},
+          "decl": "IOReturn readDiag16(UInt64 *)",
+          "mangled": "10readDiag16EPy"
+        },
+        {
+          "slot": {"probe": ["diagnostics", "17"]},
+          "decl": "IOReturn readDiag17(UInt64 *)",
+          "mangled": "10readDiag17EPy"
+        },
+        {
+          "slot": {"probe": ["hsic_init", "slot"]},
+          "decl": "bool initialize(IOService *)",
+          "mangled": "10initializeEP9IOService"
+        }
+      ]
+    }
+  ],
+  "classes": {
+    "IOService": {"virtual_count": true},
+    "AppleBasebandHSICDevice": {"virtual_count": true},
+    "AppleBasebandN41": {"virtual_count": {"add": [{"class_slots": "AppleBasebandHSICDevice"}, 2]}}
+  },
+  "headers": [
+    {
+      "file": "BasebandNativeSlots.inc",
+      "template": "{baseband_slots}\n"
+    },
+    {
+      "file": "BasebandNativeLayout.h",
+      "template": "#pragma once\n#define BASEBAND_HSIC_PARENT_SIZE {AppleBasebandHSICDevice_size}\n"
+    }
+  ]
+}

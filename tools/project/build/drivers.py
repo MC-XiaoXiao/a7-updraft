@@ -13,7 +13,7 @@ import subprocess
 
 from project import ROOT
 from project.abi.adapters import manifest_metadata
-from project.abi.families import resolve_families
+from project.abi import resolve_families
 from project.analysis.kernelcache import architecture_libraries, architecture_property, closure, inspect
 from project.build import context
 from project.build.context import DEFAULT_BOARD, PLATFORMS, board_profile, board_profiles

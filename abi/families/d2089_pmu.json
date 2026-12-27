@@ -1,0 +1,26 @@
+{
+  "family": "apple.d2089_pmu",
+  "probes": {
+    "register_sensor": {
+      "kind": "call_into_bundle",
+      "from_bundle": "com.apple.driver.AppleD2207PMU",
+      "to_bundle": "com.apple.driver.AppleEmbeddedTempSensor"
+    }
+  },
+  "bindings": {
+    "_d2089_iic_bus_info": {
+      "vtable_slot": ["AppleARMIICDevice", {"add": [{"class_slots": "IOService"}, 1]}]
+    },
+    "_d2089_register_sensor": {"probe": "register_sensor"}
+  },
+  "classes": {
+    "IOService": {"virtual_count": true},
+    "AppleARMIICDevice": {"virtual_count": true}
+  },
+  "headers": [
+    {
+      "file": "NativeD2089Extras.h",
+      "template": "/* Selected native provider entry points. */\n#pragma once\n#include \"NativeD2045PMU.h\"\nextern \"C\" IOReturn d2089_iic_bus_info(IOService *, UInt32 *);\nextern \"C\" IOService *d2089_register_sensor(IOService *, IOService *, UInt32,\n    const char *, const char *, IOReturn (*)(OSObject *, UInt32, SInt32 *), UInt32);\n"
+    }
+  ]
+}

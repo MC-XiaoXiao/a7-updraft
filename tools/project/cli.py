@@ -21,7 +21,7 @@ BUILD_MODULES = {
     'drivers': 'project.build.drivers',
     'gpu': 'project.gpu.build',
     'gpu-userspace': 'project.gpu.package_stack',
-    'gpu-bindings': 'project.abi.families.ioaccel',
+    'gpu-bindings': 'project.abi.analyzers.ioaccel',
     'graphics-patch': 'project.build.graphics_patch',
     'ramdisk': 'project.build.ramdisk',
     'runtime-system': 'project.build.runtime_system',
@@ -65,6 +65,7 @@ def parser():
     child.add_argument('action', choices=['bootstrap', 'info', 'status', 'boot', 'shell', 'console', 'ssh', 'kernel', 'monitor', 'loader', 'trustcache', 'update', 'system', 'touch', 'scheduler'])
     install = commands.add_parser('install', help='apply a package to offline mounted volumes')
     install.add_argument('component', choices=['system'])
+    commands.add_parser('abi', help='list or resolve config-driven kernelcache ABI families')
     commands.add_parser('flash', help='prepare, boot SSHRD, flash APFS volumes, and boot/verify A7 devices')
     commands.add_parser('dyld-cache', help='extract, pack and rebuild iOS 13–15 arm64 dyld caches')
     commands.add_parser('stock-patch', help='patch a stock arm64 4KB kernelcache for A7 offline')
@@ -112,6 +113,9 @@ def main(argv=None):
     if not arguments:
         parser().print_help()
         return 0
+    if arguments[:1] == ['abi']:
+        from project.abi.cli import main as abi_main
+        return abi_main(arguments[1:])
     if arguments[:1] == ['flash']:
         from project.device.flash import main as flash_main
         return flash_main(arguments[1:])

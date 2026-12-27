@@ -1,0 +1,95 @@
+{
+  "family": "apple.soc_tuner",
+  "checks": [
+    {
+      "kind": "class",
+      "name": "AppleSOCTuner",
+      "vtable_slots_in": [
+        {"add": [{"class_slots": "IOService"}, 5]},
+        {"add": [{"class_slots": "IOService"}, 7]}
+      ]
+    },
+    {
+      "kind": "vtable_pattern",
+      "class": "AppleSOCTuner",
+      "slot": -1,
+      "pattern": "2a0103e0 d65f03c0"
+    },
+    {
+      "kind": "vtable_pattern",
+      "when": {"expr_eq": [{"sub": [{"class_slots": "AppleSOCTuner"}, {"class_slots": "IOService"}]}, 7]},
+      "class": "AppleSOCTuner",
+      "slot_range": [{"add": [{"class_slots": "IOService"}, 4]}, -1],
+      "pattern": "d65f03c0"
+    }
+  ],
+  "vars": {
+    "inherited_slots": {"class_slots": "IOService"},
+    "extra_hooks": {
+      "cond": {
+        "expr_eq": [{"sub": [{"class_slots": "AppleSOCTuner"}, {"class_slots": "IOService"}]}, 7]
+      }
+    }
+  },
+  "probes": {
+    "helpers": {
+      "kind": "subclass_call_sequence",
+      "class": "AppleSOCTuner",
+      "provider": "com.apple.driver.AppleT7000SOCTuner",
+      "slot_offset": 1,
+      "order": [0, 1, 0, 2, 2, 3],
+      "callee_checks": [
+        {"index": 0, "pattern": "b9400000/ffc003ff d65f03c0"},
+        {"index": 1, "pattern": "f9400000/ffc003ff 14000000/fc000000"}
+      ],
+      "names": ["device_count", "set_device_state", "set_fb_cache", "set_mcc_config"]
+    }
+  },
+  "bindings": {
+    "_n51_tuner_device_count": {"probe": ["helpers", "device_count"]},
+    "_n51_tuner_set_device_state": {"probe": ["helpers", "set_device_state"]},
+    "_n51_tuner_set_fb_cache": {"probe": ["helpers", "set_fb_cache"]},
+    "_n51_tuner_set_mcc_config": {"probe": ["helpers", "set_mcc_config"]},
+    "__ZN13AppleSOCTunerC2EPK11OSMetaClass": {
+      "provider": "com.apple.driver.AppleT7000SOCTuner",
+      "structor": {"class": "AppleSOCTuner", "index": 0}
+    },
+    "__ZN13AppleSOCTunerD2Ev": {
+      "provider": "com.apple.driver.AppleT7000SOCTuner",
+      "structor": {"class": "AppleSOCTuner", "index": 1}
+    },
+    "__ZN13AppleSOCTuner11nativeHook0Ev": {
+      "when": {"expr_eq": [{"var": "extra_hooks"}, 1]},
+      "vtable_slot": ["AppleSOCTuner", {"add": [{"var": "inherited_slots"}, 4]}]
+    },
+    "__ZN13AppleSOCTuner11nativeHook1Ev": {
+      "when": {"expr_eq": [{"var": "extra_hooks"}, 1]},
+      "vtable_slot": ["AppleSOCTuner", {"add": [{"var": "inherited_slots"}, 5]}]
+    }
+  },
+  "overrides": [
+    {
+      "class": "AppleSOCTuner",
+      "service": "IOService",
+      "validate_against": "IOService",
+      "pairs": [
+        ["__ZN9IOService12updateReportEP19IOReportChannelListjPvS2_", "__ZN13AppleSOCTuner12updateReportEP19IOReportChannelListjPvS2_"],
+        ["__ZN9IOService15configureReportEP19IOReportChannelListjPvS2_", "__ZN13AppleSOCTuner15configureReportEP19IOReportChannelListjPvS2_"],
+        ["__ZN9IOService5startEPS_", "__ZN13AppleSOCTuner5startEP9IOService"],
+        ["__ZN9IOService4stopEPS_", "__ZN13AppleSOCTuner4stopEP9IOService"],
+        ["__ZN9IOService20callPlatformFunctionEPK8OSSymbolbPvS3_S3_S3_", "__ZN13AppleSOCTuner20callPlatformFunctionEPK8OSSymbolbPvS3_S3_S3_"],
+        ["__ZN9IOService7messageEjPS_Pv", "__ZN13AppleSOCTuner7messageEjP9IOServicePv"]
+      ]
+    }
+  ],
+  "classes": {
+    "IOService": {"virtual_count": true},
+    "AppleSOCTuner": {"virtual_count": true}
+  },
+  "headers": [
+    {
+      "file": "NativePlatformLayout.h",
+      "template": "/* Generated from the selected provider's OSMetaClass. */\n#pragma once\n#define NATIVE_TUNER_EXTRA_HOOKS {extra_hooks}\n#define NATIVE_IO_SERVICE_SIZE {IOService_size}\n#define NATIVE_APPLE_SOC_TUNER_SIZE {AppleSOCTuner_size}\n"
+    }
+  ]
+}

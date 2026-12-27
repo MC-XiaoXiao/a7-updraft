@@ -162,14 +162,24 @@ class CoreNativeImports(RuleSolver):
 
     @cached_property
     def capture_log_layout(self):
-        if self.capture_log_policy is None:
-            return None
-        state, policy = self.capture_log_policy
         graph = self.index('com.apple.driver.corecapture')
         default_log = graph.functions[self.role_address('capture-default-log')]
         formatter = graph.functions[default_log.calls[0]]
-        # The paired common/stream state load feeds pipe (x0) and stream ID (w1).
         ops = [self.image.word(pc) for pc in range(formatter.start, formatter.end, 4)]
+        if self.capture_log_policy is None:
+            policy, = {(op >> 10 & 4095) * 8 for _, op in words(self.image, self.classes['CCLogStream']['slots'][174])[:1]}
+            pipe, _, drop = next((a, b, c) for a, b, c in zip(ops, ops[1:], ops[2:])
+                if a & 0xffc003e0 == 0xf9400260 and b & 0xff00001f == 0xb4000000 | (a & 31)
+                and c & 0xffc003ff == 0x91000000 | (a & 31) << 5)
+            pipe_offset = (pipe >> 10 & 4095) * 8
+            ident, = {(op >> 10 & 4095) * 4 for op in ops if op & 0xffc003ff == 0xb9400261}
+            reporter, = {(op >> 10 & 4095) * 8 for op in ops
+                         if op & 0xffc003ff == 0xf9400260 and (op >> 10 & 4095) * 8 != pipe_offset}
+            return {'common_state': 0, 'stream_state': 0, 'policy': policy,
+                    'pipe': pipe_offset, 'id': ident,
+                    'reporter': reporter, 'drop_counter': drop >> 10 & 4095}
+        state, policy = self.capture_log_policy
+        # The paired common/stream state load feeds pipe (x0) and stream ID (w1).
         pair, pipe, ident = next((a, b, c) for a, b, c in zip(ops, ops[1:], ops[2:])
             if a & 0xffc00000 == 0xa9400000 and b & 0xffc003ff == 0xf9400000 | (a >> 10 & 31) << 5
             and c & 0xffc003ff == 0xb9400001 | (a & 31) << 5)

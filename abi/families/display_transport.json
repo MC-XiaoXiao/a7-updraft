@@ -1,0 +1,196 @@
+{
+  "family": "apple.display_transport",
+  "require": {
+    "arm64": true,
+    "darwin": [19, 20, 21]
+  },
+  "vars": {
+    "svc_slots": {"class_slots": "IOService"},
+    "start_slot": {"vtable_index": ["IOService", "__ZN9IOService5startEPS_"]}
+  },
+  "checks": [
+    {
+      "kind": "class",
+      "name": "AppleARMMIPIDSIController",
+      "super": "IOService",
+      "instance_size": {"add": [{"class_size": "IOService"}, 8]},
+      "vtable_slots": {"add": [{"class_slots": "IOService"}, 13]}
+    },
+    {
+      "kind": "vtable_pattern",
+      "class": "AppleARMMIPIDSIController",
+      "slot_range": [{"class_slots": "IOService"}, {"add": [{"class_slots": "IOService"}, 7]}],
+      "pure": true
+    },
+    {
+      "kind": "vtable_pattern",
+      "class": "AppleARMMIPIDSIController",
+      "slots": [
+        {"add": [{"class_slots": "IOService"}, 7]},
+        {"add": [{"class_slots": "IOService"}, 9]}
+      ],
+      "equal_bytes": 12
+    },
+    {
+      "kind": "vtable_pattern",
+      "class": "AppleARMMIPIDSIController",
+      "slot": {"add": [{"class_slots": "IOService"}, 8]},
+      "pattern": "52800000 d65f03c0"
+    },
+    {
+      "kind": "class",
+      "name": "AppleARMFunction",
+      "super": "OSObject",
+      "instance_size": {"add": [{"class_size": "OSObject"}, 24]},
+      "vtable_slots": {"add": [{"class_slots": "OSObject"}, 2]}
+    },
+    {
+      "kind": "vtable_pattern",
+      "class": "AppleARMFunction",
+      "slot": -1,
+      "patterns": [
+        "aa0303e6 aa0203e5 aa0103e4 90000008/9f00001f f9400101/ffc003ff a9410c08 f9400109 f941d527 aa0803e0 52800002 d61f00e0",
+        "aa0303e6 aa0203e5 aa0103e4 90000008/9f00001f f9400101/ffc003ff a9410c08 f9400109 f941d527 52800002 aa0803e0 d61f00e0"
+      ]
+    },
+    {
+      "kind": "class",
+      "name": "AppleARMIODevice",
+      "vtable_slots": {"add": [{"class_slots": "IOService"}, 10]}
+    },
+    {
+      "kind": "class",
+      "name": "AppleARMIICDevice",
+      "vtable_slots": {"add": [{"class_slots": "IOService"}, 6]}
+    },
+    {
+      "kind": "class",
+      "name": "AppleARMMIPIDSIDevice",
+      "vtable_slots": {"add": [{"class_slots": "IOService"}, 9]}
+    }
+  ],
+  "probes": {
+    "function_with_provider": {
+      "kind": "call_by_string",
+      "slot": {"var": "start_slot"},
+      "targets": [
+        {"class": "AppleARMPWMBacklight", "string": "function-backlight_enable"},
+        {"class": "AppleSynopsysMIPIDSIController", "string": "function-gpio"}
+      ]
+    },
+    "sac_aggressor": {
+      "kind": "call_by_string",
+      "provider": "com.apple.driver.AppleSynopsysMIPIDSI",
+      "string": "function-saca"
+    },
+    "clock_gate": {
+      "kind": "vtable_trace_call",
+      "parent": "IOService",
+      "class": "AppleARMIODevice",
+      "trace_id": "0x05070000"
+    },
+    "power_gate": {
+      "kind": "vtable_trace_call",
+      "parent": "IOService",
+      "class": "AppleARMIODevice",
+      "trace_id": "0x05070004"
+    }
+  },
+  "bindings": {
+    "__ZN25AppleARMMIPIDSIControllerC2EPK11OSMetaClass": {
+      "provider": "com.apple.driver.AppleARMPlatform",
+      "structor": {"class": "AppleARMMIPIDSIController", "index": 0}
+    },
+    "__ZN25AppleARMMIPIDSIControllerD2Ev": {
+      "provider": "com.apple.driver.AppleARMPlatform",
+      "structor": {"class": "AppleARMMIPIDSIController", "index": 1}
+    },
+    "__ZN16AppleARMFunctionC2EPK11OSMetaClass": {
+      "provider": "com.apple.driver.AppleARMPlatform",
+      "structor": {"class": "AppleARMFunction", "index": 0}
+    },
+    "__ZN16AppleARMFunctionD2Ev": {
+      "provider": "com.apple.driver.AppleARMPlatform",
+      "structor": {"class": "AppleARMFunction", "index": 1}
+    },
+    "__ZN25AppleARMMIPIDSIController13nativeOption7Ev": {
+      "vtable_slot": ["AppleARMMIPIDSIController", {"add": [{"var": "svc_slots"}, 7]}]
+    },
+    "__ZN25AppleARMMIPIDSIController13nativeOption8Ev": {
+      "vtable_slot": ["AppleARMMIPIDSIController", {"add": [{"var": "svc_slots"}, 8]}]
+    },
+    "__ZN25AppleARMMIPIDSIController13nativeOption9Ev": {
+      "vtable_slot": ["AppleARMMIPIDSIController", {"add": [{"var": "svc_slots"}, 9]}]
+    },
+    "__ZN25AppleARMMIPIDSIController9createNubEP15IORegistryEntryPS_": {
+      "vtable_slot": ["AppleARMMIPIDSIController", {"add": [{"var": "svc_slots"}, 10]}]
+    },
+    "__ZN25AppleARMMIPIDSIController13enumerateNubsEP9IOService": {
+      "vtable_slot": ["AppleARMMIPIDSIController", {"add": [{"var": "svc_slots"}, 11]}]
+    },
+    "__ZN25AppleARMMIPIDSIController13nativeCompareEPK9IOServiceP8OSStringPS4_": {
+      "vtable_slot": ["AppleARMMIPIDSIController", {"add": [{"var": "svc_slots"}, 12]}]
+    },
+    "__ZN16AppleARMFunction12initFunctionEP9IOServiceP6OSDataPK8OSSymbol": {
+      "vtable_slot": ["AppleARMFunction", -2]
+    },
+    "__ZN16AppleARMFunction12callFunctionEPvS0_S0_": {
+      "vtable_slot": ["AppleARMFunction", -1]
+    },
+    "_n51_display_function_with_provider": {"probe": "function_with_provider"},
+    "_n51_display_sac_aggressor": {"probe": "sac_aggressor"},
+    "_n51_display_clock_frequency": {
+      "vtable_slot": ["AppleARMIODevice", {"add": [{"var": "svc_slots"}, 3]}]
+    },
+    "_n51_display_clock_gate": {"probe": "clock_gate"},
+    "_n51_display_power_gate": {"probe": "power_gate"},
+    "_n51_display_iic_transfer": {
+      "vtable_slot": ["AppleARMIICDevice", {"add": [{"var": "svc_slots"}, 4]}]
+    },
+    "_n51_display_nub_power": {
+      "vtable_slot": ["AppleARMMIPIDSIDevice", {"add": [{"var": "svc_slots"}, 1]}]
+    },
+    "_n51_display_nub_high_speed": {
+      "vtable_slot": ["AppleARMMIPIDSIDevice", {"add": [{"var": "svc_slots"}, 2]}]
+    },
+    "_n51_display_nub_video": {
+      "vtable_slot": ["AppleARMMIPIDSIDevice", {"add": [{"var": "svc_slots"}, 3]}]
+    },
+    "_n51_display_nub_short_write": {
+      "vtable_slot": ["AppleARMMIPIDSIDevice", {"add": [{"var": "svc_slots"}, 4]}]
+    },
+    "_n51_display_nub_long_write": {
+      "vtable_slot": ["AppleARMMIPIDSIDevice", {"add": [{"var": "svc_slots"}, 5]}]
+    }
+  },
+  "overrides": [
+    {
+      "class": "AppleARMMIPIDSIController",
+      "service": "IOService",
+      "require_overridden": true,
+      "pairs": [
+        ["__ZN15IORegistryEntry13setPropertiesEP8OSObject", "__ZN25AppleARMMIPIDSIController13setPropertiesEP8OSObject"]
+      ]
+    },
+    {
+      "class": "AppleARMFunction",
+      "service": "OSObject",
+      "pairs": [
+        ["__ZN8OSObject4freeEv", "__ZN16AppleARMFunction4freeEv"]
+      ]
+    }
+  ],
+  "classes": {
+    "IOService": {"instance_size": true, "virtual_count": true},
+    "AppleARMFunction": {"instance_size": true, "virtual_count": true},
+    "AppleARMMIPIDSIController": {"instance_size": true, "virtual_count": true},
+    "AppleARMMIPIDSIDevice": {"instance_size": true, "virtual_count": true},
+    "AppleARMIICDevice": {"instance_size": true, "virtual_count": true}
+  },
+  "headers": [
+    {
+      "file": "NativeDisplay.h",
+      "template": "/* Generated from the selected arm64 display transport provider. */\n#pragma once\n#include <IOKit/IOService.h>\n#include <IOKit/IOWorkLoop.h>\n#include <libkern/c++/OSData.h>\n#include <libkern/c++/OSSymbol.h>\nclass AppleARMFunction : public OSObject {{\n    OSDeclareAbstractStructors(AppleARMFunction)\nprotected:\n    IOService *functionProvider;\n    OSData *functionData;\n    const OSSymbol *functionName;\npublic:\n    void free() override;\n    virtual bool initFunction(IOService *, OSData *, const OSSymbol *);\n    virtual IOReturn callFunction(void *, void *, void *);\n}};\nclass AppleARMMIPIDSIController : public IOService {{\n    OSDeclareAbstractStructors(AppleARMMIPIDSIController)\nprotected:\n    bool powered;\n    UInt8 nativePadding[7];\npublic:\n    IOReturn setProperties(OSObject *) override;\n    virtual IOReturn setDSIPower(bool) = 0;\n    virtual IOReturn setDSIHighSpeed(bool) = 0;\n    virtual IOReturn setDSIVideo(bool) = 0;\n    virtual IOReturn writeDSIShort(UInt8, UInt8, UInt8) = 0;\n    virtual IOReturn writeDSILong(UInt8, const UInt8 *, UInt64) = 0;\n    virtual IOReturn readDSIShort(UInt8, UInt8 *) = 0;\n    virtual IOReturn readDSILong(UInt8, UInt8 *, UInt64 *) = 0;\n    virtual IOReturn nativeOption7();\n    virtual IOReturn nativeOption8();\n    virtual IOReturn nativeOption9();\n    virtual IOService *createNub(IORegistryEntry *, AppleARMMIPIDSIController *);\n    virtual void enumerateNubs(IOService *);\n    virtual bool nativeCompare(const IOService *, OSString *, OSString **);\n}};\nextern \"C\" AppleARMFunction *n51_display_function_with_provider(IOService *, const char *);\nextern \"C\" IOReturn n51_display_clock_gate(IOService *, UInt32, UInt32);\nextern \"C\" IOReturn n51_display_power_gate(IOService *, UInt32, UInt32 *, UInt32);\nextern \"C\" IOReturn n51_display_iic_transfer(IOService *, UInt32, UInt32, UInt8 *, UInt32, UInt8 *);\nextern \"C\" IOReturn n51_display_nub_power(IOService *, bool);\nextern \"C\" IOReturn n51_display_nub_high_speed(IOService *, bool);\nextern \"C\" IOReturn n51_display_nub_video(IOService *, bool);\nextern \"C\" IOReturn n51_display_nub_short_write(IOService *, UInt8, UInt8, UInt8);\nextern \"C\" IOReturn n51_display_nub_long_write(IOService *, UInt8, const UInt8 *, UInt64);\nstatic_assert(sizeof(IOService) == {IOService_size}, \"native IOService layout\");\nstatic_assert(sizeof(OSObject) == {OSObject_size}, \"native OSObject layout\");\nstatic_assert(sizeof(OSData) == {OSData_size}, \"native OSData layout\");\nstatic_assert(sizeof(AppleARMFunction) == {AppleARMFunction_size}, \"native AppleARMFunction layout\");\nstatic_assert(sizeof(AppleARMMIPIDSIController) == {AppleARMMIPIDSIController_size}, \"native AppleARMMIPIDSIController layout\");\n"
+    }
+  ]
+}

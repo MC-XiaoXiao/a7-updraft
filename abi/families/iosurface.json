@@ -1,82 +1,183 @@
 {
   "family": "apple.iosurface",
-  "bindings": {
-    "_n51_vxe_surface_lookup_surface": {
-      "provider": "com.apple.driver.AppleAVEH7",
-      "raw": true,
-      "fingerprint": "d65f03c0 f9400000/ffc003ff 14000000/fc000000 0f070600 fd000000/ffc003ff",
-      "offset": 8,
-      "call_target": true
-    },
-    "_n51_vxe_surface_protection_flags": {
-      "provider": "com.apple.driver.AppleAVEH7",
-      "raw": true,
-      "fingerprint": "f81b031f f81c8301 aa0103e0 94000000/fc000000 b4000000/ff00001f f90003fb",
-      "offset": 12,
-      "call_target": true
-    },
-    "_n51_vxe_surface_create_fence": {
-      "provider": "com.apple.driver.AppleAVEH7",
-      "raw": true,
-      "fingerprint": "aa1803e1 52800022 52800003 aa1303e5 d2800006 52800007 94000000/fc000000 aa0003fa",
-      "offset": 24,
-      "call_target": true
-    },
-    "_n51_vxe_surface_device_lock": {
-      "provider": "com.apple.driver.AppleAVEH7",
-      "raw": true,
-      "fingerprint": "7100051f 54000001/ff00001f 39400268/ffc003ff f9400260/ffc003ff 39400261/ffc003ff 34000008/ff00001f 94000000/fc000000 34000000/ff00001f 90000000/9f00001f",
-      "offset": 24,
-      "call_target": true
-    },
-    "_n51_vxe_surface_lock": {
-      "provider": "com.apple.driver.AppleAVEH7",
-      "raw": true,
-      "fingerprint": "d2800002 94000000/fc000000 34000000/ff00001f 90000000/9f00001f 91000000/ffc003ff 14000000/fc000000",
-      "offset": 4,
-      "call_target": true
-    },
-    "_n51_vxe_surface_descriptor": {
-      "provider": "com.apple.driver.AppleAVEH7",
-      "raw": true,
-      "fingerprint": "f9400260/ffc003ff 94000000/fc000000 f9000260/ffc003ff b4000000/ff00001f f9400008 f9400108/ffc003ff d63f0100 f9400260/ffc003ff",
-      "offset": 4,
-      "call_target": true
-    },
-    "_n51_vxe_surface_plane_offset": {
-      "provider": "com.apple.driver.AppleAVEH7",
-      "raw": true,
-      "fingerprint": "b94002d7/ffc003ff f94002c0/ffc003ff 52800001 94000000/fc000000 0b170008 b90002a8",
-      "offset": 12,
-      "call_target": true
-    },
-    "_n51_vxe_surface_bytes_per_row": {
-      "provider": "com.apple.driver.AppleAVEH7",
-      "raw": true,
-      "fingerprint": "f94002a0/ffc003ff 52800001 94000000/fc000000 b9000280 f94002a0/ffc003ff 52800021 94000000/fc000000",
-      "offset": 8,
-      "call_target": true
-    },
-    "_n51_vxe_surface_create_surface": {
-      "provider": "com.apple.driver.AppleAVEH7",
-      "raw": true,
-      "fingerprint": "f9400101 aa1703e0 aa1403e2 94000000/fc000000 f9000260/ffc003ff b4000000/ff00001f",
-      "offset": 12,
-      "call_target": true
-    },
-    "_n51_vxe_surface_device_unlock": {
-      "provider": "com.apple.driver.AppleAVEH7",
-      "raw": true,
-      "fingerprint": "39400268/ffc003ff 39400261/ffc003ff 34000008/ff00001f 94000000/fc000000 14000000/fc000000 d2800002",
-      "offset": 12,
-      "call_target": true
-    },
-    "_n51_vxe_surface_unlock": {
-      "provider": "com.apple.driver.AppleAVEH7",
-      "raw": true,
-      "fingerprint": "14000000/fc000000 d2800002 94000000/fc000000 f9400260/ffc003ff f9400008 f9400108/ffc003ff d63f0100",
-      "offset": 8,
-      "call_target": true
+  "require": {
+    "arm64": true
+  },
+  "export_provider": true,
+  "probes": {
+    "complete_fence": {
+      "kind": "pattern_match",
+      "provider": "com.apple.iokit.IOSurface",
+      "patterns": [
+        "a9bf7bfd 910003fd aa0003e8 f9400800 b40000c0 b9000101/ffc003ff aa0803e1 94000000/fc000000 52800000 14000003 52805780 72bc0000 a8c17bfd d65f03c0",
+        "aa0003e8 f9400800 b4000120 a9bf7bfd 910003fd b9000101/ffc003ff aa0803e1 94000000/fc000000 52800000 a8c17bfd d65f03c0 52805780 72bc0000 d65f03c0"
+      ],
+      "fields": {
+        "status_offset": {"offset": 20, "shift": 10, "mask": 4095, "scale": 4}
+      },
+      "branch_check": {
+        "offset": 28,
+        "pattern": "a9bd57f6 a9014ff4 a9027bfd 910083fd aa0103f3 aa0003f4 f9404000 0/0 b9400260/ffc003e0",
+        "field_eq": {"offset": 32, "shift": 10, "mask": 4095, "scale": 4, "equals_field": "status_offset", "delta": 4}
+      }
     }
-  }
+  },
+  "vars": {
+    "direct_calls": {
+      "cond": {
+        "vtable_eq": [
+          "IOSurfaceRoot",
+          "IOService"
+        ]
+      }
+    },
+    "has_kern_os_malloc": {
+      "cond": {
+        "symbol_present": "_kern_os_malloc"
+      }
+    }
+  },
+  "bindings": {
+    "_n51_vxe_complete_fence": {
+      "probe": ["complete_fence", "address"]
+    }
+  },
+  "sections": [
+    {
+      "when": {
+        "vtable_eq": [
+          "IOSurfaceRoot",
+          "IOService"
+        ]
+      },
+      "bindings": {
+        "_n51_vxe_surface_lookup_surface": {
+          "provider": "com.apple.driver.AppleAVEH7",
+          "raw": true,
+          "fingerprint": "d65f03c0 f9400000/ffc003ff 14000000/fc000000 0f070600 fd000000/ffc003ff",
+          "offset": 8,
+          "call_target": true
+        },
+        "_n51_vxe_surface_protection_flags": {
+          "provider": "com.apple.driver.AppleAVEH7",
+          "raw": true,
+          "fingerprint": "f81b031f f81c8301 aa0103e0 94000000/fc000000 b4000000/ff00001f f90003fb",
+          "offset": 12,
+          "call_target": true
+        },
+        "_n51_vxe_surface_create_fence": {
+          "provider": "com.apple.driver.AppleAVEH7",
+          "raw": true,
+          "fingerprint": "aa1803e1 52800022 52800003 aa1303e5 d2800006 52800007 94000000/fc000000 aa0003fa",
+          "offset": 24,
+          "call_target": true
+        },
+        "_n51_vxe_surface_device_lock": {
+          "provider": "com.apple.driver.AppleAVEH7",
+          "raw": true,
+          "fingerprint": "7100051f 54000001/ff00001f 39400268/ffc003ff f9400260/ffc003ff 39400261/ffc003ff 34000008/ff00001f 94000000/fc000000 34000000/ff00001f 90000000/9f00001f",
+          "offset": 24,
+          "call_target": true
+        },
+        "_n51_vxe_surface_lock": {
+          "provider": "com.apple.driver.AppleAVEH7",
+          "raw": true,
+          "fingerprint": "d2800002 94000000/fc000000 34000000/ff00001f 90000000/9f00001f 91000000/ffc003ff 14000000/fc000000",
+          "offset": 4,
+          "call_target": true
+        },
+        "_n51_vxe_surface_descriptor": {
+          "provider": "com.apple.driver.AppleAVEH7",
+          "raw": true,
+          "fingerprint": "f9400260/ffc003ff 94000000/fc000000 f9000260/ffc003ff b4000000/ff00001f f9400008 f9400108/ffc003ff d63f0100 f9400260/ffc003ff",
+          "offset": 4,
+          "call_target": true
+        },
+        "_n51_vxe_surface_plane_offset": {
+          "provider": "com.apple.driver.AppleAVEH7",
+          "raw": true,
+          "fingerprint": "b94002d7/ffc003ff f94002c0/ffc003ff 52800001 94000000/fc000000 0b170008 b90002a8",
+          "offset": 12,
+          "call_target": true
+        },
+        "_n51_vxe_surface_bytes_per_row": {
+          "provider": "com.apple.driver.AppleAVEH7",
+          "raw": true,
+          "fingerprint": "f94002a0/ffc003ff 52800001 94000000/fc000000 b9000280 f94002a0/ffc003ff 52800021 94000000/fc000000",
+          "offset": 8,
+          "call_target": true
+        },
+        "_n51_vxe_surface_create_surface": {
+          "provider": "com.apple.driver.AppleAVEH7",
+          "raw": true,
+          "fingerprint": "f9400101 aa1703e0 aa1403e2 94000000/fc000000 f9000260/ffc003ff b4000000/ff00001f",
+          "offset": 12,
+          "call_target": true
+        },
+        "_n51_vxe_surface_device_unlock": {
+          "provider": "com.apple.driver.AppleAVEH7",
+          "raw": true,
+          "fingerprint": "39400268/ffc003ff 39400261/ffc003ff 34000008/ff00001f 94000000/fc000000 14000000/fc000000 d2800002",
+          "offset": 12,
+          "call_target": true
+        },
+        "_n51_vxe_surface_unlock": {
+          "provider": "com.apple.driver.AppleAVEH7",
+          "raw": true,
+          "fingerprint": "14000000/fc000000 d2800002 94000000/fc000000 f9400260/ffc003ff f9400008 f9400108/ffc003ff d63f0100",
+          "offset": 8,
+          "call_target": true
+        }
+      }
+    }
+  ],
+  "symbol_renames": {
+    "__abi_vxe_alloc": {
+      "if": [
+        {
+          "symbol_present": "_kern_os_malloc"
+        },
+        "_kern_os_malloc",
+        "_n51_vxe_alloc"
+      ]
+    }
+  },
+  "classes": {
+    "IOService": {
+      "super": true,
+      "virtual_count": true,
+      "instance_size": true
+    },
+    "IOUserClient": {
+      "super": true,
+      "virtual_count": true,
+      "instance_size": true
+    },
+    "AppleAVEDriver": {
+      "super": true,
+      "virtual_count": true,
+      "instance_size": true
+    },
+    "AppleAVEUserClient": {
+      "super": true,
+      "virtual_count": true,
+      "instance_size": true
+    },
+    "IOSurface": {
+      "super": true,
+      "virtual_count": true,
+      "instance_size": true
+    },
+    "IOSurfaceRoot": {
+      "super": true,
+      "virtual_count": true,
+      "instance_size": true
+    }
+  },
+  "headers": [
+    {
+      "file": "VXESurfaceLayout.h",
+      "template": "#pragma once\n#define VXE_DIRECT_SURFACE_CALLS {direct_calls}\n#define VXE_HAS_KERN_OS_MALLOC {has_kern_os_malloc}\n"
+    }
+  ]
 }
