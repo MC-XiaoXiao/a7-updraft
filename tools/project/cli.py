@@ -67,6 +67,7 @@ def parser():
     install.add_argument('component', choices=['system'])
     commands.add_parser('abi', help='list or resolve config-driven kernelcache ABI families')
     commands.add_parser('flash', help='prepare, boot SSHRD, flash APFS volumes, and boot/verify A7 devices')
+    commands.add_parser('prebuilt', help='fetch, inspect, or package prebuilt A7 kernels and kexts')
     commands.add_parser('dyld-cache', help='extract, pack and rebuild iOS 13–15 arm64 dyld caches')
     commands.add_parser('stock-patch', help='patch a stock arm64 4KB kernelcache for A7 offline')
     return root
@@ -79,6 +80,7 @@ def kernelcache_command(action, arguments):
     parser.add_argument('--board', default=DEFAULT_BOARD)
     parser.add_argument('--workspace', type=Path)
     parser.add_argument('--drivers-directory', type=Path, help='directory produced by build drivers')
+    parser.add_argument('--source', type=Path, help='decompressed mother kernelcache override')
     parser.add_argument('--kernel-only', action='store_true', help='use a diagnostic kernel without drivers')
     if action == 'build':
         parser.add_argument('-j', '--jobs', type=int, default=4)
@@ -87,7 +89,8 @@ def kernelcache_command(action, arguments):
         workspace = args.workspace or (BUILD if args.kernel_only else ROOT / board_profile(args.board)['workspace'])
     except ValueError as error:
         parser.error(str(error))
-    options = dict(board=args.board, drivers_directory=args.drivers_directory, kernel_only=args.kernel_only)
+    options = dict(board=args.board, drivers_directory=args.drivers_directory,
+                   kernel_only=args.kernel_only, source=args.source)
     if action == 'build':
         if args.jobs < 1:
             parser.error('jobs must be positive')
@@ -119,6 +122,9 @@ def main(argv=None):
     if arguments[:1] == ['flash']:
         from project.device.flash import main as flash_main
         return flash_main(arguments[1:])
+    if arguments[:1] == ['prebuilt']:
+        from project.build.prebuilt import main as prebuilt_main
+        return prebuilt_main(arguments[1:])
     if len(arguments) >= 2 and arguments[0] in ('build', 'verify') and arguments[1] == 'kernelcache':
         return kernelcache_command(arguments[0], arguments[2:])
     if arguments[:1] == ['dyld-cache']:

@@ -312,7 +312,7 @@ def shim(name, args):
         os.environ['LD_LIBRARY_PATH'] = str(build_state.PREFIX / 'lib') + os.pathsep + os.environ.get('LD_LIBRARY_PATH', '')
         modes = ['--driver-mode=g++'] if '++' in name else []
         target_clang = build_state.XNU_CONFIG.get('target_clang')
-        if target_clang:
+        if target_clang and '-emit-llvm' not in new:
             clang = build_state.DEPS / target_clang / 'llvm/bin/clang'
             resource = []  # Use the resource directory in the extracted LLVM tree.
         else:

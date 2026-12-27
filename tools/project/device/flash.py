@@ -774,13 +774,37 @@ def _pack(root: Path, output: Path) -> dict[str, str]:
 
 
 def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
-    from project.build import cache as cache_mod, camera, system as system_mod
+    from project.build import cache as cache_mod, camera, prebuilt, system as system_mod
     from project.build.drivers import driver_plan
+    from project.build.ipsw import mother_kernelcache
     from project.gpu import package_stack
     profile = context.board_profile(board, args.ios)
     build = ROOT / profile['workspace']
     logs = ws / 'logs'
     jobs = str(getattr(args, 'jobs', 4))
+    use_prebuilt = not args.rebuild and not getattr(args, 'no_prebuilt', False) and prebuilt.enabled()
+    pb_receipt = None
+    if use_prebuilt:
+        _progress(tr(
+            f'[2/7] Checking latest prebuilt kernel and drivers (iOS {release["version"]})...',
+            f'[2/7] 检查最新预编译内核与驱动 (iOS {release["version"]})...',
+        ))
+        try:
+            pb_receipt = prebuilt.ensure_prebuilt(
+                release['version'],
+                board=board,
+                with_debug=getattr(args, 'with_debug_kc', False),
+            )
+            action = tr('downloaded', '已下载') if pb_receipt.get('downloaded') else tr('up to date', '已是最新')
+            _progress(tr(
+                f'[2/7] Prebuilt kernel and drivers {action} ({pb_receipt.get("git_sha", "?")})',
+                f'[2/7] 预编译内核与驱动{action} ({pb_receipt.get("git_sha", "?")})',
+            ))
+        except Exception as err:
+            _progress(tr(
+                f'[2/7] Prebuilt unavailable ({err}); falling back to local build',
+                f'[2/7] 预编译包暂不可用 ({err})，回退到本地编译',
+            ))
 
     def project_cmd(label: str, log_name: str, action: str, what: str, *options: str) -> None:
         _run_logged(
@@ -834,8 +858,14 @@ def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
         def verified(*, check_inputs: bool = True) -> bool:
             if not kc.exists() or not report.exists():
                 return False
-            if check_inputs and (not kc_inputs.exists() or _load(kc_inputs).get('inputs_sha256') != expected_kc_inputs):
-                return False
+            if check_inputs:
+                if not kc_inputs.exists():
+                    return False
+                saved_inputs = _load(kc_inputs)
+                if saved_inputs.get('inputs_sha256') != expected_kc_inputs:
+                    return False
+                if pb_receipt and saved_inputs.get('prebuilt_sha256') != pb_receipt.get('archive_sha256'):
+                    return False
             result = _load(report)
             bundle_ids = set(result.get('bundle_ids', []))
             return (
@@ -850,17 +880,26 @@ def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
 
         if args.rebuild or not verified():
             options, driver_args = [], []
+            drivers_dir = build / ('drivers-debug' if debug else 'drivers')
             if debug:
-                directory = build / 'drivers-debug'
-                options = ['--workspace', str(out), '--drivers-directory', str(directory)]
-                driver_args = ['--output-directory', str(directory), '--usb-debug-peripheral']
+                options = ['--workspace', str(out), '--drivers-directory', str(drivers_dir)]
+                driver_args = ['--output-directory', str(drivers_dir), '--usb-debug-peripheral']
                 plan = driver_plan(board, ios=release['version'])
                 for name in dict.fromkeys([*plan['default']['rebuilt'], 'A7DebugUSB']):
                     driver_args.extend(['--driver', name])
-            project_cmd(
-                tr(f'[3/7] Building {kind_label} drivers ({board})...', f'[3/7] 编译 {kind_label} 驱动 ({board})...'),
-                f'build-drivers-{kind}', 'build', 'drivers', '-j', jobs, *driver_args,
-            )
+            mother_sha = _sha(mother_kernelcache(release['version']))
+            if use_prebuilt and prebuilt.drivers_ready(
+                drivers_dir, board, release, kernel_sha, mother_sha, debug=debug
+            ):
+                _progress(tr(
+                    f'[3/7] Using prebuilt {kind_label} drivers ({board})',
+                    f'[3/7] 使用预编译 {kind_label} 驱动 ({board})',
+                ))
+            else:
+                project_cmd(
+                    tr(f'[3/7] Building {kind_label} drivers ({board})...', f'[3/7] 编译 {kind_label} 驱动 ({board})...'),
+                    f'build-drivers-{kind}', 'build', 'drivers', '-j', jobs, *driver_args,
+                )
             project_cmd(
                 tr(f'[3/7] Packaging {kind_label} kernelcache...', f'[3/7] 打包 {kind_label} kernelcache...'),
                 f'build-kernelcache-{kind}', 'build', 'kernelcache', '-j', jobs, *options,
@@ -871,13 +910,16 @@ def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
                     f'{kind_label} kernelcache verification failed: {kc}',
                     f'{kind_label} kernelcache 校验未通过: {kc}',
                 ))
-            _save(kc_inputs, {
+            inputs_meta = {
                 'board': board,
                 'ios': release['version'],
                 'build': release['build'],
                 'debug': debug,
                 'inputs_sha256': expected_kc_inputs,
-            })
+            }
+            if pb_receipt:
+                inputs_meta['prebuilt_sha256'] = pb_receipt.get('archive_sha256')
+            _save(kc_inputs, inputs_meta)
         else:
             _progress(tr(
                 f'[3/7] Reusing existing {kind_label} kernelcache',
@@ -2984,6 +3026,7 @@ def build_parser(prog: str = './project.sh flash') -> argparse.ArgumentParser:
     add_common(p_prep, 'prepare')
     p_prep.add_argument('-j', '--jobs', type=int, default=context.JOBS)
     p_prep.add_argument('--rebuild', action='store_true')
+    p_prep.add_argument('--no-prebuilt', action='store_true', help='compile kernel and drivers locally instead of fetching prebuilt releases')
     p_prep.add_argument('--with-debug-kc', action='store_true', help='also build optional A7DebugUSB debug kernelcache')
     p_prep.add_argument('--skip-bluetooth', action='store_true')
     p_prep.add_argument('--fairplay-ipsw', type=Path)

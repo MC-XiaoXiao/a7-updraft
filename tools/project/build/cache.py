@@ -30,8 +30,9 @@ class DriverPackage:
                         kernel_recipes=self.kernel_recipes)
 
 
-def load_drivers(board, drivers_directory):
+def load_drivers(board, drivers_directory, *, source=None, kernel=None):
     from project.analysis import kernel_patch
+    from project.build.ipsw import mother_kernelcache
 
     profile = state.board_profile(board)
     board, ios = profile['board'], state.RELEASE['version']
@@ -45,7 +46,29 @@ def load_drivers(board, drivers_directory):
             raise ValueError(f'{directory} is packaged for {record["board"]} iOS {record["ios"]}. {instruction}.')
         if 'a7_smartio_firmware' not in record and record.get('a7_smartio_source'):
             raise ValueError(f'{directory} predates the packaged SmartIO firmware. {instruction}.')
-        source, kernel = Path(record['source']), Path(record['kernel'])
+        if source is not None:
+            resolved_source = Path(source).expanduser().resolve()
+        elif record.get('source') and Path(record['source']).is_file():
+            resolved_source = Path(record['source'])
+        else:
+            resolved_source = mother_kernelcache(ios)
+        if record.get('source_sha256') and native.digest(resolved_source) != record['source_sha256']:
+            raise ValueError(
+                f'{directory} drivers were built for a different mother kernelcache ABI '
+                f'(expected {record["source_sha256"][:12]}). {instruction}.'
+            )
+        if kernel is not None:
+            resolved_kernel = Path(kernel).expanduser().resolve()
+        elif record.get('kernel') and Path(record['kernel']).is_file():
+            resolved_kernel = Path(record['kernel'])
+        else:
+            resolved_kernel = state.CONTEXT.default_kernel_symbols()
+        if record.get('kernel_sha256') and native.digest(resolved_kernel) != record['kernel_sha256']:
+            raise ValueError(
+                f'{directory} drivers do not match kernel {resolved_kernel} '
+                f'(expected {record["kernel_sha256"][:12]}). {instruction}.'
+            )
+        source, kernel = resolved_source, resolved_kernel
         bindings = directory / record['bindings'] if record['bindings'] else None
         files = (directory / record['kexts']).read_text().splitlines()
         local_kexts = []
@@ -130,7 +153,7 @@ def inputs_digest(board: str, release: dict, kernel_sha: str, *, debug: bool = F
     return hasher.hexdigest()
 
 
-def package(jobs, workspace, *, board=state.DEFAULT_BOARD, drivers_directory=None, kernel_only=False):
+def package(jobs, workspace, *, board=state.DEFAULT_BOARD, drivers_directory=None, kernel_only=False, source=None):
     workspace = workspace.resolve()
     log = workspace / 'logs/kernelcache-patcher.log'
     env = dict(os.environ, PYTHONPATH=str(state.TOOLS))
@@ -145,7 +168,7 @@ def package(jobs, workspace, *, board=state.DEFAULT_BOARD, drivers_directory=Non
         print(output)
         return {'image': str(output)}
 
-    drivers = load_drivers(board, drivers_directory)
+    drivers = load_drivers(board, drivers_directory, source=source)
     record = drivers.record
     output = workspace / 'output' / record['driver_plan']['output']
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -183,7 +206,7 @@ def package(jobs, workspace, *, board=state.DEFAULT_BOARD, drivers_directory=Non
     return result
 
 
-def verify(workspace, *, board=state.DEFAULT_BOARD, drivers_directory=None, kernel_only=False):
+def verify(workspace, *, board=state.DEFAULT_BOARD, drivers_directory=None, kernel_only=False, source=None):
     workspace = workspace.resolve()
     if kernel_only:
         from project.analysis.verify_kernelcache import validate
@@ -192,7 +215,7 @@ def verify(workspace, *, board=state.DEFAULT_BOARD, drivers_directory=None, kern
         result = validate(output, local=workspace / 'output' / (state.KERNEL_FILE + '.unstripped'),
                           allow_empty_kexts=True)
     else:
-        drivers = load_drivers(board, drivers_directory)
+        drivers = load_drivers(board, drivers_directory, source=source)
         output = workspace / 'output' / drivers.record['driver_plan']['output']
         result = drivers.verify(output)
     verification_path(output).write_text(json.dumps(result, indent=2) + '\n')

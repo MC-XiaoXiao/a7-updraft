@@ -436,8 +436,13 @@ def known_data(blob, bundle, address=0, *, ios_major=None):
         return sorted(generic + result)
     if bundle != 'com.apple.kec.corecrypto':
         return generic
-    constants, = (SRC / 'osfmk/corecrypto').rglob('ccsha256_K.c')
-    words = re.findall(r'0x[0-9a-fA-F]{8}', constants.read_text())
+    constants = next((SRC / 'osfmk/corecrypto').rglob('ccsha256_K.c'), None)
+    if constants is not None:
+        words = re.findall(r'0x[0-9a-fA-F]{8}', constants.read_text())
+    else:
+        code_data = (ROOT / 'tools/kernelcache_patcher/CodeData.cpp').read_text()
+        match = re.search(r'static const uint32_t k\[\]\s*=\s*\{(.*?)\};', code_data, re.S)
+        words = re.findall(r'0x[0-9a-fA-F]{8}', match.group(1)) if match else []
     require(len(words) == 64, 'cannot load SHA256 standard table')
     reverse = bytes(range(15, -1, -1))
     patterns = {

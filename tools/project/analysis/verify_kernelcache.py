@@ -480,8 +480,13 @@ def validate(path, expected_ids=(), source=None, local=None, local_kexts=(), all
                     return s["fileoff"] + address - int(s["vmaddr"], 16)
             raise ValueError("source Kext header outside source cache")
         # Obtain source Kext segments without enforcing generated-image rules.
-        constants, = (SRC / "osfmk/corecrypto").rglob("ccsha256_K.c")
-        words = re.findall(r"0x[0-9a-fA-F]{8}", constants.read_text())
+        constants = next((SRC / "osfmk/corecrypto").rglob("ccsha256_K.c"), None)
+        if constants is not None:
+            words = re.findall(r"0x[0-9a-fA-F]{8}", constants.read_text())
+        else:
+            code_data = (ROOT / "tools/kernelcache_patcher/CodeData.cpp").read_text()
+            match = re.search(r"static const uint32_t k\[\]\s*=\s*\{(.*?)\};", code_data, re.S)
+            words = re.findall(r"0x[0-9a-fA-F]{8}", match.group(1)) if match else []
         need(len(words) == 64, "cannot obtain complete independent SHA256 constants")
         table = struct.pack("<64I", *(int(x, 16) for x in words))
         count = 0

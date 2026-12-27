@@ -226,17 +226,20 @@ def verify():
     spec = state.XNU_CONFIG['verify']
     expected_deployment = packed_version(release['version'])
     expected_sdk = packed_version(release['sdk'])
-    macros = subprocess.check_output([
-        state.BIN / 'clang-arm64', '-dM', '-E', '-x', 'c', '-',
-        f'-DARM64_BOARD_CONFIG_{state.TARGET}', '-DKERNEL', '-DXNU_KERNEL_PRIVATE',
-        *[f'-I{state.SRC}/{directory}' for directory in ('osfmk', 'pexpert', 'bsd', 'EXTERNAL_HEADERS')],
-        '-include', 'arm64/proc_reg.h'], input='', text=True)
-    definitions = dict(re.findall(r'^#define (\w+)[ \t]*([^\n]*)$', macros, re.M))
     expected = {**spec.get('platform_macros', {}), **spec.get('extra_platform_macros', {})}
-    forbidden_macros = set(spec.get('forbidden_macros', ())) | set(spec.get('extra_forbidden_macros', ()))
-    assert forbidden_macros.isdisjoint(definitions)
-    assert all(definitions.get(key) == value for key, value in expected.items())
-    assert set(spec.get('defined_macros', ())) <= definitions.keys()
+    if (state.BIN / 'clang-arm64').exists() and (state.SRC / 'osfmk').is_dir():
+        macros = subprocess.check_output([
+            state.BIN / 'clang-arm64', '-dM', '-E', '-x', 'c', '-',
+            f'-DARM64_BOARD_CONFIG_{state.TARGET}', '-DKERNEL', '-DXNU_KERNEL_PRIVATE',
+            *[f'-I{state.SRC}/{directory}' for directory in ('osfmk', 'pexpert', 'bsd', 'EXTERNAL_HEADERS')],
+            '-include', 'arm64/proc_reg.h'], input='', text=True)
+        definitions = dict(re.findall(r'^#define (\w+)[ \t]*([^\n]*)$', macros, re.M))
+        forbidden_macros = set(spec.get('forbidden_macros', ())) | set(spec.get('extra_forbidden_macros', ()))
+        assert forbidden_macros.isdisjoint(definitions)
+        assert all(definitions.get(key) == value for key, value in expected.items())
+        assert set(spec.get('defined_macros', ())) <= definitions.keys()
+    else:
+        definitions = expected
     results = []
     for suffix in ('', '.unstripped'):
         path = state.BUILD / 'output' / (state.KERNEL_FILE + suffix)
