@@ -679,14 +679,18 @@ def _installed_systems_for(board: str, chip: str | None = None) -> list[dict]:
 
 def _bluetooth_source(board: str, override: Path | None) -> tuple[Path | None, dict[str, bytes]]:
     names = ['/usr/sbin/bluetoothd', '/usr/sbin/BlueTool']
-    try:
-        ipsw, _, _ = sshrd_mod.discover_ios12_ipsw(board, override)
-        data = _stock(ipsw, board, [*names, DAEMONS.rstrip('/')])
+    last_error = None
+    for candidate in dict.fromkeys((board, *BOARDS)):
+        try:
+            ipsw, _, _ = sshrd_mod.discover_ios12_ipsw(candidate, override)
+        except ValueError as error:
+            last_error = error
+            continue
+        data = _stock(ipsw, candidate, names)
         if all(n in data for n in names):
             return ipsw, data
-    except ValueError:
-        if override is not None:
-            raise
+    if override is not None and last_error is not None:
+        raise last_error
     donor = context.board_profile(board).get('bluetoothd')
     if donor and (ROOT / donor).is_file():
         return None, {'/usr/sbin/bluetoothd': (ROOT / donor).read_bytes()}
@@ -770,8 +774,9 @@ def _pack(root: Path, output: Path) -> dict[str, str]:
 
 
 def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
-    from project.build import camera, system as system_mod
+    from project.build import cache as cache_mod, camera, system as system_mod
     from project.build.drivers import driver_plan
+    from project.gpu import package_stack
     profile = context.board_profile(board, args.ios)
     build = ROOT / profile['workspace']
     logs = ws / 'logs'
@@ -823,9 +828,13 @@ def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
         out = build / 'debug-kc' if debug else build
         kc = out / 'output' / ('kernelcache.' + board)
         report = kc.with_name(kc.name + '.verification.json')
+        kc_inputs = kc.with_name(kc.name + '.inputs.json')
+        expected_kc_inputs = cache_mod.inputs_digest(board, release, kernel_sha, debug=debug)
 
-        def verified() -> bool:
+        def verified(*, check_inputs: bool = True) -> bool:
             if not kc.exists() or not report.exists():
+                return False
+            if check_inputs and (not kc_inputs.exists() or _load(kc_inputs).get('inputs_sha256') != expected_kc_inputs):
                 return False
             result = _load(report)
             bundle_ids = set(result.get('bundle_ids', []))
@@ -850,21 +859,25 @@ def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
                     driver_args.extend(['--driver', name])
             project_cmd(
                 tr(f'[3/7] Building {kind_label} drivers ({board})...', f'[3/7] 编译 {kind_label} 驱动 ({board})...'),
-                f'build-drivers-{kind}', 'build', 'drivers', *driver_args,
+                f'build-drivers-{kind}', 'build', 'drivers', '-j', jobs, *driver_args,
             )
             project_cmd(
                 tr(f'[3/7] Packaging {kind_label} kernelcache...', f'[3/7] 打包 {kind_label} kernelcache...'),
                 f'build-kernelcache-{kind}', 'build', 'kernelcache', '-j', jobs, *options,
             )
-            project_cmd(
-                tr(f'[3/7] Verifying {kind_label} kernelcache...', f'[3/7] 校验 {kind_label} kernelcache...'),
-                f'verify-kernelcache-{kind}', 'verify', 'kernelcache', *options,
-            )
-            if not verified():
+            if not verified(check_inputs=False):
+                kc_inputs.unlink(missing_ok=True)
                 raise ValueError(tr(
                     f'{kind_label} kernelcache verification failed: {kc}',
                     f'{kind_label} kernelcache 校验未通过: {kc}',
                 ))
+            _save(kc_inputs, {
+                'board': board,
+                'ios': release['version'],
+                'build': release['build'],
+                'debug': debug,
+                'inputs_sha256': expected_kc_inputs,
+            })
         else:
             _progress(tr(
                 f'[3/7] Reusing existing {kind_label} kernelcache',
@@ -890,33 +903,49 @@ def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
     else:
         _progress(tr('[4/7] Reusing existing board system layer', '[4/7] 复用已有机型系统层'))
 
-    gpu = build / 'gpu/userspace/overlay.tar'
+    platform_gpu = context.BUILD / 'gpu'
+    gpu = platform_gpu / 'userspace/overlay.tar'
     gpu_report = gpu.with_name('manifest.json')
+    expected_gpu_digest = package_stack.input_digest(release)
     if (
         args.rebuild
         or not gpu.exists()
         or not gpu_report.exists()
         or _load(gpu_report).get('target') != release['build']
+        or _load(gpu_report).get('input_sha256') != expected_gpu_digest
     ):
-        project_cmd(tr('[4/7] Building GPU components...', '[4/7] 构建 GPU 组件...'), 'build-gpu', 'build', 'gpu')
-        project_cmd(
+        _run_logged(
+            tr('[4/7] Building GPU userspace components...', '[4/7] 构建 GPU 用户态组件...'),
+            [
+                str(ROOT / 'project.sh'), '--ios', release['version'],
+                'build', 'gpu', '--userspace-only', '-j', jobs, '--output', str(platform_gpu),
+            ],
+            logs / 'build-gpu.log',
+        )
+        _run_logged(
             tr('[4/7] Packaging GPU userspace overlay...', '[4/7] 打包 GPU 用户态覆盖层...'),
-            'build-gpu-userspace', 'build', 'gpu-userspace',
+            [
+                str(ROOT / 'project.sh'), '--ios', release['version'],
+                'build', 'gpu-userspace', '--products', str(platform_gpu), '--output', str(gpu.parent),
+            ],
+            logs / 'build-gpu-userspace.log',
         )
     else:
         _progress(tr('[4/7] Reusing existing GPU userspace overlay', '[4/7] 复用已有 GPU 用户态覆盖层'))
     archives = [system_dir / 'system-overlay.tar', gpu]
     camera_included = False
-    if profile.get('board_code') in camera.RESOURCES:
+    if 'camera_profile' in profile:
         cam_dir = layers / 'camera'
         cam_report = cam_dir / 'camera-overlay.json'
         cam_tar = cam_dir / 'camera-system-overlay.tar'
+        expected_cam_digest = camera.input_digest(board, release)
         if (
             args.rebuild
             or not cam_tar.exists()
             or not cam_report.exists()
             or _load(cam_report).get('board') != board
             or _load(cam_report).get('build') != release['build']
+            or _load(cam_report).get('input_sha256') != expected_cam_digest
         ):
             project_cmd(
                 tr(f'[4/7] Building camera userspace overlay ({board})...', f'[4/7] 构建相机用户态覆盖层 ({board})...'),
@@ -1074,24 +1103,15 @@ def prepare(args) -> dict:
             subprocess.run([str(img4), '-i', str(packed), '-o', str(out / (name + '.raw'))],
                            check=True, capture_output=True)
 
+    flash_cfg = release['flash']
     paths, archives, camera_included = _build_assets(args, board, ws, layers, release)
-    if major == 13:
+    if flash_cfg.get('fstab_spec'):
         fstab = layers / 'fstab-spec'
         with (layers / 'fstab-spec.log').open('w') as log, contextlib.redirect_stdout(log):
             fstab_spec.build_fstab_spec_overlay(ipsw, fstab, board=mother)
         archives.append(fstab / 'overlay.tar')
 
     roots = _shell_layers(ws, layers, release['version'])
-    if major == 13:
-        bag_dir = layers / 'keybagd'
-        name = '/usr/libexec/keybagd'
-        _put(bag_dir / 'stock/keybagd', _stock(ipsw, mother, [name])[name], 0o755)
-        with (layers / 'keybagd-patch.log').open('w') as log, contextlib.redirect_stdout(log):
-            binary_patch.apply_profile(
-                bag_dir / 'stock/keybagd', bag_dir / 'root/usr/libexec/keybagd',
-                context.PATCH_DIR / 'keybagd-preserve-bag1.json',
-            )
-        roots.append(bag_dir / 'root')
 
     binary_recipes = [ROOT / p for p in release.get('patches', {}).get('binaries', ())]
     if binary_recipes:
@@ -1118,9 +1138,9 @@ def prepare(args) -> dict:
 
     bt_donor = None
     bt_patched = False
-    fairplay_variant = 'H2' if str(profile.get('product', '')).startswith('iPhone') else 'A2'
-    fairplay_target = f'{DAEMONS}com.apple.fairplayd.{fairplay_variant}.plist'
-    if major in (13, 14) and not getattr(args, 'skip_bluetooth', False):
+    fairplay_target = f"{DAEMONS}com.apple.fairplayd.{profile['fairplay_variant']}.plist"
+    bt_patch = flash_cfg.get('bluetooth_patch')
+    if bt_patch and not getattr(args, 'skip_bluetooth', False):
         _progress(tr(
             '[5/7] Preparing Bluetooth and wireless userspace components...',
             '[5/7] 准备蓝牙与无线用户态组件...',
@@ -1131,14 +1151,12 @@ def prepare(args) -> dict:
         with (layers / 'bluetooth-patch.log').open('w') as log, contextlib.redirect_stdout(log):
             binary_patch.apply_profile(
                 bt_dir / 'stock/bluetoothd', bt_dir / 'root/usr/sbin/bluetoothd',
-                context.PATCH_DIR / 'bluetoothd-xpc-compat.json',
+                ROOT / bt_patch,
             )
         if '/usr/sbin/BlueTool' in bt_files:
             _put(bt_dir / 'root/usr/sbin/BlueTool', bt_files['/usr/sbin/BlueTool'], 0o755)
         roots.append(bt_dir / 'root')
         bt_patched = True
-        if any(k.startswith(DAEMONS + 'com.apple.fairplayd.') for k in bt_files):
-            fairplay_target = _fairplay_job(bt_files)
 
     shader_override = getattr(args, 'pipeline_cache_dir', None)
     shader_root, shader_libs, shader_files = _pipeline_cache_source(
@@ -1161,7 +1179,8 @@ def prepare(args) -> dict:
     descs = ['/' + (lib / 'pipelines.desc').as_posix() for lib in shader_libs]
     stock_paths = [cache, cache + '.sig', *descs]
     oblit_prefs = '/System/Library/Obliteration/GlobalPreferences.plist'
-    if major >= 14:
+    oblit_updates = flash_cfg.get('obliteration_prefs') or {}
+    if oblit_updates:
         stock_paths.append(oblit_prefs)
     original = _stock(ipsw, mother, stock_paths)
     missing_libs = [d for d in descs if d not in original]
@@ -1213,17 +1232,16 @@ def prepare(args) -> dict:
                                 fairplay_target, launchd_cache['LaunchDaemons'])
         if donor:
             paths['fairplay_ipsw'] = donor
-        if major >= 14:
-            for name in ('com.apple.backboardd.plist', 'com.apple.SpringBoard.plist'):
-                key = DAEMONS + name
-                if key in launchd_cache['LaunchDaemons']:
-                    job = dict(launchd_cache['LaunchDaemons'][key])
-                    env = dict(job.get('EnvironmentVariables') or {})
-                    env['CA_DISABLE_FRAMEBUFFER_COMPRESSION'] = '1'
-                    job['EnvironmentVariables'] = env
-                    jobs[key] = job
+        for key, extra_env in (flash_cfg.get('launchd_env') or {}).items():
+            if key in launchd_cache['LaunchDaemons']:
+                job = dict(launchd_cache['LaunchDaemons'][key])
+                env = dict(job.get('EnvironmentVariables') or {})
+                env.update(extra_env)
+                job['EnvironmentVariables'] = env
+                jobs[key] = job
+        if oblit_updates:
             prefs = plistlib.loads(original[oblit_prefs])
-            prefs['CAEnableIOSurfaceCompression'] = False
+            prefs.update(oblit_updates)
             _put(root / oblit_prefs.lstrip('/'), plistlib.dumps(prefs, fmt=plistlib.FMT_BINARY, sort_keys=False))
         data, sig = _merged_cache(launchd_cache, original[cache + '.sig'], jobs)
         for suffix, content in (('', data), ('.sig', sig)):
@@ -1635,7 +1653,7 @@ def _package_native(folder: Path, chip: str, *, major: int = 14) -> Path:
         targets = []
         if factory.is_dir():
             targets.append(Path(tmp) / FACTORYDATA)
-        if major >= 14:
+        if releases.ios_profile(str(major))['flash'].get('factorydata_hardware_copy'):
             targets.append(Path(tmp) / 'private/var/hardware/FactoryData' / FACTORYDATA)
         for target in targets:
             target.mkdir(parents=True, exist_ok=True)
@@ -1703,31 +1721,18 @@ def build_boot_args(major: int, system: str, usb: str, *, cpus: int | None = Non
     is_debug = usb == 'debug'
     usb_flag = int(is_debug)
     debug_flags = '0x2014e' if is_debug else '0x20146'
-    perf = ''
+    boot_cfg = releases.ios_profile(str(major))['flash']['boot_args']
+    parts = [
+        f'rd={system}', '-v', 'keepsyms=1', f'debug={debug_flags}',
+        'serial=0', f'a7.usb={usb_flag}', 'a7.boot-stop=0',
+        *boot_cfg.get('pre_cpu_tokens', ()),
+        'a7.handoff-ns=1', cpu,
+        *boot_cfg['tokens'],
+    ]
     if not is_debug:
-        perf = ' a7.boot-trace=0 vm_compressor_validation=0 telemetry_sample_all_tasks=0'
-        if major in (13, 14):
-            perf += ' pmap_stats_assert=0 -no-zp'
-    if major == 13:
-        return (
-            f'rd={system} -v keepsyms=1 debug={debug_flags} serial=0 a7.usb={usb_flag} '
-            f'a7.boot-stop=0 radar_20804515=0 a7.handoff-ns=1 {cpu} '
-            'a7.ios13=1 a7.debug-enabled=1 a7_runtime_trust=1 '
-            f'amfi_get_out_of_my_way=1 cs_enforcement_disable=1{perf} wdt={wdt}'
-        )
-    if major == 14:
-        return (
-            f'rd={system} -v keepsyms=1 debug={debug_flags} serial=0 a7.usb={usb_flag} '
-            f'a7.boot-stop=0 a7.handoff-ns=1 {cpu} '
-            'a7.disk=1 a7.ios14=1 a7.sep=1 a7.debug-enabled=1 a7_runtime_trust=1 '
-            f'amfi_get_out_of_my_way=1 cs_enforcement_disable=1 launchd_log_serial=0{perf} wdt={wdt}'
-        )
-    return (
-        f'rd={system} -v keepsyms=1 debug={debug_flags} serial=0 a7.usb={usb_flag} '
-        f'a7.boot-stop=0 a7.handoff-ns=1 {cpu} '
-        'a7.disk=1 a7.ios15=1 a7.debug-enabled=1 a7_unsealed_root=1 a7_runtime_trust=1 '
-        f'amfi_get_out_of_my_way=1 cs_enforcement_disable=1{perf} wdt={wdt}'
-    )
+        parts.extend(boot_cfg.get('perf_tokens', ()))
+    parts.append(f'wdt={wdt}')
+    return ' '.join(parts)
 
 
 def _fragment(path: Path, tree: dict, mode: str, system: str, data: str) -> dict:
@@ -1850,7 +1855,7 @@ def _stream_base(stage: str, *, ipsw: Path, os_dmg: str, device_id: int,
             f'tar -cpf - -C {target_root}/private/var --exclude=./keybags . | '
             f'tar --numeric-owner -xpf - -C {shlex.quote(data_mount)}\n'
         )
-        if major >= 14:
+        if releases.ios_profile(str(major))['flash'].get('seed_obliteration_prefs'):
             cmd += (
                 f'cat {target_root}/System/Library/Obliteration/GlobalPreferences.plist '
                 f'> {shlex.quote(data_mount)}/mobile/Library/Preferences/.GlobalPreferences.plist\n'
@@ -2085,10 +2090,13 @@ def _sync_preboot_firmware(sh, ws: Path, chip: str, session: Path) -> dict:
     return record
 
 
-def _apply_dyld_cache_patch(sh, delta_path: Path, session: Path) -> dict:
+def _apply_dyld_cache_patch(sh, delta_path: Path, session: Path, *, expected_cdhash: str | None = None) -> dict:
     """Apply compact A7CP1 delta to /mnt6 dyld_shared_cache_arm64 using APFS COW clone+swap."""
     cache = '/mnt6/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64'
-    raw = sh(f'{TOOLS_MOUNT}/a7-cache-patch {shlex.quote(cache)}', delta_path.read_bytes(), timeout=180)
+    cmd = f'{TOOLS_MOUNT}/a7-cache-patch {shlex.quote(cache)}'
+    if expected_cdhash:
+        cmd += f' {shlex.quote(expected_cdhash)}'
+    raw = sh(cmd, delta_path.read_bytes(), timeout=180)
     result = json.loads(raw.decode())
     _save(session / 'dyld-cache-patch.json', result)
     return result
@@ -2410,10 +2418,11 @@ def flash(args) -> dict:
         _stream_archives(live['device_id'], archives, '/mnt6')
         if not args.skip_readback_verify:
             _verify_files(live['device_id'], archives, session)
-        if release['major'] >= 14:
+        if release['flash'].get('sync_preboot_firmware'):
             _sync_preboot_firmware(sh, ws, live['ecid'], session)
         if 'dyld_cache_patch' in files:
-            _apply_dyld_cache_patch(sh, files['dyld_cache_patch'], session)
+            meta = _load(files['dyld_cache_patch_meta']) if 'dyld_cache_patch_meta' in files else {}
+            _apply_dyld_cache_patch(sh, files['dyld_cache_patch'], session, expected_cdhash=meta.get('cdhash'))
         ckpt['overlay_sha256'] = prepared['assets']['overlay']['sha256']
         ckpt['dyld_cache_patch_sha256'] = (prepared['assets'].get('dyld_cache_patch') or {}).get('sha256')
         done.add('overlay')
@@ -2632,7 +2641,7 @@ def update_system(args) -> dict:
             _verify_files(live['device_id'], archives, session)
 
         preboot_result = None
-        if release['major'] >= 14:
+        if release['flash'].get('sync_preboot_firmware'):
             _progress(tr(
                 '[3/4] Syncing preboot firmware directory and applying shared cache patch...',
                 '[3/4] 同步 preboot 固件目录并应用共享缓存补丁...',
@@ -2643,7 +2652,10 @@ def update_system(args) -> dict:
 
         cache_result = None
         if 'dyld_cache_patch' in files:
-            cache_result = _apply_dyld_cache_patch(sh, files['dyld_cache_patch'], session)
+            meta = _load(files['dyld_cache_patch_meta']) if 'dyld_cache_patch_meta' in files else {}
+            cache_result = _apply_dyld_cache_patch(
+                sh, files['dyld_cache_patch'], session, expected_cdhash=meta.get('cdhash'),
+            )
 
         _progress(tr('[4/4] Syncing disk and unmounting volume...', '[4/4] 同步磁盘并卸载分区...'))
         mounts = sh(f'rm -rf {TOOLS_MOUNT}\nsync\numount /mnt6\nmount', timeout=180)
@@ -3104,11 +3116,10 @@ def _print_summary(command: str, args, result: dict) -> None:
             print(tr('  Shader cache: not included', '  着色器缓存: 未包含'))
         if 'dyld_cache_patch' in (result.get('assets') or {}):
             print(tr('  Shared cache patch: included', '  共享缓存补丁: 已包含'))
-        major = result.get('major')
-        if major == 15:
+        if not result.get('bluetooth_patched') and not releases.ios_profile(result['ios'])['flash'].get('bluetooth_patch'):
             print(tr(
-                '  Note: iOS 15 does not include Bluetooth patches yet',
-                '  说明: iOS 15 暂不含蓝牙补丁',
+                f'  Note: iOS {result.get("ios")} does not include Bluetooth patches yet',
+                f'  说明: iOS {result.get("ios")} 暂不含蓝牙补丁',
             ))
     elif command == 'prepare-sshrd':
         print(tr('\nSSHRD assets prepared:', '\nSSHRD 资源准备完成:'))

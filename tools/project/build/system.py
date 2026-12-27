@@ -437,7 +437,7 @@ def build(board: str, config: dict, output: Path, selected: list[str], overrides
                     and not source_path(sources[group['source']]).exists()):
                 continue
             applied_groups.append(name)
-            if name == 'camera' and release['major'] == 13:
+            if name == 'camera' and release.get('camera_h264h4_encoder'):
                 from project.build.camera import ENCODER, ENCODER_SOURCE, build_encoder
                 encoder = build_encoder(pending)
                 donor = release['donors']['ios12']

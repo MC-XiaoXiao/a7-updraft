@@ -35,5 +35,44 @@
     "gl_protocol_version": 14,
     "compiler_reflection": true
   },
-  "wifi_loader_job": "/System/Library/LaunchDaemons/com.apple.wifiFirmwareLoader.plist"
+  "wifi_loader_job": "/System/Library/LaunchDaemons/com.apple.wifiFirmwareLoader.plist",
+  "camera_h264h4_encoder": false,
+  "flash": {
+    "fstab_spec": false,
+    "bluetooth_patch": "patches/platforms/apple/s5l8960x/bluetoothd-xpc-compat.json",
+    "launchd_env": {
+      "/System/Library/LaunchDaemons/com.apple.backboardd.plist": {
+        "CA_DISABLE_FRAMEBUFFER_COMPRESSION": "1"
+      },
+      "/System/Library/LaunchDaemons/com.apple.SpringBoard.plist": {
+        "CA_DISABLE_FRAMEBUFFER_COMPRESSION": "1"
+      }
+    },
+    "obliteration_prefs": {
+      "CAEnableIOSurfaceCompression": false
+    },
+    "seed_obliteration_prefs": true,
+    "factorydata_hardware_copy": true,
+    "sync_preboot_firmware": true,
+    "wifi_loader_der": false,
+    "boot_args": {
+      "tokens": [
+        "a7.disk=1",
+        "a7.ios14=1",
+        "a7.sep=1",
+        "a7.debug-enabled=1",
+        "a7_runtime_trust=1",
+        "amfi_get_out_of_my_way=1",
+        "cs_enforcement_disable=1",
+        "launchd_log_serial=0"
+      ],
+      "perf_tokens": [
+        "a7.boot-trace=0",
+        "vm_compressor_validation=0",
+        "telemetry_sample_all_tasks=0",
+        "pmap_stats_assert=0",
+        "-no-zp"
+      ]
+    }
+  }
 }

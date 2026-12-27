@@ -12,14 +12,46 @@ from project import ROOT
 from project.abi.macho import MachO
 from project.build import firmware, rootfs
 from project.build.binary_patch import sign
-from project.build.context import BUILD, DEFAULT_BOARD, RELEASE, board_profile, firmware_input
+from project.build.context import BUILD, DEFAULT_BOARD, RELEASE, board_profile, board_profiles, firmware_input
 from project.build.ios13 import trust_container
 from project.build.programs import build_programs
 from project.build.signing import overlay_trustcache
 
 MANIFEST = ROOT / 'drivers/camera/Build.json'
-RESOURCES = json.loads(MANIFEST.read_text())['overlay']['resources']
 DONOR = firmware_input(Path(RELEASE['build'] or RELEASE['version']) / RELEASE['mother_board'] / 'camera')
+
+
+def input_digest(board: str, release: dict | None = None) -> str:
+    """Hash camera userspace sources, profile plist, and build logic for cache invalidation."""
+    rel = release or RELEASE
+    profile = board_profile(board, rel['version'])
+    cam_profile = profile['camera_profile']
+    hasher = hashlib.sha256()
+    hasher.update(json.dumps({
+        'board': profile['board'],
+        'board_code': profile['board_code'],
+        'camera_profile': cam_profile,
+        'build': rel['build'],
+        'version': rel['version'],
+        'sdk': rel['sdk'],
+        'camera_framework': rel['camera_framework'],
+        'camera_h264h4_encoder': bool(rel.get('camera_h264h4_encoder')),
+    }, sort_keys=True).encode())
+    paths = [
+        MANIFEST,
+        Path(__file__),
+        MANIFEST.parent / 'resources' / cam_profile / 'AVCaptureSession.plist',
+        ROOT / 'boards/apple' / profile['board'] / 'resources/ios12/System.tar.gz',
+        *sorted((MANIFEST.parent / 'userspace').rglob('*')),
+    ]
+    if rel.get('camera_h264h4_encoder'):
+        paths.append(ENCODER_SOURCE)
+    for path in paths:
+        if path.is_file():
+            hasher.update(str(path.relative_to(ROOT)).encode() + b'\0')
+            with path.open('rb') as stream:
+                hasher.update(hashlib.file_digest(stream, 'sha256').digest())
+    return hasher.hexdigest()
 
 
 def _inject_dylib(source: Path, target: Path, dependency: str) -> None:
@@ -40,7 +72,6 @@ def _inject_dylib(source: Path, target: Path, dependency: str) -> None:
 
 
 MEDIA = 'System/Library/Frameworks/MediaToolbox.framework'
-CAPTURE = 'System/Library/PrivateFrameworks/CMCapture.framework'
 SERVER = 'usr/sbin/mediaserverd'
 JOB = 'System/Library/LaunchDaemons/com.apple.mediaserverd.plist'
 ENCODER = 'System/Library/VideoEncoders/H264H4.videoencoder'
@@ -86,13 +117,6 @@ def _camera_setup(board, code, output):
             if name in archive.getnames():
                 output.write_bytes(archive.extractfile(name).read())
                 return output
-    phone = firmware_input(RELEASE['donors']['ios12']['phone_archive'])
-    if code.startswith('N') and phone.is_file():
-        with rootfs.stream(phone, board, [name]) as archive:
-            for member in archive:
-                if member.name == name:
-                    output.write_bytes(archive.extractfile(member).read())
-                    return output
 
 
 def build(directory, boot, mediaserverd, launchd_plist, board=DEFAULT_BOARD):
@@ -107,9 +131,10 @@ def build(directory, boot, mediaserverd, launchd_plist, board=DEFAULT_BOARD):
     _inject_dylib(mediaserverd, server, dependency)
 
     job = plistlib.loads(launchd_plist.read_bytes())
-    code = board_profile(board)['board_code']
-    config = MANIFEST.parent / 'resources' / RESOURCES[code] / 'AVCaptureSession.plist'
-    framework = MEDIA if int(RELEASE['major']) == 13 else CAPTURE
+    profile = board_profile(board)
+    code = profile['board_code']
+    config = MANIFEST.parent / 'resources' / profile['camera_profile'] / 'AVCaptureSession.plist'
+    framework = RELEASE['camera_framework']
     target = f'{framework}/{code}'
     paths = [
         (config, f'{target}/AVCaptureSession.plist', 0o644),
@@ -118,7 +143,7 @@ def build(directory, boot, mediaserverd, launchd_plist, board=DEFAULT_BOARD):
         (built['camera-source-cache'], 'usr/local/bin/camera-source-cache', 0o755),
     ]
     # CoreMedia no longer exports three H4 capture metadata keys on 14/15.
-    if RELEASE['major'] == 13:
+    if RELEASE.get('camera_h264h4_encoder'):
         paths.append((build_encoder(directory), ENCODER, 0o755))
     setup = _camera_setup(board, code, vendor_dir / 'CameraSetup.plist')
     if setup:
@@ -136,7 +161,8 @@ def build(directory, boot, mediaserverd, launchd_plist, board=DEFAULT_BOARD):
     module, signatures = overlay_trustcache(archive)
     standalone = archive.with_suffix('.trustcache')
     standalone.write_bytes(module)
-    package = {'board': board, 'build': RELEASE['build'], 'archive': str(archive),
+    package = {'board': board, 'build': RELEASE['build'], 'input_sha256': input_digest(board),
+               'archive': str(archive),
                'archive_sha256': hashlib.sha256(archive.read_bytes()).hexdigest(),
                'trustcache': str(standalone), 'trustcache_sha256': hashlib.sha256(module).hexdigest(),
                'files': files, 'code_directories': signatures}
@@ -163,7 +189,7 @@ def build(directory, boot, mediaserverd, launchd_plist, board=DEFAULT_BOARD):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    boards = ('n51ap', 'n53ap', 'j85map', 'j86map', 'j87map')
+    boards = [name for name, profile in board_profiles().items() if 'camera_profile' in profile]
     parser.add_argument('--board', choices=boards)
     parser.add_argument('--base-manifest', type=Path)
     parser.add_argument('--mediaserverd', type=Path)
@@ -181,7 +207,7 @@ def main(argv=None):
     if args.board and manifest_board and args.board != manifest_board:
         parser.error(f'--board {args.board} conflicts with base manifest board {manifest_board}')
     board = args.board or manifest_board or DEFAULT_BOARD
-    if board not in boards or board_profile(board)['board_code'] not in RESOURCES:
+    if board not in boards or 'camera_profile' not in board_profile(board):
         parser.error(f'unsupported camera board {board!r}')
     package = build(directory, boot, args.mediaserverd, args.launchd_plist, board)
     print(json.dumps(package, indent=2))

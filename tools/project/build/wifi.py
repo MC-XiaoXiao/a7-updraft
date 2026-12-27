@@ -109,7 +109,7 @@ def sign_legacy_loader_der(path: Path) -> bytes:
 
 def stage_userspace(source: Path, directory: Path) -> dict:
     reference = json.loads((ROOT / 'drivers/wifi/userspace/Sources.json').read_text())
-    use_der = context.RELEASE['version'].startswith('15.')
+    use_der = bool(context.RELEASE.get('flash', {}).get('wifi_loader_der', context.RELEASE['major'] >= 15))
     files = []
     for item in reference['files']:
         relative = item['path'].lstrip('/')

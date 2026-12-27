@@ -1,5 +1,6 @@
 {
   "description": "17H35 keybagd: preserve the shared BAG1 effaceable slot across system and public backup saves",
+  "path": "/usr/libexec/keybagd",
   "patches": [
     {
       "section": "__TEXT/__text",
