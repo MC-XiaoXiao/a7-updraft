@@ -1,0 +1,12 @@
+diff --git a/bsd/sys/kpi_mbuf.h b/bsd/sys/kpi_mbuf.h
+--- a/bsd/sys/kpi_mbuf.h
++++ b/bsd/sys/kpi_mbuf.h
+@@ -508,7 +508,7 @@
+  *                   smaller during subsequent requests.
+  */
+ extern errno_t mbuf_getcluster(mbuf_how_t how, mbuf_type_t type, size_t size,
+-    mbuf_t *mbuf);
++    mbuf_t *mbuf)
+ __NKE_API_DEPRECATED;
+ 
+ /*!
