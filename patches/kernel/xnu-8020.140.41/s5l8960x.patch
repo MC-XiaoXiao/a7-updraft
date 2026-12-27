@@ -248,10 +248,39 @@ index 0000000..265de49
 +    sysctl_a7_tc_lookup, "S,cdhash", "Query A7 developer runtime trust only");
 +#endif
 diff --git a/bsd/kern/bsd_init.c b/bsd/kern/bsd_init.c
-index f23bfbc..5a26adc 100644
+index f23bfbc..81c65db 100644
 --- a/bsd/kern/bsd_init.c
 +++ b/bsd/kern/bsd_init.c
-@@ -896,6 +896,12 @@ bsd_init(void)
+@@ -79,6 +79,7 @@
+  * Version 2.0.
+  */
+ 
++#include <kern/boot_progress.h>
+ #include <sys/param.h>
+ #include <sys/filedesc.h>
+ #include <sys/kernel.h>
+@@ -472,6 +473,7 @@ bsd_rooted_ramdisk(void)
+ void
+ bsd_init(void)
+ {
++	boot_progress_stage(0x0d, "bsd_init enter");
+ 	struct uthread *ut;
+ 	vnode_t init_rootvnode = NULLVP;
+ 	struct proc_ro_data kernproc_ro_data = {
+@@ -847,9 +849,12 @@ bsd_init(void)
+ #endif
+ 
+ 		bsd_init_kprintf("vfs_mountroot\n");
++		boot_progress_stage(0x0e, "vfs_mountroot enter");
+ 		if (0 == (err = vfs_mountroot())) {
++			boot_progress_stage(0x0f, "root mounted");
+ 			break;
+ 		}
++		boot_progress_stage(0xfe, "vfs_mountroot failed");
+ 		rootdevice[0] = '\0';
+ #if CONFIG_NETBOOT
+ 		if (netboot) {
+@@ -896,6 +901,12 @@ bsd_init(void)
  #elif !XNU_TARGET_OS_OSX
  		/* Non MacOS */
  		require_rootauth = TRUE;
@@ -325,6 +354,26 @@ index 999cb25..461f4a3 100644
  	struct vfs_context context = *(vfs_context_current());
  
  	p = current_proc();
+diff --git a/bsd/kern/kern_exec.c b/bsd/kern/kern_exec.c
+index 2aa294e..d6b7cf9 100644
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -78,6 +78,7 @@
+  * is included in support of clause 2.2 (b) of the Apple Public License,
+  * Version 2.0.
+  */
++#include <kern/boot_progress.h>
+ #include <machine/reg.h>
+ #include <machine/cpu_capabilities.h>
+ 
+@@ -6465,6 +6466,7 @@ static const char * init_programs[] = {
+ void
+ load_init_program(proc_t p)
+ {
++	boot_progress_stage(0x10, "load_init_program enter");
+ 	uint32_t i;
+ 	int error;
+ 	vm_map_t map = current_map();
 diff --git a/bsd/kern/kpi_socket.c b/bsd/kern/kpi_socket.c
 index 5cd3bea..7e18b5d 100644
 --- a/bsd/kern/kpi_socket.c
@@ -964,7 +1013,7 @@ index 5f16e91..3fd133d 100644
  MACHINE_FLAGS_ARM64_T6000 = -DARM64_BOARD_CONFIG_T6000 			-mcpu=apple-a14
  MACHINE_FLAGS_ARM64_VMAPPLE = -DARM64_BOARD_CONFIG_VMAPPLE              -march=armv8.5a
 diff --git a/osfmk/arm/arm_init.c b/osfmk/arm/arm_init.c
-index 3c93b1c..5db3980 100644
+index 3c93b1c..a3a3d4f 100644
 --- a/osfmk/arm/arm_init.c
 +++ b/osfmk/arm/arm_init.c
 @@ -56,6 +56,7 @@
@@ -1011,7 +1060,7 @@ index 3c93b1c..5db3980 100644
  
  	if (debug_boot_arg) {
  		patch_low_glo();
-@@ -547,6 +555,7 @@ arm_init(
+@@ -547,9 +555,23 @@ arm_init(
  		disableConsoleOutput = FALSE;     /* Allow printfs to happen */
  	}
  	PE_create_console();
@@ -1019,9 +1068,37 @@ index 3c93b1c..5db3980 100644
  
  	/* setup console output */
  	PE_init_printf(FALSE);
-@@ -566,6 +575,7 @@ arm_init(
++	boot_progress_stage(0x20, "printf console routed");
++#if A7_BOOT_PROGRESS
++	unsigned int screen_log = 1;
++	PE_parse_boot_argn("a7.screen-log", &screen_log, sizeof(screen_log));
++	if (screen_log && !(serialmode & SERIALMODE_OUTPUT)) {
++		/* vcattach normally acquires the screen during IOKit startup. Early
++		 * diagnostics need the same native console before that point. */
++		boot_progress_console(PE_putc);
++		PE_initialize_console(NULL, kPEAcquireScreen);
++		boot_progress_stage(0x21, "native screen output enabled");
++		printf("A7 XNU native console enabled\n");
++	}
++#endif
+ 
+ #if __arm64__
+ #if DEBUG
+@@ -557,7 +579,9 @@ arm_init(
+ #endif
  #endif
  
++	boot_progress_stage(0x22, "CPU idle init enter");
+ 	cpu_machine_idle_init(TRUE);
++	boot_progress_stage(0x25, "CPU idle init returned");
+ 
+ #if     (__ARM_ARCH__ == 7)
+ 	if (arm_diag & 0x8000) {
+@@ -565,7 +589,9 @@ arm_init(
+ 	}
+ #endif
+ 
++	boot_progress_stage(0x26, "interrupt platform enter");
  	PE_init_platform(TRUE, &BootCpuData);
 +	boot_progress_stage(0x08, "interrupt platform ready");
  
@@ -1476,10 +1553,18 @@ index b9549da..cca31ea 100644
  #else
  #define __USES_V_CRYPTO_INTRINSICS 0
 diff --git a/osfmk/arm64/cpu.c b/osfmk/arm64/cpu.c
-index 68df6da..6020106 100644
+index 68df6da..66c2a0f 100644
 --- a/osfmk/arm64/cpu.c
 +++ b/osfmk/arm64/cpu.c
-@@ -97,7 +97,7 @@ extern void exc_vectors_table;
+@@ -31,6 +31,7 @@
+  *	cpu specific routines
+  */
+ 
++#include <kern/boot_progress.h>
+ #include <pexpert/arm64/board_config.h>
+ #include <kern/kalloc.h>
+ #include <kern/machine.h>
+@@ -97,7 +98,7 @@ extern void exc_vectors_table;
  
  extern void __attribute__((noreturn)) arm64_prepare_for_sleep(boolean_t deep_sleep, unsigned int cpu, uint64_t entry_pa);
  extern void arm64_force_wfi_clock_gate(void);
@@ -1488,7 +1573,7 @@ index 68df6da..6020106 100644
  // <rdar://problem/15827409>
  extern void typhoon_prepare_for_wfi(void);
  extern void typhoon_return_from_wfi(void);
-@@ -118,6 +118,11 @@ sysreg_restore_t sysreg_restore __attribute__((section("__DATA, __const"))) = {
+@@ -118,6 +119,11 @@ sysreg_restore_t sysreg_restore __attribute__((section("__DATA, __const"))) = {
  //  1 : normal
  //  2 : overhead simulation (delay & flags)
  TUNABLE(unsigned int, wfi, "wfi", 1);
@@ -1500,7 +1585,7 @@ index 68df6da..6020106 100644
  #if DEVELOPMENT || DEBUG
  
  // wfi_flags
-@@ -552,7 +557,11 @@ cpu_idle(void)
+@@ -552,7 +558,11 @@ cpu_idle(void)
  
  	cpu_data_ptr->cpu_active_thread = current_thread();
  
@@ -1512,7 +1597,7 @@ index 68df6da..6020106 100644
  		cpu_data_ptr->cpu_idle_notify(cpu_data_ptr->cpu_id, TRUE, &new_idle_timeout_ticks);
  	}
  
-@@ -590,7 +599,7 @@ cpu_idle(void)
+@@ -590,7 +600,7 @@ cpu_idle(void)
  		}
  #endif /* DEVELOPMENT || DEBUG */
  
@@ -1521,7 +1606,7 @@ index 68df6da..6020106 100644
  		// <rdar://problem/15827409> CPU1 Stuck in WFIWT Because of MMU Prefetch
  		typhoon_prepare_for_wfi();
  #endif
-@@ -601,7 +610,7 @@ cpu_idle(void)
+@@ -601,7 +611,7 @@ cpu_idle(void)
  		__builtin_arm_wfi();
  #endif
  
@@ -1530,7 +1615,7 @@ index 68df6da..6020106 100644
  		// <rdar://problem/15827409> CPU1 Stuck in WFIWT Because of MMU Prefetch
  		typhoon_return_from_wfi();
  #endif
-@@ -651,6 +660,7 @@ cpu_idle_exit(boolean_t from_reset)
+@@ -651,6 +661,7 @@ cpu_idle_exit(boolean_t from_reset)
  
  	assert(exception_stack_pointer() != 0);
  
@@ -1538,7 +1623,7 @@ index 68df6da..6020106 100644
  	/* Back from WFI, unlock OSLAR and EDLAR. */
  	if (from_reset) {
  		configure_coresight_registers(cpu_data_ptr);
-@@ -664,7 +674,11 @@ cpu_idle_exit(boolean_t from_reset)
+@@ -664,7 +675,11 @@ cpu_idle_exit(boolean_t from_reset)
  	mt_cpu_run(cpu_data_ptr);
  #endif /* MONOTONIC */
  
@@ -1550,7 +1635,7 @@ index 68df6da..6020106 100644
  		cpu_data_ptr->cpu_idle_notify(cpu_data_ptr->cpu_id, FALSE, &new_idle_timeout_ticks);
  	}
  
-@@ -679,6 +693,12 @@ cpu_idle_exit(boolean_t from_reset)
+@@ -679,6 +694,12 @@ cpu_idle_exit(boolean_t from_reset)
  		timer_resync_deadlines();
  	}
  
@@ -1563,13 +1648,15 @@ index 68df6da..6020106 100644
  	Idle_load_context();
  }
  
-@@ -1189,7 +1209,28 @@ cpu_machine_idle_init(boolean_t from_boot)
+@@ -1189,7 +1210,33 @@ cpu_machine_idle_init(boolean_t from_boot)
  		ResetHandlerData.cpu_data_entries = ml_static_vtop((vm_offset_t)CpuDataEntries);
  
  #ifdef MONITOR
 -		monitor_call(MONITOR_SET_ENTRY, (uintptr_t)ml_static_vtop((vm_offset_t)&LowResetVectorBase), 0, 0);
 +		if (machine_monitor_enabled()) {
++			boot_progress_stage(0x23, "EL3 monitor SET_ENTRY enter");
 +			monitor_call(MONITOR_SET_ENTRY, (uintptr_t)ml_static_vtop((vm_offset_t)&LowResetVectorBase), 0, 0);
++			boot_progress_stage(0x24, "EL3 monitor SET_ENTRY returned");
 +		} else {
 +			bool reset_ready = false;
 +#if defined(APPLECYCLONE)
@@ -1588,6 +1675,9 @@ index 68df6da..6020106 100644
 +					idle_enable = FALSE;
 +				}
 +				wfi = 0;
++				boot_progress_stage(0x24, "EL3 monitor skipped; WFI disabled");
++			} else {
++				boot_progress_stage(0x24, "EL3 monitor skipped; A7 WFI reset enabled");
 +			}
 +		}
  #elif !defined(NO_MONITOR)
@@ -3987,6 +4077,50 @@ index 4dc023a..be9294f 100644
  
  
  extern void machine_perfcontrol_deadline_passed(uint64_t deadline);
+diff --git a/osfmk/kern/sched_clutch.c b/osfmk/kern/sched_clutch.c
+index 9f2d320..b6747fa 100644
+--- a/osfmk/kern/sched_clutch.c
++++ b/osfmk/kern/sched_clutch.c
+@@ -847,21 +847,24 @@ sched_clutch_root_bucket_empty(
+ 	bitmap_t *warp_bitmap = (root_bucket->scrb_bound) ? root_clutch->scr_bound_warp_available : root_clutch->scr_unbound_warp_available;
+ 	bitmap_clear(warp_bitmap, root_bucket->scrb_bucket);
+ 
+-	if (root_bucket->scrb_warped_deadline > timestamp) {
+-		/*
+-		 * For root buckets that were using the warp, check if the warp
+-		 * deadline is in the future. If yes, remove the wall time the
+-		 * warp was active and update the warp remaining. This allows
+-		 * the root bucket to use the remaining warp the next time it
+-		 * becomes runnable.
+-		 */
+-		root_bucket->scrb_warp_remaining = root_bucket->scrb_warped_deadline - timestamp;
+-	} else if (root_bucket->scrb_warped_deadline != SCHED_CLUTCH_ROOT_BUCKET_WARP_UNUSED) {
+-		/*
+-		 * If the root bucket's warped deadline is in the past, it has used up
+-		 * all the warp it was assigned. Empty out its warp remaining.
+-		 */
+-		root_bucket->scrb_warp_remaining = 0;
++	/* xnu-10002.1.13: an unused warp marker is not a future deadline. */
++	if (root_bucket->scrb_warped_deadline != SCHED_CLUTCH_ROOT_BUCKET_WARP_UNUSED) {
++		if (root_bucket->scrb_warped_deadline > timestamp) {
++			/*
++			 * For root buckets that were using the warp, check if the warp
++			 * deadline is in the future. If yes, remove the wall time the
++			 * warp was active and update the warp remaining. This allows
++			 * the root bucket to use the remaining warp the next time it
++			 * becomes runnable.
++			 */
++			root_bucket->scrb_warp_remaining = root_bucket->scrb_warped_deadline - timestamp;
++		} else {
++			/*
++			 * If the root bucket's warped deadline is in the past, it has used up
++			 * all the warp it was assigned. Empty out its warp remaining.
++			 */
++			root_bucket->scrb_warp_remaining = 0;
++		}
+ 	}
+ }
+ 
 diff --git a/osfmk/kern/startup.c b/osfmk/kern/startup.c
 index 09cbd0c..286f593 100644
 --- a/osfmk/kern/startup.c
