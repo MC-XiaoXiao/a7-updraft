@@ -7,14 +7,18 @@ import subprocess
 
 from project import ROOT
 from project.build import context, kernel, native
-from project.build.context import BIN, DEPS, LOCK, SDK_SOURCE as SDK, SRC as XNU, TOOLS
+from project.build.context import BIN, DEPS, LOCK, TOOLS
 
-HEADERS = ROOT / 'build/stock-patch/headers'
 FRAMEWORK = Path('System/Library/Frameworks/Kernel.framework/Versions/A')
 
 
-def prepare_headers(directory=HEADERS, jobs=8):
-    directory = directory.resolve()
+def headers_dir():
+    return ROOT / 'build/stock-patch/headers' / f"xnu-{context.RELEASE['xnu']}"
+
+
+def prepare_headers(directory=None, jobs=8):
+    directory = (directory or headers_dir()).resolve()
+    SDK, XNU = context.SDK_SOURCE, context.SRC
     framework = directory / FRAMEWORK
     stamp = directory / '.installed'
     if stamp.exists():

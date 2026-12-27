@@ -12,6 +12,7 @@ from project.abi.core import inspect_classes
 
 from . import legacy_mesa, legacy_sep
 from project.build.firmware import load as load_firmware
+from project.build.releases import ios_abi_major
 from .driver_build import REPLACED_PROVIDERS
 from .identify import identity, reset_base, tcr_sites
 from .macho import MachO, adrp_add, branch, branch_target, movwide, orr_mask, u32, words
@@ -259,7 +260,9 @@ def audit_cpp(path, source, directory, kernel, images, executable, kept):
     return f'{len(actual)} classes, {sum(len(c["slots"]) for c in actual)} vtable entries'
 
 
-def audit_code(data, kernel, images, mother, executable):
+def audit_code(data, kernel, images, mother, executable, source):
+    ios_major = ios_abi_major(identity(mother)[0])
+    stock_ids = {k['CFBundleIdentifier'] for k in mother.kexts}
     baseline = armv8.Decoder()
     count = branches = 0
     for name, child in images.items():
@@ -269,25 +272,24 @@ def audit_code(data, kernel, images, mother, executable):
             va, size = section['vm'], section['size']
             off = child.offset(va, size)
             blob = data[off:off + size]
-            spans = armv8.known_data(blob, name, va, ios_major=13)
+            spans = armv8.known_data(blob, name, va, ios_major=ios_major)
             literals = Extents((pos, length) for pos, length, _ in spans)
-            if name == 'com.apple.driver.FairPlayIOKit':
-                original = mother.embedded(name).segments[section['segment']]
-                stock = next(s for s in original.sections if s.name == section['name'])
+            stock = None
             for n, (word,) in enumerate(struct.iter_unpack('<I', blob)):
                 if word & 0x7c000000 != 0x14000000 or n * 4 in literals:
                     continue
-                # Stock FairPlayIOKit places obfuscated dead padding words immediately after BR.
                 pos = n * 4
-                if (name == 'com.apple.driver.FairPlayIOKit'
-                        and pos >= 4 and u32(blob, pos - 4) & 0xfffffc1f == 0xd61f0000
-                        and blob[pos - 4:pos + 8] == mother.data[stock.off + pos - 4:stock.off + pos + 8]):
-                    continue
+                if name in stock_ids and armv8.branch_gap(blob, pos, baseline):
+                    if stock is None:
+                        original = mother.embedded(name).segments[section['segment']]
+                        stock = next(s for s in original.sections if s.name == section['name'])
+                    if blob[pos - 4:pos + 8] == mother.data[stock.off + pos - 4:stock.off + pos + 8]:
+                        continue
                 pc = va + n * 4
                 target = branch_target(pc, word)
                 require(target in executable, f'{name}: dangling branch {pc:#x} -> {target:#x}')
                 branches += 1
-    changes, _, scanned = armv8.scan(data, images)
+    changes, _, scanned = armv8.scan(data, images, source)
     require(not changes, f'{len(changes)} unsupported kext instructions: {changes[:1]}')
     for seg in kernel.segments:
         if seg['name'] not in ('__TEXT_EXEC', '__PLK_TEXT_EXEC'):
@@ -384,7 +386,7 @@ def verify(mother, image, *, path=None, source=None, directory=None, recipes=(),
                 kept = {n for n in images.keys() & original if image.embedded(n).uuid == mother.embedded(n).uuid}
             passed(stage, audit_cpp(path, source, directory, kernel, images, executable, kept))
             stage = 'armv8-and-branches'
-            passed(stage, audit_code(image.data, kernel, images, mother, executable))
+            passed(stage, audit_code(image.data, kernel, images, mother, executable, source))
             stage = 'corecrypto'
             passed(stage, audit_integrity(image.data, images, native))
     except (ValueError, KeyError, struct.error, ParseError, StopIteration) as exc:

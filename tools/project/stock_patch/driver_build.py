@@ -3,10 +3,13 @@ import plistlib
 import shutil
 
 from project.analysis.kernelcache import architecture_libraries, architecture_property, closure
+from project.build import context
 from project.build.drivers import compile_kexts, configuration
 from project.build.kext import info_plist
+from project.build.releases import ios_abi_major
 from .config import StockConfig, load_config
-from .headers import HEADERS, SDK, prepare_headers
+from .headers import headers_dir, prepare_headers
+from .identify import identity
 from .models import BuiltKext, DriverPlan, write_json
 
 # Apple split AppleMultitouchDriver out of AppleMultitouchSPI in iOS 13.4.
@@ -50,10 +53,11 @@ def build_drivers(plan, source, image, directory, jobs=8):
     entries = {plistlib.loads(info_plist(entry).read_bytes())['CFBundleIdentifier']: entry
                for entry in configuration()['drivers'] if entry['name'] in plan.rebuilt}
     framework = prepare_headers(jobs=jobs) if entries.keys() - set(plan.excluded) else None
+    ios_major = ios_abi_major(identity(image)[0])
     bundles, symbols, _ = compile_kexts(
-        source, source, directory, list(plan.rebuilt), jobs=jobs, ios_major=13,
+        source, source, directory, list(plan.rebuilt), jobs=jobs, ios_major=ios_major,
         excluded=plan.excluded, providers=providers, framework=framework,
-        kmod_dir=HEADERS / 'kmod', sdk=SDK, syslibroot=SDK)
+        kmod_dir=headers_dir() / 'kmod', sdk=context.SDK_SOURCE, syslibroot=context.SDK_SOURCE)
     built, libraries, runtime = [], set(), []
     for bundle in bundles:
         identifier = plistlib.loads((bundle / 'Info.plist').read_bytes())['CFBundleIdentifier']

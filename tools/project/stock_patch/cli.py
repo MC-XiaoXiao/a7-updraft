@@ -6,11 +6,12 @@ import struct
 import subprocess
 import sys
 
+from project.build.releases import ios_abi_major
 from .assemble import assemble
 from .config import load_config
 from .driver_build import build_drivers, plan_drivers
 from .headers import ROOT, prepare_headers
-from .identify import identify
+from .identify import identify, identity
 from .macho import MachO, load, wrap_im4p
 from .models import dumps, write_json
 from .verify import verify
@@ -93,7 +94,9 @@ def run(args):
         kext_patches = manifest.get('kext_patches', {})
         kext_recipes = tuple(manifest.get('custom_kext_patches', ()))
     else:
-        config = load_config(board=board, config_path=config_path)
+        ios_major = ios_abi_major(identity(image)[0])
+        config = load_config(board=board, config_path=config_path,
+                             ios=str(ios_major) if ios_major is not None else None)
         selected = tuple(value for value in config.kernel_patches if isinstance(value, str))
         recipes = tuple(value for value in config.kernel_patches if not isinstance(value, str))
         kexts = config.kext_patches if args.command != 'verify' or config_path or args.board else ()

@@ -1,0 +1,36 @@
+{
+  "extra_mother_drivers": [
+    "com.apple.driver.AppleTemperatureSensor",
+    "com.apple.driver.AppleAuthCP",
+    "com.apple.driver.AppleMobileApNonce",
+    "com.apple.security.AppleImage4",
+    "com.apple.driver.AppleMikeyBusAudio",
+    "com.apple.driver.AppleHIDKeyboard",
+    "com.apple.driver.AppleHIDKeyboardEmbedded",
+    "com.apple.iokit.IOHIDEventDriver",
+    "com.apple.driver.DiskImages.FileBackingStore",
+    "com.apple.driver.DiskImages.ReadWriteDiskImage",
+    "com.apple.driver.AppleBSDKextStarterVPN",
+    "com.apple.nke.l2tp",
+    "com.apple.nke.ppp"
+  ],
+  "patches": {
+    "kernel": [
+      "bootstrap-aperture",
+      "pmap-region-order",
+      "tcr-ips36",
+      "hid1-cyclone",
+      "t7001-hid8-trim",
+      "pe-identify-s5l8960x",
+      "monitor-call-stub",
+      "cpmu-cyclone",
+      "hid7-guard"
+    ],
+    "kexts": [
+      "legacy-sep",
+      "legacy-mesa",
+      "clpc",
+      "smartio"
+    ]
+  }
+}
