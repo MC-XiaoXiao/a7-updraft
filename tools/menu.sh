@@ -655,7 +655,7 @@ menu_pick_version() {
 }
 
 # Open a native file picker when GUI is available.
-# Return codes (matching iphone5c-ios6-tool/lib/filepicker.sh):
+# Return codes:
 #   0   -> selected path in $REPLY
 #   130 -> user cancelled the dialog
 #   3   -> GUI picker unavailable/failed; caller should fall back to terminal path input

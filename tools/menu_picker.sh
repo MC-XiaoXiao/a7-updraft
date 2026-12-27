@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Inline arrow-key menu selector (styled after iphone5c-ios6-tool/lib/menu.sh).
+# Inline arrow-key menu selector.
 set -euo pipefail
 
 DEFAULT=0
