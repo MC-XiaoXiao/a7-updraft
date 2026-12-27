@@ -15,6 +15,17 @@ from project.build import context as state
 from project.build import cache, kernel, native
 
 
+def _strip_tbd_undefineds(sdk: Path) -> None:
+    """Strip TAPI v3 undefineds sections so ld64.lld does not bind imports to them."""
+    for path in sdk.rglob('*.tbd'):
+        if path.is_symlink():
+            continue
+        text = path.read_text(errors='ignore')
+        updated = re.sub(r'\nundefineds:\n(?:[ \t].*\n)*', '\n', text)
+        if updated != text:
+            path.write_text(updated)
+
+
 def bootstrap(jobs):
     native.aliases()
     native.bootstrap(jobs)
@@ -25,6 +36,7 @@ def bootstrap(jobs):
         ('iig', sources['iig'], state.DEPS / 'iig-port'),
     ):
         if name == 'sdk' and state.SDK_SOURCE.is_dir():
+            _strip_tbd_undefineds(state.SDK_SOURCE)
             continue
         if not destination.exists():
             native.run(['git', 'clone', '--filter=blob:none', '--no-checkout',
@@ -36,6 +48,7 @@ def bootstrap(jobs):
             sdk = state.SDK_SOURCE
             sdk.parent.mkdir(parents=True, exist_ok=True)
             native.run(['cp', '-a', '--reflink=auto', destination / source['directory'], sdk])
+            _strip_tbd_undefineds(sdk)
     source = state.DEPS / 'iig-port'
     if 'UNIXNU_CLANG_RESOURCE_DIR' not in (source / 'iig.cpp').read_text():
         native.run(['patch', '-d', source, '-p1', '--batch', '--forward',
