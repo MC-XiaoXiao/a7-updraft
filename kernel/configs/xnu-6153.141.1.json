@@ -25,11 +25,6 @@
       "_boot_progress_unmap",
       "_boot_progress_vm_ready",
       "_boot_progress_bind",
-      "_a7_debug_putc",
-      "_a7_debug_stage",
-      "_a7_debug_log_info",
-      "_a7_debug_log_read",
-      "_a7_debug_transport_failure",
       "_pmap_in_ppl",
       "_pmap_claim_reserved_ppl_page",
       "_pmap_free_reserved_ppl_page"

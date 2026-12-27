@@ -48,7 +48,15 @@
       "_sched_clutch_for_thread",
       "_sched_clutch_thread_clutch_update",
       "_machine_thread_group_init",
-      "_task_coalition_thread_group_focal_update"
+      "_task_coalition_thread_group_focal_update",
+      "_a7_debug_putc",
+      "_a7_debug_stage",
+      "_a7_debug_log_info",
+      "_a7_debug_log_read",
+      "_a7_debug_transport_failure",
+      "_a7_debug_set_panic_transport",
+      "_a7_debug_panic_info",
+      "_a7_debug_panic_read"
     ]
   }
 }
