@@ -5,10 +5,23 @@ import plistlib
 import re
 import shutil
 import subprocess
+import sys
 
 from project import ROOT
 from project.abi.relink import relink_binary
 from project.build import context
+
+
+def _run_logged(cmd, log_path: Path, *, append: bool = False) -> None:
+    offset = log_path.stat().st_size if append and log_path.exists() else 0
+    with log_path.open('ab' if append else 'wb') as log:
+        result = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT)
+    if result.returncode != 0:
+        output = log_path.read_bytes()[offset:].decode('utf-8', errors='replace').strip()
+        if output:
+            sys.stderr.write(output + '\n')
+            sys.stderr.flush()
+        raise subprocess.CalledProcessError(result.returncode, cmd)
 
 
 def validate_virtual_counts(log: Path, expected: dict[str, int]) -> None:
@@ -88,9 +101,7 @@ def build_kext(entry, config, directory, abi, *, framework: Path | None = None,
         flags = [flag.format(**paths) for flag in profile['flags']]
         obj = Path(profile['object'].format(**paths, stem=path.stem, unit=path.name))
         unit_log = objects / (path.name + '.log')
-        with unit_log.open('w') as log:
-            subprocess.run([compiler, *flags, '-c', path, '-o', obj],
-                           stdout=log, stderr=subprocess.STDOUT, check=True)
+        _run_logged([compiler, *flags, '-c', path, '-o', obj], unit_log)
         return path, obj, unit_log
 
     def compile_unit(unit):
@@ -127,9 +138,7 @@ def build_kext(entry, config, directory, abi, *, framework: Path | None = None,
             flags.extend(['-I', (source / include.format(**paths)).resolve()])
         obj = Path(profile['object'].format(**paths, stem=path.stem, unit=path.name))
         unit_log = objects / (path.name + '.log')
-        with unit_log.open('w') as log:
-            subprocess.run([compiler, *flags, '-c', path, '-o', obj],
-                           stdout=log, stderr=subprocess.STDOUT, check=True)
+        _run_logged([compiler, *flags, '-c', path, '-o', obj], unit_log)
         return [(path, obj, unit_log)]
 
     if jobs > 1:
@@ -150,8 +159,7 @@ def build_kext(entry, config, directory, abi, *, framework: Path | None = None,
     if syslibroot is not None:
         link_cmd.extend(['-syslibroot', syslibroot])
     link_cmd.extend(['-kext', '-undefined', 'dynamic_lookup', *ldflags, '-o', binary, *linked])
-    with log_path.open('ab') as log:
-        subprocess.run(link_cmd, stdout=log, stderr=subprocess.STDOUT, check=True)
+    _run_logged(link_cmd, log_path, append=True)
     if entry.get('vtable_checks'):
         checks = {name: abi['classes'][parent]['virtual_count'] for name, parent in entry['vtable_checks'].items()}
         validate_virtual_counts(log_path, checks)
