@@ -206,6 +206,7 @@ def collect_from_device(ios: str, *, tool: str = '/usr/local/n51/bin/agx-pipelin
         sys.path.insert(0, str(boot_dir))
     from console import Console
     from runtime_system import execute_args
+    from runtime_trust import upload
 
     release = releases.ios_profile(ios)
     ipsw = Path(release['ipsw'])
@@ -238,40 +239,78 @@ def collect_from_device(ios: str, *, tool: str = '/usr/local/n51/bin/agx-pipelin
 
         work_root = f"/private/var/tmp/a7-precompile-{release['build']}"
         execute_args(console, 30, 'rm', '-rf', work_root)
-        seed_hex = ''.join(f'\\x{b:02x}' for b in EMPTY_LPPM)
+        execute_args(console, 30, 'mkdir', '-p', work_root)
+        seed_path = f'{work_root}/empty.lppm'
+        upload(console, seed_path, EMPTY_LPPM, 30)
+        execute_args(console, 20, 'chmod', '644', seed_path)
+        result = None
         try:
             for lib in targets:
                 lib_id = lib.parent.name.replace('.framework', '') + '-' + lib.stem
                 sys_lib = '/' + lib.as_posix()
                 sys_fw = '/' + lib.parent.as_posix()
-                work_fw = f'{work_root}/work/{lib.parent.as_posix()}'
-                work_lib = f'{work_root}/work/{lib.as_posix()}'
-                out_dir = f'{work_root}/out/{lib_id}'
+                work_fw = f'{work_root}/w/{lib_id}'
+                work_lib = f'{work_fw}/{lib.name}'
+                out_dir = f'{work_root}/o/{lib_id}'
                 has_stock_fn = 'functions' in all_libs[lib]
 
-                setup_cmds = [
-                    f'mkdir -p "{work_lib}" "{out_dir}"',
-                    f'for m in "{sys_fw}"/*.metallib; do [ -f "$m" ] && cp "$m" "{work_fw}/"; done',
-                    f'cp "{sys_lib}/pipelines.desc" "{work_lib}/pipelines.desc"',
-                    f'printf "{seed_hex}" > "{work_lib}/pipelines.A7"',
-                ]
+                execute_args(console, 30, 'mkdir', '-p', work_lib, out_dir)
+                metallibs = execute_args(
+                    console, 30, 'find', sys_fw, '-maxdepth', '1', '-name', '*.metallib',
+                ).decode().splitlines()
+                for ml in metallibs:
+                    ml = ml.strip()
+                    if ml:
+                        execute_args(console, 60, 'cp', ml, f'{work_fw}/{Path(ml).name}')
+                        execute_args(console, 20, 'chmod', '644', f'{work_fw}/{Path(ml).name}')
+                execute_args(console, 60, 'cp', f'{sys_lib}/pipelines.desc', f'{work_lib}/pipelines.desc')
+                execute_args(console, 20, 'cp', seed_path, f'{work_lib}/pipelines.A7')
                 if has_stock_fn:
-                    setup_cmds.append(f'cp "{sys_lib}/functions" "{work_lib}/functions"')
+                    execute_args(console, 60, 'cp', f'{sys_lib}/functions', f'{work_lib}/functions')
                 else:
-                    setup_cmds.append(f'printf "{seed_hex}" > "{work_lib}/functions"')
-                execute_args(console, 60, 'bash', '-c', '\n'.join(setup_cmds))
+                    execute_args(console, 20, 'cp', seed_path, f'{work_lib}/functions')
+                for dpath in (work_root, f'{work_root}/w', f'{work_root}/o', work_fw, work_lib, out_dir):
+                    execute_args(console, 20, 'chmod', '755', dpath)
+                for fname in ('pipelines.desc', 'pipelines.A7', 'functions'):
+                    execute_args(console, 20, 'chmod', '644', f'{work_lib}/{fname}')
 
                 print(f'[{release["build"]}] building {lib_id}...', flush=True)
-                build_out = execute_args(console, timeout, 'bash', '-c',
-                                         f'"{tool}" build "{work_lib}" "{out_dir}" 2>&1; printf "EXIT=%s\\n" "$?"')
-                build_text = build_out.decode(errors='replace')
-                print(build_text.splitlines()[-2:], flush=True)
+                build_log = f'{out_dir}/build.log'
+                execute_args(
+                    console, timeout, 'bash', '-c',
+                    f'"$1" build "$2" "$3" > "$4" 2>&1; printf "EXIT=%s\\n" "$?" >> "$4"',
+                    'a7-sc', tool, work_lib, out_dir, build_log,
+                )
+                build_text = execute_args(console, 60, 'cat', build_log).decode(errors='replace')
+                build_lines = [ln for ln in build_text.splitlines() if ln.strip()]
+                print('  build:', build_lines[-2:], flush=True)
+                for fln in [ln for ln in build_lines if ' FAILED ' in ln][:10]:
+                    print('  build_fail:', fln, flush=True)
+                if not any(ln.startswith('RESULT ') for ln in build_lines):
+                    raise RuntimeError(f'{lib_id}: build failed before RESULT:\n' + '\n'.join(build_lines[-10:]))
 
+                for fname in CACHE_FILES:
+                    execute_args(console, 20, 'chmod', '644', f'{out_dir}/{fname}')
                 print(f'[{release["build"]}] verifying {lib_id} (mobile, strict)...', flush=True)
-                verify_out = execute_args(console, timeout, 'bash', '-c',
-                                          f'"{tool}" verify "{work_lib}" "{out_dir}" --user mobile 2>&1; printf "EXIT=%s\\n" "$?"')
-                verify_text = verify_out.decode(errors='replace')
-                print(verify_text.splitlines()[-2:], flush=True)
+                verify_log = f'{out_dir}/verify.log'
+                execute_args(
+                    console, timeout, 'bash', '-c',
+                    f'"$1" verify "$2" "$3" --user mobile > "$4" 2>&1; printf "EXIT=%s\\n" "$?" >> "$4"',
+                    'a7-sc', tool, work_lib, out_dir, verify_log,
+                )
+                verify_text = execute_args(console, 60, 'cat', verify_log).decode(errors='replace')
+                verify_lines = [ln for ln in verify_text.splitlines() if ln.strip()]
+                print('  verify:', verify_lines[-2:], flush=True)
+                for fln in [ln for ln in verify_lines if ' FAILED ' in ln][:10]:
+                    print('  verify_fail:', fln, flush=True)
+                build_res = next(ln for ln in reversed(build_lines) if ln.startswith('RESULT '))
+                verify_res = next((ln for ln in reversed(verify_lines) if ln.startswith('RESULT ')), '')
+                if not verify_res or 'runtime_compilation_disabled=1' not in verify_res or 'global_cache_disabled=1' not in verify_res:
+                    raise RuntimeError(f'{lib_id}: strict verify failed:\n' + '\n'.join(verify_lines[-10:]))
+                b_kv = dict(tok.split('=', 1) for tok in build_res.split()[1:] if '=' in tok)
+                v_kv = dict(tok.split('=', 1) for tok in verify_res.split()[1:] if '=' in tok)
+                if int(v_kv.get('passed', '0')) <= 0 or v_kv.get('passed') != b_kv.get('passed'):
+                    raise RuntimeError(f'{lib_id}: verify mismatch build={build_res} verify={verify_res}')
 
                 for name in CACHE_FILES:
                     raw = gzip.decompress(execute_args(console, 120, 'gzip', '-c', f'{out_dir}/{name}'))
@@ -285,12 +324,15 @@ def collect_from_device(ios: str, *, tool: str = '/usr/local/n51/bin/agx-pipelin
                         if changed:
                             raise RuntimeError(f'{lib_id}: {len(changed)} stock function entries changed')
                     files[lib / name] = raw
+                # Checkpoint archive after each verified library.
+                result = pack_archive(files, target_archive)
+                execute_args(console, 30, 'rm', '-rf', work_fw, out_dir)
         finally:
             execute_args(console, 60, 'rm', '-rf', work_root)
     finally:
         console.close()
 
-    return pack_archive(files, target_archive)
+    return result or pack_archive(files, target_archive)
 
 
 def main(argv: list[str] | None = None) -> int:
