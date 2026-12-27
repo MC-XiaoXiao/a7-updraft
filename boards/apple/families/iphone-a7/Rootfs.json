@@ -7,6 +7,7 @@
     "common": [
       "usr/sbin/fairplayd.H2",
       "System/Library/LaunchDaemons/com.apple.fairplayd.H2.plist",
+      "System/Library/LaunchDaemons/com.apple.jetsamproperties.N69.plist",
       "{launchd_cache}"
     ],
     "13": [
@@ -14,7 +15,6 @@
       "Library/Wallpaper/Stills/iPhone"
     ],
     "14": [
-      "System/Library/LaunchDaemons/com.apple.jetsamproperties.N69.plist",
       "Library/Wallpaper/DefaultWallpapers~iphone.plist",
       "Library/Wallpaper/Wallpapers~iphone.plist",
       "Library/Wallpaper/Stills/iPhone"

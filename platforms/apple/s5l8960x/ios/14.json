@@ -1,11 +1,4 @@
 {
-  "board_overrides": {
-    "j85map": {
-      "kernel_recipes": [
-        "patches/platforms/apple/s5l8960x/m2-scaler-csc-18H17.json"
-      ]
-    }
-  },
   "kernel_overrides": [
     "platforms/apple/s5l8960x/kernel/configs/14.json"
   ],

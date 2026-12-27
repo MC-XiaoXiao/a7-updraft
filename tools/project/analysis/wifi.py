@@ -1,4 +1,4 @@
-"""Inspect N51 Wi-Fi donors and verify the recovered HSIC USB device offline."""
+"""Inspect board Wi-Fi donors and verify the recovered HSIC USB device offline."""
 from __future__ import annotations
 
 import argparse
@@ -30,12 +30,14 @@ HOST = tuple('com.apple.driver.' + n for n in (
     'usb.AppleUSBEHCI', 'AppleUSBHSIC'))
 
 
-def survey(source: Path, original: Path | None, kernel: Path, tree: Path, directory: Path) -> dict:
+def survey(source: Path, original: Path | None, kernel: Path, tree: Path, directory: Path,
+           board: str = context.DEFAULT_BOARD) -> dict:
     directory.mkdir(parents=True, exist_ok=True)
     abi = inspect_classes(source, kernel, directory / 'generated')
     classes = {c['name']: c for c in abi['classes']}
     metadata, entries = inspect(source)
-    original_sha, reference = matching_personalities(original or ROOT / board_profile()['matching_reference'])
+    original = original or ROOT / board_profile(board)['matching_reference']
+    original_sha, reference = matching_personalities(original)
     native = {k['CFBundleIdentifier']: k for k in entries}
     dt, _ = parse(tree.read_bytes())
     usb = dt.child('arm-io').child('usb-complex')
@@ -60,7 +62,7 @@ def survey(source: Path, original: Path | None, kernel: Path, tree: Path, direct
     parent = classes['IO80211Controller']
     record = {
         'status': 'reference-and-provider-inventory', 'hardware_verified': False,
-        'reference': {'path': str((original or ROOT / board_profile()['matching_reference']).resolve()), 'sha256': original_sha},
+        'reference': {'path': str(original.resolve()), 'sha256': original_sha},
         'native': {'path': str(source.resolve()), 'sha256': metadata['sha256']},
         'device_tree': {'sha256': hashlib.sha256(tree.read_bytes()).hexdigest(),
                         'node': '/arm-io/usb-complex/usb-ehci1/wlan',
@@ -99,7 +101,8 @@ def _driver_spec(driver: Path) -> dict:
     return _extract_and_strip_spec((driver / binary).read_bytes())[1]
 
 
-def verify_device(directory: Path, source: Path, kernel: Path) -> dict:
+def verify_device(directory: Path, source: Path, kernel: Path, board: str = context.DEFAULT_BOARD,
+                  original: Path | None = None) -> dict:
     manifest = json.loads((directory / 'platform-manifest.json').read_text())
     candidate = directory / (Path(manifest['image']).name if 'image' in manifest else manifest['driver_plan']['output'])
     packed, donor = ProviderImage(candidate), ProviderImage(source)
@@ -125,10 +128,10 @@ def verify_device(directory: Path, source: Path, kernel: Path) -> dict:
     meta_overrides = {meta_entries.index(f'.quad {symbol}'): symbol
                       for symbol in layout['meta_overrides'].values()}
     counts = []
-    for label, original, overrides, is_meta in (
+    for label, slots, overrides, is_meta in (
         (layout['vtable'], parent['slots'], layout['overrides'], False),
         (layout['meta_vtable'], usb_abi['meta_vtable_slots'], meta_overrides, True)):
-        expected = [pointer(a) for a in original]
+        expected = [pointer(a) for a in slots]
         for index, symbol in overrides.items():
             i = int(index)
             if not is_meta:
@@ -139,17 +142,17 @@ def verify_device(directory: Path, source: Path, kernel: Path) -> dict:
         table = relocated_symbol(packed, rebuilt, identifier, label) + 16
         assert list(struct.unpack('<' + 'Q' * len(expected), packed.read(table, len(expected) * 8))) == expected
         counts.append(len(expected))
-    assert packed.kexts[identifier]['IOKitPersonalities'] == original_device_personality()
+    assert packed.kexts[identifier]['IOKitPersonalities'] == original_device_personality(board, original)
     record = {'status': 'offline-verified-device-component', 'hardware_verified': False,
               'kernelcache': str(candidate.resolve()), 'sha256': hashlib.sha256(packed.data).hexdigest(),
               'instance_virtual_entries': counts[0], 'meta_virtual_entries': counts[1],
-              'scope': 'HSIC USB device virtual tables and N51 matching personality'}
+              'scope': 'HSIC USB device virtual tables and board matching personality'}
     (directory / 'wifi-device-verification.json').write_text(json.dumps(record, indent=2) + '\n')
     return record
 
 
-def original_device_personality() -> dict:
-    _, entries = matching_personalities(ROOT / board_profile()['matching_reference'])
+def original_device_personality(board, original) -> dict:
+    _, entries = matching_personalities(original or ROOT / board_profile(board)['matching_reference'])
     return entries['com.apple.driver.AppleBCMWLANHSICDevice']
 
 
@@ -215,10 +218,11 @@ def main(argv=None):
     from project.build.wifi import package_system, stage_firmware, stage_userspace
 
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--board', default=context.DEFAULT_BOARD)
     p.add_argument('--source', type=Path)
     p.add_argument('--original', type=Path)
     p.add_argument('--kernel', type=Path, default=context.BUILD / 'output' / (context.KERNEL_FILE + '.unstripped'))
-    p.add_argument('--device-tree', type=Path, default=ROOT / board_profile()['device_tree'])
+    p.add_argument('--device-tree', type=Path)
     p.add_argument('--output-directory', type=Path, default=context.BUILD / 'wifi')
     p.add_argument('--system-resources', type=Path)
     p.add_argument('--legacy-userspace', type=Path, help='extracted N51 16H88 filesystem files')
@@ -226,16 +230,18 @@ def main(argv=None):
     a = p.parse_args(argv)
     if a.source is None:
         a.source = mother_kernelcache()
-    record = survey(a.source, a.original, a.kernel, a.device_tree, a.output_directory)
+    tree = a.device_tree or ROOT / board_profile(a.board)['device_tree']
+    record = survey(a.source, a.original, a.kernel, tree, a.output_directory, board=a.board)
     system = []
     if a.system_resources:
-        system.append(stage_firmware(a.system_resources, a.output_directory))
+        system.append(stage_firmware(a.system_resources, a.output_directory, board=a.board))
     if a.legacy_userspace:
         system.append(stage_userspace(a.legacy_userspace, a.output_directory))
     if system:
         record['system_files'] = package_system(system, a.output_directory)
     if a.verify_device:
-        record['device_component'] = verify_device(a.verify_device, a.source, a.kernel)
+        record['device_component'] = verify_device(a.verify_device, a.source, a.kernel,
+                                                   board=a.board, original=a.original)
     print(json.dumps(record, indent=2))
     return 0
 

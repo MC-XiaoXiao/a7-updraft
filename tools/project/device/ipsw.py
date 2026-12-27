@@ -89,7 +89,7 @@ def required_ipsws(board: str, version: str, *, roles: tuple[str, ...] | None = 
 
     profile = context.board_profile(board, version)
     if roles is None and (
-        'rootfs_manifest' in profile or not str(profile.get('product', '')).startswith('iPhone')
+        'rootfs_manifest' in profile or profile.get('fairplay_variant') != 'H2'
     ):
         roles = ('mother',)
     specs = [

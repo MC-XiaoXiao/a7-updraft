@@ -1,0 +1,7 @@
+{
+  "default": {
+    "rebuilt": ["AppleLegacyMesaAdapter"],
+    "native": ["com.apple.driver.AppleBiometricServices"]
+  },
+  "optional": {"rebuilt": [], "native": []}
+}

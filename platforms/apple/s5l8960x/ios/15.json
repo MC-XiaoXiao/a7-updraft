@@ -1,13 +1,4 @@
 {
-  "board_overrides": {
-    "j85map": {
-      "kernel_recipes": [
-        "patches/platforms/apple/s5l8960x/ans-a7-legacy-start.json",
-        "patches/platforms/apple/s5l8960x/sep-art-ready.json",
-        "patches/platforms/apple/s5l8960x/m2-scaler-csc-19H422.json"
-      ]
-    }
-  },
   "wifi_sdk_framework_paths": [
     "drivers/wifi/userspace/sdk/ios15"
   ],

@@ -1,0 +1,7 @@
+{
+  "default": {
+    "rebuilt": ["AppleBasebandN51"],
+    "native": ["com.apple.driver.usb.hsic.cellular"]
+  },
+  "optional": {"rebuilt": [], "native": []}
+}

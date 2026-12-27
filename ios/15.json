@@ -1,4 +1,5 @@
 {
+  "camera_framework": "System/Library/PrivateFrameworks/CMCapture.framework",
   "major": 15,
   "darwin_major": 21,
   "darwin": "21.6.0",

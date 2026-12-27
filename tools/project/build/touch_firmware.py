@@ -1,4 +1,4 @@
-"""Add a scan-progress timeout to the N51 Z2 download image."""
+"""Add a scan-progress timeout to the Z2 download image."""
 from __future__ import annotations
 
 import argparse
@@ -13,7 +13,7 @@ import tarfile
 import tempfile
 
 from project import ROOT
-from project.build.context import BUILD, PATCH_DIR
+from project.build.context import BUILD, DEFAULT_BOARD, PATCH_DIR, board_profile
 from project.build.system import group_files, source_path, system_configuration
 
 PROFILE = PATCH_DIR / 'touch-scan-watchdog.json'
@@ -34,7 +34,7 @@ def swap_words(data: bytes) -> bytes:
 
 def decode(packet: bytes) -> bytes:
     if len(packet) < 16 or packet[:4] != bytes.fromhex('18e13001'):
-        raise ValueError('expected an N51 preconstructed Z2 packet')
+        raise ValueError('expected a preconstructed Z2 packet')
     size = int.from_bytes(packet[4:6], 'big') * 4
     if len(packet) != size + 16 or len(packet) > 65536:
         raise ValueError('invalid Z2 length or native single-image limit exceeded')
@@ -138,10 +138,10 @@ def patch(packet: bytes, directory: Path) -> tuple[bytes, dict]:
     return result, record
 
 
-def read_mtprops(mtprops: Path | None) -> tuple[bytes, str]:
+def read_mtprops(mtprops: Path | None, board: str = DEFAULT_BOARD) -> tuple[bytes, str]:
     if mtprops is not None:
         return mtprops.read_bytes(), str(mtprops.resolve())
-    config = system_configuration()
+    config = system_configuration(board)
     group = config['groups']['touch']
     source = source_path(config['sources'][group['source']])
     with tarfile.open(source) as archive:
@@ -149,18 +149,19 @@ def read_mtprops(mtprops: Path | None) -> tuple[bytes, str]:
         return file.data, f'{source}!/{file.member.name}'
 
 
-def stage(mtprops: Path | None, directory: Path) -> tuple[Path, dict]:
-    original, original_path = read_mtprops(mtprops)
+def stage(mtprops: Path | None, directory: Path, board: str = DEFAULT_BOARD) -> tuple[Path, dict]:
+    code = board_profile(board)['board_code']
+    original, original_path = read_mtprops(mtprops, board)
     properties = plistlib.loads(original)
     if not isinstance(properties, dict) or not isinstance(properties.get(KEY), dict):
-        raise ValueError('N51.mtprops must contain the C1F57,3 personality')
+        raise ValueError(f'{code}.mtprops must contain the C1F57,3 personality')
     selected = properties[KEY]
     if selected.get('PreconstructedBootloadPacketType') != RECIPE['packet_type']:
-        raise ValueError(f"expected N51 {KEY} / {RECIPE['packet_type']}")
+        raise ValueError(f"expected {code} {KEY} / {RECIPE['packet_type']}")
     directory.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='touch-watchdog-') as temporary:
         selected['Constructed Firmware'], record = patch(selected['Constructed Firmware'], Path(temporary))
-    target = directory / 'system-overlay/usr/share/firmware/multitouch/N51.mtprops'
+    target = directory / f'system-overlay/usr/share/firmware/multitouch/{code}.mtprops'
     target.parent.mkdir(parents=True, exist_ok=True)
     fmt = plistlib.FMT_BINARY if original.startswith(b'bplist00') else plistlib.FMT_XML
     target.write_bytes(plistlib.dumps(properties, fmt=fmt, sort_keys=False))
@@ -175,12 +176,13 @@ def stage(mtprops: Path | None, directory: Path) -> tuple[Path, dict]:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--mtprops', type=Path, help='override the bundled original N51.mtprops')
+    parser.add_argument('--board', default=DEFAULT_BOARD)
+    parser.add_argument('--mtprops', type=Path, help='override the bundled original .mtprops')
     parser.add_argument('--output-directory', type=Path,
                         default=BUILD / 'touch-firmware')
     args = parser.parse_args(argv)
     try:
-        _, record = stage(args.mtprops, args.output_directory)
+        _, record = stage(args.mtprops, args.output_directory, board=args.board)
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.CalledProcessError) as error:
         parser.exit(1, 'touch-firmware: ' + str(error) + '\n')
     print(json.dumps(record, indent=2))

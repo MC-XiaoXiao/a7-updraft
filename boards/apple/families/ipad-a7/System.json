@@ -1,6 +1,7 @@
 {
   "variables": {"board_source": "ipad"},
   "sources": {
+    "ipad-camera": {"type": "directory", "path": "drivers/camera/resources/J85m"},
     "ipad": {
       "type": "tar",
       "path": "boards/apple/{board}/resources/ios12/System.tar.gz",
@@ -8,7 +9,7 @@
       "build": "{ios12_build}"
     }
   },
-  "default_groups": ["board", "touch", "audio", "wifi", "motion"],
+  "default_groups": ["board", "touch", "audio", "camera", "wifi", "motion"],
   "groups": {
     "board": {
       "source": "ipad",
@@ -33,7 +34,15 @@
     },
     "camera": {
       "source": "ipad",
-      "directories": ["System/Library/Frameworks/MediaToolbox.framework/{board_code}"]
+      "directories": ["System/Library/Frameworks/MediaToolbox.framework/{board_code}"],
+      "files": [{
+        "source_path": "System/Library/Frameworks/MediaToolbox.framework/{board_code}/CameraSetup.plist",
+        "path": "{camera_framework}/{board_code}/CameraSetup.plist"
+      }, {
+        "source": "ipad-camera",
+        "source_path": "AVCaptureSession.plist",
+        "path": "{camera_framework}/{board_code}/AVCaptureSession.plist"
+      }]
     },
     "jetsam": {
       "changes": [{

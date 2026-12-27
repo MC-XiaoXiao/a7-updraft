@@ -2,6 +2,10 @@
   "recipes": [
     "legacy-sep.json",
     "sep-ans-legacy-transport.json",
-    "sep-ans-generic-transfer.json"
+    "sep-ans-generic-transfer.json",
+    "ans-a7-legacy-start.json",
+    "sep-art-ready.json",
+    "m2-scaler-csc-18H17.json",
+    "m2-scaler-csc-19H422.json"
   ]
 }

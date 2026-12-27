@@ -154,9 +154,11 @@ def system_configuration(board: str = DEFAULT_BOARD, ios: str | None = None) -> 
                 config[key].update(layer.get(key, {}))
             config['groups'].update({
                 name: group for name, group in layer.get('groups', {}).items()
-                if 'boards' not in group or profile['board'] in group['boards']
+                if ('boards' not in group or profile['board'] in group['boards'])
+                and ('families' not in group or profile.get('family') in group['families'])
             })
-            config['default_groups'].extend(layer.get('default_groups', []))
+            config['default_groups'].extend(name for name in layer.get('default_groups', [])
+                                            if name in config['groups'])
     config['default_groups'].extend(release.get('system_default_groups', []))
     config['default_groups'] = list(dict.fromkeys(config['default_groups']))
     donors = release.get('donors', {})
@@ -173,7 +175,7 @@ def system_configuration(board: str = DEFAULT_BOARD, ios: str | None = None) -> 
                 phone_archive = discovered.name
     else:
         phone_archive = ''
-    fields = {**release, **profile, **config.pop('variables'),
+    fields = {**release, **profile,
               'major': release['major'],
               'series': release['series'],
               'build': release['build'] or release['version'],
@@ -184,7 +186,8 @@ def system_configuration(board: str = DEFAULT_BOARD, ios: str | None = None) -> 
               'ios12_phone_archive': ios12.get('phone_archive', ''),
               'platform_workspace': target_workspace(Path('build') / release['platform'], ios),
               'firmware_directory': fw_dir}
-    return _expand(config, fields)
+    variables = _expand(config.pop('variables'), fields)
+    return _expand(config, {**variables, **fields})
 
 
 def configuration_digest(board: str = DEFAULT_BOARD, ios: str | None = None,

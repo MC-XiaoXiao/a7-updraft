@@ -1,4 +1,5 @@
 {
+  "camera_framework": "System/Library/Frameworks/MediaToolbox.framework",
   "major": 13,
   "darwin_major": 19,
   "darwin": "19.6.0",

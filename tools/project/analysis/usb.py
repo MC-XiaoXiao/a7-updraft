@@ -9,7 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from project import ROOT
-from project.build.context import BOARDS, BUILD, DEFAULT_BOARD
+from project.build.context import BOARDS, DEFAULT_BOARD, board_profile, board_profiles
 from project.build.ipsw import mother_kernelcache
 from project.build.releases import ios_abi_major
 from project.analysis.kernelcache import architecture_libraries, architecture_property, closure, image_architecture, inspect
@@ -279,14 +279,15 @@ def audit(ios12, ios13, kernelcache, device_tree, board=DEFAULT_BOARD):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--board', choices=('n51ap', 'n53ap'), default=DEFAULT_BOARD)
+    parser.add_argument('--board', choices=sorted(board_profiles()), default=DEFAULT_BOARD)
     parser.add_argument('--ios12', type=Path, help='decompressed 16H88 iPhone 5s kernelcache')
     parser.add_argument('--source', '--ios13', type=Path, help='override the kernelcache from the selected mother IPSW')
     parser.add_argument('--kernelcache', type=Path, help='decompressed candidate kernelcache')
     parser.add_argument('--device-tree', type=Path, help='selected board DeviceTree, raw or IM4P')
     args = parser.parse_args(argv)
-    kernelcache = args.kernelcache or BUILD / 'output' / f'kernelcache.{args.board}'
-    device_tree = args.device_tree or BOARDS / args.board / 'resources/ios12' / f'DeviceTree.{args.board}'
+    profile = board_profile(args.board)
+    kernelcache = args.kernelcache or ROOT / profile['workspace'] / 'output' / f'kernelcache.{args.board}'
+    device_tree = args.device_tree or ROOT / profile['device_tree']
     report = audit(args.ios12, args.source or mother_kernelcache(), kernelcache, device_tree, args.board)
     print(json.dumps(report, indent=2, ensure_ascii=False))
     return 1 if report['problems'] else 0

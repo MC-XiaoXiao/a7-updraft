@@ -65,14 +65,17 @@ def main(arguments=None):
     parser.add_argument('--output-directory', type=Path, required=True)
     args = parser.parse_args(arguments)
     release = ios_profile()
-    hardware_path = args.hardware_tree or ROOT / board_profile(args.board, release['version'])['device_tree']
+    profile = board_profile(args.board, release['version'])
+    hardware_path = args.hardware_tree or ROOT / profile['device_tree']
     hardware = hardware_path.read_bytes()
     software = args.software_fragment.read_bytes()
     candidate = compose(hardware, software)
     updates = []
-    for profile in release['patches'].get('device_tree', ()):
-        document = json.loads((ROOT / profile).read_text())
-        rules = [*document.get('default', ()), *document.get('boards', {}).get(args.board.lower(), ())]
+    for path in release['patches'].get('device_tree', ()):
+        document = json.loads((ROOT / path).read_text())
+        rules = [*document.get('default', ()),
+                 *document.get('families', {}).get(profile.get('family'), ()),
+                 *document.get('boards', {}).get(args.board.lower(), ())]
         for patch in rules:
             value = bytes.fromhex(patch['hex'])
             candidate = set_property(candidate, patch['path'], patch['property'], value)

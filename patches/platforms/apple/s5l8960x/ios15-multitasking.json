@@ -1,6 +1,14 @@
 {
-  "boards": {
-    "j85map": [
+  "families": {
+    "ipad-air-a7": [
+      {
+        "path": "/product",
+        "property": "ui-pinned-app",
+        "hex": "",
+        "purpose": "Select the stock iPad multi-app switcher path used by the 19H422 J96 device tree"
+      }
+    ],
+    "ipad-mini-a7": [
       {
         "path": "/product",
         "property": "ui-pinned-app",

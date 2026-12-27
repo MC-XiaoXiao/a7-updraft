@@ -1,0 +1,69 @@
+{
+  "variables": {
+    "board_source": "iphone"
+  },
+  "sources": {
+    "iphone": {
+      "type": "tar",
+      "path": "boards/apple/{board}/resources/ios12/System.tar.gz",
+      "board": "{board}",
+      "build": "{ios12_build}"
+    },
+    "camera": {
+      "type": "directory",
+      "path": "drivers/camera/resources/N51",
+      "board": "n51ap",
+      "build": "17H35"
+    }
+  },
+  "default_groups": ["board", "touch", "audio", "camera", "wifi", "motion", "wallpaper"],
+  "groups": {
+    "board": {
+      "source": "iphone",
+      "paths": [
+        "System/Library/LaunchDaemons/com.apple.jetsamproperties.{board_code}.plist"
+      ],
+      "files": [
+        {
+          "source_path": "System/Library/Watchdog/ThermalMonitor.bundle/{board_code}AP.bundle/Info.plist",
+          "path": "System/Library/ThermalMonitor/{board_code}AP-Info.plist"
+        }
+      ],
+      "directories": [
+        "System/Library/PrivateFrameworks/ACTFramework.framework/{board_code}",
+        "System/Library/ProductDocuments/RegulatoryImages"
+      ]
+    },
+    "touch": {
+      "source": "iphone",
+      "paths": ["usr/share/firmware/multitouch/{board_code}.mtprops"]
+    },
+    "audio": {
+      "source": "iphone",
+      "directories": ["Library/Audio/Tunings/{board_code}"]
+    },
+    "camera": {
+      "source": "iphone",
+      "directories": ["System/Library/Frameworks/MediaToolbox.framework/{board_code}"],
+      "files": [
+        {
+          "source_path": "System/Library/Frameworks/MediaToolbox.framework/{board_code}/CameraSetup.plist",
+          "path": "{camera_framework}/{board_code}/CameraSetup.plist"
+        },
+        {
+          "source": "camera",
+          "source_path": "AVCaptureSession.plist",
+          "path": "{camera_framework}/{board_code}/AVCaptureSession.plist",
+          "uid": 0,
+          "gid": 0,
+          "mode": "0644"
+        }
+      ]
+    },
+    "wifi": {
+      "source": "iphone",
+      "manifest": "boards/apple/{board}/resources/ios12/WiFiFirmware.json",
+      "manifest_key": "files"
+    }
+  }
+}

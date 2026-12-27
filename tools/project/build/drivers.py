@@ -62,6 +62,9 @@ def selection_paths(profile: dict) -> dict[str, Path]:
     paths = {'common': COMMON_DRIVERS, 'platform': PLATFORMS / profile['soc'] / 'Drivers.json'}
     if 'base_board_drivers' in profile:
         paths['base_board'] = ROOT / profile['base_board_drivers']
+    for cap, rel in profile.get('capability_drivers', {}).items():
+        if profile.get('capabilities', {}).get(cap):
+            paths[f'capability:{cap}'] = ROOT / rel
     if 'drivers' in profile:
         paths['board'] = ROOT / profile['drivers']
     return paths
