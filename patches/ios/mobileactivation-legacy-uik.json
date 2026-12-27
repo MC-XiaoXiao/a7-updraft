@@ -1,0 +1,18 @@
+{
+  "description": "Bridge iOS 15+ mobileactivationd system UIK lifecycle to legacy SEP SEA reference keys when native system UIK is unsupported",
+  "path": "/usr/libexec/mobileactivationd",
+  "strategy": "mobileactivation_legacy_uik",
+  "append_dylib": "/usr/lib/libLegacyUIK.dylib",
+  "helper": {
+    "source": "patches/ios/sources/mobileactivation-legacy-uik.m",
+    "install_path": "/usr/lib/libLegacyUIK.dylib",
+    "cflags": ["-fobjc-arc", "-Os"],
+    "ldflags": [
+      "-dynamiclib",
+      "-Wl,-undefined,dynamic_lookup,-no_fixup_chains",
+      "-framework", "Foundation",
+      "-framework", "Security",
+      "-framework", "IOKit"
+    ]
+  }
+}

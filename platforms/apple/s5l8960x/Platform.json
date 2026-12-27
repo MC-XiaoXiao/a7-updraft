@@ -20,5 +20,10 @@
   "board_registry": "boards/apple/A7.json",
   "default_board": "n51ap",
   "patch_dir": "patches/platforms/apple/s5l8960x",
+  "patches": {
+    "binaries": [
+      "patches/ios/mobileactivation-legacy-uik.json"
+    ]
+  },
   "kernel_config": "platforms/apple/s5l8960x/kernel/configs/default.json"
 }

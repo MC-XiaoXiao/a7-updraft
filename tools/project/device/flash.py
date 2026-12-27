@@ -1161,6 +1161,7 @@ def prepare(args) -> dict:
         bin_root = bin_dir / 'root'
         if bin_root.exists():
             shutil.rmtree(bin_root)
+        bin_root.mkdir(parents=True, exist_ok=True)
         target_specs = [(recipe_path, _load(recipe_path)['path']) for recipe_path in binary_recipes]
         stock_bins = _stock(ipsw, mother, [path for _, path in target_specs])
         for recipe_path, target_path in target_specs:
@@ -1168,7 +1169,9 @@ def prepare(args) -> dict:
             stock_file = bin_dir / 'stock' / rel
             _put(stock_file, stock_bins[target_path], 0o755)
             with (layers / f'{recipe_path.stem}.log').open('w') as log, contextlib.redirect_stdout(log):
-                binary_patch.apply_profile(stock_file, bin_root / rel, recipe_path)
+                binary_patch.apply_profile(
+                    stock_file, bin_root / rel, recipe_path, root=bin_root, release=release,
+                )
         roots.append(bin_root)
 
     sources = system.system_configuration(board, release['version'])['sources']

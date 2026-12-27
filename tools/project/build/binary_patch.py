@@ -129,9 +129,200 @@ def append_dylib(data, name, sections):
     struct.pack_into('<II', data, 16, count + 1, length + size)
 
 
+def _cfstring_xrefs(image, text: dict, needle: bytes) -> list[int]:
+    from project.abi.core import adrp_target
+
+    pos = image.data.find(needle)
+    if pos < 0:
+        return []
+    va = image.address(pos)
+    cstr_len = len(needle.rstrip(b'\0'))
+    cf_vas = set()
+    for sec_name in ('__DATA_CONST/__cfstring', '__DATA/__cfstring'):
+        try:
+            cf = image.section(sec_name)
+        except StopIteration:
+            continue
+        cfraw = image.read(cf['vm'], cf['size'])
+        for i in range(0, len(cfraw) - 31, 32):
+            ptr, length = struct.unpack_from('<QQ', cfraw, i + 16)
+            if length == cstr_len and (ptr == va or (ptr & 0xffffffff) in (va & 0xffffffff, pos)):
+                cf_vas.add(cf['vm'] + i)
+    if not cf_vas:
+        return []
+    raw = image.read(text['vm'], text['size'])
+    hits = []
+    for index in range(0, len(raw) - 4, 4):
+        i1 = struct.unpack_from('<I', raw, index)[0]
+        if (i1 & 0x9f000000) != 0x90000000:
+            continue
+        pc = text['vm'] + index
+        page = adrp_target(pc, i1)
+        i2 = struct.unpack_from('<I', raw, index + 4)[0]
+        if (i2 & 0xffc00000) == 0x91000000 and ((i2 >> 5) & 0x1f) == (i1 & 0x1f):
+            target = page + ((i2 >> 10) & 0xfff)
+            if target in cf_vas:
+                hits.append(pc)
+    return hits
+
+
+def _encode_branch(pc: int, target: int, *, link: bool = False) -> bytes:
+    delta = target - pc
+    if delta % 4 or not -(1 << 27) <= delta < (1 << 27):
+        raise ValueError(f'branch out of range: {pc:#x} -> {target:#x}')
+    return struct.pack('<I', (0x94000000 if link else 0x14000000) | ((delta >> 2) & 0x3ffffff))
+
+
+def resolve_mobileactivation_legacy_uik(data: bytes) -> list[tuple[int, bytes]] | None:
+    """Dynamically redirect mobileactivationd's UIK lookup to the legacy-SEP SEA helper.
+
+    Returns None when the image does not import _SecKeyCopySystemKey (e.g. iOS 13/14).
+    Supports both the iOS 15 copy_uik(BOOL committed, BOOL *is_legacy, NSError **error)
+    ABI and the iOS 16+ copy_uik(uint32_t keyType, NSData **pubKey, NSError **error)
+    + security_committed_uik_is_legacy(NSError **error) split ABI.
+    """
+    from project.abi.core import branch_target
+    from project.build.macho_locations import Image
+    from project.dyld.image import function_starts, stub_symbols
+
+    stubs = stub_symbols(data)
+    sck_stubs = [pc for pc, sym in stubs.items() if sym == '_SecKeyCopySystemKey']
+    if not sck_stubs:
+        return None
+    if len(sck_stubs) != 1:
+        raise ValueError(f'expected one _SecKeyCopySystemKey stub, found {len(sck_stubs)}')
+    sck_stub = sck_stubs[0]
+    if not any(sym == '_IOConnectCallMethod' for sym in stubs.values()):
+        raise ValueError('mobileactivationd does not import _IOConnectCallMethod')
+
+    image = Image(data)
+    text = image.section('__TEXT/__text')
+    starts = sorted(function_starts(data))
+
+    def fn_bounds(pc: int) -> tuple[int, int]:
+        start = max(s for s in starts if s <= pc)
+        end = next((s for s in starts if s > start), text['vm'] + text['size'])
+        return start, end
+
+    def calls_in(start: int, end: int, target: int) -> list[int]:
+        raw = image.read(start, end - start)
+        found = []
+        for off in range(0, len(raw), 4):
+            w = struct.unpack_from('<I', raw, off)[0]
+            if (w & 0xfc000000) == 0x94000000 and branch_target(start + off, w) == target:
+                found.append(start + off)
+        return found
+
+    uik_xrefs = _cfstring_xrefs(image, text, b'Failed to query UIK.\0')
+    candidates = {}
+    for pc in uik_xrefs:
+        start, end = fn_bounds(pc)
+        sck_calls = calls_in(start, end, sck_stub)
+        if sck_calls:
+            candidates[start] = (end, sck_calls)
+    if len(candidates) != 1:
+        raise ValueError(f'expected one copy_uik function, found {len(candidates)}')
+    (copy_start, (copy_end, sck_calls)), = candidates.items()
+    copy_words = [image.word(pc) for pc in range(copy_start, copy_end, 4)]
+
+    # ABI A (iOS 15): copy_uik(BOOL committed, BOOL *is_legacy, NSError **error)
+    # Checks cmp w0, #0 and clears *is_legacy (strb wzr, [xN]) before bl _SecKeyCopySystemKey.
+    has_cmp_w0_zero = 0x7100001f in copy_words[:32]
+    has_clear_legacy = any(
+        any((image.word(pc) & 0xffc0001f) == 0x3900001f for pc in range(max(copy_start, call - 32), call, 4))
+        for call in sck_calls
+    )
+    if has_cmp_w0_zero and has_clear_legacy:
+        # orr w0, w0, #0x40000000 ; b _SecKeyCopySystemKey
+        patch = struct.pack('<I', 0x32020000) + _encode_branch(copy_start + 4, sck_stub)
+        return [(image.offset(copy_start), patch)]
+
+    # ABI B (iOS 16+): copy_uik(uint32_t keyType, NSData **pubKey, NSError **error)
+    # Checks cmp w0, #2 ; b.ne <sck_block>, then calls security_committed_uik_is_legacy().
+    pem_fns = {fn_bounds(pc)[0] for pc in _cfstring_xrefs(image, text, b'Library/uik/uik.pem\0')}
+    for idx in range(min(32, len(copy_words) - 1)):
+        if copy_words[idx] != 0x7100081f:  # cmp w0, #2
+            continue
+        bne_pc = copy_start + (idx + 1) * 4
+        bne = copy_words[idx + 1]
+        if (bne & 0xff00001f) != 0x54000001:  # b.ne
+            continue
+        disp19 = (bne >> 5) & 0x7ffff
+        if disp19 & 0x40000:
+            disp19 -= 0x80000
+        sck_block = bne_pc + (disp19 << 2)
+        if not any(sck_block <= call < sck_block + 32 for call in sck_calls):
+            continue
+        is_legacy_fn = None
+        for probe in range(bne_pc + 4, min(copy_end, bne_pc + 32), 4):
+            w = image.word(probe)
+            if (w & 0xfc000000) == 0x94000000:
+                target = branch_target(probe, w)
+                if target in pem_fns and target != copy_start:
+                    is_legacy_fn = target
+                    break
+        if is_legacy_fn is not None:
+            return [
+                (image.offset(bne_pc), _encode_branch(bne_pc, sck_block)),
+                (image.offset(is_legacy_fn), struct.pack('<II', 0x52800020, 0xd65f03c0)),
+            ]
+
+    raise ValueError(f'unrecognized copy_uik ABI at {copy_start:#x}')
+
+
+def build_helper_dylib(spec: dict, output: Path, *, release: dict | None = None) -> dict:
+    """Compile a declarative helper dylib for a binary patch profile."""
+    import shutil
+    import subprocess
+    from project import ROOT
+    from project.build import context
+
+    rel = release or context.RELEASE
+    sdk_ver = str(rel['sdk'])
+    sdk_dir = ROOT / 'tools/sdk' / rel['sdk_source']['directory']
+    min_ios = f"{rel['major']}.0"
+    compiler = shutil.which('clang')
+    linker = shutil.which('ld64.lld')
+    if not compiler or not linker:
+        raise RuntimeError('clang and ld64.lld are required to build binary patch helper dylibs')
+
+    source = ROOT / spec['source']
+    install_name = spec['install_path']
+    output.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        compiler,
+        f'--target=arm64-apple-ios{min_ios}',
+        '-isysroot', str(sdk_dir),
+        '-Wall', '-Wextra', '-Werror',
+        *spec.get('cflags', []),
+        f'--ld-path={linker}',
+        f'-Wl,-platform_version,ios,{min_ios},{sdk_ver},-adhoc_codesign',
+        '-Wl,-install_name,' + install_name,
+        *spec.get('ldflags', []),
+        str(source),
+        '-o', str(output),
+    ]
+    subprocess.run(cmd, check=True)
+    output.chmod(0o755)
+    raw = output.read_bytes()
+    from project.dyld.image import commands as macho_commands
+    from project.dyld.recover import layout
+    if any(kind == 0x80000034 for _, kind, _ in macho_commands(raw)):
+        raise ValueError(f'helper dylib unexpectedly contains LC_DYLD_CHAINED_FIXUPS: {output}')
+    if struct.unpack_from('<I', raw, 24)[0] & 0x80000000:
+        raise ValueError(f'helper dylib unexpectedly sets MH_DYLIB_IN_CACHE: {output}')
+    _, secs = layout(raw)
+    if not any(s['name'] == '__interpose' and s['size'] > 0 for s in secs):
+        raise ValueError(f'helper dylib is missing __interpose section: {output}')
+    return dict(path=str(output), install_path=install_name, sha256=hashlib.sha256(raw).hexdigest())
+
+
+
 def resolve_profile(data, profile):
     from project.dyld.recover import layout
 
+    if profile.get('strategy') == 'mobileactivation_legacy_uik':
+        return profile, resolve_mobileactivation_legacy_uik(data)
     if 'anchors' in profile:
         from project.build.macho_locations import resolve_recipe
         return profile, resolve_recipe(data, profile)
@@ -157,12 +348,15 @@ def resolve_profile(data, profile):
     raise mismatch
 
 
-def apply_profile(source: Path, output: Path, profile_path: Path) -> dict:
+def apply_profile(source: Path, output: Path, profile_path: Path, *,
+                  root: Path | None = None, release: dict | None = None) -> dict:
     import json
     from project.dyld.recover import layout
 
     data = bytearray(source.read_bytes())
     profile, edits = resolve_profile(data, json.loads(profile_path.read_text()))
+    if edits is None:
+        return dict(profile=str(profile_path), output=str(output), applied=False, patch_count=0)
     dependency = profile.get('append_dylib')
     for offset, after in edits:
         data[offset:offset + len(after)] = after
@@ -192,8 +386,17 @@ def apply_profile(source: Path, output: Path, profile_path: Path) -> dict:
         values.update(entitlements.get('set', {}))
     hashes = sign(output, update_entitlements=update_entitlements if entitlements else None)
     output.chmod(0o755)
-    return dict(profile=str(profile_path), output=str(output), sha256=hashlib.sha256(output.read_bytes()).hexdigest(),
-                cdhashes=hashes, patch_count=len(edits) + (2 if dependency else 0))
+    helper_result = None
+    if 'helper' in profile and root is not None:
+        helper_spec = profile['helper']
+        helper_out = root / helper_spec['install_path'].lstrip('/')
+        helper_result = build_helper_dylib(helper_spec, helper_out, release=release)
+    result = dict(profile=str(profile_path), output=str(output), applied=True,
+                  sha256=hashlib.sha256(output.read_bytes()).hexdigest(),
+                  cdhashes=hashes, patch_count=len(edits) + (2 if dependency else 0))
+    if helper_result is not None:
+        result['helper'] = helper_result
+    return result
 
 
 def main(argv=None):

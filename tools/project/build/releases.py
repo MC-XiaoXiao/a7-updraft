@@ -135,13 +135,19 @@ def ios_profile(version=None):
     platform_config = platform / 'ios' / (series_key + '.json')
     platform_release = json.loads(platform_config.read_text())
     release = _merge(common, platform_release)
+    platform_patches = defaults.get('patches', {})
     release['patch_scopes'] = {'ios': common.get('patches', {}),
                                'platform': platform_release.get('patches', {})}
     kinds = dict.fromkeys(('kernel', 'system', 'device_tree', *common.get('patches', {}),
-                           *platform_release.get('patches', {})))
-    release['patches'] = {kind: [*common.get('patches', {}).get(kind, []),
-                                 *platform_release.get('patches', {}).get(kind, [])]
-                          for kind in kinds}
+                           *platform_patches, *platform_release.get('patches', {})))
+    release['patches'] = {
+        kind: list(dict.fromkeys([
+            *common.get('patches', {}).get(kind, []),
+            *platform_patches.get(kind, []),
+            *platform_release.get('patches', {}).get(kind, []),
+        ]))
+        for kind in kinds
+    }
 
     mother = defaults['mother']
     donors = defaults.get('donors', {})
