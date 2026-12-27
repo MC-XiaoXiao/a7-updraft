@@ -57,6 +57,8 @@ Launches a bilingual (English / Simplified Chinese; override with `A7_LANG=en|zh
 
 Useful `flash` subcommands: `ipsw {status,download,import}`, `install --resume`, `update-system`, `volumes {list,unmount,delete}`, and `status`. For standalone kernel/driver builds, use `build {kernel,drivers,kernelcache,system}` and `verify kernelcache` with `--ios` (`13.7`, `14.8`, `15.8.8`) and `--board`.
 
+`flash prepare` automatically fetches the latest CI-built XNU kernel and rebuilt kexts from GitHub Releases (`prebuilt-latest`) by default, skipping local kernel/driver compilation and linking `kernelcache.<board>` locally against your IPSW. Pass `--no-prebuilt` (or `--rebuild` / `A7_NO_PREBUILT=1`) to build locally, or run `./project.sh --ios 13.7 prebuilt {status,fetch}` directly.
+
 ## Credits
 
 - Apple for [XNU](https://github.com/apple-oss-distributions/xnu) and the [LLVM project](https://llvm.org/) for the compiler toolchain.

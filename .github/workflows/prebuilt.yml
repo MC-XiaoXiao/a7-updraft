@@ -1,0 +1,252 @@
+name: Prebuilt A7 Kernel & Kexts
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'patches/kernel/**'
+      - 'patches/platforms/**'
+      - 'patches/host/**'
+      - 'kernel/configs/**'
+      - 'drivers/**'
+      - 'abi/**'
+      - 'ios/**'
+      - 'boards/**/Drivers.json'
+      - 'boards/apple/A7.json'
+      - 'platforms/apple/s5l8960x/Drivers.json'
+      - 'platforms/apple/s5l8960x/Platform.json'
+      - 'platforms/apple/s5l8960x/ios/**'
+      - 'platforms/apple/s5l8960x/kernel/**'
+      - 'platforms/apple/s5l8960x/resources/ios12/**'
+      - 'tools/dependencies-a7.json'
+      - 'tools/kernelcache_patcher/**'
+      - 'tools/project/abi/**'
+      - 'tools/project/build/**'
+      - '.github/workflows/prebuilt.yml'
+  workflow_dispatch:
+    inputs:
+      ios:
+        description: 'iOS version to build'
+        type: choice
+        default: 'all'
+        options:
+          - 'all'
+          - '13.7'
+          - '14.8'
+          - '15.8.8'
+      publish:
+        description: 'Publish artifacts to GitHub Release (prebuilt-latest)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prebuilt-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      versions: ${{ steps.select.outputs.versions }}
+    steps:
+      - id: select
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.ios }}" != "all" ]; then
+            echo 'versions=["${{ inputs.ios }}"]' >> "$GITHUB_OUTPUT"
+          else
+            echo 'versions=["13.7","14.8","15.8.8"]' >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        ios: ${{ fromJson(needs.plan.outputs.versions) }}
+    steps:
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/.ghcup
+          df -h
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies and LLVM
+        id: llvm
+        run: |
+          sudo apt-get update
+          LLVM_VER=19
+          if ! apt-cache show "clang-${LLVM_VER}" >/dev/null 2>&1; then
+            LLVM_VER=18
+          fi
+          echo "Using LLVM ${LLVM_VER}"
+          echo "version=${LLVM_VER}" >> "$GITHUB_OUTPUT"
+          sudo apt-get install -y --no-install-recommends \
+            ca-certificates curl git patch make cmake ninja-build \
+            autoconf automake libtool pkg-config \
+            bison flex m4 perl zstd \
+            python3 python3-venv python3-pip \
+            libbsd-dev uuid-dev zlib1g-dev libssl-dev libxml2-dev \
+            libedit-dev libffi-dev libzstd-dev libncurses-dev \
+            libtinyxml2-dev libcapstone-dev \
+            "clang-${LLVM_VER}" "llvm-${LLVM_VER}" "llvm-${LLVM_VER}-dev" \
+            "libclang-${LLVM_VER}-dev" "lld-${LLVM_VER}"
+          echo "/usr/lib/llvm-${LLVM_VER}/bin" >> "$GITHUB_PATH"
+          printf '/usr/lib/llvm-%s/lib\n/usr/local/lib\n' "$LLVM_VER" | sudo tee /etc/ld.so.conf.d/a7-prebuilt.conf >/dev/null
+          sudo ldconfig
+
+      - name: Cache libkeystone
+        id: cache-keystone
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/keystone
+          key: keystone-0.9.2-ubuntu-24.04-aarch64-v1
+
+      - name: Build and install libkeystone
+        run: |
+          if [ "${{ steps.cache-keystone.outputs.cache-hit }}" != "true" ]; then
+            mkdir -p /tmp/keystone-build
+            curl -fLsS https://github.com/keystone-engine/keystone/archive/refs/tags/0.9.2.tar.gz \
+              | tar -xz -C /tmp/keystone-build --strip-components=1
+            cmake -S /tmp/keystone-build -B /tmp/keystone-build/build -G Ninja \
+              -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+              -DCMAKE_C_COMPILER=gcc \
+              -DCMAKE_CXX_COMPILER=g++ \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DBUILD_SHARED_LIBS=ON \
+              -DBUILD_LIBS_ONLY=ON \
+              -DLLVM_TARGETS_TO_BUILD=AArch64 \
+              -DCMAKE_INSTALL_PREFIX="$HOME/.local/keystone"
+            cmake --build /tmp/keystone-build/build -j "$(nproc)"
+            cmake --install /tmp/keystone-build/build
+            rm -rf /tmp/keystone-build
+          fi
+          sudo cp -a "$HOME/.local/keystone/." /usr/local/
+          sudo ldconfig
+
+      - name: Cache host toolchain and SDK
+        uses: actions/cache@v4
+        with:
+          path: |
+            tools/prefix
+            tools/sdk
+            tools/cache
+            tools/venv
+            build/deps
+            build/host/kernelcache_patcher
+          key: toolchain-v1-u2404-llvm${{ steps.llvm.outputs.version }}-ios${{ matrix.ios }}-${{ hashFiles('tools/dependencies-a7.json', 'ios/Versions.json', 'ios/*.json', 'platforms/apple/s5l8960x/sources.json', 'patches/host/**', 'tools/kernelcache_patcher/**') }}
+          restore-keys: |
+            toolchain-v1-u2404-llvm${{ steps.llvm.outputs.version }}-ios${{ matrix.ios }}-
+
+      - name: Bootstrap toolchain
+        run: ./project.sh --ios "${{ matrix.ios }}" bootstrap -j "$(nproc)"
+
+      - name: Build and verify XNU kernel
+        run: ./project.sh --ios "${{ matrix.ios }}" build kernel -j "$(nproc)"
+
+      - name: Fetch mother iPad5,1 kernelcache
+        id: mother
+        run: |
+          out=$(./project.sh --ios "${{ matrix.ios }}" prebuilt fetch-mother-kc)
+          echo "$out"
+          kc=$(python3 -c 'import json,sys; print(json.loads(sys.stdin.read())["kernelcache"])' <<< "$out")
+          echo "kernelcache=$kc" >> "$GITHUB_OUTPUT"
+
+      - name: Compile kexts and package prebuilt archive
+        run: |
+          ./project.sh --ios "${{ matrix.ios }}" prebuilt pack \
+            --source "${{ steps.mother.outputs.kernelcache }}" \
+            --output-directory "dist/ios-${{ matrix.ios }}" \
+            -j "$(nproc)"
+
+      - name: Verify portable prebuilt install and kernelcache link (n51ap)
+        run: |
+          ./project.sh --ios "${{ matrix.ios }}" prebuilt install \
+            "dist/ios-${{ matrix.ios }}/a7-updraft-prebuilt-ios${{ matrix.ios }}.tar.gz" \
+            --board n51ap
+          ./project.sh --ios "${{ matrix.ios }}" build kernelcache \
+            --board n51ap \
+            --source "${{ steps.mother.outputs.kernelcache }}" \
+            -j "$(nproc)"
+
+      - name: Upload iOS ${{ matrix.ios }} prebuilt artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: prebuilt-ios-${{ matrix.ios }}
+          path: |
+            dist/ios-${{ matrix.ios }}/a7-updraft-prebuilt-ios${{ matrix.ios }}.tar.gz
+            dist/ios-${{ matrix.ios }}/a7-updraft-prebuilt-ios${{ matrix.ios }}.json
+          retention-days: 14
+
+  release:
+    needs: [plan, build]
+    if: github.event_name != 'workflow_dispatch' || inputs.publish == true
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RELEASE_TAG: prebuilt-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download built artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: prebuilt-ios-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Fetch existing manifest for partial rebuilds
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.ios }}" != "all" ]; then
+            gh release download "$RELEASE_TAG" \
+              --pattern "prebuilt-manifest.json" \
+              --dir /tmp/existing-manifest || true
+          fi
+
+      - name: Build prebuilt-manifest.json and SHA256SUMS
+        run: |
+          extra=()
+          if [ -f /tmp/existing-manifest/prebuilt-manifest.json ]; then
+            extra+=(--existing-manifest /tmp/existing-manifest/prebuilt-manifest.json)
+          fi
+          ./project.sh prebuilt index \
+            --output-directory release-assets \
+            --repo "${{ github.repository }}" \
+            --tag "$RELEASE_TAG" \
+            "${extra[@]}" \
+            release-assets/a7-updraft-prebuilt-ios*.json
+
+      - name: Publish rolling GitHub Release
+        run: |
+          short_sha="${GITHUB_SHA::12}"
+          notes="Automated prebuilt XNU kernels and rebuilt A7 kexts built from commit \`${short_sha}\`."
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -f "$RELEASE_TAG" "$GITHUB_SHA"
+          git push -f origin "refs/tags/$RELEASE_TAG"
+
+          files=(
+            release-assets/prebuilt-manifest.json
+            release-assets/SHA256SUMS
+            release-assets/a7-updraft-prebuilt-ios*.tar.gz
+          )
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "${files[@]}" --clobber
+            gh release edit "$RELEASE_TAG" \
+              --title "Prebuilt A7 Kernel & Kexts (latest)" \
+              --notes "$notes" \
+              --prerelease
+          else
+            gh release create "$RELEASE_TAG" "${files[@]}" \
+              --title "Prebuilt A7 Kernel & Kexts (latest)" \
+              --notes "$notes" \
+              --prerelease
+          fi
