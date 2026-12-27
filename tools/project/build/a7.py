@@ -53,9 +53,11 @@ def bootstrap(jobs):
     if 'UNIXNU_CLANG_RESOURCE_DIR' not in (source / 'iig.cpp').read_text():
         native.run(['patch', '-d', source, '-p1', '--batch', '--forward',
                     '-i', state.ROOT / 'patches/host/iig-port-darwin-target.patch'])
-    flags = shlex.split(subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags'], text=True))
-    native.run([native.host('clang++'), *flags, '-std=c++17', '-O2', source / 'iig.cpp',
-                '-lclang', '-ldl', '-o', state.PREFIX / 'libexec/iig-6153'])
+    iig_bin = state.PREFIX / 'libexec/iig-6153'
+    if not iig_bin.is_file() or iig_bin.stat().st_mtime < (source / 'iig.cpp').stat().st_mtime:
+        flags = shlex.split(subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags'], text=True))
+        native.run([native.host('clang++'), *flags, '-std=c++17', '-O2', source / 'iig.cpp',
+                    '-lclang', '-ldl', '-o', iig_bin])
     cache.build_patcher(jobs, state.BUILD / 'logs/bootstrap.log')
     kernel.ensure_source()
 

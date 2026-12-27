@@ -293,8 +293,9 @@ def build_sources(source_image: Path, kernel: Path, directory: Path, selected: l
     return bundles, bindings
 
 
-def prepare(source: Path, directory: Path, rebuilt: list[Path], roots: list[str], *, dry_run: bool = False) -> dict:
-    metadata, kexts = inspect(source)
+def prepare(source: Path, directory: Path, rebuilt: list[Path], roots: list[str], *,
+            dry_run: bool = False, inspected: tuple[dict, list[dict]] | None = None) -> dict:
+    metadata, kexts = inspect(source) if inspected is None else inspected
     providers = {k["CFBundleIdentifier"]: k for k in kexts}
     local = {}
     for bundle in rebuilt:

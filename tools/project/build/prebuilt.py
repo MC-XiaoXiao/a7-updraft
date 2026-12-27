@@ -16,6 +16,7 @@ import urllib.request
 
 from project import ROOT
 from project.abi.adapters import manifest_metadata
+from project.analysis.kernelcache import inspect as inspect_kernelcache
 from project.build import context
 from project.build.drivers import (
     compile_kexts,
@@ -159,6 +160,7 @@ def _stage_board_manifest(
     board: str,
     release: dict,
     source_image: Path,
+    inspected: tuple[dict, list[dict]],
     kernel_sha: str,
     selected_names: list[str],
     bundle_map: dict[str, Path],
@@ -172,7 +174,7 @@ def _stage_board_manifest(
     roots = [name for name in plan['roots'] if name not in (replaced_native or ())]
     bundles = [bundle_map[name] for name in selected_names]
     dest_dir.mkdir(parents=True, exist_ok=True)
-    record = prepare(source_image, dest_dir, bundles, roots, dry_run=True)
+    record = prepare(source_image, dest_dir, bundles, roots, dry_run=True, inspected=inspected)
 
     symbols: dict[str, int] = {}
     for name in selected_names:
@@ -317,12 +319,14 @@ def pack_ios(
             dbg_kexts.mkdir()
             shutil.copytree(debug_bundle, dbg_kexts / debug_bundle.name)
 
+        inspected = inspect_kernelcache(source_image)
         for board in board_list:
             selected = plans[board]['drivers']
             _stage_board_manifest(
                 board,
                 release,
                 source_image,
+                inspected,
                 kernel_unstripped_sha,
                 selected,
                 bundle_map,
@@ -337,6 +341,7 @@ def pack_ios(
                     board,
                     release,
                     source_image,
+                    inspected,
                     kernel_unstripped_sha,
                     dbg_selected,
                     dbg_bmap,

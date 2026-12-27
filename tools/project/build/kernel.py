@@ -1,4 +1,5 @@
 """Common make arguments and source bootstrap for the A7 kernel build."""
+import os
 from pathlib import Path
 import shlex
 import subprocess
@@ -27,8 +28,10 @@ def ensure_source(destination: Path | None = None, *, xnu: str | None = None) ->
         subprocess.run(['tar', '-xzf', cache, '-C', staging], check=True)
         tree = next(staging.iterdir())
         patch_dir = build_state.ROOT / 'patches/kernel' / tag
+        git_env = {k: v for k, v in os.environ.items() if k not in ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE')}
+        git_env['GIT_CEILING_DIRECTORIES'] = str(staging.resolve())
         for patch in sorted(patch_dir.glob('*.patch')):
-            subprocess.run(['git', 'apply', str(patch)], cwd=tree, check=True)
+            subprocess.run(['git', 'apply', str(patch)], cwd=tree, env=git_env, check=True)
         tree.replace(target)
     return target
 

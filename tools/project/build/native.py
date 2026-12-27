@@ -154,6 +154,8 @@ def aliases():
 
 
 def bootstrap_python_dependencies(manifest):
+    if os.environ.get('A7_SKIP_DYLD_VENV', '').strip().lower() in ('1', 'true', 'yes'):
+        return
     for name, spec in manifest.items():
         if 'python_environment' not in spec:
             continue
@@ -392,7 +394,8 @@ def shim(name, args):
                 print(build_state.PREFIX / 'libexec/migcom')
             elif (build_state.BIN / tool).exists():
                 print(build_state.BIN / tool)
-            elif tool in ('embedded_device_map', 'ctfconvert', 'ctfmerge', 'ctfdump', 'codesign_allocate', 'dsymutil', 'docc'):
+            elif tool in ('embedded_device_map', 'ctfconvert', 'ctfmerge', 'ctfdump',
+                          'codesign_allocate', 'dsymutil', 'docc', 'scan-build'):
                 print(host('false'))
             else:
                 print(host(tool))
