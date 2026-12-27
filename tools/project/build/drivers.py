@@ -392,7 +392,7 @@ def main(argv=None) -> int:
     selected = plan['drivers']
     variants = dict(request.split('=', 1) for request in args.driver_variant)
     if args.usb_debug_peripheral:
-        if 'A7DebugUSB' not in selected or args.plan_only:
+        if 'A7DebugUSB' not in selected:
             parser.error('--usb-debug-peripheral requires --driver A7DebugUSB')
         variants['A7DebugUSB'] = 'peripheral'
     base = None
@@ -470,8 +470,18 @@ def main(argv=None) -> int:
             bindings = directory / 'native-symbols.txt'
             bindings.write_text('\n'.join(parts))
     record = prepare(args.source, directory, [*bundles, *args.rebuilt], roots, dry_run=args.plan_only)
-    if replaced.intersection(row['bundle'] for row in record['members']):
+    member_ids = {row['bundle'] for row in record['members']}
+    if replaced & member_ids:
         raise ValueError('driver variant retained a replaced native provider')
+    for entry in configuration()['drivers']:
+        conflicts = set(entry.get('conflicts_with', ()))
+        if not conflicts:
+            continue
+        identifier = plistlib.loads(info_plist(entry).read_bytes())['CFBundleIdentifier']
+        present = sorted(conflicts & member_ids)
+        if identifier in member_ids and present:
+            hint = ' (use --usb-debug-peripheral to replace only the native USB device controller)' if entry['name'] == 'A7DebugUSB' else ''
+            raise ValueError(f"conflicting drivers in package: {identifier} conflicts with {', '.join(present)}{hint}")
     if args.usb_debug_peripheral:
         record['usb_debug_peripheral'] = True
     if base:
