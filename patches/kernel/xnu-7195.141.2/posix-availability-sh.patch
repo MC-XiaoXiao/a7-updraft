@@ -1,0 +1,13 @@
+diff --git a/bsd/sys/make_posix_availability.sh b/bsd/sys/make_posix_availability.sh
+index 7a1bb09..94885ce 100755
+--- a/bsd/sys/make_posix_availability.sh
++++ b/bsd/sys/make_posix_availability.sh
+@@ -22,7 +22,7 @@
+ # @APPLE_OSREFERENCE_LICENSE_HEADER_END@
+ #
+ 
+-function usage() {
++usage() {
+     echo "Usage: $0 <output>" 1>&2
+     exit 1
+ }

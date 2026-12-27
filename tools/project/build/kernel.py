@@ -40,6 +40,7 @@ def make_args(jobs):
     from project.build import native as _component_native
     release = build_state.RELEASE
     values = {
+        'SHELL': '/bin/bash',
         'SYSCTL_HW_PHYSICALCPU': jobs, 'SYSCTL_HW_LOGICALCPU': jobs,
         'MEMORY_SIZE': 8589934592, 'MAKEJOBS': f'-j{jobs}',
         'SDKROOT': 'iphoneos', 'SDKROOT_RESOLVED': build_state.SDK, 'HOST_SDKROOT_RESOLVED': '/',
