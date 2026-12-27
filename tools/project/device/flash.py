@@ -679,8 +679,12 @@ def _installed_systems_for(board: str, chip: str | None = None) -> list[dict]:
     return items
 
 
-def _bluetooth_source(board: str, override: Path | None) -> tuple[Path | None, dict[str, bytes]]:
-    names = ['/usr/sbin/bluetoothd', '/usr/sbin/BlueTool']
+def _bluetooth_source(
+    board: str,
+    override: Path | None,
+    names: list[str] | None = None,
+) -> tuple[Path | None, dict[str, bytes]]:
+    requested = names or ['/usr/sbin/bluetoothd', '/usr/sbin/BlueTool']
     last_error = None
     for candidate in dict.fromkeys((board, *BOARDS)):
         try:
@@ -688,17 +692,18 @@ def _bluetooth_source(board: str, override: Path | None) -> tuple[Path | None, d
         except ValueError as error:
             last_error = error
             continue
-        data = _stock(ipsw, candidate, names)
-        if all(n in data for n in names):
+        data = _stock(ipsw, candidate, requested)
+        if all(n in data for n in requested):
             return ipsw, data
     if override is not None and last_error is not None:
         raise last_error
-    donor = context.board_profile(board).get('bluetoothd')
-    if donor and (ROOT / donor).is_file():
-        return None, {'/usr/sbin/bluetoothd': (ROOT / donor).read_bytes()}
+    if '/usr/sbin/bluetoothd' in requested:
+        donor = context.board_profile(board).get('bluetoothd')
+        if donor and (ROOT / donor).is_file():
+            return None, {'/usr/sbin/bluetoothd': (ROOT / donor).read_bytes()}
     raise ValueError(tr(
-        'Missing iOS 12 bluetoothd donor IPSW; specify --bluetooth-ipsw or pass --skip-bluetooth',
-        '缺少 iOS 12 bluetoothd 供体固件，请通过 --bluetooth-ipsw 指定或附加 --skip-bluetooth',
+        'Missing iOS 12 Bluetooth donor IPSW; specify --bluetooth-ipsw or pass --skip-bluetooth',
+        '缺少 iOS 12 蓝牙供体固件，请通过 --bluetooth-ipsw 指定或附加 --skip-bluetooth',
     ))
 
 
@@ -1192,16 +1197,33 @@ def prepare(args) -> dict:
             '[5/7] Preparing Bluetooth and wireless userspace components...',
             '[5/7] 准备蓝牙与无线用户态组件...',
         ))
-        bt_donor, bt_files = _bluetooth_source(board, getattr(args, 'bluetooth_ipsw', None))
         bt_dir = layers / 'bluetooth'
-        _put(bt_dir / 'stock/bluetoothd', bt_files['/usr/sbin/bluetoothd'], 0o755)
+        bluetool_der = bool(flash_cfg.get('bluetool_der', major >= 15))
+        if flash_cfg.get('bluetooth_source') == 'target':
+            target_bt = _stock(ipsw, mother, ['/usr/sbin/bluetoothd', '/usr/sbin/BlueTool'])
+            bt_donor, bt_files = _bluetooth_source(
+                board, getattr(args, 'bluetooth_ipsw', None), names=['/usr/sbin/BlueTool'],
+            )
+            stock_bt = target_bt['/usr/sbin/bluetoothd']
+            target_bluetool_xml = (
+                binary_patch.extract_entitlements_xml(target_bt['/usr/sbin/BlueTool'])
+                if bluetool_der else None
+            )
+        else:
+            bt_donor, bt_files = _bluetooth_source(board, getattr(args, 'bluetooth_ipsw', None))
+            stock_bt = bt_files['/usr/sbin/bluetoothd']
+            target_bluetool_xml = None
+        _put(bt_dir / 'stock/bluetoothd', stock_bt, 0o755)
         with (layers / 'bluetooth-patch.log').open('w') as log, contextlib.redirect_stdout(log):
             binary_patch.apply_profile(
                 bt_dir / 'stock/bluetoothd', bt_dir / 'root/usr/sbin/bluetoothd',
                 ROOT / bt_patch,
             )
         if '/usr/sbin/BlueTool' in bt_files:
-            _put(bt_dir / 'root/usr/sbin/BlueTool', bt_files['/usr/sbin/BlueTool'], 0o755)
+            bluetool_out = bt_dir / 'root/usr/sbin/BlueTool'
+            _put(bluetool_out, bt_files['/usr/sbin/BlueTool'], 0o755)
+            if bluetool_der:
+                binary_patch.resign_der_entitlements(bluetool_out, target_bluetool_xml)
         roots.append(bt_dir / 'root')
         bt_patched = True
 

@@ -93,6 +93,82 @@ def verify(path):
     return True
 
 
+def extract_entitlements_xml(data: bytes) -> bytes:
+    """Return the raw XML entitlements payload (slot 5) from an embedded Mach-O signature."""
+    offset, _ = signature_location(data)
+    _, _, count = struct.unpack_from('>III', data, offset)
+    for index in range(count):
+        slot, relative = struct.unpack_from('>II', data, offset + 12 + index * 8)
+        if slot == 5:
+            start = offset + relative
+            _, size = struct.unpack_from('>II', data, start)
+            return data[start + 8:start + size]
+    raise ValueError('Mach-O signature does not contain XML entitlements')
+
+
+def resign_der_entitlements(path: Path, entitlements_xml: bytes | None = None) -> bytes:
+    """Update XML entitlements (if supplied), add an iOS 15 DER slot (slot 7), and rehash."""
+    from project.dyld.image import LC_CODE_SIGNATURE, LC_SEGMENT_64, align, commands
+
+    path = Path(path)
+    data = bytearray(path.read_bytes())
+    offset, capacity = signature_location(data)
+    magic, _, count = struct.unpack_from('>III', data, offset)
+    blobs = {}
+    for index in range(count):
+        slot, relative = struct.unpack_from('>II', data, offset + 12 + index * 8)
+        start = offset + relative
+        _, size = struct.unpack_from('>II', data, start)
+        if slot != 0x10000:
+            blobs[slot] = bytearray(data[start:start + size])
+
+    xml_bytes = entitlements_xml if entitlements_xml is not None else bytes(blobs[5][8:])
+    xml_blob = struct.pack('>II', 0xfade7171, len(xml_bytes) + 8) + xml_bytes
+    encoded = der_entitlements(plistlib.loads(xml_bytes))
+    der_blob = struct.pack('>II', 0xfade7172, len(encoded) + 8) + encoded
+    blobs[5] = bytearray(xml_blob)
+    blobs[7] = bytearray(der_blob)
+
+    for blob in blobs.values():
+        if struct.unpack_from('>I', blob)[0] != 0xfade0c02:
+            continue
+        hash_offset, _, special_count = struct.unpack_from('>III', blob, 16)
+        width, kind = blob[36:38]
+        growth = max(0, 7 - special_count) * width
+        if growth:
+            special_start = hash_offset - special_count * width
+            blob[special_start:special_start] = bytes(growth)
+            hash_offset += growth
+            struct.pack_into('>I', blob, 4, len(blob))
+            struct.pack_into('>I', blob, 16, hash_offset)
+            struct.pack_into('>I', blob, 24, max(7, special_count))
+        alg = ALGORITHMS[kind]
+        blob[hash_offset - 5 * width:hash_offset - 4 * width] = hashlib.new(alg, xml_blob).digest()[:width]
+        blob[hash_offset - 7 * width:hash_offset - 6 * width] = hashlib.new(alg, der_blob).digest()[:width]
+
+    ordered = sorted(blobs.items())
+    cursor = 12 + 8 * len(ordered)
+    index_bytes = bytearray()
+    for slot, blob in ordered:
+        index_bytes.extend(struct.pack('>II', slot, cursor))
+        cursor += len(blob)
+    signature = struct.pack('>III', magic, cursor, len(ordered)) + index_bytes + b''.join(b for _, b in ordered)
+    new_capacity = align(len(signature), 16)
+    for pos, command, _ in commands(data):
+        if command == LC_CODE_SIGNATURE:
+            struct.pack_into('<I', data, pos + 12, new_capacity)
+        elif command == LC_SEGMENT_64 and data[pos + 8:pos + 24].rstrip(b'\0') == b'__LINKEDIT':
+            vm_size, file_offset = struct.unpack_from('<QQ', data, pos + 32)
+            file_size = offset + new_capacity - file_offset
+            struct.pack_into('<Q', data, pos + 48, file_size)
+            struct.pack_into('<Q', data, pos + 32, max(vm_size, align(file_size, 16384)))
+    data[offset:offset + capacity] = signature.ljust(new_capacity, b'\0')
+    path.write_bytes(data)
+    sign(path)
+    verify(path)
+    return path.read_bytes()
+
+
 def patch_bytes(data, edit, offset=None, *, bounds=None):
     before = bytes.fromhex(edit['before'])
     after = bytes.fromhex(edit['after'])
@@ -127,6 +203,166 @@ def append_dylib(data, name, sections):
     command = struct.pack('<6I', 0xc, size, 24, 0, 0, 0) + path
     data[start:start + size] = command.ljust(size, b'\0')
     struct.pack_into('<II', data, 16, count + 1, length + size)
+
+
+def _decode_w_imm(word: int, reg: int) -> int | None:
+    if (word & 0xffe0001f) == (0x52800000 | reg):
+        return (word >> 5) & 0xffff
+    if (word & 0xff8003ff) == (0x320003e0 | reg):
+        immr = (word >> 16) & 0x3f
+        imms = (word >> 10) & 0x3f
+        length = 5
+        while length > 0 and not ((~imms) & (1 << length)):
+            length -= 1
+        esize = 1 << length
+        s = imms & (esize - 1)
+        r = immr & (esize - 1)
+        welem = (1 << (s + 1)) - 1
+        ror = ((welem >> r) | (welem << (esize - r))) & ((1 << esize) - 1)
+        val = 0
+        for shift in range(0, 32, esize):
+            val |= ror << shift
+        return val
+    return None
+
+
+def _string_xrefs(image, text: dict, needle: bytes) -> list[int]:
+    from project.abi.core import adrp_target
+
+    pos = image.data.find(needle)
+    if pos < 0:
+        raise ValueError(f'string not found in image: {needle!r}')
+    va = image.address(pos)
+    page, pg_off = va & ~0xfff, va & 0xfff
+    raw = image.read(text['vm'], text['size'])
+    hits = []
+    for index in range(0, len(raw) - 4, 4):
+        i1 = struct.unpack_from('<I', raw, index)[0]
+        if (i1 & 0x9f000000) != 0x90000000:
+            continue
+        pc = text['vm'] + index
+        if adrp_target(pc, i1) != page:
+            continue
+        i2 = struct.unpack_from('<I', raw, index + 4)[0]
+        if (i2 & 0xffc00000) == 0x91000000 and ((i2 >> 10) & 0xfff) == pg_off and ((i2 >> 5) & 0x1f) == (i1 & 0x1f):
+            hits.append(pc)
+    return hits
+
+
+def resolve_bluetoothd_chip_fallback(data: bytes, target_chip: str = 'BCM_43430') -> list[tuple[int, bytes]]:
+    """Dynamically redirect bluetoothd's unknown-device fallback to target_chip's own alloc block."""
+    from project.abi.core import adrp_target, branch_target
+    from project.build.macho_locations import Image
+    from project.dyld.image import function_starts, stub_symbols
+
+    image = Image(data)
+    text = image.section('__TEXT/__text')
+    starts = sorted(function_starts(data))
+
+    chip_xrefs = _string_xrefs(image, text, target_chip.encode() + b'\0')
+    if len(chip_xrefs) != 1:
+        raise ValueError(f'expected one xref to {target_chip}, found {len(chip_xrefs)}')
+    chip_case_pc = chip_xrefs[0]
+    str_fn = max(s for s in starts if s <= chip_case_pc)
+
+    max_enum = tbl_va = jt_base = entry_size = None
+    adrp_pages = {}
+    for pc in range(str_fn, min(str_fn + 0x80, chip_case_pc), 4):
+        w = image.word(pc)
+        if (w & 0xffc003ff) == 0x7100003f:  # cmp w1, #imm12
+            imm = (w >> 10) & 0xfff
+            if imm < 0x100:
+                max_enum = imm
+        elif (w & 0x9f000000) == 0x90000000:  # adrp xD, page
+            adrp_pages[w & 0x1f] = adrp_target(pc, w)
+        elif (w & 0xffc00000) == 0x91000000:  # add xD, xN, #imm12
+            rn = (w >> 5) & 0x1f
+            if rn in adrp_pages:
+                adrp_pages[w & 0x1f] = adrp_pages[rn] + ((w >> 10) & 0xfff)
+        elif (w & 0x9f000000) == 0x10000000:  # adr xD, target
+            disp = ((w >> 5) & 0x7ffff) << 2 | ((w >> 29) & 3)
+            if disp & 0x100000:
+                disp -= 0x200000
+            jt_base = pc + disp
+            adrp_pages[w & 0x1f] = jt_base
+        elif (w & 0xffe0ec00) == 0x38606800:  # ldrb wT, [xN, xM]
+            tbl_va = adrp_pages.get((w >> 5) & 0x1f)
+            entry_size = 1
+        elif (w & 0xffe0ec00) == 0x78606800:  # ldrh wT, [xN, xM, lsl #1]
+            tbl_va = adrp_pages.get((w >> 5) & 0x1f)
+            entry_size = 2
+        elif (w & 0xffe0ec00) == 0xb8a06800:  # ldrsw xT, [xN, xM, lsl #2]
+            tbl_va = adrp_pages.get((w >> 5) & 0x1f)
+            entry_size = 4
+    if None in (max_enum, tbl_va, jt_base, entry_size):
+        raise ValueError(f'could not parse chipTypeToString jump table for {target_chip}')
+    tbl = image.read(tbl_va, (max_enum + 1) * entry_size)
+    if entry_size == 4:
+        enum_matches = [
+            e for e in range(max_enum + 1)
+            if jt_base + struct.unpack_from('<i', tbl, e * 4)[0] == chip_case_pc
+        ]
+    else:
+        fmt = '<B' if entry_size == 1 else '<H'
+        enum_matches = [
+            e for e in range(max_enum + 1)
+            if jt_base + (struct.unpack_from(fmt, tbl, e * entry_size)[0] << 2) == chip_case_pc
+        ]
+    if len(enum_matches) != 1:
+        raise ValueError(f'expected one enum for {target_chip}, found {enum_matches}')
+    chip_enum = enum_matches[0]
+
+    bt_chip_xrefs = _string_xrefs(image, text, b'BT_CHIP\0')
+    if len(bt_chip_xrefs) != 1:
+        raise ValueError(f'expected one xref to BT_CHIP, found {len(bt_chip_xrefs)}')
+    fn_start = max(s for s in starts if s <= bt_chip_xrefs[0])
+    fn_end = min(s for s in starts if s > fn_start)
+
+    mg_one_of, = (pc for pc, sym in stub_symbols(data).items() if sym == '_MGIsDeviceOneOfType')
+    branches = []
+    for pc in range(fn_start, fn_end - 28, 4):
+        w = image.word(pc)
+        if (w & 0xfc000000) != 0x94000000 or branch_target(pc, w) != mg_one_of:
+            continue
+        cbz = image.word(pc + 4)
+        if (cbz & 0xff00001f) != 0x34000000:
+            raise ValueError(f'expected cbz w0 after MGIsDeviceOneOfType at {pc + 4:#x}')
+        disp19 = (cbz >> 5) & 0x7ffff
+        if disp19 & 0x40000:
+            disp19 -= 0x80000
+        miss_pc = pc + 4 + (disp19 << 2)
+        alloc_pc = pc + 8
+        w0, w1, w2, w3, w4, w5 = (image.word(alloc_pc + 4 * i) for i in range(6))
+        if _decode_w_imm(w0, 0) is None or (w1 & 0xfc000000) != 0x94000000 or (w4 & 0xfc000000) != 0x94000000:
+            raise ValueError(f'unexpected controller alloc sequence at {alloc_pc:#x}')
+        if (w2 & 0xffffffe0) == 0xaa0003e0 and _decode_w_imm(w3, 1) is not None:
+            obj_reg, ev = w2 & 0x1f, _decode_w_imm(w3, 1)
+        elif (w3 & 0xffffffe0) == 0xaa0003e0 and _decode_w_imm(w2, 1) is not None:
+            obj_reg, ev = w3 & 0x1f, _decode_w_imm(w2, 1)
+        else:
+            raise ValueError(f'unexpected controller ctor args at {alloc_pc:#x}')
+        store_pc = branch_target(alloc_pc + 20, w5) if (w5 & 0xfc000000) == 0x14000000 else alloc_pc + 20
+        ws = image.word(store_pc)
+        if (ws & 0xffc00000) != 0xf9000000 or (ws & 0x1f) != obj_reg:
+            raise ValueError(f'expected singleton store at {store_pc:#x}')
+        branches.append(dict(pc=alloc_pc, chip_enum=ev, base_reg=(ws >> 5) & 0x1f, miss_pc=miss_pc))
+
+    target_blocks = [b for b in branches if b['chip_enum'] == chip_enum]
+    if len(target_blocks) != 1:
+        raise ValueError(f'expected one controller branch for {target_chip} ({chip_enum}), found {len(target_blocks)}')
+    target_block = target_blocks[0]
+    last_branch = branches[-1]
+    fallback_pc = last_branch['miss_pc']
+    if any(b['pc'] == fallback_pc for b in branches):
+        raise ValueError(f'fallback {fallback_pc:#x} resolved to an active branch')
+
+    insns = []
+    cur_pc = fallback_pc
+    if last_branch['base_reg'] != target_block['base_reg']:
+        insns.append(0xaa0003e0 | (last_branch['base_reg'] << 16) | target_block['base_reg'])
+        cur_pc += 4
+    insns.append(0x14000000 | (((target_block['pc'] - cur_pc) // 4) & 0x3ffffff))
+    return [(image.offset(fallback_pc), b''.join(struct.pack('<I', x) for x in insns))]
 
 
 def _cfstring_xrefs(image, text: dict, needle: bytes) -> list[int]:
@@ -317,10 +553,11 @@ def build_helper_dylib(spec: dict, output: Path, *, release: dict | None = None)
     return dict(path=str(output), install_path=install_name, sha256=hashlib.sha256(raw).hexdigest())
 
 
-
 def resolve_profile(data, profile):
     from project.dyld.recover import layout
 
+    if profile.get('strategy') == 'bluetoothd_chip_fallback':
+        return profile, resolve_bluetoothd_chip_fallback(data, profile.get('target_chip', 'BCM_43430'))
     if profile.get('strategy') == 'mobileactivation_legacy_uik':
         return profile, resolve_mobileactivation_legacy_uik(data)
     if 'anchors' in profile:

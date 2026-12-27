@@ -47,7 +47,8 @@
   "camera_h264h4_encoder": false,
   "flash": {
     "fstab_spec": false,
-    "bluetooth_patch": null,
+    "bluetooth_patch": "patches/platforms/apple/s5l8960x/bluetoothd-chip-fallback.json",
+    "bluetooth_source": "target",
     "launchd_env": {
       "/System/Library/LaunchDaemons/com.apple.backboardd.plist": {
         "CA_DISABLE_FRAMEBUFFER_COMPRESSION": "1"

@@ -1,0 +1,6 @@
+{
+  "description": "Redirect bluetoothd unknown-device fallback to the binary's own Broadcom UART controller branch",
+  "path": "/usr/sbin/bluetoothd",
+  "strategy": "bluetoothd_chip_fallback",
+  "target_chip": "BCM_43430"
+}
