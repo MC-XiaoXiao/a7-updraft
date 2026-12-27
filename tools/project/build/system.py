@@ -192,7 +192,7 @@ def system_configuration(board: str = DEFAULT_BOARD, ios: str | None = None) -> 
 
 def configuration_digest(board: str = DEFAULT_BOARD, ios: str | None = None,
                          config: dict | None = None) -> str:
-    """Hash the resolved System configuration and edit logic for cache invalidation."""
+    """Hash the resolved System configuration, local inputs, and edit logic for cache invalidation."""
     resolved = system_configuration(board, ios) if config is None else config
     hasher = hashlib.sha256()
     hasher.update(json.dumps(resolved, sort_keys=True, default=str).encode())
@@ -200,6 +200,41 @@ def configuration_digest(board: str = DEFAULT_BOARD, ios: str | None = None,
         path = Path(__file__).with_name(helper)
         if path.is_file():
             hasher.update(path.read_bytes())
+    sources = resolved.get('sources', {})
+    groups = resolved.get('groups', {})
+    used_sources: set[str] = set()
+    manifests: set[Path] = set()
+    for gname in resolved.get('default_groups', ()):
+        group = groups.get(gname)
+        if not group:
+            continue
+        if 'source' in group:
+            used_sources.add(group['source'])
+        for entry in group.get('files', ()):
+            if 'source' in entry:
+                used_sources.add(entry['source'])
+        if 'manifest' in group:
+            manifests.add((ROOT / group['manifest']).resolve())
+        if 'root_manifest' in group:
+            manifests.add((ROOT / group['root_manifest']).resolve())
+    for mpath in sorted(manifests):
+        if mpath.is_file():
+            hasher.update(str(mpath).encode() + b'\0')
+            hasher.update(mpath.read_bytes())
+    for alias in sorted(used_sources):
+        spec = sources.get(alias)
+        if not spec or spec.get('type') not in ('tar', 'directory'):
+            continue
+        spath = source_path(spec)
+        if spath.is_file():
+            hasher.update(str(spath).encode() + b'\0')
+            with spath.open('rb') as stream:
+                hasher.update(hashlib.file_digest(stream, 'sha256').digest())
+        elif spath.is_dir():
+            for fpath in sorted(p for p in spath.rglob('*') if p.is_file()):
+                hasher.update(str(fpath).encode() + b'\0')
+                with fpath.open('rb') as stream:
+                    hasher.update(hashlib.file_digest(stream, 'sha256').digest())
     return hasher.hexdigest()
 
 

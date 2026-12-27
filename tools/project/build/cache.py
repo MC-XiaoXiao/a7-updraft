@@ -1,5 +1,6 @@
 """Link and verify kernelcaches from packaged A7 driver inputs."""
 from dataclasses import dataclass
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -73,6 +74,62 @@ def verification_path(image):
     return image.with_name(image.name + '.verification.json')
 
 
+def inputs_digest(board: str, release: dict, kernel_sha: str, *, debug: bool = False) -> str:
+    """Hash driver selection, driver/ABI sources, patches, and kernelcache build tooling."""
+    from project.build import drivers as drivers_mod
+
+    profile = state.board_profile(board, release['version'])
+    plan = drivers_mod.driver_plan(board, ios=release['version'])
+    selected = list(dict.fromkeys([*plan['default']['rebuilt'], 'A7DebugUSB'])) if debug else list(plan['drivers'])
+    entries = drivers_mod.source_entries(drivers_mod.configuration(), selected, release['version'])
+    hasher = hashlib.sha256()
+    hasher.update(json.dumps({
+        'board': plan['board'],
+        'ios': release['version'],
+        'build': release['build'],
+        'sdk': release['sdk'],
+        'debug': debug,
+        'kernel_sha256': kernel_sha,
+        'drivers': selected,
+        'roots': plan['roots'],
+        'kernel_patches': release.get('patches', {}).get('kernel', []),
+        'board_kernel_recipes': profile.get('kernel_recipes', []),
+    }, sort_keys=True).encode())
+
+    paths: set[Path] = {drivers_mod.CATALOG}
+    for entry in entries:
+        paths.add(entry['recipe'])
+        paths.update(p for p in entry['source'].rglob('*') if p.is_file())
+        for inc in entry.get('include_dirs', ()):
+            inc_dir = (entry['recipe'].parent / inc).resolve()
+            if inc_dir.is_dir():
+                paths.update(p for p in inc_dir.rglob('*') if p.is_file())
+    for folder in (
+        state.ROOT / 'drivers/include',
+        state.ROOT / 'abi/families',
+        state.ROOT / 'patches/platforms' / release['platform'],
+    ):
+        if folder.is_dir():
+            paths.update(p for p in folder.rglob('*') if p.is_file())
+    abi_dir = state.TOOLS / 'project/abi'
+    if abi_dir.is_dir():
+        paths.update(p for p in abi_dir.rglob('*.py') if p.is_file())
+    for helper in ('drivers.py', 'kext.py', 'cache.py', 'kernel_patch.py'):
+        p = state.TOOLS / 'project/build' / helper
+        if p.is_file():
+            paths.add(p)
+    patcher_dir = state.TOOLS / 'kernelcache_patcher'
+    if patcher_dir.is_dir():
+        for pattern in ('*.cpp', '*.hpp', '*.h', 'CMakeLists.txt'):
+            paths.update(p for p in patcher_dir.rglob(pattern) if p.is_file())
+
+    for path in sorted(paths):
+        hasher.update(str(path.relative_to(state.ROOT)).encode() + b'\0')
+        with path.open('rb') as stream:
+            hasher.update(hashlib.file_digest(stream, 'sha256').digest())
+    return hasher.hexdigest()
+
+
 def package(jobs, workspace, *, board=state.DEFAULT_BOARD, drivers_directory=None, kernel_only=False):
     workspace = workspace.resolve()
     log = workspace / 'logs/kernelcache-patcher.log'
@@ -118,7 +175,10 @@ def package(jobs, workspace, *, board=state.DEFAULT_BOARD, drivers_directory=Non
             verification_path(output).write_text(json.dumps(verification, indent=2) + '\n')
         finally:
             pending.unlink(missing_ok=True)
-    result['verification'] = json.loads(verification_path(output).read_text())
+    else:
+        verification = drivers.verify(output)
+        verification_path(output).write_text(json.dumps(verification, indent=2) + '\n')
+    result['verification'] = verification
     print(json.dumps(result, indent=2))
     return result
 

@@ -104,8 +104,11 @@ def ensure_donor_tar(profile, release) -> Path:
     cache = ROOT / 'build/rootfs'
     build = release['build']
     target = cache / donor['board'] / build / 'System.tar'
-    if target.is_file():
-        return target
+    stamp = target.with_suffix('.tar.json')
+    if target.is_file() and stamp.is_file():
+        meta = json.loads(stamp.read_text())
+        if meta.get('board') == donor['board'] and meta.get('build') == build and meta.get('copy') == manifest['copy']:
+            return target
     source = ipsw._find_fairplay_ipsw(dict(release, build_pinned=True), donor['board'])
     if source is None:
         url = ipsw.lookup_online(donor['product'], release['version'], build)['url']
@@ -118,4 +121,5 @@ def ensure_donor_tar(profile, release) -> Path:
                             '-cache', cache / 'range-cache', '-tar', *manifest['copy']],
                            stdout=output, check=True)
         os.replace(pending, target)
+    stamp.write_text(json.dumps({'board': donor['board'], 'build': build, 'copy': manifest['copy']}, indent=2) + '\n')
     return target
