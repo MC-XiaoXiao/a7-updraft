@@ -47,12 +47,21 @@ concurrency:
   group: prebuilt-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  LLVM_VER: '19'
+  A7_SKIP_DYLD_VENV: '1'
+
 jobs:
   plan:
     runs-on: ubuntu-24.04
     outputs:
       versions: ${{ steps.select.outputs.versions }}
+      keystone_key: ${{ steps.select.outputs.keystone_key }}
+      host_tools_key: ${{ steps.select.outputs.host_tools_key }}
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - id: select
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.ios }}" != "all" ]; then
@@ -60,39 +69,53 @@ jobs:
           else
             echo 'versions=["13.7","14.8","15.8.8"]' >> "$GITHUB_OUTPUT"
           fi
+          echo "keystone_key=keystone-0.9.2-u2404-aarch64-v1" >> "$GITHUB_OUTPUT"
+          host_hash="${{ hashFiles('tools/dependencies-a7.json', 'platforms/apple/s5l8960x/sources.json', 'patches/host/**', 'tools/kernelcache_patcher/**', 'tools/project/build/native.py', 'tools/project/build/a7.py') }}"
+          echo "host_tools_key=host-tools-v2-u2404-llvm${LLVM_VER}-${host_hash}" >> "$GITHUB_OUTPUT"
 
-  build:
+  host-tools:
     needs: plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        ios: ${{ fromJson(needs.plan.outputs.versions) }}
+    timeout-minutes: 30
     steps:
-      - name: Free runner disk space
-        run: |
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/.ghcup
-          df -h
-
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Restore libkeystone cache
+        id: cache-keystone
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/keystone
+          key: ${{ needs.plan.outputs.keystone_key }}
+
+      - name: Restore shared host toolchain cache
+        id: cache-host
+        uses: actions/cache@v4
+        with:
+          path: |
+            tools/prefix
+            build/host/kernelcache_patcher
+            build/deps/cctools-port
+            build/deps/host-dispatch
+            build/deps/tcsh
+            build/deps/unifdef
+            build/deps/bootstrap_cmds
+            build/deps/AvailabilityVersions
+            build/deps/compiler-rt
+            build/deps/sshrd
+            build/deps/sshtars
+            build/deps/iig-port
+          key: ${{ needs.plan.outputs.host_tools_key }}
+
       - name: Install build dependencies and LLVM
-        id: llvm
+        if: steps.cache-keystone.outputs.cache-hit != 'true' || steps.cache-host.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update
-          LLVM_VER=19
-          if ! apt-cache show "clang-${LLVM_VER}" >/dev/null 2>&1; then
-            LLVM_VER=18
-          fi
-          echo "Using LLVM ${LLVM_VER}"
-          echo "version=${LLVM_VER}" >> "$GITHUB_OUTPUT"
           sudo apt-get install -y --no-install-recommends \
             ca-certificates curl git patch make cmake ninja-build \
             autoconf automake libtool pkg-config \
             bison flex m4 perl zstd \
-            python3 python3-venv python3-pip \
+            python3 \
             libbsd-dev uuid-dev zlib1g-dev libssl-dev libxml2-dev \
             libedit-dev libffi-dev libzstd-dev libncurses-dev \
             libtinyxml2-dev libcapstone-dev \
@@ -102,54 +125,166 @@ jobs:
           printf '/usr/lib/llvm-%s/lib\n/usr/local/lib\n' "$LLVM_VER" | sudo tee /etc/ld.so.conf.d/a7-prebuilt.conf >/dev/null
           sudo ldconfig
 
-      - name: Cache libkeystone
-        id: cache-keystone
-        uses: actions/cache@v4
+      - name: Build libkeystone
+        if: steps.cache-keystone.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/keystone-build
+          curl -fLsS https://github.com/keystone-engine/keystone/archive/refs/tags/0.9.2.tar.gz \
+            | tar -xz -C /tmp/keystone-build --strip-components=1
+          cmake -S /tmp/keystone-build -B /tmp/keystone-build/build -G Ninja \
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+            -DCMAKE_C_COMPILER=gcc \
+            -DCMAKE_CXX_COMPILER=g++ \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_SHARED_LIBS=ON \
+            -DBUILD_LIBS_ONLY=ON \
+            -DLLVM_TARGETS_TO_BUILD=AArch64 \
+            -DCMAKE_INSTALL_PREFIX="$HOME/.local/keystone"
+          cmake --build /tmp/keystone-build/build -j "$(nproc)"
+          cmake --install /tmp/keystone-build/build
+          rm -rf /tmp/keystone-build
+
+      - name: Build shared host toolchain once
+        if: steps.cache-host.outputs.cache-hit != 'true'
+        run: |
+          sudo cp -a "$HOME/.local/keystone/." /usr/local/
+          sudo ldconfig
+          ./project.sh --ios 13.7 bootstrap -j "$(nproc)"
+
+  build:
+    needs: [plan, host-tools]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        ios: ${{ fromJson(needs.plan.outputs.versions) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve iOS build paths and kernel cache key
+        id: paths
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import hashlib, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools')
+          from project import ROOT
+          from project.build import context
+
+          ios = os.environ['TARGET_IOS']
+          ctx = context.activate(ios)
+          rel = ctx.release
+          xnu_tag = f"xnu-{rel['xnu']}"
+
+          h = hashlib.sha256()
+          h.update(f"v2|u2404|llvm{os.environ['LLVM_VER']}|{ios}|{rel['build']}|{rel['xnu']}|{rel['sdk']}\n".encode())
+          files = [
+              ROOT / 'ios/Versions.json',
+              ROOT / rel['config'],
+              ROOT / rel['platform_config'],
+              ROOT / 'tools/dependencies-a7.json',
+              ROOT / 'tools/project/build/a7.py',
+              ROOT / 'tools/project/build/kernel.py',
+              ROOT / 'tools/project/build/native.py',
+              *(ROOT / p for p in rel['kernel_configs']),
+          ]
+          patch_dir = ROOT / 'patches/kernel' / xnu_tag
+          if patch_dir.is_dir():
+              files.extend(p for p in patch_dir.rglob('*') if p.is_file())
+          for path in sorted(set(files)):
+              h.update(str(path.relative_to(ROOT)).encode() + b'\0')
+              h.update(path.read_bytes())
+
+          kernel_out = ctx.build.relative_to(ROOT) / 'output'
+          kernel_headers = ctx.build.relative_to(ROOT) / 'headers'
+          print(f'kernel_out={kernel_out}')
+          print(f'kernel_headers={kernel_headers}')
+          print(f'kernel_file={ctx.kernel_file}')
+          print(f'kernel_key=kernel-v2-ios{ios}-{h.hexdigest()[:24]}')
+          PY
+        env:
+          TARGET_IOS: ${{ matrix.ios }}
+
+      - name: Install runtime and build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ca-certificates curl git patch make cmake ninja-build \
+            bison flex m4 perl zstd python3 \
+            libbsd-dev uuid-dev zlib1g-dev libssl-dev libxml2-dev \
+            libedit-dev libffi-dev libzstd-dev libncurses-dev \
+            libtinyxml2-dev libcapstone-dev \
+            "clang-${LLVM_VER}" "llvm-${LLVM_VER}" "llvm-${LLVM_VER}-dev" \
+            "libclang-${LLVM_VER}-dev" "lld-${LLVM_VER}"
+          echo "/usr/lib/llvm-${LLVM_VER}/bin" >> "$GITHUB_PATH"
+          printf '/usr/lib/llvm-%s/lib\n/usr/local/lib\n' "$LLVM_VER" | sudo tee /etc/ld.so.conf.d/a7-prebuilt.conf >/dev/null
+          sudo ldconfig
+
+      - name: Restore libkeystone
+        uses: actions/cache/restore@v4
         with:
           path: ~/.local/keystone
-          key: keystone-0.9.2-ubuntu-24.04-aarch64-v1
+          key: ${{ needs.plan.outputs.keystone_key }}
 
-      - name: Build and install libkeystone
+      - name: Install libkeystone
         run: |
-          if [ "${{ steps.cache-keystone.outputs.cache-hit }}" != "true" ]; then
-            mkdir -p /tmp/keystone-build
-            curl -fLsS https://github.com/keystone-engine/keystone/archive/refs/tags/0.9.2.tar.gz \
-              | tar -xz -C /tmp/keystone-build --strip-components=1
-            cmake -S /tmp/keystone-build -B /tmp/keystone-build/build -G Ninja \
-              -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
-              -DCMAKE_C_COMPILER=gcc \
-              -DCMAKE_CXX_COMPILER=g++ \
-              -DCMAKE_BUILD_TYPE=Release \
-              -DBUILD_SHARED_LIBS=ON \
-              -DBUILD_LIBS_ONLY=ON \
-              -DLLVM_TARGETS_TO_BUILD=AArch64 \
-              -DCMAKE_INSTALL_PREFIX="$HOME/.local/keystone"
-            cmake --build /tmp/keystone-build/build -j "$(nproc)"
-            cmake --install /tmp/keystone-build/build
-            rm -rf /tmp/keystone-build
-          fi
           sudo cp -a "$HOME/.local/keystone/." /usr/local/
           sudo ldconfig
 
-      - name: Cache host toolchain and SDK
-        uses: actions/cache@v4
+      - name: Restore shared host toolchain
+        uses: actions/cache/restore@v4
         with:
           path: |
             tools/prefix
+            build/host/kernelcache_patcher
+            build/deps/cctools-port
+            build/deps/host-dispatch
+            build/deps/tcsh
+            build/deps/unifdef
+            build/deps/bootstrap_cmds
+            build/deps/AvailabilityVersions
+            build/deps/compiler-rt
+            build/deps/sshrd
+            build/deps/sshtars
+            build/deps/iig-port
+          key: ${{ needs.plan.outputs.host_tools_key }}
+
+      - name: Cache per-iOS SDK and source downloads
+        uses: actions/cache@v4
+        with:
+          path: |
             tools/sdk
             tools/cache
-            tools/venv
-            build/deps
-            build/host/kernelcache_patcher
-          key: toolchain-v1-u2404-llvm${{ steps.llvm.outputs.version }}-ios${{ matrix.ios }}-${{ hashFiles('tools/dependencies-a7.json', 'ios/Versions.json', 'ios/*.json', 'platforms/apple/s5l8960x/sources.json', 'patches/host/**', 'tools/kernelcache_patcher/**') }}
+            build/deps/libdispatch-*
+            build/deps/libplatform-*
+            build/deps/unixnu-clang-*
+          key: ios-deps-v2-ios${{ matrix.ios }}-${{ hashFiles('tools/dependencies-a7.json', 'ios/Versions.json', 'ios/*.json', 'kernel/configs/*.json') }}
           restore-keys: |
-            toolchain-v1-u2404-llvm${{ steps.llvm.outputs.version }}-ios${{ matrix.ios }}-
+            ios-deps-v2-ios${{ matrix.ios }}-
 
-      - name: Bootstrap toolchain
+      - name: Cache compiled XNU kernel and headers
+        id: cache-kernel
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ steps.paths.outputs.kernel_out }}/${{ steps.paths.outputs.kernel_file }}
+            ${{ steps.paths.outputs.kernel_out }}/${{ steps.paths.outputs.kernel_file }}.unstripped
+            ${{ steps.paths.outputs.kernel_out }}/verification-s5l8960x.json
+            ${{ steps.paths.outputs.kernel_headers }}
+          key: ${{ steps.paths.outputs.kernel_key }}
+
+      - name: Bootstrap iOS target SDK and XNU source
         run: ./project.sh --ios "${{ matrix.ios }}" bootstrap -j "$(nproc)"
 
       - name: Build and verify XNU kernel
+        if: steps.cache-kernel.outputs.cache-hit != 'true'
         run: ./project.sh --ios "${{ matrix.ios }}" build kernel -j "$(nproc)"
+
+      - name: Verify cached XNU kernel
+        if: steps.cache-kernel.outputs.cache-hit == 'true'
+        run: ./project.sh --ios "${{ matrix.ios }}" verify kernel -j "$(nproc)"
 
       - name: Fetch mother iPad5,1 kernelcache
         id: mother
