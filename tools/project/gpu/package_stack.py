@@ -23,7 +23,7 @@ from package_gl_compiler import FRAMEWORK, redirect_glvm
 from package_user import sign_plugin
 from private_llvm_symbols import isolate_private_llvm
 from project import ROOT
-from project.build.context import DEFAULT_BOARD, RELEASE, board_profile
+from project.build.context import BUILD, DEFAULT_BOARD, RELEASE, board_profile
 from project.build.releases import ios_profile
 from project.build.signing import overlay_trustcache
 from target_root import CACHE, target_root
@@ -31,6 +31,31 @@ from target_root import CACHE, target_root
 DONOR = COMPILER_RESOURCES.parent / 'gpu-userspace'
 METAL = Path('System/Library/Extensions/AGXMetalA7.bundle')
 SERVICE = Path('System/Library/Frameworks/Metal.framework/XPCServices/MTLCompilerService.xpc')
+
+
+def input_digest(release: dict | None = None) -> str:
+    """Hash GPU userspace sources, packaging scripts, and release capabilities."""
+    rel = release or RELEASE
+    hasher = hashlib.sha256()
+    hasher.update(json.dumps({
+        'version': rel['version'],
+        'build': rel['build'],
+        'major': rel['major'],
+        'sdk': rel['sdk'],
+        'gpu': rel.get('gpu', {}),
+    }, sort_keys=True).encode())
+    paths = [
+        ROOT / 'drivers/gpu/Build.json',
+        DONOR / 'Source.json',
+        *sorted((ROOT / 'drivers/gpu/user').rglob('*')),
+        *sorted(GPU.glob('*.py')),
+    ]
+    for path in paths:
+        if path.is_file():
+            hasher.update(str(path.relative_to(ROOT)).encode() + b'\0')
+            with path.open('rb') as stream:
+                hasher.update(hashlib.file_digest(stream, 'sha256').digest())
+    return hasher.hexdigest()
 
 
 def stage_compiler(work, root, system, bridge):
@@ -131,8 +156,10 @@ def package(system, products, output):
         module, hashes = overlay_trustcache(archive)
         with archive.open('rb') as stream:
             digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+        target_profile = ios_profile(release['ProductVersion'])
         manifest = dict(ios=build['ios'], target=release['ProductBuildVersion'], sdk=build['sdk'],
-                        donor='16H88', files=files, code_directories=hashes, abi=abi,
+                        donor='16H88', input_sha256=input_digest(target_profile),
+                        files=files, code_directories=hashes, abi=abi,
                         archive_sha256=digest, trustcache_sha256=hashlib.sha256(module).hexdigest(),
                         installed=False, hardware_verified=False)
         (work / 'overlay.trustcache').write_bytes(module)
@@ -150,10 +177,10 @@ def main(argv=None):
     parser.add_argument('--output', type=Path)
     args = parser.parse_args(argv)
     try:
-        board = board_profile(args.board)
+        board_profile(args.board)
     except ValueError as error:
         parser.error(str(error))
-    products = args.products or ROOT / board['workspace'] / 'gpu'
+    products = args.products or BUILD / 'gpu'
     out = args.output or products / 'userspace'
     system = args.system_root or target_root(RELEASE, userspace=True)
     record = package(system, products, out)
