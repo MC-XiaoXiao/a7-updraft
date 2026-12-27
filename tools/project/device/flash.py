@@ -40,6 +40,8 @@ from project.device.usb import (
 from project.i18n import is_zh, system_label as _system_label, tr
 
 DAEMONS = '/System/Library/LaunchDaemons/'
+BLUETOOTH_JOB = DAEMONS + 'com.apple.bluetoothd.plist'
+BT_AUDIO_HAL_PLUGIN = 'System/Library/Audio/Plug-Ins/HAL/BTAudioHALPlugin.driver'
 SEP = 'usr/standalone/firmware/sep-firmware.img4'
 TICKET = 'System/Library/Caches/apticket.der'
 FACTORYDATA = Path('System/Library/Caches/com.apple.factorydata')
@@ -1277,6 +1279,14 @@ def prepare(args) -> dict:
                                 fairplay_target, launchd_cache['LaunchDaemons'])
         if donor:
             paths['fairplay_ipsw'] = donor
+        if not bt_patched and BLUETOOTH_JOB in launchd_cache['LaunchDaemons']:
+            disabled_bt = dict(launchd_cache['LaunchDaemons'][BLUETOOTH_JOB])
+            disabled_bt['Disabled'] = True
+            jobs[BLUETOOTH_JOB] = disabled_bt
+            _put(
+                root / BLUETOOTH_JOB.lstrip('/'),
+                plistlib.dumps(disabled_bt, fmt=plistlib.FMT_XML, sort_keys=False),
+            )
         for key, extra_env in (flash_cfg.get('launchd_env') or {}).items():
             if key in launchd_cache['LaunchDaemons']:
                 job = dict(launchd_cache['LaunchDaemons'][key])
@@ -1349,7 +1359,9 @@ def prepare(args) -> dict:
         'assets': {k: _asset(p) for k, p in paths.items()},
     }
     rootfs_manifest = rootfs.load_rootfs_manifest(profile, release)
-    exclude_paths = rootfs_manifest['exclude'] if rootfs_manifest and rootfs_manifest['exclude'] else []
+    exclude_paths = list(rootfs_manifest['exclude']) if rootfs_manifest and rootfs_manifest['exclude'] else []
+    if not bt_patched and BT_AUDIO_HAL_PLUGIN not in exclude_paths:
+        exclude_paths.append(BT_AUDIO_HAL_PLUGIN)
     if exclude_paths:
         record['exclude_paths'] = exclude_paths
         with tempfile.NamedTemporaryFile('w', dir=ws, suffix='.txt', delete=False) as tf:
@@ -2684,6 +2696,8 @@ def update_system(args) -> dict:
         _stream_archives(live['device_id'], archives, '/mnt6')
         if not args.skip_readback_verify:
             _verify_files(live['device_id'], archives, session)
+        if not prepared.get('bluetooth_patched'):
+            sh(f'rm -rf /mnt6/{BT_AUDIO_HAL_PLUGIN}')
 
         preboot_result = None
         if release['flash'].get('sync_preboot_firmware'):
