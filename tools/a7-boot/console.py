@@ -14,6 +14,9 @@ import uuid
 import usb.core
 import usb.util
 
+# XNU ptcwrite applies backpressure at TTYHOG - 2.
+PTY_INPUT_LIMIT = 1024 - 2
+
 class Console:
     def __init__(self, *, device=None):
         self.device = device if device is not None else usb.core.find(idVendor=0x05ac, idProduct=0x4142)
@@ -63,8 +66,17 @@ class Console:
         nonce = uuid.uuid4().hex.encode()
         begin = b'__N51_BEGIN_' + nonce + b'__'
         end = b'__N51_END_' + nonce + b'__'
-        pending = (b"stty -echo -onlcr; printf '\\n" + begin + b"\\n'; (\n" + command.encode()
-                   + b"\n); n51_rc=$?; printf '\\n" + end + b"%d\\n' \"$n51_rc\"\n")
+        setup = b"stty -echo -onlcr; "
+        script = (b"printf '\\n" + begin + b"\\n'; (\n" + command.encode()
+                  + b"\n); n51_rc=$?; printf '\\n" + end + b"%d\\n' \"$n51_rc\"")
+        pending = setup + script + b"\n"
+        ready = None
+        if len(pending) > PTY_INPUT_LIMIT:
+            # Readline can duplicate input across PTY writes. Keep the interactive
+            # shell's editing mode intact and send the batch to a separate reader.
+            ready = b'__N51_READY_' + nonce + b'__'
+            pending = (setup + b"printf '\\n" + ready + b"\\n'; "
+                       + b"bash --noprofile --norc --noediting -s\n")
         received = bytearray()
         deadline = time.monotonic() + timeout
         expression = re.compile(rb'\n' + end + rb'(\d+)\r?\n')
@@ -73,6 +85,10 @@ class Console:
             received.extend(self.read())
             if pending:
                 pending = pending[self.write(pending):]
+            if ready and b'\n' + ready + b'\n' in received:
+                ready = None
+                received.clear()
+                pending = script + b"; exit\n"
             if not started:
                 position = received.find(b'\n' + begin + b'\n')
                 if position >= 0:
