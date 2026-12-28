@@ -31,11 +31,12 @@ bool AGXG3ServiceRuntime::init(IOService *provider, const void *payload, const U
         return false;
     contexts_ready = true;
     const auto device = owner->platformDevice();
-    platform_power.init(provider, device);
-    platform_power.start();
     bus = agxg3_native_bus(device->gpuMapping());
-    if (device->fenderMapping())
+    if (device->fenderMapping()) {
         fender = agxg3_native_bus(device->fenderMapping());
+        fender_controller.init(&fender);
+        kick.fender = &fender_controller;
+    }
     if (!configuration.init(provider, device, probed)
         || !resources.stageFirmware(payload, device->registerRegions()))
         return false;
@@ -59,9 +60,13 @@ bool AGXG3ServiceRuntime::init(IOService *provider, const void *payload, const U
     auto sink = messages.sink();
     work_loop = IOWorkLoop::workLoop();
     if (!work_loop || !firmware.init(owner, provider, work_loop, &resources,
-                                    &sink, false))
+                                    &sink, &interrupts))
         return false;
     firmware_ready = true;
+    const auto sw = device->softwareInterrupt();
+    firmware.bindPower(kick.fender, device->configurationFlags(),
+        reinterpret_cast<volatile UInt32 *>(resources.registerMemory()->cpuAddress(2)
+            + (sw->word8 - device->registerRegions()[2].address)), sw->word16);
     perf_counters.init(owner, this,
         resources.shared()->cpuAddress(AGXG3FirmwareSharedMemory::SharedParameters));
     UInt32 core = AGXG3FirmwareTrace::registerCore();
@@ -80,8 +85,6 @@ bool AGXG3ServiceRuntime::init(IOService *provider, const void *payload, const U
     if (!timestamp.init(&timestampInputs))
         return false;
     kick.gpu = &bus;
-    kick.fender = device->fenderMapping() ? &fender : nullptr;
-    kick.gpc_enabled = (device->configurationFlags() & 2) != 0;
     kick.idle_poweroff = 1;
     AGXG3FirmwareRecoveryInputs recoveryInputs = {
         owner, &firmware, &bus, &events, &dispatch, interval, this, resetControllerAction
@@ -90,8 +93,10 @@ bool AGXG3ServiceRuntime::init(IOService *provider, const void *payload, const U
     AGXG3WakeInputs wakeInputs = {
         owner, provider, &firmware, &bus, &events, &dispatch, timers.idleTimer(),
         timestamp.eventSource(), messages.eventSource(),
-        {firmware.interruptSource(), nullptr}, 0, 0, interval
+        {}, UInt8(firmware.interruptCount() == 5 ? 4 : 0), UInt8(firmware.interruptCount() == 5), interval
     };
+    for (unsigned i = 0; i < firmware.interruptCount(); ++i)
+        wakeInputs.interrupt_sources[i] = firmware.interruptSource(i);
     AGXG3ChannelDispatchInputs dispatchInputs = {
         owner, &firmware, &kick, &dispatch, &events, timers.idleTimer(),
         timers.statisticsTimer(), nullptr, interval
@@ -142,6 +147,9 @@ IOReturn AGXG3ServiceRuntime::bootAction(OSObject *, void *context, void *, void
         self->resources.addressSpace()->pageEntry(self->resources.shared()->gpuAddress(AGXG3FirmwareSharedMemory::SharedParameters)));
     IOLog("AGXG3: Firmware boot power on\n");
     self->owner->wake_backend.setPowerState(1);
+    if (self->kick.fender)
+        self->fender_controller.requestPerformanceState(0);
+    self->owner->wake_backend.resetPowerCounters();
     IOLog("AGXG3: Firmware boot hardware reset\n");
     self->firmware.resetHardware(&self->bus);
     IOLog("AGXG3: Firmware boot enable sources\n");
@@ -152,8 +160,7 @@ IOReturn AGXG3ServiceRuntime::bootAction(OSObject *, void *context, void *, void
         interval = 1;
     IOLog("AGXG3: Firmware boot alive wait interval=%u seconds\n", interval);
     bool alive = self->firmware.startFirmware(&self->bus, interval);
-    IOLog("AGXG3: Firmware boot result=%u META enable=%08x/%08x\n", alive,
-        agxg3_meta_read(&self->bus, 0x4800000), agxg3_meta_read(&self->bus, 0x4801000));
+    IOLog("AGXG3: Firmware boot result=%u\n", alive);
     return alive ? kIOReturnSuccess : kIOReturnError;
 }
 
@@ -171,12 +178,8 @@ IOReturn AGXG3ServiceRuntime::stopAction(OSObject *, void *context, void *, void
     self->owner->setClientAccessEnabled(false);
     self->firmware.stopFirmware(&self->bus, self->events.power_state, self->dispatch.debug_flags);
     self->owner->wake_backend.setEventSources(false);
-    if (self->events.power_state == 1) {
-        // Fender must complete its shutdown handshake while the GPU domain
-        // is still powered. The later releaseAfterFamilyStop is idempotent.
-        self->platform_power.stop();
-        self->owner->wake_backend.setPowerState(0);
-    }
+    if (self->events.power_state == 1)
+        self->owner->wake_backend.setPowerState(0, true);
     return kIOReturnSuccess;
 }
 
@@ -276,7 +279,6 @@ void AGXG3ServiceRuntime::releaseAfterFamilyStop()
     if (trace_lock) { IOLockFree(trace_lock); trace_lock = nullptr; }
     if (graphics_lock) { IOLockFree(graphics_lock); graphics_lock = nullptr; }
     if (parameter_lock) { IOLockFree(parameter_lock); parameter_lock = nullptr; }
-    platform_power.stop();
     resources.free();
 }
 

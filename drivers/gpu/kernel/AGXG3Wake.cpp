@@ -1,6 +1,4 @@
-/* A7 systemDidWake8743948, event-source transition874418c and normal
- * firmware power8760738 with optional interface absent.
- */
+/* A7 systemDidWake 08743948, event sources 0874418c and power 08760738. */
 #include "AGXG3Wake.h"
 #include "AGXG3Accelerator.h"
 #include "AGXG3ChannelDispatch.h"
@@ -27,13 +25,17 @@ static IOReturn powerStopAction(OSObject *, void *arguments, void *, void *, voi
 void AGXG3Wake::configure(const AGXG3WakeInputs *configuration)
 {
     inputs = *configuration;
-    power_balance = clock_failures = power_failures = 0;
+    resetPowerCounters();
+    logged_transitions = 0;
     sources_enabled = false;
 }
 
-void AGXG3Wake::setPowerState(UInt32 state)
+void AGXG3Wake::setPowerState(UInt32 state, bool forced)
 {
     power_balance += state ? 1 : UInt32(-1);
+    auto fender = inputs.runtime->fenderController();
+    if (!(state & 1) && fender && !fender->isStableOff() && !forced)
+        panic("Attempt to turn off power whilst GFX is not in a stable off state.");
     UInt32 previous = 0;
     IOReturn clockResult = agxg3_native_clock_gate(inputs.provider, state, 0);
     if (clockResult)
@@ -41,8 +43,16 @@ void AGXG3Wake::setPowerState(UInt32 state)
     IOReturn powerResult = agxg3_native_power_gate(inputs.provider, state, &previous, 0);
     if (powerResult)
         ++power_failures;
-    IOLog("AGXG3: Power state=%u clock-result=%08x power-result=%08x previous=%u\n",
-        state, UInt32(clockResult), UInt32(powerResult), previous);
+    if (fender) {
+        fender->setPowered(state != 0);
+        if (state)
+            fender->setPowerInterruptEnable(3);
+    }
+    if (logged_transitions < 4) {
+        ++logged_transitions;
+        IOLog("AGXG3: Power state=%u clock-result=%08x power-result=%08x previous=%u\n",
+            state, UInt32(clockResult), UInt32(powerResult), previous);
+    }
     inputs.event_state->power_state = state;
 }
 
@@ -133,10 +143,24 @@ void AGXG3Wake::stopIfIdle(UInt32 idleRequest, UInt8 *requestedPower)
         inputs.accelerator->acknowledgeSetPowerState();
         return;
     }
-    if (!inputs.runtime->canStopFirmware(inputs.bus))
+    auto state = inputs.runtime->aliveState();
+    if (!state->ready || !state->alive || state->waiting)
         return;
-    if (!inputs.accelerator->eventMachine()->allEventsComplete())
+    auto fender = inputs.runtime->fenderController();
+    if (inputs.runtime->hasPendingFirmwareEvents()) {
+        if (fender && !fender->hardwareIdle())
+            fender->setPowerInterruptEnable(0);
         return;
+    }
+    if (!inputs.runtime->hardwareIdle(inputs.bus) || !inputs.accelerator->eventMachine()->allEventsComplete()) {
+        if (fender)
+            fender->setPowerInterruptEnable(0);
+        return;
+    }
+    if (idleRequest && fender && fender->powerInterruptEnabled())
+        return;
+    if (fender)
+        fender->setPowerInterruptEnable(3);
     inputs.runtime->stopFirmware(inputs.bus, power, inputs.dispatch_state->debug_flags);
     setEventSources(false);
     setPowerState(0);

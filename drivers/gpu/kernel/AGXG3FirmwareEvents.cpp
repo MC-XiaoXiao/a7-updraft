@@ -59,12 +59,9 @@ bool AGXG3FirmwareEvents::waitUntilAlive(uint32_t intervalSeconds)
     do {
         uint64_t deadline;
         clock_interval_to_deadline(intervalSeconds, 1000000000, &deadline);
-        if (!timeouts)
+        if (!state.ready && !timeouts)
             IOLog("AGXG3: Firmware alive sleep deadline=%llu\n", deadline);
         IOReturn result = command_gate->commandSleep(&state.alive, deadline, THREAD_UNINT);
-        IOLog("AGXG3: Firmware alive sleep returned=%d alive=%u timeouts=%u ring=%u/%u type0=%u\n",
-            result, state.alive, timeouts, ring.indices->read,
-            ring.indices->write, ring.records[0].type);
         if (result != THREAD_AWAKENED) {
             if (result != THREAD_TIMED_OUT)
                 return false;

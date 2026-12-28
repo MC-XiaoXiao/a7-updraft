@@ -4,30 +4,24 @@
 #include <IOKit/IOFilterInterruptEventSource.h>
 #include <IOKit/IOWorkLoop.h>
 
-class AGXG3FirmwareEvents;
+class AGXG3FirmwareInterruptDispatch;
 
-/* Bootstrap/control-ring interrupt 0. The accelerator owns the provider,
- * owner, work loop and event processor for this object's lifetime. The other
- * firmware rings still belong to its full interrupt dispatcher.
- */
 class AGXG3FirmwareInterrupt {
 public:
     bool init(OSObject *owner, IOService *provider, IOWorkLoop *workLoop,
-              AGXG3FirmwareEvents *events, bool enableImmediately = true);
+              AGXG3FirmwareInterruptDispatch *dispatcher);
     /* Called after successful init, before releasing the borrowed objects. */
     void quiesce();
     void free();
-    IOEventSource *eventSource() const { return source; }
-    /* Replace the bootstrap action under the existing work-loop gate. */
-    void setAction(IOInterruptEventSource::Action, void *refcon);
+    unsigned count() const { return source_count; }
+    IOEventSource *eventSource(unsigned i) const { return sources[i]; }
 
 private:
     static bool filter(OSObject *owner, IOFilterInterruptEventSource *sender);
-    static void action(OSObject *owner, IOInterruptEventSource *sender, int count);
 
-    IOFilterInterruptEventSource *source;
+    IOFilterInterruptEventSource *sources[5];
+    unsigned source_count;
     IOWorkLoop *work_loop;
-    AGXG3FirmwareEvents *firmware_events;
 };
 
 #endif

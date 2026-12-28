@@ -26,7 +26,7 @@ struct ChannelArguments {
 
 bool AGXG3FirmwareRuntime::init(OSObject *owner, IOService *provider, IOWorkLoop *workLoop,
                                 AGXG3FirmwareResources *resources, const AGXG3FirmwareEventSink *sink,
-                                bool enableInterruptImmediately)
+                                AGXG3FirmwareInterruptDispatch *dispatcher)
 {
     work_loop = workLoop;
     firmware_resources = resources;
@@ -47,8 +47,7 @@ bool AGXG3FirmwareRuntime::init(OSObject *owner, IOService *provider, IOWorkLoop
     for (unsigned i=0; i<3; ++i)
         resources->shared()->workChannelRing(i, &channels[i]);
     work_queues.init(channels);
-    if (!firmware_interrupt.init(owner, provider, work_loop, &firmware_events,
-                                enableInterruptImmediately)) {
+    if (!firmware_interrupt.init(owner, provider, work_loop, dispatcher)) {
         work_loop->removeEventSource(command_gate);
         command_gate->release();
         return false;
@@ -65,16 +64,45 @@ IOReturn AGXG3FirmwareRuntime::bootAction(OSObject *, void *runtime, void *argum
         ? kIOReturnSuccess : kIOReturnError;
 }
 
+void AGXG3FirmwareRuntime::bindPower(AGXG3Fender *controller, UInt8 flags, volatile UInt32 *ack, UInt32 value)
+{
+    fender = controller;
+    configuration_flags = flags;
+    sw_irq_ack = ack;
+    sw_irq_ack_value = value;
+}
+
 void AGXG3FirmwareRuntime::resetHardware(const AGXG3Bus *bus)
 {
-    firmware_resources->firmware()->resetHardware(bus);
+    bool powered = fender && fender->isPowered();
+    if (powered) {
+        fender->setPowerInterruptEnable(3);
+        fender->writeSleepControlDefault();
+        fender->resetScript();
+    }
+    if (powered && useGPC()) {
+        fender->emitWrite64(0x100, 0x00e7fffffffffc1dULL, 0xff);
+        fender->emitWrite64(0x100, 0x00e7fe071ffffc1dULL, 0xff);
+        fender->emitWrite64(0x100, 0x0000000100000000ULL, 0xff);
+        fender->emitWrite32(0xbf8, 1, 0xff);
+        fender->emitWrite64(0x1200, firmware_resources->addressSpace()->catalogPhysicalAddress(), 0xff);
+        fender->emitWrite64(0x100, 0, 0xff);
+        fender->finishScript();
+    } else {
+        firmware_resources->firmware()->resetHardware(bus);
+    }
     UInt64 timestamp = ml_get_wake_timebase();
-    auto parameters = static_cast<UInt8 *>(firmware_resources->shared()->cpuAddress(AGXG3FirmwareSharedMemory::SharedParameters));
+    auto parameters = static_cast<UInt8 *>(firmware_resources->shared()->cpuAddress(AGXG3FirmwareSharedMemory::MetaParameters));
     __builtin_memcpy(parameters+1236, &timestamp, sizeof(timestamp));
 }
 
 bool AGXG3FirmwareRuntime::startFirmware(const AGXG3Bus *bus, uint32_t intervalSeconds)
 {
+    if (useGPC() && fender) {
+        fender->setPerformanceOverride(0);
+        fender->requestPerformanceState(1);
+        return firmware_events.waitUntilAlive(intervalSeconds);
+    }
     return firmware_events.bootFirmware(bus, intervalSeconds);
 }
 
@@ -95,8 +123,21 @@ void AGXG3FirmwareRuntime::configureDiagnostics(AGXG3Statistics *statistics, IOL
 
 void AGXG3FirmwareRuntime::acknowledgeInterrupt(const AGXG3Bus *bus, UInt8 powerState)
 {
-    if (powerState == 1)
+    if (useGPC())
+        *sw_irq_ack = sw_irq_ack_value;
+    else if (powerState == 1)
         bus->write32(bus->context, 0xac8, 0);
+}
+
+bool AGXG3FirmwareRuntime::isPoweredForInterrupt(UInt8 powerState) const
+{
+    if (!fender)
+        return powerState == 1;
+    if (fender->performanceState() < 1)
+        return false;
+    auto perf = fender->performanceState();
+    auto meta = static_cast<const UInt32 *>(firmware_resources->shared()->cpuAddress(AGXG3FirmwareSharedMemory::MetaParameters));
+    return perf <= meta[0x30c / 4] && !fender->sleepControlBit29();
 }
 
 void AGXG3FirmwareRuntime::processDiagnostics()
@@ -108,6 +149,14 @@ void AGXG3FirmwareRuntime::processDiagnostics()
 
 void AGXG3FirmwareRuntime::stopFirmware(const AGXG3Bus *bus, UInt8 powerState, UInt8 debugFlags)
 {
+    if (fender) {
+        if (fender->isPowered()) {
+            fender->setPerformanceOverride(0);
+            fender->requestPerformanceState(0);
+        }
+        firmware_events.clearAlive();
+        return;
+    }
     processDiagnostics();
     if (powerState == 1 || (debugFlags & 0x12) == 0x10) {
         agxg3_meta_write(bus, 0x4800000, 0xfffffffe);
@@ -145,16 +194,10 @@ static void waitForMetaQuery(const AGXG3Bus *bus)
     }
 }
 
-bool AGXG3FirmwareRuntime::canStopFirmware(const AGXG3Bus *bus) const
-{
-    const auto state = firmware_events.aliveState();
-    if (!state->ready || !state->alive || state->waiting || firmware_events.hasPending())
-        return false;
-    return hardwareIdle(bus);
-}
-
 bool AGXG3FirmwareRuntime::hardwareIdle(const AGXG3Bus *bus) const
 {
+    if (fender)
+        return fender->hardwareIdle();
     waitForMetaQuery(bus);
     agxg3_meta_write(bus, 0x480fff8, 0x10017);
     waitForMetaQuery(bus);
@@ -186,6 +229,7 @@ IOReturn AGXG3FirmwareRuntime::submitAction(OSObject *owner, void *runtime, void
 {
     auto *self = static_cast<AGXG3FirmwareRuntime *>(runtime);
     const auto *submit = static_cast<const SubmitArguments *>(arguments);
+    static_cast<AGXG3B0Accelerator *>(owner)->prepareDeviceControl();
     if (self->firmware_events.aliveState()->alive != 1 &&
         !self->firmware_events.waitUntilAlive(submit->interval_seconds))
         panic("AGXG3: Firmware not alive. Failed to submit to device control ring");
@@ -229,7 +273,6 @@ IOReturn AGXG3FirmwareRuntime::submitChannelAction(OSObject *, void *runtime, vo
 }
 
 IOReturn AGXG3FirmwareRuntime::submitWorkChannel(const AGXG3FirmwareKick *kick,
-    static_cast<AGXG3B0Accelerator *>(owner)->prepareDeviceControl();
     const AGXG3FirmwareChannelSubmission *submission, uint32_t intervalSeconds)
 {
     ChannelArguments args = {kick, submission, intervalSeconds};

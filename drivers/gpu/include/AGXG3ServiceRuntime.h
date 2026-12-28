@@ -9,7 +9,7 @@
 #include "AGXG3TimestampEvent.h"
 #include "AGXG3FirmwareInterruptDispatch.h"
 #include "AGXG3FirmwareRecovery.h"
-#include "AGXG3PlatformPower.h"
+#include "AGXG3Fender.h"
 #include "AGXG3FirmwareMessages.h"
 #include "AGXG3PerfCounterSampler.h"
 class AGXG3B0Accelerator;
@@ -38,7 +38,7 @@ class AGXG3ServiceRuntime {
     AGXG3FirmwareRecovery recovery;
     AGXG3FirmwareMessages messages;
     AGXG3PerfCounterSampler perf_counters;
-    AGXG3PlatformPower platform_power = {};
+    AGXG3Fender fender_controller = {};
     AGXG3EventMachineState events = {};
     AGXG3ChannelDispatchState dispatch = {};
     AGXG3CommandDrainState drain = {};

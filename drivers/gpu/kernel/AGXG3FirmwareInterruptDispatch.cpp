@@ -8,12 +8,11 @@
 void AGXG3FirmwareInterruptDispatch::configure(const AGXG3FirmwareInterruptInputs *value)
 {
     inputs = *value;
-    inputs.runtime->setInterruptAction(action, this);
 }
 
 void AGXG3FirmwareInterruptDispatch::action(OSObject *, IOInterruptEventSource *sender, int)
 {
-    static_cast<AGXG3FirmwareInterruptDispatch *>(sender->getRefcon())->processInterrupt();
+    static_cast<AGXG3FirmwareInterruptDispatch *>(sender->getRefcon())->processInterrupt(sender->getIntIndex());
 }
 
 void AGXG3FirmwareInterruptDispatch::completedChannels(const AGXG3FirmwareEvent *event)
@@ -43,8 +42,23 @@ void AGXG3FirmwareInterruptDispatch::message(void *context, const AGXG3FirmwareE
     }
 }
 
-void AGXG3FirmwareInterruptDispatch::processInterrupt()
+void AGXG3FirmwareInterruptDispatch::processInterrupt(int index)
 {
+    auto runtime = inputs.runtime;
+    if (index >= 1 && index <= 3) {
+        runtime->fenderController()->ackPowerInterrupt();
+        inputs.accelerator->completePowerOff();
+        return;
+    }
+    if (index == 0) {
+        if (runtime->interruptCount() == 5 && runtime->isPoweredForInterrupt(inputs.event_state->power_state)
+            && (inputs.bus->read32(inputs.bus->context, 0x1290) & 1))
+            IOLog("AGXG3: GPU fault interrupt (0x1290 bit 0)\n");
+        if (runtime->useGPC()) {
+            inputs.accelerator->completePowerOff();
+            return;
+        }
+    }
     static bool reported = false;
     bool first = !reported;
     reported = true;

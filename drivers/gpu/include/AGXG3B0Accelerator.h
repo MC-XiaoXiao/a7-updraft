@@ -92,5 +92,5 @@ public:
     IOAccelBlockFence *newBlockFence() override;
     const AGXG3GLMemoryProfile *memoryProfile() const { return &memory_profile; }
 };
-static_assert(sizeof(AGXG3B0Accelerator) == sizeof(AGXG3Accelerator) + 1072, "G3 B0 service state");
+static_assert(sizeof(AGXG3B0Accelerator) == sizeof(AGXG3Accelerator) + 1096, "G3 B0 service state");
 #endif

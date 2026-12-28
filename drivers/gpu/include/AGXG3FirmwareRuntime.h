@@ -21,11 +21,11 @@ struct AGXG3ContextTask;
  */
 class AGXG3FirmwareRuntime {
 public:
-    // Cold service start keeps IRQ disabled until diagnostics, dispatch and
-    // wake inputs are bound, then enables it after reset and before boot wait.
+    // All provider IRQs stay disabled until diagnostics, dispatch and
+    // wake inputs are bound. Wake enables them between reset and boot wait.
     bool init(OSObject *owner, IOService *provider, IOWorkLoop *workLoop,
               AGXG3FirmwareResources *resources, const AGXG3FirmwareEventSink *sink,
-              bool enableInterruptImmediately = true);
+              AGXG3FirmwareInterruptDispatch *dispatcher);
     bool boot(const AGXG3Bus *bus, uint32_t intervalSeconds);
     /* Split stages for normal wake: caller holds this runtime's gate and
      * enables event sources after reset, before release/wait. Neither stage
@@ -34,31 +34,20 @@ public:
     void resetHardware(const AGXG3Bus *);
     bool startFirmware(const AGXG3Bus *, uint32_t intervalSeconds);
     void clearFirmwareAlive() { firmware_events.clearAlive(); }
-    IOEventSource *interruptSource() const { return firmware_interrupt.eventSource(); }
+    unsigned interruptCount() const { return firmware_interrupt.count(); }
+    IOEventSource *interruptSource(unsigned i) const { return firmware_interrupt.eventSource(i); }
+    void bindPower(AGXG3Fender *, UInt8 flags, volatile UInt32 *ack, UInt32 value);
+    AGXG3Fender *fenderController() const { return fender; }
+    bool useGPC() const { return configuration_flags & 2; }
+    bool isPoweredForInterrupt(UInt8 powerState) const;
     void configureDiagnostics(AGXG3Statistics *, IOLock *traceLock, UInt32 traceCore);
-    void setInterruptAction(IOInterruptEventSource::Action handler, void *refcon) {
-        firmware_interrupt.setAction(handler, refcon);
-    }
     void acknowledgeInterrupt(const AGXG3Bus *, UInt8 powerState);
     UInt32 processFirmwareEvents(const AGXG3FirmwareEventSink *sink) {
         return firmware_events.processMessages(sink);
     }
     void processDiagnostics();
     void processTrace() { diagnostics.processTrace(); }
-    /* Normal stop24 with optional firmware interface absent. Caller holds the
-     * gate and has already established the original idle/quiescence eligibility.
-     * Drains all diagnostic rings before stopping META and clearing alive.
-     * Event-source disable and clock/power transitions follow at service level.
-     */
     void stopFirmware(const AGXG3Bus *, UInt8 powerState, UInt8 debugFlags);
-    /* Normal firmware slots33/28/29/34, in their original short-circuit order:
-     * ready, alive&&!waiting, empty firmware-to-CPU event ring, META idle query23.
-     * Caller holds the gate; the native event-machine check follows this.
-     */
-    bool canStopFirmware(const AGXG3Bus *) const;
-    /* Original firmware34 query23, without the separate ready/alive/ring
-     * checks. The idle timer calls it before the complete stop decision.
-     */
     bool hardwareIdle(const AGXG3Bus *) const;
     bool hasPendingFirmwareEvents() const { return firmware_events.hasPending(); }
     /* After successful boot, enqueue under the same gate. The owner performs
@@ -119,7 +108,11 @@ private:
     AGXG3DeviceControl device_control;
     AGXG3FirmwareWorkQueues work_queues;
     AGXG3FirmwareDrain diagnostics;
+    AGXG3Fender *fender;
+    volatile uint32_t *sw_irq_ack;
+    uint32_t sw_irq_ack_value;
+    uint8_t configuration_flags;
 };
-static_assert(sizeof(AGXG3FirmwareRuntime) == 256, "source firmware runtime with owned diagnostic consumer");
+static_assert(sizeof(AGXG3FirmwareRuntime) == 312, "source firmware runtime with owned diagnostic consumer");
 
 #endif

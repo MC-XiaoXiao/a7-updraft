@@ -57,7 +57,7 @@ void AGXG3B0Accelerator::resetForFirmwareRestart()
 
 void AGXG3B0Accelerator::cyclePowerForFirmwareRestart()
 {
-    wake_backend.setPowerState(0);
+    wake_backend.setPowerState(0, true);
     wake_backend.setPowerState(1);
 }
 

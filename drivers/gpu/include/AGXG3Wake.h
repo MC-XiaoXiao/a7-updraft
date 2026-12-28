@@ -7,8 +7,7 @@
 class AGXG3Accelerator;
 struct AGXG3ChannelDispatchState;
 
-/* Normal A7 firmware mode, with the optional firmware interface(old+352)
- * absent. The service owns these objects, initializes its timers/event
+/* The service owns these objects, initializes its timers/event
  * sources, and keeps all inputs live until GPU/fence users stop.
  */
 struct AGXG3WakeInputs {
@@ -21,7 +20,7 @@ struct AGXG3WakeInputs {
     IOTimerEventSource *idle_timer;
     IOEventSource *driver_source;
     IOEventSource *family_source; // Original owner3224 firmware-fault worker, not a fence source.
-    IOEventSource *interrupt_sources[2];
+    IOEventSource *interrupt_sources[5];
     UInt8 interrupt_kind;
     UInt8 enable_flagged_source;
     UInt32 interval_seconds;
@@ -29,7 +28,7 @@ struct AGXG3WakeInputs {
 
 /* Normal G3 wake/idle actions, event-source transition309 and power65 on13 APIs.
  * All operations run in the runtime's gate. wake follows a completed firmware
- * stop: stopFirmware has drained/stopped firmware and cleared the live marker.
+ * stop. stopFirmware clears the live marker.
  * The ready marker persists, exactly as in the donor. PM acknowledgement is
  * the native IOService operation, including the no-reboot branches.
  */
@@ -39,9 +38,11 @@ class AGXG3Wake {
     UInt32 clock_failures;
     UInt32 power_failures;
     bool sources_enabled;
+    UInt8 logged_transitions;
 public:
     void configure(const AGXG3WakeInputs *);
-    void setPowerState(UInt32 state);
+    void resetPowerCounters() { power_balance = clock_failures = power_failures = 0; }
+    void setPowerState(UInt32 state, bool forced = false);
     void setEventSources(bool enabled);
     IOReturn wake();
     /* IOService setPowerState155: byte request storage, native gate actions,
@@ -56,6 +57,6 @@ public:
      */
     void stopIfIdle(UInt32 idleRequest, UInt8 *requestedPower);
 };
-static_assert(sizeof(AGXG3WakeInputs) == 96, "borrowed source wake inputs");
-static_assert(sizeof(AGXG3Wake) == 112, "source normal wake state");
+static_assert(sizeof(AGXG3WakeInputs) == 120, "borrowed source wake inputs");
+static_assert(sizeof(AGXG3Wake) == 136, "source normal wake state");
 #endif
