@@ -6,9 +6,11 @@ on:
       - main
     paths:
       - 'patches/kernel/**'
+      - 'patches/platforms/**'
       - 'patches/host/**'
       - 'kernel/configs/**'
       - 'platforms/apple/s5l8960x/kernel/**'
+      - 'platforms/apple/s5l8960x/ios/**'
       - 'ios/**'
       - 'drivers/**'
       - '!drivers/bluetooth/**'
@@ -38,6 +40,7 @@ on:
       - 'tools/project/build/kext.py'
       - 'tools/project/build/native.py'
       - 'tools/project/build/prebuilt.py'
+      - 'tools/project/build/releases.py'
       - 'tools/project/build/toolchain.py'
       - '.github/workflows/prebuilt.yml'
       - '!**/*.md'
@@ -189,26 +192,22 @@ jobs:
           sys.path.insert(0, 'tools')
           from project import ROOT
           from project.build import context
+          from project.build.prebuilt import kernel_sources_digest
 
           ios = os.environ['TARGET_IOS']
           ctx = context.activate(ios)
           rel = ctx.release
-          xnu_tag = f"xnu-{rel['xnu']}"
 
           h = hashlib.sha256()
+          h.update(kernel_sources_digest(ios).encode())
           h.update(f"v2|u2404|llvm{os.environ['LLVM_VER']}|{ios}|{rel['build']}|{rel['xnu']}|{rel['sdk']}\n".encode())
           files = [
               ROOT / 'ios/Versions.json',
-              ROOT / rel['config'],
               ROOT / 'tools/dependencies-a7.json',
               ROOT / 'tools/project/build/a7.py',
               ROOT / 'tools/project/build/kernel.py',
               ROOT / 'tools/project/build/native.py',
-              *(ROOT / p for p in rel['kernel_configs']),
           ]
-          patch_dir = ROOT / 'patches/kernel' / xnu_tag
-          if patch_dir.is_dir():
-              files.extend(p for p in patch_dir.rglob('*') if p.is_file())
           for path in sorted(set(files)):
               h.update(str(path.relative_to(ROOT)).encode() + b'\0')
               h.update(path.read_bytes())
