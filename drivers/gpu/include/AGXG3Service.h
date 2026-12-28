@@ -6,6 +6,7 @@
 /* Public A7 IOClass identity preserved for the original user-space bundles. */
 class AGXAcceleratorG3_B0 : public AGXG3B0Accelerator {
     OSDeclareDefaultStructors(AGXAcceleratorG3_B0)
+    UInt32 probed_hardware_info[20];
     mutable AGXG3ServiceRuntime runtime;
     UInt32 power_override = 0;
     bool ppm_target_enabled = false;

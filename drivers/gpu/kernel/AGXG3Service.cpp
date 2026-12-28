@@ -1,6 +1,7 @@
 /* Rebuilt A7 public service: real retained13 family, source G3 hardware and
  * original GL/Metal plugin identities. No synthetic firmware completion. */
 #include "AGXG3Service.h"
+#include "AGXG3PlatformPower.h"
 #include "AGXFirmwareKextG3.h"
 #include "AGXG3NativeBus.h"
 #include "AGXG3Device.h"
@@ -433,11 +434,7 @@ IOService *AGXAcceleratorG3_B0::probe(IOService *provider, SInt32 *score)
     power.init(provider, &device);
     power.start();
     auto bus = agxg3_native_bus(device.gpuMapping());
-    UInt64 identification;
-    UInt32 cores;
-    bool matched = AGXG3StartupConfiguration::readIdentity(&bus, &identification, &cores);
-    IOLog("AGXG3: Probe revision=%08x core=%08x matched=%u\n",
-        bus.read32(bus.context, 32), bus.read32(bus.context, 24), matched);
+    bool matched = AGXG3StartupConfiguration::readHardwareInformation(&bus, probed_hardware_info);
     power.stop();
     device.free();
     if (!matched) return nullptr;
@@ -468,7 +465,7 @@ bool AGXAcceleratorG3_B0::start(IOService *provider)
         bool ready = firmware && firmware->getFirmware(&payload, &length);
         if (ready) {
             phase = "runtime initialization";
-            ready = runtime.init(provider, payload);
+            ready = runtime.init(provider, payload, probed_hardware_info);
         }
         service->release();
         if (!ready) goto failed;

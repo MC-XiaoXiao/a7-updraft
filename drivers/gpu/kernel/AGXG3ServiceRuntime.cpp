@@ -24,7 +24,7 @@ bool AGXG3ServiceRuntime::prepare(AGXG3B0Accelerator *accelerator)
     return true;
 }
 
-bool AGXG3ServiceRuntime::init(IOService *provider, const void *payload)
+bool AGXG3ServiceRuntime::init(IOService *provider, const void *payload, const UInt32 *probed)
 {
     UInt32 interval = owner->eventWaitSeconds();
     if (!owner->initContextManagement(&firmware, &kick, interval))
@@ -36,7 +36,7 @@ bool AGXG3ServiceRuntime::init(IOService *provider, const void *payload)
     bus = agxg3_native_bus(device->gpuMapping());
     if (device->fenderMapping())
         fender = agxg3_native_bus(device->fenderMapping());
-    if (!configuration.init(provider, device, &bus)
+    if (!configuration.init(provider, device, probed)
         || !resources.stageFirmware(payload, device->registerRegions()))
         return false;
     trace_lock = IOLockAlloc();

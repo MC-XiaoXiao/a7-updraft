@@ -11,12 +11,10 @@ class AGXG3StartupConfiguration {
     AGXG3PowerConfig power = {};
     AGXG3PowerModel model = {};
     AGXG3PerformanceConfig performance = {};
-    // A7 probe initializes56 bytes;13 reserves22 more for later hardware.
     UInt8 hardware_information[80] = {};
 public:
     static bool readHardwareInformation(const AGXG3Bus *, void *);
-    static bool readIdentity(const AGXG3Bus *, UInt64 *identification, UInt32 *cores);
-    bool init(IOService *, const AGXG3PlatformDevice *, const AGXG3Bus *);
+    bool init(IOService *, const AGXG3PlatformDevice *, const UInt32 *);
     AGXG3PlatformConfig *platformConfiguration() { return &platform; }
     AGXG3PowerConfig *powerConfiguration() { return &power; }
     const AGXG3PowerConfig *powerConfiguration() const { return &power; }

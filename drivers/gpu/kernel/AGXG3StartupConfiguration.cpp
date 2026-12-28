@@ -30,21 +30,11 @@ bool AGXG3StartupConfiguration::readHardwareInformation(const AGXG3Bus *bus, voi
     return true;
 }
 
-bool AGXG3StartupConfiguration::readIdentity(const AGXG3Bus *bus, UInt64 *identification, UInt32 *coreCount)
-{
-    UInt32 words[20];
-    if (!readHardwareInformation(bus, words)) return false;
-    __builtin_memcpy(identification, words, sizeof(*identification));
-    *coreCount = words[3];
-    return true;
-}
-
 bool AGXG3StartupConfiguration::init(IOService *provider,
-    const AGXG3PlatformDevice *device, const AGXG3Bus *bus)
+    const AGXG3PlatformDevice *device, const UInt32 *probed)
 {
     platform = {};
-    if (!readHardwareInformation(bus, hardware_information))
-        return false;
+    __builtin_memcpy(hardware_information, probed, sizeof(hardware_information));
     __builtin_memcpy(&platform.identification, hardware_information, 8);
     __builtin_memcpy(&platform.identification_word3, hardware_information+12, 4);
     // Common configureDevice43 plus B0 bit100. B0 adds alias tracking80

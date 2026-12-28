@@ -58,7 +58,7 @@ class AGXG3ServiceRuntime {
     static IOReturn controlAction(OSObject *, void *, void *, void *, void *);
 public:
     bool prepare(AGXG3B0Accelerator *);
-    bool init(IOService *, const void *payload);
+    bool init(IOService *, const void *payload, const UInt32 *probed);
     void resetController();
     void restartForHardwareError(IOAccelChannel2 *, const UInt64 *traceIdentifier);
     bool inRecovery() { return recovery.inProgress() || messages.faultState()->recovering; }
