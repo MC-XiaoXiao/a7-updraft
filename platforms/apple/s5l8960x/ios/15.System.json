@@ -1,5 +1,24 @@
 {
+  "default_groups": ["webkit-adattribution-retry"],
   "groups": {
+    "webkit-adattribution-retry": {
+      "builds": ["19H422"],
+      "changes": [
+        {
+          "type": "plist",
+          "source": "target",
+          "path": "{launchd_cache}",
+          "edits": [
+            {
+              "keys": ["LaunchDaemons", "/System/Library/LaunchDaemons/com.apple.webkit.adattributiond.plist", "ThrottleInterval"],
+              "value": 60
+            }
+          ],
+          "emit_jobs": ["/System/Library/LaunchDaemons/com.apple.webkit.adattributiond.plist"],
+          "sign": true
+        }
+      ]
+    },
     "iphone-phone-app": {
       "families": ["iphone-a7"],
       "source": "phone",

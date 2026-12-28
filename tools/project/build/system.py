@@ -156,6 +156,7 @@ def system_configuration(board: str = DEFAULT_BOARD, ios: str | None = None) -> 
                 name: group for name, group in layer.get('groups', {}).items()
                 if ('boards' not in group or profile['board'] in group['boards'])
                 and ('families' not in group or profile.get('family') in group['families'])
+                and ('builds' not in group or release['build'] in group['builds'])
             })
             config['default_groups'].extend(name for name in layer.get('default_groups', [])
                                             if name in config['groups'])
