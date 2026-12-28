@@ -69,6 +69,7 @@
       "perf_tokens": [
         "a7.boot-trace=0",
         "vm_compressor_validation=0",
+        "exc_resource_threads=0",
         "telemetry_sample_all_tasks=0",
         "pmap_stats_assert=0",
         "-no-zp"
