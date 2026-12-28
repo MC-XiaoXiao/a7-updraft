@@ -119,12 +119,14 @@ def installation_fragment(donor: bytes, system_device: str, data_device: str, ex
 
 
 def prepare(directory: Path, kernelcache: Path, *, ipsw: Path, cpu_idle_callbacks: bool = False,
+            cpus: int | None = None,
             board: str | None = None, ios: str | None = None,
             overlay_trustcache: Path | None = None,
             system_device: str = 'disk0s1s3', data_device: str = 'disk0s1s4',
             explicit_vol_spec: bool = False) -> dict:
     from project.build.context import DEFAULT_BOARD, DEPS, board_profile
     from project.build.releases import ios_profile, validate_ipsw_manifest
+    from project.device.flash import build_boot_args
 
     release = ios_profile(ios)
     profile = board_profile(board or DEFAULT_BOARD, ios)
@@ -147,11 +149,7 @@ def prepare(directory: Path, kernelcache: Path, *, ipsw: Path, cpu_idle_callback
     overlay = overlay_trustcache or ROOT / profile['workspace'] / 'system/system-overlay.trustcache'
     trust = directory / 'boot.trustcache'
     trust.write_bytes(trust_container([raw['StaticTrustCache'], overlay.read_bytes()]))
-    bootargs = (f'rd={system_device} -v keepsyms=1 debug=0x2014e serial=0 '
-                'a7.usb=1 a7.boot-stop=0 radar_20804515=0 a7.handoff-ns=1 '
-                'cpus=1 wfi=0 jtag=1 a7.ios13=1 '
-                'a7.debug-enabled=1 '
-                'amfi_get_out_of_my_way=1 cs_enforcement_disable=1 wdt=24')
+    bootargs = build_boot_args(release['major'], system_device, 'debug', cpus=cpus)
     if cpu_idle_callbacks:
         bootargs = bootargs.replace('jtag=1', 'jtag=0')
     (directory / 'boot-args.txt').write_text(bootargs + '\n')
