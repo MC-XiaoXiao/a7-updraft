@@ -1679,11 +1679,17 @@ usb_ep_interrupt(void) {
 }
 
 #define SUPPORTED_GINST 0xc3000
-static void usb_handler(void) {
+bool a7_usb_is_configured(void) {
+    return usb_configuration != 0;
+}
+
+static bool usb_handler(void) {
+    uint32_t events = 0;
     uint32_t gintsts = 0;
     for (unsigned count = 0; count < 64 && !usb_failed; ++count) {
         uint32_t val = reg_read(rGINTSTS);
         reg_write(rGINTSTS, val & SUPPORTED_GINST);
+        events |= val & SUPPORTED_GINST;
         gintsts |= val;
         if (gintsts & 0x1000) {
             usb_reset();
@@ -1702,5 +1708,7 @@ static void usb_handler(void) {
             gintsts &= ~SUPPORTED_GINST;
         }
     }
+    return events || ep0.setup_packet_pending || ep0_out.in_flight == RECV_DATA
+        || ep0_in.transfer_size != ep0_in.transferred;
 }
 

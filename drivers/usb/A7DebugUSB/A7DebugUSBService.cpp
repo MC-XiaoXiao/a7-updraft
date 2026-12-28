@@ -97,6 +97,8 @@ class A7DebugUSB : public IOService {
     UInt32 lastError = 0;
     UInt32 hostCurrentLimit = 0;
     UInt32 panicTestPolls = 0;
+    UInt32 idlePolls = 0;
+    UInt32 consoleTick = 0;
     static void poll(OSObject *, IOTimerEventSource *);
     static void panicPoll();
     void setPeripheralPower(bool);
@@ -278,12 +280,23 @@ void A7DebugUSB::panicPoll()
 void A7DebugUSB::poll(OSObject *owner, IOTimerEventSource *source)
 {
     A7DebugUSB *self = static_cast<A7DebugUSB *>(owner);
-    a7_usb_console_update();
-    UInt32 error = a7_usb_transport_poll();
-    UInt32 current = a7_usb_host_current_limit();
-    if (current != self->hostCurrentLimit) {
-        self->hostCurrentLimit = current;
-        self->setProperty("A7USBHostCurrentLimit", (UInt64)current, 32);
+    bool sync = self->idlePolls >= 16 || ++self->consoleTick == 20;
+    if (sync) {
+        self->consoleTick = 0;
+        a7_usb_console_update();
+    }
+    bool active = false;
+    UInt32 error = a7_usb_transport_poll_active(&active);
+    if (!a7_usb_is_configured() || active || self->panicTestPolls)
+        self->idlePolls = 0;
+    else if (self->idlePolls < 16)
+        ++self->idlePolls;
+    if (sync) {
+        UInt32 current = a7_usb_host_current_limit();
+        if (current != self->hostCurrentLimit) {
+            self->hostCurrentLimit = current;
+            self->setProperty("A7USBHostCurrentLimit", (UInt64)current, 32);
+        }
     }
     if (error != self->lastError) {
         self->lastError = error;
@@ -292,7 +305,7 @@ void A7DebugUSB::poll(OSObject *owner, IOTimerEventSource *source)
     }
     if (self->panicTestPolls && a7_usb_panic_host_connected() && !--self->panicTestPolls)
         panic("A7 USB panic transport self-test");
-    source->setTimeoutUS(250);
+    source->setTimeoutUS(self->idlePolls >= 16 ? 5000 : 250);
 }
 
 void A7DebugUSB::releaseResources()

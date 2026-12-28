@@ -12,6 +12,8 @@ struct A7USBResources {
 };
 bool a7_usb_transport_start(const struct A7USBResources *);
 uint32_t a7_usb_transport_poll(void);
+uint32_t a7_usb_transport_poll_active(bool *active);
+bool a7_usb_is_configured(void);
 uint32_t a7_usb_host_current_limit(void);
 bool a7_usb_panic_host_connected(void);
 bool a7_usb_transport_stop(void);

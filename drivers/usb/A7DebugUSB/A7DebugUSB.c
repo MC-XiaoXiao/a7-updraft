@@ -127,13 +127,19 @@ static bool ep0_device_request(struct setup_packet *setup)
 /* Called by the service work loop, or exclusively by the panic owner. */
 uint32_t a7_usb_transport_poll(void)
 {
+    bool active;
+    return a7_usb_transport_poll_active(&active);
+}
+
+uint32_t a7_usb_transport_poll_active(bool *active)
+{
     if (!usb_ready) return usb_failed;
     if (usb_failed) return usb_failed;
     for (unsigned i = 0; usb_clock_gates && i < 3; ++i) {
         uint32_t state = *(volatile uint32_t *)(usb_clock_gates + usb_gate_offsets[i]);
         if ((state & 0xff) != 0xff) return 0x700U + i;
     }
-    usb_handler();
+    *active = usb_handler();
     return usb_failed;
 }
 
