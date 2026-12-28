@@ -1810,8 +1810,7 @@ def build_boot_args(major: int, system: str, usb: str, *, cpus: int | None = Non
         'a7.handoff-ns=1', cpu,
         *boot_cfg['tokens'],
     ]
-    if not is_debug:
-        parts.extend(boot_cfg.get('perf_tokens', ()))
+    parts.extend(boot_cfg.get('perf_tokens', ()))
     parts.append(f'wdt={wdt}')
     return ' '.join(parts)
 
