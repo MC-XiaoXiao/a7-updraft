@@ -5,6 +5,7 @@ import argparse
 import collections
 import contextlib
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -784,36 +785,74 @@ def _pack(root: Path, output: Path) -> dict[str, str]:
 
 def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
     from project.build import cache as cache_mod, camera, prebuilt, system as system_mod
-    from project.build.drivers import driver_plan
+    from project.build.drivers import driver_plan, packaged_digest
     from project.build.ipsw import mother_kernelcache
     from project.gpu import package_stack
     profile = context.board_profile(board, args.ios)
     build = ROOT / profile['workspace']
     logs = ws / 'logs'
     jobs = str(getattr(args, 'jobs', 4))
-    use_prebuilt = not args.rebuild and not getattr(args, 'no_prebuilt', False) and prebuilt.enabled()
+    version = release['version']
+    kinds = ('native', 'debug') if getattr(args, 'with_debug_kc', False) else ('native',)
+    force = getattr(args, 'force_prebuilt', False)
+    use_prebuilt = force or (not args.rebuild and not getattr(args, 'no_prebuilt', False) and prebuilt.enabled())
+    want_drivers = dict.fromkeys(kinds, False)
     pb_receipt = None
+    remote = None
     if use_prebuilt:
-        _progress(tr(
-            f'[2/7] Checking latest prebuilt kernel and drivers (iOS {release["version"]})...',
-            f'[2/7] 检查最新预编译内核与驱动 (iOS {release["version"]})...',
-        ))
+        _progress(tr(f'[2/7] Checking Actions prebuilts (iOS {version})...',
+                     f'[2/7] 检查 Actions 预编译包 (iOS {version})...'))
         try:
-            pb_receipt = prebuilt.ensure_prebuilt(
-                release['version'],
-                board=board,
-                with_debug=getattr(args, 'with_debug_kc', False),
-            )
-            action = tr('downloaded', '已下载') if pb_receipt.get('downloaded') else tr('up to date', '已是最新')
-            _progress(tr(
-                f'[2/7] Prebuilt kernel and drivers {action} ({pb_receipt.get("git_sha", "?")})',
-                f'[2/7] 预编译内核与驱动{action} ({pb_receipt.get("git_sha", "?")})',
-            ))
-        except Exception as err:
-            _progress(tr(
-                f'[2/7] Prebuilt unavailable ({err}); falling back to local build',
-                f'[2/7] 预编译包暂不可用 ({err})，回退到本地编译',
-            ))
+            remote = prebuilt.fetch_remote_manifest().get('releases', {}).get(version)
+            if not remote:
+                raise ValueError(f'No prebuilt release for iOS {version}')
+        except (OSError, ValueError, http.client.HTTPException) as err:
+            _progress(tr(f'[2/7] Prebuilt unavailable ({err}), building locally',
+                         f'[2/7] 预编译包不可用 ({err})，使用本地编译'))
+
+    state = prebuilt.inspect_local_state(version, board, with_debug='debug' in kinds, remote_entry=remote)
+    fetch_failed = use_prebuilt and remote is None
+    if remote:
+        changes = {kind: prebuilt.source_divergence(version, board, remote, debug=kind == 'debug')
+                   for kind in kinds}
+        want_kernel = force or (state['kernel_origin'] != 'local' and not changes['native']['kernel'])
+        if not want_kernel:
+            _progress(tr('[2/7] Using local kernel and drivers. Restore CI outputs with prebuilt fetch.',
+                         '[2/7] 使用本地内核和驱动。用 prebuilt fetch 恢复 CI 产物。'))
+        else:
+            for kind in kinds:
+                key = 'drivers_debug_origin' if kind == 'debug' else 'drivers_origin'
+                want_drivers[kind] = force or (state[key] != 'local' and not changes[kind]['drivers'])
+                if not want_drivers[kind]:
+                    _progress(tr(f'[2/7] Using local {kind} drivers. Restore CI outputs with prebuilt fetch.',
+                                 f'[2/7] 使用本地 {kind} 驱动。用 prebuilt fetch 恢复 CI 产物。'))
+            try:
+                pb_receipt = prebuilt.ensure_prebuilt(
+                    version, board=board, remote_entry=remote, install_kernel=True,
+                    install_drivers=any(want_drivers.values()), install_native=want_drivers['native'],
+                    with_debug=want_drivers.get('debug', False),
+                )
+            except (OSError, ValueError, http.client.HTTPException, subprocess.CalledProcessError, tarfile.TarError) as err:
+                fetch_failed = True
+                want_drivers = dict.fromkeys(kinds, False)
+                _progress(tr(f'[2/7] Prebuilt unavailable ({err}), building locally',
+                             f'[2/7] 预编译包不可用 ({err})，使用本地编译'))
+    if fetch_failed and pb_receipt is None:
+        receipt_path = context.BUILD / 'output/prebuilt-receipt.json'
+        local_receipt = _load(receipt_path) if receipt_path.is_file() else None
+        if local_receipt and state['kernel_origin'] == 'prebuilt':
+            local_changes = {
+                kind: prebuilt.source_divergence(version, board, local_receipt, debug=kind == 'debug')
+                for kind in kinds
+            }
+            if force or not local_changes['native']['kernel']:
+                pb_receipt = local_receipt
+                for kind in kinds:
+                    key = 'drivers_debug_origin' if kind == 'debug' else 'drivers_origin'
+                    want_drivers[kind] = (state.get(key) == 'prebuilt'
+                                          and (force or not local_changes[kind]['drivers']))
+                _progress(tr('[2/7] Offline: reusing intact local prebuilt outputs',
+                             '[2/7] 离线：复用完整的本地预编译产物'))
 
     def project_cmd(label: str, log_name: str, action: str, what: str, *options: str) -> None:
         _run_logged(
@@ -826,7 +865,16 @@ def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
     stripped = context.BUILD / 'output' / context.KERNEL_FILE
     verify_cmd = [str(ROOT / 'project.sh'), '--ios', release['version'], 'verify', 'kernel', '-j', jobs]
     reuse_kernel = False
-    if not args.rebuild and kernel.exists() and stripped.exists():
+    local_kernel = state['kernel_origin'] == 'local'
+    origin_path = kernel.parent / 'kernel-origin.json'
+    if local_kernel and origin_path.is_file():
+        origin = _load(origin_path)
+        built_from = origin.get('kernel_sources_sha256')
+        if ((origin.get('kernel_sha256') and origin['kernel_sha256'] != _sha(stripped))
+                or (origin.get('kernel_unstripped_sha256') and origin['kernel_unstripped_sha256'] != _sha(kernel))
+                or (built_from and built_from != prebuilt.kernel_sources_digest(version))):
+            local_kernel = False
+    if not args.rebuild and (pb_receipt or local_kernel) and kernel.exists() and stripped.exists():
         log_path = logs / 'verify-kernel.log'
         log_path.parent.mkdir(parents=True, exist_ok=True)
         with log_path.open('wb') as log:
@@ -854,7 +902,8 @@ def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
     loader = sshrd_mod.ensure_loader(secondary_reset=True, rebuild=args.rebuild)
     paths = {'pongo': sshrd_mod.pongo_image(), 'loader': loader}
 
-    kinds = ('native', 'debug') if getattr(args, 'with_debug_kc', False) else ('native',)
+    kernel_origin = 'prebuilt' if pb_receipt and reuse_kernel else 'local'
+    mother_sha = _sha(mother_kernelcache(version))
     for kind in kinds:
         debug = kind == 'debug'
         kind_label = tr('Debug USB', '调试 USB') if debug else tr('Native USB', '原生 USB')
@@ -862,7 +911,12 @@ def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
         kc = out / 'output' / ('kernelcache.' + board)
         report = kc.with_name(kc.name + '.verification.json')
         kc_inputs = kc.with_name(kc.name + '.inputs.json')
-        expected_kc_inputs = cache_mod.inputs_digest(board, release, kernel_sha, debug=debug)
+        drivers_dir = build / ('drivers-debug' if debug else 'drivers')
+        use_drivers = (kernel_origin == 'prebuilt' and want_drivers[kind] and prebuilt.drivers_ready(
+            drivers_dir, board, release, kernel_sha, mother_sha, debug=debug, check_plan=not force
+        ))
+        drivers_origin = 'prebuilt' if use_drivers else 'local'
+        expected_kc_inputs = cache_mod.inputs_digest(board, release, kernel_sha, mother_sha256=mother_sha, debug=debug)
 
         def verified(*, check_inputs: bool = True) -> bool:
             if not kc.exists() or not report.exists():
@@ -873,7 +927,12 @@ def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
                 saved_inputs = _load(kc_inputs)
                 if saved_inputs.get('inputs_sha256') != expected_kc_inputs:
                     return False
-                if pb_receipt and saved_inputs.get('prebuilt_sha256') != pb_receipt.get('archive_sha256'):
+                if (saved_inputs.get('kernel_origin') != kernel_origin
+                        or saved_inputs.get('drivers_origin') != drivers_origin
+                        or not drivers_dir.is_dir()
+                        or saved_inputs.get('drivers_digest') != packaged_digest(drivers_dir)):
+                    return False
+                if use_drivers and saved_inputs.get('prebuilt_sha256') != pb_receipt['archive_sha256']:
                     return False
             result = _load(report)
             bundle_ids = set(result.get('bundle_ids', []))
@@ -889,17 +948,13 @@ def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
 
         if args.rebuild or not verified():
             options, driver_args = [], []
-            drivers_dir = build / ('drivers-debug' if debug else 'drivers')
             if debug:
                 options = ['--workspace', str(out), '--drivers-directory', str(drivers_dir)]
                 driver_args = ['--output-directory', str(drivers_dir), '--usb-debug-peripheral']
                 plan = driver_plan(board, ios=release['version'])
                 for name in dict.fromkeys([*plan['default']['rebuilt'], 'A7DebugUSB']):
                     driver_args.extend(['--driver', name])
-            mother_sha = _sha(mother_kernelcache(release['version']))
-            if use_prebuilt and prebuilt.drivers_ready(
-                drivers_dir, board, release, kernel_sha, mother_sha, debug=debug
-            ):
+            if use_drivers:
                 _progress(tr(
                     f'[3/7] Using prebuilt {kind_label} drivers ({board})',
                     f'[3/7] 使用预编译 {kind_label} 驱动 ({board})',
@@ -925,8 +980,11 @@ def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
                 'build': release['build'],
                 'debug': debug,
                 'inputs_sha256': expected_kc_inputs,
+                'kernel_origin': kernel_origin,
+                'drivers_origin': drivers_origin,
+                'drivers_digest': packaged_digest(drivers_dir),
             }
-            if pb_receipt:
+            if use_drivers:
                 inputs_meta['prebuilt_sha256'] = pb_receipt.get('archive_sha256')
             _save(kc_inputs, inputs_meta)
         else:
@@ -3065,8 +3123,10 @@ def build_parser(prog: str = './project.sh flash') -> argparse.ArgumentParser:
     p_prep = commands.add_parser('prepare', help='assemble offline kernel, userland, and trustcache package')
     add_common(p_prep, 'prepare')
     p_prep.add_argument('-j', '--jobs', type=int, default=context.JOBS)
-    p_prep.add_argument('--rebuild', action='store_true')
-    p_prep.add_argument('--no-prebuilt', action='store_true', help='compile kernel and drivers locally instead of fetching prebuilt releases')
+    source = p_prep.add_mutually_exclusive_group()
+    source.add_argument('--rebuild', action='store_true')
+    source.add_argument('--no-prebuilt', action='store_true', help='compile kernel and drivers locally')
+    source.add_argument('--force-prebuilt', action='store_true', help='use CI outputs even with local edits or builds')
     p_prep.add_argument('--with-debug-kc', action='store_true', help='also build optional A7DebugUSB debug kernelcache')
     p_prep.add_argument('--skip-bluetooth', action='store_true')
     p_prep.add_argument('--fairplay-ipsw', type=Path)

@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
+import hashlib
+import http.client
 import json
 import os
 from pathlib import Path
@@ -23,10 +25,12 @@ from project.build.drivers import (
     configuration,
     driver_plan,
     imported_bindings,
+    packaged_files,
     prepare,
     source_entries,
     source_link_report,
 )
+from project.build.kext import info_plist
 from project.build.ipsw import decompress_kernelcache, mother_kernelcache
 from project.build.native import digest
 from project.build.releases import validate_ipsw_manifest
@@ -59,6 +63,93 @@ def release_base_url(repo: str | None = None, tag: str | None = None) -> str:
 
 def archive_name(version: str) -> str:
     return f'a7-updraft-prebuilt-ios{version}.tar.gz'
+
+
+def _kernel_paths(release: dict) -> set[Path]:
+    return {
+        ROOT / 'patches/kernel' / f"xnu-{release['xnu']}",
+        ROOT / 'kernel/configs', ROOT / release['platform_dir'] / 'kernel',
+        ROOT / release['config'],
+        ROOT / release['platform_dir'] / 'ios' / f"{release['version'].split('.')[0]}.json",
+        ROOT / 'tools/compat',
+    }
+
+
+def _driver_paths(board: str, release: dict, debug: bool) -> set[Path]:
+    plan = driver_plan(board, ios=release['version'])
+    selected = [*plan['drivers'], 'A7DebugUSB'] if debug else plan['drivers']
+    paths = {
+        ROOT / 'drivers/Build.json', ROOT / 'drivers/include', ROOT / 'drivers/gpu/include',
+        ROOT / 'abi/families', ROOT / release['platform_dir'] / 'resources/ios12',
+        ROOT / release['platform_dir'] / 'ios' / f"{release['version'].split('.')[0]}.json",
+        ROOT / 'tools/project/abi', ROOT / 'tools/project/build/drivers.py',
+        ROOT / 'tools/project/build/kext.py', *(ROOT / p for p in plan['layers'].values()),
+    }
+    for entry in source_entries(configuration(), selected, release['version']):
+        source = entry['source']
+        paths.update((entry['recipe'], source))
+        for unit in (entry, *entry.get('source_units', ())):
+            if isinstance(unit, dict):
+                for inc in unit.get('include_dirs', ()):
+                    # Generated files and the extracted XNU tree are not portable source inputs.
+                    if not inc.startswith(('{generated}', '{xnu}')):
+                        paths.add((source / inc.format(root=ROOT, source=source)).resolve())
+    return paths
+
+
+def _sources_digest(paths: set[Path], payload: dict | None = None) -> str:
+    files = {p for base in paths for p in (base.rglob('*') if base.is_dir() else (base,))
+             if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc'}
+    h = hashlib.sha256()
+    if payload is not None:
+        h.update(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode() + b'\0')
+    for path in sorted(files):
+        h.update(path.relative_to(ROOT).as_posix().encode() + b'\0')
+        h.update(bytes.fromhex(digest(path)))
+    return h.hexdigest()
+
+
+def kernel_sources_digest(ios: str) -> str:
+    release = context.ios_profile(ios)
+    return _sources_digest(_kernel_paths(release), {'kernel_configs': release.get('kernel_configs', [])})
+
+
+def driver_sources_digest(board: str, release: dict, *, debug: bool = False) -> str:
+    plan = driver_plan(board, ios=release['version'])
+    return _sources_digest(_driver_paths(board, release, debug), {'roots': plan['roots']})
+
+
+def _git_changed(commit: str, paths: set[Path]) -> bool:
+    specs = [str(p.relative_to(ROOT)) for p in sorted(paths)]
+    def git(*args):
+        return subprocess.run(['git', *args], cwd=ROOT, capture_output=True)
+
+    try:
+        if git('cat-file', '-e', f'{commit}^{{commit}}').returncode:
+            status = git('status', '--porcelain', '--', *specs)
+            if status.returncode == 0:
+                return bool(status.stdout)
+            return False
+        changed = git('diff', '--quiet', commit, '--', *specs)
+        others = git('ls-files', '--others', '--exclude-standard', '--', *specs)
+        return changed.returncode == 1 or bool(others.stdout)
+    except OSError:
+        return False
+
+
+def source_divergence(ios: str, board: str, remote_entry: dict | None, *, debug: bool = False) -> dict[str, bool]:
+    release = context.ios_profile(ios)
+    entry = remote_entry or {}
+    commit = entry.get('git_sha')
+    key = board.lower() + ('-debug' if debug else '')
+    kernel = entry.get('kernel_sources_sha256')
+    drivers = entry.get('board_driver_sources_sha256', {}).get(key)
+    return {
+        'kernel': kernel_sources_digest(ios) != kernel if kernel else
+                  bool(commit and _git_changed(commit, _kernel_paths(release))),
+        'drivers': driver_sources_digest(board, release, debug=debug) != drivers if drivers else
+                   bool(commit and _git_changed(commit, _driver_paths(board, release, debug))),
+    }
 
 
 def _git_sha() -> str:
@@ -137,7 +228,7 @@ def fetch_mother_kernelcache(ios: str | None = None, output: Path | None = None)
 
 def _pack_tar_gz(source_dir: Path, output: Path) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
-    tmp = output.with_suffix(output.suffix + '.tmp')
+    tmp = output.with_name(f'{output.name}.{os.getpid()}.tmp')
     try:
         with tarfile.open(tmp, 'w:gz') as archive:
             for path in sorted(source_dir.rglob('*')):
@@ -191,6 +282,7 @@ def _stage_board_manifest(
 
     portable_plan = {
         **plan,
+        'ipsw': None,
         'source': None,
         'output_directory': None,
     }
@@ -365,6 +457,11 @@ def pack_ios(
             'kernel_file': ctx.kernel_file,
             'kernel_sha256': kernel_sha,
             'kernel_unstripped_sha256': kernel_unstripped_sha,
+            'kernel_sources_sha256': kernel_sources_digest(release['version']),
+            'board_driver_sources_sha256': {
+                board + ('-debug' if debug else ''): driver_sources_digest(board, release, debug=debug)
+                for board in board_list for debug in ((False, True) if with_debug else (False,))
+            },
             'mother_source_sha256': source_sha,
             'boards': board_list,
             'has_debug': debug_bundle is not None,
@@ -425,7 +522,7 @@ def _http_get_bytes(url: str, *, timeout: int = 20) -> bytes:
 
 def _download_file(url: str, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
-    part = dest.with_suffix(dest.suffix + '.part')
+    part = dest.with_name(f'{dest.name}.{os.getpid()}.part')
     curl = shutil.which('curl')
     try:
         if curl:
@@ -448,19 +545,97 @@ def fetch_remote_manifest(repo: str | None = None, tag: str | None = None) -> di
     return json.loads(data.decode('utf-8'))
 
 
-def _install_board_drivers(stage: Path, board: str, ios: str, *, debug: bool = False) -> Path | None:
+def _read_record(path: Path) -> dict:
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def _kernel_state(ctx, remote: dict) -> tuple[str, str | None, bool]:
+    output = ctx.build / 'output'
+    stripped = output / ctx.kernel_file
+    symbols = output / (ctx.kernel_file + '.unstripped')
+    symbols_sha = digest(symbols) if symbols.is_file() else None
+    if not stripped.is_file() or not symbols_sha:
+        return 'missing', symbols_sha, False
+    stripped_sha = digest(stripped)
+
+    def matches(record, require_both=False):
+        checks = []
+        if record.get('kernel_sha256'):
+            checks.append(record['kernel_sha256'] == stripped_sha)
+        if record.get('kernel_unstripped_sha256'):
+            checks.append(record['kernel_unstripped_sha256'] == symbols_sha)
+        return bool(checks) and all(checks) if not require_both else len(checks) == 2 and all(checks)
+
+    origin = _read_record(output / 'kernel-origin.json')
+    receipt = _read_record(output / 'prebuilt-receipt.json')
+    if origin.get('origin') == 'local':
+        if (origin.get('kernel_sha256') or origin.get('kernel_unstripped_sha256')) and not matches(origin):
+            return 'modified', symbols_sha, matches(remote, True)
+        return 'local', symbols_sha, matches(remote, True)
+    if origin.get('origin') == 'prebuilt' or (not origin and receipt):
+        recorded_ok = matches(receipt, True) and (
+            not (origin.get('kernel_sha256') or origin.get('kernel_unstripped_sha256')) or matches(origin)
+        )
+        return ('prebuilt' if recorded_ok else 'modified'), symbols_sha, matches(remote, True)
+    return 'local', symbols_sha, matches(remote)
+
+
+def _driver_state(directory: Path, kernel_sha: str | None, remote: dict) -> tuple[str, bool]:
+    manifest = directory / 'platform-manifest.json'
+    if not manifest.is_file():
+        return 'missing', False
+    record = _read_record(manifest)
+    if record.get('origin') != 'prebuilt':
+        return 'local', False
+    files = record.get('prebuilt_files')
+    canonical = {key: value for key, value in record.items()
+                 if key != 'origin' and not key.startswith('prebuilt_')}
+    manifest_sha = hashlib.sha256(json.dumps(canonical, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    if (not kernel_sha or record.get('kernel_sha256') != kernel_sha or not files
+            or files != packaged_files(directory, record)
+            or record.get('prebuilt_manifest_sha256') != manifest_sha
+            or any(p != manifest and p.relative_to(directory).as_posix() not in files
+                   for p in directory.rglob('*') if p.is_file())):
+        return 'modified', False
+    return 'prebuilt', (kernel_sha == remote.get('kernel_unstripped_sha256')
+                        and record.get('prebuilt_archive_sha256') == remote.get('sha256'))
+
+
+def inspect_local_state(ios: str, board: str | None = None, *, with_debug: bool = False,
+                        remote_entry: dict | None = None) -> dict:
+    ctx = context.activate(ios)
+    base = ROOT / context.board_profile(board or ctx.default_board, ios)['workspace']
+    remote = remote_entry or {}
+    origin, kernel_sha, matches = _kernel_state(ctx, remote)
+    result = {'kernel_origin': origin, 'matches_remote': {'kernel': matches}}
+    for name in ('drivers', 'drivers-debug'):
+        if name == 'drivers-debug' and not with_debug and not (base / name).exists():
+            continue
+        key = name.replace('-', '_')
+        result[key + '_origin'], result['matches_remote'][key] = _driver_state(base / name, kernel_sha, remote)
+    return result
+
+
+def _invalidate_kc(base: Path, board: str, debug: bool) -> None:
+    workspace = base / 'debug-kc' if debug else base
+    (workspace / 'output' / f'kernelcache.{board}.inputs.json').unlink(missing_ok=True)
+
+
+def _install_board_drivers(stage: Path, board: str, ios: str, receipt: dict, *, debug: bool = False) -> Path:
     board_key = f'{board}-debug' if debug else board
     src_board = stage / 'boards' / board_key
-    if not src_board.is_dir():
-        return None
-    profile = context.board_profile(board, ios)
-    target = ROOT / profile['workspace'] / ('drivers-debug' if debug else 'drivers')
-    tmp = target.with_name(target.name + '.prebuilt.tmp')
+    base = ROOT / context.board_profile(board, ios)['workspace']
+    target = base / ('drivers-debug' if debug else 'drivers')
+    tmp = target.with_name(f'{target.name}.{os.getpid()}.tmp')
     if tmp.exists():
         shutil.rmtree(tmp)
     try:
         shutil.copytree(src_board, tmp)
         record = json.loads((tmp / 'platform-manifest.json').read_text())
+        canonical = hashlib.sha256(json.dumps(record, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
         kexts_list = (tmp / 'kexts.txt').read_text().splitlines()
         for filename, member in zip(kexts_list, record['members'], strict=True):
             if member['source'] != 'rebuilt':
@@ -473,6 +648,11 @@ def _install_board_drivers(stage: Path, board: str, ios: str, *, debug: bool = F
             if not src_kext.is_dir():
                 raise ValueError(f'Prebuilt archive is missing kext bundle {filename}')
             shutil.copytree(src_kext, tmp / filename)
+        record.update(origin='prebuilt', prebuilt_archive_sha256=receipt['archive_sha256'],
+                      prebuilt_git_sha=receipt.get('git_sha'), prebuilt_manifest_sha256=canonical,
+                      prebuilt_files=packaged_files(tmp, record))
+        (tmp / 'platform-manifest.json').write_text(json.dumps(record, indent=2) + '\n')
+        _invalidate_kc(base, board, debug)
         if target.exists():
             shutil.rmtree(target)
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -489,52 +669,87 @@ def install_archive(
     *,
     board: str | None = None,
     with_debug: bool = False,
+    install_kernel: bool = True,
+    install_drivers: bool = True,
+    install_native: bool = True,
 ) -> dict:
-    """Install kernel and board driver packages from a local prebuilt tar.gz archive."""
+    """Install selected kernel and driver outputs from one verified archive."""
     with tempfile.TemporaryDirectory(prefix='a7-prebuilt-unpack-') as tmp:
         stage = Path(tmp)
         with tarfile.open(archive, 'r:gz') as tar:
             tar.extractall(stage, filter='data')
         inner = json.loads((stage / 'manifest.json').read_text())
-        version = ios or inner['ios']
-        ctx = context.activate(version)
-        if inner['ios'] != ctx.release['version']:
-            raise ValueError(f'Prebuilt archive is for iOS {inner["ios"]}, expected {ctx.release["version"]}')
+        ctx = context.activate(ios or inner['ios'])
+        version = ctx.release['version']
+        if inner['ios'] != version:
+            raise ValueError(f'Prebuilt archive is for iOS {inner["ios"]}, expected {version}')
 
+        kernels = (ctx.kernel_file, ctx.kernel_file + '.unstripped')
         out_dir = ctx.build / 'output'
-        out_dir.mkdir(parents=True, exist_ok=True)
-        kernel_updated = False
-        for name in (ctx.kernel_file, ctx.kernel_file + '.unstripped', f'verification-{ctx.target.lower()}.json'):
-            src = stage / 'kernel' / name
-            if not src.is_file():
-                continue
-            dst = out_dir / name
-            if not dst.is_file() or digest(dst) != digest(src):
-                tmp_dst = dst.with_name(dst.name + '.tmp')
-                shutil.copy2(src, tmp_dst)
-                tmp_dst.replace(dst)
-                if name.startswith(ctx.kernel_file):
-                    kernel_updated = True
+        boards = inner.get('boards', ())
+        target = board.lower() if board else None
+        packages = []
+        if install_drivers:
+            for b in ([target] if target else boards):
+                for debug, enabled_mode in ((False, install_native), (True, with_debug)):
+                    if not enabled_mode:
+                        continue
+                    key = b + ('-debug' if debug else '')
+                    if not (stage / 'boards' / key / 'platform-manifest.json').is_file():
+                        raise ValueError(f'Prebuilt archive is missing board {key}')
+                    packages.append((b, debug))
 
-        boards_to_install = [board.lower()] if board else list(inner.get('boards', ()))
-        installed_dirs: dict[str, str] = {}
-        for b in boards_to_install:
-            native_dir = _install_board_drivers(stage, b, version, debug=False)
-            if native_dir is not None:
-                installed_dirs[b] = str(native_dir)
-            if with_debug and inner.get('has_debug'):
-                debug_dir = _install_board_drivers(stage, b, version, debug=True)
-                if debug_dir is not None:
-                    installed_dirs[f'{b}-debug'] = str(debug_dir)
+        receipt = {**inner, 'archive': archive.name, 'archive_sha256': digest(archive),
+                   'kernel_updated': False, 'installed_drivers': {}}
+        previous_kernel = out_dir / (ctx.kernel_file + '.unstripped')
+        previous_kernel_sha = digest(previous_kernel) if previous_kernel.is_file() else None
+        kernel_will_update = install_kernel and any(
+            (stage / 'kernel' / name).is_file()
+            and (not (out_dir / name).is_file() or digest(out_dir / name) != digest(stage / 'kernel' / name))
+            for name in kernels
+        )
+        sibling_packages = []
+        if install_drivers and target and kernel_will_update and previous_kernel_sha:
+            for sibling, profile in context.board_profiles(version).items():
+                if sibling == target:
+                    continue
+                sibling_base = ROOT / profile['workspace']
+                for debug in (False, True):
+                    if debug and not inner.get('has_debug'):
+                        continue
+                    directory = sibling_base / ('drivers-debug' if debug else 'drivers')
+                    if _driver_state(directory, previous_kernel_sha, {})[0] == 'prebuilt':
+                        sibling_packages.append((sibling, debug))
+        if install_kernel:
+            for name in kernels:
+                if not (stage / 'kernel' / name).is_file():
+                    raise ValueError(f'Prebuilt archive is missing kernel/{name}')
+            out_dir.mkdir(parents=True, exist_ok=True)
+            for name in (*kernels, f'verification-{ctx.target.lower()}.json'):
+                src = stage / 'kernel' / name
+                dst = out_dir / name
+                if src.is_file() and (not dst.is_file() or digest(dst) != digest(src)):
+                    tmp_dst = dst.with_name(f'{name}.{os.getpid()}.tmp')
+                    shutil.copy2(src, tmp_dst)
+                    tmp_dst.replace(dst)
+                    if name in kernels:
+                        receipt['kernel_updated'] = True
+            origin = {key: receipt.get(key) for key in
+                      ('archive_sha256', 'git_sha', 'kernel_sha256', 'kernel_unstripped_sha256')}
+            (out_dir / 'kernel-origin.json').write_text(json.dumps({'origin': 'prebuilt', **origin}, indent=2) + '\n')
 
-        receipt = {
-            **inner,
-            'archive': archive.name,
-            'archive_sha256': digest(archive),
-            'kernel_updated': kernel_updated,
-            'installed_drivers': installed_dirs,
-        }
-        (out_dir / 'prebuilt-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+        if receipt['kernel_updated']:
+            for b, profile in context.board_profiles(version).items():
+                base = ROOT / profile['workspace']
+                for debug in (False, True):
+                    _invalidate_kc(base, b, debug)
+            packages.extend(sibling_packages)
+
+        for b, debug in packages:
+            directory = _install_board_drivers(stage, b, version, receipt, debug=debug)
+            receipt['installed_drivers'][b + ('-debug' if debug else '')] = str(directory)
+        if install_kernel:
+            (out_dir / 'prebuilt-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
         return receipt
 
 
@@ -543,6 +758,10 @@ def ensure_prebuilt(
     *,
     board: str | None = None,
     with_debug: bool = False,
+    install_kernel: bool = True,
+    install_drivers: bool = True,
+    install_native: bool = True,
+    remote_entry: dict | None = None,
     force: bool = False,
     repo: str | None = None,
     tag: str | None = None,
@@ -550,8 +769,7 @@ def ensure_prebuilt(
     """Fetch the latest prebuilt archive from GitHub Releases and install kernel + kexts."""
     ctx = context.activate(ios)
     version = ctx.release['version']
-    manifest = fetch_remote_manifest(repo, tag)
-    entry = manifest.get('releases', {}).get(version)
+    entry = remote_entry or fetch_remote_manifest(repo, tag).get('releases', {}).get(version)
     if not entry:
         raise ValueError(f'No prebuilt release entry found for iOS {version}')
 
@@ -569,47 +787,26 @@ def ensure_prebuilt(
             )
         downloaded = True
 
-    receipt_path = ctx.build / 'output/prebuilt-receipt.json'
-    target_board = board.lower() if board else None
-    up_to_date = False
-    if not force and not downloaded and receipt_path.is_file():
-        try:
-            prev = json.loads(receipt_path.read_text())
-            stripped_path = ctx.build / 'output' / ctx.kernel_file
-            unstripped_path = ctx.build / 'output' / (ctx.kernel_file + '.unstripped')
-            kernel_ok = (
-                stripped_path.is_file()
-                and unstripped_path.is_file()
-                and digest(unstripped_path) == entry['kernel_unstripped_sha256']
-            )
-            drivers_ok = True
-            if target_board:
-                prof = context.board_profile(target_board, version)
-                base_ws = ROOT / prof['workspace']
-                pm_path = base_ws / 'drivers/platform-manifest.json'
-                drivers_ok = (
-                    pm_path.is_file()
-                    and json.loads(pm_path.read_text()).get('kernel_sha256') == entry['kernel_unstripped_sha256']
-                )
-                if with_debug and entry.get('has_debug'):
-                    dbg_pm = base_ws / 'drivers-debug/platform-manifest.json'
-                    drivers_ok = (
-                        drivers_ok
-                        and dbg_pm.is_file()
-                        and json.loads(dbg_pm.read_text()).get('kernel_sha256') == entry['kernel_unstripped_sha256']
-                    )
-            up_to_date = (
-                prev.get('archive_sha256') == entry['sha256']
-                and kernel_ok
-                and drivers_ok
-            )
-        except (OSError, ValueError):
-            up_to_date = False
+    prev = _read_record(ctx.build / 'output/prebuilt-receipt.json')
+    if not force and not downloaded and prev.get('archive_sha256') == entry['sha256']:
+        origin, kernel_sha, matches = _kernel_state(ctx, entry)
+        kernel_ok = not install_kernel or (origin == 'prebuilt' and matches)
+        boards = [board.lower()] if board else None
+        if install_drivers and boards is None:
+            with tarfile.open(cached, 'r:gz') as tar:
+                boards = json.load(tar.extractfile('manifest.json'))['boards']
+        modes = [name for name, requested in (('drivers', install_native), ('drivers-debug', with_debug))
+                 if requested]
+        drivers_ok = not install_drivers or (boards and all(
+            _driver_state(ROOT / context.board_profile(b, version)['workspace'] / mode, kernel_sha, entry)[1]
+            for b in boards for mode in modes
+        ))
+        if kernel_ok and drivers_ok:
+            return {**prev, 'downloaded': False, 'reused_cache': True}
 
-    if up_to_date:
-        return {**json.loads(receipt_path.read_text()), 'downloaded': False, 'reused_cache': True}
-
-    receipt = install_archive(cached, version, board=target_board, with_debug=with_debug)
+    receipt = install_archive(cached, version, board=board, with_debug=with_debug,
+                              install_kernel=install_kernel, install_drivers=install_drivers,
+                              install_native=install_native)
     return {**receipt, 'downloaded': downloaded, 'reused_cache': not downloaded}
 
 
@@ -621,15 +818,12 @@ def drivers_ready(
     source_sha: str,
     *,
     debug: bool = False,
+    check_plan: bool = True,
 ) -> bool:
     """Return True if a packaged drivers directory matches the target board, kernel, and mother ABI."""
-    manifest_path = directory / 'platform-manifest.json'
-    if not manifest_path.is_file():
+    if _driver_state(directory, kernel_sha, {})[0] != 'prebuilt':
         return False
-    try:
-        record = json.loads(manifest_path.read_text())
-    except (OSError, ValueError):
-        return False
+    record = _read_record(directory / 'platform-manifest.json')
     if (
         record.get('status') != 'drivers-packaged'
         or record.get('board') != board
@@ -653,29 +847,46 @@ def drivers_ready(
     bindings = record.get('bindings')
     if bindings and not (directory / bindings).is_file():
         return False
-    return True
+    if not check_plan:
+        return True
+    plan = driver_plan(board, ios=release['version'])
+    selected = [*plan['drivers'], 'A7DebugUSB'] if debug else plan['drivers']
+    entries = source_entries(configuration(), selected, release['version'])
+    expected = {plistlib.loads(info_plist(entry).read_bytes())['CFBundleIdentifier'] for entry in entries}
+    return (expected == {m['bundle'] for m in members if m['source'] == 'rebuilt'}
+            and (record.get('driver_plan') or {}).get('roots') == plan['roots'])
 
 
 def status(ios: str | None = None, board: str | None = None, *, repo: str | None = None, tag: str | None = None) -> dict:
     ctx = context.activate(ios)
     version = ctx.release['version']
     receipt_path = ctx.build / 'output/prebuilt-receipt.json'
-    local = json.loads(receipt_path.read_text()) if receipt_path.is_file() else None
+    local = _read_record(receipt_path) or None
+    board = (board or ctx.default_board).lower()
     remote = None
     remote_error = None
     try:
         remote = fetch_remote_manifest(repo, tag).get('releases', {}).get(version)
-    except (OSError, urllib.error.URLError, ValueError) as err:
+    except (OSError, urllib.error.URLError, http.client.HTTPException, ValueError) as err:
         remote_error = str(err)
+    debug_present = (ROOT / context.board_profile(board, version)['workspace'] / 'drivers-debug').exists()
+    state = inspect_local_state(version, board, with_debug=debug_present, remote_entry=remote)
     return {
         'ios': version,
-        'board': (board or ctx.default_board).lower(),
+        'board': board,
+        **state,
+        'source_diverged': source_divergence(version, board, remote) if remote else None,
         'enabled': enabled(),
         'release_url': release_base_url(repo, tag),
         'local': local,
         'remote': remote,
         'remote_error': remote_error,
-        'up_to_date': bool(local and remote and local.get('archive_sha256') == remote.get('sha256')),
+        'up_to_date': bool(local and remote and local.get('archive_sha256') == remote.get('sha256')
+                           and state['kernel_origin'] == 'prebuilt'
+                           and state['matches_remote']['kernel']
+                           and state['matches_remote']['drivers']
+                           and (state.get('drivers_debug_origin') is None
+                                or state['matches_remote'].get('drivers_debug', False))),
     }
 
 

@@ -159,6 +159,18 @@ def prepare(jobs):
          [f'DSTROOT={state.BUILD}/headers'])
     native.run(['cp', '-a', '--remove-destination', '--reflink=auto',
                 str(state.BUILD / 'headers') + '/.', state.SDK])
+    (state.BUILD / 'headers/.installed').write_text('\n')
+
+
+def ensure_headers(jobs):
+    root = state.BUILD / 'headers/System/Library/Frameworks/Kernel.framework/Versions/A'
+    headers = root / 'Headers'
+    private = root / 'PrivateHeaders'
+    complete_tree = (headers / 'mach/mach_types.h').is_file() and (private / 'kern/task.h').is_file()
+    ready = headers.is_dir() and private.is_dir() and ((state.BUILD / 'headers/.installed').is_file() or complete_tree)
+    if not ready:
+        configure(state.BUILD)
+        prepare(jobs)
 
 
 def runtime():
@@ -342,6 +354,14 @@ def main():
         output.mkdir(parents=True, exist_ok=True)
         for suffix in ('', '.unstripped'):
             shutil.copy2(state.CONFIG / (state.KERNEL_FILE + suffix), output)
+        from project.build.prebuilt import kernel_sources_digest
+        origin = {
+            'origin': 'local',
+            'kernel_sha256': native.digest(output / state.KERNEL_FILE),
+            'kernel_unstripped_sha256': native.digest(output / (state.KERNEL_FILE + '.unstripped')),
+            'kernel_sources_sha256': kernel_sources_digest(state.RELEASE['version']),
+        }
+        (output / 'kernel-origin.json').write_text(json.dumps(origin, indent=2) + '\n')
     verify()
 
 

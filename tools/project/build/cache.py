@@ -97,14 +97,15 @@ def verification_path(image):
     return image.with_name(image.name + '.verification.json')
 
 
-def inputs_digest(board: str, release: dict, kernel_sha: str, *, debug: bool = False) -> str:
+def inputs_digest(board: str, release: dict, kernel_sha: str, *, mother_sha256: str | None = None,
+                  debug: bool = False) -> str:
     """Hash driver selection, driver/ABI sources, patches, and kernelcache build tooling."""
-    from project.build import drivers as drivers_mod
+    from project.build.drivers import driver_plan
+    from project.build.prebuilt import driver_sources_digest
+    from project.build.ipsw import mother_kernelcache
 
     profile = state.board_profile(board, release['version'])
-    plan = drivers_mod.driver_plan(board, ios=release['version'])
-    selected = list(dict.fromkeys([*plan['default']['rebuilt'], 'A7DebugUSB'])) if debug else list(plan['drivers'])
-    entries = drivers_mod.source_entries(drivers_mod.configuration(), selected, release['version'])
+    plan = driver_plan(board, ios=release['version'])
     hasher = hashlib.sha256()
     hasher.update(json.dumps({
         'board': plan['board'],
@@ -113,37 +114,23 @@ def inputs_digest(board: str, release: dict, kernel_sha: str, *, debug: bool = F
         'sdk': release['sdk'],
         'debug': debug,
         'kernel_sha256': kernel_sha,
-        'drivers': selected,
+        'mother_sha256': mother_sha256 or native.digest(mother_kernelcache(release['version'])),
+        'driver_sources_sha256': driver_sources_digest(board, release, debug=debug),
+        'drivers': plan['drivers'],
         'roots': plan['roots'],
         'kernel_patches': release.get('patches', {}).get('kernel', []),
         'board_kernel_recipes': profile.get('kernel_recipes', []),
     }, sort_keys=True).encode())
 
-    paths: set[Path] = {drivers_mod.CATALOG}
-    for entry in entries:
-        paths.add(entry['recipe'])
-        paths.update(p for p in entry['source'].rglob('*') if p.is_file())
-        for inc in entry.get('include_dirs', ()):
-            inc_dir = (entry['recipe'].parent / inc).resolve()
-            if inc_dir.is_dir():
-                paths.update(p for p in inc_dir.rglob('*') if p.is_file())
-    for folder in (
-        state.ROOT / 'drivers/include',
-        state.ROOT / 'abi/families',
-        state.ROOT / 'patches/platforms' / release['platform'],
-    ):
-        if folder.is_dir():
-            paths.update(p for p in folder.rglob('*') if p.is_file())
-    abi_dir = state.TOOLS / 'project/abi'
-    if abi_dir.is_dir():
-        paths.update(p for p in abi_dir.rglob('*.py') if p.is_file())
-    for helper in ('drivers.py', 'kext.py', 'cache.py', 'kernel_patch.py'):
+    patches = state.ROOT / 'patches/platforms' / release['platform']
+    paths = {p for p in patches.rglob('*') if p.is_file()}
+    for helper in ('cache.py', 'kernel_patch.py'):
         p = state.TOOLS / 'project/build' / helper
         if p.is_file():
             paths.add(p)
     patcher_dir = state.TOOLS / 'kernelcache_patcher'
     if patcher_dir.is_dir():
-        for pattern in ('*.cpp', '*.hpp', '*.h', 'CMakeLists.txt'):
+        for pattern in ('*.cpp', '*.hpp', '*.h', '*.inc', 'CMakeLists.txt'):
             paths.update(p for p in patcher_dir.rglob(pattern) if p.is_file())
 
     for path in sorted(paths):
@@ -165,6 +152,7 @@ def package(jobs, workspace, *, board=state.DEFAULT_BOARD, drivers_directory=Non
         kernel = workspace / 'output' / (state.KERNEL_FILE + '.unstripped')
         output = workspace / 'output/kernelcache.a7-debug'
         native.run([patcher, kernel, kernel, '-', selected, output, '--kernel-only'], log=log, env=env)
+        output.with_name(output.name + '.inputs.json').unlink(missing_ok=True)
         print(output)
         return {'image': str(output)}
 
@@ -201,6 +189,7 @@ def package(jobs, workspace, *, board=state.DEFAULT_BOARD, drivers_directory=Non
     else:
         verification = drivers.verify(output)
         verification_path(output).write_text(json.dumps(verification, indent=2) + '\n')
+    output.with_name(output.name + '.inputs.json').unlink(missing_ok=True)
     result['verification'] = verification
     print(json.dumps(result, indent=2))
     return result

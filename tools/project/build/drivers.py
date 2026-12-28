@@ -254,6 +254,9 @@ def compile_kexts(source_image: Path, kernel: Path, directory: Path, selected: l
     if excluded:
         entries = [entry for entry in entries
                    if plistlib.loads(info_plist(entry).read_bytes())['CFBundleIdentifier'] not in excluded]
+    if framework is None and any(not entry.get('codeless') for entry in entries):
+        from project.build.a7 import ensure_headers
+        ensure_headers(jobs)
     generated = directory / 'generated'
     generated.mkdir(parents=True, exist_ok=True)
     abi_records = extract_abi(entries, source_image, kernel, generated)
@@ -357,6 +360,28 @@ def prepare(source: Path, directory: Path, rebuilt: list[Path], roots: list[str]
               "status": "dependency-closure-only", "hardware_verified": False}
     (directory / "platform-manifest.json").write_text(json.dumps(record, indent=2) + "\n")
     return record
+
+
+def packaged_files(directory: Path, record: dict) -> dict[str, str]:
+    """Hash the manifest's actual prelink inputs, excluding intermediate build products."""
+    listing = directory / 'kexts.txt'
+    paths = [listing, directory / 'native-libraries.txt']
+    if record.get('bindings'):
+        paths.append(directory / record['bindings'])
+    if listing.is_file():
+        for name, member in zip(listing.read_text().splitlines(), record['members']):
+            if member['source'] == 'rebuilt':
+                paths.extend(sorted((directory / name).rglob('*')))
+    return {p.relative_to(directory).as_posix(): digest(p) for p in paths if p.is_file()}
+
+
+def packaged_digest(directory: Path) -> str | None:
+    manifest = directory / 'platform-manifest.json'
+    if not manifest.is_file():
+        return None
+    files = packaged_files(directory, json.loads(manifest.read_text()))
+    files[manifest.name] = digest(manifest)
+    return hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
 
 
 def main(argv=None) -> int:
@@ -498,11 +523,12 @@ def main(argv=None) -> int:
     record.update(board=plan['board'], ios=plan['ios'], build=plan['build'], driver_plan=plan)
     if not args.plan_only:
         members = {member['bundle'] for member in record['members']}
-        record.update(status='drivers-packaged',
+        record.update(status='drivers-packaged', origin='local',
                       kernel=str(args.kernel.resolve()), kernel_sha256=digest(args.kernel),
                       bindings=str(bindings.relative_to(directory)) if bindings else None,
                       kexts='kexts.txt',
                       **manifest_metadata(members, board_profile(plan['board'])))
+        record['rebuilt_files'] = packaged_files(directory, record)
     (directory / "platform-manifest.json").write_text(json.dumps(record, indent=2) + "\n")
     print(json.dumps(record, indent=2))
     return 0
