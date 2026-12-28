@@ -15,6 +15,7 @@ GLOBAL_POLICY_KEYS = (
     'LogicalWritesLimit',
     'SoftPortLimit',
     'HardPortLimit',
+    'ThreadLimit',
     'EnablePressuredExit',
     'EnableTransactions',
     'EnableIdleHysteresis',
@@ -24,9 +25,11 @@ GLOBAL_POLICY_KEYS = (
 ENTRY_POLICY_KEYS = (
     'SoftPortLimit',
     'HardPortLimit',
+    'ThreadLimit',
     'AlwaysSIGTERMOnShutdown',
     'EnablePressuredExit',
     'EnableTransactions',
+    'EnableIdleHysteresis',
 )
 
 
