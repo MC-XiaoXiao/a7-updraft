@@ -1,5 +1,6 @@
 #include "AGXG3FirmwareRuntime.h"
 #include "AGXG3FirmwareResources.h"
+#include "AGXG3B0Accelerator.h"
 #include <kern/debug.h>
 #include <machine/machine_routines.h>
 #include <IOKit/IOLib.h>
@@ -181,7 +182,7 @@ IOReturn AGXG3FirmwareRuntime::enqueueDeviceControl(const AGXG3DeviceControlReco
                                     const_cast<AGXG3DeviceControlRecord *>(record), submittedSlot);
 }
 
-IOReturn AGXG3FirmwareRuntime::submitAction(OSObject *, void *runtime, void *arguments, void *, void *)
+IOReturn AGXG3FirmwareRuntime::submitAction(OSObject *owner, void *runtime, void *arguments, void *, void *)
 {
     auto *self = static_cast<AGXG3FirmwareRuntime *>(runtime);
     const auto *submit = static_cast<const SubmitArguments *>(arguments);
@@ -228,6 +229,7 @@ IOReturn AGXG3FirmwareRuntime::submitChannelAction(OSObject *, void *runtime, vo
 }
 
 IOReturn AGXG3FirmwareRuntime::submitWorkChannel(const AGXG3FirmwareKick *kick,
+    static_cast<AGXG3B0Accelerator *>(owner)->prepareDeviceControl();
     const AGXG3FirmwareChannelSubmission *submission, uint32_t intervalSeconds)
 {
     ChannelArguments args = {kick, submission, intervalSeconds};

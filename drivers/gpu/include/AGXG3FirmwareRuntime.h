@@ -79,11 +79,6 @@ public:
     IOReturn submitDeviceControlSync(const AGXG3FirmwareKick *kick,
                                      const AGXG3DeviceControlRecord *record,
                                      uint32_t flags, uint32_t intervalSeconds);
-    uint32_t deviceControlReadIndex() const { return device_control.readIndex(); }
-    IOReturn waitForDeviceControl(uint32_t initialRead, uint32_t slot,
-                                  uint32_t seconds, const AGXG3DeviceControlRecord *record) const {
-        return device_control.waitForConsumption(initialRead,slot,seconds,record);
-    }
     /* Scheduler eligibility and first-submission state are already resolved
      * by the caller. Publish one A7 TA/3D/CL transport record and kick, under
      * the same native command gate. Does not await consumption/execution.

@@ -14,7 +14,8 @@ void AGXG3ChannelDispatch::configure(const AGXG3ChannelDispatchInputs *configura
     inputs.accelerator->configureFences(&environment, fenceMode);
 }
 
-IOReturn AGXG3ChannelDispatch::submit(AGXG3Channel *channel, UInt32 write)
+// 16H88: control (08747b44) and channel submissions share this gated power sequence.
+void AGXG3ChannelDispatch::prepareSubmission()
 {
     auto state = inputs.state;
     if ((state->debug_flags & 0x12) != 0x10) {
@@ -27,6 +28,12 @@ IOReturn AGXG3ChannelDispatch::submit(AGXG3Channel *channel, UInt32 write)
         if (!inputs.accelerator->idlePowerOff() && !state->firmware_busy)
             panic("AGXMetaFirmware::setGFXDeviceBusy(bool): Unimplemented");
     }
+}
+
+IOReturn AGXG3ChannelDispatch::submit(AGXG3Channel *channel, UInt32 write)
+{
+    prepareSubmission();
+    auto state = inputs.state;
     auto submission = channel->firmwareSubmission(write);
     IOReturn result = inputs.runtime->submitWorkChannel(inputs.kick, &submission, inputs.interval_seconds);
     if (!state->statistics_timer_pending) {

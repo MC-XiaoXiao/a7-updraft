@@ -86,6 +86,7 @@ public:
     void configureExecution(const AGXG3WakeInputs *, const AGXG3ChannelDispatchInputs *,
                             UInt32 stream, UInt32 fenceMode, UInt8 requestedPower,
                             bool clientAccessEnabled);
+    void prepareDeviceControl() { channel_dispatch.prepareSubmission(); }
     IOAccelGLContext2 *newGLContext() override;
     IOAccelCommandQueue2 *newCommandQueue() override;
     IOAccelBlockFence *newBlockFence() override;

@@ -295,39 +295,9 @@ void AGXG3ServiceRuntime::resetController()
         resources.shared()->cpuAddress(AGXG3FirmwareSharedMemory::SharedParameters)));
 }
 
-struct ServiceControlSubmission {
-    const AGXG3DeviceControlRecord *record;
-    UInt32 flags, slot;
-};
-
-IOReturn AGXG3ServiceRuntime::controlAction(OSObject *, void *context, void *arguments, void *, void *)
-{
-    auto self = static_cast<AGXG3ServiceRuntime *>(context);
-    auto submit = static_cast<ServiceControlSubmission *>(arguments);
-    // Original accelerator8747b44: cancel an armed idle timer or wake from
-    // idle power2 before the actual firmware control enqueue. The outer API
-    // waits for consumption after leaving this gate, as the retained13 path.
-    if ((self->dispatch.debug_flags&0x12)!=0x10) {
-        if (self->dispatch.idle_timer_pending) {
-            self->dispatch.idle_timer_pending = false;
-            self->timers.idleTimer()->cancelTimeout();
-        } else if (self->events.power_state==2 && self->owner->idlePowerOff()) {
-            self->owner->wake_backend.wake();
-        }
-        if (!self->owner->idlePowerOff() && !self->dispatch.firmware_busy)
-            panic("AGXMetaFirmware::setGFXDeviceBusy(bool): Unimplemented");
-    }
-    return self->firmware.submitDeviceControl(&self->kick,submit->record,submit->flags,
-        &submit->slot,self->owner->eventWaitSeconds());
-}
-
 IOReturn AGXG3ServiceRuntime::submitDeviceControl(const AGXG3DeviceControlRecord *record, UInt32 flags)
 {
-    UInt32 initial = firmware.deviceControlReadIndex();
-    ServiceControlSubmission submit = {record,flags,0};
-    IOReturn result = firmware.commandGate()->runAction(controlAction,this,&submit);
-    if (result || !(flags&2)) return result;
-    return firmware.waitForDeviceControl(initial,submit.slot,owner->eventWaitSeconds(),record);
+    return firmware.submitDeviceControlSync(&kick, record, flags, owner->eventWaitSeconds());
 }
 
 bool AGXG3ServiceRuntime::releaseProfileBuffer(IOAccelMemoryMap *mapping)

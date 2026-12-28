@@ -55,7 +55,6 @@ class AGXG3ServiceRuntime {
     static IOReturn shutdownAction(OSObject *, void *, void *, void *, void *);
     static IOReturn statisticsAction(OSObject *, void *, void *, void *, void *);
     static IOReturn stopAction(OSObject *, void *, void *, void *, void *);
-    static IOReturn controlAction(OSObject *, void *, void *, void *, void *);
 public:
     bool prepare(AGXG3B0Accelerator *);
     bool init(IOService *, const void *payload, const UInt32 *probed);

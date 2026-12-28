@@ -40,6 +40,7 @@ class AGXG3ChannelDispatch {
     static void dispatch(void *, AGXG3FenceChannel *, UInt32 write);
 public:
     void configure(const AGXG3ChannelDispatchInputs *, UInt32 stream, UInt32 fenceMode);
+    void prepareSubmission();
     IOReturn submit(AGXG3Channel *, UInt32 write);
 };
 static_assert(sizeof(AGXG3ChannelDispatchState) == 4, "source dispatch flags");
