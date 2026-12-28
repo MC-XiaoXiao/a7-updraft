@@ -17,6 +17,7 @@
     "AGXG3Platform.c",
     {"source": "IOAccel13QueueDispatch.cpp", "options": ["no_atexit"]},
     "AGXG3NativeBus.cpp",
+    "AGXG3Fender.cpp",
     "AGXG3NativeProperties.cpp",
     "AGXG3RegisterMemory.cpp",
     "AGXG3VirtualAddressAllocator.cpp",
