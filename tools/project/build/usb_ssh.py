@@ -33,7 +33,7 @@ profile='export PATH=/usr/local/n51/bin:/usr/local/n51/libexec:$PATH'
 grep -Fqx "$profile" /var/root/.profile 2>/dev/null ||
     printf '%s\\n' "$profile" >> /var/root/.profile
 host=/var/db/n51-usb-ssh-host-key
-[ -s "$host" ] || /usr/local/n51/bin/dropbearkey -t ed25519 -f "$host"
+[ -s "$host" ] || /usr/local/n51/bin/dropbearkey -t ecdsa -s 256 -f "$host"
 exec /usr/local/n51/bin/dropbear -F -E -s -p 127.0.0.1:22 \\
     -r "$host" -P /var/run/n51-usb-ssh.pid
 """
@@ -100,6 +100,11 @@ def stage(directory, commands, archive, public_key):
     session = start.with_name('usb-ssh-session')
     session.write_text(SESSION)
     session.chmod(0o755)
+    # Dropbear runs even a forced command through root's login shell.
+    shell = root / 'bin/sh'
+    shell.parent.mkdir(exist_ok=True)
+    shell.unlink(missing_ok=True)
+    shell.symlink_to('../usr/local/n51/bin/bash')
     daemon = dict(
         Label='org.n51.usb-ssh',
         ProgramArguments=['/usr/local/n51/bin/bash', '/usr/local/n51/sbin/usb-ssh-start'],

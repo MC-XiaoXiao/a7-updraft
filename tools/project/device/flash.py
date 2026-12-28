@@ -41,6 +41,8 @@ from project.i18n import is_zh, system_label as _system_label, tr
 
 DAEMONS = '/System/Library/LaunchDaemons/'
 BLUETOOTH_JOB = DAEMONS + 'com.apple.bluetoothd.plist'
+# The bundled Dropbear 2015.71 supports ECDSA but predates Ed25519.
+USB_SSH_KEY = 'ssh-keys/id_ecdsa'
 BT_AUDIO_HAL_PLUGIN = 'System/Library/Audio/Plug-Ins/HAL/BTAudioHALPlugin.driver'
 SEP = 'usr/standalone/firmware/sep-firmware.img4'
 TICKET = 'System/Library/Caches/apticket.der'
@@ -1042,11 +1044,11 @@ def _shell_layers(ws: Path, layers: Path, version: str) -> list[Path]:
         ws / 'logs/build-runtime-trust.log',
     )
     signing.verify(binary)
-    key = ws / 'ssh-keys/id_ed25519'
+    key = ws / USB_SSH_KEY
     key.parent.mkdir(parents=True, exist_ok=True)
     os.chmod(key.parent, 0o700)
     if not key.exists():
-        subprocess.run(['ssh-keygen', '-q', '-t', 'ed25519', '-N', '', '-C', 'a7-usb', '-f', str(key)], check=True)
+        subprocess.run(['ssh-keygen', '-q', '-t', 'ecdsa', '-b', '256', '-N', '', '-C', 'a7-usb', '-f', str(key)], check=True)
     with (layers / 'ssh-service.log').open('w') as log, contextlib.redirect_stdout(log):
         usb_ssh.stage(layers / 'ssh-service', None, archive, key.with_suffix('.pub'))
     return [shell / 'root', layers / 'runtime-system/root', layers / 'ssh-service/root']
@@ -3028,7 +3030,7 @@ def verify_boot(args) -> dict:
     found = []
     for number, port in usb_ssh_endpoints(args):
         for ws in workspaces:
-            key = ws / 'ssh-keys/id_ed25519'
+            key = ws / USB_SSH_KEY
             if not key.exists():
                 continue
             run = remote_shell(number, key)
