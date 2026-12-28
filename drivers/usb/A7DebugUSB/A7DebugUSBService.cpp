@@ -279,8 +279,11 @@ void A7DebugUSB::panicPoll()
 
 void A7DebugUSB::poll(OSObject *owner, IOTimerEventSource *source)
 {
+    // Keep short gaps responsive, then back off after a second without traffic.
+    constexpr UInt32 shortIdle = 16;
+    constexpr UInt32 longIdle = shortIdle + 200;
     A7DebugUSB *self = static_cast<A7DebugUSB *>(owner);
-    bool sync = self->idlePolls >= 16 || ++self->consoleTick == 20;
+    bool sync = self->idlePolls >= shortIdle || ++self->consoleTick == 20;
     if (sync) {
         self->consoleTick = 0;
         a7_usb_console_update();
@@ -289,7 +292,7 @@ void A7DebugUSB::poll(OSObject *owner, IOTimerEventSource *source)
     UInt32 error = a7_usb_transport_poll_active(&active);
     if (!a7_usb_is_configured() || active || self->panicTestPolls)
         self->idlePolls = 0;
-    else if (self->idlePolls < 16)
+    else if (self->idlePolls < longIdle)
         ++self->idlePolls;
     if (sync) {
         UInt32 current = a7_usb_host_current_limit();
@@ -305,7 +308,8 @@ void A7DebugUSB::poll(OSObject *owner, IOTimerEventSource *source)
     }
     if (self->panicTestPolls && a7_usb_panic_host_connected() && !--self->panicTestPolls)
         panic("A7 USB panic transport self-test");
-    source->setTimeoutUS(self->idlePolls >= 16 ? 5000 : 250);
+    source->setTimeoutUS(self->idlePolls >= longIdle ? 20000 :
+                         self->idlePolls >= shortIdle ? 5000 : 250);
 }
 
 void A7DebugUSB::releaseResources()
