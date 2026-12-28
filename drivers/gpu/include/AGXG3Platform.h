@@ -39,7 +39,8 @@ typedef struct {
     uint32_t meta_feature704;
     uint32_t shared_word28;
     uint32_t register_offset_source;
-    uint32_t meta_word1176;
+    uint32_t meta_word1176, meta_word1180;
+    uint32_t use_gpc, model_slow;
     uint32_t pmp_sw_interrupt;
     uint16_t qos_stall_default;
     uint8_t runtime_flags;

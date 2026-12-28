@@ -97,15 +97,15 @@ void agxg3_initialize_platform(void *meta_parameters, void *shared_parameters,
     }
     write32(meta, 1172, config->register_offset_source - (uint32_t)config->register_regions[2].address);
     write32(meta, 1176, config->meta_word1176);
-    write32(meta, 1180, 0);
+    write32(meta, 1180, config->meta_word1180);
     write64(meta, 48, config->meta_mapping48);
     for (unsigned group = 0; group < 2; ++group)
         for (unsigned i = 0; i < 7; ++i)
             for (unsigned word = 0; word < 3; ++word)
                 write64(meta, 56 + 168*group + 24*i + 8*word, config->mappings[group][i].words[word]);
     write64(meta, 392, config->meta_mapping392);
-    write32(meta, 592, 0);
-    write32(meta, 604, 0);
+    write32(meta, 592, config->use_gpc);
+    write32(meta, 604, config->model_slow);
     write32(meta, 600, 1); /* G3 HAL slot 284. */
     write64(meta, 768, config->identification);
     write32(meta, 776, config->identification_word3);

@@ -92,5 +92,8 @@ void AGXG3PlatformDevice::bindPlatform(AGXG3PlatformConfig *platform) const
     __builtin_memcpy(platform->register_regions, register_regions, sizeof(register_regions));
     platform->register_offset_source = uint32_t(software_interrupt.address);
     platform->meta_word1176 = software_interrupt.word16;
+    platform->meta_word1180 = 0x1020u & uint32_t(page_size - 1);
+    platform->use_gpc = (configuration_flags >> 1) & 1;
+    platform->model_slow = (configuration_flags >> 4) & 1;
     platform->meta_feature676 = register_regions[4].length != 0;
 }
