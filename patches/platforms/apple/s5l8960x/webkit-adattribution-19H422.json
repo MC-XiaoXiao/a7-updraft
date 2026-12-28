@@ -1,0 +1,214 @@
+{
+  "schema_version": 2,
+  "profile": "19H422 WebKit Private Click Measurement daemon policy",
+  "reference": {
+    "repository": "https://github.com/WebKit/WebKit",
+    "commit": "716634adaead460daaa3a90dbd098e99339e4354",
+    "storage_commit": "8e62b9d7d42655484b8e8e93d3e98650ff067a0c",
+    "attribution": "Alex Christensen and WebKit contributors. Adapt the private service configuration to the shipped 19H422 signature. Keep the original executable and all other profiles.",
+    "policy_sha256": "875c6c7df83afa52b5381c4b71d9b455de01fb2fe7d3643781384a79b519434e",
+    "runtime_commit": "f7cb6eaad1c9ded2565cce540beed7164570b2c3",
+    "runtime_policy_sha256": "c8e74a103e082708739f47a85b1997619cb2b6d530e8c742072b7604e9bbe57f",
+    "policy": "Source/WebKit/Resources/SandboxProfiles/ios/com.apple.WebKit.adattributiond.sb",
+    "scope": {
+      "signed_profile": "com.apple.webkit.adattributiond",
+      "storage_subpath": "/private/var/mobile/Library/com.apple.webkit.adattributiond",
+      "framework_read": [
+        "/System/Library/Frameworks",
+        "/System/Library/PrivateFrameworks"
+      ],
+      "sysctl_read": [
+        "hw.activecpu",
+        "hw.machine",
+        "hw.memsize",
+        "hw.ncpu",
+        "hw.pagesize_compat",
+        "kern.bootargs",
+        "kern.hostname",
+        "kern.maxfilesperproc",
+        "kern.osproductversion",
+        "kern.osrelease",
+        "kern.ostype",
+        "kern.osvariant_status",
+        "kern.osversion",
+        "kern.secure_kernel",
+        "kern.version",
+        "vm.footprint_suspend"
+      ],
+      "sysctl_read_prefix": "kern.proc.pid.",
+      "layout": "19H422 J96. Private profile row 94 and its private predicates only. The five exact negative Mach lookups have the same terminal and flags as the default denial. All original Mach lookup results and their flags are preserved. The ByHost expression is moved within this profile without changing it. The time-zone package alias excludes the localtime preference. Other profiles and executable sections are unchanged.",
+      "file_read_literal": "/dev/urandom",
+      "zoneinfo_package": "/private/var/db/timezone/tz",
+      "mach_lookup": [
+        "com.apple.logd",
+        "com.apple.system.notification_center"
+      ],
+      "shm_read": "apple.shm.notification_center"
+    }
+  },
+  "required_providers": [
+    "com.apple.security.sandbox"
+  ],
+  "kernel_exports": [],
+  "patches": [
+    {
+      "namespace": "webkit",
+      "name": "adattributiond-signed-profile-name",
+      "cave": false,
+      "location": {"anchor": 0, "offset": 678834},
+      "before": "636f6d2e6170706c652e5765624b69742e61646174747269627574696f6e64",
+      "after": "636f6d2e6170706c652e7765626b69742e61646174747269627574696f6e64",
+      "spans": [{"offset": 0, "size": 31, "kind": "data"}],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "webkit",
+      "name": "adattributiond-identical-lookup-fallback",
+      "cave": false,
+      "location": {"anchor": 0, "offset": 405126},
+      "before": "d695",
+      "after": "db95",
+      "spans": [{"offset": 0, "size": 2, "kind": "data"}],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "webkit",
+      "name": "adattributiond-log-and-notification-lookup",
+      "cave": false,
+      "location": {"anchor": 0, "offset": 405238},
+      "before": "b7e3",
+      "after": "a297",
+      "spans": [{"offset": 0, "size": 2, "kind": "data"}],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "webkit",
+      "name": "adattributiond-notification-read-only",
+      "cave": false,
+      "location": {"anchor": 0, "offset": 405240},
+      "before": "00056e0bb7e3e595",
+      "after": "0005a702b6e3e595",
+      "spans": [{"offset": 0, "size": 8, "kind": "data"}],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "webkit",
+      "name": "adattributiond-sysctl-read",
+      "cave": false,
+      "location": {"anchor": 0, "offset": 35664},
+      "before": "b7e3",
+      "after": "d695",
+      "spans": [{"offset": 0, "size": 2, "kind": "data"}],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "webkit",
+      "name": "adattributiond-webkit-read-conditions",
+      "cave": false,
+      "location": {"anchor": 0, "offset": 405128},
+      "before": "00066c0cb7e3d79500069d0cb7e3d89500066836b7e3d9950006e70cb7e3da950006ef0cb7e3db95",
+      "after": "0026e003b6e3d79500262204b6e3d8950026ef03b6e3d99500262e04b6e3da9500264504b6e3e695",
+      "spans": [{"offset": 0, "size": 40, "kind": "data"}],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "webkit",
+      "name": "adattributiond-file-read-default",
+      "cave": false,
+      "location": {"anchor": 0, "offset": 35406},
+      "before": "e695",
+      "after": "e795",
+      "spans": [{"offset": 0, "size": 2, "kind": "data"}],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "webkit",
+      "name": "adattributiond-file-read-data",
+      "cave": false,
+      "location": {"anchor": 0, "offset": 35408},
+      "before": "e695",
+      "after": "e795",
+      "spans": [{"offset": 0, "size": 2, "kind": "data"}],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "webkit",
+      "name": "adattributiond-file-read-xattr",
+      "cave": false,
+      "location": {"anchor": 0, "offset": 35412},
+      "before": "e695",
+      "after": "e795",
+      "spans": [{"offset": 0, "size": 2, "kind": "data"}],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "webkit",
+      "name": "adattributiond-file-read-and-version1",
+      "cave": false,
+      "location": {"anchor": 0, "offset": 405256},
+      "before": "0001c837b6e3e7950001e037b6e3e89500011205eb95e99500017b36b6e3ea9500011538b6e3ee950001e737b6e3ec950001ce05ed95b7e300815c00b6e3ee9500019c36b6e3ef9500010638b6e3f09500010d38b6e3b7e3",
+      "after": "00266e04b6e384970001c837b6e3e89500010238b6e3e9950001e037b6e3ea9500019c36b6e3eb950001f601b6e3ec9500011202b6e3ed9500011205ee95f0950001ce05ef95f09500815c00b6e3f09500011938b6e3b7e3",
+      "spans": [{"offset": 0, "size": 88, "kind": "data"}],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "webkit",
+      "name": "adattributiond-library-read-literals",
+      "cave": false,
+      "location": {"anchor": 0, "offset": 678872},
+      "before": "b70006402ffd69707269766174652f7661722f64622f6e7375726c73746f72616765642f6461667361446174612e62696e8200cf0a474c6962726172792fc4524d616e6167656420507265666572656e63657386402f800a00a90a63507265666572656e6365732f2e476c6f62616c507265666572656e6365732e706c6973748200800a05100f6c2f4c6962726172792f507265666572656e6365732f2e476c6f62616c507265666572656e6365732e706c6973740f000f0a00000000000000",
+      "after": "be00482f4c6962726172792f0f524d616e6167656420507265666572656e63657386402f800a000f0a484b6579636861696e7386402f800a000f0a774170706c69636174696f6e20537570706f72742f43726173685265706f727465722f5375626d697444696167496e666f2e646f6d61696e7382000f0a4b507265666572656e6365732f0f572e476c6f62616c507265666572656e6365732e706c69737482000f0a57636f6d2e6170706c652e73656375726974792e706c6973740f000f0a",
+      "spans": [{"offset": 0, "size": 192, "kind": "data"}],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "webkit",
+      "name": "adattributiond-byhost-data-index",
+      "cave": false,
+      "location": {"anchor": 0, "offset": 198},
+      "before": "eb37",
+      "after": "e737",
+      "spans": [{"offset": 0, "size": 2, "kind": "data"}],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "webkit",
+      "name": "adattributiond-private-data-paths",
+      "cave": false,
+      "location": {"anchor": 0, "offset": 679120},
+      "before": "1c00522f707269766174652f7661722f64622f6d64730f402f800a000f0a0000d40000000003ce0019022f0270027202690276026102740265022f027602610272022f2fb6002fa6002f9000026d026f02620269026c0265022f024c026902620272026102720279022f0250027202650266026502720265026e026302650273022f024202790248026f02730274022f022e0247026c026f02620261026c0250027202650266026502720265026e026302650273022e1500026502750273026502721b30392fa3000a9a000a30003b2d2d303941462fb3000aa6000a300002550273026502720273022f1b302e2fcb000ac2000a3000000032006c2f4c6962726172792f507265666572656e6365732f636f6d2e6170706c652e73656375726974792e706c6973740f000f0a000000003d00732f7661722f6d6f62696c652f4c6962726172792f636f6d2e6170706c652e7765626b69742e6164646174747269627574696f6e640f402f800a000f0a006300402f0f517573722f73686172652f7a6f6e65696e666f86402f800a000f0a7f4c6962726172792f4170706c69636174696f6e20537570706f72742f43726173685265706f727465722f5375626d697444696167496e666f2e646f6d61696e730f000f0a000000",
+      "after": "d40000000003ce0019022f0270027202690276026102740265022f027602610272022f2fb6002fa6002f9000026d026f02620269026c0265022f024c026902620272026102720279022f0250027202650266026502720265026e026302650273022f024202790248026f02730274022f022e0247026c026f02620261026c0250027202650266026502720265026e026302650273022e1500026502750273026502721b30392fa3000a9a000a30003b2d2d303941462fb3000aa6000a300002550273026502720273022f1b302e2fcb000ac2000a30000000b50006402ffb4e707269766174652f7661722f64622fbf5a6e7375726c73746f72616765642f6461667361446174612e62696e8200cb0a426d647386402f800a00bf0a4a74696d657a6f6e652f747a86402f800a00ab0a517573722f73686172652f7a6f6e65696e666f86402f800a00900a4a6465762f7572616e646f6d8200800a05100f6c2f4c6962726172792f507265666572656e6365732f2e476c6f62616c507265666572656e6365732e706c6973740f000f0a0044007a2f707269766174652f7661722f6d6f62696c652f4c6962726172792f636f6d2e6170706c652e7765626b69742e61646174747269627574696f6e640f402f800a000f0a0000",
+      "spans": [{"offset": 0, "size": 472, "kind": "data"}],
+      "before_references": [],
+      "references": []
+    }
+  ],
+  "recipe_headers": [
+    {
+      "patch": "adattributiond-signed-profile-name",
+      "offset": 0,
+      "bytes": "636f6d2e6170706c652e7765626b69742e61646174747269627574696f6e64"
+    }
+  ],
+  "cave_allocation_order": [],
+  "object_references": [],
+  "anchors": [
+    {
+      "bundle": "com.apple.security.sandbox",
+      "segment": "__TEXT",
+      "match": "e3b88000 000012b6 00f60108 00bd0013 02b700ec 05b00515"
+    }
+  ]
+}
