@@ -48,6 +48,8 @@ BT_AUDIO_HAL_PLUGIN = 'System/Library/Audio/Plug-Ins/HAL/BTAudioHALPlugin.driver
 SEP = 'usr/standalone/firmware/sep-firmware.img4'
 TICKET = 'System/Library/Caches/apticket.der'
 FACTORYDATA = Path('System/Library/Caches/com.apple.factorydata')
+BASEBAND_FIRMWARE = Path('usr/local/standalone/firmware')
+BASEBAND_UPDATE = Path('usr/standalone/update')
 VERSION = 'System/Library/CoreServices/SystemVersion.plist'
 TOOLS_MOUNT = '/mnt6/.a7-install-tools'
 _JSON_OUTPUT = False
@@ -349,7 +351,7 @@ def _checkpoint_path(ws: Path, chip: str) -> Path:
 
 
 def _checkpoint_summary(completed: list[str]) -> tuple[str, str]:
-    if 'data_seeded' in completed:
+    if 'data_seeded' in completed and 'overlay' in completed:
         return (
             tr('Completed 6/7 (data volume)', '已完成 6/7 (数据分区)'),
             tr('Resume from [7/7] unmount & finalize', '从 [7/7] 卸载与收尾继续'),
@@ -409,11 +411,13 @@ def _load_resumable_checkpoint(ws: Path, live: dict, volumes: list[dict], prepar
         return None
     if any(by_slice.get(old['slice'], {}).get('name') != old['name'] for old in before):
         return None
+    native_tar = ws / 'device-resources' / live['ecid'] / 'native-personalization.tar'
     if 'overlay' in completed and (
         ckpt.get('overlay_sha256') != prepared['assets']['overlay']['sha256']
         or ckpt.get('dyld_cache_patch_sha256') != (prepared['assets'].get('dyld_cache_patch') or {}).get('sha256')
+        or not native_tar.is_file() or ckpt.get('native_sha256') != _sha(native_tar)
     ):
-        completed = [s for s in completed if s not in ('overlay', 'data_seeded')]
+        completed.remove('overlay')
     if 'data_seeded' in completed:
         data_vol = by_slice.get(ckpt.get('data_slot'))
         if (
@@ -1771,7 +1775,55 @@ def _volume_plan_lines(args) -> list[str]:
     return lines
 
 
-def _package_native(folder: Path, chip: str, *, major: int = 14) -> Path:
+def _capture_baseband(sh, destination: Path) -> None:
+    payload = sh(
+        'cd /mnt6\nset --\n'
+        f'for path in {BASEBAND_FIRMWARE}/Baseband* {BASEBAND_UPDATE}/*.bbfw; do\n'
+        '  if test -e "$path" || test -L "$path"; then set -- "$@" "$path"; fi\n'
+        'done\nif test "$#" -gt 0; then tar -cpf - "$@"; fi',
+        timeout=180,
+    )
+    destination.mkdir(exist_ok=True)
+    if payload:
+        with tarfile.open(fileobj=io.BytesIO(payload)) as tar:
+            # An absolute link is rooted on SystemA. Preserve its spelling in the snapshot.
+            for member in tar:
+                tar.extract(member, destination, filter='tar' if member.issym() else 'data')
+
+
+def _stage_baseband(source: Path, root: Path, preboot: str, mirror: bool) -> None:
+    def materialize(path, dest):
+        if path.is_symlink():
+            link = Path('/') / path.parent.relative_to(source) / path.readlink()
+            materialize(source / Path(os.path.normpath(link)).relative_to('/'), dest)
+        elif path.is_dir():
+            dest.mkdir(parents=True, exist_ok=True)
+            for child in path.iterdir():
+                materialize(child, dest / child.name)
+        else:
+            _put(dest, path.read_bytes())
+
+    for path in (source / BASEBAND_UPDATE).glob('*.bbfw'):
+        materialize(path, root / BASEBAND_UPDATE / path.name)
+
+    firmware = source / BASEBAND_FIRMWARE
+    target = root / BASEBAND_FIRMWARE
+    for tree in firmware.glob('Baseband*'):
+        if tree.name in ('Baseband', 'Baseband2'):
+            materialize(tree, target / tree.name)
+    # Some primary systems only have Baseband2. CommCenter needs a real Baseband directory.
+    for family in (target / 'Baseband2').glob('*'):
+        runtime = target / 'Baseband' / family.name
+        if family.is_dir() and not runtime.exists():
+            shutil.copytree(family, runtime)
+    if mirror and target.is_dir():
+        shutil.copytree(target, root / preboot / BASEBAND_FIRMWARE)
+    for path in root.rglob('*'):
+        if path.is_dir():
+            path.chmod(0o755)
+
+
+def _package_native(folder: Path, chip: str, *, major: int = 14, cellular: bool = False) -> Path:
     ticket = (folder / 'apticket.der').read_bytes()
     if (folder / 'sep-ticket.der').read_bytes() != ticket:
         raise ValueError(tr(
@@ -1780,6 +1832,9 @@ def _package_native(folder: Path, chip: str, *, major: int = 14) -> Path:
         ))
     preboot = 'private/preboot/' + hashlib.sha1(ticket).hexdigest().upper()
     archive = folder / 'native-personalization.tar'
+    flash_config = releases.ios_profile(str(major))['flash']
+    baseband = folder / 'baseband'
+    record = {'ecid': chip}
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         for name in (TICKET, SEP):
             for prefix in ('', preboot):
@@ -1792,7 +1847,7 @@ def _package_native(folder: Path, chip: str, *, major: int = 14) -> Path:
         targets = []
         if factory.is_dir():
             targets.append(Path(tmp) / FACTORYDATA)
-        if releases.ios_profile(str(major))['flash'].get('factorydata_hardware_copy'):
+        if flash_config.get('factorydata_hardware_copy'):
             targets.append(Path(tmp) / 'private/var/hardware/FactoryData' / FACTORYDATA)
         for target in targets:
             target.mkdir(parents=True, exist_ok=True)
@@ -1802,27 +1857,37 @@ def _package_native(folder: Path, chip: str, *, major: int = 14) -> Path:
                 part.chmod(0o755)
             for path in factory_files:
                 _put(target / path.name, path.read_bytes())
+        if cellular and baseband.is_dir():
+            _stage_baseband(baseband, Path(tmp), preboot, flash_config.get('sync_preboot_firmware'))
+            record['baseband_captured'] = True
+            record['baseband_paths'] = sorted(str(p.relative_to(baseband)) for p in baseband.rglob('*'))
         _pack(Path(tmp), archive)
     _save(archive.with_suffix('.json'), {
-        'ecid': chip,
+        **record,
         'archive': _asset(archive),
         'manifest': _asset(folder / 'system-files.json'),
     })
     return archive
 
 
-def native_resources(ws: Path, chip: str, volumes: list[dict], sh, *, major: int = 14) -> Path:
+def _native_cached(archive: Path, cellular: bool) -> bool:
+    return archive.is_file() and (not cellular or _load(archive.with_suffix('.json')).get('baseband_captured', False))
+
+
+def native_resources(ws: Path, chip: str, volumes: list[dict], sh, *, major: int = 14, cellular: bool = False) -> Path:
     relative = Path('device-resources') / chip
     folder = ws / relative
     archive = folder / 'native-personalization.tar'
-    if archive.exists():
+    cached = archive.exists()
+    if cached:
         record = _load(archive.with_suffix('.json'))
         if ecid(record['ecid']) != chip:
             raise ValueError(tr(
                 f'Cached device personalization identity mismatch: {archive}',
                 f'本机个性化资源身份不匹配: {archive}',
             ))
-        return _package_native(folder, chip, major=major)
+        if not cellular or record.get('baseband_captured'):
+            return _package_native(folder, chip, major=major, cellular=cellular)
     folder.mkdir(parents=True, exist_ok=True)
     candidates = [v for v in volumes if v['role'] == 0 and v['encrypted'] == 'UNENCRYPTED']
     for volume in sorted(candidates, key=lambda v: v['name'] != 'System'):
@@ -1830,6 +1895,10 @@ def native_resources(ws: Path, chip: str, volumes: list[dict], sh, *, major: int
         try:
             if not sh(f'if test -f /mnt6/{VERSION}; then echo yes; fi'):
                 continue
+            if cellular:
+                _capture_baseband(sh, folder / 'baseband')
+            if cached:
+                break
             for name in (VERSION, SEP, TICKET):
                 (folder / Path(name).name).write_bytes(sh('cat /mnt6/' + name))
             root = f'/mnt6/{FACTORYDATA}'
@@ -1844,9 +1913,10 @@ def native_resources(ws: Path, chip: str, volumes: list[dict], sh, *, major: int
             'No unencrypted native System volume found',
             '找不到未加密的原生 System 分区',
         ))
-    subprocess.run([str(_img4_tool()), '-i', 'sep-firmware.img4', '-m', 'sep-ticket.der'],
-                   cwd=folder, check=True)
-    return _package_native(folder, chip, major=major)
+    if not cached:
+        subprocess.run([str(_img4_tool()), '-i', 'sep-firmware.img4', '-m', 'sep-ticket.der'],
+                       cwd=folder, check=True)
+    return _package_native(folder, chip, major=major, cellular=cellular)
 
 
 def build_boot_args(major: int, system: str, usb: str, *, cpus: int | None = None,
@@ -2335,6 +2405,8 @@ def flash(args) -> dict:
         ))
     prepared = _load(prepared_path)
     release = releases.ios_profile(args.ios)
+    profile = context.board_profile(live['board'], args.ios)
+    cellular = bool(profile.get('capabilities', {}).get('cellular'))
     if prepared['board'] != live['board'] or prepared['ios'] != release['version']:
         raise ValueError(tr(
             f'Prepared firmware package ({prepared["board"]} iOS {prepared["ios"]}) '
@@ -2392,7 +2464,7 @@ def flash(args) -> dict:
         ))
 
         mounts_raw = sh('/sbin/mount').decode(errors='replace')
-        native_cached = (ws / 'device-resources' / live['ecid'] / 'native-personalization.tar').is_file()
+        native_cached = _native_cached(ws / 'device-resources' / live['ecid'] / 'native-personalization.tar', cellular)
         for line in mounts_raw.splitlines():
             if not line.startswith('/dev/disk0s1s'):
                 continue
@@ -2400,11 +2472,13 @@ def flash(args) -> dict:
                 continue
             point = line.split(' on ', 1)[1].split(' (', 1)[0]
             sh(f'/sbin/umount {shlex.quote(point)}', timeout=60)
-        native_tar = native_resources(ws, live['ecid'], before, sh, major=release['major'])
+        native_tar = native_resources(ws, live['ecid'], before, sh, major=release['major'], cellular=cellular)
+        if 'overlay' in done and ckpt.get('native_sha256') != _sha(native_tar):
+            done.remove('overlay')
         mounts_now = sh('/sbin/mount').decode(errors='replace')
         if not any(line.startswith(f'{system_dev} on /mnt6 (') for line in mounts_now.splitlines()):
             sh(f'mkdir -p /mnt6 /mnt7\nmount_apfs {system_dev} /mnt6')
-        if 'data_seeded' not in done:
+        if 'overlay' not in done or 'data_seeded' not in done:
             sh(f'mkdir -p {TOOLS_MOUNT}')
             for name, path in upload_tools.items():
                 sh(f'cat > {TOOLS_MOUNT}/{name}\nchmod 755 {TOOLS_MOUNT}/{name}', path.read_bytes())
@@ -2471,7 +2545,7 @@ def flash(args) -> dict:
         before = apfs.capture(session, 'apfs-before')['volumes']
         names = volume_names(before, mode, args.system_name, args.data_name)
         ckpt_path.unlink(missing_ok=True)
-        native_tar = native_resources(ws, live['ecid'], before, sh, major=release['major'])
+        native_tar = native_resources(ws, live['ecid'], before, sh, major=release['major'], cellular=cellular)
 
         _progress(tr(f'[1/7] Creating system volume {names[0]}...', f'[1/7] 创建系统分区 {names[0]}...'))
         sys_slot, _, _ = apfs.append_volume(names[0], encrypted=False)
@@ -2562,6 +2636,7 @@ def flash(args) -> dict:
             meta = _load(files['dyld_cache_patch_meta']) if 'dyld_cache_patch_meta' in files else {}
             _apply_dyld_cache_patch(sh, files['dyld_cache_patch'], session, expected_cdhash=meta.get('cdhash'))
         ckpt['overlay_sha256'] = prepared['assets']['overlay']['sha256']
+        ckpt['native_sha256'] = _sha(native_tar)
         ckpt['dyld_cache_patch_sha256'] = (prepared['assets'].get('dyld_cache_patch') or {}).get('sha256')
         done.add('overlay')
         save_ckpt()
@@ -2692,6 +2767,8 @@ def update_system(args) -> dict:
         ))
     prepared = _load(prepared_path)
     release = releases.ios_profile(args.ios)
+    profile = context.board_profile(live['board'], args.ios)
+    cellular = bool(profile.get('capabilities', {}).get('cellular'))
     if prepared['board'] != live['board'] or prepared['ios'] != release['version']:
         raise ValueError(tr(
             f'Prepared firmware package ({prepared["board"]} iOS {prepared["ios"]}) '
@@ -2758,7 +2835,7 @@ def update_system(args) -> dict:
     files = {k: _checked(v) for k, v in prepared['assets'].items() if k not in ('fairplay_ipsw', 'bluetooth_ipsw')}
     built_helpers = helpers_mod.build_helpers()
     session = _session_dir(ws, 'update-system')
-    native_tar = native_resources(ws, live['ecid'], volumes, sh, major=release['major'])
+    native_tar = native_resources(ws, live['ecid'], volumes, sh, major=release['major'], cellular=cellular)
 
     _progress(tr(
         f'[1/4] Mounting target system volume {target_vol["name"]} ({system_dev})...',
