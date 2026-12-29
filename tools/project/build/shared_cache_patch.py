@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 import hashlib
 import json
 import mmap
@@ -10,9 +11,11 @@ import shutil
 import struct
 import tempfile
 
-from project.build.binary_patch import ALGORITHMS, patch_bytes, section_bounds
-from project.dyld.edit_image import image_location
-from project.dyld.recover import layout
+from project.build.binary_patch import ALGORITHMS, patch_bytes
+from project.build.macho_locations import Image
+from project.dyld.image import layout
+from project.gpu.dyld_abi import Cache
+from project.gpu.target_root import CACHE
 from project.build.ramdisk import code_directory_hashes
 
 
@@ -56,47 +59,114 @@ def rehash(data, signature: bytes) -> bytes:
     return struct.pack('>III', 0xfade0cc0, cursor, len(blobs)) + index + payload
 
 
-def _resolve_profile_edits(data, profile: dict, *, source: Path | None = None, reference: Path | None = None) -> list[tuple[int, bytes]]:
+class _PatchCache(Cache):
+    def location(self, address):
+        return next((index, file + address - vm) for vm, size, file, _, _, index in self._maps
+                    if vm <= address < vm + size)
+
+    def layout(self, name):
+        index, header = self.location(self.images[name])
+        return layout(self._data[index], header)
+
+    def view(self, name):
+        # Shared LINKEDIT can live in a different member from the Mach-O header.
+        if len(self._data) > 1:
+            return Image(self.image(name).data)
+        return Image(self.data, self.offset(self.images[name]), self.maps)
+
+
+@contextmanager
+def _open_cache(source):
+    cache = _PatchCache(source, rebase=False)
+    try:
+        yield cache
+    finally:
+        for mapped in cache._data:
+            mapped.close()
+        for stream in cache._files:
+            stream.close()
+
+
+def _resolve_profile_edits(cache, profile: dict, *, reference: Path | None = None):
     edits = []
+
+    def add(index, offset, after):
+        edits.append((Path(cache._files[index].name).name, offset, after))
+
     for patch in profile['patches']:
         if patch.get('type') == 'restore-function':
             from project.build.cache_restore import restore_function
-            with reference.open('rb') as original, mmap.mmap(original.fileno(), 0, access=mmap.ACCESS_READ) as native:
-                edits.append(restore_function(data, native, patch))
+            with _open_cache(reference) as native:
+                address, after = restore_function(cache, native, patch)
+            add(*cache.location(address), after)
         elif patch.get('type') == 'commcenter':
-            from project.build.commcenter import Cache, MachO, generate
-
-            cache = Cache(source, rebase=False)
-            try:
-                with tempfile.TemporaryDirectory() as directory:
-                    resolved = generate(cache, MachO(reference), Path(directory), profile=profile)
-                edits.extend((item['offset'], bytes.fromhex(item['after'])) for item in resolved)
-            finally:
-                for mapped in cache._data:
-                    mapped.close()
-                for stream in cache._files:
-                    stream.close()
+            from project.build.commcenter import MachO, generate
+            with tempfile.TemporaryDirectory() as directory:
+                resolved = generate(cache, MachO(reference), Path(directory), profile=profile)
+            for item in resolved:
+                add(*cache.location(int(item['address'], 0)), bytes.fromhex(item['after']))
         elif patch.get('type') == 'arm64-inject':
             from project.build.arm64_cache_patch import resolve_injection
-            edits.extend(resolve_injection(data, patch))
+            for address, after in resolve_injection(cache, patch):
+                add(*cache.location(address), after)
         elif 'section' in patch:
-            _, _, header = image_location(data, patch['image'])
-            bounds = section_bounds(layout(data, header)[1], patch['section'])
-            edits.append(patch_bytes(data, patch, bounds=bounds))
+            section = next(s for s in cache.layout(patch['image'])[1]
+                           if f"{s['segment']}/{s['name']}" == patch['section'])
+            index, start = cache.location(section['vm'])
+            add(index, *patch_bytes(cache._data[index], patch, bounds=(start, start + section['size'])))
         else:
-            edits.append(patch_bytes(data, patch))
+            before = bytes.fromhex(patch['before'])
+            if 'image' in patch:
+                regions = [(*cache.location(s['vm']), s['length']) for s in cache.layout(patch['image'])[0]
+                           if s['length'] and s['name'] != '__LINKEDIT']
+            else:
+                regions = [(i, 0, len(data)) for i, data in enumerate(cache._data)]
+            matches = [(i, start, size) for i, start, size in regions
+                       if cache._data[i].find(before, start, start + size) >= 0]
+            if len(matches) != 1:
+                raise ValueError('Expected one byte match for image')
+            index, start, size = matches[0]
+            add(index, *patch_bytes(cache._data[index], patch, bounds=(start, start + size)))
     return edits
+
+
+def _group_edits(source, paths, reference):
+    grouped = {}
+    with _open_cache(source) as cache:
+        for path in paths:
+            for name, offset, after in _resolve_profile_edits(cache, json.loads(path.read_text()), reference=reference):
+                grouped.setdefault(name, []).append((offset, after))
+    return grouped
+
+
+def build_deltas(source: Path, output_dir: Path, profile_paths: Path | list[Path], *,
+                 reference: Path | None = None) -> dict:
+    paths = [profile_paths] if isinstance(profile_paths, Path) else list(profile_paths)
+    grouped = _group_edits(source, paths, reference)
+    members = []
+    for name in sorted(grouped):
+        suffix = name.removeprefix(source.name)
+        output = output_dir / f'dyld-cache-patch{suffix}.bin'
+        meta = _write_delta(source.with_name(name), output, paths, grouped[name])
+        members.append(dict(name=name, relative_path=CACHE.with_name(name).as_posix(),
+                            delta_file=output.name, **meta))
+    result = dict(profiles=[str(p) for p in paths], members=members)
+    if len(members) == 1 and members[0]['name'] == source.name:
+        result.update(meta)
+    return result
 
 
 def build_delta(source: Path, output: Path, profile_paths: Path | list[Path], *,
                 reference: Path | None = None) -> dict:
-    """Resolve cache recipes into a compact A7CP1 delta with updated CodeDirectory page hashes."""
+    """Build a single-file delta at the caller's requested output path."""
     paths = [profile_paths] if isinstance(profile_paths, Path) else list(profile_paths)
+    (name, edits), = _group_edits(source, paths, reference).items()
+    return _write_delta(source.with_name(name), output, paths, edits)
+
+
+def _write_delta(source, output, paths, edits):
+    """Encode one member's A7CP1 edits and CodeDirectory page hashes."""
     with source.open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as data:
-        edits: list[tuple[int, bytes]] = []
-        for profile_path in paths:
-            edits.extend(_resolve_profile_edits(data, json.loads(profile_path.read_text()),
-                                                source=source, reference=reference))
         edits.sort(key=lambda item: item[0])
         for index in range(len(edits) - 1):
             if edits[index][0] + len(edits[index][1]) > edits[index + 1][0]:
@@ -183,9 +253,8 @@ def build_delta(source: Path, output: Path, profile_paths: Path | list[Path], *,
 
 
 def apply_profile(source: Path, output: Path, profile_path: Path, *, reference: Path | None = None) -> dict:
-    profile = json.loads(profile_path.read_text())
-    with source.open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as data:
-        edits = _resolve_profile_edits(data, profile, source=source, reference=reference)
+    (name, edits), = _group_edits(source, [profile_path], reference).items()
+    source = source.with_name(name)
     output.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, output)
     with output.open('r+b') as stream, mmap.mmap(stream.fileno(), 0) as data:

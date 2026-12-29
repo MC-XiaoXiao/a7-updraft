@@ -415,6 +415,7 @@ def _load_resumable_checkpoint(ws: Path, live: dict, volumes: list[dict], prepar
     if 'overlay' in completed and (
         ckpt.get('overlay_sha256') != prepared['assets']['overlay']['sha256']
         or ckpt.get('dyld_cache_patch_sha256') != (prepared['assets'].get('dyld_cache_patch') or {}).get('sha256')
+        or ckpt.get('dyld_cache_patch_meta_sha256') != prepared['assets'].get('dyld_cache_patch_meta', {}).get('sha256')
         or not native_tar.is_file() or ckpt.get('native_sha256') != _sha(native_tar)
     ):
         completed.remove('overlay')
@@ -1391,16 +1392,11 @@ def prepare(args) -> dict:
         _pack(root, overlay)
 
     extra_trust: dict[str, list[bytes]] = {}
-    dyld_delta_meta: dict | None = None
     cache_recipes = [ROOT / p for p in release.get('patches', {}).get('shared_cache', ())]
     if cache_recipes:
-        from project.build import shared_cache_patch
-        from project.gpu.target_root import CACHE as DYLD_CACHE, target_root
-        stock_cache = target_root(release) / DYLD_CACHE
-        delta_bin = out / 'dyld-cache-patch.bin'
-        dyld_delta_meta = shared_cache_patch.build_delta(stock_cache, delta_bin, cache_recipes)
-        _save(out / 'dyld-cache-patch.json', dyld_delta_meta)
-        extra_trust[DYLD_CACHE.as_posix()] = [bytes.fromhex(dyld_delta_meta['entry_hex'])]
+        from project.gpu.target_root import CACHE, target_root
+        stock_cache = target_root(release) / CACHE
+        extra_trust = _prepare_dyld_cache(stock_cache, out, cache_recipes, paths)
 
     module, hashes = signing.overlay_trustcache(overlay, extra_entries=extra_trust)
     (out / 'userland.trustcache').write_bytes(module)
@@ -1423,9 +1419,6 @@ def prepare(args) -> dict:
             )
         },
     )
-    if dyld_delta_meta is not None:
-        paths['dyld_cache_patch'] = out / 'dyld-cache-patch.bin'
-        paths['dyld_cache_patch_meta'] = out / 'dyld-cache-patch.json'
     if bt_donor is not None:
         paths['bluetooth_ipsw'] = bt_donor
 
@@ -2298,16 +2291,40 @@ def _sync_preboot_firmware(sh, ws: Path, chip: str, session: Path) -> dict:
     return record
 
 
-def _apply_dyld_cache_patch(sh, delta_path: Path, session: Path, *, expected_cdhash: str | None = None) -> dict:
-    """Apply compact A7CP1 delta to /mnt6 dyld_shared_cache_arm64 using APFS COW clone+swap."""
-    cache = '/mnt6/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64'
-    cmd = f'{TOOLS_MOUNT}/a7-cache-patch {shlex.quote(cache)}'
-    if expected_cdhash:
-        cmd += f' {shlex.quote(expected_cdhash)}'
-    raw = sh(cmd, delta_path.read_bytes(), timeout=180)
-    result = json.loads(raw.decode())
-    _save(session / 'dyld-cache-patch.json', result)
-    return result
+def _prepare_dyld_cache(source: Path, out: Path, recipes: list[Path], paths: dict) -> dict:
+    from project.build.shared_cache_patch import build_deltas
+    from project.gpu.target_root import CACHE
+
+    meta = build_deltas(source, out, recipes)
+    paths['dyld_cache_patch_meta'] = out / 'dyld-cache-patch.json'
+    _save(paths['dyld_cache_patch_meta'], meta)
+    entries = {}
+    for member in meta['members']:
+        paths['dyld_cache_patch' + member['name'].removeprefix(CACHE.name)] = out / member['delta_file']
+        entries[member['relative_path']] = [bytes.fromhex(member['entry_hex'])]
+    return entries
+
+
+def _apply_dyld_cache_patch(sh, files: dict, session: Path) -> dict:
+    from project.gpu.target_root import CACHE
+
+    meta = _load(files['dyld_cache_patch_meta']) if 'dyld_cache_patch_meta' in files else {}
+    members = meta.get('members', [dict(name=CACHE.name, relative_path=CACHE.as_posix(), cdhash=meta.get('cdhash'))])
+    results = []
+    for member in members:
+        delta = files['dyld_cache_patch' + member['name'].removeprefix(CACHE.name)]
+        target = '/mnt6/' + member['relative_path']
+        cmd = f'{TOOLS_MOUNT}/a7-cache-patch {shlex.quote(target)}'
+        if member['cdhash']:
+            cmd += ' ' + member['cdhash']
+        result = json.loads(sh(cmd, delta.read_bytes(), timeout=180))
+        results.append(dict(name=member['name'], **result))
+    summary = dict(status='patched' if any(r['status'] == 'patched' for r in results) else 'already_patched',
+                   edits=sum(r['edits'] for r in results), members=results)
+    if len(results) == 1:
+        summary.update(result)
+    _save(session / 'dyld-cache-patch.json', summary)
+    return summary
 
 
 def _prepare_device_mobilekeybag(sh, ws: Path) -> Path:
@@ -2632,12 +2649,12 @@ def flash(args) -> dict:
             _verify_files(live['device_id'], archives, session)
         if release['flash'].get('sync_preboot_firmware'):
             _sync_preboot_firmware(sh, ws, live['ecid'], session)
-        if 'dyld_cache_patch' in files:
-            meta = _load(files['dyld_cache_patch_meta']) if 'dyld_cache_patch_meta' in files else {}
-            _apply_dyld_cache_patch(sh, files['dyld_cache_patch'], session, expected_cdhash=meta.get('cdhash'))
+        if 'dyld_cache_patch_meta' in files or 'dyld_cache_patch' in files:
+            _apply_dyld_cache_patch(sh, files, session)
         ckpt['overlay_sha256'] = prepared['assets']['overlay']['sha256']
         ckpt['native_sha256'] = _sha(native_tar)
-        ckpt['dyld_cache_patch_sha256'] = (prepared['assets'].get('dyld_cache_patch') or {}).get('sha256')
+        ckpt['dyld_cache_patch_sha256'] = prepared['assets'].get('dyld_cache_patch', {}).get('sha256')
+        ckpt['dyld_cache_patch_meta_sha256'] = prepared['assets'].get('dyld_cache_patch_meta', {}).get('sha256')
         done.add('overlay')
         save_ckpt()
 
@@ -2868,11 +2885,8 @@ def update_system(args) -> dict:
             _progress(tr('[3/4] Applying shared cache patch...', '[3/4] 应用共享缓存补丁...'))
 
         cache_result = None
-        if 'dyld_cache_patch' in files:
-            meta = _load(files['dyld_cache_patch_meta']) if 'dyld_cache_patch_meta' in files else {}
-            cache_result = _apply_dyld_cache_patch(
-                sh, files['dyld_cache_patch'], session, expected_cdhash=meta.get('cdhash'),
-            )
+        if 'dyld_cache_patch_meta' in files or 'dyld_cache_patch' in files:
+            cache_result = _apply_dyld_cache_patch(sh, files, session)
 
         _progress(tr('[4/4] Syncing disk and unmounting volume...', '[4/4] 同步磁盘并卸载分区...'))
         mounts = sh(f'rm -rf {TOOLS_MOUNT}\nsync\numount /mnt6\nmount', timeout=180)
@@ -3334,7 +3348,7 @@ def _print_summary(command: str, args, result: dict) -> None:
             ))
         else:
             print(tr('  Shader cache: not included', '  着色器缓存: 未包含'))
-        if 'dyld_cache_patch' in (result.get('assets') or {}):
+        if 'dyld_cache_patch_meta' in (result.get('assets') or {}) or 'dyld_cache_patch' in (result.get('assets') or {}):
             print(tr('  Shared cache patch: included', '  共享缓存补丁: 已包含'))
         if not result.get('bluetooth_patched') and not releases.ios_profile(result['ios'])['flash'].get('bluetooth_patch'):
             print(tr(

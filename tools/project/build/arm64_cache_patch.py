@@ -4,22 +4,18 @@ from __future__ import annotations
 import struct
 
 from project.abi.core import adrp_target, branch_target, match_instructions
-from project.dyld.edit_image import image_location
-from project.dyld.image import commands, function_starts, stub_symbols, layout
-from project.build.graphics_patch import _branch, _symbol
+from project.dyld.image import commands, function_starts, stub_symbols
+from project.build.graphics_patch import _branch
 
 
-def resolve_injection(data, rule):
-    mappings, _, header = image_location(data, rule['image'])
-    segments, sections = layout(data, header)
-    text = next(s for s in sections if (s['segment'], s['name']) == ('__TEXT', '__text'))
-
-    def offset(address):
-        return next(file + address - start for start, size, file, _, _ in mappings
-                    if start <= address < start + size)
+def resolve_injection(cache, rule):
+    name = rule['image']
+    index, header = cache.location(cache.images[name])
+    data = cache._data[index]
+    segments, sections = cache.layout(name)
 
     def word(address):
-        return struct.unpack_from('<I', data, offset(address))[0]
+        return struct.unpack('<I', cache.read(address, 4))[0]
 
     def section(name):
         return next(s for s in sections if f"{s['segment']}/{s['name']}" == name)
@@ -30,20 +26,19 @@ def resolve_injection(data, rule):
             region = section(anchor.get('section', '__TEXT/__text'))
             start, end = region['vm'], region['vm'] + region['size']
             if 'symbol' in anchor:
-                start = _symbol(data, header, anchor['symbol'], text)
-                end = next((address for address in function_starts(data, header) if address > start), end)
-            matches = match_instructions([(start, data[offset(start):offset(start) + end - start])],
+                view = cache.view(rule['image'])
+                start = view.symbol(anchor['symbol'])
+                end = next((pc for pc in function_starts(view.data, view.header) if pc > start), end)
+            matches = match_instructions([(start, cache.read(start, end - start))],
                                          anchor['fingerprint'])
             if len(matches) != 1:
                 raise ValueError(f'{name}: expected one instruction match, found {len(matches)}')
             address = matches[0]
         elif 'symbol' in anchor:
-            other = image_location(data, anchor['image'])[2] if 'image' in anchor else header
-            other_text = next(s for s in layout(data, other)[1]
-                              if (s['segment'], s['name']) == ('__TEXT', '__text'))
-            address = _symbol(data, other, anchor['symbol'], other_text)
+            address = cache.view(anchor.get('image', rule['image'])).symbol(anchor['symbol'])
         elif 'stub' in anchor:
-            matches = [address for address, symbol in stub_symbols(data, header).items()
+            view = cache.view(rule['image'])
+            matches = [address for address, symbol in stub_symbols(view.data, view.header).items()
                        if symbol == anchor['stub']]
             if len(matches) != 1:
                 raise ValueError(f'{name}: expected one imported stub, found {len(matches)}')
@@ -82,17 +77,16 @@ def resolve_injection(data, rule):
                 raise ValueError(f'{name}: injection is outside executable section padding')
 
     for expected in rule.get('expect', []):
-        at = offset(labels[expected['at']] + expected.get('offset', 0))
+        at = labels[expected['at']] + expected.get('offset', 0)
         before = bytes.fromhex(expected['bytes'])
-        if data[at:at + len(before)] != before:
+        if cache.read(at, len(before)) != before:
             raise ValueError(f"{expected['at']}: referenced bytes differ from the profile")
 
     edits = []
     for edit in rule['writes']:
         address = labels[edit['at']]
         after = bytearray.fromhex(edit['bytes'])
-        at = offset(address)
-        if 'before' in edit and data[at:at + len(after)] != bytes.fromhex(edit['before']):
+        if 'before' in edit and cache.read(address, len(after)) != bytes.fromhex(edit['before']):
             raise ValueError(f"{edit['at']}: original bytes differ from the profile")
         for relocation in edit.get('relocations', []):
             index = relocation['offset']
@@ -112,5 +106,5 @@ def resolve_injection(data, rule):
             else:
                 raise ValueError(f'Unknown ARM64 relocation {kind}')
             struct.pack_into('<I', after, index, replacement)
-        edits.append((at, bytes(after)))
+        edits.append((address, bytes(after)))
     return edits

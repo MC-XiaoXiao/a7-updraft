@@ -2,30 +2,21 @@
 import struct
 
 from project.abi.core import adrp_target, branch_target
-from project.dyld.edit_image import image_location
-from project.dyld.image import function_starts, layout
-from project.build.graphics_patch import _symbol
+from project.dyld.image import function_starts
 
 
-def restore_function(data, reference, rule):
-    mappings, _, header = image_location(data, rule['image'])
-    source_maps, _, source_header = image_location(reference, rule['image'])
-    sections = layout(data, header)[1]
-    source_segments, source_sections = layout(reference, source_header)
-    text = next(s for s in sections if s['name'] == '__text')
-    source_text = next(s for s in source_sections if s['name'] == '__text')
-    start = _symbol(data, header, rule['symbol'], text)
-    source_start = _symbol(reference, source_header, rule['symbol'], source_text)
-    end = next(pc for pc in function_starts(data, header) if pc > start)
-    source_end = next(pc for pc in function_starts(reference, source_header) if pc > source_start)
+def restore_function(cache, reference, rule):
+    target_image = cache.view(rule['image'])
+    source_image = reference.view(rule['image'])
+    start = target_image.symbol(rule['symbol'])
+    source_start = source_image.symbol(rule['symbol'])
+    end = next(pc for pc in function_starts(target_image.data, target_image.header) if pc > start)
+    source_end = next(pc for pc in function_starts(source_image.data, source_image.header) if pc > source_start)
     if end - start != source_end - source_start:
         raise ValueError('The reference and selected function have different layouts')
 
-    def offset(address, maps):
-        return next(file + address - vm for vm, size, file, _, _ in maps if vm <= address < vm + size)
-
-    owners = [(rule['image'], segment) for segment in source_segments if segment['name'] != '__LINKEDIT']
-    targets = {rule['image']: layout(data, header)[0]}
+    owners = [(rule['image'], s) for s in source_image.segments if s['name'] != '__LINKEDIT']
+    targets = {rule['image']: target_image.segments}
     all_images = False
 
     def relocate_address(address):
@@ -36,22 +27,17 @@ def restore_function(data, reference, rule):
         # displacement is read here, rather than stored in the restoration recipe.
         owner = next(((name, s) for name, s in owners if s['vm'] <= address < s['vm'] + s['size']), None)
         if owner is None and not all_images:
-            entries, count = struct.unpack_from('<II', reference, 24)
-            for index in range(count):
-                image, _, _, name, _ = struct.unpack_from('<3Q2I', reference, entries + 32 * index)
-                path = reference[name:reference.find(b'\0', name)].decode()
-                owners.extend((path, s) for s in layout(reference, offset(image, source_maps))[0]
-                              if s['name'] != '__LINKEDIT')
+            for path in reference.images:
+                owners.extend((path, s) for s in reference.layout(path)[0] if s['name'] != '__LINKEDIT')
             all_images = True
             owner = next((name, s) for name, s in owners if s['vm'] <= address < s['vm'] + s['size'])
         name, source = owner
         if name not in targets:
-            targets[name] = layout(data, image_location(data, name)[2])[0]
+            targets[name] = cache.layout(name)[0]
         target = next(s for s in targets[name] if s['name'] == source['name'])
         return target['vm'] + address - source['vm']
 
-    begin = offset(source_start, source_maps)
-    result = bytearray(reference[begin:begin + source_end - source_start])
+    result = bytearray(reference.read(source_start, source_end - source_start))
     for index in range(0, len(result), 4):
         word, = struct.unpack_from('<I', result, index)
         pc, destination = source_start + index, start + index
@@ -76,4 +62,4 @@ def restore_function(data, reference, rule):
             delta = target - destination
             word = word & 0x9f00001f | (delta & 3) << 29 | (delta >> 2 & 0x7ffff) << 5
         struct.pack_into('<I', result, index, word)
-    return offset(start, mappings), bytes(result)
+    return start, bytes(result)

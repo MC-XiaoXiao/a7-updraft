@@ -291,6 +291,8 @@ def personality_unwind(m, raw, origin, size):
 
 
 def cache_image(cache, name):
+    if len(cache._data) > 1:
+        return Image(cache.image(name).data)
     return Image(cache.data, cache.offset(cache.images[name]), cache.maps)
 
 
