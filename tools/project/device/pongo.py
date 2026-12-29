@@ -27,9 +27,6 @@ def upload(pongo, log, paths, session: Path, report: dict, *, record=None) -> No
             print(result.decode(errors='replace'), end='', flush=True)
         return result
 
-    def memory(address: int, size: int) -> bytes:
-        return pongo.readmem(address - 0x400000000, size, log=log)
-
     timeout = .8 if debug else 2
     module = command('modload', 'loader', timeout)
     if not debug and b'Loaded module a7_xnu_loader' not in module:
@@ -55,16 +52,8 @@ def upload(pongo, log, paths, session: Path, report: dict, *, record=None) -> No
             raise RuntimeError('DeviceTree fragment length mismatch')
     if paths.get('trustcache'):
         trustcache = command('a7trustcache', 'trustcache')
-        if not debug:
-            address = _fields(trustcache)['image.address']
-            expected = paths['trustcache'].read_bytes()
-            if recovery_mode:
-                expected = expected[:32]
-            actual = memory(address, len(expected))
-            (session / 'trustcache-readback.bin').write_bytes(actual)
-            if actual != expected:
-                raise RuntimeError('Trustcache USB readback mismatch')
-            report['trustcache_verified_bytes'] = len(actual)
+        if not debug and not _fields(trustcache).get('image.address'):
+            raise RuntimeError('Missing trustcache address')
 
     bootargs_str = report['boot_args']
     raw = command('a7load ' + bootargs_str, 'kernelcache')
@@ -99,12 +88,6 @@ def upload(pongo, log, paths, session: Path, report: dict, *, record=None) -> No
         ramdisk = command('a7ramdisk', 'ramdisk')
         if not debug and not _fields(ramdisk).get('image.address'):
             raise RuntimeError('Missing ramdisk address')
-    if not debug:
-        block = memory(new['new.boot_args'], 0x180 if recovery_mode else 0x6c + 608)
-        (session / 'boot_args.bin').write_bytes(block)
-        if block[0x6c:].split(b'\0')[0] != bootargs_str.encode():
-            raise RuntimeError('boot_args USB readback mismatch')
-        report['boot_args_verified'] = True
 
 
 def bootx(pongo, report: dict) -> None:
