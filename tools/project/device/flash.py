@@ -1392,7 +1392,11 @@ def prepare(args) -> dict:
         _pack(root, overlay)
 
     extra_trust: dict[str, list[bytes]] = {}
-    cache_recipes = [ROOT / p for p in release.get('patches', {}).get('shared_cache', ())]
+    cache_recipes = []
+    for path in release.get('patches', {}).get('shared_cache', ()):
+        capability = _load(ROOT / path).get('capability')
+        if not capability or profile.get('capabilities', {}).get(capability):
+            cache_recipes.append(ROOT / path)
     if cache_recipes:
         from project.gpu.target_root import CACHE, target_root
         stock_cache = target_root(release) / CACHE

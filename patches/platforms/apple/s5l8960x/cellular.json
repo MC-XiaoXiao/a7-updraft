@@ -1,0 +1,7 @@
+{
+  "description": "Restore the original EUR4 cellular personality, protocols and firmware sources",
+  "capability": "cellular",
+  "patches": [
+    { "type": "cellular", "donor": "ios12" }
+  ]
+}

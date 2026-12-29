@@ -99,6 +99,11 @@ def _resolve_profile_edits(cache, profile: dict, *, reference: Path | None = Non
             with _open_cache(reference) as native:
                 address, after = restore_function(cache, native, patch)
             add(*cache.location(address), after)
+        elif patch.get('type') == 'cellular':
+            from project.build.cellular import donor_cache, generate
+            with _open_cache(reference or donor_cache(patch['donor'])) as donor:
+                for address, after in generate(cache, donor):
+                    add(*cache.location(address), after)
         elif patch.get('type') == 'commcenter':
             from project.build.commcenter import MachO, generate
             with tempfile.TemporaryDirectory() as directory:

@@ -24,7 +24,8 @@
     ],
     "system": [],
     "shared_cache": [
-      "patches/platforms/apple/s5l8960x/motion-providers-19H422.json"
+      "patches/platforms/apple/s5l8960x/motion-providers-19H422.json",
+      "patches/platforms/apple/s5l8960x/cellular.json"
     ],
     "binaries": [
       "patches/platforms/apple/s5l8960x/locationd-motion-providers-19H422.json"
