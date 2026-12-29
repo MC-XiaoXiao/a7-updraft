@@ -1766,7 +1766,10 @@ menu_main() {
     menu_ensure_env "$MENU_IOS" || return $?
     menu_refresh || return $?
 
-    trap menu_leave_alt EXIT INT TERM
+    trap menu_leave_alt EXIT
+    trap 'menu_leave_alt; exit 130' INT
+    trap 'menu_leave_alt; exit 143' TERM
+    trap 'menu_leave_alt; exit 129' HUP
     menu_enter_alt
 
     while :; do
@@ -1803,6 +1806,6 @@ menu_main() {
     done
 
     menu_leave_alt
-    trap - EXIT INT TERM
+    trap - EXIT INT TERM HUP
     return 0
 }

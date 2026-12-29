@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import ctypes
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -14,9 +15,19 @@ import signal
 import shutil
 import subprocess
 import sys
+import threading
 import time
 
 HERE = Path(__file__).resolve().parent
+_PR_SET_PDEATHSIG = 1
+_LIBC = None
+if sys.platform == 'linux':
+    try:
+        _LIBC = ctypes.CDLL(None)
+        _LIBC.prctl.argtypes = (ctypes.c_int, ctypes.c_ulong, ctypes.c_ulong, ctypes.c_ulong, ctypes.c_ulong)
+        _LIBC.prctl.restype = ctypes.c_int
+    except (OSError, AttributeError):
+        _LIBC = None
 
 
 def artifact(name: str) -> dict:
@@ -46,22 +57,50 @@ def devices() -> list[dict[str, str]]:
     return result
 
 
-def terminate(proc: subprocess.Popen) -> None:
+def _child_setup(parent_pid: int, sig: int = signal.SIGKILL):
+    def setup() -> None:
+        if _LIBC is not None:
+            _LIBC.prctl(_PR_SET_PDEATHSIG, sig, 0, 0, 0)
+            if os.getppid() != parent_pid:
+                os._exit(1)
+    return setup
+
+
+def _kill_group(proc: subprocess.Popen, sig: int) -> None:
+    try:
+        os.killpg(proc.pid, sig)
+        return
+    except (ProcessLookupError, PermissionError):
+        pass
+    try:
+        proc.send_signal(sig)
+    except ProcessLookupError:
+        pass
+
+
+def terminate(proc: subprocess.Popen, *, force: bool = False) -> None:
     if proc.poll() is not None:
         return
-    try:
-        os.killpg(proc.pid, signal.SIGINT)
-    except ProcessLookupError:
-        proc.wait()
-        return
-    try:
-        proc.wait(timeout=3)
-    except subprocess.TimeoutExpired:
+    interrupted: BaseException | None = None
+    if not force:
+        _kill_group(proc, signal.SIGINT)
         try:
-            os.killpg(proc.pid, signal.SIGKILL)
-        except ProcessLookupError:
+            proc.wait(timeout=3)
+            return
+        except subprocess.TimeoutExpired:
             pass
-        proc.wait()
+        except BaseException as exc:
+            interrupted = exc
+    _kill_group(proc, signal.SIGKILL)
+    while proc.poll() is None:
+        try:
+            proc.wait()
+        except BaseException as exc:
+            if interrupted is None:
+                interrupted = exc
+            _kill_group(proc, signal.SIGKILL)
+    if interrupted is not None:
+        raise interrupted
 
 
 def boot(args: argparse.Namespace) -> int:
@@ -103,41 +142,74 @@ def boot(args: argparse.Namespace) -> int:
     deadline = time.monotonic() + args.timeout
     last_state = before
     pongo_since = None
+    pongo_ready = False
     proc = None
+    cancelled = False
+    previous_handlers: dict[int, object] = {}
+
+    def on_terminate(signum: int, _frame) -> None:
+        nonlocal cancelled
+        cancelled = True
+        raise SystemExit(128 + signum)
+
+    if threading.current_thread() is threading.main_thread():
+        for sig_name in ('SIGTERM', 'SIGHUP'):
+            sig = getattr(signal, sig_name, None)
+            if sig is not None:
+                prev = signal.getsignal(sig)
+                if prev != signal.SIG_IGN:
+                    previous_handlers[sig] = prev
+                    signal.signal(sig, on_terminate)
     try:
-        with (session / 'checkra1n.log').open('wb') as log:
-            proc = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
-            while time.monotonic() < deadline:
-                current = snapshot()
-                if current != last_state:
-                    report.setdefault('usb_changes', []).append(current)
-                    print(json.dumps(current, ensure_ascii=False), flush=True)
-                    last_state = current
-                if any(d['pid'] == '4141' for d in current):
-                    report['pongo_usb_seen'] = True
-                    if pongo_since is None:
-                        pongo_since = time.monotonic()
-                    elif time.monotonic() - pongo_since >= 1:
-                        break  # Release the loader before starting a shell client.
-                else:
-                    pongo_since = None
-                if proc.poll() is not None:
-                    if report['pongo_usb_seen'] or time.monotonic() + 5 >= deadline:
+        try:
+            with (session / 'checkra1n.log').open('wb') as log:
+                proc = subprocess.Popen(
+                    command,
+                    stdin=subprocess.DEVNULL,
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                    start_new_session=True,
+                    preexec_fn=_child_setup(os.getpid()) if _LIBC is not None else None,
+                )
+                while time.monotonic() < deadline:
+                    current = snapshot()
+                    if current != last_state:
+                        report.setdefault('usb_changes', []).append(current)
+                        print(json.dumps(current, ensure_ascii=False), flush=True)
+                        last_state = current
+                    if any(d['pid'] == '4141' for d in current):
+                        report['pongo_usb_seen'] = True
+                        if pongo_since is None:
+                            pongo_since = time.monotonic()
+                        elif time.monotonic() - pongo_since >= 1:
+                            pongo_ready = True
+                            break  # Release the loader before starting a shell client.
+                    else:
+                        pongo_since = None
+                    if proc.poll() is not None:
+                        if report['pongo_usb_seen'] or time.monotonic() + 5 >= deadline:
+                            break
+                    if proc.poll() is not None and any(d['pid'] == '12a8' for d in current):
                         break
-                if proc.poll() is not None and any(d['pid'] == '12a8' for d in current):
-                    break
-                time.sleep(0.25)
+                    time.sleep(0.25)
+        except BaseException:
+            cancelled = True
+            raise
+        finally:
+            if proc is not None:
+                terminate(proc, force=cancelled or not pongo_ready)
+                report['checkra1n_returncode'] = proc.returncode
+            log_path = session / 'checkra1n.log'
+            output = log_path.read_text(errors='replace') if log_path.is_file() else ''
+            report['checkm8_logged'] = 'Checkmate!' in output
+            report['after'] = snapshot()
+            # A log saying "Booting PongoOS" only proves upload was attempted.
+            report['success'] = any(d['pid'] == '4141' for d in report['after'])
+            (session / 'result.json').write_text(json.dumps(report, indent=2) + '\n')
+            print(json.dumps(report, indent=2), flush=True)
     finally:
-        if proc is not None:
-            terminate(proc)
-            report['checkra1n_returncode'] = proc.returncode
-        output = (session / 'checkra1n.log').read_text(errors='replace')
-        report['checkm8_logged'] = 'Checkmate!' in output
-        report['after'] = snapshot()
-        # A log saying "Booting PongoOS" only proves upload was attempted.
-        report['success'] = any(d['pid'] == '4141' for d in report['after'])
-        (session / 'result.json').write_text(json.dumps(report, indent=2) + '\n')
-        print(json.dumps(report, indent=2), flush=True)
+        for sig, handler in previous_handlers.items():
+            signal.signal(sig, handler)
     return 0 if report['success'] else 1
 
 

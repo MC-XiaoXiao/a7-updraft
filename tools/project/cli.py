@@ -1,14 +1,91 @@
 """Apple A7 kernel build and USB debugging tools."""
 import argparse
+import ctypes
 import json
 import os
 from importlib import import_module
 from pathlib import Path
+import signal
 import subprocess
 import sys
+import threading
 
 from project import ROOT
 from project.build.releases import VERSIONS, ios_profile
+
+_PR_SET_PDEATHSIG = 1
+_LIBC = None
+if sys.platform == 'linux':
+    try:
+        _LIBC = ctypes.CDLL(None)
+        _LIBC.prctl.argtypes = (ctypes.c_int, ctypes.c_ulong, ctypes.c_ulong, ctypes.c_ulong, ctypes.c_ulong)
+        _LIBC.prctl.restype = ctypes.c_int
+    except (OSError, AttributeError):
+        _LIBC = None
+
+
+def _child_pdeathsig(parent_pid: int, sig: int):
+    def setup() -> None:
+        if _LIBC is not None:
+            _LIBC.prctl(_PR_SET_PDEATHSIG, sig, 0, 0, 0)
+            if os.getppid() != parent_pid:
+                os._exit(1)
+    return setup
+
+
+def _run_child(command: list[str], *, cwd: Path) -> int:
+    proc = subprocess.Popen(
+        command,
+        cwd=cwd,
+        preexec_fn=_child_pdeathsig(os.getpid(), signal.SIGTERM) if _LIBC is not None else None,
+    )
+    previous_handlers: dict[int, object] = {}
+
+    def forward(signum: int, _frame) -> None:
+        if proc.poll() is None:
+            try:
+                proc.send_signal(signum)
+            except ProcessLookupError:
+                pass
+        raise SystemExit(128 + signum)
+
+    if threading.current_thread() is threading.main_thread():
+        for sig_name in ('SIGTERM', 'SIGHUP'):
+            sig = getattr(signal, sig_name, None)
+            if sig is not None:
+                prev = signal.getsignal(sig)
+                if prev != signal.SIG_IGN:
+                    previous_handlers[sig] = prev
+                    signal.signal(sig, forward)
+    try:
+        try:
+            return proc.wait()
+        except KeyboardInterrupt:
+            if proc.poll() is None:
+                try:
+                    proc.send_signal(signal.SIGINT)
+                except ProcessLookupError:
+                    pass
+            return 130
+    finally:
+        if proc.poll() is None:
+            try:
+                proc.wait(timeout=3)
+            except (subprocess.TimeoutExpired, BaseException):
+                try:
+                    proc.kill()
+                except ProcessLookupError:
+                    pass
+                while proc.poll() is None:
+                    try:
+                        proc.wait()
+                    except BaseException:
+                        try:
+                            proc.kill()
+                        except ProcessLookupError:
+                            pass
+        for sig, handler in previous_handlers.items():
+            signal.signal(sig, handler)
 
 
 # Components with their own arguments parse the remainder of the command line.
@@ -165,8 +242,8 @@ def main(argv=None):
     if len(arguments) >= 2 and arguments[0] == 'device' and arguments[1] in (
             'bootstrap', 'info', 'status', 'boot', 'shell'):
         action = 'status' if arguments[1] == 'info' else arguments[1]
-        return subprocess.call([sys.executable, str(ROOT / 'tools/a7-boot/boot.py'),
-                                action, *arguments[2:]], cwd=ROOT)
+        return _run_child([sys.executable, str(ROOT / 'tools/a7-boot/boot.py'),
+                           action, *arguments[2:]], cwd=ROOT)
     command_parser = parser()
     args = command_parser.parse_args(arguments)
     if args.command in ('ios', 'boards', 'drivers'):
