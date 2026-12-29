@@ -111,19 +111,16 @@ def trust_container(modules: list[bytes]) -> bytes:
     return struct.pack('<' + 'I' * (len(offsets) + 1), len(offsets), *offsets) + b''.join(modules)
 
 
-def installation_fragment(donor: bytes, system_device: str, data_device: str, explicit_vol_spec: bool) -> bytes:
-    explicit = explicit_vol_spec or (system_device, data_device) != ('disk0s1s3', 'disk0s1s4')
+def installation_fragment(donor: bytes, system_device: str, data_device: str) -> bytes:
     return filesystem_fragment(
-        donor, system_device=f'/dev/{system_device}' if explicit else None,
-        data_device=f'/dev/{data_device}' if explicit else None)
+        donor, system_device=f'/dev/{system_device}', data_device=f'/dev/{data_device}')
 
 
 def prepare(directory: Path, kernelcache: Path, *, ipsw: Path, cpu_idle_callbacks: bool = False,
             cpus: int | None = None,
             board: str | None = None, ios: str | None = None,
             overlay_trustcache: Path | None = None,
-            system_device: str = 'disk0s1s3', data_device: str = 'disk0s1s4',
-            explicit_vol_spec: bool = False) -> dict:
+            system_device: str = 'disk0s1s3', data_device: str = 'disk0s1s4') -> dict:
     from project.build.context import DEFAULT_BOARD, DEPS, board_profile
     from project.build.releases import ios_profile, validate_ipsw_manifest
     from project.device.flash import build_boot_args
@@ -145,7 +142,7 @@ def prepare(directory: Path, kernelcache: Path, *, ipsw: Path, cpu_idle_callback
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             raw[key] = output.read_bytes()
     fragment = directory / 'ios13-dt-fragment.bin'
-    fragment.write_bytes(installation_fragment(raw['DeviceTree'], system_device, data_device, explicit_vol_spec))
+    fragment.write_bytes(installation_fragment(raw['DeviceTree'], system_device, data_device))
     overlay = overlay_trustcache or ROOT / profile['workspace'] / 'system/system-overlay.trustcache'
     trust = directory / 'boot.trustcache'
     trust.write_bytes(trust_container([raw['StaticTrustCache'], overlay.read_bytes()]))

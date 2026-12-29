@@ -1873,8 +1873,8 @@ def build_boot_args(major: int, system: str, usb: str, *, cpus: int | None = Non
     return ' '.join(parts)
 
 
-def _fragment(path: Path, tree: dict, mode: str, system: str, data: str) -> dict:
-    _put(path, ios13.installation_fragment(_checked(tree).read_bytes(), system, data, mode == 'triple'))
+def _fragment(path: Path, tree: dict, system: str, data: str) -> dict:
+    _put(path, ios13.installation_fragment(_checked(tree).read_bytes(), system, data))
     return _asset(path)
 
 
@@ -1904,7 +1904,7 @@ def write_boot_manifests(ws: Path, prepared: dict, live: dict, mode: str,
     }
 
     def write_dir(out: Path) -> dict[str, Path]:
-        dt = _fragment(out / f'ios{major}-dt-fragment.bin', assets['DeviceTree.raw'], mode, system, data)
+        dt = _fragment(out / f'ios{major}-dt-fragment.bin', assets['DeviceTree.raw'], system, data)
         written: dict[str, Path] = {}
         for kind in ('native', 'debug'):
             path = out / f'boot-manifest-{kind}.json'
@@ -2864,7 +2864,7 @@ def _boot_manifest(args, ws: Path, live: dict, session: Path) -> dict:
         tree['path'] = str((path.parent / tree['path']).resolve())
         record['assets']['dt_fragment'] = _fragment(
             session / f'ios{major}-dt-fragment.bin', tree,
-            record['mode'], record['system_device'], record['data_device'],
+            record['system_device'], record['data_device'],
         )
         record.update(
             system=record['system_device'],
