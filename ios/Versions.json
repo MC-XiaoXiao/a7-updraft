@@ -3,12 +3,14 @@
   "series": {
     "13": "13.json",
     "14": "14.json",
-    "15": "15.json"
+    "15": "15.json",
+    "16": "16.json"
   },
   "default_releases": {
     "13": "13.7",
     "14": "14.8",
-    "15": "15.8.8"
+    "15": "15.8.8",
+    "16": "16.7.16"
   },
   "releases": {
     "13.6.1": {
@@ -23,6 +25,9 @@
     },
     "15.8.8": {
       "build": "19H422"
+    },
+    "16.7.16": {
+      "build": "20H392"
     }
   },
   "sdks": {
@@ -40,6 +45,11 @@
       "repository": "https://github.com/xybp888/iOS-SDKs.git",
       "commit": "4a48e5409f8ea6ac422c44d91b86fa0f8ae010ff",
       "directory": "iPhoneOS15.5.sdk"
+    },
+    "16.5": {
+      "repository": "https://github.com/xybp888/iOS-SDKs.git",
+      "commit": "4a48e5409f8ea6ac422c44d91b86fa0f8ae010ff",
+      "directory": "iPhoneOS16.5.sdk"
     }
   },
   "platform": "apple/s5l8960x"

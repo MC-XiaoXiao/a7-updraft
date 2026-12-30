@@ -2,8 +2,8 @@
   "sources": {
     "target": {
       "type": "ipsw",
-      "path": "{ipsw}",
-      "board": "{mother_board}",
+      "path": "{system_ipsw}",
+      "board": "{system_board}",
       "build": "{build}"
     }
   },

@@ -1,0 +1,56 @@
+{
+  "variables": {
+    "wifi_loader_job": "/System/Library/LaunchDaemons/com.apple.wifiFirmwareLoader.plist"
+  },
+  "sources": {
+    "oscar": {
+      "type": "ipsw",
+      "path": "{firmware_directory}/iPad_64bit_TouchID_15.8.8_19H422_Restore.ipsw",
+      "board": "j96ap",
+      "build": "19H422"
+    }
+  },
+  "default_groups": ["jetsam", "wifi-loader", "oscar", "lsd-amfi"],
+  "groups": {
+    "wifi-loader": {
+      "source": "wifi-userspace",
+      "paths": ["usr/libexec/wifiFirmwareLoaderLegacy"],
+      "changes": [{
+        "type": "plist",
+        "source": "target",
+        "path": "{launchd_cache}",
+        "edits": [{
+          "keys": ["LaunchDaemons", "{wifi_loader_job}", "ProgramArguments"],
+          "value": ["/usr/libexec/wifiFirmwareLoaderLegacy"]
+        }, {
+          "keys": ["LaunchDaemons", "{wifi_loader_job}", "LaunchEvents", "com.apple.iokit.matching", "com.apple.wifiFirmwareLoader"],
+          "value": {"IOProviderClass": "AppleBCMWLANCoreFirmwareLoader"}
+        }],
+        "emit_jobs": ["{wifi_loader_job}"],
+        "sign": true
+      }]
+    },
+    "oscar": {
+      "source": "oscar",
+      "paths": ["usr/libexec/oscard", "System/Library/LaunchDaemons/com.apple.oscard.plist"],
+      "changes": [{
+        "type": "plist",
+        "source": "target",
+        "path": "{launchd_cache}",
+        "edits": [{
+          "keys": ["LaunchDaemons", "/System/Library/LaunchDaemons/com.apple.oscard.plist"],
+          "from": {"source": "oscar", "path": "{launchd_cache}"}
+        }],
+        "sign": true
+      }]
+    },
+    "lsd-amfi": {
+      "changes": [{
+        "type": "entitlements",
+        "source": "target",
+        "path": "usr/libexec/lsd",
+        "set": {"com.apple.security.iokit-user-client-class": ["AppleMobileFileIntegrityUserClient"]}
+      }]
+    }
+  }
+}

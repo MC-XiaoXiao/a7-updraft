@@ -9,6 +9,11 @@
       "board": "{board}",
       "build": "{ios12_build}"
     },
+    "camera-firmware": {
+      "type": "directory",
+      "path": "platforms/{platform}/resources/ios12/camera",
+      "build": "{ios12_build}"
+    },
     "camera": {
       "type": "directory",
       "path": "drivers/camera/resources/N51",
@@ -16,7 +21,7 @@
       "build": "17H35"
     }
   },
-  "default_groups": ["board", "touch", "audio", "camera", "wifi", "motion", "wallpaper"],
+  "default_groups": ["board", "touch", "audio", "camera", "wifi", "motion"],
   "groups": {
     "board": {
       "source": "iphone",
@@ -49,6 +54,11 @@
         {
           "source_path": "System/Library/Frameworks/MediaToolbox.framework/{board_code}/CameraSetup.plist",
           "path": "{camera_framework}/{board_code}/CameraSetup.plist"
+        },
+        {
+          "source": "camera-firmware",
+          "source_path": "adc-athena.bin.gz",
+          "path": "System/Library/PrivateFrameworks/H6ISPServices.framework/adc-athena.bin.gz"
         },
         {
           "source": "camera",

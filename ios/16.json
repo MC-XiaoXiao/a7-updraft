@@ -1,0 +1,15 @@
+{
+  "camera_framework": "System/Library/PrivateFrameworks/CMCapture.framework",
+  "major": 16,
+  "darwin_major": 22,
+  "darwin": "22.6.0",
+  "xnu": "8796.141.3",
+  "sdk": "16.5",
+  "launchd_cache": "/System/Library/xpc/launchd.plist",
+  "kernel_source": "kernel/xnu-8796.141.3",
+  "kernel_config": "kernel/configs/xnu-8796.141.3.json",
+  "patches": {
+    "kernel": [],
+    "system": []
+  }
+}

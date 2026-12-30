@@ -1,6 +1,7 @@
 {
   "default_groups": [
-    "gpu-pipeline-cache"
+    "gpu-pipeline-cache",
+    "virtualaudio"
   ],
   "sources": {
     "motion": {
@@ -10,14 +11,15 @@
     },
     "phone": {
       "type": "ipsw",
-      "path": "{firmware_directory}/{phone_donor_archive}",
-      "board": "{phone_donor_board}",
+      "path": "{phone_ipsw}",
+      "board": "{phone_board}",
       "build": "{build}"
     },
     "icons": {
       "type": "ipsw",
-      "path": "{firmware_directory}/{phone_donor_archive}",
-      "board": "{phone_donor_board}",
+      "role": "phone",
+      "path": "{phone_ipsw}",
+      "board": "{phone_board}",
       "build": "{build}"
     },
     "wifi-userspace": {
@@ -40,7 +42,7 @@
     },
     "gpu-userspace": {
       "type": "tar",
-      "path": "{platform_workspace}/gpu/userspace/overlay.tar"
+      "path": "{platform_workspace}/gpu/userspace/{system_board}/overlay.tar"
     },
     "gpu-pipeline-cache": {
       "type": "tar",
@@ -49,6 +51,15 @@
     }
   },
   "groups": {
+    "virtualaudio": {
+      "families": ["iphone-a7"],
+      "changes": [{
+        "type": "virtualaudio",
+        "source": "target",
+        "board": "{board_code}",
+        "path": "Library/Audio/Plug-Ins/HAL/VirtualAudio.plugin/VirtualAudio"
+      }]
+    },
     "motion": {
       "source": "motion",
       "manifest": "drivers/input/AppleOscar/Sources.json",
@@ -61,8 +72,8 @@
           "source": "{board_source}",
           "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{board_code}.plist",
           "reference": {
-            "source": "phone",
-            "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{phone_donor_code}.plist"
+            "source": "target",
+            "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{system_code}.plist"
           }
         }
       ]

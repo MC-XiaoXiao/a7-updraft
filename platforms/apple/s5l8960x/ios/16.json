@@ -1,0 +1,115 @@
+{
+  "roles": {
+    "kernel": "j71sap",
+    "system": "j71sap",
+    "gpu_reference": "j71sap",
+    "phone": "d20ap"
+  },
+  "family_overrides": {
+    "iphone-a7": {
+      "roles": {
+        "system": "d20ap"
+      }
+    }
+  },
+  "native_driver_replacements": {
+    "com.apple.driver.AppleS5L8960XGPIOIC": "com.apple.driver.AppleGPIOICController",
+    "com.apple.driver.AppleS5L8960XWatchDogTimer": "com.apple.driver.AppleARMWatchdogTimer",
+    "com.apple.driver.AppleH7ADBE0": "com.apple.driver.AppleH8ADBE0",
+    "com.apple.driver.AppleSamsungPKE": null,
+    "com.apple.driver.ProvInfoIOKit": null
+  },
+  "native_to_rebuilt_drivers": {
+    "com.apple.driver.AppleCS35L19Amp": "AppleCS35L19Amp",
+    "com.apple.driver.AppleEmbeddedProx": "AppleEmbeddedProx",
+    "com.apple.driver.AppleOscar": "AppleOscar",
+    "com.apple.driver.AppleS5L8960X": ["AppleCycloneErrorHandler", "AppleS5L8960X", "IO80211Family"],
+    "com.apple.driver.AppleS5L8940XDWI": "AppleS5L8940XDWI",
+    "com.apple.driver.AppleT7000SmartIO": "AppleT7000SmartIO",
+    "com.apple.driver.ASPSupportNodes": "ASPSupportNodes",
+    "com.apple.driver.AppleVXD393": "AppleVXD393",
+    "com.apple.driver.LSKDIOKit": "LSKDIOKit"
+  },
+  "optional_rebuilt_drivers": [
+    "AppleLegacyMesaAdapter"
+  ],
+  "additional_native_drivers": [
+    "com.apple.iokit.AppleSEPGenericTransfer",
+    "com.apple.driver.AppleS5L8960XNCO"
+  ],
+  "patches": {
+    "kernel": [
+      "patches/platforms/apple/s5l8960x/kernel.json"
+    ],
+    "device_tree": [
+      "patches/platforms/apple/s5l8960x/device-tree.json",
+      "patches/platforms/apple/s5l8960x/ios15-multitasking.json"
+    ],
+    "system": [],
+    "shared_cache": [
+      "patches/platforms/apple/s5l8960x/avgestalt-20H392.json",
+      "patches/platforms/apple/s5l8960x/motion-providers-20H392.json",
+      "patches/platforms/apple/s5l8960x/cellular.json",
+      "patches/platforms/apple/s5l8960x/gpu-lockscreen-20H392.json"
+    ],
+    "binaries": [
+      "patches/platforms/apple/s5l8960x/locationd-motion-providers-20H392.json"
+    ]
+  },
+  "system_default_groups": [
+    "jetsam",
+    "wifi-loader",
+    "oscar",
+    "lsd-amfi"
+  ],
+  "gpu": {
+    "probe_entitlements": "AGXMetalProbe16.entitlements.plist",
+    "compat_sources": [
+      "A7HomeScreenBlurCompat.m"
+    ],
+    "adapt_gl_protocol": true,
+    "gl_protocol_version": 16,
+    "compiler_reflection": true
+  },
+  "wifi_sdk_framework_paths": [],
+  "wifi_loader_job": "/System/Library/LaunchDaemons/com.apple.wifiFirmwareLoader.plist",
+  "camera_h264h4_encoder": true,
+  "flash": {
+    "fstab_spec": false,
+    "bluetooth_patch": "patches/platforms/apple/s5l8960x/bluetoothd-chip-fallback.json",
+    "bluetooth_source": "target",
+    "bluetool_der": true,
+    "launchd_env": {
+      "/System/Library/LaunchDaemons/com.apple.backboardd.plist": {
+        "CA_DISABLE_FRAMEBUFFER_COMPRESSION": "1"
+      },
+      "/System/Library/LaunchDaemons/com.apple.SpringBoard.plist": {
+        "CA_DISABLE_FRAMEBUFFER_COMPRESSION": "1"
+      }
+    },
+    "obliteration_prefs": {
+      "CAEnableIOSurfaceCompression": false
+    },
+    "seed_obliteration_prefs": true,
+    "factorydata_hardware_copy": true,
+    "sync_preboot_firmware": true,
+    "wifi_loader_der": true,
+    "boot_args": {
+      "tokens": [
+        "a7.disk=1",
+        "a7.ios16=1",
+        "a7.debug-enabled=1",
+        "a7_unsealed_root=1",
+        "a7_runtime_trust=1",
+        "amfi_get_out_of_my_way=1",
+        "cs_enforcement_disable=1"
+      ],
+      "perf_tokens": [
+        "a7.boot-trace=0",
+        "vm_compressor_validation=0",
+        "exc_resource_threads=0",
+        "telemetry_sample_all_tasks=0"
+      ]
+    }
+  }
+}

@@ -15,6 +15,7 @@
   },
   "families": {
     "iphone-a7": {
+      "roles": {"system": "n69ap"},
       "fairplay_variant": "H2",
       "camera_profile": "N51",
       "matching_reference": "boards/apple/n51ap/resources/ios12/IOKitPersonalities.json",

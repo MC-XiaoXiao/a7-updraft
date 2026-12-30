@@ -51,7 +51,7 @@
         "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{board_code}.plist",
         "reference": {
           "source": "target",
-          "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{mother_code}.plist"
+          "path": "System/Library/LaunchDaemons/com.apple.jetsamproperties.{system_code}.plist"
         }
       }]
     }

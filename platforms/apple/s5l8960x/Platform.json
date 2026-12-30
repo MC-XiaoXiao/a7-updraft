@@ -1,15 +1,41 @@
 {
-  "mother": {
-    "board": "j96ap",
-    "code": "J96",
-    "archive": "iPad_64bit_TouchID_{version}_{build}_Restore.ipsw"
-  },
-  "donors": {
-    "phone": {
+  "firmware_sources": {
+    "j96ap": {
+      "product": "iPad5,1",
+      "name": "iPad mini 4",
+      "board": "j96ap",
+      "code": "J96",
+      "archive": "iPad_64bit_TouchID_{version}_{build}_Restore.ipsw"
+    },
+    "n69ap": {
+      "product": "iPhone8,4",
+      "name": "iPhone SE",
       "board": "n69ap",
       "code": "N69",
       "archive": "iPhone_4.0_64bit_{version}_{build}_Restore.ipsw"
     },
+    "j71sap": {
+      "product": "iPad6,11",
+      "name": "iPad 5",
+      "board": "j71sap",
+      "code": "J71s",
+      "archive": "iPad_64bit_TouchID_ASTC_{version}_{build}_Restore.ipsw"
+    },
+    "d20ap": {
+      "product": "iPhone10,1",
+      "name": "iPhone 8",
+      "board": "d20ap",
+      "code": "D20",
+      "archive": "iPhone_4.7_P3_{version}_{build}_Restore.ipsw"
+    }
+  },
+  "roles": {
+    "kernel": "j96ap",
+    "system": "j96ap",
+    "gpu_reference": "j96ap",
+    "phone": "n69ap"
+  },
+  "donors": {
     "ios12": {
       "version": "12.5.8",
       "build": "16H88",
