@@ -279,7 +279,23 @@ static bool switch_targets(csh handle, const cs_insn* insn, size_t end,
     // The signed32 table still uses that exact index, through the MOV alias.
     size_t bound = branch - 5;
     const cs_insn* alias = nullptr;
-    if (insn[bound].id == ARM64_INS_B && !strcmp(insn[bound].mnemonic, "b.hi")
+    // J71s Sandbox materializes the table page and offset directly between
+    // B.HI and ADR. There is no call across which the base must be preserved.
+    const bool inline_table = branch >= 7 && insn[branch - 5].id == ARM64_INS_ADRP
+        && insn[branch - 4].id == ARM64_INS_ADD;
+    if (inline_table) {
+        bound -= 2;
+        // J71s 20H392 AppleMesaSEPDriver schedules independent MOV/ADDs
+        // between B.HI and ADRP. The first pattern occurs twice.
+        if (insn[0].address == 0xfffffff00669f000ULL) {
+            switch (insn[branch].address) {
+            case 0xfffffff0066a24e4ULL:
+            case 0xfffffff0066a2698ULL: --bound; break;
+            case 0xfffffff0066a51fcULL: bound -= 5; break;
+            case 0xfffffff0066b4adcULL: bound -= 2; break;
+            }
+        }
+    } else if (insn[bound].id == ARM64_INS_B && !strcmp(insn[bound].mnemonic, "b.hi")
         && branch >= 6 && insn[branch - 4].id == ARM64_INS_MOV) {
         alias = &insn[branch - 4];
         --bound;
@@ -325,10 +341,12 @@ static bool switch_targets(csh handle, const cs_insn* insn, size_t end,
     if (index_reg != l.operands[1].mem.index && index_reg + 31 != l.operands[1].mem.index)
         return false;
     const auto base = l.operands[1].mem.base;
-    // Only accept a preserved table base defined by adjacent ADRP/ADD.
-    if (base < ARM64_REG_X19 || base > ARM64_REG_X28) return false;
+    if (inline_table) {
+        if (base == l.operands[1].mem.index || base == a.operands[0].reg
+            || a.operands[0].reg == l.operands[1].mem.index) return false;
+    } else if (base < ARM64_REG_X19 || base > ARM64_REG_X28) return false;
     uint64_t table = 0;
-    for (size_t i = branch - 3, searched = 0; i && searched < 64; ++searched) {
+    for (size_t i = branch - 3, searched = 0; i && searched < (inline_table ? 1u : 64u); ++searched) {
         --i;
         cs_regs reads, writes; uint8_t nr = 0, nw = 0;
         if (cs_regs_access(handle, &insn[i], reads, &nr, writes, &nw)) return false;
