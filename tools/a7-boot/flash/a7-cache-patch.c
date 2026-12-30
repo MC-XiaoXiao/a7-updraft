@@ -1,13 +1,16 @@
 /*
  * a7-cache-patch <target-file> [expected-cdhash]
  *
- * Applies an A7CP1 binary delta stream from stdin to an APFS file using
+ * Applies an A7CP1 or A7CP2 binary delta stream from stdin to an APFS file using
  * copy-on-write clonefile() + pwrite() + atomic renamex_np(RENAME_SWAP).
  *
  * Stream format (little-endian):
  *   "A7CP1\0\0\0" | u64 expected_size | u32 count | u32 reserved
+ *   or "A7CP2\0\0\0" | u64 expected_size, final_size, sig_offset, sig_size
+ *                    | u32 count | stock_cdhash[20]
  *   repeated count times:
  *     u64 offset | u32 len | before[len] | after[len]
+ *   A7CP2 only: replacement signature[sig_size]
  */
 #include <CommonCrypto/CommonDigest.h>
 #include <errno.h>
@@ -349,6 +352,57 @@ static int verify_dyld_upgrade(int rfd, const char *target, const struct cd_info
     return 0;
 }
 
+static int verify_touched_current_pages(int fd, const char *path, const struct cd_info *cd,
+                                        const struct edit *edits, uint32_t count) {
+    uint8_t *page_buf = malloc((size_t)cd->page_size);
+    if (!page_buf) fail(path, "malloc");
+    for (uint32_t i = 0; i < count; i++) {
+        if (!is_code_edit(cd, &edits[i])) continue;
+        uint64_t first_p = edits[i].offset / cd->page_size;
+        uint64_t last_p = (edits[i].offset + edits[i].len - 1) / cd->page_size;
+        for (uint64_t p = first_p; p <= last_p; p++) {
+            uint64_t page_start = p * cd->page_size;
+            uint64_t page_end = page_start + cd->page_size;
+            if (page_end > cd->code_limit) page_end = cd->code_limit;
+            pread_exact(fd, path, page_buf, (size_t)(page_end - page_start), page_start);
+            uint8_t slot[MAX_HASH_SIZE], digest[MAX_HASH_SIZE];
+            pread_exact(fd, path, slot, cd->hash_size, cd->hashes_start + p * cd->hash_size);
+            if (hash_buffer(cd->hash_type, page_buf, (size_t)(page_end - page_start), digest) != 0 ||
+                memcmp(digest, slot, cd->hash_size) != 0) {
+                fprintf(stderr, "a7-cache-patch: %s: page %llu current hash mismatch against CodeDirectory\n",
+                        path, (unsigned long long)p);
+                free(page_buf);
+                return -1;
+            }
+        }
+    }
+    free(page_buf);
+    return 0;
+}
+
+static int verify_all_pages(int fd, const char *path, const struct cd_info *cd) {
+    uint8_t *page_buf = malloc((size_t)cd->page_size);
+    if (!page_buf) fail(path, "malloc");
+    uint64_t n_pages = (cd->code_limit + cd->page_size - 1) / cd->page_size;
+    for (uint64_t p = 0; p < n_pages; p++) {
+        uint64_t page_start = p * cd->page_size;
+        uint64_t page_end = page_start + cd->page_size;
+        if (page_end > cd->code_limit) page_end = cd->code_limit;
+        pread_exact(fd, path, page_buf, (size_t)(page_end - page_start), page_start);
+        uint8_t slot[MAX_HASH_SIZE], digest[MAX_HASH_SIZE];
+        pread_exact(fd, path, slot, cd->hash_size, cd->hashes_start + p * cd->hash_size);
+        if (hash_buffer(cd->hash_type, page_buf, (size_t)(page_end - page_start), digest) != 0 ||
+            memcmp(digest, slot, cd->hash_size) != 0) {
+            fprintf(stderr, "a7-cache-patch: %s: upgraded page %llu hash mismatch against CodeDirectory\n",
+                    path, (unsigned long long)p);
+            free(page_buf);
+            return -1;
+        }
+    }
+    free(page_buf);
+    return 0;
+}
+
 static void fsync_parent(const char *path) {
     const char *slash = strrchr(path, '/');
     char dir[4096];
@@ -384,14 +438,20 @@ int main(int argc, char **argv) {
 
     uint8_t magic[MAGIC_LEN];
     read_exact(magic, MAGIC_LEN);
-    if (memcmp(magic, MAGIC, MAGIC_LEN) != 0) {
+    int v2 = memcmp(magic, "A7CP2\0\0", MAGIC_LEN) == 0;
+    if (!v2 && memcmp(magic, MAGIC, MAGIC_LEN) != 0) {
         errno = EINVAL;
         fail(target, "invalid delta magic");
     }
     uint64_t expected_size = read_u64();
+    uint64_t final_size = v2 ? read_u64() : expected_size;
+    uint64_t sig_offset = v2 ? read_u64() : 0;
+    uint64_t sig_size = v2 ? read_u64() : 0;
     uint32_t count = read_u32();
-    (void)read_u32();
-    if (count == 0) {
+    uint8_t stock_cdhash[CDHASH_LEN];
+    if (v2) read_exact(stock_cdhash, CDHASH_LEN);
+    else (void)read_u32();
+    if (!v2 && count == 0) {
         errno = EINVAL;
         fail(target, "empty delta");
     }
@@ -410,18 +470,26 @@ int main(int argc, char **argv) {
         if (edits[i].len > max_len) max_len = edits[i].len;
     }
 
+    uint8_t *signature = NULL;
+    if (v2) {
+        signature = malloc(sig_size);
+        if (!signature) fail(target, "malloc");
+        read_exact(signature, sig_size);
+    }
+
     int rfd = open(target, O_RDONLY | O_NOFOLLOW);
     if (rfd < 0) fail(target, "open");
     struct stat st;
     if (fstat(rfd, &st) < 0) fail(target, "fstat");
-    if (!S_ISREG(st.st_mode) || (uint64_t)st.st_size != expected_size) {
+    uint64_t file_size = (uint64_t)st.st_size;
+    if (!S_ISREG(st.st_mode) || (file_size != expected_size && file_size != final_size)) {
         fprintf(stderr, "a7-cache-patch: %s: size mismatch (got %lld, expected %llu)\n",
                 target, (long long)st.st_size, (unsigned long long)expected_size);
         return 1;
     }
 
     struct cd_info cd;
-    int has_cd = (parse_dyld_cd(rfd, target, expected_size, &cd) == 0);
+    int has_cd = (parse_dyld_cd(rfd, target, file_size, &cd) == 0);
 
     uint8_t *buf = malloc(max_len ? max_len : 1);
     if (!buf) fail(target, "malloc");
@@ -438,7 +506,7 @@ int main(int argc, char **argv) {
         }
     }
 
-    if (all_after) {
+    if (file_size == final_size && all_after) {
         char cdhex[CDHASH_LEN * 2 + 1] = "";
         if (has_cd) {
             uint8_t got[CDHASH_LEN];
@@ -452,7 +520,7 @@ int main(int argc, char **argv) {
                         target, cdhex, argv[2]);
                 return 1;
             }
-        } else if (has_expected_cdhash) {
+        } else if (v2 || has_expected_cdhash) {
             fprintf(stderr, "a7-cache-patch: %s: cannot verify cdhash without dyld CodeDirectory\n", target);
             return 1;
         }
@@ -464,7 +532,22 @@ int main(int argc, char **argv) {
         }
         return 0;
     }
-    if (!all_before) {
+    int v2_upgrade = 0;
+    if (v2) {
+        if (file_size == expected_size) {
+            uint8_t got[CDHASH_LEN];
+            if (!has_cd || compute_cdhash(rfd, target, &cd, got) != 0 ||
+                memcmp(got, stock_cdhash, CDHASH_LEN) != 0 || !all_before) {
+                fprintf(stderr, "a7-cache-patch: %s: stock cache mismatch\n", target);
+                return 1;
+            }
+        } else if (has_cd && verify_touched_current_pages(rfd, target, &cd, edits, count) == 0) {
+            v2_upgrade = 1;
+        } else {
+            fprintf(stderr, "a7-cache-patch: %s: stock cache mismatch\n", target);
+            return 1;
+        }
+    } else if (!all_before) {
         if (!has_cd || verify_dyld_upgrade(rfd, target, &cd, edits, count) != 0) {
             fprintf(stderr, "a7-cache-patch: %s: unexpected bytes at edit %u offset 0x%llx\n",
                     target, first_bad, (unsigned long long)edits[first_bad].offset);
@@ -489,6 +572,10 @@ int main(int argc, char **argv) {
     for (uint32_t i = 0; i < count; i++) {
         pwrite_exact(wfd, staged, edits[i].after, edits[i].len, edits[i].offset);
     }
+    if (v2) {
+        pwrite_exact(wfd, staged, signature, sig_size, sig_offset);
+        if (ftruncate(wfd, (off_t)final_size) < 0) fail(staged, "ftruncate");
+    }
     for (uint32_t i = 0; i < count; i++) {
         pread_exact(wfd, staged, buf, edits[i].len, edits[i].offset);
         if (memcmp(buf, edits[i].after, edits[i].len) != 0) {
@@ -501,7 +588,9 @@ int main(int argc, char **argv) {
     char cdhex[CDHASH_LEN * 2 + 1] = "";
     if (has_cd) {
         uint8_t got[CDHASH_LEN];
-        if (compute_cdhash(wfd, staged, &cd, got) != 0) {
+        if ((v2 && parse_dyld_cd(wfd, staged, final_size, &cd) != 0) ||
+            (v2_upgrade && verify_all_pages(wfd, staged, &cd) != 0) ||
+            compute_cdhash(wfd, staged, &cd, got) != 0) {
             close(wfd);
             unlink(staged);
             fprintf(stderr, "a7-cache-patch: %s: failed to compute patched CodeDirectory hash\n", staged);

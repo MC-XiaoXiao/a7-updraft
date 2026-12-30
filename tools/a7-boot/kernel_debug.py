@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import sys
 
@@ -109,25 +110,34 @@ def main():
             verification = json.loads(Path(str(args.kernelcache) + '.verification.json').read_text())
             if verification['status'] != 'passed':
                 raise ValueError('Kernelcache verification did not pass')
-            if len(args.boot_args.encode()) >= 608:
-                raise ValueError('XNU 6153 boot arguments exceed 607 bytes')
+            if len(args.boot_args.encode()) >= (1024 if 'a7.ios17=1' in args.boot_args.split() else 608):
+                raise ValueError('XNU boot arguments exceed CommandLine limit')
             tokens = args.boot_args.split()
-            if 'a7.ios13=1' in tokens:
+            for flag in ('a7.ios16=1', 'a7.ios17=1'):
+                if flag in tokens and not any(d in tokens for d in ('a7.ios13=1', 'a7.disk=1')):
+                    raise ValueError(f'{flag} requires a7.disk=1 for a7-loader')
+            if any(flag in tokens for flag in ('a7.ios13=1', 'a7.disk=1')):
                 if expected_root:
                     if f'rd={expected_root}' not in tokens:
                         raise ValueError(f'Manifest requires rd={expected_root}')
-                elif not any(token.startswith('rd=disk0s1s') for token in tokens):
-                    raise ValueError('iOS13 disk boot requires an APFS root device (rd=disk0s1s*)')
+                elif not any(re.fullmatch(r'rd=(?:disk0s1s|disk1s)\d+', token) for token in tokens):
+                    raise ValueError('Disk boot requires an APFS root device (rd=disk0s1s<N> or rd=disk1s<N>)')
                 if ('cs_enforcement_disable=1' in tokens
                         and 'a7.debug-enabled=1' not in tokens):
                     raise ValueError('cs_enforcement_disable=1 requires a7.debug-enabled=1 for native AMFI')
-                if not verification.get('legacy_sep', {}).get('applied'):
-                    raise ValueError('iOS13 disk boot requires the verified legacy SEP/APFS patch set')
-                if ('com.apple.driver.AppleT7000SmartIO' in verification.get('bundle_ids', [])
-                        and not verification.get('a7_smartio', {}).get('applied')):
-                    raise ValueError('A7 cannot boot the SmartIO bundle with its original A8 SIO firmware')
+                recipes = {Path(r['profile']).name for r in verification.get('kernel_patches', ()) if r.get('applied') and r.get('profile')}
+                sep_ok = (verification.get('legacy_sep', {}).get('applied')
+                          or {'sep-ans-generic-transfer-20H392.json', 'sks-v0-wire-20H392.json'} <= recipes
+                          or {'sep-ans-generic-transfer-21H16.json', 'sks-v0-wire-21H16.json'} <= recipes)
+                if not sep_ok:
+                    raise ValueError('Disk boot requires the verified SEP/APFS patch set')
+                bundle_ids = set(verification.get('bundle_ids', ()))
+                smartio = verification.get('a7_smartio', {})
+                if ({'com.apple.driver.AppleT7000SmartIO', 'com.apple.driver.AppleS8000SmartIO'} & bundle_ids
+                        and (not smartio.get('applied') or smartio.get('compatible_with_a7') is False)):
+                    raise ValueError('A7 cannot boot the SmartIO bundle with incompatible SIO firmware')
                 if not args.dt_fragment or not args.trustcache or args.ramdisk:
-                    raise ValueError('iOS13 disk boot requires its DT fragment and trust cache')
+                    raise ValueError('Disk boot requires its DT fragment and trust cache')
             pongo = Pongo()
             report['usb_port'] = str(pongo.device.bus) + '-' + '.'.join(map(str, pongo.device.port_numbers))
             try:

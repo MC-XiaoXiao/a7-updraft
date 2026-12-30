@@ -1,4 +1,4 @@
-// Read selected files through ZIP -> UDIF -> APFS/HFS without mounting an image.
+// Read selected files from raw or UDIF-wrapped IPSW filesystems without mounting.
 package main
 
 import (
@@ -64,13 +64,139 @@ func check(err error) {
 		os.Exit(1)
 	}
 }
+func cachedImage(image *zip.File, cache string) (*os.File, error) {
+	name := filepath.Join(cache, fmt.Sprintf("%s-%08x.raw", filepath.Base(image.Name), image.CRC32))
+	if file, err := os.Open(name); !os.IsNotExist(err) {
+		return file, err
+	}
+	if err := os.MkdirAll(cache, 0755); err != nil {
+		return nil, err
+	}
+	input, err := image.Open()
+	if err != nil {
+		return nil, err
+	}
+	defer input.Close()
+	tmp, err := os.CreateTemp(cache, ".inflate-*")
+	if err != nil {
+		return nil, err
+	}
+	defer os.Remove(tmp.Name())
+	_, err = io.Copy(tmp, input)
+	closeErr := tmp.Close()
+	if err != nil {
+		return nil, err
+	}
+	if closeErr != nil {
+		return nil, closeErr
+	}
+	if err := os.Rename(tmp.Name(), name); err != nil {
+		return nil, err
+	}
+	return os.Open(name)
+}
+
+// The bundled reader expects ordinary catalog records. Keep a read-only view
+// of the sealed catalog for it, leaving file data and the raw image untouched.
+type sealedCatalog struct {
+	io.ReaderAt
+	nodes map[int64][]byte
+}
+
+func (c *sealedCatalog) ReadAt(p []byte, off int64) (int, error) {
+	if node := c.nodes[off]; node != nil && len(p) == len(node) {
+		return copy(p, node), nil
+	}
+	return c.ReaderAt.ReadAt(p, off)
+}
+
+func openSealedCatalog(container *apfs.Container, v *apfs.Volume) {
+	le := binary.LittleEndian
+	size := int64(v.IOHandle.BlockSize)
+	catalog := &sealedCatalog{v.Reader, make(map[int64][]byte)}
+	super, err := container.ObjectMapBTree.PhysicalAddressForOID(container.Reader, v.Superblock.OID, container.Superblock.XID)
+	check(err)
+	var fext [8]byte
+	_, err = v.Reader.ReadAt(fext[:], int64(super)*size+1032) // apfs_fext_tree_oid
+	check(err)
+
+	// The physical FEXT tree has fixed 16-byte keys and values. Its leaves
+	// enumerate each data stream's extents in logical offset order.
+	type extent struct{ offset, length, block uint64 }
+	extents := make(map[uint64][]extent)
+	var walk func(uint64, bool)
+	walk = func(block uint64, physical bool) {
+		data := make([]byte, size)
+		off := int64(block) * size
+		_, err := v.Reader.ReadAt(data, off)
+		check(err)
+		h := apfs.NewBTreeNodeHeader()
+		check(h.ReadData(data[apfs.ObjectHeaderSize:]))
+		toc := apfs.ObjectHeaderSize + apfs.BTreeNodeHeaderSize + int(h.EntriesDataOffset)
+		keys := toc + int(h.EntriesDataSize)
+		end := len(data)
+		if h.IsRoot() {
+			end -= apfs.BTreeInfoSize
+		}
+		for range h.NumberOfKeys {
+			key := data[keys+int(le.Uint16(data[toc:])):]
+			if physical {
+				value := data[end-int(le.Uint16(data[toc+2:])):]
+				toc += 4
+				if h.IsLeaf() {
+					id := le.Uint64(key)
+					extents[id] = append(extents[id], extent{le.Uint64(key[8:]), le.Uint64(value), le.Uint64(value[8:])})
+				} else {
+					walk(le.Uint64(value), true)
+				}
+				continue
+			}
+			value := data[end-int(le.Uint16(data[toc+4:])):]
+			length := data[toc+6 : toc+8]
+			toc += 8
+			if !h.IsLeaf() {
+				// Hashed child links contain a root-relative OID followed by the digest.
+				oid := v.Superblock.RootTreeOID + le.Uint64(value)
+				le.PutUint64(value, oid)
+				le.PutUint16(length, 8)
+				child, err := v.ObjectMapBTree.PhysicalAddressForOID(v.Reader, oid, v.Superblock.XID)
+				check(err)
+				walk(child, false)
+				continue
+			}
+			// Cryptex file-info records have a 16-byte key and 35-byte value.
+			// Use their space to expose the same stream's FEXT records to go-apfs.
+			id := le.Uint64(key) & ((1 << 60) - 1)
+			if key[7]>>4 == apfs.FileSystemRecordTypeFileInfo && len(extents[id]) != 0 {
+				e := extents[id][0]
+				extents[id] = extents[id][1:]
+				le.PutUint64(key, id|uint64(apfs.FileSystemRecordTypeFileExtent)<<60)
+				le.PutUint64(key[8:], e.offset)
+				le.PutUint16(length, 24)
+				le.PutUint64(value, e.length)
+				le.PutUint64(value[8:], e.block)
+				le.PutUint64(value[16:], 0)
+			}
+		}
+		if !physical {
+			catalog.nodes[off] = data
+		}
+	}
+	walk(le.Uint64(fext[:]), true)
+	root, err := v.ObjectMapBTree.PhysicalAddressForOID(v.Reader, v.Superblock.RootTreeOID, v.Superblock.XID)
+	check(err)
+	walk(root, false)
+	v.Reader = catalog
+}
+
 func main() {
 	source := flag.String("ipsw", "", "local IPSW or HTTPS URL")
-	dmgName := flag.String("dmg", "", "OS DMG member")
-	board := flag.String("board", "", "device class for OS DMG lookup")
+	dmgName := flag.String("dmg", "", "explicit DMG member")
+	board := flag.String("board", "", "device class for DMG lookup")
+	component := flag.String("component", "OS", "BuildManifest filesystem component")
 	excludeFile := flag.String("exclude-file", "", "relative paths to skip, one per line")
 	out := flag.String("out", "build/rootfs/files", "destination")
-	cache := flag.String("cache", "build/rootfs/range-cache", "HTTP range cache")
+	cache := flag.String("cache", "build/rootfs/range-cache", "HTTP range and inflated image cache")
 	list := flag.Bool("list", false, "list requested directories")
 	tarOutput := flag.Bool("tar", false, "stream selected APFS files with metadata")
 	streamMode := flag.String("stream-mode", "", "stream full APFS rootfs: plain, compressed, logical, inventory, or stats")
@@ -112,16 +238,14 @@ func main() {
 		var manifest struct {
 			BuildIdentities []struct {
 				Info     struct{ DeviceClass string }
-				Manifest struct {
-					OS struct{ Info struct{ Path string } }
-				}
+				Manifest map[string]struct{ Info struct{ Path string } }
 			}
 		}
 		_, err = plist.Unmarshal(data, &manifest)
 		check(err)
 		for _, identity := range manifest.BuildIdentities {
 			if identity.Info.DeviceClass == *board {
-				*dmgName = identity.Manifest.OS.Info.Path
+				*dmgName = identity.Manifest[*component].Info.Path
 				break
 			}
 		}
@@ -136,28 +260,44 @@ func main() {
 	if image == nil {
 		check(fmt.Errorf("DMG %s absent", *dmgName))
 	}
-	if image.Method != zip.Store {
-		check(fmt.Errorf("OS DMG must be a stored ZIP member"))
+	var section io.ReaderAt
+	length := int64(image.UncompressedSize64)
+	if image.Method == zip.Store {
+		start, err := image.DataOffset()
+		check(err)
+		section = io.NewSectionReader(reader, start, length)
+	} else {
+		file, err := cachedImage(image, *cache)
+		check(err)
+		defer file.Close()
+		section = file
 	}
-	start, err := image.DataOffset()
-	check(err)
-	dmg, err := disk.NewDMGReader(io.NewSectionReader(reader, start, int64(image.UncompressedSize64)), int64(image.UncompressedSize64), disk.DMGLimits{})
-	check(err)
-	defer dmg.Close()
+	const nxsb = 0x4253584e
 	sig := make([]byte, 4)
-	_, err = dmg.ReadAt(sig, 32)
+	_, err = section.ReadAt(sig, 32)
 	check(err)
+	if binary.LittleEndian.Uint32(sig) != nxsb {
+		dmg, err := disk.NewDMGReader(section, length, disk.DMGLimits{})
+		check(err)
+		defer dmg.Close()
+		section = dmg
+		_, err = section.ReadAt(sig, 32)
+		check(err)
+	}
 	var volume fs.FS
 	var apfsVolume *apfs.Volume
-	if binary.LittleEndian.Uint32(sig) == 0x4253584e {
-		container, err := apfs.Open(dmg, nil)
+	if binary.LittleEndian.Uint32(sig) == nxsb {
+		container, err := apfs.Open(section, nil)
 		check(err)
 		defer container.Close()
 		v, err := container.VolumeBySelector("0")
 		check(err)
+		if v.Superblock.IncompatibleFeaturesFlags&apfs.VolumeIncompatSealedVolume != 0 {
+			openSealedCatalog(container, v)
+		}
 		apfsVolume = v
 	} else {
-		v, err := hfsplus.New(dmg)
+		v, err := hfsplus.New(section)
 		check(err)
 		volume = v
 	}

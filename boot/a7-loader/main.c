@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT
- * PongoOS module: map a project Mach-O and translate iOS12 boot_args to 6153.
+ * PongoOS module: map a project Mach-O and translate iOS12 boot_args for XNU.
  * Uses the Pongo module API plus the project's handoff trace export.
  */
 #include <pongo.h>
@@ -43,6 +43,14 @@ struct a7_boot_args {
 _Static_assert(__builtin_offsetof(struct a7_boot_args, CommandLine) == 0x6c, "command line ABI");
 _Static_assert(__builtin_offsetof(struct a7_boot_args, bootFlags) == 0x2d0, "6153 flags ABI");
 _Static_assert(sizeof(struct a7_boot_args) == 0x2e0, "6153 boot_args ABI");
+struct a7_boot_args_17 {
+    char prefix[__builtin_offsetof(struct a7_boot_args, CommandLine)];
+    char CommandLine[1024];
+    uint64_t bootFlags, memSizeActual;
+};
+_Static_assert(__builtin_offsetof(struct a7_boot_args_17, bootFlags) == 0x470, "10063 flags ABI");
+_Static_assert(__builtin_offsetof(struct a7_boot_args_17, memSizeActual) == 0x478, "10063 RAM ABI");
+_Static_assert(sizeof(struct a7_boot_args_17) == 0x480, "10063 boot_args ABI");
 static struct a7_boot_args *prepared_args;
 static struct a7_boot_args *prepared_args_view;
 static unsigned char *prepared_tree;
@@ -573,24 +581,26 @@ static void append_software_dt(unsigned char *tree, uint32_t *length, uint32_t c
     root->nchld += 2;
 }
 
-static void ios13_root_device(const char *line, char *device)
+static void ios13_root_device(const char *line, char *device, size_t line_size)
 {
     const char *rd = line;
     while ((rd = strstr(rd, "rd="))) {
         if (rd == line || rd[-1] == ' ' || rd[-1] == '\t') {
             rd += 3;
-            if (strncmp(rd, "disk0s1s", 8)) break;
-            const char *end = rd + 8;
+            size_t prefix = !strncmp(rd, "disk0s1s", 8) ? 8 :
+                !strncmp(rd, "disk1s", 6) ? 6 : 0;
+            if (!prefix) break;
+            const char *end = rd + prefix;
             while (*end >= '0' && *end <= '9') ++end;
-            if (end == rd + 8 || (*end && *end != ' ' && *end != '\t') ||
-                end - line >= sizeof(((struct a7_boot_args *)0)->CommandLine)) break;
+            if (end == rd + prefix || (*end && *end != ' ' && *end != '\t') ||
+                end - line >= line_size) break;
             memcpy(device, rd, end - rd);
             device[end - rd] = 0;
             return;
         }
         ++rd;
     }
-    panic("a7load: ios13 bundle requires rd=disk0s1s<N>");
+    panic("a7load: ios13 bundle requires rd=disk0s1s<N> or rd=disk1s<N>");
 }
 
 static void apply_ios13_dt(unsigned char *tree, uint32_t *length, uint32_t capacity,
@@ -615,7 +625,7 @@ static void apply_ios13_dt(unsigned char *tree, uint32_t *length, uint32_t capac
     static const char format[] =
         "<dict><key>IOProviderClass</key><string>IOService</string>"
         "<key>BSD Name</key><string>%s</string></dict>";
-    char root_matching[sizeof(format) + sizeof(((struct a7_boot_args *)0)->CommandLine)];
+    char root_matching[sizeof(format) + sizeof(((struct a7_boot_args_17 *)0)->CommandLine)];
     int size = snprintf(root_matching, sizeof(root_matching), format, device);
     set_dt_property(tree, length, capacity, "/chosen", "root-matching", root_matching, size + 1);
     uint32_t zero = 0;
@@ -801,7 +811,10 @@ static void load_kernel(const char *command, char *args)
     unsigned char *dt = image + image_size;
     memcpy(dt, (void *)(old_dt_pa - 0x800000000ULL + kCacheableView), gBootArgs->deviceTreeLength);
     struct a7_boot_args *next = (void *)(dt + dt_size);
-    memset(next, 0, sizeof(*next));
+    const int ios17 = has_boot_token(line, "a7.ios17=1");
+    struct a7_boot_args_17 *next17 = (void *)next;
+    size_t line_size = ios17 ? sizeof(next17->CommandLine) : sizeof(next->CommandLine);
+    memset(next, 0, ios17 ? sizeof(*next17) : sizeof(*next));
     memcpy(next, gBootArgs, __builtin_offsetof(struct a7_boot_args, CommandLine));
     uint32_t checked_dt_size = 0;
     if (dt_check((void *)dt, next->deviceTreeLength, &checked_dt_size))
@@ -819,9 +832,16 @@ static void load_kernel(const char *command, char *args)
     next->physBase = gBootArgs->physBase;
     next->virtBase = base - (kernel_pa - next->physBase);
     next->memSize = gBootArgs->memSize;
-    next->bootFlags = *(uint64_t *)((char *)gBootArgs + 0x170);
-    next->memSizeActual = *(uint64_t *)((char *)gBootArgs + 0x178);
-    if (!next->memSizeActual) next->memSizeActual = gBootArgs->memSize;
+    uint64_t flags = *(uint64_t *)((char *)gBootArgs + 0x170);
+    uint64_t actual = *(uint64_t *)((char *)gBootArgs + 0x178);
+    if (!actual) actual = gBootArgs->memSize;
+    if (ios17) {
+        next17->bootFlags = flags;
+        next17->memSizeActual = actual;
+    } else {
+        next->bootFlags = flags;
+        next->memSizeActual = actual;
+    }
     next->deviceTreeP = (void *)(next->virtBase + vatophys_static(dt) - next->physBase);
     /* Pongo aliases the framebuffer; XNU needs its physical address. */
     uint64_t video = gBootArgs->Video.v_baseAddr & ~3ULL;
@@ -830,8 +850,8 @@ static void load_kernel(const char *command, char *args)
     next->Video.v_baseAddr = video | 1;
     next->Video.v_display = 0;
     if (has_boot_token(line, "a7.ios13=1") || has_boot_token(line, "a7.disk=1")) {
-        char device[sizeof(next->CommandLine)];
-        ios13_root_device(line, device);
+        char device[sizeof(next17->CommandLine)];
+        ios13_root_device(line, device, line_size);
         apply_ios13_dt(dt, &next->deviceTreeLength, dt_size, device);
     }
     if (has_boot_token(line, "a7.recoveryfs=1"))
@@ -848,7 +868,9 @@ static void load_kernel(const char *command, char *args)
         apply_ios14_charger_dock(dt, &next->deviceTreeLength, dt_size);
         apply_ios12_ans_region(dt, &next->deviceTreeLength, dt_size);
     }
-    if (has_boot_token(line, "a7.ios14=1") || has_boot_token(line, "a7.ios15=1")) {
+    const int ios16_or_17 = ios17 || has_boot_token(line, "a7.ios16=1");
+    const int ios15_to_17 = ios16_or_17 || has_boot_token(line, "a7.ios15=1");
+    if (has_boot_token(line, "a7.ios14=1") || ios15_to_17) {
         apply_ios14_power_domains(dt, &next->deviceTreeLength, dt_size);
         apply_ios14_charger_dock(dt, &next->deviceTreeLength, dt_size);
     }
@@ -864,14 +886,14 @@ static void load_kernel(const char *command, char *args)
         set_dt_property(dt, &next->deviceTreeLength, dt_size,
                         "/arm-io/ans/iop-ans-nub", "quiesced", &running, sizeof(running));
     }
-    if (has_boot_token(line, "a7.ios14=1") || has_boot_token(line, "a7.ios15=1")) {
+    if (has_boot_token(line, "a7.ios14=1") || ios15_to_17) {
         apply_ios14_dram(dt, &next->deviceTreeLength, dt_size);
         apply_ios14_nvram(dt, &next->deviceTreeLength, dt_size);
         set_dt_property(dt, &next->deviceTreeLength, dt_size, "/arm-io/gpio", "role", "AP", sizeof("AP"));
         apply_ios14_i2c_gpio(dt, &next->deviceTreeLength, dt_size);
         apply_ios14_jpeg_mapping(dt, &next->deviceTreeLength, dt_size);
     }
-    if (has_boot_token(line, "a7.ios15=1")) {
+    if (ios15_to_17) {
         const char *compatible = dt_prop((void *)dt, "compatible", NULL);
         if (compatible[0] == 'J' && (compatible[1] == '7' || compatible[1] == '8'))
             set_dt_property(dt, &next->deviceTreeLength, dt_size,
@@ -880,12 +902,19 @@ static void load_kernel(const char *command, char *args)
         dt_prop(dt_find((void *)dt, "/chosen"), "nvram-proxy-data", &nvram_size);
         set_dt_property(dt, &next->deviceTreeLength, dt_size,
                         "/chosen", "nvram-bank-size", &nvram_size, sizeof(nvram_size));
+        if (ios16_or_17) {
+            uint32_t bank_count = 1, current_bank = 0;
+            set_dt_property(dt, &next->deviceTreeLength, dt_size,
+                            "/chosen", "nvram-bank-count", &bank_count, sizeof(bank_count));
+            set_dt_property(dt, &next->deviceTreeLength, dt_size,
+                            "/chosen", "nvram-current-bank", &current_bank, sizeof(current_bank));
+        }
         uint32_t quiesced = 1;
         set_dt_property(dt, &next->deviceTreeLength, dt_size,
                         "/arm-io/ans/iop-ans-nub", "quiesced", &quiesced, sizeof(quiesced));
     }
-    if (has_boot_token(line, "a7.sep=1") || has_boot_token(line, "a7.ios15=1")) {
-        uint32_t panic_bytes = has_boot_token(line, "a7.ios15=1") ? 48 : 0;
+    if (has_boot_token(line, "a7.sep=1") || ios15_to_17) {
+        uint32_t panic_bytes = ios15_to_17 ? 48 : 0;
         set_dt_property(dt, &next->deviceTreeLength, dt_size,
             "/arm-io/sep/iop-sep-nub", "rom-panic-bytes", &panic_bytes, sizeof(panic_bytes));
     }
@@ -942,7 +971,7 @@ static void load_kernel(const char *command, char *args)
         }
 #endif
     }
-    strlcpy(next->CommandLine, line, sizeof(next->CommandLine));
+    strlcpy(ios17 ? next17->CommandLine : next->CommandLine, line, line_size);
     if (has_boot_token(line, "a7.ios12=1")) {
         /* XNU 4903 has a 256-byte command line; its two 64-bit tail
          * fields are at 0x170/0x178 rather than 6153's 0x2d0/0x2d8. */
