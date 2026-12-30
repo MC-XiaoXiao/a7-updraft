@@ -27,10 +27,12 @@ from zipfile import ZipFile
 from project import ROOT
 from project.build import context, ios13, releases, rootfs, signing
 from project.device import apfs as apfs_mod
+from project.device import bagkey as bagkey_mod
 from project.device import helpers as helpers_mod
 from project.device import ipsw as ipsw_mod
 from project.device import sshrd as sshrd_mod
 from project.device import state as state_mod
+from project.device.state import prepared_matches as _prepared_matches
 from project.device.pongo import bootx, upload
 from project.device.usb import (
     BOARDS, BOOT, IDENTITY_CMD, _matches, _one, _selected_usb,
@@ -52,6 +54,7 @@ BASEBAND_FIRMWARE = Path('usr/local/standalone/firmware')
 BASEBAND_UPDATE = Path('usr/standalone/update')
 VERSION = 'System/Library/CoreServices/SystemVersion.plist'
 TOOLS_MOUNT = '/mnt6/.a7-install-tools'
+CRYPTEX_DIRS = {'Cryptex1,SystemOS': 'OS', 'Cryptex1,AppOS': 'App'}
 _JSON_OUTPUT = False
 
 
@@ -386,6 +389,7 @@ def _load_resumable_checkpoint(ws: Path, live: dict, volumes: list[dict], prepar
         or ecid(ckpt.get('ecid', '')) != live['ecid']
         or ckpt.get('ios') != prepared.get('ios')
         or ckpt.get('build') != prepared.get('build')
+        or ckpt.get('system_board', prepared.get('mother_board')) != prepared.get('system_board', prepared.get('mother_board'))
         or ckpt.get('os_dmg') != prepared.get('os_dmg')
         or ckpt.get('ipsw') != str(_checked(prepared['assets']['ipsw']))
         or list(ckpt.get('exclude_paths') or []) != list(prepared.get('exclude_paths') or [])
@@ -465,8 +469,9 @@ def validate_ios_version(raw: str, *, require_ipsw: bool = True) -> tuple[dict |
             f'不支持的版本 "{text}"，仅支持 iOS 13 / 14 / 15',
         )
     if require_ipsw:
-        ipsw = Path(rel['ipsw'])
-        if not ipsw.is_file():
+        source = releases.resolve_source(rel, 'system', board=context.DEFAULT_BOARD)
+        ipsw = source['ipsw']
+        if not source['present']:
             return rel, tr(
                 f'IPSW for iOS {rel["version"]} not found ({ipsw.name})',
                 f'未找到 iOS {rel["version"]} 对应的 IPSW 文件 ({ipsw.name})',
@@ -476,6 +481,11 @@ def validate_ios_version(raw: str, *, require_ipsw: bool = True) -> tuple[dict |
 
 def _board_ws_for(board: str, ios: str) -> Path:
     return ROOT / context.board_profile(board, ios)['workspace'] / 'flash'
+
+
+def _prepared_status(board, ios):
+    manifest = _board_ws_for(board, ios) / 'prepared-manifest.json'
+    return state_mod.image_status({'manifest': str(manifest), 'board': board, 'ios': ios})[0]
 
 
 def _menu_info_lines(ios: str | None, board: str, *, query_sshrd: bool = True,
@@ -498,8 +508,7 @@ def _menu_info_lines(ios: str | None, board: str, *, query_sshrd: bool = True,
     if env_only:
         return lines
 
-    ws_cur = _board_ws_for(board, rel['version'])
-    fw_cur = int((ws_cur / 'prepared-manifest.json').is_file())
+    fw_cur = int(_prepared_status(board, rel['version']))
     rd_cur = int(sshrd_mod.find_sshrd_manifest(board) is not None)
     lines.append(f'STATE|{board}|{fw_cur}|{rd_cur}')
 
@@ -518,7 +527,7 @@ def _menu_info_lines(ios: str | None, board: str, *, query_sshrd: bool = True,
     for ver in releases.VERSIONS['default_releases'].values():
         meta = releases.VERSIONS['releases'].get(ver, {})
         prof = releases.ios_profile(ver)
-        has_ipsw = int(Path(prof['ipsw']).is_file())
+        has_ipsw = int(releases.resolve_source(prof, 'system', board=board)['present'])
         lines.append(f"REL|{ver}|{meta.get('build') or prof.get('build') or ''}|{has_ipsw}")
 
     for bname, bmeta in BOARDS.items():
@@ -528,8 +537,7 @@ def _menu_info_lines(ios: str | None, board: str, *, query_sshrd: bool = True,
         dboard = dev.get('board') or ''
         fw_ready = ''
         if dboard:
-            dws = _board_ws_for(dboard, rel['version'])
-            fw_ready = str(int((dws / 'prepared-manifest.json').is_file()))
+            fw_ready = str(int(_prepared_status(dboard, rel['version'])))
         installed = state_mod.device_summary_tag(dev.get('ecid'), dboard or None, state=state)
         is_a7 = '' if dev.get('is_a7') is None else str(int(bool(dev['is_a7'])))
         panic = str(int(bool(dev.get('panic_active'))))
@@ -604,30 +612,20 @@ def _fairplay_job(names) -> str:
 
 def _fairplay_source(profile: dict, release: dict, override: Path | None, binary: str,
                      job: str) -> tuple[Path | None, dict[str, bytes]]:
-    board = release['donors']['phone']['board']
+    from project.build.system import system_configuration
+    config = system_configuration(profile['board'], release['version'])
+    source = releases.resolve_source(release, config['groups']['fairplay']['source'], profile=profile)
+    path = override.expanduser().resolve() if override else source['ipsw']
     names = [binary, job, release['launchd_cache']]
-    fw_dir = releases.firmware_directory()
-    if not override and 'rootfs_manifest' in profile:
-        release = dict(release, build_pinned=True)
-    paths = [override.expanduser().resolve()] if override else sorted(
-        fw_dir.glob(f"iPhone_*_{release['version']}_*_Restore.ipsw")
-    )
-    for path in paths:
-        try:
-            with ZipFile(path) as archive:
-                _identity(archive, release, board)
-            data = _stock(path, board, names)
-        except (OSError, ValueError, StopIteration, subprocess.CalledProcessError):
-            continue
-        if all(n in data for n in names):
-            return path, data
-    if not override and 'rootfs_manifest' in profile:
-        with tarfile.open(rootfs.ensure_donor_tar(profile, release)) as archive:
+    if override or source['present']:
+        with ZipFile(path) as archive:
+            _identity(archive, release, source['board'])
+        return path, _stock(path, source['board'], names)
+    with tempfile.TemporaryFile() as stream:
+        subprocess.run([*rootfs.source_command(source), '-tar', *names], stdout=stream, check=True)
+        stream.seek(0)
+        with tarfile.open(fileobj=stream) as archive:
             return None, {name: archive.extractfile(name.lstrip('/')).read() for name in names}
-    raise ValueError(tr(
-        f'No matching donor IPSW for {binary} found in {fw_dir}; specify --fairplay-ipsw',
-        f'在 {fw_dir} 中未找到匹配的 {binary} 供体固件，请通过 --fairplay-ipsw 指定',
-    ))
 
 
 def _installed_systems_for(board: str, chip: str | None = None) -> list[dict]:
@@ -705,14 +703,19 @@ def _bluetooth_source(
             return ipsw, data
     if override is not None and last_error is not None:
         raise last_error
-    if '/usr/sbin/bluetoothd' in requested:
-        donor = context.board_profile(board).get('bluetoothd')
-        if donor and (ROOT / donor).is_file():
-            return None, {'/usr/sbin/bluetoothd': (ROOT / donor).read_bytes()}
-    raise ValueError(tr(
-        'Missing iOS 12 Bluetooth donor IPSW; specify --bluetooth-ipsw or pass --skip-bluetooth',
-        '缺少 iOS 12 蓝牙供体固件，请通过 --bluetooth-ipsw 指定或附加 --skip-bluetooth',
-    ))
+    donor = context.RELEASE['donors']['ios12']
+    cache = ROOT / 'build/rootfs' / board / donor['build']
+    profile = context.board_profile(board)
+    files = {name: cache / name.lstrip('/') for name in requested}
+    if '/usr/sbin/bluetoothd' in files:
+        bundled = ROOT / profile['bluetoothd']
+        if bundled.is_file():
+            files['/usr/sbin/bluetoothd'] = bundled
+    missing = [name.lstrip('/') for name, path in files.items() if not path.is_file()]
+    if missing:
+        source = dict(donor, product=profile['product'], board=board, present=False)
+        subprocess.run([*rootfs.source_command(source), '-out', cache, *missing], check=True)
+    return None, {name: path.read_bytes() for name, path in files.items()}
 
 
 def _pipeline_cache_source(board: str, version: str, override: Path | None):
@@ -757,17 +760,23 @@ def _stage_fairplay(root: Path, profile: dict, release: dict, override: Path | N
         return None
     binary = '/usr/sbin/' + Path(target).stem.removeprefix('com.apple.')
     donor, phone = _fairplay_source(profile, release, override, binary, target)
-    _put(root / binary.lstrip('/'), phone[binary], 0o555)
+    binary_path = root / binary.lstrip('/')
+    _put(binary_path, phone[binary], 0o555)
+    if release['major'] >= 17:
+        from project.build.arm64e import translate_macho_file
+        binary_path.chmod(0o755)
+        translate_macho_file(binary_path, resign=True, page_shift=12)
+        binary_path.chmod(0o555)
     _put(root / target.lstrip('/'), phone[target])
     del entries[mother]
     entries[target] = plistlib.loads(phone[release['launchd_cache']])['LaunchDaemons'][target]
     return donor
 
 
-def _merged_cache(cache: dict, signature: bytes, jobs: dict) -> tuple[bytes, bytes]:
+def _merged_cache(cache: dict, signature: bytes, jobs: dict, *, page_shift: int | None = None) -> tuple[bytes, bytes]:
     cache['LaunchDaemons'].update(jobs)
     data = plistlib.dumps(cache, fmt=plistlib.FMT_BINARY, sort_keys=False)
-    return data, signing.sign_cache(data, signature)
+    return data, signing.sign_cache(data, signature, page_shift=page_shift)
 
 
 def _pack(root: Path, output: Path) -> dict[str, str]:
@@ -908,7 +917,7 @@ def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
     paths = {'pongo': sshrd_mod.pongo_image(), 'loader': loader}
 
     kernel_origin = 'prebuilt' if pb_receipt and reuse_kernel else 'local'
-    mother_sha = _sha(mother_kernelcache(version))
+    mother_sha = _sha(mother_kernelcache(version, board))
     for kind in kinds:
         debug = kind == 'debug'
         kind_label = tr('Debug USB', '调试 USB') if debug else tr('Native USB', '原生 USB')
@@ -945,7 +954,7 @@ def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
                 result.get('status') == 'passed'
                 and result.get('sha256') == _sha(kc)
                 and result.get('local_kernel_sha256') == kernel_sha
-                and 'com.apple.driver.ProvInfoIOKit' in bundle_ids
+                and ('com.apple.driver.ProvInfoIOKit' in bundle_ids or release['major'] >= 16)
                 and ('org.n51.driver.A7DebugUSB' in bundle_ids) == debug
                 and ('com.apple.driver.AppleSynopsysOTGDevice' in bundle_ids) == (not debug)
                 and {'com.apple.driver.AppleS5L8960XUSB', 'com.apple.driver.usb.AppleUSBHostT7000'} <= bundle_ids
@@ -1017,10 +1026,10 @@ def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
     else:
         _progress(tr('[4/7] Reusing existing board system layer', '[4/7] 复用已有机型系统层'))
 
-    platform_gpu = context.BUILD / 'gpu'
-    gpu = platform_gpu / 'userspace/overlay.tar'
+    gpu = package_stack.output_directory(context.BUILD / 'gpu', board, version) / 'overlay.tar'
+    platform_gpu = gpu.parent / 'products'
     gpu_report = gpu.with_name('manifest.json')
-    expected_gpu_digest = package_stack.input_digest(release)
+    expected_gpu_digest = package_stack.input_digest(release, board)
     if (
         args.rebuild
         or not gpu.exists()
@@ -1032,7 +1041,7 @@ def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
             tr('[4/7] Building GPU userspace components...', '[4/7] 构建 GPU 用户态组件...'),
             [
                 str(ROOT / 'project.sh'), '--ios', release['version'],
-                'build', 'gpu', '--userspace-only', '-j', jobs, '--output', str(platform_gpu),
+                'build', 'gpu', '--board', board, '--userspace-only', '-j', jobs, '--output', str(platform_gpu),
             ],
             logs / 'build-gpu.log',
         )
@@ -1040,7 +1049,7 @@ def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
             tr('[4/7] Packaging GPU userspace overlay...', '[4/7] 打包 GPU 用户态覆盖层...'),
             [
                 str(ROOT / 'project.sh'), '--ios', release['version'],
-                'build', 'gpu-userspace', '--products', str(platform_gpu), '--output', str(gpu.parent),
+                'build', 'gpu-userspace', '--board', board, '--products', str(platform_gpu), '--output', str(gpu.parent),
             ],
             logs / 'build-gpu-userspace.log',
         )
@@ -1069,7 +1078,7 @@ def _build_assets(args, board: str, ws: Path, layers: Path, release: dict):
             _progress(tr('[4/7] Reusing existing camera userspace overlay', '[4/7] 复用已有相机用户态覆盖层'))
         archives.append(cam_tar)
         camera_included = True
-    return paths, archives, camera_included
+    return paths, archives, camera_included, gpu_report
 
 
 def _shell_layers(ws: Path, layers: Path, version: str) -> list[Path]:
@@ -1118,7 +1127,7 @@ def _shell_layers(ws: Path, layers: Path, version: str) -> list[Path]:
 
 
 def _verify_package(out: Path, cache: str, jobs: dict, target: str, *,
-                    extra_entries: dict[str, list[bytes]] | None = None) -> None:
+                    extra_entries: dict[str, list[bytes]] | None = None, major: int = 13) -> None:
     cache_name = Path(cache).name
     data = (out / cache_name).read_bytes()
     sig = (out / (cache_name + '.sig')).read_bytes()
@@ -1173,26 +1182,26 @@ def _verify_package(out: Path, cache: str, jobs: dict, target: str, *,
             '系统覆盖层内容与 system-files.json 或已签名缓存不一致',
         ))
     module = (out / 'userland.trustcache').read_bytes()
-    if any(entry not in module[24:] for entry in directories):
+    _, width = ios13._trust_format(module)
+    trusted = {module[i:i + width] for i in range(24, len(module), width)}
+    if any(entry.ljust(width, b'\0') not in trusted for entry in directories):
         raise ValueError(tr(
             'userland trustcache is missing launchd cache signature entry',
             'userland trustcache 缺少 launchd 缓存签名项',
         ))
     for name, extra in (extra_entries or {}).items():
-        if any(entry not in module[24:] for entry in extra):
+        if any(entry.ljust(width, b'\0') not in trusted for entry in extra):
             raise ValueError(tr(
                 f'userland trustcache is missing extra signature entry: {name}',
                 f'userland trustcache 缺少附加签名项: {name}',
             ))
-    if (out / 'boot.trustcache').read_bytes() != ios13.trust_container(
-        [(out / 'StaticTrustCache.raw').read_bytes(), module]
-    ):
+    if (out / 'boot.trustcache').read_bytes() != ios13.boot_trustcache(out, module, major):
         raise ValueError(tr('boot.trustcache verification mismatch', 'boot.trustcache 校验不匹配'))
 
 
 def prepare(args) -> dict:
     from project.build.wifi import stage_userspace
-    from project.build import binary_patch, fstab_spec, system
+    from project.build import binary_patch, coreui, fstab_spec, system
     board = args.board or boot_device(args)['board']
     release = releases.ios_profile(args.ios)
     profile = context.board_profile(board, args.ios)
@@ -1201,8 +1210,10 @@ def prepare(args) -> dict:
     layers, out = ws / 'layers', ws / 'userland'
     layers.mkdir(parents=True, exist_ok=True)
     out.mkdir(exist_ok=True)
-    ipsw, mother = Path(release['ipsw']), release['mother_board']
-    if not ipsw.is_file():
+    kernel_source = releases.resolve_source(release, 'kernel', profile=profile)
+    system_source = releases.resolve_source(release, 'system', profile=profile)
+    ipsw, system_board = system_source['ipsw'], system_source['board']
+    if not system_source['present']:
         raise ValueError(tr(f'Target IPSW does not exist: {ipsw}', f'目标 IPSW 不存在: {ipsw}'))
     _progress(tr(
         f'[1/7] Extracting target DeviceTree and StaticTrustCache ({_board_display(board)}, iOS {release["version"]})...',
@@ -1210,22 +1221,20 @@ def prepare(args) -> dict:
     ))
     img4 = _img4_tool()
     with ZipFile(ipsw) as archive:
-        manifest = _identity(archive, release, mother)
-        for name in ('DeviceTree', 'StaticTrustCache'):
-            packed = out / (name + '.im4p')
-            packed.write_bytes(archive.read(manifest[name]['Info']['Path']))
-            subprocess.run([str(img4), '-i', str(packed), '-o', str(out / (name + '.raw'))],
-                           check=True, capture_output=True)
+        manifest = _identity(archive, release, system_board)
+        boot_assets = ios13.extract_boot_assets(archive, manifest, out, img4, major)
 
     flash_cfg = release['flash']
-    paths, archives, camera_included = _build_assets(args, board, ws, layers, release)
+    paths, archives, camera_included, gpu_report = _build_assets(args, board, ws, layers, release)
+    paths.update(boot_assets)
     if flash_cfg.get('fstab_spec'):
         fstab = layers / 'fstab-spec'
         with (layers / 'fstab-spec.log').open('w') as log, contextlib.redirect_stdout(log):
-            fstab_spec.build_fstab_spec_overlay(ipsw, fstab, board=mother)
+            fstab_spec.build_fstab_spec_overlay(ipsw, fstab, board=system_board)
         archives.append(fstab / 'overlay.tar')
 
     roots = _shell_layers(ws, layers, release['version'])
+    roots.append(coreui.prepare(release, system_source))
 
     binary_recipes = [ROOT / p for p in release.get('patches', {}).get('binaries', ())]
     if binary_recipes:
@@ -1235,7 +1244,7 @@ def prepare(args) -> dict:
             shutil.rmtree(bin_root)
         bin_root.mkdir(parents=True, exist_ok=True)
         target_specs = [(recipe_path, _load(recipe_path)['path']) for recipe_path in binary_recipes]
-        stock_bins = _stock(ipsw, mother, [path for _, path in target_specs])
+        stock_bins = _stock(ipsw, system_board, [path for _, path in target_specs])
         for recipe_path, target_path in target_specs:
             rel = target_path.lstrip('/')
             stock_file = bin_dir / 'stock' / rel
@@ -1265,7 +1274,7 @@ def prepare(args) -> dict:
         bt_dir = layers / 'bluetooth'
         bluetool_der = bool(flash_cfg.get('bluetool_der', major >= 15))
         if flash_cfg.get('bluetooth_source') == 'target':
-            target_bt = _stock(ipsw, mother, ['/usr/sbin/bluetoothd', '/usr/sbin/BlueTool'])
+            target_bt = _stock(ipsw, system_board, ['/usr/sbin/bluetoothd', '/usr/sbin/BlueTool'])
             bt_donor, bt_files = _bluetooth_source(
                 board, getattr(args, 'bluetooth_ipsw', None), names=['/usr/sbin/BlueTool'],
             )
@@ -1316,7 +1325,7 @@ def prepare(args) -> dict:
     oblit_updates = flash_cfg.get('obliteration_prefs') or {}
     if oblit_updates:
         stock_paths.append(oblit_prefs)
-    original = _stock(ipsw, mother, stock_paths)
+    original = _stock(ipsw, system_board, stock_paths)
     missing_libs = [d for d in descs if d not in original]
     if missing_libs:
         raise ValueError(tr(
@@ -1353,6 +1362,19 @@ def prepare(args) -> dict:
         staged_cache = root / cache.lstrip('/')
         base_cache_bytes = staged_cache.read_bytes() if staged_cache.is_file() else original[cache]
         launchd_cache = plistlib.loads(base_cache_bytes)
+        rootfs_manifest = rootfs.load_rootfs_manifest(profile, release)
+        if rootfs_manifest and rootfs_manifest['copy']:
+            with tarfile.open(rootfs.ensure_donor_tar(profile, release)) as tar:
+                donor_cache = plistlib.loads(tar.extractfile(cache.lstrip('/')).read())
+                for item in tar:
+                    if item.name == cache.lstrip('/'):
+                        continue
+                    tar.extract(item, root, filter='data')
+                    name = '/' + item.name
+                    if name in donor_cache['LaunchDaemons']:
+                        jobs[name] = donor_cache['LaunchDaemons'][name]
+        gpu = _load(gpu_report)
+        launchd_cache['SystemLibraryTreeState'].update(gpu['SystemLibraryTreeState'])
         if (
             wifi_job not in jobs
             and (root / 'usr/libexec/wifiFirmwareLoaderLegacy').is_file()
@@ -1360,6 +1382,10 @@ def prepare(args) -> dict:
         ):
             updated_wifi = dict(launchd_cache['LaunchDaemons'][wifi_job])
             updated_wifi['ProgramArguments'] = ['/usr/libexec/wifiFirmwareLoaderLegacy']
+            if major >= 16:
+                updated_wifi['LaunchEvents']['com.apple.iokit.matching']['com.apple.wifiFirmwareLoader'] = {
+                    'IOProviderClass': 'AppleBCMWLANCoreFirmwareLoader',
+                }
             jobs[wifi_job] = updated_wifi
             _put(root / wifi_job.lstrip('/'), plistlib.dumps(updated_wifi, fmt=plistlib.FMT_XML, sort_keys=False))
         donor = _stage_fairplay(root, profile, release, getattr(args, 'fairplay_ipsw', None),
@@ -1385,7 +1411,12 @@ def prepare(args) -> dict:
             prefs = plistlib.loads(original[oblit_prefs])
             prefs.update(oblit_updates)
             _put(root / oblit_prefs.lstrip('/'), plistlib.dumps(prefs, fmt=plistlib.FMT_BINARY, sort_keys=False))
-        data, sig = _merged_cache(launchd_cache, original[cache + '.sig'], jobs)
+        for plist in sorted((root / DAEMONS.lstrip('/')).glob('*.plist')):
+            name = DAEMONS + plist.name
+            if name not in launchd_cache['LaunchDaemons'] and name not in jobs:
+                jobs[name] = plistlib.loads(plist.read_bytes())
+        data, sig = _merged_cache(launchd_cache, original[cache + '.sig'], jobs,
+                                  page_shift=12 if major >= 16 else None)
         for suffix, content in (('', data), ('.sig', sig)):
             _put(root / (cache + suffix).lstrip('/'), content)
             _put(out / (cache_name + suffix), content)
@@ -1397,31 +1428,25 @@ def prepare(args) -> dict:
         capability = _load(ROOT / path).get('capability')
         if not capability or profile.get('capabilities', {}).get(capability):
             cache_recipes.append(ROOT / path)
-    if cache_recipes:
+    if cache_recipes or major >= 16:
         from project.gpu.target_root import CACHE, target_root
-        stock_cache = target_root(release) / CACHE
-        extra_trust = _prepare_dyld_cache(stock_cache, out, cache_recipes, paths)
+        stock_cache = target_root(release, profile=profile) / CACHE
+        extra_trust = _prepare_dyld_cache(stock_cache, out, cache_recipes, paths,
+                                          page_shift=12 if major >= 16 else None,
+                                          include_all_members=major >= 16)
 
-    module, hashes = signing.overlay_trustcache(overlay, extra_entries=extra_trust)
+    module, hashes = signing.overlay_trustcache(overlay, extra_entries=extra_trust,
+                                                version=2 if major >= 16 else 1)
     (out / 'userland.trustcache').write_bytes(module)
-    (out / 'boot.trustcache').write_bytes(
-        ios13.trust_container([(out / 'StaticTrustCache.raw').read_bytes(), module])
-    )
+    (out / 'boot.trustcache').write_bytes(ios13.boot_trustcache(out, module, major))
     _progress(tr('[7/7] Verifying offline firmware package and signatures...', '[7/7] 校验离线固件包与签名...'))
-    _verify_package(out, cache, jobs, fairplay_target, extra_entries=extra_trust)
+    _verify_package(out, cache, jobs, fairplay_target, extra_entries=extra_trust, major=major)
 
     paths.update(
         ipsw=ipsw,
         overlay=overlay,
         trustcache=out / 'boot.trustcache',
-        **{
-            n: out / n
-            for n in (
-                'StaticTrustCache.im4p', 'DeviceTree.im4p', 'system-files.json',
-                'userland.trustcache', 'StaticTrustCache.raw', 'DeviceTree.raw',
-                cache_name, cache_name + '.sig',
-            )
-        },
+        **{n: out / n for n in ('system-files.json', 'userland.trustcache', cache_name, cache_name + '.sig')},
     )
     if bt_donor is not None:
         paths['bluetooth_ipsw'] = bt_donor
@@ -1431,7 +1456,10 @@ def prepare(args) -> dict:
         'ios': release['version'],
         'major': major,
         'build': release['build'],
-        'mother_board': mother,
+        'mother_board': kernel_source['board'],
+        'kernel_board': kernel_source['board'],
+        'system_board': system_board,
+        'gpu_reference_board': gpu['gpu_reference'],
         'os_dmg': manifest['OS']['Info']['Path'],
         'signed_files': len(hashes),
         'camera_included': camera_included,
@@ -1441,7 +1469,6 @@ def prepare(args) -> dict:
         'pipeline_cache_libraries': [lib.as_posix() for lib in shader_libs],
         'assets': {k: _asset(p) for k, p in paths.items()},
     }
-    rootfs_manifest = rootfs.load_rootfs_manifest(profile, release)
     exclude_paths = list(rootfs_manifest['exclude']) if rootfs_manifest and rootfs_manifest['exclude'] else []
     if not bt_patched and BT_AUDIO_HAL_PLUGIN not in exclude_paths:
         exclude_paths.append(BT_AUDIO_HAL_PLUGIN)
@@ -1456,8 +1483,21 @@ def prepare(args) -> dict:
             tmp_exc.unlink(missing_ok=True)
     else:
         record['rootfs_stats'] = rootfs.stream_stats(ipsw, record['os_dmg'])
+    if major >= 16:
+        record['cryptex_components'] = {key: manifest[key]['Info']['Path'] for key in CRYPTEX_DIRS}
+        stats = {'OS': record['rootfs_stats']}
+        for key, dmg in record['cryptex_components'].items():
+            stats[key] = rootfs.stream_stats(ipsw, dmg, board=system_board, component=key)
+        record['component_stats'] = stats
+        record['rootfs_stats'] = {k: sum(v[k] for v in stats.values()) for k in stats['OS']}
     _save(ws / 'prepared-manifest.json', record)
     state_mod.record_prepared(ws, record)
+    _refresh_install_manifests(ws, record)
+    return record
+
+
+def _refresh_install_manifests(ws, record):
+    board = record['board']
     install_records: list[tuple[str, dict]] = []
     seen_refresh: set[tuple[str, str, str]] = set()
     for installed in state_mod.installs_for_workspace(ws, board, record['ios']):
@@ -1486,14 +1526,14 @@ def prepare(args) -> dict:
                 seen_refresh.add(key)
                 install_records.append((mode, installed))
     for mode, installed in install_records:
-        if installed.get('board') == board and installed.get('ios') == record['ios']:
+        if (installed.get('board') == board and installed.get('ios') == record['ios']
+                and state_mod.system_board(installed) == record['system_board']):
             write_boot_manifests(
                 ws, record, installed, mode,
                 installed['system_device'], installed['data_device'], installed['session'],
                 system_name=installed.get('system_name'), data_name=installed.get('data_name'),
                 refresh_state=True,
             )
-    return record
 
 
 def _session_dir(ws: Path, name: str) -> Path:
@@ -1686,6 +1726,42 @@ def _parse_replace_slices(spec: str | None) -> list[int]:
         if num not in slices:
             slices.append(num)
     return slices
+
+
+def _reuse_slots(deleted_vols: list[dict], mode: str,
+                 names: tuple[str, str]) -> tuple[int | None, int | None]:
+    """Pick original APFS slots to reuse when recreating replaced System/Data volumes."""
+    if not deleted_vols:
+        return None, None
+    remaining = sorted(deleted_vols, key=lambda v: v['slice'])
+
+    def take(predicate) -> int | None:
+        for i, vol in enumerate(remaining):
+            if predicate(vol):
+                return remaining.pop(i)['slice']
+        return None
+
+    sys_slot = (
+        take(lambda v: v['name'] == names[0] and v.get('encrypted') != 'encrypted')
+        or take(lambda v: v['name'] == names[0])
+        or (take(lambda v: v['role'] == 1) if mode == 'dual' else None)
+    )
+    data_slot = (
+        take(lambda v: v['name'] == names[1] and v.get('encrypted') == 'encrypted')
+        or take(lambda v: v['name'] == names[1])
+        or (take(lambda v: v['role'] == 0x40) if mode == 'dual' else None)
+    )
+    if sys_slot is None:
+        sys_slot = (
+            take(lambda v: v.get('encrypted') != 'encrypted')
+            or take(lambda _v: True)
+        )
+    if data_slot is None:
+        data_slot = (
+            take(lambda v: v.get('encrypted') == 'encrypted')
+            or take(lambda _v: True)
+        )
+    return sys_slot, data_slot
 
 
 def _is_binary_bytes(data: bytes) -> bool:
@@ -1916,6 +1992,10 @@ def native_resources(ws: Path, chip: str, volumes: list[dict], sh, *, major: int
     return _package_native(folder, chip, major=major, cellular=cellular)
 
 
+def _runtime_apfs_device(device: str, major: int) -> str:
+    return re.sub(r'^disk0s1s(\d+)$', r'disk1s\1', device) if major >= 16 else device
+
+
 def build_boot_args(major: int, system: str, usb: str, *, cpus: int | None = None,
                     wdt: int = -1, wfi: int | None = None) -> str:
     if cpus is None:
@@ -1929,7 +2009,7 @@ def build_boot_args(major: int, system: str, usb: str, *, cpus: int | None = Non
     debug_flags = '0x2014e' if is_debug else '0x20146'
     boot_cfg = releases.ios_profile(str(major))['flash']['boot_args']
     parts = [
-        f'rd={system}', '-v', 'keepsyms=1', f'debug={debug_flags}',
+        f'rd={_runtime_apfs_device(system, major)}', '-v', 'keepsyms=1', f'debug={debug_flags}',
         'serial=0', f'a7.usb={usb_flag}', 'a7.boot-stop=0',
         *boot_cfg.get('pre_cpu_tokens', ()),
         'a7.handoff-ns=1', cpu,
@@ -1950,12 +2030,15 @@ def write_boot_manifests(ws: Path, prepared: dict, live: dict, mode: str,
                          system_name: str | None = None, data_name: str | None = None,
                          live_volumes: list[dict] | None = None,
                          deleted_devices: list[str] | None = None,
-                         refresh_state: bool = False) -> dict:
+                         refresh_state: bool = False,
+                         trustcache_override: dict | None = None,
+                         bag_key: str | None = None) -> dict:
     assets = prepared['assets']
     major = int(prepared.get('major') or str(prepared['ios']).split('.')[0])
     chip = ecid(live['ecid'])
     sys_name = system_name or ('SystemB' if mode == 'dual' else 'SystemC')
     dat_name = data_name or ('DataB' if mode == 'dual' else 'DataC')
+    trustcache_asset = trustcache_override or assets['trustcache']
     install = {
         'board': live['board'],
         'ecid': chip,
@@ -1963,35 +2046,41 @@ def write_boot_manifests(ws: Path, prepared: dict, live: dict, mode: str,
         'ios': prepared['ios'],
         'major': major,
         'build': prepared['build'],
+        'system_board': state_mod.system_board(prepared),
         'system_device': system,
         'data_device': data,
         'system_name': sys_name,
         'data_name': dat_name,
         'session': str(session),
     }
+    if bag_key:
+        install['bag_key'] = bag_key
+
+    runtime_system = _runtime_apfs_device(system, major)
+    runtime_data = _runtime_apfs_device(data, major)
 
     def write_dir(out: Path) -> dict[str, Path]:
-        dt = _fragment(out / f'ios{major}-dt-fragment.bin', assets['DeviceTree.raw'], system, data)
+        dt = _fragment(out / f'ios{major}-dt-fragment.bin', assets['DeviceTree.raw'], runtime_system, runtime_data)
         written: dict[str, Path] = {}
         for kind in ('native', 'debug'):
             path = out / f'boot-manifest-{kind}.json'
             if kind not in assets:
                 path.unlink(missing_ok=True)
                 continue
-            files = {key: assets[key] for key in ('pongo', 'loader', 'trustcache')}
-            files.update(kernelcache=assets[kind], dt_fragment=dt)
+            files = {key: assets[key] for key in ('pongo', 'loader')}
+            files.update(trustcache=trustcache_asset, kernelcache=assets[kind], dt_fragment=dt)
             _save(path, {
                 **install,
                 'usb_mode': kind,
                 'boot_args': build_boot_args(major, system, kind),
                 'assets': files,
                 'raw_tree': assets['DeviceTree.raw'],
-                'system': system,
-                'data': data,
+                'system': runtime_system,
+                'data': runtime_data,
                 'device_tree': dt['path'],
                 'kernelcache': assets[kind]['path'],
                 'loader': assets['loader']['path'],
-                'trustcache': assets['trustcache']['path'],
+                'trustcache': trustcache_asset['path'],
             })
             written[kind] = path
         shutil.copyfile(out / 'boot-manifest-native.json', out / 'boot-manifest.json')
@@ -2023,7 +2112,7 @@ def _stream_base(stage: str, *, ipsw: Path, os_dmg: str, device_id: int,
                  writer: str | None = None, readback: bool = False,
                  exclude_file: Path | None = None,
                  total_bytes: int = 0, total_items: int = 0,
-                 major: int = 13) -> dict:
+                 major: int = 13, board: str | None = None, component: str = 'OS') -> dict:
     """Stream base OS rootfs (plain / compressed / seed-data) over USB SSH."""
     sh = remote_shell(device_id)
     ssh = ssh_command(device_id)
@@ -2040,7 +2129,13 @@ def _stream_base(stage: str, *, ipsw: Path, os_dmg: str, device_id: int,
             raise RuntimeError(tr(f'{device} is not mounted at {point}', f'{device} 未挂载到 {point}'))
 
     target_root = shlex.quote(system_mount)
-    if stage == 'plain':
+    if component != 'OS':
+        target_root += '/private/preboot/Cryptexes/' + CRYPTEX_DIRS[component]
+        receipt_dir = receipt_dir / component
+        receipt_dir.mkdir(exist_ok=True)
+        if stage == 'plain':
+            sh(f'mkdir -p {target_root}')
+    elif stage == 'plain':
         sh(f'test ! -e {target_root}/sbin/launchd')
 
     record = {
@@ -2072,7 +2167,7 @@ def _stream_base(stage: str, *, ipsw: Path, os_dmg: str, device_id: int,
         record['complete'] = True
     else:
         source_cmd = rootfs.stream_command(
-            ipsw, os_dmg, stage, exclude_file=exclude_file,
+            ipsw, os_dmg, stage, exclude_file=exclude_file, board=board, component=component,
             manifest=receipt_dir / f'{stage}-source.jsonl',
             skip_compressed_hash=(stage == 'compressed' and not readback),
         )
@@ -2295,11 +2390,12 @@ def _sync_preboot_firmware(sh, ws: Path, chip: str, session: Path) -> dict:
     return record
 
 
-def _prepare_dyld_cache(source: Path, out: Path, recipes: list[Path], paths: dict) -> dict:
+def _prepare_dyld_cache(source: Path, out: Path, recipes: list[Path], paths: dict, *,
+                        page_shift: int | None = None, include_all_members: bool = False) -> dict:
     from project.build.shared_cache_patch import build_deltas
     from project.gpu.target_root import CACHE
 
-    meta = build_deltas(source, out, recipes)
+    meta = build_deltas(source, out, recipes, page_shift=page_shift, include_all_members=include_all_members)
     paths['dyld_cache_patch_meta'] = out / 'dyld-cache-patch.json'
     _save(paths['dyld_cache_patch_meta'], meta)
     entries = {}
@@ -2309,7 +2405,7 @@ def _prepare_dyld_cache(source: Path, out: Path, recipes: list[Path], paths: dic
     return entries
 
 
-def _apply_dyld_cache_patch(sh, files: dict, session: Path) -> dict:
+def _apply_dyld_cache_patch(sh, files: dict, session: Path, *, major: int = 13) -> dict:
     from project.gpu.target_root import CACHE
 
     meta = _load(files['dyld_cache_patch_meta']) if 'dyld_cache_patch_meta' in files else {}
@@ -2317,7 +2413,7 @@ def _apply_dyld_cache_patch(sh, files: dict, session: Path) -> dict:
     results = []
     for member in members:
         delta = files['dyld_cache_patch' + member['name'].removeprefix(CACHE.name)]
-        target = '/mnt6/' + member['relative_path']
+        target = ('/mnt6/private/preboot/Cryptexes/OS/' if major >= 16 else '/mnt6/') + member['relative_path']
         cmd = f'{TOOLS_MOUNT}/a7-cache-patch {shlex.quote(target)}'
         if member['cdhash']:
             cmd += ' ' + member['cdhash']
@@ -2397,6 +2493,7 @@ def volumes_cmd(args) -> dict:
             ))
             _ensure_sep(sh, inv)
         deleted = []
+        freed_bag_keys = []
         after = None
         for v in sorted(targets, key=lambda item: item['slice'], reverse=True):
             _progress(tr(
@@ -2406,12 +2503,27 @@ def volumes_cmd(args) -> dict:
             res = apfs.delete_volume(v['slice'])
             deleted.append(res['deleted'])
             after = res['after']
+        if any(v['encrypted'] == 'encrypted' and v['slice'] >= 3 for v in targets):
+            locker_path = helpers_mod.build_helpers()['locker']
+            remote_locker = '/tmp/a7-locker'
+            sh(f'/bin/cat > {remote_locker}\n/bin/chmod 755 {remote_locker}', locker_path.read_bytes(), timeout=60)
+            try:
+                remaining_slices = {
+                    item['slice'] for item in ((after.get('volumes', []) if isinstance(after, dict) else after) or [])
+                }
+                for v in targets:
+                    if v['encrypted'] == 'encrypted' and v['slice'] >= 3 and v['slice'] not in remaining_slices:
+                        ok, msg = bagkey_mod.free(sh, remote_locker, v['slice'])
+                        if ok:
+                            freed_bag_keys.append(bagkey_mod.tag(v['slice']))
+            finally:
+                sh(f'/bin/rm -f {remote_locker} || true', timeout=30)
         if after is not None:
             after_vols = after.get('volumes', []) if isinstance(after, dict) else after
             state_mod.reconcile_volumes(
                 live['ecid'], after_vols, deleted_devices=[v['device'] for v in targets],
             )
-        return {'device': live, 'deleted': deleted, 'after': after}
+        return {'device': live, 'deleted': deleted, 'freed_bag_keys': freed_bag_keys, 'after': after}
     raise ValueError(tr(f'Unknown volume action: {action}', f'未知的分区操作: {action}'))
 
 
@@ -2428,7 +2540,7 @@ def flash(args) -> dict:
     release = releases.ios_profile(args.ios)
     profile = context.board_profile(live['board'], args.ios)
     cellular = bool(profile.get('capabilities', {}).get('cellular'))
-    if prepared['board'] != live['board'] or prepared['ios'] != release['version']:
+    if not _prepared_matches(prepared, live['board'], release):
         raise ValueError(tr(
             f'Prepared firmware package ({prepared["board"]} iOS {prepared["ios"]}) '
             f'does not match current device ({live["board"]}) or target version (iOS {release["version"]})',
@@ -2452,6 +2564,7 @@ def flash(args) -> dict:
         'a7-decmpfs': built_helpers['a7-decmpfs'],
         'a7-cache-patch': built_helpers['a7-cache-patch'],
         'create_systembag': built_helpers['create_systembag'],
+        'locker': built_helpers['locker'],
         'MobileKeyBag.preserve-BAG1': mkb_path,
     }
 
@@ -2470,6 +2583,7 @@ def flash(args) -> dict:
         system_dev = apfs_mod.disk_node(sys_slot)
         data_slot = ckpt.get('data_slot')
         data_dev = apfs_mod.disk_node(data_slot) if data_slot else None
+        target_data_slot = ckpt.get('target_data_slot') or data_slot
         initial = ckpt.get('systembag_sha256')
         done = set(ckpt['completed_stages'])
         before = _load(session / 'apfs-before/inventory.json')['volumes']
@@ -2565,11 +2679,23 @@ def flash(args) -> dict:
                 deleted_devs.append(vol['device'])
         before = apfs.capture(session, 'apfs-before')['volumes']
         names = volume_names(before, mode, args.system_name, args.data_name)
+        target_sys_slot, target_data_slot = _reuse_slots(list(to_delete_map.values()), mode, names)
         ckpt_path.unlink(missing_ok=True)
         native_tar = native_resources(ws, live['ecid'], before, sh, major=release['major'], cellular=cellular)
 
-        _progress(tr(f'[1/7] Creating system volume {names[0]}...', f'[1/7] 创建系统分区 {names[0]}...'))
-        sys_slot, _, _ = apfs.append_volume(names[0], encrypted=False)
+        if target_sys_slot is not None:
+            _progress(tr(
+                f'[1/7] Rebuilding system volume {names[0]} at original slot {apfs_mod.disk_node(target_sys_slot)}...',
+                f'[1/7] 在原槽位 {apfs_mod.disk_node(target_sys_slot)} 重建系统分区 {names[0]}...',
+            ))
+        else:
+            _progress(tr(f'[1/7] Creating system volume {names[0]}...', f'[1/7] 创建系统分区 {names[0]}...'))
+        sys_slot, _, _ = apfs.append_volume(
+            names[0],
+            encrypted=False,
+            slot=target_sys_slot,
+            reserved_slots=(target_data_slot,) if target_data_slot is not None else (),
+        )
         system_dev = apfs_mod.disk_node(sys_slot)
         sh(f'mkdir -p /mnt6 /mnt7\nmount_apfs {system_dev} /mnt6\nmkdir -p {TOOLS_MOUNT}')
         for name, path in upload_tools.items():
@@ -2592,9 +2718,11 @@ def flash(args) -> dict:
             'system_device': system_dev,
             'data_slot': None,
             'data_device': None,
+            'target_data_slot': target_data_slot,
             'systembag_sha256': None,
             'session': str(session),
             'ipsw': str(files['ipsw']),
+            'system_board': prepared.get('system_board', prepared['mother_board']),
             'os_dmg': prepared['os_dmg'],
             'exclude_paths': list(prepared.get('exclude_paths') or []),
             'overlay_sha256': None,
@@ -2605,9 +2733,11 @@ def flash(args) -> dict:
         ckpt['completed_stages'] = [s for s in ('plain', 'compressed', 'overlay', 'data_seeded') if s in done]
         ckpt['data_slot'] = data_slot
         ckpt['data_device'] = data_dev
+        ckpt['target_data_slot'] = target_data_slot
         ckpt['systembag_sha256'] = initial
         _save(ckpt_path, ckpt)
 
+    major = release['major']
     stats = None
     if 'plain' not in done or 'compressed' not in done:
         stats = prepared.get('rootfs_stats')
@@ -2615,16 +2745,27 @@ def flash(args) -> dict:
             _progress(tr('Calculating target OS image file sizes...', '统计目标系统镜像文件大小...'))
             stats = rootfs.stream_stats(files['ipsw'], prepared['os_dmg'], exclude_file=exclude_file)
 
+    def stream_images(stage: str, **options) -> None:
+        images = {'OS': prepared['os_dmg']}
+        if major >= 16:
+            images.update(prepared['cryptex_components'])
+        for component, dmg in images.items():
+            sizes = prepared['component_stats'][component] if major >= 16 else stats
+            _stream_base(
+                stage, ipsw=files['ipsw'], os_dmg=dmg, board=prepared.get('system_board'), component=component,
+                device_id=live['device_id'], system_device=system_dev, system_mount='/mnt6', receipt_dir=session,
+                exclude_file=exclude_file if component == 'OS' else None,
+                total_bytes=sizes[stage + '_bytes'], total_items=sizes[stage + '_entries'], **options,
+            )
+
     if 'plain' in done:
         _progress(tr('[2/7] Already completed, skipping base OS files (plain)', '[2/7] 已完成，跳过基础系统文件 (普通文件)'))
     else:
         _progress(tr('[2/7] Writing base OS files (plain)...', '[2/7] 写入基础系统文件 (普通文件)...'))
-        _stream_base(
-            'plain', ipsw=files['ipsw'], os_dmg=prepared['os_dmg'],
-            device_id=live['device_id'], system_device=system_dev,
-            system_mount='/mnt6', receipt_dir=session, exclude_file=exclude_file,
-            total_bytes=stats['plain_bytes'], total_items=stats['plain_entries'],
-        )
+        stream_images('plain')
+        if major >= 16:
+            sh('ln -sfn ../../../private/preboot/Cryptexes/OS/System/Library/Caches/com.apple.dyld '
+               '/mnt6/System/Library/Caches/com.apple.dyld')
         done.add('plain')
         save_ckpt()
 
@@ -2632,14 +2773,8 @@ def flash(args) -> dict:
         _progress(tr('[3/7] Already completed, skipping base OS files (compressed decmpfs)', '[3/7] 已完成，跳过基础系统文件 (压缩文件 decmpfs)'))
     else:
         _progress(tr('[3/7] Writing base OS files (compressed decmpfs)...', '[3/7] 写入基础系统文件 (压缩文件 decmpfs)...'))
-        _stream_base(
-            'compressed', ipsw=files['ipsw'], os_dmg=prepared['os_dmg'],
-            device_id=live['device_id'], system_device=system_dev,
-            system_mount='/mnt6', receipt_dir=session, exclude_file=exclude_file,
-            writer=TOOLS_MOUNT + '/a7-decmpfs',
-            readback=getattr(args, 'compressed_readback', False),
-            total_bytes=stats['compressed_bytes'], total_items=stats['compressed_entries'],
-        )
+        stream_images('compressed', writer=TOOLS_MOUNT + '/a7-decmpfs',
+                      readback=getattr(args, 'compressed_readback', False))
         done.add('compressed')
         save_ckpt()
 
@@ -2654,7 +2789,7 @@ def flash(args) -> dict:
         if release['flash'].get('sync_preboot_firmware'):
             _sync_preboot_firmware(sh, ws, live['ecid'], session)
         if 'dyld_cache_patch_meta' in files or 'dyld_cache_patch' in files:
-            _apply_dyld_cache_patch(sh, files, session)
+            _apply_dyld_cache_patch(sh, files, session, major=major)
         ckpt['overlay_sha256'] = prepared['assets']['overlay']['sha256']
         ckpt['native_sha256'] = _sha(native_tar)
         ckpt['dyld_cache_patch_sha256'] = prepared['assets'].get('dyld_cache_patch', {}).get('sha256')
@@ -2662,6 +2797,10 @@ def flash(args) -> dict:
         done.add('overlay')
         save_ckpt()
 
+    slot_dir_rel = state_mod.slot_dir_name(mode, names[0])
+    slot_boot_dir = _device_dir(ws, live['ecid']) / 'boot' / slot_dir_rel
+    bag_key = ckpt.get('bag_key') if resume else None
+    slot_trustcache = ckpt.get('slot_trustcache') if resume else None
     if 'data_seeded' in done:
         _progress(tr('[5/7] Data volume ready, skipping SEP load', '[5/7] 数据分区已就绪，跳过 SEP 加载'))
         _progress(tr(
@@ -2677,10 +2816,6 @@ def flash(args) -> dict:
         )
         (session / 'sep.log').write_bytes(sh(sep_cmd, timeout=120))
 
-        _progress(tr(
-            f'[6/7] Creating encrypted data volume {names[1]} and initializing systembag...',
-            f'[6/7] 创建加密数据分区 {names[1]} 并初始化 systembag...',
-        ))
         data_apfs = apfs_mod.Apfs(sh)
         if resume:
             existing_data = next(
@@ -2694,15 +2829,30 @@ def flash(args) -> dict:
                     f"Cleaning up incomplete data volume {existing_data['name']} ({existing_data['device']})...",
                     f"清理上次未完成的数据分区 {existing_data['name']} ({existing_data['device']})...",
                 ))
+                if target_data_slot is None:
+                    target_data_slot = existing_data['slice']
                 data_apfs.delete_volume(existing_data['slice'])
                 data_slot = None
                 data_dev = None
                 save_ckpt()
-        data_slot, _, data_sb = data_apfs.append_volume(names[1], encrypted=True)
+            if target_data_slot is not None and any(v[0] == target_data_slot for v in data_apfs.volumes()):
+                target_data_slot = None
+        if target_data_slot is not None:
+            _progress(tr(
+                f'[6/7] Rebuilding encrypted data volume {names[1]} at original slot {apfs_mod.disk_node(target_data_slot)} and initializing systembag...',
+                f'[6/7] 在原槽位 {apfs_mod.disk_node(target_data_slot)} 重建加密数据分区 {names[1]} 并初始化 systembag...',
+            ))
+        else:
+            _progress(tr(
+                f'[6/7] Creating encrypted data volume {names[1]} and initializing systembag...',
+                f'[6/7] 创建加密数据分区 {names[1]} 并初始化 systembag...',
+            ))
+        data_slot, _, data_sb = data_apfs.append_volume(names[1], encrypted=True, slot=target_data_slot)
         if data_apfs.enc_state(data_sb) != 'encrypted':
             raise RuntimeError(tr('Newly created data volume is not encrypted', '新建的数据分区未启用加密'))
         data_dev = apfs_mod.disk_node(data_slot)
         save_ckpt()
+        bag_key = bagkey_mod.reserve(sh, f'{TOOLS_MOUNT}/locker', data_slot)
         bag = '/mnt7/keybags/systembag.kb'
         sh(
             f'mount_apfs -o protect {data_dev} /mnt7\nmkdir -p /mnt7/keybags\nchmod 700 /mnt7/keybags\n'
@@ -2710,19 +2860,33 @@ def flash(args) -> dict:
             f'test -s {bag}',
             timeout=120,
         )
-        digest_cmd = f'{TOOLS_MOUNT}/fscheck digest {bag}'
-        initial = json.loads(sh(digest_cmd))['sha256']
+        adopt_info = bagkey_mod.adopt_systembag(
+            sh, f'{TOOLS_MOUNT}/locker', data_slot, mount='/mnt7', local_tmp=session / 'systembag.pre-retag.kb',
+        )
+        initial = adopt_info['sha256']
+        stock_keybagd = _stock(
+            files['ipsw'], state_mod.system_board(prepared), ['/usr/libexec/keybagd'],
+        )['/usr/libexec/keybagd']
+        keybagd_info = bagkey_mod.install_keybagd(
+            sh, stock_keybagd, data_slot, slot_boot_dir / f'keybagd-{bag_key}', mount='/mnt6',
+        )
+        slot_trustcache = bagkey_mod.build_slot_trustcache(
+            files['trustcache'], keybagd_info['entries'], slot_boot_dir / 'boot.trustcache', major,
+        )
         _stream_base(
             'seed-data', ipsw=files['ipsw'], os_dmg=prepared['os_dmg'],
             device_id=live['device_id'], system_device=system_dev, system_mount='/mnt6',
             data_device=data_dev, data_mount='/mnt7', receipt_dir=session,
-            major=release['major'],
+            major=major,
         )
+        digest_cmd = f'{TOOLS_MOUNT}/fscheck digest {bag}'
         if json.loads(sh(digest_cmd))['sha256'] != initial:
             raise RuntimeError(tr(
                 'Data volume seeding unexpectedly modified systembag.kb',
                 '数据分区初始化意外改动了 systembag.kb',
             ))
+        ckpt['bag_key'] = bag_key
+        ckpt['slot_trustcache'] = slot_trustcache
         done.add('data_seeded')
         save_ckpt()
 
@@ -2762,6 +2926,7 @@ def flash(args) -> dict:
         **live,
         'system_device': system_dev,
         'data_device': data_dev,
+        'bag_key': bag_key,
         'group_uuid': group_uuid,
         'systembag_sha256': initial,
         'readback_verified': not args.skip_readback_verify,
@@ -2771,6 +2936,7 @@ def flash(args) -> dict:
         ws, prepared, live, mode, Path(system_dev).name, Path(data_dev).name, session,
         system_name=names[0], data_name=names[1],
         live_volumes=after, deleted_devices=deleted_devs,
+        trustcache_override=slot_trustcache, bag_key=bag_key,
     )
     ckpt_path.unlink(missing_ok=True)
     return result
@@ -2790,7 +2956,7 @@ def update_system(args) -> dict:
     release = releases.ios_profile(args.ios)
     profile = context.board_profile(live['board'], args.ios)
     cellular = bool(profile.get('capabilities', {}).get('cellular'))
-    if prepared['board'] != live['board'] or prepared['ios'] != release['version']:
+    if not _prepared_matches(prepared, live['board'], release):
         raise ValueError(tr(
             f'Prepared firmware package ({prepared["board"]} iOS {prepared["ios"]}) '
             f'does not match current device ({live["board"]}) or target version (iOS {release["version"]})',
@@ -2803,19 +2969,34 @@ def update_system(args) -> dict:
     ))
 
     mode = args.mode
+    system_dev_arg = getattr(args, 'system_device', None)
     installed = None
     for candidate in (_device_dir(ws, live['ecid']) / f'latest-install-{mode}.json', ws / f'latest-install-{mode}.json'):
         if candidate.is_file():
             rec = _load(candidate)
-            if rec.get('board') == live['board'] and ecid(rec.get('ecid', '')) == live['ecid']:
+            if (rec.get('board') == live['board'] and ecid(rec.get('ecid', '')) == live['ecid']
+                    and (not system_dev_arg or Path(rec['system_device']).name == Path(system_dev_arg).name)):
                 installed = rec
                 break
     if installed is None:
         installed = state_mod.find_device_install(
-            live['ecid'], mode=mode, system_device=getattr(args, 'system_device', None), workspace=ws,
+            live['ecid'], system_device=system_dev_arg, mode=None if system_dev_arg else mode,
+            workspace=None if system_dev_arg else ws,
         )
+    if installed is not None:
+        if installed.get('ios') and installed['ios'] != prepared['ios']:
+            raise ValueError(tr(
+                f"Installed system is iOS {installed['ios']}, prepared firmware is iOS {prepared['ios']}. Reinstall the system.",
+                f"已安装系统为 iOS {installed['ios']}，准备的固件为 iOS {prepared['ios']}，请重新安装系统。",
+            ))
+        current = state_mod.system_board(installed)
+        target = state_mod.system_board(prepared)
+        if current != target:
+            raise ValueError(tr(
+                f'Installed system uses {current}, prepared firmware uses {target}. Reinstall the system.',
+                f'已安装系统底包为 {current}，准备的底包为 {target}，请重新安装系统。',
+            ))
 
-    system_dev_arg = getattr(args, 'system_device', None)
     if system_dev_arg:
         system_dev = system_dev_arg if system_dev_arg.startswith('/dev/') else '/dev/' + system_dev_arg
     elif installed is not None:
@@ -2890,7 +3071,25 @@ def update_system(args) -> dict:
 
         cache_result = None
         if 'dyld_cache_patch_meta' in files or 'dyld_cache_patch' in files:
-            cache_result = _apply_dyld_cache_patch(sh, files, session)
+            cache_result = _apply_dyld_cache_patch(sh, files, session, major=release['major'])
+
+        bag_key = None
+        slot_trustcache = None
+        if installed is not None and installed.get('data_device'):
+            data_slice = int(re.search(r's(\d+)$', installed['data_device']).group(1))
+            if data_slice >= 3:
+                slot_dir_rel = state_mod.slot_dir_name(mode, installed.get('system_name'))
+                slot_boot_dir = _device_dir(ws, live['ecid']) / 'boot' / slot_dir_rel
+                bag_key = bagkey_mod.tag(data_slice)
+                stock_keybagd = _stock(
+                    files['ipsw'], state_mod.system_board(prepared), ['/usr/libexec/keybagd'],
+                )['/usr/libexec/keybagd']
+                keybagd_info = bagkey_mod.install_keybagd(
+                    sh, stock_keybagd, data_slice, slot_boot_dir / f'keybagd-{bag_key}', mount='/mnt6',
+                )
+                slot_trustcache = bagkey_mod.build_slot_trustcache(
+                    files['trustcache'], keybagd_info['entries'], slot_boot_dir / 'boot.trustcache', release['major'],
+                )
 
         _progress(tr('[4/4] Syncing disk and unmounting volume...', '[4/4] 同步磁盘并卸载分区...'))
         mounts = sh(f'rm -rf {TOOLS_MOUNT}\nsync\numount /mnt6\nmount', timeout=180)
@@ -2906,6 +3105,7 @@ def update_system(args) -> dict:
             installed['system_device'], installed['data_device'], session,
             system_name=installed.get('system_name'), data_name=installed.get('data_name'),
             refresh_state=True,
+            trustcache_override=slot_trustcache, bag_key=bag_key,
         )
 
     result = {
@@ -2957,15 +3157,12 @@ def _boot_manifest(args, ws: Path, live: dict, session: Path) -> dict:
             record[key] = (getattr(args, key) or record[key]).removeprefix('/dev/')
         tree = record['raw_tree']
         tree['path'] = str((path.parent / tree['path']).resolve())
+        record['system'] = _runtime_apfs_device(record['system_device'], major)
+        record['data'] = _runtime_apfs_device(record['data_device'], major)
         record['assets']['dt_fragment'] = _fragment(
-            session / f'ios{major}-dt-fragment.bin', tree,
-            record['system_device'], record['data_device'],
+            session / f'ios{major}-dt-fragment.bin', tree, record['system'], record['data'],
         )
-        record.update(
-            system=record['system_device'],
-            data=record['data_device'],
-            device_tree=record['assets']['dt_fragment']['path'],
-        )
+        record['device_tree'] = record['assets']['dt_fragment']['path']
     if args.cpus or args.wfi is not None or args.wdt is not None or args.system_device or args.data_device:
         values = dict(t.split('=', 1) for t in record['boot_args'].split() if '=' in t)
         prev_cpus = int(values.get('cpus', '2'))
@@ -3107,6 +3304,88 @@ def _launch(args, recovery_mode: bool) -> dict:
         _save(session / 'result.json', report)
 
 
+def migrate_keybag(args) -> dict:
+    """Migrate an existing non-primary install's systembag.kb and keybagd to RS<NN> via SSHRD."""
+    live, sh = recovery_session(args)
+    ws = workspace_dir(args, live['board'])
+    prepared = _load(ws / 'prepared-manifest.json')
+    release = releases.ios_profile(args.ios)
+    _require_sshrd(live, sh, tr(
+        'Keybag migration requires the device to be in SSHRD',
+        '钥匙包迁移需要设备运行在 SSHRD 环境中',
+    ))
+    mode = args.mode
+    installed = state_mod.find_device_install(
+        live['ecid'], system_device=getattr(args, 'system_device', None), mode=mode, workspace=ws,
+    )
+    if installed is None:
+        rec_path = _device_dir(ws, live['ecid']) / f'latest-install-{mode}.json'
+        installed = _load(rec_path)
+    system_dev = '/dev/' + installed['system_device'].removeprefix('/dev/')
+    data_dev = '/dev/' + installed['data_device'].removeprefix('/dev/')
+    data_slice = int(re.search(r's(\d+)$', data_dev).group(1))
+    if data_slice < 3:
+        raise ValueError(f'Refusing to migrate primary Data volume {data_dev}')
+
+    apfs = apfs_mod.Apfs(sh)
+    volumes = apfs.inventory()['volumes']
+    _ensure_sep(sh, volumes)
+
+    files = {k: _checked(v) for k, v in prepared['assets'].items() if k not in ('fairplay_ipsw', 'bluetooth_ipsw')}
+    locker_path = helpers_mod.build_helpers()['locker']
+    session = _session_dir(ws, 'migrate-keybag')
+    slot_dir_rel = state_mod.slot_dir_name(mode, installed.get('system_name'))
+    slot_boot_dir = _device_dir(ws, live['ecid']) / 'boot' / slot_dir_rel
+
+    sh(f'mkdir -p /mnt6 /mnt7\nmount_apfs {system_dev} /mnt6\nmount_apfs -o protect {data_dev} /mnt7\nmkdir -p {TOOLS_MOUNT}')
+    try:
+        sh(f'/bin/cat > {TOOLS_MOUNT}/locker\n/bin/chmod 755 {TOOLS_MOUNT}/locker', locker_path.read_bytes(), timeout=60)
+        adopt_info = bagkey_mod.adopt_systembag(
+            sh, f'{TOOLS_MOUNT}/locker', data_slice, mount='/mnt7', local_tmp=session / 'systembag.pre-retag.kb',
+        )
+        stock_keybagd = _stock(
+            files['ipsw'], state_mod.system_board(prepared), ['/usr/libexec/keybagd'],
+        )['/usr/libexec/keybagd']
+        keybagd_info = bagkey_mod.install_keybagd(
+            sh, stock_keybagd, data_slice, slot_boot_dir / f"keybagd-{adopt_info['tag']}", mount='/mnt6',
+        )
+        slot_trustcache = bagkey_mod.build_slot_trustcache(
+            files['trustcache'], keybagd_info['entries'], slot_boot_dir / 'boot.trustcache', release['major'],
+        )
+        mounts = sh(f'rm -rf {TOOLS_MOUNT}\nsync\numount /mnt7\numount /mnt6\nmount', timeout=180)
+        if b'/dev/disk0s1s' in mounts:
+            raise RuntimeError(tr('APFS mount points remain after unmounting', '卸载后仍有残留的 APFS 挂载点'))
+    except BaseException:
+        sh(f'rm -rf {TOOLS_MOUNT} || true\numount /mnt7 || true\numount /mnt6 || true', timeout=60)
+        raise
+
+    write_boot_manifests(
+        ws, prepared, live, mode,
+        Path(system_dev).name, Path(data_dev).name, session,
+        system_name=installed.get('system_name'), data_name=installed.get('data_name'),
+        refresh_state=True,
+        trustcache_override=slot_trustcache, bag_key=adopt_info['tag'],
+    )
+    result = {
+        **live,
+        'ios': prepared['ios'],
+        'build': prepared['build'],
+        'mode': mode,
+        'system_device': system_dev,
+        'data_device': data_dev,
+        'bag_key': adopt_info['tag'],
+        'previous_tag': adopt_info['previous_tag'],
+        'migrated': adopt_info['migrated'],
+        'systembag_sha256': adopt_info['sha256'],
+        'keybagd_sha256': keybagd_info['sha256'],
+        'keybagd_cdhashes': keybagd_info['cdhashes'],
+        'trustcache': slot_trustcache,
+        'session': str(session),
+    }
+    _save(session / 'result.json', result)
+    return result
+
+
 def boot_cmd(args) -> dict:
     return _launch(args, False)
 
@@ -3141,12 +3420,16 @@ def _evidence(run, identity: dict, ios: str | None) -> dict:
         'crashes': 'ls -lt /Library/Logs/CrashReporter | head -30',
     }
     result = {k: run(v + ' 2>&1 || true').decode(errors='replace') for k, v in commands.items()}
+    release = releases.ios_profile(ios)
+    required_ioreg = ['PMU', 'DPTX', 'DisplayPipe', 'AGX', 'Multitouch', 'AppleBCMWLANCore']
+    if release['major'] < 16:
+        required_ioreg.append('ProvInfoIOKit')
     result['checks'] = {
         name: name.lower() in result['ioreg'].lower()
-        for name in ('PMU', 'DPTX', 'DisplayPipe', 'AGX', 'Multitouch', 'AppleBCMWLANCore', 'ProvInfoIOKit')
+        for name in required_ioreg
     }
     result['checks'].update({n: n in result['processes'] for n in ('backboardd', 'SpringBoard')})
-    expected_build = releases.ios_profile(ios).get('build')
+    expected_build = release.get('build')
     if expected_build:
         result['checks']['build'] = expected_build in result['sysctl']
     return {**identity, **result}
@@ -3269,6 +3552,11 @@ def build_parser(prog: str = './project.sh flash') -> argparse.ArgumentParser:
     p_upd.add_argument('--unmount', action='store_true', help='unmount existing APFS mounts before updating')
     p_upd.add_argument('--skip-readback-verify', action='store_true')
 
+    p_mig = commands.add_parser('migrate-keybag', help='migrate existing non-primary systembag.kb and keybagd to RS<NN> via SSHRD')
+    add_common(p_mig, 'migrate-keybag')
+    p_mig.add_argument('--mode', choices=('dual', 'triple'), default='dual')
+    p_mig.add_argument('--system-device', help='explicit APFS system device (e.g. disk0s1s10)')
+
     p_boot = commands.add_parser('boot', help='boot an installed secondary system from DFU or PongoOS')
     add_common(p_boot, 'boot')
     p_boot.add_argument('--mode', choices=('dual', 'triple'), default='dual')
@@ -3289,7 +3577,7 @@ def build_parser(prog: str = './project.sh flash') -> argparse.ArgumentParser:
     p_ipsw = commands.add_parser('ipsw', help='inspect, download, or import required IPSW files')
     add_common(p_ipsw, 'ipsw')
     p_ipsw.add_argument('ipsw_action', choices=('status', 'download', 'import'), default='status', nargs='?')
-    p_ipsw.add_argument('--role', choices=('mother', 'fairplay'))
+    p_ipsw.add_argument('--role', help='firmware role (default: system)')
     p_ipsw.add_argument('--path', type=Path, help='local IPSW path for import')
     p_ipsw.add_argument('--force', action='store_true', help='re-download even if present locally')
 
@@ -3306,7 +3594,7 @@ def build_parser(prog: str = './project.sh flash') -> argparse.ArgumentParser:
     p_ipsw_menu = commands.add_parser('_ipsw-status', help=argparse.SUPPRESS)
     p_ipsw_menu.add_argument('--ios', default=default_ios)
     p_ipsw_menu.add_argument('--board', type=str.lower, choices=BOARDS, default=context.DEFAULT_BOARD)
-    p_ipsw_menu.add_argument('--role', choices=('mother', 'fairplay'))
+    p_ipsw_menu.add_argument('--role', help='firmware role (default: system)')
 
     p_inst_list = commands.add_parser('_installed-systems', help=argparse.SUPPRESS)
     p_inst_list.add_argument('--board', type=str.lower, choices=BOARDS, required=True)
@@ -3329,12 +3617,12 @@ def ipsw_cmd(args) -> dict:
         return {'board': board, 'ios': args.ios, 'items': ipsw_mod.required_ipsws(board, args.ios, roles=roles)}
     if args.ipsw_action == 'download':
         return {'board': board, 'ios': args.ios, 'results': ipsw_mod.download_ipsw(board, args.ios, roles=roles, force=args.force)}
-    if not args.role or not args.path:
+    if not args.path:
         raise ValueError(tr(
-            'Importing IPSW requires both --role and --path',
-            '导入 IPSW 需要同时指定 --role 与 --path',
+            'Importing IPSW requires --path',
+            '导入 IPSW 需要指定 --path',
         ))
-    return ipsw_mod.import_ipsw(args.path, board, args.ios, args.role)
+    return ipsw_mod.import_ipsw(args.path, board, args.ios, args.role or 'system')
 
 
 def _print_summary(command: str, args, result: dict) -> None:
@@ -3352,7 +3640,7 @@ def _print_summary(command: str, args, result: dict) -> None:
             ))
         else:
             print(tr('  Shader cache: not included', '  着色器缓存: 未包含'))
-        if 'dyld_cache_patch_meta' in (result.get('assets') or {}) or 'dyld_cache_patch' in (result.get('assets') or {}):
+        if 'dyld_cache_patch_meta' in result['assets']:
             print(tr('  Shared cache patch: included', '  共享缓存补丁: 已包含'))
         if not result.get('bluetooth_patched') and not releases.ios_profile(result['ios'])['flash'].get('bluetooth_patch'):
             print(tr(
@@ -3369,6 +3657,21 @@ def _print_summary(command: str, args, result: dict) -> None:
         print(tr(
             f'  Device: {_board_display(rd.get("board"))} | ECID: {rd.get("ecid")} | DeviceID: {rd.get("device_id")}',
             f'  设备: {_board_display(rd.get("board"))} | ECID: {rd.get("ecid")} | DeviceID: {rd.get("device_id")}',
+        ))
+        print(tr(f'  Session log: {_rel_path(result.get("session", ""))}', f'  会话日志: {_rel_path(result.get("session", ""))}'))
+    elif command == 'migrate-keybag':
+        print(tr('\nKeybag isolation migration complete:', '\n钥匙包槽位隔离迁移完成:'))
+        print(tr(
+            f'  Device: {_board_display(result.get("board"))} | ECID: {result.get("ecid")}',
+            f'  设备: {_board_display(result.get("board"))} | ECID: {result.get("ecid")}',
+        ))
+        print(tr(
+            f'  Tag: {result.get("previous_tag")} -> {result.get("bag_key")} (migrated={result.get("migrated")})',
+            f'  标签: {result.get("previous_tag")} -> {result.get("bag_key")} (migrated={result.get("migrated")})',
+        ))
+        print(tr(
+            f'  keybagd cdhash: {", ".join(result.get("keybagd_cdhashes") or [])}',
+            f'  keybagd cdhash: {", ".join(result.get("keybagd_cdhashes") or [])}',
         ))
         print(tr(f'  Session log: {_rel_path(result.get("session", ""))}', f'  会话日志: {_rel_path(result.get("session", ""))}'))
     elif command in ('install', 'flash'):
@@ -3406,6 +3709,21 @@ def _print_summary(command: str, args, result: dict) -> None:
                 f'  共享缓存补丁: {result["dyld_cache_patch"].get("status")} ({result["dyld_cache_patch"].get("edits")} 处)',
             ))
         print(tr(f'  Session log: {_rel_path(result.get("session", ""))}', f'  会话日志: {_rel_path(result.get("session", ""))}'))
+    elif command == 'migrate-keybag':
+        print(tr('\nKeybag isolation migration complete:', '\n钥匙包槽位隔离迁移完成:'))
+        print(tr(
+            f'  Device: {_board_display(result.get("board"))} | ECID: {result.get("ecid")}',
+            f'  设备: {_board_display(result.get("board"))} | ECID: {result.get("ecid")}',
+        ))
+        print(tr(
+            f'  Tag: {result.get("previous_tag")} -> {result.get("bag_key")} (migrated={result.get("migrated")})',
+            f'  标签: {result.get("previous_tag")} -> {result.get("bag_key")} (migrated={result.get("migrated")})',
+        ))
+        print(tr(
+            f'  keybagd cdhash: {", ".join(result.get("keybagd_cdhashes") or [])}',
+            f'  keybagd cdhash: {", ".join(result.get("keybagd_cdhashes") or [])}',
+        ))
+        print(tr(f'  Session log: {_rel_path(result.get("session", ""))}', f'  会话日志: {_rel_path(result.get("session", ""))}'))
     elif command == 'boot':
         usb = result.get('usb', {})
         mon = result.get('monitor')
@@ -3429,6 +3747,21 @@ def _print_summary(command: str, args, result: dict) -> None:
                     '  Status: Monitor timed out; target USB enumeration not detected',
                     '  状态: 监控超时，未检测到目标 USB 枚举',
                 ))
+        print(tr(f'  Session log: {_rel_path(result.get("session", ""))}', f'  会话日志: {_rel_path(result.get("session", ""))}'))
+    elif command == 'migrate-keybag':
+        print(tr('\nKeybag isolation migration complete:', '\n钥匙包槽位隔离迁移完成:'))
+        print(tr(
+            f'  Device: {_board_display(result.get("board"))} | ECID: {result.get("ecid")}',
+            f'  设备: {_board_display(result.get("board"))} | ECID: {result.get("ecid")}',
+        ))
+        print(tr(
+            f'  Tag: {result.get("previous_tag")} -> {result.get("bag_key")} (migrated={result.get("migrated")})',
+            f'  标签: {result.get("previous_tag")} -> {result.get("bag_key")} (migrated={result.get("migrated")})',
+        ))
+        print(tr(
+            f'  keybagd cdhash: {", ".join(result.get("keybagd_cdhashes") or [])}',
+            f'  keybagd cdhash: {", ".join(result.get("keybagd_cdhashes") or [])}',
+        ))
         print(tr(f'  Session log: {_rel_path(result.get("session", ""))}', f'  会话日志: {_rel_path(result.get("session", ""))}'))
     elif command == 'volumes':
         dev = result.get('device', {})
@@ -3597,11 +3930,9 @@ def main(argv: list[str] | None = None, *, prog: str = './project.sh flash') -> 
         if manifest_path.is_file():
             try:
                 rec = _load(manifest_path)
-                if rec.get('board') == args.board and str(rec.get('ios') or '') == rel['version']:
-                    ok, _ = state_mod.image_status({'manifest': str(manifest_path)})
-                    if ok:
-                        ready = 1
-                        build = str(rec.get('build') or build)
+                if _prepared_status(args.board, rel['version']):
+                    ready = 1
+                    build = str(rec.get('build') or build)
             except (OSError, ValueError):
                 pass
         try:
@@ -3639,6 +3970,7 @@ def main(argv: list[str] | None = None, *, prog: str = './project.sh flash') -> 
         'install': flash,
         'flash': flash,
         'update-system': update_system,
+        'migrate-keybag': migrate_keybag,
         'boot': boot_cmd,
         'verify-boot': verify_boot,
         'ipsw': ipsw_cmd,

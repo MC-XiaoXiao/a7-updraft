@@ -39,6 +39,7 @@ def build_helpers(output_dir: Path | None = None, *, rebuild: bool = False) -> d
         ('a7-decmpfs', SOURCES / 'a7-decmpfs.c', None),
         ('a7-cache-patch', SOURCES / 'a7-cache-patch.c', None),
         ('create_systembag', SOURCES / 'create_systembag.c', SOURCES / 'create_systembag.entitlements'),
+        ('locker', SOURCES / 'locker.c', SOURCES / 'create_systembag.entitlements'),
     ]
     built: dict[str, Path] = {}
     for name, src, ent_path in specs:

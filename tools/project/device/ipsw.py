@@ -5,123 +5,28 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import plistlib
 import shutil
 import subprocess
 import urllib.error
 import urllib.request
-from zipfile import BadZipFile, ZipFile
 
-from project import ROOT
 from project.build import context, releases
 from project.i18n import tr
 
-REGISTRY = json.loads((ROOT / 'boards/apple/A7.json').read_text())
-BOARDS = REGISTRY['boards']
-
-MOTHER_PRODUCT = 'iPad5,1'
-MOTHER_NAME = 'iPad mini 4'
-FAIRPLAY_PRODUCT = 'iPhone8,4'
-FAIRPLAY_NAME = 'iPhone SE'
-
-
-def _read_manifest(path: Path) -> dict | None:
-    if not path.is_file():
-        return None
-    try:
-        with ZipFile(path) as archive:
-            return plistlib.loads(archive.read('BuildManifest.plist'))
-    except (OSError, KeyError, BadZipFile, plistlib.InvalidFileException):
-        return None
-
-
-def _has_device_class(manifest: dict, device_class: str) -> bool:
-    target = device_class.lower()
-    return any(
-        str(item.get('Info', {}).get('DeviceClass', '')).lower() == target
-        for item in manifest.get('BuildIdentities', [])
-    )
-
-
-def _find_mother_ipsw(release: dict) -> Path | None:
-    direct = Path(release['ipsw'])
-    if direct.is_file():
-        manifest = _read_manifest(direct)
-        if manifest and _has_device_class(manifest, release['mother_board']):
-            return direct
-    fw_dir = releases.firmware_directory()
-    if not fw_dir.is_dir():
-        return None
-    for path in sorted(fw_dir.glob(f"iPad_*_{release['version']}_*_Restore.ipsw")):
-        manifest = _read_manifest(path)
-        if not manifest or not _has_device_class(manifest, release['mother_board']):
-            continue
-        try:
-            releases.validate_ipsw_manifest(manifest, release, path.name)
-        except ValueError:
-            continue
-        return path
-    return None
-
-
-def _find_fairplay_ipsw(release: dict, board: str) -> Path | None:
-    fw_dir = releases.firmware_directory()
-    if not fw_dir.is_dir():
-        return None
-    for path in sorted(fw_dir.glob(f"iPhone_*_{release['version']}_*_Restore.ipsw")):
-        manifest = _read_manifest(path)
-        if not manifest or not _has_device_class(manifest, board):
-            continue
-        try:
-            releases.validate_ipsw_manifest(manifest, release, path.name)
-        except ValueError:
-            continue
-        return path
-    return None
-
 
 def required_ipsws(board: str, version: str, *, roles: tuple[str, ...] | None = None) -> list[dict]:
-    """Return required target-version IPSW entries and their local presence."""
-    board = board.lower()
-    if board not in BOARDS:
-        raise ValueError(tr(f'Unknown board: {board}', f'未知机型板型: {board}'))
+    """Only the system image is mandatory. Other roles can be fetched separately."""
     release = releases.ios_profile(version)
-
     profile = context.board_profile(board, version)
-    if roles is None and (
-        'rootfs_manifest' in profile or profile.get('fairplay_variant') != 'H2'
-    ):
-        roles = ('mother',)
-    specs = [
-        {
-            'role': 'mother',
-            'label': tr(
-                f"{MOTHER_NAME} Base IPSW (iOS {release['version']})",
-                f"{MOTHER_NAME} 母版 IPSW (iOS {release['version']})",
-            ),
-            'product': MOTHER_PRODUCT,
-            'device_class': release['mother_board'],
-            'version': release['version'],
-            'build': release.get('build'),
-        },
-        {
-            'role': 'fairplay',
-            'label': tr(
-                f"{FAIRPLAY_NAME} Donor IPSW (iOS {release['version']})",
-                f"{FAIRPLAY_NAME} 辅助 IPSW (iOS {release['version']})",
-            ),
-            'product': FAIRPLAY_PRODUCT,
-            'device_class': release['donors']['phone']['board'],
-            'version': release['version'],
-            'build': release.get('build'),
-        },
-    ]
-    if roles is not None:
-        specs = [item for item in specs if item['role'] in roles]
-    for item in specs:
-        item['path'] = (_find_mother_ipsw(release) if item['role'] == 'mother'
-                        else _find_fairplay_ipsw(release, item['device_class']))
-        item['present'] = item['path'] is not None
+    specs = []
+    for role in (('system',) if roles is None else roles):
+        role = 'system' if role == 'mother' else role
+        if role not in profile['roles']:
+            raise ValueError(tr(f'Unknown IPSW role: {role}', f'未知固件类型: {role}'))
+        source = releases.resolve_source(release, role, profile=profile)
+        label = f"{source['name']} IPSW (iOS {release['version']})"
+        specs.append(dict(source, label=label, device_class=source['board'],
+                          path=source['ipsw'] if source['present'] else None))
     return specs
 
 
@@ -170,7 +75,7 @@ def validate_ipsw_file(path: Path, spec: dict, release: dict) -> dict:
     """Verify an IPSW zip's BuildManifest matches the target role, board, and version."""
     if not path.is_file():
         raise ValueError(tr(f'File does not exist: {path}', f'文件不存在: {path}'))
-    manifest = _read_manifest(path)
+    manifest = releases.ipsw_manifest(path)
     if manifest is None:
         raise ValueError(tr(
             f'Invalid IPSW file (missing BuildManifest.plist): {path.name}',
@@ -179,7 +84,7 @@ def validate_ipsw_file(path: Path, spec: dict, release: dict) -> dict:
 
     actual_ver = str(manifest.get('ProductVersion', ''))
     actual_build = str(manifest.get('ProductBuildVersion', ''))
-    if not _has_device_class(manifest, spec['device_class']):
+    if not releases.has_device_class(manifest, spec['device_class']):
         raise ValueError(tr(
             f'{path.name} does not contain required device configuration ({spec["device_class"]}); check if the wrong device IPSW was selected',
             f'{path.name} 不包含所需设备配置 ({spec["device_class"]})，请检查是否选错机型固件',
@@ -208,16 +113,10 @@ def _verify_hash(path: Path, algo: str, expected: str) -> None:
         ))
 
 
-def _standard_dest_name(spec: dict, meta: dict, fallback: str) -> str:
+def _standard_dest_name(spec: dict, meta: dict) -> str:
     ver = meta['version'] or spec['version']
     build = meta['build'] or spec.get('build') or 'Unknown'
-    if spec['role'] == 'mother':
-        return f'iPad_64bit_TouchID_{ver}_{build}_Restore.ipsw'
-    if spec['role'] == 'fairplay':
-        return f'iPhone_4.0_64bit_{ver}_{build}_Restore.ipsw'
-    if fallback.lower().endswith('.ipsw'):
-        return fallback
-    return f'{spec["product"]}_{ver}_{build}_Restore.ipsw'
+    return spec['archive'].format(version=ver, build=build)
 
 
 def download_ipsw(board: str, version: str, *, roles: tuple[str, ...] | None = None, force: bool = False) -> list[dict]:
@@ -234,7 +133,6 @@ def download_ipsw(board: str, version: str, *, roles: tuple[str, ...] | None = N
             continue
 
         info = lookup_online(spec['product'], spec['version'], spec.get('build'))
-        dest = fw_dir / info['filename']
         part = fw_dir / (info['filename'] + '.part')
         size_gb = info['filesize'] / (1024 ** 3) if info['filesize'] else 0
         size_s = f' ({size_gb:.2f} GB)' if size_gb else ''
@@ -285,7 +183,7 @@ def download_ipsw(board: str, version: str, *, roles: tuple[str, ...] | None = N
                 raise
 
         meta = validate_ipsw_file(part, spec, release)
-        final_name = _standard_dest_name(spec, meta, info['filename'])
+        final_name = _standard_dest_name(spec, meta)
         final_dest = fw_dir / final_name
         os.replace(part, final_dest)
         print(tr(f'Saved: {final_dest}', f'已保存: {final_dest}'), flush=True)
@@ -311,7 +209,7 @@ def import_ipsw(source: str | Path, board: str, version: str, role: str) -> dict
 
     fw_dir = releases.firmware_directory()
     fw_dir.mkdir(parents=True, exist_ok=True)
-    dest = (fw_dir / _standard_dest_name(spec, meta, src.name)).resolve()
+    dest = (fw_dir / _standard_dest_name(spec, meta)).resolve()
 
     if src == dest:
         return {'role': role, 'path': str(dest), 'action': 'in_place'}

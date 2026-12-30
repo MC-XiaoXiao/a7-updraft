@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 
 from project import ROOT
+from project.build import context, releases
 from project.device.usb import BOARDS, ecid
 from project.i18n import system_label as _system_label, tr
 
@@ -123,6 +124,12 @@ def _build_prepared_entry(ws: Path, prepared: dict, *, updated_at: str | None = 
     }
 
 
+def system_board(record: dict) -> str:
+    # Before system and kernel sources were separated, both used the mother IPSW.
+    return (record.get('system_board') or record.get('kernel_board') or record.get('mother_board')
+            or releases.ios_profile(record['ios'])['mother_board'])
+
+
 def _build_install_entry(ws: Path, rec: dict, manifests: dict[str, str | Path], *,
                          record_path: Path | None = None, updated_at: str | None = None) -> dict:
     mode = str(rec.get('mode') or 'dual')
@@ -135,12 +142,14 @@ def _build_install_entry(ws: Path, rec: dict, manifests: dict[str, str | Path], 
         'ios': ios_ver,
         'major': major,
         'build': str(rec.get('build') or ''),
+        'system_board': system_board(rec),
         'mode': mode,
         'system_name': sys_name,
         'data_name': data_name,
         'label': _system_label(mode, sys_name),
         'system_device': _norm_dev(rec.get('system_device')),
         'data_device': _norm_dev(rec.get('data_device')),
+        'bag_key': str(rec.get('bag_key') or ''),
         'workspace': _rel_path(ws),
         'record': _rel_path(record_path) if record_path else '',
         'manifests': norm_manifests,
@@ -395,6 +404,17 @@ def reconcile_volumes(chip: str, live_volumes: list[dict], *,
     return removed
 
 
+def prepared_matches(prepared, board, release):
+    if prepared['board'] != board or prepared['ios'] != release['version']:
+        return False
+    roles = context.board_profile(board, release['version'])['roles']
+    kernel = prepared.get('kernel_board') or prepared.get('mother_board')
+    sources = release['firmware_sources']
+    return (system_board(prepared) == sources[roles['system']]['board']
+            and kernel == sources[roles['kernel']]['board']
+            and prepared.get('gpu_reference_board', kernel) == sources[roles['gpu_reference']]['board'])
+
+
 def image_status(img: dict) -> tuple[bool, str]:
     manifest_raw = img.get('manifest')
     if not manifest_raw:
@@ -405,6 +425,9 @@ def image_status(img: dict) -> tuple[bool, str]:
     rec = _read_json(manifest_path)
     if not rec:
         return False, tr('Failed to parse prepared-manifest.json', 'prepared-manifest.json 无法解析')
+    release = releases.ios_profile(img.get('ios') or rec['ios'])
+    if not prepared_matches(rec, img.get('board') or rec['board'], release):
+        return False, tr('Prepared firmware sources changed', '已制作固件的来源已变更')
     assets = rec.get('assets') or {}
     missing = []
     for key in _REQUIRED_PREPARED_ASSETS:

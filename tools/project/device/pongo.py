@@ -77,11 +77,13 @@ def upload(pongo, log, paths, session: Path, report: dict, *, record=None) -> No
                 raise RuntimeError('Secondary CPU reset vector setup failed')
             if new.get('secondary_reset.boot_status') != 0:
                 raise RuntimeError('Boot CPU WFI reset vector setup failed')
-        if not recovery_mode and (
-            b'ios13.filesystems:' not in raw
-            or ('ios13.root-device: ' + record['system_device'] + ' ').encode() not in raw
-        ):
-            raise RuntimeError('Missing filesystem handoff')
+        if not recovery_mode:
+            expected_root = record.get('system') or record['system_device']
+            if (
+                b'ios13.filesystems:' not in raw
+                or ('ios13.root-device: ' + expected_root + ' ').encode() not in raw
+            ):
+                raise RuntimeError('Missing filesystem handoff')
         if (not recovery_mode or record.get('sepfw_relocation_required')) and not new.get('new.SEPFW.address'):
             raise RuntimeError('Missing SEPFW address')
     if recovery_mode:

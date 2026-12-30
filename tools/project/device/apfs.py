@@ -215,14 +215,30 @@ class Apfs:
     def volume_capacity(self) -> int:
         return struct.unpack_from('<I', self._latest_nxsb(), 0xB4)[0]
 
-    def append_volume(self, name: str, *, encrypted: bool = False) -> tuple[int, int, bytes]:
+    def append_volume(self, name: str, *, encrypted: bool = False,
+                      slot: int | None = None,
+                      reserved_slots: tuple[int, ...] | set[int] = ()) -> tuple[int, int, bytes]:
         self.blocks.clear()
         vols = self.volumes()
-        index = max((v[0] for v in vols), default=0) + 1
-        if index > self.volume_capacity():
-            raise RuntimeError('No free APFS volume slot at end of container')
+        used = {v[0] for v in vols}
+        cap = self.volume_capacity()
+        if slot is not None:
+            if slot <= 2 or slot > cap:
+                raise ValueError(f'Invalid APFS volume slot s{slot} (allowed: 3..{cap})')
+            if slot in used:
+                raise RuntimeError(f'Target APFS volume slot {disk_node(slot)} is already occupied')
+            index = slot
+        else:
+            blocked = used | set(reserved_slots)
+            index = max(used, default=0) + 1
+            while index <= cap and index in blocked:
+                index += 1
+            if index > cap:
+                index = next((s for s in range(3, cap + 1) if s not in blocked), None)
+                if index is None:
+                    raise RuntimeError('No free APFS volume slot in container')
         protection = ' -P' if encrypted else ''
-        # Explicit zero-based fsindex preserves any slot holes in the container.
+        # Explicit zero-based fsindex places the volume at the requested/appended slot.
         self.sh(f'/sbin/newfs_apfs -A{protection} -o fsindex={index - 1} '
                 f'-v {shlex.quote(name)} /dev/disk0s1', timeout=180)
         self.blocks.clear()
