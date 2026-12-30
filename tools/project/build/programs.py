@@ -29,6 +29,7 @@ def build_programs(manifest_path: Path, output: Path, *, capabilities: dict | No
     sdk_path = sdk or SDK_SOURCE
     version = ios_version or RELEASE['version']
     sdk_ver = ios_sdk or RELEASE['sdk']
+    major = int(version.split('.')[0])
     caps = capabilities or {}
     linker = shutil.which('ld64.lld')
     if not linker:
@@ -76,10 +77,10 @@ def build_programs(manifest_path: Path, output: Path, *, capabilities: dict | No
         if isinstance(permissions, str):
             entitlements = source_dir / permissions
             sign_entitlement(binary, plistlib.loads(entitlements.read_bytes()),
-                             der=int(version.split('.')[0]) >= 15)
+                             der=major >= 15, modern=major >= 16)
             files.append(entitlements)
         elif isinstance(permissions, dict):
-            sign_entitlement(binary, permissions, der=int(version.split('.')[0]) >= 15)
+            sign_entitlement(binary, permissions, der=major >= 15, modern=major >= 16)
         binary.chmod(0o755)
         built[name] = binary
         files.extend([*inputs, binary])

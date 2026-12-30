@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import plistlib
 import re
-from zipfile import ZipFile
+from zipfile import BadZipFile, ZipFile
 
 from project import ROOT
 
@@ -83,30 +83,23 @@ def firmware_input(key):
 
 
 @lru_cache(maxsize=64)
-def _read_ipsw_manifest(path_str: str, mtime_ns: int, size: int) -> dict:
-    with ZipFile(path_str) as archive:
-        manifest = plistlib.loads(archive.read('BuildManifest.plist'))
-    return {
-        'version': manifest.get('ProductVersion'),
-        'build': manifest.get('ProductBuildVersion'),
-    }
-
-
-def ipsw_metadata(path: Path) -> dict | None:
-    if not path.is_file():
+def _read_ipsw_manifest(path, mtime_ns, size):
+    try:
+        with ZipFile(path) as archive:
+            return plistlib.loads(archive.read('BuildManifest.plist'))
+    except (OSError, KeyError, BadZipFile, plistlib.InvalidFileException):
         return None
-    stat = path.stat()
-    return _read_ipsw_manifest(str(path), stat.st_mtime_ns, stat.st_size)
 
 
-def discover_ipsw(directory: Path, template: str, major: str, version: str | None = None) -> Path | None:
-    if not directory.is_dir():
-        return None
-    pattern = template.format(version=version or f'{major}.*', build='*')
-    matches = sorted(path for path in directory.glob(pattern) if path.is_file())
-    if len(matches) == 1:
-        return matches[0]
-    return None
+def ipsw_manifest(path):
+    if path.is_file():
+        stat = path.stat()
+        return _read_ipsw_manifest(path, stat.st_mtime_ns, stat.st_size)
+
+
+def has_device_class(manifest, board):
+    return any(item['Info']['DeviceClass'].lower() == board.lower()
+               for item in manifest['BuildIdentities'])
 
 
 def validate_ipsw_manifest(manifest: dict, release: dict, ipsw_name: str) -> None:
@@ -122,6 +115,47 @@ def validate_ipsw_manifest(manifest: dict, release: dict, ipsw_name: str) -> Non
         raise ValueError(f"{ipsw_name}: expected iOS {release['major']}.x, got {actual_version or actual_build}")
     if release.get('version_pinned') and actual_version and actual_version != release['version']:
         raise ValueError(f"{ipsw_name}: expected iOS {release['version']}, got {actual_version}")
+
+
+def resolve_source(release, role, *, profile=None, board=None):
+    """Resolve a role, registered source key or inline Rootfs donor against this release."""
+    if board is not None:
+        from project.build.context import board_profile
+        profile = board_profile(board, release['version'])
+    roles = (profile or {}).get('roles', release['roles'])
+    if isinstance(role, dict) and 'role' in role:
+        role = role['role']
+    if isinstance(role, dict):
+        key = role['board']
+        source = {**release['firmware_sources'].get(key, {}), **role}
+        role = 'donor'
+    else:
+        key = roles.get(role, role)
+        source = release['firmware_sources'][key]
+    directory = firmware_directory()
+    template = source.get('archive', '*.ipsw')
+    name = template.format(version=release['version'], build=release['build'] or '*')
+    expected = directory / name
+    overrides = (os.getenv(f'A7_{role.upper()}_IPSW'), os.getenv(f'A7_{key.upper()}_IPSW'), os.getenv('A7_IPSW'))
+    candidates = [Path(p).expanduser() for p in overrides if p] + [expected]
+
+    def matches(path):
+        manifest = ipsw_manifest(path)
+        if not manifest or not has_device_class(manifest, source['board']):
+            return False
+        try:
+            validate_ipsw_manifest(manifest, release, path.name)
+        except ValueError:
+            return False
+        return manifest['ProductVersion'] == release['version'] and (
+            not release['build'] or manifest['ProductBuildVersion'] == release['build'])
+
+    path = next((p for p in candidates if matches(p)), None)
+    if path is None:
+        files = sorted(directory.glob('*.ipsw'), key=lambda p: (not p.match(name), p.name))
+        path = next((p for p in files if matches(p)), None)
+    return dict(source, role=role, key=key, archive=template, version=release['version'],
+                build=release['build'], ipsw=(path or expected).resolve(), present=path is not None)
 
 
 def ios_profile(version=None):
@@ -149,100 +183,56 @@ def ios_profile(version=None):
         for kind in kinds
     }
 
-    mother = defaults['mother']
-    donors = defaults.get('donors', {})
-    fw_dir = firmware_directory()
-    env_ipsw = os.environ.get('A7_IPSW')
-    env_ipsw_path = Path(env_ipsw).expanduser().resolve() if env_ipsw else None
-
-    version_pinned = explicit_version is not None
-    build_pinned = False
-    resolved_version = explicit_version
-    resolved_build = None
-    workspace_subdir = release.get('workspace_subdir')
-    ipsw = env_ipsw_path
-
-    if explicit_version is not None:
-        known = RELEASES.get(explicit_version)
-        if known:
-            resolved_build = known.get('build')
-            build_pinned = bool(resolved_build)
-            if 'workspace_subdir' in known:
-                workspace_subdir = known['workspace_subdir']
-        else:
-            candidate = env_ipsw_path or discover_ipsw(fw_dir, mother['archive'], series_key, explicit_version)
-            if candidate is not None:
-                meta = ipsw_metadata(candidate)
-                if meta is not None:
-                    actual_major = (int(meta['version'].split('.')[0])
-                                    if meta['version'] and meta['version'][0].isdigit()
-                                    else build_ios_major(meta['build']))
-                    if actual_major is not None and actual_major != major:
-                        raise ValueError(
-                            f"{candidate.name}: expected iOS {major}.x, got {meta['version'] or meta['build']}"
-                        )
-                    if meta['version'] and meta['version'] != explicit_version:
-                        raise ValueError(
-                            f"{candidate.name}: expected iOS {explicit_version}, got {meta['version']}"
-                        )
-                    resolved_build = meta['build']
-                if ipsw is None:
-                    ipsw = candidate
-    else:
-        candidate = env_ipsw_path or discover_ipsw(fw_dir, mother['archive'], series_key)
-        if candidate is not None:
-            meta = ipsw_metadata(candidate)
-            if meta is not None:
-                actual_major = (int(meta['version'].split('.')[0])
-                                if meta['version'] and meta['version'][0].isdigit()
-                                else build_ios_major(meta['build']))
-                if actual_major is not None and actual_major != major:
-                    raise ValueError(
-                        f"{candidate.name}: expected iOS {major}.x, got {meta['version'] or meta['build']}"
-                    )
-                resolved_version = meta['version'] or DEFAULT_RELEASES.get(series_key) or f'{series_key}.0'
-                resolved_build = meta['build']
-                known = RELEASES.get(resolved_version)
-                if known and known.get('build') == resolved_build and 'workspace_subdir' in known:
-                    workspace_subdir = known['workspace_subdir']
-                if ipsw is None:
-                    ipsw = candidate
-        if resolved_version is None:
-            resolved_version = DEFAULT_RELEASES.get(series_key) or f'{series_key}.0'
+    release['firmware_sources'] = defaults['firmware_sources']
+    release['roles'] = {**defaults['roles'], **release.get('roles', {})}
+    mother = release['firmware_sources'][release['roles']['kernel']]
+    resolved_version = explicit_version or DEFAULT_RELEASES.get(series_key) or f'{series_key}.0'
+    known = RELEASES.get(resolved_version, {})
+    resolved_build = known.get('build')
+    build_pinned = bool(explicit_version and resolved_build)
+    if not explicit_version or not known:
+        # A series can be selected with only the system archive on disk.
+        sources = release['firmware_sources']
+        candidates = set(firmware_directory().glob('*.ipsw'))
+        for key in (*sources, *release['roles']):
+            if path := os.getenv(f'A7_{key.upper()}_IPSW'):
+                candidates.add(Path(path).expanduser())
+        if os.getenv('A7_IPSW'):
+            candidates = {Path(os.environ['A7_IPSW']).expanduser()}
+        versions = {(m['ProductVersion'], m['ProductBuildVersion']) for path in candidates
+                    if (m := ipsw_manifest(path)) and m['ProductVersion'].split('.')[0] == series_key
+                    and (not explicit_version or m['ProductVersion'] == explicit_version)
+                    and any(has_device_class(m, s['board']) for s in sources.values())}
+        if len(versions) == 1:
+            resolved_version, resolved_build = versions.pop()
             known = RELEASES.get(resolved_version, {})
-            resolved_build = known.get('build')
-            if 'workspace_subdir' in known:
-                workspace_subdir = known['workspace_subdir']
-
-    if ipsw is None:
-        archive = mother['archive'].format(version=resolved_version, build=resolved_build or '*')
-        ipsw = (fw_dir / archive).resolve()
-
+    workspace_subdir = known.get('workspace_subdir', release.get('workspace_subdir'))
     if workspace_subdir is not None:
         release['workspace_subdir'] = workspace_subdir
 
-    return {**release,
-            'major': major,
-            'series': series_key,
-            'darwin_major': release.get('darwin_major') or int(release['darwin'].split('.')[0]),
-            'version': resolved_version,
-            'build': resolved_build,
-            'version_pinned': version_pinned,
-            'build_pinned': build_pinned,
-            'sdk_source': VERSIONS['sdks'][release['sdk']],
-            'ipsw': str(ipsw),
-            'mother_board': mother['board'],
-            'mother_code': mother.get('code', mother['board'].removesuffix('ap').upper()),
-            'donors': donors,
-            'board_registry': defaults.get('board_registry', 'boards/apple/A7.json'),
-            'default_board': defaults.get('default_board', 'n51ap'),
-            'platform_dir': str(platform.relative_to(ROOT)),
-            'patch_dir': defaults.get('patch_dir', f'patches/platforms/{platform_name}'),
-            'config': str(Path('ios') / SERIES_FILES[series_key]),
-            'platform': platform_name,
-            'platform_config': str(platform_config.relative_to(ROOT)),
-            'kernel_configs': ['kernel/configs/default.json', common['kernel_config'],
-                               defaults['kernel_config'], *release.get('kernel_overrides', [])]}
+    release.update({
+        'major': major,
+        'series': series_key,
+        'darwin_major': release.get('darwin_major') or int(release['darwin'].split('.')[0]),
+        'version': resolved_version,
+        'build': resolved_build,
+        'version_pinned': explicit_version is not None,
+        'build_pinned': build_pinned,
+        'sdk_source': VERSIONS['sdks'][release['sdk']],
+        'mother_board': mother['board'],
+        'mother_code': mother['code'],
+        'donors': defaults.get('donors', {}),
+        'board_registry': defaults.get('board_registry', 'boards/apple/A7.json'),
+        'default_board': defaults.get('default_board', 'n51ap'),
+        'platform_dir': str(platform.relative_to(ROOT)),
+        'patch_dir': defaults.get('patch_dir', f'patches/platforms/{platform_name}'),
+        'config': str(Path('ios') / SERIES_FILES[series_key]),
+        'platform': platform_name,
+        'platform_config': str(platform_config.relative_to(ROOT)),
+        'kernel_configs': ['kernel/configs/default.json', common['kernel_config'],
+                           defaults['kernel_config'], *release.get('kernel_overrides', [])]})
+    release['ipsw'] = str(resolve_source(release, 'kernel')['ipsw'])
+    return release
 
 
 def kernel_configuration(release=None):

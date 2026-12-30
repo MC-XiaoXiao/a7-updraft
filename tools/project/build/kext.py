@@ -63,8 +63,17 @@ def kmod_units(info, objects, kmod_dir: Path | None = None):
     return [startup, base / 'c_start.c', base / 'c_stop.c']
 
 
+def _for_ios(entry, key, default=None):
+    variants = entry.get(key + '_by_ios')
+    if variants:
+        major = context.RELEASE['version'].split('.')[0]
+        if major in variants:
+            return variants[major]
+    return entry.get(key, default)
+
+
 def info_plist(entry):
-    return entry['source'] / entry.get('info_plist', 'Info.plist')
+    return entry['source'] / _for_ios(entry, 'info_plist', 'Info.plist')
 
 
 def build_kext(entry, config, directory, abi, *, framework: Path | None = None,
@@ -91,7 +100,7 @@ def build_kext(entry, config, directory, abi, *, framework: Path | None = None,
     paths = dict(root=ROOT, xnu=context.SRC, sdk=sdk_path, headers=kernel_fw / 'Headers',
                  private_headers=kernel_fw / 'PrivateHeaders', generated=directory / 'generated',
                  source=source, output=directory, objects=objects)
-    units = [unit if isinstance(unit, dict) else {'source': unit} for unit in entry['source_units']]
+    units = [unit if isinstance(unit, dict) else {'source': unit} for unit in _for_ios(entry, 'source_units')]
     if profile['generate_kmod']:
         units.extend({'source': path} for path in kmod_units(plist_data, objects, kmod_dir))
     generated_sources = abi.get('generated_sources', {}) if abi else {}
@@ -107,6 +116,8 @@ def build_kext(entry, config, directory, abi, *, framework: Path | None = None,
     def compile_unit(unit):
         if 'binary' in unit:
             path = source / unit['binary']
+            if unit['binary'] in generated_sources:
+                path = directory / 'generated' / generated_sources[unit['binary']]
             obj = Path(profile['object'].format(**paths, stem=path.stem, unit=path.name))
             unit_log = objects / (path.name + '.log')
             vtable_asm = objects / (path.name + '.vtables.S')
@@ -130,7 +141,7 @@ def build_kext(entry, config, directory, abi, *, framework: Path | None = None,
             flags.extend(profile['cxx' if cpp else 'c'])
         for option in unit.get('options', []):
             flags.extend(config['options'][option])
-        flags.extend(entry.get('cflags', []))
+        flags.extend(_for_ios(entry, 'cflags', []))
         flags.extend(unit.get('cflags', []))
         flags = [flag.format(**paths) for flag in flags]
         includes = unit.get('include_dirs', profile.get('include_dirs', []))

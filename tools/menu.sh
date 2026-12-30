@@ -591,7 +591,7 @@ menu_custom_version() {
             menu_printf '\nError: %s\n' '\n错误: %s\n' "$err" >&2
         fi
         printf '\n'
-        ask "$(menu_tr "Enter iOS version (13 / 14 / 15 supported, blank to go back)" "请输入 iOS 版本号 (支持 13 / 14 / 15，留空返回)")" "" || return 1
+        ask "$(menu_tr "Enter iOS version (13 / 14 / 15 / 16 supported, blank to go back)" "请输入 iOS 版本号 (支持 13 / 14 / 15 / 16，留空返回)")" "" || return 1
         raw="${REPLY#"${REPLY%%[![:space:]]*}"}"
         raw="${raw%"${raw##*[![:space:]]}"}"
         if [[ -z "$raw" ]]; then

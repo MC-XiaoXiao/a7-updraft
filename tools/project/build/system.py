@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import shutil
+import subprocess
 from stat import S_IMODE
 import struct
 import tarfile
@@ -19,7 +20,7 @@ import tempfile
 
 from project import ROOT
 from project.build.context import DEFAULT_BOARD, board_profile, firmware_directory, firmware_input, ios_profile, target_workspace
-from project.build.releases import discover_ipsw
+from project.build.releases import resolve_source
 
 
 @dataclass(frozen=True)
@@ -162,47 +163,39 @@ def system_configuration(board: str = DEFAULT_BOARD, ios: str | None = None) -> 
                                             if name in config['groups'])
     config['default_groups'].extend(release.get('system_default_groups', []))
     config['default_groups'] = list(dict.fromkeys(config['default_groups']))
-    donors = release.get('donors', {})
-    phone = donors.get('phone', {})
-    ios12 = donors.get('ios12', {})
-    fw_dir = firmware_directory()
-    phone_template = phone.get('archive', '')
-    if phone_template:
-        phone_archive = phone_template.format(version=release['version'], build=release['build'] or '*')
-        if 'rootfs_manifest' not in profile and not (fw_dir / phone_archive).is_file():
-            discovered = discover_ipsw(fw_dir, phone_template, release['series'],
-                                       release['version'] if release.get('version_pinned') else None)
-            if discovered is not None:
-                phone_archive = discovered.name
-    else:
-        phone_archive = ''
+    ios12 = release['donors']['ios12']
     fields = {**release, **profile,
-              'major': release['major'],
-              'series': release['series'],
               'build': release['build'] or release['version'],
-              'phone_donor_board': phone.get('board', ''),
-              'phone_donor_code': phone.get('code', ''),
-              'phone_donor_archive': phone_archive,
-              'ios12_build': ios12.get('build', ''),
-              'ios12_phone_archive': ios12.get('phone_archive', ''),
+              'ios12_build': ios12['build'],
+              'ios12_phone_archive': ios12['phone_archive'],
               'platform_workspace': target_workspace(Path('build') / release['platform'], ios),
-              'firmware_directory': fw_dir}
+              'firmware_directory': firmware_directory()}
+    for role in profile['roles']:
+        source = resolve_source(release, role, profile=profile)
+        fields.update({f'{role}_{key}': value for key, value in source.items()})
+        config['sources'].setdefault(role, dict(type='ipsw', path=str(source['ipsw']),
+                                                board=source['board'], build=release['build']))
     variables = _expand(config.pop('variables'), fields)
     return _expand(config, {**variables, **fields})
 
 
 def configuration_digest(board: str = DEFAULT_BOARD, ios: str | None = None,
-                         config: dict | None = None) -> str:
+                         config: dict | None = None, selected: list[str] | None = None) -> str:
     """Hash the resolved System configuration, local inputs, and edit logic for cache invalidation."""
     resolved = system_configuration(board, ios) if config is None else config
     hasher = hashlib.sha256()
     hasher.update(json.dumps(resolved, sort_keys=True, default=str).encode())
-    for helper in ('system_edits.py', 'jetsam.py'):
+    groups = resolved.get('groups', {})
+    helpers = ['system_edits.py', 'jetsam.py']
+    if 'virtualaudio' in (selected or resolved.get('default_groups', ())):
+        helpers.append('virtualaudio.py')
+    if any(groups[name].get('translate_arm64e') for name in selected or resolved.get('default_groups', ())):
+        helpers.append('arm64e.py')
+    for helper in helpers:
         path = Path(__file__).with_name(helper)
         if path.is_file():
             hasher.update(path.read_bytes())
     sources = resolved.get('sources', {})
-    groups = resolved.get('groups', {})
     used_sources: set[str] = set()
     manifests: set[Path] = set()
     for gname in resolved.get('default_groups', ()):
@@ -386,7 +379,7 @@ def build(board: str, config: dict, output: Path, selected: list[str], overrides
         opened = {}
         provenance = {}
 
-        def open_source(alias, roots):
+        def open_source(alias, roots, component='OS'):
             spec = sources[alias]
             source = overrides[alias].resolve() if alias in overrides else source_path(spec)
             kind = spec['type']
@@ -397,17 +390,17 @@ def build(board: str, config: dict, output: Path, selected: list[str], overrides
                     kind = 'ipsw'
                 else:
                     kind = 'tar' if tarfile.is_tarfile(source) else 'file'
-            elif alias == 'phone' and not source.exists() and 'rootfs_manifest' in profile:
-                manifest = rootfs.load_rootfs_manifest(profile, release)
-                if all(any(path == base or path.startswith(base + '/') for base in manifest['copy'])
-                       for path in roots):
-                    source = rootfs.ensure_donor_tar(profile, release)
-                    kind = 'tar'
-            key = (alias, tuple(roots)) if kind == 'ipsw' else alias
+            key = (alias, component, tuple(roots)) if kind == 'ipsw' else (alias, component)
             if key not in opened:
                 if kind == 'ipsw':
                     extracted = pending / f'source-{len(opened)}.tar'
-                    rootfs.extract(source, spec['board'], roots, extracted)
+                    if alias == 'target' or alias in overrides or source.is_file():
+                        rootfs.extract(source, spec['board'], roots, extracted, component=component)
+                    else:
+                        auxiliary = resolve_source(release, spec.get('role', alias), profile=profile)
+                        with extracted.open('wb') as stream:
+                            subprocess.run([*rootfs.source_command(auxiliary, component=component), '-tar', *roots],
+                                           stdout=stream, check=True)
                     opened[key] = inputs.enter_context(tarfile.open(extracted))
                 else:
                     opened[key] = inputs.enter_context(tarfile.open(source)) if kind == 'tar' else source
@@ -420,7 +413,8 @@ def build(board: str, config: dict, output: Path, selected: list[str], overrides
 
         def read(alias, path):
             selection = {'paths': [path]}
-            file, = group_files(open_source(alias, _roots(selection)), selection)
+            source = open_source(alias, _roots(selection), sources[alias].get('component', 'OS'))
+            file, = group_files(source, selection)
             return file
 
         def current_file(path, alias):
@@ -440,15 +434,31 @@ def build(board: str, config: dict, output: Path, selected: list[str], overrides
             applied_groups.append(name)
             if name == 'camera' and release.get('camera_h264h4_encoder'):
                 from project.build.camera import ENCODER, ENCODER_SOURCE, build_encoder
-                encoder = build_encoder(pending)
+                encoder = build_encoder(pending, release)
                 donor = release['donors']['ios12']
                 provenance['h264h4'] = {'path': str(ENCODER_SOURCE), 'build': donor['build']}
                 stage(name, 'h264h4', directory_file(encoder, {'path': ENCODER}))
             if 'source' in group:
                 for selection in _source_groups(group):
                     alias = selection['source']
-                    source = open_source(alias, _roots(selection))
+                    component = selection.get('component', sources[alias].get('component', 'OS'))
+                    source = open_source(alias, _roots(selection), component)
                     for file in group_files(source, selection):
+                        if release['major'] >= 16 and file.member.name in (
+                                'usr/libexec/wifiFirmwareLoaderLegacy', 'usr/libexec/oscard'):
+                            from project.build.binary_patch import resign_der_entitlements
+                            loader = file.stage(pending / 'loader')
+                            file = system_edits.with_contents(file, resign_der_entitlements(loader, modern=True))
+                        if group.get('translate_arm64e') and file.member.isfile():
+                            from project.build import arm64e
+                            staged = file.stage(pending / 'arm64e')
+                            with staged.open('rb') as stream:
+                                head = stream.read(8)
+                            if arm64e.is_macho(head):
+                                staged.chmod(0o600)
+                                report = arm64e.translate_macho_file(staged, resign=True, page_shift=12)
+                                if report.action != 'unchanged':
+                                    file = system_edits.with_contents(file, staged.read_bytes())
                         stage(name, alias, file)
             for index, change in enumerate(group.get('changes', [])):
                 alias = change['source']
@@ -492,7 +502,7 @@ def build(board: str, config: dict, output: Path, selected: list[str], overrides
         with archive.open('rb') as stream:
             digest = hashlib.file_digest(stream, 'sha256').hexdigest()
         result = {'board': board, 'ios': release['version'], 'build': release['build'],
-                  'config_sha256': configuration_digest(board, ios, config),
+                  'config_sha256': configuration_digest(board, ios, config, selected),
                   'groups': applied_groups, 'sources': provenance,
                   'archive': str(output / archive.name), 'installation_performed': False,
                   'archive_sha256': digest, 'files': entries}

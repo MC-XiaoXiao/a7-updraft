@@ -1,14 +1,14 @@
 from pathlib import Path
 
 from project.analysis import armv8
-from project.analysis.smartio import BUNDLE, COMPONENT, FIRMWARE_SIZE, _audit, _host, layout, need
+from project.analysis.smartio import COMPONENT, FIRMWARE_SIZE, HOSTS, _audit, _host, host_bundle, layout, need
 from project.build.firmware import load
 
 
 def apply(path: Path, source: Path) -> dict:
     data, kernel, images = armv8.context(path)
-    need(BUNDLE in images, 'native SmartIO provider is missing')
-    host = _host(source)
+    need(HOSTS.keys() & images.keys(), 'native SmartIO provider is missing')
+    host = _host(source, host_bundle(images))
     before = _audit(data, kernel, images, host)
     need(not before['applied'], 'firmware already replaced')
     section, changes = layout(data, kernel, images)

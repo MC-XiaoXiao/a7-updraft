@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 from contextlib import ExitStack
 import hashlib
 import json
@@ -15,7 +16,7 @@ from project.build import context
 from project.build.binary_patch import ALGORITHMS, der_entitlements, sign, signature_location
 from project.build.context import DEFAULT_BOARD, board_profile
 from project.build.signing import overlay_trustcache
-from project.build.system import _manifest_records, _roots, group_files, system_configuration
+from project.build.system import _manifest_records, _roots, group_files, source_path, system_configuration
 from project.dyld.image import LC_CODE_SIGNATURE, LC_SEGMENT_64, align, commands
 
 
@@ -59,6 +60,10 @@ def stage_firmware(resources: Path, directory: Path, board: str = DEFAULT_BOARD)
 
 def sign_legacy_loader_der(path: Path) -> bytes:
     """Add a DER slot to the donor's CodeDirectory while retaining its XML."""
+    if context.RELEASE['major'] >= 16:
+        from project.build.binary_patch import resign_der_entitlements
+        return resign_der_entitlements(path, modern=True)
+
     data = bytearray(path.read_bytes())
     offset, capacity = signature_location(data)
     magic, _, count = struct.unpack_from('>III', data, offset)
@@ -133,6 +138,10 @@ def stage_userspace(source: Path, directory: Path) -> dict:
     framework_paths = ['-F' + str(sdk / 'System/Library/PrivateFrameworks')]
     framework_paths[:0] = ['-F' + str(ROOT / path)
                           for path in context.RELEASE.get('wifi_sdk_framework_paths', [])]
+    if context.RELEASE['build'] == '21H16':
+        # SDK 17.5 omits CoreCaptureControl. Its two loader exports still
+        # have the install name and signatures in the bundled arm64 stub.
+        framework_paths.append('-F' + str(ROOT / 'drivers/wifi/userspace/sdk/ios15'))
     commands = [
         ['clang', '-target', 'arm64-apple-ios13.0', '-c', str(assembly),
          '-o', str(generated / 'imports.o')],
@@ -178,3 +187,18 @@ def package_system(records: list[dict], directory: Path) -> dict:
               'scope': 'Offline staging only; preserves per-device syscfg calibration and MAC sources'}
     (directory / 'system-files.json').write_text(json.dumps(record, indent=2) + '\n')
     return record
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description='Package board Wi-Fi firmware and the legacy loader.')
+    parser.add_argument('--board', default=DEFAULT_BOARD)
+    parser.add_argument('--output-directory', type=Path)
+    args = parser.parse_args(argv)
+    config = system_configuration(args.board)
+    output = args.output_directory or ROOT / board_profile(args.board)['workspace'] / 'wifi'
+    sources = config['sources']
+    resources = source_path(sources[config['groups']['wifi']['source']])
+    records = [stage_firmware(resources, output, args.board),
+               stage_userspace(source_path(sources['wifi-userspace']), output)]
+    print(json.dumps(package_system(records, output), indent=2))
+    return 0

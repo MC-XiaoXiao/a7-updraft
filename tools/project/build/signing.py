@@ -54,7 +54,8 @@ def code_directory_hashes(data: bytes) -> list[bytes]:
     return hashes
 
 
-def overlay_trustcache(overlay: Path, *, extra_entries: dict[str, list[bytes]] | None = None) -> tuple[bytes, dict]:
+def overlay_trustcache(overlay: Path, *, extra_entries: dict[str, list[bytes]] | None = None,
+                       version: int = 1) -> tuple[bytes, dict]:
     entries = set()
     files = {}
     with tarfile.open(overlay) as archive:
@@ -68,12 +69,14 @@ def overlay_trustcache(overlay: Path, *, extra_entries: dict[str, list[bytes]] |
         if hashes:
             entries.update(hashes)
             files[name] = [entry[:20].hex() for entry in hashes]
+    if version == 2:
+        entries = {entry.ljust(24, b'\0') for entry in entries}
     packed = b''.join(sorted(entries))
-    module = struct.pack('<I16sI', 1, hashlib.sha256(packed).digest()[:16], len(entries)) + packed
+    module = struct.pack('<I16sI', version, hashlib.sha256(packed).digest()[:16], len(entries)) + packed
     return module, files
 
 
-def sign_cache(data: bytes, signature: bytes) -> bytes:
+def sign_cache(data: bytes, signature: bytes, page_shift: int | None = None) -> bytes:
     """Rebuild stock detached CodeDirectory page hashes, retaining special slots."""
     magic, _, count = struct.unpack_from('>III', signature)
     if magic != 0xfade0cc0:
@@ -88,6 +91,8 @@ def sign_cache(data: bytes, signature: bytes) -> bytes:
             hash_size, algorithm, _, page = blob[36:40]
             digest = {1: 'sha1', 2: 'sha256', 3: 'sha256', 4: 'sha384'}[algorithm]
             header = bytearray(blob[:hash_offset])
+            if page_shift is not None:
+                page = header[39] = page_shift
             pages = b''.join(hashlib.new(digest, data[p:p + (1 << page)]).digest()[:hash_size]
                              for p in range(0, len(data), 1 << page))
             struct.pack_into('>I', header, 4, len(header) + len(pages))
@@ -106,7 +111,35 @@ def sign_cache(data: bytes, signature: bytes) -> bytes:
     return struct.pack('>III', magic, cursor, len(blobs)) + index + payload
 
 
-def sign_entitlement(binary: Path, entitlements: dict | None = None, *, der: bool = False) -> None:
+def resign_macho_page_size(data: bytes, page_shift: int = 12) -> bytes:
+    """Re-sign a thin Mach-O or dyld cache member, growing its signature if needed."""
+    from project.dyld.image import LC_CODE_SIGNATURE, LC_SEGMENT_64, align, commands
+
+    cache = data[:4] == b'dyld'
+    offset, capacity = struct.unpack_from('<QQ', data, 40) if cache else signature_location(data)
+    original = data[offset:offset + capacity]
+    pages = memoryview(data)[:offset]
+    signature = sign_cache(pages, original, page_shift)
+    if len(signature) > capacity:
+        pages = bytearray(pages)
+        capacity = align(len(signature), 0x4000 if cache else 16)
+        if cache:
+            struct.pack_into('<Q', pages, 48, capacity)
+        else:
+            for pos, command, _ in commands(pages):
+                if command == LC_CODE_SIGNATURE:
+                    struct.pack_into('<I', pages, pos + 12, capacity)
+                if command == LC_SEGMENT_64 and pages[pos + 8:pos + 24].rstrip(b'\0') == b'__LINKEDIT':
+                    start, = struct.unpack_from('<Q', pages, pos + 40)
+                    size = offset + capacity - start
+                    struct.pack_into('<Q', pages, pos + 32, align(size))
+                    struct.pack_into('<Q', pages, pos + 48, size)
+        # The signature size itself is covered by the first code slot.
+        signature = sign_cache(pages, original, page_shift)
+    return b''.join((pages, signature.ljust(capacity, b'\0')))
+
+
+def sign_entitlement(binary: Path, entitlements: dict | None = None, *, der: bool = False, modern: bool = False) -> None:
     """Add entitlements to an lld ad-hoc image; default to the touch SPI."""
     data = bytearray(binary.read_bytes())
     offset, capacity = signature_location(data)
@@ -128,7 +161,7 @@ def sign_entitlement(binary: Path, entitlements: dict | None = None, *, der: boo
     blob = struct.pack('>II', 0xfade7171, len(entitlement) + 8) + entitlement
     blobs = [(5, blob)]
     if der:
-        encoded = der_entitlements(permissions)
+        encoded = der_entitlements(permissions, modern=modern)
         blobs.append((7, struct.pack('>II', 0xfade7172, len(encoded) + 8) + encoded))
     special = blobs[-1][0]
     cd[hash_offset:hash_offset] = bytes(special * hash_size)

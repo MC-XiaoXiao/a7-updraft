@@ -1,4 +1,4 @@
-"""Prepare USB boot assets for iOS 13 System/Data volumes."""
+"""Prepare USB boot assets for iOS System/Data volumes."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -72,6 +72,9 @@ def filesystem_fragment(donor: bytes, *, system_device: str | None = None,
         raise ValueError('unexpected bytes after donor DeviceTree')
     filesystems, environments = tree.child('filesystems'), tree.child('osenvironments')
     fstab = filesystems.child('fstab')
+    for node in filesystems.children:
+        if node.name == 'fstab-ephemeral-diag-data':
+            node.children = [child for child in node.children if child.name != 'baseband-vol']
     # N51 has no separate Baseband-Data/xART/Update APFS volumes. Do not
     # introduce mounts that could wait indefinitely or select SystemA/DataA.
     fstab.children = [n for n in fstab.children
@@ -96,19 +99,62 @@ def filesystem_fragment(donor: bytes, *, system_device: str | None = None,
     return encode(Node({'name': b'device-tree\0'}, [filesystems, environments]))
 
 
+def _trust_format(module: bytes) -> tuple[int, int]:
+    if len(module) < 24:
+        raise ValueError('truncated trust cache')
+    version, _, count = struct.unpack_from('<I16sI', module)
+    if version not in (0, 1, 2) or len(module) != 24 + count * (20 + 2 * version):
+        raise ValueError('unsupported serialized trust cache')
+    return version, 20 + 2 * version
+
+
+def merge_trustcache_v2(modules: list[bytes]) -> bytes:
+    """Keep the newest entry format for each cdhash, including v2 constraints."""
+    entries = {}
+    for module in sorted(modules, key=lambda raw: struct.unpack_from('<I', raw)[0]):
+        version, width = _trust_format(module)
+        padding = (b'\x02\0\0\0', b'\0\0', b'')[version]
+        for start in range(24, len(module), width):
+            entry = module[start:start + width] + padding
+            entries[entry[:20]] = entry
+    packed = b''.join(sorted(entries.values()))
+    return struct.pack('<I16sI', 2, hashlib.sha256(packed).digest()[:16], len(entries)) + packed
+
+
 def trust_container(modules: list[bytes]) -> bytes:
     cursor = 4 + 4 * len(modules)
     offsets = []
     for module in modules:
-        if len(module) < 24:
-            raise ValueError('truncated trust cache')
-        version, = struct.unpack_from('<I', module)
-        count, = struct.unpack_from('<I', module, 20)
-        if version not in (0, 1) or len(module) != 24 + count * (20 if version == 0 else 22):
-            raise ValueError('unsupported serialized trust cache')
+        _trust_format(module)
         offsets.append(cursor)
         cursor += len(module)
     return struct.pack('<' + 'I' * (len(offsets) + 1), len(offsets), *offsets) + b''.join(modules)
+
+
+CRYPTEX_TRUST_CACHES = ('Cryptex1,SystemTrustCache', 'Cryptex1,AppTrustCache')
+
+
+def extract_boot_assets(archive, manifest: dict, directory: Path, img4: Path, major: int) -> dict[str, Path]:
+    assets = {}
+    components = ('DeviceTree', 'StaticTrustCache')
+    if major >= 16:
+        components += CRYPTEX_TRUST_CACHES
+    for key in components:
+        name = key.replace(',', '')
+        packed, raw = directory / (name + '.im4p'), directory / (name + '.raw')
+        packed.write_bytes(archive.read(manifest[key]['Info']['Path']))
+        subprocess.run([str(img4), '-i', str(packed), '-o', str(raw)], check=True, capture_output=True)
+        assets[packed.name] = packed
+        assets[raw.name] = raw
+    return assets
+
+
+def boot_trustcache(directory: Path, overlay: bytes, major: int) -> bytes:
+    static = (directory / 'StaticTrustCache.raw').read_bytes()
+    if major >= 16:
+        cryptex = [(directory / (key.replace(',', '') + '.raw')).read_bytes() for key in CRYPTEX_TRUST_CACHES]
+        return trust_container([merge_trustcache_v2([static, *cryptex, overlay])])
+    return trust_container([static, overlay])
 
 
 def installation_fragment(donor: bytes, system_device: str, data_device: str) -> bytes:
@@ -122,31 +168,28 @@ def prepare(directory: Path, kernelcache: Path, *, ipsw: Path, cpu_idle_callback
             overlay_trustcache: Path | None = None,
             system_device: str = 'disk0s1s3', data_device: str = 'disk0s1s4') -> dict:
     from project.build.context import DEFAULT_BOARD, DEPS, board_profile
-    from project.build.releases import ios_profile, validate_ipsw_manifest
-    from project.device.flash import build_boot_args
+    from project.build.releases import ios_profile, resolve_source, validate_ipsw_manifest
+    from project.device.flash import _runtime_apfs_device, build_boot_args
 
     release = ios_profile(ios)
+    major = release['major']
     profile = board_profile(board or DEFAULT_BOARD, ios)
+    system = resolve_source(release, 'system', profile=profile)
     img4 = DEPS / 'sshrd/Linux/img4'
     with zipfile.ZipFile(ipsw) as archive:
         manifest = plistlib.loads(archive.read('BuildManifest.plist'))
         validate_ipsw_manifest(manifest, release, ipsw.name)
         identity = next(i for i in manifest['BuildIdentities']
-                        if i['Info']['DeviceClass'] == release['mother_board'])
-        raw = {}
-        for key in ('DeviceTree', 'StaticTrustCache'):
-            packed = directory / (key + '.im4p')
-            packed.write_bytes(archive.read(identity['Manifest'][key]['Info']['Path']))
-            output = directory / (key + '.raw')
-            subprocess.run([str(img4), '-i', str(packed), '-o', str(output)], check=True,
-                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-            raw[key] = output.read_bytes()
+                        if i['Info']['DeviceClass'] == system['board'])
+        assets = extract_boot_assets(archive, identity['Manifest'], directory, img4, major)
+    system_device = _runtime_apfs_device(system_device, major)
+    data_device = _runtime_apfs_device(data_device, major)
     fragment = directory / 'ios13-dt-fragment.bin'
-    fragment.write_bytes(installation_fragment(raw['DeviceTree'], system_device, data_device))
+    fragment.write_bytes(installation_fragment(assets['DeviceTree.raw'].read_bytes(), system_device, data_device))
     overlay = overlay_trustcache or ROOT / profile['workspace'] / 'system/system-overlay.trustcache'
     trust = directory / 'boot.trustcache'
-    trust.write_bytes(trust_container([raw['StaticTrustCache'], overlay.read_bytes()]))
-    bootargs = build_boot_args(release['major'], system_device, 'debug', cpus=cpus)
+    trust.write_bytes(boot_trustcache(directory, overlay.read_bytes(), major))
+    bootargs = build_boot_args(major, system_device, 'debug', cpus=cpus)
     if cpu_idle_callbacks:
         bootargs = bootargs.replace('jtag=1', 'jtag=0')
     (directory / 'boot-args.txt').write_text(bootargs + '\n')

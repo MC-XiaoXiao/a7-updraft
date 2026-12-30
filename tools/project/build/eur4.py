@@ -2,7 +2,7 @@
 from bisect import bisect_right
 import struct
 
-from project.build.cellular import (BBU, COMM, Cave, Unwind, branch, calls,
+from project.build.cellular import (BBU, COMM, MCOMMAND, Cave, Unwind, branch, calls,
                                     exception, factory, frame, imm, lea, movw, ptr, ref, words)
 from project.build.commcenter import compact_lsda, far_tail
 from project.build.graphics_patch import _symbol_tables
@@ -26,8 +26,8 @@ def personality(cache, base, raw):
         return ptr(cache, base + struct.unpack_from('<I', raw, off)[0])
 
 
-def padding(cache, bb):
-    """Find zero-fill outside load commands and sections in this RX cache member.
+def padding(cache, bb, split=False):
+    """Find zero-fill outside load commands and sections in branch range.
     Only images with the same C++ personality can carry donor landing pads.
     """
     index, _ = cache.location(bb.base)
@@ -39,7 +39,9 @@ def padding(cache, bb):
         data.update((s['vm'], s['vm'] + s['size']) for s in segments
                     if s['name'] not in ('__TEXT', '__LINKEDIT') and s['size'])
         if (addr in (bb.base, cache.images[COMM]) or addr in addresses or abs(addr - bb.base) >= 0x7800000
-                or cache.location(addr)[0] != index):
+                or (not split and cache.location(addr)[0] != index)
+                or (split and (addr == cache.images[MCOMMAND] or
+                               not bb.base - 0x4000000 < addr < bb.base + 0x3f00000))):
             continue
         text = [s for s in sections if s['segment'] == '__TEXT' and s['size']]
         uw = next((s for s in text if s['name'] == '__unwind_info'), None)
@@ -125,7 +127,11 @@ def source_abi(bb, sources, last):
     mi = next(t for _, t in calls(bb.code(dsp)) if t in bb.refs['BBUEURMIImage'])
     elf = next(t for t in bb.refs['BBUEURELFImage'] if any(op == 'stp' and arg == 'x8, x1, [x0]'
                for _, op, arg in bb.code(t)) and any(op == 'str' and arg.startswith('w2, [x0,') for _, op, arg in bb.code(t)))
-    hctor, copyhash = sorted(bb.refs['BBUEUR4HashData'])
+    if '__ZN15BBUEUR4HashDataC1EPhS0_S0_S0_S0_S0_S0_' in bb.symbols:
+        hctor = bb.function('__ZN15BBUEUR4HashDataC1E')
+        copyhash = bb.function('__ZN17BBUEUR4Programmer17handleHashesQuery')
+    else:
+        hctor, copyhash = sorted(bb.refs['BBUEUR4HashData'])
     size = next(imm(arg) for pc, op, arg in reversed(bb.code(copyhash))
                 if pc < bb.refs['BBUEUR4HashData'][copyhash] and op == 'mov' and arg.startswith('w0, #'))
     return dict(ctor=ctor, dtor=dtor, load=load, contains=contains, create=create, add=add, save=save,
@@ -147,6 +153,10 @@ def target_symbols(cache, bb, abi):
         return local_symbols(cache)
     from project.build.macho_locations import Image
     symbols = cache.image('/usr/lib/libc++.1.dylib').exports()
+    if '_gBBULogVerbosity' in bb.symbols:
+        symbols.update(bb.symbols)
+        symbols['__put_character_sequence'] = bb.function('__ZNSt3__124__put_character_sequence')
+        return symbols
     view = Image(bb.image.data)
     put = view.anchors({'put': {'fingerprint':
         'd101c3ff a90267fa a9035ff8 a90457f6 a9054ff4 a9067bfd 910183fd aa0203f5 aa0103f4 aa0003f3'}})['put']
@@ -191,9 +201,9 @@ def raw_lsda(binary, start):
 
 class SourceLinker:
     """Lay out complete donor functions before resolving their calls and data references."""
-    def __init__(self, cache, bb, old, abi, getters):
+    def __init__(self, cache, bb, old, abi, getters, split=False):
         self.bb, self.old, self.abi = bb, old, abi
-        self.caves, self.vt = padding(cache, bb)
+        self.caves, self.vt = padding(cache, bb, split)
         self.caves.sort(key=lambda c: (abs(c.base - bb.base), c.base))
         self.names = local_symbols(old.image.cache)
         self.names.update(old.stubs)
@@ -279,6 +289,9 @@ class SourceLinker:
             '__ZN18BBUEURUpdateSource10saveImages': abi['save_images'],
             '__ZN15BBUUpdateSourceC2': abi['ctor'], '__ZN15BBUUpdateSourceD2': abi['dtor'],
             '__ZN15BBUUpdateSource11loadOptions': abi['load']}
+        if '___clang_call_terminate' in bb.symbols:
+            functions['___clang_call_terminate'] = bb.symbols['___clang_call_terminate']
+            functions['__ZN10BBUZipFileD1Ev'] = bb.symbols['__ZN10BBUZipFileD1Ev']
         for n, a in self.names.items():
             if n.startswith('__ZTVNSt3__120__shared_ptr_pointerIP10BBUZipFile'):
                 self.data[a] = abi['shared']
@@ -286,6 +299,8 @@ class SourceLinker:
                 for name, target in self.getters.items():
                     if f'get{name}Type' in n:
                         self.targets[a] = target
+            if a in self.targets and n.startswith('__ZNK18BBUEURUpdateSource'):
+                continue
             if n in bb.stubs:
                 self.targets[a] = bb.stubs[n]
             elif n in self.native and a not in self.blocks:
@@ -399,16 +414,23 @@ class SourceLinker:
         return first, second
 
 
-def update_sources(cache, donor, bb, cave, sites):
+def update_sources(cache, donor, bb, cave, sites, *, split_selectors=False):
     sources = sorted(sites.keys() & bb.refs['BBUEUR16UpdateSource'].keys())
-    getters, last, edits = selectors(bb, sites, cave)
-    yield from edits
+    if split_selectors:
+        getters = {}
+        cave.unwind.add(cave.pc, 0x02000000)
+        for i, name in enumerate(('SBL', 'RPM', 'APPS', 'DSP1', 'DSP2', 'DSP3'), 1):
+            getters[name] = cave.emit(words(movw(0, 0x4000 + i), 0xd65f03c0))
+        last = bb.function('__ZNK18BBUEURUpdateSource17getXblSupportType')
+    else:
+        getters, last, edits = selectors(bb, sites, cave)
+        yield from edits
     abi = source_abi(bb, sources, last)
-    link = SourceLinker(cache, bb, donor, abi, getters)
+    link = SourceLinker(cache, bb, donor, abi, getters, split_selectors)
     link.relocate()
     size = imm(donor.code(donor.slot('BBUEUR4UpdateSource', 3))[0][2]) + 8 + link.shift
     for fn, ctor in zip(sources, link.constructors(cave)):
-        yield factory(bb, cave, fn, sites[fn], size, ctor, (0, None, 1))
+        yield factory(bb, cave, fn, sites[fn], size, ctor, (0, None, 1), selector=split_selectors)
     for host in link.caves:
         if host.data:
             yield from host.finish()

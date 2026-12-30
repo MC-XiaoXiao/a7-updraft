@@ -17,7 +17,7 @@ def with_contents(file: SystemFile, contents: bytes | Path) -> SystemFile:
     return SystemFile(member, contents)
 
 
-def _edit_plist(change, original, current_file, read):
+def _edit_plist(change, original, current_file, read, ios):
     path = original.member.name
     data = original.data
     baseline = plistlib.loads(data)
@@ -86,7 +86,8 @@ def _edit_plist(change, original, current_file, read):
         from project.build.debug_shell import sign_cache
 
         signature = current_file(path + '.sig', change['source'])
-        patched = sign_cache(data, signature.data) if changed else signature.data
+        page_shift = 12 if int(ios.split('.')[0]) >= 16 else None
+        patched = sign_cache(data, signature.data, page_shift) if changed else signature.data
         result.append(with_contents(signature, patched))
     for path in change.get('emit_jobs', []):
         member = read(change['source'], path).member
@@ -114,13 +115,29 @@ def _materialize(file: SystemFile, directory: Path) -> Path:
 def apply(change, original, current_file, read, workspace, ios):
     kind = change['type']
     if kind == 'plist':
-        return _edit_plist(change, original, current_file, read)
+        return _edit_plist(change, original, current_file, read, ios)
     if kind == 'jetsam':
         return _edit_jetsam(change, original, read)
 
     source = _materialize(original, workspace / 'input')
     target = workspace / 'output' / original.member.name
     target.parent.mkdir(parents=True, exist_ok=True)
+    if kind == 'virtualaudio':
+        from project.build.binary_patch import sign
+        from project.build.virtualaudio import patch
+
+        data = patch(source.read_bytes(), change['board'])
+        if data is None:
+            return []
+        target.write_bytes(data)
+        sign(target, page_shift=12)
+        return [with_contents(original, target)]
+    if kind == 'entitlements':
+        from project.build.binary_patch import sign
+
+        target.write_bytes(source.read_bytes())
+        sign(target, lambda values: values.update(change['set']), page_shift=12)
+        return [with_contents(original, target)]
     profile = ROOT / change['profile']
     if kind == 'watch-gallery':
         from project.build.watch_gallery import patch_cache

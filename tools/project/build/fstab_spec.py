@@ -106,7 +106,11 @@ def patch(data: bytes) -> bytes:
     return bytes(result)
 
 
-def build_fstab_spec_overlay(ipsw: Path, output_dir: Path, board='j96ap') -> dict:
+def build_fstab_spec_overlay(ipsw: Path, output_dir: Path, board=None) -> dict:
+    if board is None:
+        from project.build.context import RELEASE, board_profile
+        from project.build.releases import resolve_source
+        board = resolve_source(RELEASE, 'system', profile=board_profile())['board']
     output_dir.mkdir(parents=True, exist_ok=True)
     overlay = output_dir / 'overlay.tar'
     trust = output_dir / 'overlay.trustcache'
@@ -136,5 +140,5 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('ipsw', type=Path)
     parser.add_argument('output_dir', type=Path)
-    parser.add_argument('--board', default='j96ap')
+    parser.add_argument('--board')
     print(json.dumps(build_fstab_spec_overlay(**vars(parser.parse_args())), indent=2))

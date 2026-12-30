@@ -63,10 +63,15 @@ class Binary:
         self.read = image.read
         self.starts = list(function_starts(image.data))
         self.stubs = {s: a for a, s in stub_symbols(image.data).items()}
+        self.eur4_selector = self.stubs.get(RADIO)
         self.symbols = {n: row['address'] for n, row in image.symbols().items() if row['address']}
         self.sections = {(s['segment'], s['name']): s for s in image.sections}
         sec = self.sections['__TEXT', '__unwind_info']
         self.unwind = Unwind(self.base, sec['address'], self.read(sec['address'], sec['size']))
+
+    def function(self, prefix):
+        address, = {a for s, a in self.symbols.items() if s.startswith(prefix)}
+        return address
 
     def code(self, pc):
         end = self.starts[bisect_right(self.starts, pc)]
@@ -251,7 +256,7 @@ def instance_size(binary, ctor):
     return (end + 7) & ~7
 
 
-def factory(bb, cave, function, radio_call, size, ctor, arguments):
+def factory(bb, cave, function, radio_call, size, ctor, arguments, *, selector=False):
     code = bb.code(function)
     saved = {int(arg.split(', x')[1]): int(arg.split(',')[0][1:])
              for pc, op, arg in code if pc < radio_call and op == 'mov' and re.fullmatch(r'x\d+, x\d+', arg)}
@@ -262,7 +267,14 @@ def factory(bb, cave, function, radio_call, size, ctor, arguments):
                   if op == 'mov' and arg == f'x0, x{obj}' and code[j + 1][1] == 'ldp')
     site = radio_call + 4
     start = cave.pc
-    cave.emit(words(0x7100041f, 0x54000060, bb.word(site)))  # cmp 1 / b.eq create / displaced op
+    if selector:
+        site = radio_call
+        native = dict(calls(code))[site]
+        cave.emit(branch(start, bb.eur4_selector, True))
+        cave.emit(words(0x7100041f, 0x54000060))
+        cave.emit(branch(cave.pc, native, True))
+    else:
+        cave.emit(words(0x7100041f, 0x54000060, bb.word(site)))
     cave.emit(branch(cave.pc, site + 4))
     cave.emit(words(movw(0, size)))
     cave.emit(branch(cave.pc, new, True))
@@ -324,7 +336,7 @@ def loader(bb, donor, cave, etl):
     cave.align()
     gate = cave.pc
     cave.emit(words(0xa9bf7bfd, 0x910003fd, 0xa9be07e0, 0xf9000be2))
-    cave.emit(branch(cave.pc, bb.stubs[RADIO], True))
+    cave.emit(branch(cave.pc, bb.eur4_selector, True))
     cave.emit(words(0x7100041f, 0xf9400be2, 0xa8c207e0, 0xa8c17bfd, 0x54000060, bb.word(query)))
     cave.emit(branch(cave.pc, query + 4))
     cave.emit(branch(cave.pc, origin))
@@ -332,7 +344,7 @@ def loader(bb, donor, cave, etl):
     yield query, branch(query, gate)
     gate = cave.pc
     cave.emit(words(0xa9bf7bfd, 0x910003fd))
-    cave.emit(branch(cave.pc, bb.stubs[RADIO], True))
+    cave.emit(branch(cave.pc, bb.eur4_selector, True))
     cave.emit(words(0x7100041f, 0xa8c17bfd, 0x54000080))
     cave.emit(lea(0, cave.pc, ref(bb.code(name), 0)))
     cave.emit(words(0xd65f03c0, 0x10000040, 0xd65f03c0))
@@ -408,36 +420,18 @@ def factories(bb, cave, sites):
 
 
 def donor_cache(role):
-    from pathlib import Path
-    import plistlib
-    import subprocess
-    from tempfile import TemporaryDirectory
-    from zipfile import ZipFile
-
-    from project import ROOT
     from project.build import context, releases
-    from project.build.rootfs import reader
-    from project.gpu.target_root import CACHE
+    from project.build.ipsw import source_component
+    from project.gpu.target_root import CACHE, _extract
 
     donor = context.RELEASE['donors'][role]
-    archive_path = releases.firmware_directory() / donor['phone_archive']
-    with ZipFile(archive_path) as archive:
-        manifest = plistlib.loads(archive.read('BuildManifest.plist'))
-        identity = manifest['BuildIdentities'][0]
-        board = identity['Info']['DeviceClass']
-        dmg = archive.getinfo(identity['Manifest']['OS']['Info']['Path'])
-        build_id = manifest.get('ProductBuildVersion') or donor['build']
-    root = ROOT / 'build/firmware' / build_id / f'{board}-{dmg.CRC:08x}' / 'gpu-root'
-    target = root / CACHE
-    if not target.exists():
-        root.mkdir(parents=True, exist_ok=True)
-        with TemporaryDirectory(dir=root) as temporary:
-            subprocess.run([reader(), '-ipsw', str(archive_path), '-dmg', dmg.filename,
-                            '-out', temporary, str(CACHE)], check=True)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            if not target.exists():
-                (Path(temporary) / CACHE).replace(target)
-    return target
+    archive = releases.firmware_directory() / donor['phone_archive']
+    board = releases.ipsw_manifest(archive)['BuildIdentities'][0]['Info']['DeviceClass']
+    source = dict(ipsw=archive, board=board, present=True)
+    with source_component(dict(donor, build_pinned=True), source, 'OS') as (_, _, directory):
+        root = directory / 'gpu-root'
+    _extract(root, source, [CACHE])
+    return root / CACHE
 
 
 def generate(cache, reference):
@@ -446,6 +440,14 @@ def generate(cache, reference):
     donor = Binary(reference.image(BBU))
     bb = Binary(cache.image(BBU))
     cc = Binary(cache.image(COMM))
+    if '/usr/lib/libTelephonyCapabilities.dylib' in cache.images and RADIO not in bb.stubs:
+        from project.build import cellular16
+        yield from cellular16.generate17(cache, donor, bb, cc)
+        return
+    if '/usr/lib/libBasebandCapabilities.dylib' in cache.images and RADIO not in bb.stubs:
+        from project.build import cellular16
+        yield from cellular16.generate(cache, donor, bb, cc)
+        return
     base, support = Cave.header(bb), Cave.header(cc)
     sites = radio_functions(bb)
     site, jump, _ = personality(cc, Binary(cache.image(MCOMMAND)), support, bb.stubs[RADIO])

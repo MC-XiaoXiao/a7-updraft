@@ -68,10 +68,15 @@ def slide_page_pointers(cache, page_index):
     """Decode every chain slot on one RW page, including slots of other images."""
     from project.dyld.slide import slide_range
     slide_at, _ = slide_range(cache)
+    rw_file = next(file for _, _, file, _, prot in _mappings(cache) if prot == 3)
+    return mapping_page_pointers(cache, page_index, slide_at, rw_file)
+
+
+def mapping_page_pointers(cache, page_index, slide_at, rw_file):
+    """Slide offsets and page numbers are relative to the owning cache mapping."""
     version, page_size, starts, _, extras, _, mask, value_add = struct.unpack_from('<6I2Q', cache, slide_at)
     if version != 2:
         raise ValueError('cache edit views require slide info v2')
-    rw_file = next(file for _, _, file, _, prot in _mappings(cache) if prot == 3)
     start, = struct.unpack_from('<H', cache, slide_at + starts + page_index * 2)
     if start == 0x4000:
         return {}

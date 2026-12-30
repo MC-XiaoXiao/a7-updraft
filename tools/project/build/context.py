@@ -161,11 +161,15 @@ def board_profiles(ios=None) -> dict[str, dict]:
         family_release = family_overrides.get(family, {}) if family else {}
         profile = {**registry['defaults'], **family_defaults, **identity, **overrides,
                    **family_release, **release_boards.get(board, {}), 'board': board}
+        profile['roles'] = {}
+        for layer in (release, family_defaults, identity, overrides, family_release, release_boards.get(board, {})):
+            profile['roles'].update(layer.get('roles', {}))
         fields = {'board': board, 'board_code': profile.get('board_code', board.removesuffix('ap').upper())}
         for key in ('device_tree', 'wifi_firmware_manifest', 'matching_reference', 'evidence', 'system_resources', 'drivers'):
             if isinstance(profile.get(key), str) and '{' in profile[key]:
                 profile[key] = profile[key].format_map(fields)
-        profile['workspace'] = str(target_workspace(Path(profile['workspace'].format_map(fields)), ios))
+        profile['workspace'] = str(Path(profile['workspace'].format_map(fields)) /
+                                   (release.get('workspace_subdir') or release['build'] or release['version']))
         profiles[board] = profile
     return profiles
 

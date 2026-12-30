@@ -51,7 +51,7 @@ def load_drivers(board, drivers_directory, *, source=None, kernel=None):
         elif record.get('source') and Path(record['source']).is_file():
             resolved_source = Path(record['source'])
         else:
-            resolved_source = mother_kernelcache(ios)
+            resolved_source = mother_kernelcache(ios, board)
         if record.get('source_sha256') and native.digest(resolved_source) != record['source_sha256']:
             raise ValueError(
                 f'{directory} drivers were built for a different mother kernelcache ABI '
@@ -114,7 +114,7 @@ def inputs_digest(board: str, release: dict, kernel_sha: str, *, mother_sha256: 
         'sdk': release['sdk'],
         'debug': debug,
         'kernel_sha256': kernel_sha,
-        'mother_sha256': mother_sha256 or native.digest(mother_kernelcache(release['version'])),
+        'mother_sha256': mother_sha256 or native.digest(mother_kernelcache(release['version'], board)),
         'driver_sources_sha256': driver_sources_digest(board, release, debug=debug),
         'drivers': plan['drivers'],
         'roots': plan['roots'],

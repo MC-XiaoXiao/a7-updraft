@@ -63,7 +63,7 @@ def bootstrap(jobs):
 
 
 def generate_iig(args):
-    """Generate the selected release's four-field IORPC messages."""
+    """Generate the selected release's IORPC messages."""
     args = list(args)
     while '-arch' in args:
         index = args.index('-arch')
@@ -72,6 +72,8 @@ def generate_iig(args):
     for path in outputs:
         path.parent.mkdir(parents=True, exist_ok=True)
     native.run([state.PREFIX / 'libexec/iig-6153', *args])
+    if state.XNU_CONFIG.get('driverkit_kernel_content'):
+        return
     for path in outputs:
         text = path.read_text()
         # iig-port models the newer kernelContent optimization. These releases

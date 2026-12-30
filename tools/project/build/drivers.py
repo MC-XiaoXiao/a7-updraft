@@ -20,7 +20,7 @@ from project.build.context import DEFAULT_BOARD, PLATFORMS, board_profile, board
 from project.build.ipsw import mother_kernelcache
 from project.build.kext import build_kext, info_plist
 from project.build.native import digest
-from project.build.releases import VERSIONS, ios_abi_major
+from project.build.releases import VERSIONS, ios_abi_major, resolve_source
 
 
 CATALOG = ROOT / 'drivers/Build.json'
@@ -73,9 +73,16 @@ def selection_paths(profile: dict) -> dict[str, Path]:
 def selection_settings(path: Path, target: dict) -> dict:
     settings = json.loads(path.read_text())
     replacements = target.get('native_driver_replacements', {})
+    carried = target.get('native_to_rebuilt_drivers', {})
     for group in settings.values():
-        group['native'] = [replacement for name in group['native']
-                           if (replacement := replacements.get(name, name)) is not None]
+        native = []
+        for name in group['native']:
+            if name in carried:
+                drivers = carried[name]
+                group['rebuilt'].extend([drivers] if isinstance(drivers, str) else drivers)
+            elif (replacement := replacements.get(name, name)) is not None:
+                native.append(replacement)
+        group['native'] = native
     if path == COMMON_DRIVERS:
         settings['default']['native'].extend(target.get('additional_native_drivers', ()))
     optional = target.get('optional_rebuilt_drivers', ())
@@ -106,6 +113,9 @@ def driver_plan(board: str = DEFAULT_BOARD, *, ios: str | None = None, selected:
                 output_directory: Path | None = None, roots: list[str] | None = None) -> dict:
     profile = board_profile(board, ios)
     target = context.ios_profile(ios)
+    ipsw = target['ipsw']
+    if profile.get('roles', {}).get('kernel') != target.get('roles', {}).get('kernel'):
+        ipsw = str(resolve_source(target, 'kernel', profile=profile)['ipsw'])
     paths = selection_paths(profile)
     defaults = {'rebuilt': {}, 'native': {}}
     optional = {'rebuilt': {}, 'native': {}}
@@ -127,7 +137,7 @@ def driver_plan(board: str = DEFAULT_BOARD, *, ios: str | None = None, selected:
             'native_root_selection': root_origins,
             'driver_selection': {entry['name']: defaults['rebuilt'][entry['name']] if selected is None else 'explicit'
                                  for entry in entries},
-            'ipsw': target['ipsw'], 'source': str(source) if source else None,
+            'ipsw': ipsw, 'source': str(source) if source else None,
             'output_directory': str(directory.resolve()),
             'output': f"kernelcache.{profile['board']}", 'native_only': native_only}
 
@@ -207,6 +217,7 @@ def imported_bindings(bundles, binding_files):
 def provider_plists(entries: list[dict], source_image: Path, *, providers: dict[str, dict] | None = None,
                     ios_major: int | None = None) -> dict[str, bytes]:
     selected = [entry for entry in entries if entry.get('match_native_library_versions')
+                or entry.get('native_library_replacements_by_ios')
                 or entry.get('additional_native_libraries_by_ios')
                 or entry.get('additional_native_libraries_by_darwin')]
     if not selected:
@@ -223,11 +234,22 @@ def provider_plists(entries: list[dict], source_image: Path, *, providers: dict[
     for entry in selected:
         info = plistlib.loads(info_plist(entry).read_bytes())
         libraries = architecture_libraries(info)
+        replacements = entry.get('native_library_replacements_by_ios', {}).get(str(ios_major), {})
+        for old, new in replacements.items():
+            del libraries[old]
+            if new not in providers:
+                rebuilt = next(e for e in entries if e['name'] == new.rsplit('.', 1)[1])
+                providers = {**providers, new: plistlib.loads(info_plist(rebuilt).read_bytes())}
+            for personality in info.get('IOKitPersonalities', {}).values():
+                if personality.get('CFBundleIdentifier') == old:
+                    personality['CFBundleIdentifier'] = new
+                    personality['IOClass'] = providers[new]['IOKitPersonalities'][new.rsplit('.', 1)[1]]['IOClass']
         names = entry.get('native_libraries', []) if entry.get('match_native_library_versions') else []
         by_ios = entry.get('additional_native_libraries_by_ios')
         extra = (by_ios.get(str(ios_major), []) if by_ios is not None
                  else entry.get('additional_native_libraries_by_darwin', {}).get(darwin, []))
-        exact = {name: providers[name]['CFBundleVersion'] for name in [*names, *extra]}
+        exact = {name: providers[name]['CFBundleVersion'] for name in [*names, *extra, *replacements.values()]
+                 if name not in replacements}
         if any(libraries.get(name) != version for name, version in exact.items()):
             libraries.update(exact)
             result[entry['name']] = plistlib.dumps(info, sort_keys=False)
@@ -321,7 +343,10 @@ def prepare(source: Path, directory: Path, rebuilt: list[Path], roots: list[str]
                     select_abi(entry, ios_abi_major(metadata['darwin_version']))
                 if entry.get('runtime_roots'):
                     runtime_roots[identifier] = entry['runtime_roots']
-                native_libraries.update(entry.get('native_libraries', []))
+                major = ios_abi_major(metadata['darwin_version'])
+                replacements = entry.get('native_library_replacements_by_ios', {}).get(str(major), {})
+                native_libraries.update(replacements.get(name, name) for name in entry.get('native_libraries', [])
+                                        if replacements.get(name) not in local)
     requested = [*roots, *local, *(name for names in runtime_roots.values() for name in names)]
     selection = closure(providers, list(dict.fromkeys(requested)))
     if selection["missing"]:
@@ -406,7 +431,7 @@ def main(argv=None) -> int:
                         help="with --driver A7DebugUSB, replace only the native USB device controller")
     args = parser.parse_args(argv)
     try:
-        args.source = args.source or mother_kernelcache()
+        args.source = args.source or mother_kernelcache(None, args.board)
         plan = driver_plan(args.board, selected=args.driver, native_only=args.native_only,
                            source=args.source, output_directory=args.output_directory, roots=args.root)
     except ValueError as error:

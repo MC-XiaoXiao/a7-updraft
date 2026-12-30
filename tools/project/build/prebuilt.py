@@ -31,10 +31,10 @@ from project.build.drivers import (
     source_link_report,
 )
 from project.build.kext import info_plist
-from project.build.ipsw import decompress_kernelcache, mother_kernelcache
+from project.build.ipsw import decompress_kernelcache, local_kernelcache
 from project.build.native import digest
-from project.build.releases import validate_ipsw_manifest
-from project.device.ipsw import MOTHER_PRODUCT, lookup_online
+from project.build.releases import ios_profile, resolve_source, validate_ipsw_manifest
+from project.device.ipsw import lookup_online
 
 DEFAULT_REPO = 'MC-XiaoXiao/a7-updraft'
 DEFAULT_TAG = 'prebuilt-latest'
@@ -177,28 +177,29 @@ def _pzb_extract(pzb: Path, url: str, member: str, dest: Path) -> None:
         shutil.move(str(fetched), str(dest))
 
 
-def fetch_mother_kernelcache(ios: str | None = None, output: Path | None = None) -> Path:
-    """Obtain the decompressed mother iPad5,1 kernelcache from local IPSW or Apple CDN via pzb."""
-    ctx = context.activate(ios)
-    release = ctx.release
-    if Path(release['ipsw']).is_file():
-        kc = mother_kernelcache(release['version'])
-        if output is not None and output.resolve() != kc.resolve():
-            output.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(kc, output)
-            return output.resolve()
-        return kc
+def fetch_mother_kernelcache(ios: str | None = None, output: Path | None = None, *, board=None) -> Path:
+    """Obtain the decompressed kernel role image from local IPSW or Apple CDN via pzb."""
+    release = ios_profile(ios)
+    source = resolve_source(release, 'kernel', board=board)
+    kc = local_kernelcache(release, source) if source['present'] else remote_kernelcache(release, source)
+    if output is not None and output.resolve() != kc.resolve():
+        output.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(kc, output)
+        return output.resolve()
+    return kc
 
+
+def remote_kernelcache(release, source):
     pzb = context.DEPS / 'sshrd/Linux/pzb'
     if not pzb.is_file():
         raise RuntimeError(f'Missing {pzb}; run ./project.sh --ios {release["version"]} bootstrap first')
-    board = release['mother_board']
+    board = source['board']
     build_id = release.get('build') or release['version']
     cache_dir = ROOT / 'build/firmware' / build_id / f'{board}-remote'
     kc = cache_dir / 'kernelcache'
     if not kc.is_file():
         cache_dir.mkdir(parents=True, exist_ok=True)
-        info = lookup_online(MOTHER_PRODUCT, release['version'], release.get('build'))
+        info = lookup_online(source['product'], release['version'], release.get('build'))
         manifest_path = cache_dir / 'BuildManifest.plist'
         if not manifest_path.is_file():
             _pzb_extract(pzb, info['url'], 'BuildManifest.plist', manifest_path)
@@ -219,10 +220,6 @@ def fetch_mother_kernelcache(ios: str | None = None, output: Path | None = None)
             pending = Path(tmp) / 'kernelcache'
             pending.write_bytes(data)
             pending.replace(kc)
-    if output is not None and output.resolve() != kc.resolve():
-        output.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(kc, output)
-        return output.resolve()
     return kc
 
 
@@ -315,7 +312,7 @@ def pack_ios(
     with_debug: bool = True,
     jobs: int = 4,
 ) -> dict:
-    """Compile all unique kexts once and package kernel + portable board manifests into a tar.gz."""
+    """Compile kexts once per kernel source and package portable board manifests."""
     ctx = context.activate(ios)
     release = ctx.release
     kernel_stripped = ctx.build / 'output' / ctx.kernel_file
@@ -326,8 +323,6 @@ def pack_ios(
             f'Missing compiled kernel under {ctx.build / "output"}; run ./project.sh --ios {release["version"]} build kernel first'
         )
 
-    source_image = source.expanduser().resolve() if source else fetch_mother_kernelcache(release['version'])
-    source_sha = digest(source_image)
     kernel_sha = digest(kernel_stripped)
     kernel_unstripped_sha = digest(kernel_unstripped)
 
@@ -337,16 +332,23 @@ def pack_ios(
         if b not in all_profiles:
             raise ValueError(f'Unknown board: {b}')
 
-    plans = {b: driver_plan(b, ios=release['version']) for b in board_list}
-    all_drivers = sorted({d for plan in plans.values() for d in plan['drivers']})
+    groups = {}
+    for board in board_list:
+        key = None if source else all_profiles[board]['roles']['kernel']
+        groups.setdefault(key, []).append(board)
 
     output_dir = output_dir.expanduser().resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    with tempfile.TemporaryDirectory(prefix=f'prebuilt-ios{release["version"]}-') as tmp:
-        work = Path(tmp)
-        compile_dir = work / 'compile'
-        compile_dir.mkdir()
+    def stage_group(key, members):
+        source_image = source.expanduser().resolve() if source else fetch_mother_kernelcache(
+            release['version'], board=members[0])
+        plans = {b: driver_plan(b, ios=release['version']) for b in members}
+        all_drivers = sorted({d for plan in plans.values() for d in plan['drivers']})
+        group_work = work / key if len(groups) > 1 else work
+        bundle_root = stage / 'providers' / key if len(groups) > 1 else stage
+        compile_dir = group_work / 'compile'
+        compile_dir.mkdir(parents=True)
         bundles, bindings, _ = compile_kexts(source_image, kernel_unstripped, compile_dir, all_drivers, jobs=jobs)
         report = source_link_report(source_image, kernel_unstripped, compile_dir, bundles, bindings)
         if report['unresolved_symbols']:
@@ -370,7 +372,7 @@ def pack_ios(
         debug_bindings: dict[str, int] = {}
         debug_replaced: set[str] = set()
         if with_debug:
-            dbg_dir = work / 'compile-debug'
+            dbg_dir = group_work / 'compile-debug'
             dbg_dir.mkdir()
             dbg_bundles, dbg_bindings, _ = compile_kexts(
                 source_image, kernel_unstripped, dbg_dir, ['A7DebugUSB'], jobs=jobs
@@ -384,8 +386,8 @@ def pack_ios(
             debug_bundle = dbg_bundles[0]
             info_path = debug_bundle / 'Info.plist'
             info = plistlib.loads(info_path.read_bytes())
-            for key, changes in variant['personality_overrides'].items():
-                personality = info['IOKitPersonalities'][key]
+            for personality_name, changes in variant['personality_overrides'].items():
+                personality = info['IOKitPersonalities'][personality_name]
                 personality.update(changes['set'])
                 for prop in changes['remove']:
                     personality.pop(prop)
@@ -395,24 +397,17 @@ def pack_ios(
                 lines = imported_bindings([debug_bundle], [cand]).splitlines()
                 debug_bindings = {sym: int(addr, 16) for addr, sym in (line.split(',', 1) for line in lines)}
 
-        stage = work / 'stage'
-        (stage / 'kernel').mkdir(parents=True)
-        shutil.copy2(kernel_stripped, stage / 'kernel' / kernel_stripped.name)
-        shutil.copy2(kernel_unstripped, stage / 'kernel' / kernel_unstripped.name)
-        if verification.is_file():
-            shutil.copy2(verification, stage / 'kernel' / verification.name)
-
-        kexts_stage = stage / 'kexts'
-        kexts_stage.mkdir()
+        kexts_stage = bundle_root / 'kexts'
+        kexts_stage.mkdir(parents=True)
         for bundle in bundles:
             shutil.copytree(bundle, kexts_stage / bundle.name)
         if debug_bundle is not None:
-            dbg_kexts = stage / 'kexts-debug'
+            dbg_kexts = bundle_root / 'kexts-debug'
             dbg_kexts.mkdir()
             shutil.copytree(debug_bundle, dbg_kexts / debug_bundle.name)
 
         inspected = inspect_kernelcache(source_image)
-        for board in board_list:
+        for board in members:
             selected = plans[board]['drivers']
             _stage_board_manifest(
                 board,
@@ -442,6 +437,18 @@ def pack_ios(
                     debug=True,
                     replaced_native=debug_replaced,
                 )
+        return digest(source_image)
+
+    with tempfile.TemporaryDirectory(prefix=f'prebuilt-ios{release["version"]}-') as tmp:
+        work = Path(tmp)
+        stage = work / 'stage'
+        (stage / 'kernel').mkdir(parents=True)
+        shutil.copy2(kernel_stripped, stage / 'kernel' / kernel_stripped.name)
+        shutil.copy2(kernel_unstripped, stage / 'kernel' / kernel_unstripped.name)
+        if verification.is_file():
+            shutil.copy2(verification, stage / 'kernel' / verification.name)
+
+        source_hashes = {key: stage_group(key, members) for key, members in groups.items()}
 
         built_at = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
         git_sha = _git_sha()
@@ -462,10 +469,14 @@ def pack_ios(
                 board + ('-debug' if debug else ''): driver_sources_digest(board, release, debug=debug)
                 for board in board_list for debug in ((False, True) if with_debug else (False,))
             },
-            'mother_source_sha256': source_sha,
             'boards': board_list,
-            'has_debug': debug_bundle is not None,
+            'has_debug': with_debug,
         }
+        if len(groups) == 1:
+            inner_manifest['mother_source_sha256'] = next(iter(source_hashes.values()))
+        else:
+            inner_manifest['kernel_source_sha256'] = source_hashes
+            inner_manifest['board_kernel_sources'] = {b: k for k, members in groups.items() for b in members}
         (stage / 'manifest.json').write_text(json.dumps(inner_manifest, indent=2) + '\n')
 
         tar_path = output_dir / archive_name(release['version'])
@@ -636,14 +647,16 @@ def _install_board_drivers(stage: Path, board: str, ios: str, receipt: dict, *, 
         shutil.copytree(src_board, tmp)
         record = json.loads((tmp / 'platform-manifest.json').read_text())
         canonical = hashlib.sha256(json.dumps(record, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        providers = receipt.get('board_kernel_sources')
+        bundle_root = stage / 'providers' / providers[board] if providers else stage
         kexts_list = (tmp / 'kexts.txt').read_text().splitlines()
         for filename, member in zip(kexts_list, record['members'], strict=True):
             if member['source'] != 'rebuilt':
                 continue
             src_kext = (
-                stage / 'kexts-debug' / filename
-                if debug and (stage / 'kexts-debug' / filename).is_dir()
-                else stage / 'kexts' / filename
+                bundle_root / 'kexts-debug' / filename
+                if debug and (bundle_root / 'kexts-debug' / filename).is_dir()
+                else bundle_root / 'kexts' / filename
             )
             if not src_kext.is_dir():
                 raise ValueError(f'Prebuilt archive is missing kext bundle {filename}')
@@ -911,8 +924,9 @@ def main(argv: list[str] | None = None) -> int:
     p_install.add_argument('--board')
     p_install.add_argument('--debug', action='store_true')
 
-    p_kc = sub.add_parser('fetch-mother-kc', help='fetch decompressed mother iPad5,1 kernelcache via pzb')
+    p_kc = sub.add_parser('fetch-mother-kc', help='fetch decompressed kernel role image via pzb')
     p_kc.add_argument('--output', type=Path)
+    p_kc.add_argument('--board')
 
     p_pack = sub.add_parser('pack', help='compile kexts and package prebuilt tar.gz for the selected iOS')
     p_pack.add_argument('--output-directory', type=Path, required=True)
@@ -939,7 +953,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.action == 'install':
         result = install_archive(args.archive.expanduser().resolve(), ios, board=args.board, with_debug=args.debug)
     elif args.action == 'fetch-mother-kc':
-        path = fetch_mother_kernelcache(ios, args.output)
+        path = fetch_mother_kernelcache(ios, args.output, board=args.board)
         result = {'ios': ios, 'kernelcache': str(path), 'sha256': digest(path)}
     elif args.action == 'pack':
         result = pack_ios(

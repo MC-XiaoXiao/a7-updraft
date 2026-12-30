@@ -9,11 +9,11 @@ from pathlib import Path
 
 ALGORITHMS={1:'sha1',2:'sha256',3:'sha256',4:'sha384'}
 
-def der_entitlements(value) -> bytes:
+def der_entitlements(value, *, modern=False) -> bytes:
     """Encode the plist types used by project entitlements as DER.
 
-    Dictionaries are sorted SETs of key/value SEQUENCEs; arrays are SEQUENCEs.
-    This is the legacy DER entitlement format used by iOS 15 and ldid.
+    iOS 16 wraps a key-sorted dictionary in an application-tagged versioned
+    container. Older signatures use a SET sorted by encoded entry.
     """
     def item(tag, payload):
         size = len(payload)
@@ -22,16 +22,23 @@ def der_entitlements(value) -> bytes:
             length = bytes([0x80 | len(length)]) + length
         return bytes([tag]) + length + payload
 
-    if isinstance(value, bool):
-        return item(1, bytes([int(value)]))
-    if isinstance(value, str):
-        return item(12, value.encode())
-    if isinstance(value, list):
-        return item(48, b''.join(der_entitlements(v) for v in value))
-    if isinstance(value, dict):
-        entries = [item(48, der_entitlements(k) + der_entitlements(v)) for k, v in value.items()]
-        return item(49, b''.join(sorted(entries)))
-    raise TypeError(type(value).__name__)
+    def encode(v):
+        if isinstance(v, bool):
+            return item(1, bytes([255 if modern and v else int(v)]))
+        if isinstance(v, int):
+            bits = (v if v >= 0 else ~v).bit_length()
+            return item(2, v.to_bytes(bits // 8 + 1, 'big', signed=True))
+        if isinstance(v, str):
+            return item(12, v.encode())
+        if isinstance(v, list):
+            return item(48, b''.join(map(encode, v)))
+        if isinstance(v, dict):
+            entries = [item(48, encode(k) + encode(v[k])) for k in sorted(v)]
+            return item(0xb0, b''.join(entries)) if modern else item(49, b''.join(sorted(entries)))
+        raise TypeError(type(v).__name__)
+
+    return item(0x70, encode(1) + encode(value)) if modern else encode(value)
+
 
 def signature_location(data):
  if data[:4]!=b'\xcf\xfa\xed\xfe':raise ValueError('expected thin arm64 Mach-O')
@@ -42,8 +49,20 @@ def signature_location(data):
   pos+=size
  raise ValueError('no embedded signature')
 
-def sign(path, update_entitlements=None):
+def sign(path, update_entitlements=None, *, page_shift=None):
  path=Path(path);data=bytearray(path.read_bytes());offset,capacity=signature_location(data)
+ if page_shift is not None:
+  from project.build.signing import resign_macho_page_size
+  if update_entitlements is not None:
+   values=plistlib.loads(extract_entitlements_xml(data))
+   update_entitlements(values)
+   data=_der_signature(data,plistlib.dumps(values,sort_keys=False),modern=True)
+   update_entitlements=None
+  offset,capacity=signature_location(data)
+  first=struct.unpack_from('>I',data,offset+16)[0]
+  if data[offset+first+39]!=page_shift:
+   data=bytearray(resign_macho_page_size(data,page_shift))
+   offset,capacity=signature_location(data)
  magic,length,count=struct.unpack_from('>III',data,offset)
  if magic!=0xfade0cc0:raise ValueError('not a signature superblob')
  blobs=[];hashes=[]
@@ -106,12 +125,9 @@ def extract_entitlements_xml(data: bytes) -> bytes:
     raise ValueError('Mach-O signature does not contain XML entitlements')
 
 
-def resign_der_entitlements(path: Path, entitlements_xml: bytes | None = None) -> bytes:
-    """Update XML entitlements (if supplied), add an iOS 15 DER slot (slot 7), and rehash."""
+def _der_signature(data, entitlements_xml, *, modern):
     from project.dyld.image import LC_CODE_SIGNATURE, LC_SEGMENT_64, align, commands
 
-    path = Path(path)
-    data = bytearray(path.read_bytes())
     offset, capacity = signature_location(data)
     magic, _, count = struct.unpack_from('>III', data, offset)
     blobs = {}
@@ -124,7 +140,7 @@ def resign_der_entitlements(path: Path, entitlements_xml: bytes | None = None) -
 
     xml_bytes = entitlements_xml if entitlements_xml is not None else bytes(blobs[5][8:])
     xml_blob = struct.pack('>II', 0xfade7171, len(xml_bytes) + 8) + xml_bytes
-    encoded = der_entitlements(plistlib.loads(xml_bytes))
+    encoded = der_entitlements(plistlib.loads(xml_bytes), modern=modern)
     der_blob = struct.pack('>II', 0xfade7172, len(encoded) + 8) + encoded
     blobs[5] = bytearray(xml_blob)
     blobs[7] = bytearray(der_blob)
@@ -163,8 +179,17 @@ def resign_der_entitlements(path: Path, entitlements_xml: bytes | None = None) -
             struct.pack_into('<Q', data, pos + 48, file_size)
             struct.pack_into('<Q', data, pos + 32, max(vm_size, align(file_size, 16384)))
     data[offset:offset + capacity] = signature.ljust(new_capacity, b'\0')
-    path.write_bytes(data)
-    sign(path)
+    return data
+
+
+def resign_der_entitlements(path: Path, entitlements_xml: bytes | None = None, *, modern=None) -> bytes:
+    """Keep the XML and DER slots synchronized for the selected OS."""
+    if modern is None:
+        from project.build.context import RELEASE
+        modern = RELEASE['major'] >= 16
+    path = Path(path)
+    path.write_bytes(_der_signature(bytearray(path.read_bytes()), entitlements_xml, modern=modern))
+    sign(path, page_shift=12 if modern else None)
     verify(path)
     return path.read_bytes()
 
@@ -332,7 +357,13 @@ def resolve_bluetoothd_chip_fallback(data: bytes, target_chip: str = 'BCM_43430'
             disp19 -= 0x80000
         miss_pc = pc + 4 + (disp19 << 2)
         alloc_pc = pc + 8
-        w0, w1, w2, w3, w4, w5 = (image.word(alloc_pc + 4 * i) for i in range(6))
+        w0 = image.word(alloc_pc)
+        call_pc = alloc_pc + 4
+        # iOS 17 loads x1 with one MOVZ and three MOVKs before allocation.
+        if tuple(image.word(call_pc + i * 4) & 0xffe0001f for i in range(4)) == (
+                0xd2800001, 0xf2a00001, 0xf2c00001, 0xf2e00001):
+            call_pc += 16
+        w1, w2, w3, w4, w5 = (image.word(call_pc + 4 * i) for i in range(5))
         if _decode_w_imm(w0, 0) is None or (w1 & 0xfc000000) != 0x94000000 or (w4 & 0xfc000000) != 0x94000000:
             raise ValueError(f'unexpected controller alloc sequence at {alloc_pc:#x}')
         if (w2 & 0xffffffe0) == 0xaa0003e0 and _decode_w_imm(w3, 1) is not None:
@@ -341,7 +372,7 @@ def resolve_bluetoothd_chip_fallback(data: bytes, target_chip: str = 'BCM_43430'
             obj_reg, ev = w3 & 0x1f, _decode_w_imm(w2, 1)
         else:
             raise ValueError(f'unexpected controller ctor args at {alloc_pc:#x}')
-        store_pc = branch_target(alloc_pc + 20, w5) if (w5 & 0xfc000000) == 0x14000000 else alloc_pc + 20
+        store_pc = branch_target(call_pc + 16, w5) if (w5 & 0xfc000000) == 0x14000000 else call_pc + 16
         ws = image.word(store_pc)
         if (ws & 0xffc00000) != 0xf9000000 or (ws & 0x1f) != obj_reg:
             raise ValueError(f'expected singleton store at {store_pc:#x}')
@@ -548,14 +579,21 @@ def build_helper_dylib(spec: dict, output: Path, *, release: dict | None = None)
     if struct.unpack_from('<I', raw, 24)[0] & 0x80000000:
         raise ValueError(f'helper dylib unexpectedly sets MH_DYLIB_IN_CACHE: {output}')
     _, secs = layout(raw)
-    if not any(s['name'] == '__interpose' and s['size'] > 0 for s in secs):
-        raise ValueError(f'helper dylib is missing __interpose section: {output}')
+    required = spec.get('section', '__interpose')
+    if not any(s['name'] == required and s['size'] > 0 for s in secs):
+        raise ValueError(f'helper dylib is missing {required} section: {output}')
     return dict(path=str(output), install_path=install_name, sha256=hashlib.sha256(raw).hexdigest())
 
 
 def resolve_profile(data, profile):
     from project.dyld.recover import layout
 
+    if profile.get('strategy') == 'motion-providers':
+        from project.build.macho_locations import Image
+        from project.build.motion import edits
+        image = Image(data)
+        return profile, [(image.offset(pc), blob) for pc, blob in
+                         edits(image.read, image.address(0), image.section('__TEXT/__text'), daemon=True)]
     if profile.get('strategy') == 'bluetoothd_chip_fallback':
         return profile, resolve_bluetoothd_chip_fallback(data, profile.get('target_chip', 'BCM_43430'))
     if profile.get('strategy') == 'mobileactivation_legacy_uik':
@@ -621,7 +659,9 @@ def apply_profile(source: Path, output: Path, profile_path: Path, *,
         for key, additions in entitlements.get('append', {}).items():
             values[key].extend(additions)
         values.update(entitlements.get('set', {}))
-    hashes = sign(output, update_entitlements=update_entitlements if entitlements else None)
+    from project.build import context
+    hashes = sign(output, update_entitlements=update_entitlements if entitlements else None,
+                  page_shift=12 if (release or context.RELEASE)['major'] >= 16 else None)
     output.chmod(0o755)
     helper_result = None
     if 'helper' in profile and root is not None:

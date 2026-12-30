@@ -13,7 +13,7 @@ import tarfile
 import tempfile
 
 from project import ROOT
-from project.build.context import BUILD, DEFAULT_BOARD, PATCH_DIR, board_profile
+from project.build.context import BUILD, DEFAULT_BOARD, PATCH_DIR, RELEASE, board_profile
 from project.build.system import group_files, source_path, system_configuration
 
 PROFILE = PATCH_DIR / 'touch-scan-watchdog.json'
@@ -153,18 +153,28 @@ def stage(mtprops: Path | None, directory: Path, board: str = DEFAULT_BOARD) -> 
     code = board_profile(board)['board_code']
     original, original_path = read_mtprops(mtprops, board)
     properties = plistlib.loads(original)
-    if not isinstance(properties, dict) or not isinstance(properties.get(KEY), dict):
-        raise ValueError(f'{code}.mtprops must contain the C1F57,3 personality')
-    selected = properties[KEY]
-    if selected.get('PreconstructedBootloadPacketType') != RECIPE['packet_type']:
-        raise ValueError(f"expected {code} {KEY} / {RECIPE['packet_type']}")
     directory.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='touch-watchdog-') as temporary:
-        selected['Constructed Firmware'], record = patch(selected['Constructed Firmware'], Path(temporary))
+    if RELEASE['major'] >= 16 and board in ('j85map', 'j71ap'):
+        # These controllers have different scan state machines from C1F57,3.
+        key = {'j85map': 'C1F14,3', 'j71ap': 'C1F15,1'}[board]
+        packet = properties[key]['Constructed Firmware']
+        assert encode(decode(packet), int.from_bytes(packet[6:10], 'big')) == packet
+        record = dict(personality=key, patch=None, original_sha256=hashlib.sha256(packet).hexdigest(),
+                      scope='Stock iPad Z2 firmware, no N51 scan watchdog', hardware_verified=False)
+        staged = original
+    else:
+        if not isinstance(properties, dict) or not isinstance(properties.get(KEY), dict):
+            raise ValueError(f'{code}.mtprops must contain the C1F57,3 personality')
+        selected = properties[KEY]
+        if selected.get('PreconstructedBootloadPacketType') != RECIPE['packet_type']:
+            raise ValueError(f"expected {code} {KEY} / {RECIPE['packet_type']}")
+        with tempfile.TemporaryDirectory(prefix='touch-watchdog-') as temporary:
+            selected['Constructed Firmware'], record = patch(selected['Constructed Firmware'], Path(temporary))
+        fmt = plistlib.FMT_BINARY if original.startswith(b'bplist00') else plistlib.FMT_XML
+        staged = plistlib.dumps(properties, fmt=fmt, sort_keys=False)
     target = directory / f'system-overlay/usr/share/firmware/multitouch/{code}.mtprops'
     target.parent.mkdir(parents=True, exist_ok=True)
-    fmt = plistlib.FMT_BINARY if original.startswith(b'bplist00') else plistlib.FMT_XML
-    target.write_bytes(plistlib.dumps(properties, fmt=fmt, sort_keys=False))
+    target.write_bytes(staged)
     target.chmod(0o644)
     record.update(source_mtprops=original_path, staged_mtprops=str(target.resolve()),
                   source_mtprops_sha256=hashlib.sha256(original).hexdigest(),

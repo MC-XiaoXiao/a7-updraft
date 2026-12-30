@@ -68,23 +68,49 @@ def _lzss(data):
     return bytes(out)
 
 
+def _lzfse_decompress(data):
+    try:
+        import lzfse
+    except ModuleNotFoundError:
+        import sys, sysconfig
+        from project import ROOT
+        site = sysconfig.get_path('purelib', vars={'base': str(ROOT / 'tools/venv/coreui')})
+        if site not in sys.path:
+            sys.path.append(site)
+        import lzfse
+    return lzfse.decompress(data)
+
+
+def _unwrap_fat_arm64(data):
+    if data[:4] == b'\xca\xfe\xba\xbe':
+        count, = struct.unpack_from('>I', data, 4)
+        for index in range(count):
+            cpu, _, off, size, _ = struct.unpack_from('>IIIII', data, 8 + index * 20)
+            if cpu == 0x100000c:
+                return data[off:off + size]
+    return data
+
+
 def unpack(data):
     if data.startswith(b'0'):
         data = _payload(data)
     if data.startswith(b'complzss'):
-        return _lzss(data)
-    if data.startswith((b'bvxn', b'bvx2', b'bvx1', b'bvx-')):
-        import lzfse
-        return lzfse.decompress(data)
+        data = _lzss(data)
+    elif data.startswith((b'bvxn', b'bvx2', b'bvx1', b'bvx-')):
+        data = _lzfse_decompress(data)
+    data = _unwrap_fat_arm64(data)
     if not data.startswith(b'\xcf\xfa\xed\xfe'):
         raise ValueError('expected a raw or compressed arm64 kernelcache')
     return data
 
 
-def load(path, mother_board='j96ap'):
+def load(path, mother_board=None):
     path = Path(path)
     if path.suffix.lower() != '.ipsw':
         return unpack(path.read_bytes())
+    if mother_board is None:
+        from project.build.releases import ios_profile
+        mother_board = ios_profile()['mother_board']
     with ZipFile(path) as archive:
         manifest = plistlib.loads(archive.read('BuildManifest.plist'))
         for item in manifest['BuildIdentities']:

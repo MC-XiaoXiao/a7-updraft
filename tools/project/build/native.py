@@ -167,8 +167,8 @@ def bootstrap_python_dependencies(manifest):
         packages = spec.get('python_packages', [])
         stamp = json.dumps({'ref': spec.get('ref'), 'archive': spec.get('archive'), 'packages': packages}) + '\n'
         if not installed.exists() or installed.read_text() != stamp:
-            run([python, '-m', 'pip', 'install', *packages,
-                 build_state.DEPS / name])
+            sources = [build_state.DEPS / name] if 'archive' in spec else []
+            run([python, '-m', 'pip', 'install', *packages, *sources])
             installed.write_text(stamp)
 
 
@@ -182,7 +182,8 @@ def bootstrap(jobs):
     def download(item):
         name, spec = item
         return name, fetch(name, spec)
-    results = dict(concurrent.futures.ThreadPoolExecutor(4).map(download, manifest.items()))
+    archives = ((name, spec) for name, spec in manifest.items() if 'archive' in spec)
+    results = dict(concurrent.futures.ThreadPoolExecutor(4).map(download, archives))
     for name, archive in results.items():
         unpack(archive, build_state.DEPS / name, manifest[name].get('unpack_members', ()))
     bootstrap_python_dependencies(manifest)

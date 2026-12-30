@@ -28,7 +28,7 @@ def parser():
         cmd.add_argument('input', nargs='?', type=Path, help='kernelcache, IM4P, IMG4 or IPSW')
         inputs = ('--input', '--patched') if name == 'verify' else ('--input',)
         cmd.add_argument(*inputs, dest='file', type=Path)
-        cmd.add_argument('--mother-board', default='j96ap')
+        cmd.add_argument('--mother-board')
         cmd.add_argument('--board')
         if name in ('patch-kernel', 'build-drivers', 'build', 'verify'):
             cmd.add_argument('--config', type=Path)
@@ -75,6 +75,9 @@ def run(args):
         manifest = json.loads(args.manifest.read_text())
     config_path = getattr(args, 'config', None)
     board = args.board or (config_path.stem if config_path else manifest.get('board', 'n51ap'))
+    if not args.mother_board:
+        from project.build.releases import ios_profile, resolve_source
+        args.mother_board = resolve_source(ios_profile(), 'kernel', board=board)['board']
     mother = path
     if args.command == 'verify':
         mother = args.mother or (Path(manifest['source']) if manifest else None)

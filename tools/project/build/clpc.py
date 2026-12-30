@@ -1,13 +1,14 @@
 from pathlib import Path
 
 from project.analysis import armv8
-from project.analysis.clpc import BUNDLE, MARKER, audit, layout, native_profile, need
+from project.analysis.clpc import BUNDLES, MARKER, audit, layout, native_profile, need
 
 
-def apply(path: Path, source: Path) -> dict:
+def apply(path: Path, source: Path | None) -> dict:
     data, kernel, images = armv8.context(path)
-    need(BUNDLE in images and MARKER not in data, 'driver missing or already patched')
-    profile = native_profile(source)
+    need(not images.keys().isdisjoint(BUNDLES) and MARKER not in data, 'driver missing or already patched')
+    profile = native_profile(source, optional=True) if source is not None else None
+    profile = profile or native_profile(path)
     changes, cave, body = layout(kernel, images, profile)
     result = bytearray(data)
     off = kernel.offset(cave, len(body))

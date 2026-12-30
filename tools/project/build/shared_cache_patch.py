@@ -16,7 +16,12 @@ from project.build.macho_locations import Image
 from project.dyld.image import layout
 from project.gpu.dyld_abi import Cache
 from project.gpu.target_root import CACHE
-from project.build.ramdisk import code_directory_hashes
+from project.build.signing import code_directory_hashes, sign_cache
+
+
+# Source size, final size, signature offset/size, record count, stock cdhash.
+_V2_HEADER = struct.Struct('<8sQQQQI20s')
+_EDIT = struct.Struct('<QI')
 
 
 def cache_offset(data, address: int) -> int:
@@ -87,6 +92,37 @@ def _open_cache(source):
             stream.close()
 
 
+def _avgestalt(cache, patch):
+    """Follow AVFCapture's {model list, features} pairs, leaving slide chains intact."""
+    regions = {(s['segment'], s['name']): s for s in cache.layout(patch['image'])[1]}
+    names = regions['__TEXT', '__cstring']
+    strings = cache.read(names['vm'], names['size'])
+    table = regions['__DATA_CONST', '__const']
+    raw = cache.read(table['vm'], table['size'])
+    pointers = [p & 0xffffffffff for p, in struct.iter_unpack('<Q', raw)]
+
+    def row(model):
+        address = names['vm'] + strings.index(model.encode() + b'\0')
+        index, = (i for i, value in enumerate(pointers) if value == address)
+        return address, pointers[index + 1]
+
+    # AVGestaltGetDeviceFeatures reads scalar fields through +0x128. The
+    # trailing string pointer belongs to the original slide chain.
+    template = cache.read(row(patch['template'])[1], 0x130)
+    for item in patch['rows']:
+        name, features = row(item['from'])
+        yield name, item['models'].encode().ljust(len(item['from']) + 1, b'\0')
+        values = bytearray(template)
+        values[1] = item['flash']
+        values[2] = 0  # front flash
+        values[0x3f] = 0  # pipelined still processing
+        values[0x50] = 0  # Iris
+        if item['flash']:
+            values[0x3b] = 0  # Medusa
+            values[0x52] = 1  # video stills
+        yield features, bytes(values)
+
+
 def _resolve_profile_edits(cache, profile: dict, *, reference: Path | None = None):
     edits = []
 
@@ -99,6 +135,16 @@ def _resolve_profile_edits(cache, profile: dict, *, reference: Path | None = Non
             with _open_cache(reference) as native:
                 address, after = restore_function(cache, native, patch)
             add(*cache.location(address), after)
+        elif patch.get('type') == 'avgestalt':
+            for address, after in _avgestalt(cache, patch):
+                add(*cache.location(address), after)
+        elif patch.get('type') == 'motion-providers':
+            from project.build.motion import edits as motion_edits
+            name = patch['image']
+            text = next(s for s in cache.layout(name)[1] if s['name'] == '__text')
+            for address, after in motion_edits(cache.read, cache.images[name], text,
+                                               location=name.endswith('/CoreLocation')):
+                add(*cache.location(address), after)
         elif patch.get('type') == 'cellular':
             from project.build.cellular import donor_cache, generate
             with _open_cache(reference or donor_cache(patch['donor'])) as donor:
@@ -135,9 +181,11 @@ def _resolve_profile_edits(cache, profile: dict, *, reference: Path | None = Non
     return edits
 
 
-def _group_edits(source, paths, reference):
+def _group_edits(source, paths, reference, include_all_members=False):
     grouped = {}
     with _open_cache(source) as cache:
+        if include_all_members:
+            grouped = {Path(stream.name).name: [] for stream in cache._files}
         for path in paths:
             for name, offset, after in _resolve_profile_edits(cache, json.loads(path.read_text()), reference=reference):
                 grouped.setdefault(name, []).append((offset, after))
@@ -145,14 +193,19 @@ def _group_edits(source, paths, reference):
 
 
 def build_deltas(source: Path, output_dir: Path, profile_paths: Path | list[Path], *,
-                 reference: Path | None = None) -> dict:
+                 reference: Path | None = None, page_shift: int | None = None,
+                 include_all_members: bool = False) -> dict:
     paths = [profile_paths] if isinstance(profile_paths, Path) else list(profile_paths)
-    grouped = _group_edits(source, paths, reference)
+    if page_shift is None:
+        page_shift = next((spec['page_shift'] for spec in (json.loads(p.read_text()) for p in paths)
+                           if 'page_shift' in spec), None)
+        include_all_members |= page_shift is not None
+    grouped = _group_edits(source, paths, reference, include_all_members)
     members = []
     for name in sorted(grouped):
         suffix = name.removeprefix(source.name)
         output = output_dir / f'dyld-cache-patch{suffix}.bin'
-        meta = _write_delta(source.with_name(name), output, paths, grouped[name])
+        meta = _write_delta(source.with_name(name), output, paths, grouped[name], page_shift)
         members.append(dict(name=name, relative_path=CACHE.with_name(name).as_posix(),
                             delta_file=output.name, **meta))
     result = dict(profiles=[str(p) for p in paths], members=members)
@@ -169,9 +222,9 @@ def build_delta(source: Path, output: Path, profile_paths: Path | list[Path], *,
     return _write_delta(source.with_name(name), output, paths, edits)
 
 
-def _write_delta(source, output, paths, edits):
-    """Encode one member's A7CP1 edits and CodeDirectory page hashes."""
-    with source.open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as data:
+def _write_delta(source, output, paths, edits, page_shift=None):
+    """Keep fixed-size A7CP1 records or replace the entire signature with A7CP2."""
+    with source.open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_COPY) as data:
         edits.sort(key=lambda item: item[0])
         for index in range(len(edits) - 1):
             if edits[index][0] + len(edits[index][1]) > edits[index + 1][0]:
@@ -185,9 +238,11 @@ def _write_delta(source, output, paths, edits):
         if magic != 0xfade0cc0:
             raise ValueError('Expected CodeSignature superblob in dyld cache')
         cd_offset = cd_length = None
+        packed_size = 12 + 8 * count
         for index in range(count):
             slot, relative = struct.unpack_from('>II', data, sig_offset + 12 + 8 * index)
             blob_magic, blob_length = struct.unpack_from('>II', data, sig_offset + relative)
+            packed_size += blob_length
             if slot == 0x10000 and blob_length != 8:
                 raise ValueError('Non-empty CMS blob requires full superblob rewrite')
             if blob_magic == 0xfade0c02:
@@ -198,14 +253,23 @@ def _write_delta(source, output, paths, edits):
 
         cd = bytearray(data[cd_offset:cd_offset + cd_length])
         flags, hash_offset, _, _, pages, limit = struct.unpack_from('>6I', cd, 12)
-        hash_size, kind, _, page_shift = cd[36:40]
-        page = 1 << page_shift
+        hash_size, kind, _, stock_shift = cd[36:40]
+        page = 1 << stock_shift
         if not (flags & 2):
             raise ValueError('Expected ad-hoc CodeDirectory flags in dyld cache')
         if limit != sig_offset or pages != (limit + page - 1) // page:
             raise ValueError('Unexpected cache CodeDirectory code limit')
         algorithm = ALGORITHMS[kind]
         original_cdhash = hashlib.new(algorithm, cd).digest()[:20]
+
+        code_edits = len(edits)
+        resize = page_shift is not None and page_shift != stock_shift
+        if resize:
+            # codeSignatureSize is covered by slot zero. Set it before hashing.
+            page = 1 << page_shift
+            slots = (limit + page - 1) // page
+            sig_size = packed_size - cd_length + hash_offset + slots * hash_size
+            edits = [(48, struct.pack('<Q', sig_size)), *edits]
 
         records: list[tuple[int, bytes, bytes]] = []
         dirty_pages: dict[int, list[tuple[int, bytes]]] = {}
@@ -215,29 +279,39 @@ def _write_delta(source, output, paths, edits):
             for number in range(offset // page, (offset + len(after) - 1) // page + 1):
                 dirty_pages.setdefault(number, []).append((offset, after))
 
-        for number in sorted(dirty_pages):
-            page_start = number * page
-            page_end = min(page_start + page, limit)
-            original_page = bytes(data[page_start:page_end])
-            slot_at = hash_offset + number * hash_size
-            old_digest = bytes(cd[slot_at:slot_at + hash_size])
-            if hashlib.new(algorithm, original_page).digest()[:hash_size] != old_digest:
-                raise ValueError(f'Stock page {number} hash mismatch against CodeDirectory')
-            patched_page = bytearray(original_page)
-            for offset, after in dirty_pages[number]:
-                lo = max(offset, page_start)
-                hi = min(offset + len(after), page_end)
-                patched_page[lo - page_start:hi - page_start] = after[lo - offset:hi - offset]
-            new_digest = hashlib.new(algorithm, patched_page).digest()[:hash_size]
-            cd[slot_at:slot_at + hash_size] = new_digest
-            records.append((cd_offset + slot_at, old_digest, new_digest))
-
-        patched_entry = hashlib.new(algorithm, cd).digest()[:20] + bytes((kind, 0))
-        payload = bytearray(struct.pack('<8sQII', b'A7CP1\0\0\0', len(data), len(records), 0))
+        if resize:
+            for offset, after in edits:
+                data[offset:offset + len(after)] = after
+            signature = sign_cache(memoryview(data)[:limit], data[sig_offset:sig_offset + capacity], page_shift)
+            patched_entry, = code_directory_hashes(signature)
+            patched_entry += bytes(2)  # trust cache v2 constraint category and reserved byte
+            payload = bytearray(_V2_HEADER.pack(b'A7CP2\0\0\0', len(data), sig_offset + sig_size,
+                                                sig_offset, sig_size, len(records), original_cdhash))
+        else:
+            for number in sorted(dirty_pages):
+                page_start = number * page
+                page_end = min(page_start + page, limit)
+                original_page = bytes(data[page_start:page_end])
+                slot_at = hash_offset + number * hash_size
+                old_digest = bytes(cd[slot_at:slot_at + hash_size])
+                if hashlib.new(algorithm, original_page).digest()[:hash_size] != old_digest:
+                    raise ValueError(f'Stock page {number} hash mismatch against CodeDirectory')
+                patched_page = bytearray(original_page)
+                for offset, after in dirty_pages[number]:
+                    lo = max(offset, page_start)
+                    hi = min(offset + len(after), page_end)
+                    patched_page[lo - page_start:hi - page_start] = after[lo - offset:hi - offset]
+                new_digest = hashlib.new(algorithm, patched_page).digest()[:hash_size]
+                cd[slot_at:slot_at + hash_size] = new_digest
+                records.append((cd_offset + slot_at, old_digest, new_digest))
+            patched_entry = hashlib.new(algorithm, cd).digest()[:20] + bytes((kind, 0))
+            payload = bytearray(struct.pack('<8sQII', b'A7CP1\0\0\0', len(data), len(records), 0))
         for offset, before, after in records:
-            payload.extend(struct.pack('<QI', offset, len(after)))
+            payload.extend(_EDIT.pack(offset, len(after)))
             payload.extend(before)
             payload.extend(after)
+        if resize:
+            payload.extend(signature)
         cache_size = len(data)
 
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -247,7 +321,7 @@ def _write_delta(source, output, paths, edits):
         'output': str(output),
         'cache_size': cache_size,
         'edit_count': len(records),
-        'code_edits': len(edits),
+        'code_edits': code_edits,
         'dirty_pages': sorted(dirty_pages),
         'original_cdhash': original_cdhash.hex(),
         'cdhash': patched_entry[:20].hex(),
@@ -255,6 +329,38 @@ def _write_delta(source, output, paths, edits):
         'entry_hex': patched_entry.hex(),
         'sha256': hashlib.sha256(payload).hexdigest(),
     }
+
+
+def apply_delta_file(target_path: Path, delta_path: Path):
+    """Verify the source and every edit before writing an A7CP2 member in place."""
+    delta = delta_path.read_bytes()
+    magic, expected, final, offset, size, count, cdhash = _V2_HEADER.unpack_from(delta)
+    if magic != b'A7CP2\0\0\0':
+        raise ValueError('Expected an A7CP2 delta')
+    with target_path.open('r+b') as target:
+        if target.seek(0, 2) != expected:
+            raise ValueError('Shared-cache source size mismatch')
+        target.seek(offset)
+        original, = code_directory_hashes(target.read())
+        if original[:20] != cdhash:
+            raise ValueError('Shared-cache original cdhash mismatch')
+        cursor = _V2_HEADER.size
+        edits = []
+        for _ in range(count):
+            at, length = _EDIT.unpack_from(delta, cursor)
+            cursor += _EDIT.size
+            target.seek(at)
+            if target.read(length) != delta[cursor:cursor + length]:
+                raise ValueError(f'Shared-cache before bytes mismatch at {at:#x}')
+            cursor += length
+            edits.append((at, delta[cursor:cursor + length]))
+            cursor += length
+        for at, after in edits:
+            target.seek(at)
+            target.write(after)
+        target.seek(offset)
+        target.write(delta[cursor:cursor + size])
+        target.truncate(final)
 
 
 def apply_profile(source: Path, output: Path, profile_path: Path, *, reference: Path | None = None) -> dict:
@@ -279,12 +385,17 @@ def apply_profile(source: Path, output: Path, profile_path: Path, *, reference: 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--profile', type=Path, required=True)
+    parser.add_argument('--profile', type=Path, required=True, action='append')
     parser.add_argument('--input', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--reference', type=Path, help='original cache or donor image required by the selected recipe')
     args = parser.parse_args(argv)
-    print(json.dumps(apply_profile(args.input, args.output, args.profile, reference=args.reference), indent=2))
+    if len(args.profile) > 1 or 'page_shift' in json.loads(args.profile[0].read_text()):
+        result = build_deltas(args.input, args.output, args.profile, reference=args.reference)
+        (args.output / 'dyld-cache-patch.json').write_text(json.dumps(result, indent=2) + '\n')
+    else:
+        result = apply_profile(args.input, args.output, args.profile[0], reference=args.reference)
+    print(json.dumps(result, indent=2))
     return 0
 
 

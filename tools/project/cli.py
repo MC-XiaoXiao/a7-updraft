@@ -108,6 +108,7 @@ BUILD_MODULES = {
     'system': 'project.build.system',
     'touch-firmware': 'project.build.touch_firmware',
     'usb-ssh': 'project.build.usb_ssh',
+    'wifi': 'project.build.wifi',
     'watch-gallery': 'project.build.watch_gallery',
 }
 
@@ -145,7 +146,7 @@ def parser():
     commands.add_parser('abi', help='list or resolve config-driven kernelcache ABI families')
     commands.add_parser('flash', help='prepare, boot SSHRD, flash APFS volumes, and boot/verify A7 devices')
     commands.add_parser('prebuilt', help='fetch, inspect, or package prebuilt A7 kernels and kexts')
-    commands.add_parser('dyld-cache', help='extract, pack and rebuild iOS 13–15 arm64 dyld caches')
+    commands.add_parser('dyld-cache', help='extract, pack and rebuild iOS 13–16 arm64 dyld caches')
     commands.add_parser('stock-patch', help='patch a stock arm64 4KB kernelcache for A7 offline')
     return root
 
