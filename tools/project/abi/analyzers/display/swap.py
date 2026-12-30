@@ -101,7 +101,8 @@ def legacy_completion(image, classes):
     background = next(j for j in range(transfer+4,len(code)) if code[j] & 0xffc00000 == 0xb9000000)
     clear, = [j for j,w in enumerate(code) if w & 0xffc00000 == 0xf9000000 and field(j)==pending]
     release = max(j for j in range(clear) if code[j] & 0xffc00000 == 0xf9400000 and field(j)==pending)
-    head = field(clear+2,1)
+    indexed_head = code[clear+2] & 0xffe0001f == 0xd2800009
+    head = (code[clear+2] >> 5 & 65535) if indexed_head else field(clear+2,1)
     queue = [w for w, in struct.iter_unpack('<I',image.read(cancel,call-cancel))]
     def accesses(op, offset):
         return [j for j,w in enumerate(queue) if w & 0xfffffc00 == op | (offset//8)<<10]
@@ -120,7 +121,7 @@ def legacy_completion(image, classes):
             'request_changed_field':field(transfer+3,4),'request_background_field':field(background-1,4),
             'background_field':field(background,4),'frame_info_slot':field(frame+2,1),
             'request_release_slot':field(release+2,1),'command_gate_field':field(clear+1),
-            'waiting_queue_field':head,'gate_wakeup_slot':field(clear+4,1),
+            'waiting_queue_field':head,'gate_wakeup_slot':field(clear+4+indexed_head,1),
             'evidence':{'notification':address(frame-1-direct),'surface_transfer':address(transfer-4),
                         'request_release':address(release-direct)},
             'cancellation':{'entry_slot':slots.index(cancel),'entry':hex(cancel),'drain':hex(cancel+4*drain),

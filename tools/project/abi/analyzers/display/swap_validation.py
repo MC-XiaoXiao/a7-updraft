@@ -14,12 +14,22 @@ def swap_validation_contract(image, classes, completion_slot=None):
         completion_slot=legacy_completion(image,classes)['entry_slot'] if packed else 249
     slot=completion_slot+1
     parent=pipe['slots'][slot]
-    call=parent+(60 if packed else 68);word=image.word(call)
+    call=parent+(60 if packed and image.darwin_version.startswith('Darwin Kernel Version 21.') else 68);word=image.word(call)
     if word&0xfc000000!=0x94000000:
         raise ValueError('display ABI: common swap active-layer call changed')
     active=resolve(image,branch_target(call,word))
     a=struct.unpack('<25I',canonical_moves(image.read(active,100)))
-    if packed:
+    if image.darwin_version.startswith('Darwin Kernel Version 23.'):
+        pattern = ('d10083ff a9017bfd 910043fd b4000001/ff00001f b9400028/ffc003ff 1ac22508 '
+                   '36000008/fff8001f 93407c48 8b080c28 f9400108/ffc003ff b4000008/ff00001f '
+                   '8b22d028 91000109/ffc003ff b940092a 3400000a/ff00001f b9400d29 34000009/ff00001f '
+                   '91000108/ffc003ff b9400909 34000009/ff00001f b9400d08 34000008/ff00001f 52800020')
+        fields = swap_contract(image, classes)['fields']
+        if (not match_instructions([(active, image.read(active, 100))], pattern)
+                or (a[4] >> 10 & 4095)*4 != fields['enabled'] or (a[9] >> 10 & 4095)*8 != fields['surface']
+                or (a[12] >> 10 & 4095) != fields['source'] or (a[17] >> 10 & 4095) != fields['destination']):
+            raise ValueError('display ABI: active-layer fields differ from the swap producer')
+    elif packed:
         pattern=('d10083ff a9017bfd 910043fd b4000001/ff00001f b9400028/ffc003ff 1ac22508 '
                  '36000008/fff8001f 91000029/ffc003ff 93407c48 8b080d29 f9400129/ffc003ff '
                  'b4000009/ff00001f 91000029/ffc003ff 8b081129 b940092a 3400000a/ff00001f '
@@ -70,7 +80,7 @@ def legacy_surface_validator(image, rgb):
     prefix=struct.pack('<9I',0xd10103ff,0xa90157f6,0xa9024ff4,0xa9037bfd,0x9100c3fd,
         0xaa0203f4,0xaa0103f5,0xaa0003f3,0xb940a420)
     candidates=[]
-    for start,size in image.regions('com.apple.driver.AppleH7ADBE0')[0]:
+    for start,size in image.regions(image.adbe_provider)[0]:
         data=canonical_moves(image.read(start,size));offset=data.find(prefix)
         while offset>=0:
             if offset%4==0:
@@ -102,12 +112,13 @@ def direct_surface_validator(image, rgb):
         return resolve(image, branch_target(pc, image.word(pc)))
 
     getter = callee(rgb + 8)
-    if image.read(getter, 8) != struct.pack('<2I', 0xb940a400, 0xd65f03c0):
+    fmt = 0xb9408000 if image.darwin_version.startswith('Darwin Kernel Version 23.') else 0xb940a400
+    if image.read(getter, 8) != struct.pack('<2I', fmt, 0xd65f03c0):
         raise ValueError('display ABI: RGB format getter changed')
     prefix = ('d10103ff a90157f6 a9024ff4 a9037bfd 9100c3fd aa0203f4 aa0103f5 aa0003f3 '
               'aa0103e0 94000000/fc000000 94000000/fc000000 37000000/fff8001f aa1503e0 '
               '94000000/fc000000 aa0003e8 52800020 52868669 72ae0cc9 6b09011f 540002ed')
-    regions = [(pc, image.read(pc, size)) for pc, size in image.regions('com.apple.driver.AppleH7ADBE0')[0]]
+    regions = [(pc, image.read(pc, size)) for pc, size in image.regions(image.adbe_provider)[0]]
     matches = [pc for pc in match_instructions(regions, prefix)
                if callee(pc + 36) == getter and callee(pc + 52) == getter]
     if len(matches) != 1:

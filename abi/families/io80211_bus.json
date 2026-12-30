@@ -16,7 +16,7 @@
   "probes": {
     "log_policy": {
       "kind": "slot_fields",
-      "when": {"darwin": 21},
+      "when": {"darwin": [21, 22, 23]},
       "default": {"state": 0, "policy": 312},
       "class": "CCLogStream",
       "slots": [174, 179],
@@ -27,6 +27,7 @@
     },
     "packet_slot": {
       "kind": "vtable_find_slots",
+      "when": {"darwin": [19, 20, 21]},
       "class": "IO80211Controller",
       "pattern": "aa0203e1 f9400008 f943a102 d61f0040",
       "single": true
@@ -51,6 +52,7 @@
     },
     "__abi_wifi_bus_capture_stream_create": {
       "provider": "com.apple.driver.corecapture",
+      "alternate_fingerprint": "d10103ff a90157f6 a9024ff4 a9037bfd 9100c3fd b4000300 aa0103f5 b40002c1 aa0203f4 b4000282 d2800013 b9400288 7100111f",
       "fingerprint": "b9400048 7100111f 54000148 90000009/9f00001f 91000129/ffc003ff 1000008a 3868692b 8b0b094a d61f0140 14000000/fc000000 14000000/fc000000 14000000/fc000000 d2800000 d65f03c0"
     },
     "__abi_wifi_bus_log_level0": {
@@ -478,9 +480,7 @@
         8,
         {
           "add": [
-            {
-              "probe": "packet_slot"
-            },
+            {"if": [{"darwin": [22, 23]}, {"add": [{"class_slots": "IOEthernetController"}, 1]}, {"probe": "packet_slot"}]},
             28
           ]
         }
@@ -506,7 +506,7 @@
     "N51_HSIC_ALLOC": {
       "if": [
         {
-          "darwin": 21
+          "darwin": [21, 22, 23]
         },
         "__Znam",
         "_kern_os_malloc"
@@ -515,7 +515,7 @@
     "N51_HSIC_FREE": {
       "if": [
         {
-          "darwin": 21
+          "darwin": [21, 22, 23]
         },
         "__ZdaPv",
         "_kern_os_free"

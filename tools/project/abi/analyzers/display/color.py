@@ -79,7 +79,7 @@ def initialization_contract(image: ProviderImage,classes: dict) -> dict:
         0xaa1303e0,0xaa1703e1,0xaa1603e2,0xaa1503e3,0xaa1403e4,0xd63f0100,
         0x370000c0,0xf9400268,0xf9401508,0xaa1303e0,0xd63f0100,0xd2800013,
         0xaa1303e0,0xa9437bfd,0xa9424ff4,0xa94157f6,0xa8c45ff8,0xd65f03c0]
-    regions=image.regions('com.apple.driver.AppleH7ADBE0')[0];factories=[]
+    regions=image.regions(image.adbe_provider)[0];factories=[]
     pattern=struct.pack('<35I',*factory_words)
     for start,size in regions:
         code=image.read(start,size);at=code.find(pattern)
@@ -150,9 +150,10 @@ def initialization_contract(image: ProviderImage,classes: dict) -> dict:
     extra={}
     if legacy:
         resolver=resolve(image,branch_target(product+28,locator[7]))
-        if image.darwin_version.startswith('Darwin Kernel Version 21.'):
-            path_code = [(resolver,image.read(resolver,216))]
-            gamut_code = [(gamut,image.read(gamut,188))]
+        if image.darwin_version.startswith(('Darwin Kernel Version 21.', 'Darwin Kernel Version 22.', 'Darwin Kernel Version 23.')):
+            path_length = 256 if image.darwin_version.startswith('Darwin Kernel Version 23.') else 224
+            path_code = [(resolver,image.read(resolver,path_length))]
+            gamut_code = [(gamut,image.read(gamut,204))]
             path_calls = all(len(match_instructions(path_code, pattern)) == 1 for pattern in (
                 'f9400101 f9400008 f940bd08 d63f0100',
                 'f9400102 f9400008 f9412508 d2800004 aa0403e3 d63f0100'))
@@ -197,7 +198,7 @@ def color_contract(image: ProviderImage,classes: dict,symbols: dict,block_lifecy
         raise ValueError('display ABI: generic color-manager inheritance/layout changed')
     if [i for i,a in enumerate(base['slots']) if a==pure]!=[27,*range(39,45),*range(64,79)]:
         raise ValueError('display ABI: generic color-manager hardware interface changed')
-    regions=image.regions('com.apple.driver.AppleH7ADBE0')[0]
+    regions=image.regions(image.adbe_provider)[0]
     def find(pattern: list[tuple[int,int]],label: str) -> list[int]:
         found=[]
         for start,size in regions:
@@ -222,7 +223,7 @@ def color_contract(image: ProviderImage,classes: dict,symbols: dict,block_lifecy
     if image.word(dtor)&0xfc000000!=0x14000000 or resolve(image,dtor)!=resolve(image,block_lifecycle[1]):
         raise ValueError('display ABI: color base destructor chain changed')
     # Recover common encoding/gain views from the selected comparison helper.
-    u32_index = image.darwin_version.startswith('Darwin Kernel Version 21.')
+    u32_index = image.darwin_version.startswith(('Darwin Kernel Version 21.', 'Darwin Kernel Version 22.', 'Darwin Kernel Version 23.'))
     scale = [0x2a0103e8,0x8b080808] if u32_index else [0x8b010808]
     comparison = [(0x8b214008 if u32_index else 0x8b010008,0xffffffff),
         (0x39400109,0xffc003ff),(0x39400108,0xffc003ff),(0x6b08013f,0xffffffff),
@@ -278,6 +279,7 @@ def color_contract(image: ProviderImage,classes: dict,symbols: dict,block_lifecy
     get_lut=lut-12 if image.read(lut-12,12)==struct.pack('<3I',0xd100c3ff,0xa9027bfd,0x910083fd) else lut
     # The two native initializer clients agree on allocator, object size,
     # generic constructor and storage, while their H7 curve values are ignored.
+    stack_flag = image.darwin_version.startswith('Darwin Kernel Version 23.')
     gamma_ctors=[];gamma_fields=[]; gamma_views=set(); gamma_sizes=set()
     for slot in (75,76):
         a=classes['IOMFBColorManagerDriverH7']['slots'][slot]
@@ -292,9 +294,9 @@ def color_contract(image: ProviderImage,classes: dict,symbols: dict,block_lifecy
             # The allocator's fallback loads kt_size and masks it to 24 bits.
             # A flag-selecting allocator tail-calls the allocation body.
             tail = next(pc for pc in range(allocator,allocator+64,4) if image.word(pc)>>26==5)
-            if image.word(allocator) & 0xffc00000 == 0x29400000:
+            if image.word(allocator) & 0xffc00000 in (0x29400000,0xb9400000):
                 allocator = branch_target(tail,image.word(tail))
-            load, = (pc for pc in range(allocator,allocator+64,4)
+            load, = (pc for pc in range(allocator,allocator+112,4)
                      if image.word(pc)&0xffc003e0==0xb9400000
                      and image.word(pc+4)&0xffffffe0==0x92405c00 | (image.word(pc)&31)<<5)
             size_field = ((image.word(load) >> 10) & 4095) * 4
@@ -304,7 +306,9 @@ def color_contract(image: ProviderImage,classes: dict,symbols: dict,block_lifecy
         else:
             raise ValueError('display ABI: native gamma allocator changed')
         gamma_ctors += [resolve(image,t) for _,t,_ in direct[1::2]]
-        body=struct.unpack('<49I',image.read(a,196))
+        body=struct.unpack('<51I',image.read(a,204)) if stack_flag else struct.unpack('<49I',image.read(a,196))
+        if stack_flag and (body[27], body[40]) != (0x790003ff, 0x790003ff):
+            raise ValueError('display ABI: native gamma stack arguments changed')
         stores=[((w>>10)&4095)*8 for w in body if w&0xffc003ff==0xf9000260]
         if len(stores)!=2 or stores[1]!=stores[0]+8:
             raise ValueError('display ABI: native gamma storage changed')
@@ -314,11 +318,18 @@ def color_contract(image: ProviderImage,classes: dict,symbols: dict,block_lifecy
     if len(set(gamma_ctors))!=1:raise ValueError('display ABI: native gamma constructors disagree')
     fields['input_curves'],fields['output_curves']=gamma_fields
     gamma_ctor=gamma_ctors[0]
-    words=struct.unpack('<11I',image.read(gamma_ctor,44))
-    if words[:10]!=(0xaa0703ea,0xaa0603e9,0xaa0103e8,0x1280000b,0x1ac3216b,
-                    0x2a2b03e6,0x0b020067,0xaa0a03e1,0xaa0803e2,0xaa0903e3) or words[10]&0xfc000000!=0x14000000:
+    prefix = (0xaa0703ea,0xaa0603e9,0xaa0103e8)
+    if stack_flag:
+        # H9P moves the incoming byte at [sp] through to the inner
+        # constructor and clears the following byte.
+        prefix += (0x394003eb,0x1280000c,0x1ac3218c,0x2a2c03e6,0x0b020067,0x390007ff,0x390003eb)
+    else:
+        prefix += (0x1280000b,0x1ac3216b,0x2a2b03e6,0x0b020067)
+    prefix += (0xaa0a03e1,0xaa0803e2,0xaa0903e3)
+    branch = gamma_ctor + 4 * len(prefix)
+    if image.read(gamma_ctor,branch-gamma_ctor)!=struct.pack(f'<{len(prefix)}I',*prefix) or image.word(branch)>>26!=5:
         raise ValueError('display ABI: native gamma constructor arguments changed')
-    gamma_core=resolve(image,branch_target(gamma_ctor+40,words[10]))
+    gamma_core=resolve(image,branch_target(branch,image.word(branch)))
     core_calls=list(calls(image,gamma_core))
     if len(core_calls)!=1:raise ValueError('display ABI: native gamma initializer changed')
     gamma_init=resolve(image,core_calls[0][1])
@@ -342,6 +353,7 @@ def color_contract(image: ProviderImage,classes: dict,symbols: dict,block_lifecy
             'lifecycle':{'c2':hex(ctor),'d2':hex(dtor)},
             'helpers':{'apply_matrix':hex(apply),'get_lut':hex(get_lut),'gamma_ctor':hex(gamma_ctor)},
             'gamma':{'instance_size':gamma_size,'data':data[0],'count':count[0],'packed':packed[0]},
+            **({'gamma_stack_flag':True} if stack_flag else {}),
             'gamma_view':hex(gamma_view) if gamma_view is not None else None,
             'h7_hardware_reused':False}
 
@@ -466,10 +478,11 @@ protected:
         bindings['_n51_gamma_allocate'] = symbols['_IOMallocTypeImpl']
         header += 'extern "C" char n51_gamma_allocation_view;\nextern "C" void *n51_gamma_allocate(void *);\n'
         allocator = '    static void *operator new(size_t) { return n51_gamma_allocate(&n51_gamma_allocation_view); }\n'
+    flag = ',UInt8 = 0' if contract.get('gamma_stack_flag') else ''
     header+=f'''class N51NativeGamma {{
     alignas(8) UInt8 nativeState[{size}];
 public:
-{allocator}    N51NativeGamma(UInt32,UInt32,UInt32,const UInt32 *,size_t,bool,UInt32);
+{allocator}    N51NativeGamma(UInt32,UInt32,UInt32,const UInt32 *,size_t,bool,UInt32{flag});
 }};
 static_assert(sizeof(N51NativeGamma)=={size},"native generic gamma ABI");
 '''
@@ -480,7 +493,7 @@ namespace N51ColorABI {
     for key,offset in contract['gamma'].items():header+=f'constexpr unsigned Gamma_{key}={offset};\n'
     header+='}\n'
     for suffix in ('C1','C2'):
-        bindings[f'__ZN14N51NativeGamma{suffix}EjjjPKjmbj']=int(contract['helpers']['gamma_ctor'],16)
+        bindings[f'__ZN14N51NativeGamma{suffix}EjjjPKjmbj' + ('h' if flag else '')]=int(contract['helpers']['gamma_ctor'],16)
     for key in ('apply_matrix','get_lut'):bindings['_n51_color_'+key]=int(contract['helpers'][key],16)
     directory.mkdir(parents=True,exist_ok=True)
     (directory/'NativeColorBase.h').write_text(header)

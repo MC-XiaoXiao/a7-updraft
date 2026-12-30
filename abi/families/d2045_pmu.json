@@ -261,7 +261,7 @@
     "IOService": {"super": true, "size": true, "virtual_count": true},
     "IOInterruptController": {"super": true, "size": true, "virtual_count": true},
     "AppleDialogPMU": {"super": true, "size": true, "virtual_count": true},
-    "AppleD2207PMU": {"super": true, "size": true, "virtual_count": true},
+    "AppleDialogPMUDevice": {"virtual_count": {"if": [{"darwin": [22, 23]}, {"class_slots": "AppleD2365PMU"}, {"class_slots": "AppleD2207PMU"}]}},
     "AppleARMFunction": {"super": true, "size": true, "virtual_count": true},
     "AppleARMFunctionCharger": {
       "super": true,

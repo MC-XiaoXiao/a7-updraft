@@ -85,9 +85,21 @@ def _display_provider(ctx):
     abi = ctx.abi
     classes = ctx.classes
     image = copy(ctx.image)
+    image.dpb_class = 'DPBDriverV1'
+    image.dither_class = 'DitherDriverH6'
+    image.aap_class = 'AAPDriverH8' if 'AAPDriverH8' in classes else 'AAPDriverPreH8'
+    image.adbe_provider = ('com.apple.driver.AppleH8ADBE0' if 'com.apple.driver.AppleH8ADBE0' in image.kexts
+                           else 'com.apple.driver.AppleH7ADBE0')
+    if image.darwin_version.startswith('Darwin Kernel Version 23.'):
+        image.dpb_class = 'DPBDriver_Impl'
+        image.dither_class = 'DitherDriver_Impl'
+        image.aap_class = 'AAPDriverH8G'
+        image.adbe_provider = 'com.apple.driver.AppleMobileDispH9P'
     supported = {'Darwin Kernel Version 19.': 'iOS 13 arm64',
                  'Darwin Kernel Version 20.': 'iOS 14 arm64',
-                 'Darwin Kernel Version 21.': 'iOS 15 arm64'}
+                 'Darwin Kernel Version 21.': 'iOS 15 arm64',
+                 'Darwin Kernel Version 22.': 'iOS 16 arm64',
+                 'Darwin Kernel Version 23.': 'iOS 17 arm64'}
     provider_abi = next((name for prefix, name in supported.items() if image.darwin_version.startswith(prefix)), None)
     require(provider_abi is not None, 'unsupported provider for the selected display ABI')
     require(struct.unpack_from('<I', image.data, 8)[0] == 0, 'arm64e provider is unsupported')
@@ -146,12 +158,15 @@ def mobile_graphics(source: Path, kernel: Path, directory: Path, ctx: ProviderCo
     symbols.update({name:int(address,16) for name,address in facade['symbols'].items()})
     profile = emit_profile_header(framebuffer['profile'],directory)
     symbols.update({name:int(address,16) for name,address in profile['symbols'].items()})
-    adbe_lifecycle = constructor(image,image.regions('com.apple.driver.AppleH7ADBE0')[0],
+    if 'native_only_factories' in profile:
+        from .h4_backends import emit_backend_bases
+        symbols.update(emit_backend_bases(image, classes, abi['symbols'], profile, directory))
+    adbe_lifecycle = constructor(image,image.regions(image.adbe_provider)[0],
                                  abi['symbols']['__ZTV16ADBE0Driver_Impl'])
     adbe = adbe_contract(image,classes,abi['symbols'],adbe_lifecycle)
     adbe_facade = emit_adbe_facade(adbe,classes,abi['symbols'],directory)
     symbols.update({name:int(address,16) for name,address in adbe_facade['symbols'].items()})
-    block_lifecycle = constructor(image,image.regions('com.apple.driver.AppleH7ADBE0')[0],abi['symbols']['__ZTV5Block'])
+    block_lifecycle = constructor(image,image.regions(image.adbe_provider)[0],abi['symbols']['__ZTV5Block'])
     color = color_contract(image,classes,abi['symbols'],block_lifecycle)
     if color['initialization']['parent_fields']['provider']!=framebuffer['mobile_controller']['startup']['initial']['provider_field']:
         raise ValueError('display ABI: controller and color factory bind different providers')

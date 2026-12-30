@@ -14,9 +14,9 @@ from .controller_timing import controller_timing_contract,emit_controller_timing
 def mobile_common_state(image,classes,symbols,power,panel):
     slots=classes['AppleMobileADBE0']['slots']
     legacy=classes['AppleDisplayPipe']['super']=='IOMobileFramebufferLegacy'
-    indirect_guard = image.darwin_version.startswith('Darwin Kernel Version 21.')
+    indirect_guard = image.darwin_version.startswith(('Darwin Kernel Version 21.', 'Darwin Kernel Version 22.', 'Darwin Kernel Version 23.'))
     if legacy:
-        regions=[(pc,image.read(pc,n)) for pc,n in image.regions('com.apple.driver.AppleH7ADBE0')[0]]
+        regions=[(pc,image.read(pc,n)) for pc,n in image.regions(image.adbe_provider)[0]]
         def method(pattern):
             hits=[pc for pc in match_instructions(regions,pattern) if pc in slots]
             if len(hits)!=1:
@@ -102,18 +102,20 @@ def controller_timings(image,timings,power,panel):
 def controller_dark_boot(image,classes,symbols,legacy):
     pattern=struct.pack('<6I',0xd10083ff,0xa9017bfd,0x910043fd,0xb81fc3bf,0x52800088,0xf90003e8)
     candidates=[]
-    for start,size in image.regions('com.apple.driver.AppleH7ADBE0')[0]:
+    for start,size in image.regions(image.adbe_provider)[0]:
         data=canonical_moves(image.read(start,size));offset=data.find(pattern)
         while offset>=0:
             if offset%4==0 and offset+108<=size:
                 d=struct.unpack_from('<27I',data,offset)
+                compact=image.darwin_version.startswith(('Darwin Kernel Version 22.', 'Darwin Kernel Version 23.'))
                 if ((d[6]&0xffe0001f==0x52800008 if legacy else d[6]==0x52823288)
-                    and d[7:11]==(0x38686808,0x34000068,0x52800020,0x1400000e)
+                    and d[7:11]==(0x38686808,0x34000068,0x52800020,0x1400000c if compact else 0x1400000e)
                     and d[11]&0x9f00001f==0x90000000 and d[12]&0xffc003ff==0x91000000
                     and d[13:17]==(0xd10013a1,0x910003e2,0xd2800003,0xd2800004)
                     and d[17]&0xfc000000==0x94000000
-                    and d[18:]==(0x7100001f,0x1a9f17e8,0xb85fc3a9,0x7100013f,0x1a9f07e9,
-                                 0x0a090100,0xa9417bfd,0x910083ff,0xd65f03c0)):
+                    and (d[18:25]==(0x7100001f,0xb85fc3a8,0x7a400904,0x1a9f07e0,0xa9417bfd,0x910083ff,0xd65f03c0)
+                         if compact else d[18:]==(0x7100001f,0x1a9f17e8,0xb85fc3a9,0x7100013f,0x1a9f07e9,
+                                 0x0a090100,0xa9417bfd,0x910083ff,0xd65f03c0))):
                     candidates.append((start+offset,d))
             offset=data.find(pattern,offset+4)
     if len(candidates)!=1:raise ValueError('display ABI: common dark-boot helper absent or ambiguous')
@@ -144,7 +146,7 @@ def controller_power_contract(image,classes,symbols,power,restore,interrupt):
     entry=int(power['entry'],16)
     parent=classes[classes['AppleDisplayPipe']['super']]
     legacy=parent['name']=='IOMobileFramebufferLegacy'
-    direct_reload = image.darwin_version.startswith('Darwin Kernel Version 21.')
+    direct_reload = image.darwin_version.startswith(('Darwin Kernel Version 21.', 'Darwin Kernel Version 22.'))
     def target(offset):
         word=image.word(entry+offset)
         if word&0xfc000000!=0x94000000:
@@ -185,7 +187,7 @@ def controller_power_contract(image,classes,symbols,power,restore,interrupt):
     counter=restore['idle_counter_field']
     prefix=struct.pack('<2I',0x8b215008,0xb900011f|((counter//4)<<10))
     counters=[]
-    for start,size in image.regions('com.apple.driver.AppleH7ADBE0')[0]:
+    for start,size in image.regions(image.adbe_provider)[0]:
         data=image.read(start,size);offset=data.find(prefix)
         while offset>=0:
             if offset%4==0 and offset+12<=size:
@@ -224,7 +226,7 @@ def controller_power_contract(image,classes,symbols,power,restore,interrupt):
         abort,notify=302,211
     if not match_instructions([(ioav,canonical_moves(image.read(ioav,len(pattern.split())*4)))],pattern):
         raise ValueError('display ABI: common IOAV shutdown gate changed')
-    aap=classes['AAPDriverPreH8'];dpb=classes['DPBDriverV1']
+    aap=classes[image.aap_class];dpb=classes[image.dpb_class]
     if (aap['super']!='AAPDriver_Impl' or aap['slots'][27]!=classes['AAPDriver_Impl']['slots'][27]
         or dpb['super']!='DPBDriver_Impl' or dpb['slots'][28]!=classes['DPBDriver_Impl']['slots'][28]
         or any(i>=len(parent['slots']) or classes['AppleDisplayPipe']['slots'][i]!=parent['slots'][i] for i in (abort,notify))):

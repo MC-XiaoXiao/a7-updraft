@@ -9,7 +9,7 @@ def legacy_interrupt_contract(image,classes,restore,symbols,swap):
     framebuffer=classes['IOMobileFramebufferLegacy']
     parent=framebuffer['slots']
     indirect_bytes=framebuffer['instance_size']>4095
-    h7=[(pc,image.read(pc,size)) for pc,size in image.regions('com.apple.driver.AppleH7ADBE0')[0]]
+    h7=[(pc,image.read(pc,size)) for pc,size in image.regions(image.adbe_provider)[0]]
     family=image.regions('com.apple.iokit.IOMobileGraphicsFamily')[0]
     def one(regions,pattern,label):
         hits=match_instructions(regions,pattern)

@@ -6,7 +6,7 @@ from project.abi.core import canonical_moves, branch_target, match_instructions,
 
 
 def frame_output_contract(image,classes,completion,restore):
-    regions,_=image.regions('com.apple.driver.AppleH7ADBE0')
+    regions,_=image.regions(image.adbe_provider)
     code=[(base,struct.unpack('<'+'I'*(size//4),canonical_moves(image.read(base,size//4*4)))) for base,size in regions]
     parent=classes[classes['AppleDisplayPipe']['super']]
     legacy=parent['name']=='IOMobileFramebufferLegacy'
@@ -133,7 +133,18 @@ def four_layer_cache(image,layer):
         '52800017 5280001b aa1503e0 aa1703e1 94000000/fc000000 0b1b001b 110006f7 6b1702df '
         '54ffff41 29412748 1b1b7d08 1b097d08 6b19011f 1a938313 1a998119 91000718 f100131f '
         '54fffaa1 aa1303e0 a9457bfd a9444ff4 a94357f6 a9425ff8 a94167fa a8c66ffc d65f03c0')
-    if not match_instructions([(layer,image.read(layer,252))],pattern):
+    wide = image.darwin_version.startswith('Darwin Kernel Version 23.')
+    if wide:
+        pattern = (
+            'a9ba6ffc a90167fa a9025ff8 a90357f6 a9044ff4 a9057bfd 910143fd aa0003f3 d2800018 '
+            '52800019 52800008/ffe0001f 8b08001a 12800014 f9400268/ffc003ff b4000108 b9400109/ffc003ff '
+            '9ad82529 360000a9 91000109/ffc003ff 8b181108 9100011c/ffc003ff 14000005 8b181268 '
+            '52800009/ffe0001f 8b09011c aa1a03e9 f8787935 b4000355 aa1503e0 94000000/fc000000 '
+            '340000e0 aa1503e0 94000000/fc000000 aa0003f6 35000080 5280001b 1400000b 52800036 '
+            '52800017 5280001b aa1503e0 aa1703e1 94000000/fc000000 0b1b001b 110006f7 6b1702df '
+            '54ffff41 29412788 1b1b7d08 1b097d08 6b19011f 1a948314 1a998119 91000718 f100131f '
+            '54fffac1 aa1403e0 a9457bfd a9444ff4 a94357f6 a9425ff8 a94167fa a8c66ffc d65f03c0')
+    if not match_instructions([(layer,image.read(layer,256 if wide else 252))],pattern):
         raise ValueError('display ABI: Legacy four-layer cache selection changed')
 
     def field(index):
@@ -143,16 +154,22 @@ def four_layer_cache(image,layer):
         pc=layer+4*index
         return resolve(image,branch_target(pc,image.word(pc)))
 
-    count, bytes_per_element = call(28), call(41)
+    first = 29 if wide else 28
+    count, bytes_per_element = call(first), call(first+13)
     ranges,_=image.regions('com.apple.iokit.IOSurface')
     count_word=image.word(count)
-    if (count!=call(31) or count_word&0xffc003ff!=0xb9400000 or image.word(count+4)!=0xd65f03c0
+    if (count!=call(first+3) or count_word&0xffc003ff!=0xb9400000 or image.word(count+4)!=0xd65f03c0
         or any(not any(base<=pc<base+size for base,size in ranges) for pc in (count,bytes_per_element))):
         raise ValueError('display ABI: Legacy IOSurface plane count interface changed')
-    fields={'pending':field(11)*8,'enabled':field(13)*4,'pending_surface':field(16)+field(18),
-            'pending_source':field(16)+field(24),'current_surface':field(20)+field(22),
-            'current_source':field(20)+field(24),'plane_count':(count_word>>10 & 4095)*4,
-            'plane_count_entry':hex(count),'layer_count':4}
+    if wide:
+        fields = {'pending':field(13)*8, 'enabled':field(15)*4, 'pending_surface':field(18),
+                  'pending_source':field(20), 'current_surface':image.word(layer+40)>>5 & 65535,
+                  'current_source':image.word(layer+92)>>5 & 65535}
+    else:
+        fields={'pending':field(11)*8,'enabled':field(13)*4,'pending_surface':field(16)+field(18),
+                'pending_source':field(16)+field(24),'current_surface':field(20)+field(22),
+                'current_source':field(20)+field(24)}
+    fields.update(plane_count=(count_word>>10 & 4095)*4, plane_count_entry=hex(count), layer_count=4)
     return fields,bytes_per_element
 
 

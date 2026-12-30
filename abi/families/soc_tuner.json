@@ -24,6 +24,7 @@
     }
   ],
   "vars": {
+    "hardware_provider": {"if": [{"darwin": 23}, "com.apple.driver.AppleT8010SOCTuner", {"if": [{"darwin": 22}, "com.apple.driver.AppleS8000SOCTuner", "com.apple.driver.AppleT7000SOCTuner"]}]},
     "inherited_slots": {"class_slots": "IOService"},
     "extra_hooks": {
       "cond": {
@@ -32,10 +33,36 @@
     }
   },
   "probes": {
+    "device_count": {
+      "kind": "pattern_match",
+      "when": {"darwin": [22, 23]},
+      "provider": {"var": "hardware_provider"},
+      "pattern": "b940b000 d65f03c0 b940b400 d65f03c0 b940b800 d65f03c0"
+    },
     "helpers": {
       "kind": "subclass_call_sequence",
+      "by_darwin": {
+        "22": {
+          "order": [0, 1, 0, 2, 3, 4, 4],
+          "names": ["set_fb_cache", "cache_state", "set_mcc_config", "set_display_state", "set_device_state"],
+          "callee_checks": [
+            {"index": 0, "pattern": "a9bf7bfd 910003fd 39426808 34000188 f9406c00"},
+            {"index": 2, "pattern": "d100c3ff a9014ff4 a9027bfd 910083fd 39426408"},
+            {"index": 4, "pattern": "f9404800 14000000/fc000000"}
+          ]
+        },
+        "23": {
+          "order": [0, 1, 0, 2, 3, 4, 4],
+          "names": ["set_fb_cache", "cache_state", "set_mcc_config", "set_display_state", "set_device_state"],
+          "callee_checks": [
+            {"index": 0, "pattern": "a9bf7bfd 910003fd 39426808 34000188 f9406c00"},
+            {"index": 2, "pattern": "d100c3ff a9014ff4 a9027bfd 910083fd 39426408"},
+            {"index": 4, "pattern": "f9404800 14000000/fc000000"}
+          ]
+        }
+      },
       "class": "AppleSOCTuner",
-      "provider": "com.apple.driver.AppleT7000SOCTuner",
+      "provider": {"var": "hardware_provider"},
       "slot_offset": 1,
       "order": [0, 1, 0, 2, 2, 3],
       "callee_checks": [
@@ -46,16 +73,16 @@
     }
   },
   "bindings": {
-    "_n51_tuner_device_count": {"probe": ["helpers", "device_count"]},
+    "_n51_tuner_device_count": {"probe": ["helpers", "device_count"], "when": {"darwin": [19, 20, 21]}},
     "_n51_tuner_set_device_state": {"probe": ["helpers", "set_device_state"]},
     "_n51_tuner_set_fb_cache": {"probe": ["helpers", "set_fb_cache"]},
     "_n51_tuner_set_mcc_config": {"probe": ["helpers", "set_mcc_config"]},
     "__ZN13AppleSOCTunerC2EPK11OSMetaClass": {
-      "provider": "com.apple.driver.AppleT7000SOCTuner",
+      "provider": {"var": "hardware_provider"},
       "structor": {"class": "AppleSOCTuner", "index": 0}
     },
     "__ZN13AppleSOCTunerD2Ev": {
-      "provider": "com.apple.driver.AppleT7000SOCTuner",
+      "provider": {"var": "hardware_provider"},
       "structor": {"class": "AppleSOCTuner", "index": 1}
     },
     "__ZN13AppleSOCTuner11nativeHook0Ev": {
@@ -67,6 +94,10 @@
       "vtable_slot": ["AppleSOCTuner", {"add": [{"var": "inherited_slots"}, 5]}]
     }
   },
+  "sections": [{
+    "when": {"darwin": [22, 23]},
+    "bindings": {"_n51_tuner_device_count": {"probe": "device_count"}}
+  }],
   "overrides": [
     {
       "class": "AppleSOCTuner",

@@ -40,7 +40,7 @@ def legacy_ioav_factory(image,classes,symbols,regions):
     # Allocation and construction precede virtual init and its panic path.
     def calls(pc,n):
         return [callee(a) for a in range(pc,pc+n,4) if image.word(a)>>26==37]
-    allocator,constructor,panic=calls(factory,160)
+    allocator,constructor,panic=calls(factory,168)
     if panic!=symbols['_panic']:
         raise ValueError('display ABI: Legacy IOAV initialization failure path changed')
     base=calls(constructor,32)[0]
@@ -52,7 +52,7 @@ def legacy_ioav_factory(image,classes,symbols,regions):
 def controller_objects_contract(image,classes,symbols):
     legacy=classes['AppleDisplayPipe']['super']=='IOMobileFramebufferLegacy'
     if legacy:
-        regions=[(pc,image.read(pc,n)) for pc,n in image.regions('com.apple.driver.AppleH7ADBE0')[0]]
+        regions=[(pc,image.read(pc,n)) for pc,n in image.regions(image.adbe_provider)[0]]
     def parent_call(entry,words,index,parent,slot):
         a,b,load,call=words[index],words[index+1],words[index+2],words[index+3]
         if (a&0x9f00001f!=0x90000008 or b&0xffc003ff!=0x91000108
@@ -62,13 +62,17 @@ def controller_objects_contract(image,classes,symbols):
         if table!=symbols[f'__ZTV{len(parent)}{parent}']:
             raise ValueError('display ABI: controller backend parent type changed')
         return classes[parent]['slots'][slot]
-    aap=classes['AAPDriverPreH8'];dpb=classes['DPBDriverV1'];dither=classes['DitherDriverH6']
+    aap=classes[image.aap_class];dpb=classes[image.dpb_class];dither=classes[image.dither_class]
     ioav=classes['IOAVHandlerInternalDisplay'];block=classes['Block']
+    source=image.dither_class=='DitherDriver_Impl'
     if (aap['slots'][25]!=classes['AAPDriver_Impl']['slots'][25]
         or dpb['slots'][48]!=classes['DPBDriver_Impl']['slots'][48]
         or [aap['instance_size'],dpb['instance_size'],dither['instance_size'],ioav['instance_size']]
-            !=[72,152,88,80]):
-        raise ValueError('display ABI: selected A7 controller backend layout changed')
+            !=[72,152,72 if source else 88,80]):
+        raise ValueError(f'display ABI: selected A7 controller backend layout changed '
+                         f'({image.aap_class} {aap["instance_size"]}, {image.dpb_class} {dpb["instance_size"]}, '
+                         f'{image.dither_class} {dither["instance_size"]}, IOAV {ioav["instance_size"]}, '
+                         'expected A7 backend sizes and inherited AAP/DPB initializers)')
     a=struct.unpack('<9I',image.read(aap['slots'][25],36))
     if a[:4]!=(0xa9be4ff4,0xa9017bfd,0x910043fd,0xaa0003f3):
         raise ValueError('display ABI: AAP initializer argument forwarding changed')
@@ -82,10 +86,11 @@ def controller_objects_contract(image,classes,symbols):
         raise ValueError('display ABI: DPB provider/profile/owner initializer changed')
     # DPB sets its concrete-kind argument between the vtable load and call.
     parent_call(dpb['slots'][48],d[:10]+(d[11],),7,'PixelBacklightModulator',46)
-    h=struct.unpack('<9I',image.read(dither['slots'][30],36))
-    if h[:4]!=(0xa9be4ff4,0xa9017bfd,0x910043fd,0xaa0003f3):
-        raise ValueError('display ABI: dither initializer argument forwarding changed')
-    parent_call(dither['slots'][30],h,4,'DitherDriver_Impl',30)
+    if not source:
+        h=struct.unpack('<9I',image.read(dither['slots'][30],36))
+        if h[:4]!=(0xa9be4ff4,0xa9017bfd,0x910043fd,0xaa0003f3):
+            raise ValueError('display ABI: dither initializer argument forwarding changed')
+        parent_call(dither['slots'][30],h,4,'DitherDriver_Impl',30)
     if legacy:
         ioav_client,ioav_create=legacy_ioav_factory(image,classes,symbols,regions)
     else:
@@ -119,14 +124,12 @@ def controller_ioav_factory(image,classes,symbols,ioav,parent_call):
     return ioav_client,ioav_create
 
 
-def controller_backend_methods(image,classes,symbols,aap,dpb,dither,ioav,block,ioav_client,ioav_create,legacy):
-    if image.read(block['slots'][15],8)!=struct.pack('<2I',0x3900c001,0xd65f03c0):
-        raise ValueError('display ABI: common backend register access setter changed')
+def native_backend_methods(image,symbols,dpb,dither,legacy):
     pwm=dpb['slots'][47]
     if image.read(pwm,36)!=struct.pack('<9I',0xa9bf7bfd,0x910003fd,0xf9400008,0xf9405d08,
         0x52800001,0xd63f0100,0x12000000,0xa8c17bfd,0xd65f03c0):
         raise ValueError('display ABI: DPB boot PWM getter changed')
-    secondary=symbols['__ZTV11DPBDriverV1']+8*(len(dpb['slots'])+2)
+    secondary=symbols['__ZTV11'+image.dpb_class]+8*(len(dpb['slots'])+2)
     adjustment,rtti,present,gamma=struct.unpack('<qQQQ',image.read(secondary,32))
     if (adjustment!=-64 or rtti!=0 or canonical_moves(image.read(present,8))!=struct.pack('<2I',0x52800020,0xd65f03c0)
         or image.read(gamma,36)!=struct.pack('<9I',0xa9bf7bfd,0x910003fd,0xf85c0c08,
@@ -155,10 +158,28 @@ def controller_backend_methods(image,classes,symbols,aap,dpb,dither,ioav,block,i
     bypass=struct.unpack('<2I',canonical_moves(image.read(dither['slots'][29],8)))
     if bypass!=(0x52800040,0xd65f03c0):
         raise ValueError('display ABI: H6 dither bypass depth changed')
-    if (image.read(dither['slots'][27],20)!=struct.pack('<5I',0xa9be4ff4,0xa9017bfd,
-        0x910043fd,0xaa0003f3,0x7100083f)
-        or any(aap['slots'][slot]!=classes['AAPDriver_Impl']['slots'][slot] for slot in (28,29))):
+    if image.read(dither['slots'][27],20)!=struct.pack('<5I',0xa9be4ff4,0xa9017bfd,
+        0x910043fd,0xaa0003f3,0x7100083f):
         raise ValueError('display ABI: selected H6 dither/AAP control interface changed')
+    return {
+        'dither_depth_entry':hex(depth),'dither_depth_slot':28,
+        'dpb_pwm_entry':hex(pwm),'dpb_pwm_slot':47,
+        'dpb_gamma_enabled_entry':hex(gamma),'dpb_gamma_interface_field':-adjustment,
+        'dpb_set_gamma_entry':hex(gamma_setter),'dpb_gamma_commit_slot':70,
+        'dither_set_depth_entry':hex(dither['slots'][27]),'dither_bypass_depth':2}
+
+
+def controller_backend_methods(image,classes,symbols,aap,dpb,dither,ioav,block,ioav_client,ioav_create,legacy):
+    if image.read(block['slots'][15],8)!=struct.pack('<2I',0x3900c001,0xd65f03c0):
+        raise ValueError('display ABI: common backend register access setter changed')
+    if any(aap['slots'][slot]!=classes['AAPDriver_Impl']['slots'][slot] for slot in (28,29)):
+        raise ValueError('display ABI: selected AAP control interface changed')
+    h9p=image.adbe_provider=='com.apple.driver.AppleMobileDispH9P'
+    if h9p:
+        hardware={'source_backends':['DitherDriverH6','DPBDriverV1'],'dither_depth_slot':28,
+            'dpb_pwm_slot':47,'dpb_gamma_interface_field':64,'dpb_gamma_commit_slot':70,'dither_bypass_depth':2}
+    else:
+        hardware=native_backend_methods(image,symbols,dpb,dither,legacy)
     slots=classes['AppleMobileADBE0']['slots']
     if legacy:
         def unique_method(offset,pattern):
@@ -206,12 +227,13 @@ def controller_backend_methods(image,classes,symbols,aap,dpb,dither,ioav,block,i
         query_call=f'{0xf9400108 | slots.index(query)<<10:08x}'
         save_entry=unique_method(0x18,'f9400268 '+query_call+' 12001eb4 aa1303e0 aa1403e1 d63f0100 '
                                  'b4000080 f9400008 f9404908 d63f0100')
-        restore_entry=unique_method(0x54,'f9400268 '+query_call+' 12001ed4 aa1303e0 aa1403e1 d63f0100')
+        restore_query=0x50 if h9p else 0x54
+        restore_entry=unique_method(restore_query,'f9400268 '+query_call+' 12001ed4 aa1303e0 aa1403e1 d63f0100')
     else:
         save_entry=slots[325]
         restore_entry=slots[323]
     save_call=image.word(save_entry+(0x38 if legacy else 48))
-    restore_offset=60 if image.word(restore_entry)==0xa9be4ff4 else 72
+    restore_offset=60 if image.word(restore_entry)==0xa9be4ff4 else (68 if h9p else 72)
     restore_call=image.word(restore_entry+restore_offset)
     save_slot=(save_call>>10)&4095
     restore_slot=(restore_call>>10)&4095
@@ -221,16 +243,13 @@ def controller_backend_methods(image,classes,symbols,aap,dpb,dither,ioav,block,i
         raise ValueError('display ABI: controller block save/restore virtual calls changed')
     return {'aap_initialize_entry':hex(aap['slots'][25]),'aap_initialize_slot':25,'aap_block_type':6,
         'dpb_initialize_entry':hex(dpb['slots'][48]),'dpb_initialize_slot':48,'dpb_framebuffer_field':136,
-        'dither_initialize_entry':hex(dither['slots'][30]),'dither_initialize_slot':30,'dither_block_type':8,
+        **({'dither_initialize_entry':hex(dither['slots'][30])} if not h9p else {}),
+        'dither_initialize_slot':30,'dither_block_type':8,
         'ioav_initialize_entry':hex(ioav['slots'][21]),'ioav_initialize_slot':21,
         'ioav_create_entry':hex(ioav_create),'ioav_factory_client':hex(ioav_client),
         'ioav_class':'IOAVHandlerInternalDisplay','ioav_callback_field':64,'ioav_context_field':72,
         'block_access_entry':hex(block['slots'][15]),'block_access_field':48,
-        'dither_depth_entry':hex(depth),'dither_depth_slot':28,
-        'dpb_pwm_entry':hex(pwm),'dpb_pwm_slot':47,
-        'dpb_gamma_enabled_entry':hex(gamma),'dpb_gamma_interface_field':-adjustment,
-        'dpb_set_gamma_entry':hex(gamma_setter),'dpb_gamma_commit_slot':70,
-        'dither_set_depth_entry':hex(dither['slots'][27]),'dither_bypass_depth':2,
+        **hardware,
         'aap_configure_entry':hex(aap['slots'][28]),'aap_enable_entry':hex(aap['slots'][29]),
         'block_query_slot':slots.index(query),'block_query_entry':hex(query),'parameter_buffer_field':parameter_field,
         'max_subtitle_regions':0,'max_subtitle_regions_slot':45,

@@ -1,9 +1,10 @@
 {
   "family": "apple.d2089_pmu",
+  "vars": {"hardware_provider": {"if": [{"darwin": [22, 23]}, "com.apple.driver.AppleD2365PMU", "com.apple.driver.AppleD2207PMU"]}},
   "probes": {
     "register_sensor": {
       "kind": "call_into_bundle",
-      "from_bundle": "com.apple.driver.AppleD2207PMU",
+      "from_bundle": {"var": "hardware_provider"},
       "to_bundle": "com.apple.driver.AppleEmbeddedTempSensor"
     }
   },

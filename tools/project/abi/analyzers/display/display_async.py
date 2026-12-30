@@ -16,24 +16,40 @@ def asynchronous_contract(image: ProviderImage, classes: dict, symbols: dict) ->
     instance_size = scheduler['instance_size']
     vtable = symbols['__ZTV23IOAsynchronousScheduler'] + 16
     init_slot = base['slots'].index(symbols['__ZN8OSObject4initEv'])
-    factory, = (pc for pc in graph.query(symbols=['__ZN23IOAsynchronousScheduler10gMetaClassE'],
-                                         calls=['__ZN8OSObjectC2EPK11OSMetaClass'], vslots=[init_slot])
-                if vtable in graph.functions[pc].refs)
+    indirect = image.darwin_version.startswith('Darwin Kernel Version 23.')
+    if indirect:
+        # The scheduler factory allocates through the metaclass before init.
+        meta = '__ZN23IOAsynchronousScheduler10gMetaClassE'
+        factory, = graph.query(symbols=[meta], vslots=[init_slot, 5])
+        alloc, = graph.query(symbols=[meta], calls=['_OSObject_typed_operator_new', '__ZN8OSObjectC2EPK11OSMetaClass'])
+        allocation = graph.functions[alloc]
+    else:
+        factory, = (pc for pc in graph.query(symbols=['__ZN23IOAsynchronousScheduler10gMetaClassE'],
+                                             calls=['__ZN8OSObjectC2EPK11OSMetaClass'], vslots=[init_slot])
+                    if vtable in graph.functions[pc].refs)
+        allocation = graph.functions[factory]
     create = graph.functions[factory]
-    allocator, = create.call_names & {'_OSObject_typed_operator_new', '__ZN8OSObjectnwEm'}
+    allocator, = allocation.call_names & {'_OSObject_typed_operator_new', '__ZN8OSObjectnwEm'}
     # The default action is installed after the virtual init call.
     action_field = instance_size - 56
     body = [w for w, in struct.iter_unpack('<I', image.read(factory, create.size))]
-    init, = (j for j, w in enumerate(body) if w & 0xffc00000 == 0xf9400000
-             and (w >> 10 & 4095) == init_slot and body[j+2] == 0xd63f0000 | (w & 31) << 5)
-    store = init + 3
+    if indirect:
+        _, init = (j for j, w in enumerate(body) if w == 0xf9400008 | init_slot << 10 | 8 << 5
+                            and body[j+1] == 0xd63f0100)
+        store = init + 2
+    else:
+        init, = (j for j, w in enumerate(body) if w & 0xffc00000 == 0xf9400000
+                 and (w >> 10 & 4095) == init_slot and body[j+2] == 0xd63f0000 | (w & 31) << 5)
+        store = init + 3
     if body[store] & 0xffc00000 == 0xf9000000:
         offset = (body[store] >> 10 & 4095) * 8
     else:
         offset = body[store] >> 5 & 65535
         store += 1
     size_arg = int(allocator == '_OSObject_typed_operator_new')
-    if (0x52800000 | instance_size << 5 | size_arg not in body
+    size_code = ([w for w, in struct.iter_unpack('<I', image.read(allocation.start, allocation.size))]
+                 if indirect else body)
+    if (0x52800000 | instance_size << 5 | size_arg not in size_code
             or scheduler['super'] != 'OSObject' or len(scheduler['slots']) != len(base['slots'])
             or offset != action_field or body[store+1] & 0xfff8001f != 0x37000000):
         raise ValueError('display ABI: scheduler factory layout or default action changed')

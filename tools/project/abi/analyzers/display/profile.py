@@ -31,19 +31,38 @@ def profile_contract(image: ProviderImage,classes: dict,symbols: dict) -> dict:
     if f[0]&0x9f00001f!=0x90000000 or f[1]&0xffc003ff!=0x91000000 or f[2]!=0xd65f03c0:
         raise ValueError('display ABI: native singleton profile factory changed')
     object=adrp_target(factory,f[0])+((f[1]>>10)&4095)
-    vtable=struct.unpack('<Q',image.read(object,8))[0]
+    h9p = image.adbe_provider == 'com.apple.driver.AppleMobileDispH9P'
+    if h9p:
+        # The singleton is in BSS. Recover its vptr from the module initializer.
+        pattern = ('90000008/9f00001f 90000009/9f00001f 91000129/ffc003ff '
+                   'f9000109/ffc003ff 90000008/9f00001f 91000108/ffc003ff 3dc00100')
+        text = [(a, image.read(a, n)) for a, n in image.regions(image.adbe_provider)[0]]
+        init, = (pc for pc in match_instructions(text, pattern)
+                 if adrp_target(pc, image.word(pc)) + (image.word(pc+12) >> 10 & 4095)*8 == object)
+        vtable = adrp_target(init+4, image.word(init+4)) + (image.word(init+8) >> 10 & 4095)
+    else:
+        vtable=struct.unpack('<Q',image.read(object,8))[0]
     if image.read(vtable-16,16)!=bytes(16) or image.read(vtable+31*8,8)!=bytes(8):
         raise ValueError('display ABI: native SoC profile vtable extent/header changed')
     slots=struct.unpack('<31Q',image.read(vtable,31*8))
-    regions=image.regions('com.apple.driver.AppleH7ADBE0')[0]
+    regions=image.regions(image.adbe_provider)[0]
     if not all(any(begin<=a<begin+size for begin,size in regions) for a in slots):
         raise ValueError('display ABI: native profile functions escape their provider')
-    reset=struct.unpack('<3I',image.read(slots[0],12))
-    if reset[0]&0xffe0001f!=0x52800008 or reset[1:]!=(0xb828681f,0xd65f03c0):
+    h8=h9p or image.adbe_provider=='com.apple.driver.AppleH8ADBE0'
+    # H8 installs SoC-specific overrides after clearing the same count field.
+    reset=struct.unpack('<3I',image.read(slots[0]+(28 if h8 else 0),12))
+    if reset[0]&0xffe0001f!=0x52800008 or reset[1:]!=(0xb828681f,0x528000b4 if h8 else 0xd65f03c0):
         raise ValueError('display ABI: native profile override counter changed')
     counter=(reset[0]>>5)&65535
     if counter<8 or counter%8:raise ValueError('display ABI: invalid profile state extent')
     size=(counter+4+7)&~7
+    if h9p:
+        # Slot 16 caches its retained block after the override counter.
+        cache = slots[16]
+        if (image.word(cache+12) != 0x52800008 | size << 5 or
+                image.word(cache+16) != 0x8b080013 or image.word(cache+40) != 0xf9000260):
+            raise ValueError('display ABI: H9P profile block cache changed')
+        size += 8
     # All other native fields are zero at static initialization. The profile
     # owns a private override region ending at the recovered count field.
     if image.read(object+8,size-8)!=bytes(size-8):
@@ -55,17 +74,35 @@ def profile_contract(image: ProviderImage,classes: dict,symbols: dict) -> dict:
             raise ValueError('display ABI: native profile feature interface changed')
         flags.append((code[0]>>5)&1)
     for slot in (10,*range(14,21),23,24):
+        if h9p and slot in (14,16,17,23,24):
+            # These H9P factories are not A7 imports.
+            continue
+        if h8 and slot in (18,20):
+            wrapper=('a9be4ff4 a9017bfd 910043fd aa0003f3 90000000/9f00001f 91000000/ffc003ff '
+                     '94000000/fc000000 aa0003f4 f9400268 f9403508 aa1303e0 d63f0100')
+            if h9p:
+                wrapper = wrapper.replace('f9403508', 'f9404108')
+            if not match_instructions([(slots[slot],image.read(slots[slot],48))],wrapper):
+                raise ValueError('display ABI: H8 color wrapper factory changed')
+            continue
         if image.read(slots[slot],8)!=struct.pack('<2I',0xd2800000,0xd65f03c0):
             raise ValueError('display ABI: native optional profile factory changed')
     for slot in range(25,31):
-        if image.read(slots[slot],8)!=struct.pack('<2I',0x52800000,0xd65f03c0):
+        if h8 and slot==29:
+            predicate = ((0x52800028,0x5280002a,0x8b09002c) if h9p else (0x91000828,0x5280002a,0x3940050c))
+            if image.read(slots[slot],20)!=struct.pack('<5I',0xd2800009,0x5280000b,*predicate):
+                raise ValueError('display ABI: H8 layer predicate changed')
+            continue
+        flag=0x52800020 if h8 and slot==28 else 0x52800000
+        if image.read(slots[slot],8)!=struct.pack('<2I',flag,0xd65f03c0):
             raise ValueError('display ABI: native optional profile feature changed')
-    if image.word(slots[21])!=0x71002c3f or canonical_moves(image.read(slots[22],24))!=struct.pack('<6I',
+    if image.word(slots[21])!=(0x7100303f if h8 else 0x71002c3f) or canonical_moves(image.read(slots[22],24))!=struct.pack('<6I',
             0x7100043f,0x52800048,0x5a9f0108,0x71002c3f,0x1a9f1500,0xd65f03c0):
         raise ValueError('display ABI: native profile block/clock routing interface changed')
     factories={}
-    typed = image.darwin_version.startswith('Darwin Kernel Version 21.')
-    for slot,name,length in ((7,'AAPDriverPreH8',72),(11,'DitherDriverH6',88),(12,'DPBDriverV1',152)):
+    typed = h9p or image.darwin_version.startswith(('Darwin Kernel Version 21.', 'Darwin Kernel Version 22.'))
+    backends = ((11,'DitherDriverH8G',104),(12,'DPBDriverV2',160)) if h9p else ((11,'DitherDriverH6',88),(12,'DPBDriverV1',152))
+    for slot,name,length in ((7,image.aap_class,72), *backends):
         a=slots[slot];code=struct.unpack('<6I',image.read(a,24))
         c=classes[name]
         if (c['instance_size']!=length or code[:2]!=(0xa9bf7bfd,0x910003fd)
@@ -111,11 +148,17 @@ def profile_contract(image: ProviderImage,classes: dict,symbols: dict) -> dict:
         raise ValueError('display ABI: reusable profile FIFO wrapper changed')
     wrapper_vtable=adrp_target(a+4*table,code[table])+((code[table+1]>>10)&4095)+16
     factories['9']={'class':'Plain borrowed FIFO wrapper','entry':hex(a),'instance_size':16,'vtable':hex(wrapper_vtable)}
+    # H9P vends different dither and backlight implementations. Keep
+    # their native identities separate from the H4 factory imports.
+    native = {}
+    if h9p:
+        native = {slot: factories.pop(slot) for slot in ('11', '12')}
     return {'entry_slot':pipe['slots'].index(entry),'native_getter':hex(entry+36),'profile_field':field,'native_factory':hex(factory),
             'native_object':hex(object),'native_vtable':hex(vtable),'virtual_count':31,
             'instance_size':size,'override_counter':counter,'native_feature_flags':flags,
-            'reused_factories':factories,'source_factories':[8,13],
-            'added_native_null_factory_slot':20,'source_routing_slots':[21,22]}
+            'reused_factories':factories,'source_factories':[8,11,12,13] if h9p else [8,13],
+            **({'native_only_factories':native} if h9p else {}),
+            'added_native_null_factory_slot':None if h8 else 20,'source_routing_slots':[21,22]}
 
 
 def emit_profile_header(contract: dict,directory: Path) -> dict:
@@ -143,8 +186,11 @@ inline void *current(const void *owner) {
 }
 '''
     directory.mkdir(parents=True,exist_ok=True)
+    if 'native_only_factories' in contract:
+        header+='#define N51_SOURCE_H4_BACKENDS 1\n'
     (directory/'NativeProfileABI.h').write_text(header)
     bindings={}
-    for slot,label in ((7,'aap'),(9,'fifo'),(11,'dither'),(12,'dpb')):
-        bindings['_n51_profile_'+label]=contract['reused_factories'][str(slot)]['entry']
+    labels={'7':'aap','9':'fifo','11':'dither','12':'dpb'}
+    for slot in sorted(contract['reused_factories'],key=int):
+        bindings['_n51_profile_'+labels[slot]]=contract['reused_factories'][slot]['entry']
     return {'symbols':bindings,**contract}

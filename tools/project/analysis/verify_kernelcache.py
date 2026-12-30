@@ -6,6 +6,7 @@ not certify driver behavior, crypto POST, or complete private ABI compatibility.
 """
 from project import ROOT
 from project.build.context import SRC
+from project.build.releases import ios_abi_major, ios_profile
 import argparse
 import hashlib
 import importlib.util
@@ -401,12 +402,17 @@ def validate(path, expected_ids=(), source=None, local=None, local_kexts=(), all
     from project.abi.adapters import audit_build_adapters
     from project.analysis import kernel_patch
     recipes = list(kernel_recipes)
+    # The standalone verifier has no DriverPackage to supply the selected recipes.
+    abi_major = ios_abi_major(inventory.darwin_version(data))
+    if source and not before_adapters and not recipes and abi_major >= 16:
+        catalogs = [ROOT / path for path in ios_profile(str(abi_major))['patches']['kernel']]
+        recipes = kernel_patch.select(source, by_id, catalogs)
     if require_sep_ans19 and kernel_patch.PROFILE not in recipes:
         recipes.append(kernel_patch.PROFILE)
     recipe_reports = [kernel_patch.audit(data, kernel, images, source, required=True, profile_path=recipe)
                       for recipe in recipes]
     if recipe_reports:
-        checks.append('Native SEP/ANS/APFS adapters regenerated from manifest source spans')
+        checks.append('Native kernel recipes verified: ' + ', '.join(recipe.name for recipe in recipes))
     adapter_reports, adapter_checks = audit_build_adapters(data, kernel, images, source, local_kexts, before_adapters)
     checks.extend(adapter_checks)
     if local:
@@ -461,10 +467,11 @@ def validate(path, expected_ids=(), source=None, local=None, local_kexts=(), all
                  f"{name}: private library exposure would replace an existing compatibility contract")
             need(by_id[name].get("OSBundleCompatibleVersion") == original_info.get("CFBundleVersion"),
                  f"{name}: private library compatibility must equal the selected provider version")
-        isa_report.update(isa.audit_source(data, kernel, images, original, meta, source_kexts))
+        local_ids = {name for name, _ in local_kexts}
+        isa_report.update(isa.audit_source(data, kernel, images, original, meta, source_kexts, local_ids=local_ids))
         for k in source_kexts:
             name = k["CFBundleIdentifier"]
-            if name in by_id:
+            if name in by_id and name not in local_ids:
                 fields = {"CFBundleVersion", "OSBundleLibraries", "OSBundleCompatibleVersion", "IOKitPersonalities", "OSKernelResource"}
                 # The source's fallback and every per-architecture dictionary
                 # must survive, even those not selected by this arm64 build.
@@ -492,7 +499,7 @@ def validate(path, expected_ids=(), source=None, local=None, local_kexts=(), all
         count = 0
         for k in source_kexts:
             name = k["CFBundleIdentifier"]
-            if name not in images or k.get("OSKernelResource"):
+            if name not in images or name in local_ids or k.get("OSKernelResource"):
                 continue
             start = source_offset(k["_PrelinkExecutableLoadAddr"], 32)
             h = struct.unpack_from("<8I", original, start)

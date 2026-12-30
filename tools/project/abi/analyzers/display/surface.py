@@ -4,7 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 import struct
 
-from project.abi.core import ProviderImage, match_instructions
+from project.abi.core import ProviderImage, branch_target, match_instructions
 
 
 def surface_contract(image: ProviderImage, classes: dict) -> dict:
@@ -15,8 +15,32 @@ def surface_contract(image: ProviderImage, classes: dict) -> dict:
     base, size = image.section('com.apple.iokit.IOSurface', b'__TEXT_EXEC', b'__text')
     text = image.read(base, size)
 
+    if image.darwin_version.startswith('Darwin Kernel Version 23.'):
+        return surface_contract_23(image, surface, base, text)
+    checked = image.darwin_version.startswith('Darwin Kernel Version 22.')
+
     def getter(words: list[int], label: str) -> int:
-        if direct:
+        if checked:
+            # Darwin 22 also bounds the 80-byte plane records by the allocation
+            # count at +0xd0. Match both the indexed field and plane-zero path.
+            if label == 'memory descriptor':
+                pattern = 'f9401c00 d65f03c0 a9bf7bfd 910003fd f9406408 b940d009 52800a0a 9b0a2129'
+            else:
+                indexed, scalar = {
+                    'plane offset': ('b9400d00', 'b940a000'),
+                    'plane row bytes': ('91004108', '91026008'),
+                    'plane allocation size': ('91005108', '9102b008'),
+                    'plane height': ('91001108', '91025008'),
+                    'plane width': ('b6f80109', '91024008'),
+                }[label]
+                prefix = ('a9bf7bfd 910003fd f9406408 b4000008/ff00001f b940b009 6b01013f '
+                          '54000009/ff00001f b940d009 52800a0a 9b0a2129 eb080129')
+                matches = [a for a in match_instructions([(base, text)], prefix)
+                           if match_instructions([(a + 104, image.read(a + 104, 8))], indexed)
+                           and match_instructions([(a + 128, image.read(a + 128, 8))], scalar)]
+            if label == 'memory descriptor':
+                matches = match_instructions([(base, text)], pattern)
+        elif direct:
             if label == 'memory descriptor':
                 # The descriptor used by AppleAVEH7 precedes the unchecked
                 # allocation-size accessor. Two other leaves read the same field.
@@ -50,7 +74,7 @@ def surface_contract(image: ProviderImage, classes: dict) -> dict:
     }
     property_entry = copy_property_entry(image, base, text) if direct else borrowed_property_entry(image, surface)
     # Metadata getters agree with the checked plane accessor and the H4 scanout ABI.
-    fields = {'format': (0xb940a400, 164), 'stride_flag': (0x3947e000, 504),
+    fields = {'format': (0xb940a400, 164), 'stride_flag': (0x39480000, 512) if checked else (0x3947e000, 504),
               'plane_count': (0xb940b000, 176), 'conversion_hint': (0xb940b400, 180)}
     evidence = {}
     for name, (instruction, offset) in fields.items():
@@ -64,8 +88,50 @@ def surface_contract(image: ProviderImage, classes: dict) -> dict:
             'property': {'slot': None if direct else surface['slots'].index(property_entry),
                          'entry': hex(property_entry), 'key_type': 'const OSSymbol *',
                          'borrowed_result': not direct, 'lock_field': 128,
-                         'dictionary_field': 232, 'seed_offset': 24},
+                         'dictionary_field': 240 if checked else 232, 'seed_offset': 32 if checked else 24},
             'functions': {name: hex(address) for name, address in entries.items()}}
+
+
+def surface_contract_23(image, surface, base, text):
+    def unique(pattern):
+        entry, = match_instructions([(base, text)], pattern)
+        return entry
+
+    # The two counts bound a table of 56-byte records. Each getter also
+    # selects the corresponding inline scalar for a non-planar surface.
+    prefix = ('a9bf7bfd 910003fd f940c008 b4000008/ff00001f b9409809 6b01013f '
+              '54000009/ff00001f b9418809 5280070a 9b0a2129 eb080129')
+    planes = match_instructions([(base, text)], prefix)
+    entries = {'descriptor': unique('f9401800 d65f03c0 a9bf7bfd 910003fd f940c008 b9418809 5280070a 9b0a2129')}
+    for name, indexed, scalar in (
+        ('offset', 'b7f80269 91006108 14000005', '9101e008'),
+        ('stride', 'b7f80269 91008108 14000005', '9101a008'),
+        ('size', 'b7f80269 9100a108 14000005', '91024008'),
+        ('height', 'b7f80269 91002108 14000005', '91018008'),
+        ('width', 'b6f80109 90000000/9f00001f 91000000/ffc003ff 94000000/fc000000', '91016008'),
+    ):
+        tail = f'{indexed} 34000061 d2800000 14000003 {scalar} f9400100 a8c17bfd d65f03c0'
+        entry, = (pc for pc in planes if match_instructions([(pc+124, image.read(pc+124, 44))], tail))
+        entries[name] = entry
+
+    # The symbol-key wrapper holds the lock around the seed and dictionary
+    # lookup. The helper retains ordinary results before returning.
+    prop = unique('a9bd57f6 a9014ff4 a9027bfd 910083fd aa0203f3 aa0103f4 aa0003f5 f9402800 '
+                  '94000000/fc000000 aa1503e0 aa1403e1 aa1303e2 94000000/fc000000 aa0003f3 '
+                  'f9402aa0 94000000/fc000000 aa1303e0 a9427bfd a9414ff4 a8c357f6 d65f03c0')
+    helper = branch_target(prop+48, image.word(prop+48))
+    if (helper != unique('a9be4ff4 a9017bfd 910043fd aa0103f3 aa0003f4 f940bc08 b9402108 b9000048 f940d408')
+            or not match_instructions([(helper+128, image.read(helper+128, 16))], 'f9400268 f9401108 aa1303e0 d63f0100')):
+        raise ValueError('display ABI: IOSurface copy result ownership differs')
+    entries['stride_flag'] = unique('394ec408 53010500 d65f03c0')
+    entries['conversion_hint'] = unique('f940bc08 3941a900 d65f03c0')
+    fields = {name: {'offset': offset, 'getters': [hex(unique(pattern))]}
+              for name, offset, pattern in [('format', 128, 'b9408000 d65f03c0 b9401000 d65f03c0 f9402c00'),
+                                            ('plane_count', 152, 'b9409800 d65f03c0 f9404800 d65f03c0 f9404400')]}
+    return {'instance_size': surface['instance_size'], 'virtual_count': len(surface['slots']),
+            'slots': {}, 'fields': fields, 'functions': {k: hex(v) for k, v in entries.items()},
+            'property': {'slot': None, 'entry': hex(prop), 'key_type': 'const OSSymbol *',
+                         'borrowed_result': False, 'lock_field': 80, 'dictionary_field': 424, 'seed_offset': 32}}
 
 
 def copy_property_entry(image, base, text):
@@ -73,6 +139,9 @@ def copy_property_entry(image, base, text):
     # the dictionary's seed. Ordinary results receive a retain before unlock.
     prefix = ('a9bd57f6 a9014ff4 a9027bfd 910083fd aa0203f5 aa0103f4 aa0003f3 f9404000 '
               '94000000/fc000000 f9406268 b9401908 b90002a8 f9407660/fffffff7')
+    if image.darwin_version.startswith('Darwin Kernel Version 22.'):
+        prefix = ('a9bd57f6 a9014ff4 a9027bfd 910083fd aa0203f5 aa0103f4 aa0003f3 f9404000 '
+                  '94000000/fc000000 f9406268 b9402108 b90002a8 f9407a68')
     matches = match_instructions([(base, text)], prefix)
     if len(matches) != 1:
         raise ValueError('display ABI: IOSurface property copy absent or ambiguous')
@@ -120,8 +189,13 @@ namespace N51DisplayABI {
             bindings['_n51_display_surface_' + name] = int(entry, 16)
         header += 'extern "C" void *n51_display_surface_descriptor(void *);\n'
         header += 'extern "C" void *n51_display_surface_property(void *, const void *, uint32_t *);\n'
+        wide = 'stride_flag' in contract['functions']
+        if wide:
+            header += 'extern "C" bool n51_display_surface_stride_flag(void *);\n'
+            header += 'extern "C" uint8_t n51_display_surface_conversion_hint(void *);\n'
         for name in ('offset', 'stride', 'size', 'width', 'height'):
-            header += f'extern "C" uint32_t n51_display_surface_{name}(void *, uint32_t);\n'
+            result = 'uint64_t' if wide else 'uint32_t'
+            header += f'extern "C" {result} n51_display_surface_{name}(void *, uint32_t);\n'
     else:
         header += f'constexpr unsigned Surface_property_slot = {contract["property"]["slot"]};\n'
     header += f'#define N51_SURFACE_PROPERTY_RETAINED {int(not contract["property"]["borrowed_result"])}\n'
@@ -172,16 +246,24 @@ inline uint32_t surfaceFormat(Object *surface) {
 }
 template<class Object>
 inline bool surfaceStrideInQuads(Object *surface) {
-    return surfaceField<uint8_t>(surface, Surface_stride_flag_field) != 0;
-}
+'''
+    if 'stride_flag' in contract['functions']:
+        header += '    return n51_display_surface_stride_flag(surface);\n'
+    else:
+        header += '    return surfaceField<uint8_t>(surface, Surface_stride_flag_field) != 0;\n'
+    header += '''}
 template<class Object>
 inline uint32_t surfacePlaneCount(Object *surface) {
     return surfaceField<uint32_t>(surface, Surface_plane_count_field);
 }
 template<class Object>
 inline uint32_t surfaceConversionHint(Object *surface) {
-    return surfaceField<uint32_t>(surface, Surface_conversion_hint_field);
-}
+'''
+    if 'conversion_hint' in contract['functions']:
+        header += '    return n51_display_surface_conversion_hint(surface);\n'
+    else:
+        header += '    return surfaceField<uint32_t>(surface, Surface_conversion_hint_field);\n'
+    header += '''}
 } // namespace N51DisplayABI
 '''
     directory.mkdir(parents=True, exist_ok=True)

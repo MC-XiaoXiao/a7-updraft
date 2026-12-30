@@ -2,7 +2,7 @@
   "family": "apple.display_transport",
   "require": {
     "arm64": true,
-    "darwin": [19, 20, 21]
+    "darwin": [19, 20, 21, 22, 23]
   },
   "vars": {
     "svc_slots": {"class_slots": "IOService"},

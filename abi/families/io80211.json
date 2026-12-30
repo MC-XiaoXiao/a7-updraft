@@ -1,6 +1,7 @@
 {
   "family": "apple.io80211",
   "resolver": "project.abi.analyzers.io80211:resolve",
+  "legacy_provider": "drivers/wifi/IO80211Family/IO80211Family",
   "bindings": {
     "_n51_wifi_family_native_primary_roam_rate_mid": {
       "provider": "com.apple.iokit.IO80211Family",

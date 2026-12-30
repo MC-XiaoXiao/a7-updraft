@@ -14,9 +14,15 @@ def initialization_contract(image, classes):
     reg = 8 if indexed else 9
     limits = w[:4] if indexed else w[2:6]
     copy = 13 if indexed else 12
+    h9p = image.adbe_provider == 'com.apple.driver.AppleMobileDispH9P'
+    if h9p:
+        # H9P uses one 4096 immediate for both limits. The video budget
+        # consumer below identifies the first store as source width.
+        limits = w[2], w[3], w[2], w[4]
+        copy = 10
     load, store, page, add, method, branch = w[copy:copy+6]
-    if (limits[0] != 0x52810000 | reg or limits[1] & 0xffc003ff != 0xb9000000 | reg
-        or limits[2] != 0x5280c000 | reg or limits[3] & 0xffc003ff != 0xb9000000 | reg
+    if (limits[0] != (0x52820000 if h9p else 0x52810000) | reg or limits[1] & 0xffc003ff != 0xb9000000 | reg
+        or limits[2] != (0x52820000 if h9p or image.aap_class=='AAPDriverH8' else 0x5280c000) | reg or limits[3] & 0xffc003ff != 0xb9000000 | reg
         or load & 0xffc003ff != 0xb9400008 or store & 0xffc003ff != 0xb9000008
         or page & 0x9f00001f != 0x90000008 or add & 0xffc003ff != 0x91000108
         or method & 0xffc003ff != 0xf9400102 or branch != 0xd61f0040):
@@ -35,7 +41,7 @@ def initialization_contract(image, classes):
         raise ValueError('display ABI: initialization escapes common parent or disagrees with clients')
     if framebuffer['name']=='IOMobileFramebufferLegacy':
         return {'hardware_init_entry':hex(entry),'native_init_entry':hex(parent),'fields':fields,
-                'source_width_limit':2048,'source_height_limit':1536,
+                'source_width_limit':(limits[0]>>5)&65535,'source_height_limit':(limits[2]>>5)&65535,
                 **legacy_framebuffer_init(image,parent),'h7_hardware_or_tail_imported':False}
     # Retain the selected generic init body, including its software EDR state.
     b = struct.unpack('<33I', canonical_moves(image.read(parent, 132)))
@@ -59,7 +65,7 @@ def initialization_contract(image, classes):
 
 
 def legacy_framebuffer_init(image,entry):
-    words=struct.unpack('<100I',image.read(entry,400))
+    words=struct.unpack('<104I',image.read(entry,416))
     def field(j):
         return words[j]>>10 & 4095
     key,=(j for j,x in enumerate(words) if x&0x9f00001f==0x90000000
@@ -86,7 +92,7 @@ def legacy_framebuffer_init(image,entry):
 
 
 def frequency_owner_contract(image, classes, framebuffer, entry, properties):
-    indirect_main = image.darwin_version.startswith('Darwin Kernel Version 21.')
+    indirect_main = image.darwin_version.startswith(('Darwin Kernel Version 21.', 'Darwin Kernel Version 22.', 'Darwin Kernel Version 23.'))
     shift = int(indirect_main)
     # CBNZ x21 skips the inline zero-clock fallback. Other builds place it after the comparison.
     inline_fallback = image.word(entry + 4 * (63 + shift)) == 0xb5000235
@@ -126,14 +132,16 @@ def frequency_owner_contract(image, classes, framebuffer, entry, properties):
     if image.read(key,18)!=b'minimum-frequency\0':
         raise ValueError('display ABI: native display minimum-frequency property changed')
     p=struct.unpack('<64I',image.read(properties,256))
+    publish_shift = 2 if image.adbe_provider == 'com.apple.driver.AppleMobileDispH9P' else 0
     if (p[5]!=0xb9400000|(io['video_limit_field']//4<<10) or p[9]!=0xf94002c0|pixel or p[13]!=0xf94002c0|video
-        or any(p[index]!=0xf9406508 for index in (22,29,36))
+        or any(p[index+publish_shift]!=0xf9406508 for index in (22,29,36))
         or any(p[index]&0xfc000000!=0x94000000 for index in (7,11,15))
         or len({resolve(image,branch_target(properties+index*4,p[index])) for index in (7,11,15)})!=1):
         raise ValueError('display ABI: native display clock property publisher changed')
     published={}
     for index,name,field,bits in [(23,'MaxVideoSrcDownscalingWidth',io['video_limit_field'],32),
             (30,'VideoClock',io['pixel_clock_field'],64),(37,'PixelClock',io['video_clock_field'],64)]:
+        index += publish_shift
         address=adrp_target(properties+index*4,p[index])+((p[index+1]>>10)&4095)
         if image.read(address,len(name)+1)!=name.encode()+b'\0':
             raise ValueError('display ABI: native display clock property name changed')
@@ -146,7 +154,7 @@ def frequency_owner_contract(image, classes, framebuffer, entry, properties):
 
 
 def startup_contract(image, classes, framebuffer):
-    regions, _ = image.regions('com.apple.driver.AppleH7ADBE0')
+    regions, _ = image.regions(image.adbe_provider)
     pipe=classes['AppleDisplayPipe']
     legacy=pipe['super']=='IOMobileFramebufferLegacy'
     def locate(pattern, label, changed_fields=()):
@@ -173,7 +181,7 @@ def startup_contract(image, classes, framebuffer):
         0xa9427bfd, 0xa9414ff4, 0x9100c3ff, 0xd65f03c0]
     shift = 0
     variable_fields = (5,7,11,12,13,15)
-    if image.darwin_version.startswith('Darwin Kernel Version 21.'):
+    if image.darwin_version.startswith(('Darwin Kernel Version 21.', 'Darwin Kernel Version 22.', 'Darwin Kernel Version 23.')):
         main=framebuffer['interrupt_support']['main_display_field']
         video_pattern[5:6] = (0x52800008 | main<<5, 0x38686808)
         shift = 1
@@ -220,14 +228,15 @@ def startup_contract(image, classes, framebuffer):
 
 
 def legacy_underflow_field(image,pipe,regions,profile):
-    # The profile bool is stored through x23. Recover that pointer from the
+    # The profile bool is stored through x23 or x24. Recover that pointer from the
     # same startHardware body instead of assuming a positive byte displacement.
-    pattern=(f'{0xf9400260 | (profile//8<<10):08x} f9400008 f9400508 d63f0100 390002e0/ffc003ff')
+    reg = 24 if image.adbe_provider == 'com.apple.driver.AppleMobileDispH9P' else 23
+    pattern=(f'{0xf9400260 | (profile//8<<10):08x} f9400008 f9400508 d63f0100 {0x39000000 | reg<<5:08x}/ffc003ff')
     pc,=match_instructions([(pc,image.read(pc,n)) for pc,n in regions],pattern)
     start=max(a for a in pipe['slots'] if a<pc)
     words=struct.unpack(f'<{(pc-start)//4}I',image.read(start,pc-start))
-    j,=(j for j,x in enumerate(words) if x==0x8b080017 or x&0xffc003ff==0x91400017)
-    if words[j]==0x8b080017:
+    j,=(j for j,x in enumerate(words) if x==0x8b080000 | reg or x&0xffc003ff==0x91400000 | reg)
+    if words[j]==0x8b080000 | reg:
         base=next(x>>5 & 65535 for x in reversed(words[:j]) if x&0xffe0001f==0x52800008)
     else:
         base=(words[j]>>10 & 4095)<<12

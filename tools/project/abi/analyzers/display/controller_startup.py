@@ -8,7 +8,7 @@ from project.abi.core import canonical_moves, adrp_target, branch_target, match_
 def controller_startup_contract(image,classes,symbols):
     candidates=[]
     prefix=struct.pack('<2I',0xaa1303e1,0xd2800002)
-    for start,size in image.regions('com.apple.driver.AppleH7ADBE0')[0]:
+    for start,size in image.regions(image.adbe_provider)[0]:
         data=image.read(start,size);at=data.find(prefix)
         while at>=0:
             if at>=8 and at%4==0 and at+96<=size:
@@ -33,7 +33,7 @@ def controller_startup_contract(image,classes,symbols):
     notifier=((w[5]>>10)&4095)*8;ready=(w[8]>>10)&4095
     parent=classes[classes['AppleDisplayPipe']['super']]
     legacy=parent['name']=='IOMobileFramebufferLegacy'
-    typed = image.darwin_version.startswith('Darwin Kernel Version 21.')
+    typed = image.darwin_version.startswith(('Darwin Kernel Version 21.', 'Darwin Kernel Version 22.', 'Darwin Kernel Version 23.'))
     reads_ready = any(w & 0xfffffc00 == 0x39400000 | ready << 10
                       for w, in struct.iter_unpack('<I',image.read(callback,128)))
     if (not 0<notifier<parent['instance_size']-8 or not 0<ready<parent['instance_size'] or not reads_ready):
@@ -47,7 +47,7 @@ def controller_startup_contract(image,classes,symbols):
         0xf9400008,0xf9403d08,0xd63f0100,0xf9400260|((notifier//8)<<10),
         0xf9400008,0xf9401508,0xd63f0100,0xf900027f|((notifier//8)<<10))
     cleanups=[]
-    for start,size in image.regions('com.apple.driver.AppleH7ADBE0')[0]:
+    for start,size in image.regions(image.adbe_provider)[0]:
         at=image.read(start,size).find(cleanup)
         if at>=0:cleanups.append(start+at)
     if len(cleanups)!=1:raise ValueError('display ABI: controller notifier removal prefix changed')
@@ -55,12 +55,16 @@ def controller_startup_contract(image,classes,symbols):
     # the actual IOKit notifier contract independently of that client code.
     interest=classes['_IOServiceInterestNotifier'];remove=interest['slots'][15]
     release_dispatch,release_call,tail_dispatch,tail_call=(0x8c,0x94,0xd0,0xec) if typed else (0x5c,0x64,0xa0,0xb8)
+    if image.darwin_version.startswith(('Darwin Kernel Version 22.', 'Darwin Kernel Version 23.')):
+        release_dispatch,release_call,tail_dispatch,tail_call=0xac,0xb4,0x11c,0x134
     if (image.read(remove+tail_dispatch,12)!=struct.pack('<3I',0xf9400268,0xf9401501,0xaa1303e0)
         or image.word(remove+tail_call)!=0xd61f0020
         or image.word(remove+release_dispatch)!=0xf9401508
         or image.word(remove+release_call)!=0xd63f0100):
         raise ValueError('display ABI: interest notifier no longer consumes caller and chain references')
     lock_offset,lock_reg,load=(0x18,0x90000015,0xf94002b4) if typed else (0x14,0x90000014,0xf9400280)
+    if image.darwin_version.startswith(('Darwin Kernel Version 22.', 'Darwin Kernel Version 23.')):
+        lock_offset,lock_reg,load=0x14,0x90000016,0xf94002d5
     lock_page=image.word(remove+lock_offset);lock_load=image.word(remove+lock_offset+4)
     if lock_page&0x9f00001f!=lock_reg or lock_load&0xffc003ff!=load:
         raise ValueError('display ABI: interest notifier notification lock changed')
@@ -107,9 +111,9 @@ def controller_startup_contract(image,classes,symbols):
 def controller_initial_contract(image,classes,symbols):
     parent=classes[classes['AppleDisplayPipe']['super']]
     legacy=parent['name']=='IOMobileFramebufferLegacy'
-    typed = image.darwin_version.startswith('Darwin Kernel Version 21.')
+    typed = image.darwin_version.startswith(('Darwin Kernel Version 21.', 'Darwin Kernel Version 22.', 'Darwin Kernel Version 23.'))
     if legacy:
-        regions=[(pc,image.read(pc,n)) for pc,n in image.regions('com.apple.driver.AppleH7ADBE0')[0]]
+        regions=[(pc,image.read(pc,n)) for pc,n in image.regions(image.adbe_provider)[0]]
         hits=match_instructions(regions,'d100c3ff a9014ff4 a9027bfd 910083fd aa0103e8 aa0003f3 '
                                 '90000009/9f00001f f9400129/ffc003ff f9400121 aa0803e0 94000000/fc000000 f9000260/ffc003ff')
         if len(hits)!=1:
@@ -140,7 +144,7 @@ def controller_initial_contract(image,classes,symbols):
     defaults=[];geometry=[]
     indexed=not legacy and call==6
     pattern=struct.pack('<2I',0x4f000420,0x3d800100 if indexed else 0x3d8002c0)
-    for region,size in image.regions('com.apple.driver.AppleH7ADBE0')[0]:
+    for region,size in image.regions(image.adbe_provider)[0]:
         data=image.read(region,size);at=data.find(pattern)
         while at>=0:
             d=struct.unpack('<5I',image.read(region+at,20))
@@ -166,9 +170,12 @@ def controller_initial_contract(image,classes,symbols):
     base=0
     if typed:
         base_word=image.word(default-0x84)
-        if base_word&0xffc003ff!=0x91000276:
+        if base_word==0x8b080276 and image.word(default-0x88)&0xffe0001f==0x52800008:
+            base=image.word(default-0x88)>>5 & 65535
+        elif base_word&0xffc003ff==0x91000276:
+            base=base_word>>10 & 4095
+        else:
             raise ValueError('display ABI: startup flag base changed')
-        base=base_word>>10 & 4095
     fields={'iboot_field':base+((d[2]>>10)&4095),'startup_event_field':((d[3]>>10)&4095)*4,
         'main_display_field':base+((d[4]>>10)&4095),'width_field':((g[1]>>10)&4095)*4,
         'height_field':((g[3]>>10)&4095)*4}

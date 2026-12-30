@@ -15,7 +15,7 @@ from .legacy_interrupt import legacy_interrupt_contract
 def interrupt_support_contract(image: ProviderImage, classes: dict, restore: dict,symbols: dict,swap_completion: dict) -> dict:
     if classes['AppleDisplayPipe']['super']=='IOMobileFramebufferLegacy':
         return legacy_interrupt_contract(image,classes,restore,symbols,swap_completion)
-    regions, _ = image.regions('com.apple.driver.AppleH7ADBE0')
+    regions, _ = image.regions(image.adbe_provider)
     iomfb_regions, _ = image.regions('com.apple.iokit.IOMobileGraphicsFamily')
 
     def locate(label: str, words: list[int | None],ranges=None) -> tuple[int, tuple[int, ...]]:

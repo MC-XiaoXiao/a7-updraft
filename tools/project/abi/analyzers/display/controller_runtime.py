@@ -59,6 +59,7 @@ def pixel_backlight_contract(image,classes,runtime):
     apply=branch_target(wrapper+12,w[3]);calls=[]
     for offset in range(0,420,4):
         word=image.word(apply+offset)
+        if word==0xd65f03c0:break
         if word&0xfc000000==0x94000000:calls.append(resolve(image,branch_target(apply+offset,word)))
     if len(calls)!=2:raise ValueError('display ABI: pixel-backlight state transitions changed')
     transition=calls[0];word=image.word(transition+88)
@@ -95,7 +96,7 @@ def pixel_backlight_contract(image,classes,runtime):
             provider,0xf9400008,0xf942b503,0xaa1303e1,0x52800022,
             0xa9417bfd,0xa8c24ff4,0xd61f0060)):
         raise ValueError('display ABI: provider modulation control is not common-state only')
-    dpb=classes['DPBDriverV1']
+    dpb=classes[image.dpb_class]
     if image.read(dpb['slots'][45],8)!=struct.pack('<2I',0x52800000,0xd65f03c0):
         raise ValueError('display ABI: A7 DPB subtitle capability changed')
     return {'apply_slot':apply_slot,'active_slot':active_slot,'request_slot':request_slot,'vblank_slot':vblank_slot,
@@ -131,7 +132,7 @@ def switch_property_names(image,name):
     # The publisher has special display names for grouped properties. Its ordinary
     # path returns the raw enum name through a signed-displacement jump table.
     pattern='385f73a0 94000000/fc000000 f81f83a0 14000000/fc000000 385f73a0 94000000/fc000000'
-    paths=match_instructions([(name,image.read(name,0x340))],pattern)
+    paths=match_instructions([(name,image.read(name,0x3a0 if image.darwin_version.startswith('Darwin Kernel Version 23.') else 0x340))],pattern)
     if len(paths)!=1:
         raise ValueError('display ABI: Legacy property name dispatch changed')
     path=paths[0]
@@ -142,8 +143,9 @@ def switch_property_names(image,name):
     bias=words[3]>>10 & 4095
     limit,=(x>>10 & 4095 for x in words if x&0xffc00000==0xf1000000)
     cases=struct.unpack(f'<{limit+1}i',image.read(table,4*(limit+1)))
-    base=getter+48 if words[12]&0x9f000000==0x10000000 else table
-    default=next(getter+4*(j+(x>>5 & 0x7ffff)) for j,x in enumerate(words) if x>>24==0x54)
+    base=table_site+8 if image.word(table_site+8)==0x10000008 else table
+    default=next(getter+4*(j+(x>>5 & (0x3fff if x>>24==0x37 else 0x7ffff)))
+                 for j,x in enumerate(words) if x>>24 in (0x54,0x37))
     pointers=[]
     for value in range(256):
         index=(value+bias)&255
@@ -190,7 +192,7 @@ def runtime_properties(image,classes):
     bootstrap=[]
     # The indexed form loads each flag separately instead of keeping the
     # flag base in x21. Match the six property IDs to their common callee.
-    for start,size in image.regions('com.apple.driver.AppleH7ADBE0')[0]:
+    for start,size in image.regions(image.adbe_provider)[0]:
         data=image.read(start,size)
         for site in match_instructions([(start,data)],'f9400008 f940d108 52800161 d63f0100'):
             indexed=image.word(site-28)==0xa9be4ff4
@@ -337,6 +339,8 @@ def controller_runtime_contract(image,classes,symbols):
     # The newer state object inserts a slot before apply and an eight-byte
     # member before both fields that the native state methods access.
     layouts={(0xf9404508,0xf9403508,0x3900c11f),(0xf9404908,0xf9403908,0x3900e11f)}
+    if image.adbe_provider=='com.apple.driver.AppleMobileDispH9P':
+        layouts={(0xf9404908,0xf9403d08,0x3900e11f)}
     if (apply_words[4]&0xffc003ff!=0xf9400000
         or apply_words[9]&0xffc003ff!=0xf9400268
         or state_field!=((apply_words[9]>>10)&4095)*8
@@ -375,29 +379,31 @@ def pixel_backlight_state_contract(image,classes,symbols):
                      '90000008/9f00001f 91000108/ffc003ff f9400108/ffc003ff d63f0100 52800040') if legacy else 284
     entry=slots[slot]
     indexed=image.word(entry+60)==0x38686aa8
-    count=62 if indexed else 61
+    compact=image.word(entry+80)==0x7a410904
+    delta=-2 if compact else 0
+    count=61+int(indexed)+delta
     q=struct.unpack(f'<{count}I',canonical_moves(image.read(entry,4*count)))
     if indexed:
         mode=q[14]>>5 & 65535
         state=(0x38686aa8,0x340001a8,0x52800009 | (mode-1)<<5,0x38696aa9)
         active=(0x52800008 | (mode+36)<<5,0x38686aa0)
     else:
-        state=(0x8b0802b5,0x394006a8,0x34000188,0x394002a9)
+        state=(0x8b0802b5,0x394006a8,0x34000148 if compact else 0x34000188,0x394002a9)
         active=(0x394096a0,)
-    shift=int(indexed)
+    shift=int(indexed)+delta
     if (q[:6]!=(0xa9bd57f6,0xa9014ff4,0xa9027bfd,0x910083fd,0xaa0103f3,0xaa0003f5)
         or q[6]&0x9f00001f!=0x90000008 or q[7]&0xffc003ff!=0x91000108
         or q[8:11]!=(0xf9400108|((slot+2)<<10),0xd63f0100,0x52800040)
         or q[11]&0xfc000000!=0x94000000
         or resolve(image,branch_target(entry+44,q[11]))!=symbols['__ZN12OSDictionary12withCapacityEj']
-        or q[12:14]!=(0xb40001a0,0xaa0003f4)
+        or q[12:14]!=(0xb4000160 if compact else 0xb40001a0,0xaa0003f4)
         or q[14]&0xffe0001f!=0x52800008
-        or q[15:23]!=(*state,
-                       0x7100013f,0x1a9f07e9,0x7100051f,0x1a9f17e8)
-        or q[23] not in (0x2a090100,0x2a080120)
-        or q[24:30]!=(0x14000006,0xa9427bfd,0xa9414ff4,0xa8c357f6,0xd65f03c0,0x52800000)
-        or q[31:34]!=(0xaa0003e2,0xf9400288,0xf9408108)
-        or q[36:39+shift]!=(0xaa1403e0,0xd63f0100,*active)
+        or q[15:19]!=state
+        or (q[19:22]!=(0x7100013f,0x7a410904,0x1a9f17e0) if compact else
+            q[19:23]!=(0x7100013f,0x1a9f07e9,0x7100051f,0x1a9f17e8) or q[23] not in (0x2a090100,0x2a080120))
+        or q[24+delta:30+delta]!=(0x14000006,0xa9427bfd,0xa9414ff4,0xa8c357f6,0xd65f03c0,0x52800000)
+        or q[31+delta:34+delta]!=(0xaa0003e2,0xf9400288,0xf9408108)
+        or q[36+delta:39+shift]!=(0xaa1403e0,0xd63f0100,*active)
         or q[40+shift:43+shift]!=(0xaa0003e2,0xf9400288,0xf9408108)
         or q[45+shift:49+shift]!=(0xaa1403e0,0xd63f0100,0xf9400268,0xf9408108)
         or q[51+shift:]!=(0xaa1303e0,0xaa1403e2,0xd63f0100,0xf9400288,0xf9401501,
@@ -407,12 +413,12 @@ def pixel_backlight_state_contract(image,classes,symbols):
     parent=struct.unpack('<Q',image.read(parent_table+8*(slot+2),8))[0]
     if parent!=classes['AppleDisplayPipe']['slots'][slot]:
         raise ValueError('display ABI: CLCD state query no longer preserves the common parent')
-    for index in (30,39+shift):
+    for index in (30+delta,39+shift):
         if (q[index]&0xfc000000!=0x94000000
             or resolve(image,branch_target(entry+index*4,q[index]))!=symbols['__ZN9OSBoolean11withBooleanEb']):
             raise ValueError('display ABI: CLCD state query boolean factory changed')
     keys=[]
-    for index in (34,43+shift,49+shift):
+    for index in (34+delta,43+shift,49+shift):
         if q[index]&0x9f00001f!=0x90000001 or q[index+1]&0xffc003ff!=0x91000021:
             raise ValueError('display ABI: CLCD state key addressing changed')
         address=adrp_target(entry+index*4,q[index])+((q[index+1]>>10)&4095)
@@ -449,7 +455,7 @@ def contrast_strength_contract(image,classes,symbols,properties):
              0xa9414ff4,0xa8c357f6,0xd61f0040,0x52805800,0x72bc0000,
              0xa9427bfd,0xa9414ff4,0xa8c357f6,0xd65f03c0)):
         raise ValueError('display ABI: contrast-strength publication or backend dispatch changed')
-    aap=classes['AAPDriverPreH8'];aap_entry=aap['slots'][30]
+    aap=classes[image.aap_class];aap_entry=aap['slots'][30]
     a=struct.unpack('<20I',canonical_moves(image.read(aap_entry,80)))
     slots=classes['AppleCLCD']['slots']
     if classes['AppleDisplayPipe']['super']=='IOMobileFramebufferLegacy':
@@ -534,7 +540,10 @@ def gamma_table_contract(image,classes,symbols,color_getter,color_setter):
     getter=resolve(image,branch_target(color_getter+4,read[1]))
     body=[(getter,image.read(getter,256))]
     utilities=[]
-    for args in ('aa1303e0 aa1503e1 aa1703e2','aa1503e1 aa1703e2 aa0003e3 aa1303e0'):
+    arguments = ('aa1303e0 aa1503e1 aa1703e2','aa1503e1 aa1703e2 aa0003e3 aa1303e0')
+    if image.darwin_version.startswith('Darwin Kernel Version 23.'):
+        arguments = ('aa0003e3 aa1303e0 aa1403e1 aa1603e2',)
+    for args in arguments:
         for site in match_instructions(body,args+' 94000000/fc000000'):
             call=site+4*len(args.split())
             utilities.append(resolve(image,branch_target(call,image.word(call))))
@@ -545,7 +554,16 @@ def gamma_table_contract(image,classes,symbols,color_getter,color_setter):
     elif image.read(utilities[0],40)!=struct.pack('<10I',0x91202008,0x91101009,0x7100003f,
         0x9a8013ea,0x7100043f,0x9a8a0129,0x7100083f,0x9a890108,0xb822d903,0xd65f03c0):
         raise ValueError('display ABI: gamma table channel strides changed')
-    dpb=classes['DPBDriverV1'];table=symbols['__ZTV11DPBDriverV1']+8*(len(dpb['slots'])+4)
+    entries={'color_get_gamma_table':hex(color_getter),'color_set_gamma_table':hex(color_setter)}
+    if image.dpb_class=='DPBDriverV1':
+        entries={**native_dpb_gamma_table(image,classes,symbols),**entries}
+    return {'bytes':3*257*4,'channels':3,'samples_per_channel':257,
+        'channel_stride':1028,'channel_writer':hex(utilities[0]),
+        **public,'entries':entries}
+
+
+def native_dpb_gamma_table(image,classes,symbols):
+    dpb=classes[image.dpb_class];table=symbols['__ZTV11'+image.dpb_class]+8*(len(dpb['slots'])+4)
     adjustment,rtti=struct.unpack('<qQ',image.read(table-16,16))
     if (adjustment,rtti)!=(-64,0):raise ValueError('display ABI: DPB gamma interface adjustment changed')
     dpb_getter,dpb_setter=struct.unpack('<2Q',image.read(table+24,16))
@@ -553,11 +571,7 @@ def gamma_table_contract(image,classes,symbols,color_getter,color_setter):
         w=struct.unpack('<2I',image.read(entry,8))
         if w[0]!=0xd1010000 or w[1]&0xfc000000!=0x14000000:
             raise ValueError('display ABI: DPB gamma table forwarding changed')
-    return {'bytes':3*257*4,'channels':3,'samples_per_channel':257,
-        'channel_stride':1028,'channel_writer':hex(utilities[0]),
-        **public,
-        'entries':{'dpb_get_gamma_table':hex(dpb_getter),'dpb_set_gamma_table':hex(dpb_setter),
-            'color_get_gamma_table':hex(color_getter),'color_set_gamma_table':hex(color_setter)}}
+    return {'dpb_get_gamma_table':hex(dpb_getter),'dpb_set_gamma_table':hex(dpb_setter)}
 
 
 def emit_controller_runtime_header(contract,directory: Path):

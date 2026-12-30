@@ -542,7 +542,7 @@ def discover_fields_and_helpers(index: BundleIndex, classes: dict, abi: dict, sl
         if _is_ldr64(w) and _uimm(w, 8) == wakeup_slot * 8:
             g_off = next(_uimm(irq_ws[k][1], 8) for k in range(i - 1, max(0, i - 6), -1)
                          if _is_ldr64(irq_ws[k][1]) and _rn(irq_ws[k][1]) == irq_this and _rt(irq_ws[k][1]) == 0)
-            if g_off != fields['gate']:
+            if g_off != fields['gate'] or image.darwin_version.startswith(('Darwin Kernel Version 22.', 'Darwin Kernel Version 23.')):
                 wl_gates.add(g_off)
     fields['hpdDelay'], = hpd_delays
     fields['additionDelay'], = add_delays

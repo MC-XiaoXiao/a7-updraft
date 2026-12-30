@@ -1,7 +1,7 @@
 """IO80211Family controller, virtual interfaces and CoreCapture ABI for A7."""
 from pathlib import Path
 
-from project.abi.core import MachOFile, ProviderContext, require_arm64
+from project.abi.core import MachOFile, ProviderContext, darwin_major, require_arm64
 from .core import (
     CoreNativeImports, direct_tx_status_layout, primary_scan_metric_layout, primary_tx_status_20,
     tx_code_regions, tx_status_layout_21,
@@ -48,6 +48,9 @@ def resolve(source: Path, kernel: Path, directory: Path, ctx: ProviderContext | 
     ctx = ctx or ProviderContext.load(source, kernel, directory)
     image = ctx.image
     require_arm64(image)
+    if darwin_major(image) in (22, 23):
+        from .legacy import resolve_legacy
+        return resolve_legacy(ctx, directory)
     native = CoreNativeImports(image, ctx.abi)
     classes, exports = native.classes, native.exports
     darwin = native.darwin
@@ -72,6 +75,7 @@ def resolve(source: Path, kernel: Path, directory: Path, ctx: ProviderContext | 
         **{f'darwin{version}': version == darwin for version in (19, 20, 21)},
     }
     constants.update({'capture_' + k: v for k, v in native.capture_log_layout.items()})
+    constants['capture_pipe_reporter'] = constants['capture_reporter']
     transport = native.virtual_event_transport
     if transport:
         constants['event_state'] = transport['state']

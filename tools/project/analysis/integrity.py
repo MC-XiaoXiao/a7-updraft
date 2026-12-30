@@ -79,6 +79,7 @@ def audit(data, images, source=None):
     if image is None:
         return {'modules': []}
     destination, value, size = digest_region(data, image)
+    need(data[destination:destination + 32] == value, 'stored HMAC differs from executable section')
     if source is not None:
         _, original_size = source_module(source)
         need(original_size == size, 'hashed section size differs from source')

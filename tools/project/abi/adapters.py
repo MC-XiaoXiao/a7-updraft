@@ -13,7 +13,7 @@ class Adapter:
     report_key: str
     stock: Callable
     build: Callable | None = None
-    required_native: tuple[str, ...] = ()
+    native_choices: tuple[str, ...] = ()
     required_local: tuple[str, ...] = ()
     board_flag: str | None = None
     firmware_component: str | None = None
@@ -21,21 +21,24 @@ class Adapter:
     audit: Callable | None = None
     audit_label: str | None = None
 
+    def matches_native(self, members):
+        return not self.native_choices or not members.isdisjoint(self.native_choices)
+
 
 ADAPTERS = {
     'legacy-sep': Adapter('legacy_sep', lambda path, source, directory: stock_sep.apply(path, source),
-                          build_sep.apply, required_native=(stock_sep.KEYSTORE,),
+                          build_sep.apply, native_choices=(stock_sep.KEYSTORE,),
                           audit=legacy_sep.audit,
                           audit_label="legacy SEP/APFS patches and relocated RPC adapters regenerated"),
     'legacy-mesa': Adapter('legacy_mesa', legacy_mesa.apply, legacy_mesa.apply,
                            required_local=(legacy_mesa.BUNDLE,), audit=legacy_mesa.audit,
                            audit_label="Legacy Mesa hooks, context, dispatch and GOT imports verified"),
     'clpc': Adapter('a7_clpc', lambda path, source, directory: build_clpc.apply(path, source),
-                    build_clpc.apply, required_native=(clpc.BUNDLE,), required_local=(clpc.PERSONALITY,),
+                    build_clpc.apply, native_choices=clpc.BUNDLES, required_local=(clpc.PERSONALITY,),
                     audit=clpc.audit,
                     audit_label="N51 CLPC event profile and relocated normal/analysis AMC adapters regenerated"),
     'smartio': Adapter('a7_smartio', lambda path, source, directory: build_smartio.apply(path, source),
-                       build_smartio.apply, required_native=(smartio.BUNDLE,), board_flag='smartio',
+                       build_smartio.apply, native_choices=tuple(smartio.HOSTS), board_flag='smartio',
                        firmware_component=smartio.COMPONENT, manifest_key='a7_smartio_firmware',
                        audit=smartio.audit,
                        audit_label="SmartIO embedded N51 firmware, loader length and pointer verified"),
@@ -47,7 +50,7 @@ def manifest_metadata(members: set[str], profile: dict) -> dict:
     for adapter in ADAPTERS.values():
         if adapter.firmware_component and adapter.manifest_key:
             receipt = None
-            if profile.get(adapter.board_flag) and members.issuperset(adapter.required_native):
+            if profile.get(adapter.board_flag) and adapter.matches_native(members):
                 _, receipt = firmware.load(adapter.firmware_component)
             metadata[adapter.manifest_key] = receipt
     return metadata
@@ -97,5 +100,5 @@ def apply_stock_adapters(path: Path, source: Path, drivers: dict) -> dict:
     selected = set(drivers['plan'].kext_patches)
     return {name: adapter.stock(path, source, drivers['directory'])
             for name, adapter in ADAPTERS.items()
-            if name in selected and members.issuperset(adapter.required_native)
+            if name in selected and adapter.matches_native(members)
             and local.issuperset(adapter.required_local)}

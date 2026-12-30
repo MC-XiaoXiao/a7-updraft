@@ -234,7 +234,8 @@ class RuleSolver:
         if variants:
             base = {k: v for k, v in rule.items() if k != 'variants'}
             # Try darwin-specific variants first, then generic variants.
-            ordered = [v for v in variants if v.get('darwin') == self.darwin]
+            ordered = [v for v in variants if v.get('darwin') == self.darwin
+                       or isinstance(v.get('darwin'), list) and self.darwin in v['darwin']]
             ordered += [v for v in variants if 'darwin' not in v]
             for variant in ordered:
                 merged = {**base, **variant}

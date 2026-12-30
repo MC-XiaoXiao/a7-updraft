@@ -30,6 +30,10 @@
           "slot": {"var": "start_slot"},
           "first_mask": "ffc003ff",
           "first_val": "39400288",
+          "by_darwin": {
+            "22": {"first_val": "b9400295", "second_val": "36180015", "scale": 4},
+            "23": {"first_val": "b9400295", "second_val": "36180015", "scale": 4}
+          },
           "second_mask": "fff8001f",
           "second_val": "36180008",
           "shift": 10,

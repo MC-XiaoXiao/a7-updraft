@@ -9,6 +9,7 @@ import plistlib
 import struct
 
 from project import ROOT
+from project.analysis.smartio import host_bundle
 from project.analysis.kernelcache import architecture_property, matching_personalities
 from project.abi.core import ProviderImage, match_instructions
 from project.build.context import BUILD, board_profile
@@ -20,8 +21,11 @@ def single_packet_limit(image: ProviderImage) -> int:
     # MTSPIBootloader_Z2 (also used by N1) calls OSData::getLength, then
     # discards a single packet if its unsigned length exceeds this immediate.
     start, size = image.section('com.apple.driver.AppleMultitouchSPI', b'__TEXT_EXEC', b'__text')
-    check, = match_instructions([(start, image.read(start, size))],
-                                'f94002c8 f9405108 aa1603e0 d63f0100 7100001f/ff8003ff 9a9683f6')
+    code = [(start, image.read(start, size))]
+    length = 'f94002c8 f9405108 aa1603e0 d63f0100 7100001f/ff8003ff '
+    # 20H392 branches over the release and MOV X22, #0 on unsigned <=.
+    check, = (match_instructions(code, length + '9a9683f6') +
+              match_instructions(code, length + '54000149 aa1603f7 14000003'))
     compare = image.word(check + 16)
     return ((compare >> 10) & 0xfff) << (12 if compare & (1 << 22) else 0)
 
@@ -38,7 +42,7 @@ def verify(image: Path, original: Path | None, tree: Path, mtprops: Path | None,
     assert 'CFBundleExecutable' not in packed[plugin], 'C1F57 must remain codeless'
     required = ['com.apple.driver.AppleMultitouchSPI', 'com.apple.driver.AppleSamsungSPI',
                 'com.apple.driver.AppleS5L8920XPWM', 'com.apple.driver.AppleMultitouchDriver',
-                'com.apple.iokit.IOHIDFamily', 'com.apple.driver.AppleT7000SmartIO',
+                'com.apple.iokit.IOHIDFamily', host_bundle(packed),
                 'com.apple.driver.AppleD2045PMU', 'org.n51.driver.AppleChestnutDisplayPMU']
     assert all(k in packed for k in required), 'touch provider missing from candidate'
     assert 'org.n51.driver.AppleD2045TouchPower' not in packed, \

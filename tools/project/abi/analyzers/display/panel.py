@@ -26,7 +26,7 @@ def panel_completion_contract(image: ProviderImage, classes: dict, completion: d
     prefix = struct.pack('<6I', 0xa9bd57f6, 0xa9014ff4, 0xa9027bfd,
                          0x910083fd, 0xaa0003f3, 0xf947c800)
     matches = []
-    for start, size in image.regions('com.apple.driver.AppleH7ADBE0')[0]:
+    for start, size in image.regions(image.adbe_provider)[0]:
         data = image.read(start, size)
         offset = data.find(prefix)
         while offset >= 0:
@@ -68,7 +68,7 @@ def panel_completion_contract(image: ProviderImage, classes: dict, completion: d
 def direct_gate_completion(image,classes,completion,power,symbols):
     # The gate passes the enable value in x2 and the callback in x1. The
     # nearby virtual implementation additionally calls timing slot 28.
-    regions=[(pc,image.read(pc,n)) for pc,n in image.regions('com.apple.driver.AppleH7ADBE0')[0]]
+    regions=[(pc,image.read(pc,n)) for pc,n in image.regions(image.adbe_provider)[0]]
     gate_call=('f9400008 f9407506 90000001/9f00001f 91000021/ffc003ff '
                'd2800003 d2800004 d2800005 d61f00c0')
     candidates=[]

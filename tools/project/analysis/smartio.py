@@ -20,6 +20,12 @@ DONOR_BUNDLE = 'com.apple.driver.AppleS5L8960XSmartIO'
 COMPONENT = 'AppleS5L8960XSmartIO'
 FIRMWARE_SIZE = 0x71550
 STOCK_SIZE = 0x788e0
+HOSTS = {BUNDLE: (STOCK_SIZE, 0x7000), 'com.apple.driver.AppleS8000SmartIO': (0x77040, 0x8000)}
+
+
+def host_bundle(images):
+    bundle, = HOSTS.keys() & images.keys()
+    return bundle
 
 
 def need(ok: bool, message: str) -> None:
@@ -71,11 +77,12 @@ def extract_firmware(path: Path) -> tuple[bytes, dict]:
     return body, provenance
 
 
-def _layout(read, sections):
+def _layout(read, sections, bundle=BUNDLE):
     text = next(s for s in sections if (s['segment'], s['name']) == ('__TEXT_EXEC', '__text'))
     code = [(text['vm'], canonical_moves(read(text['vm'], text['size'])))]
     section = _firmware_section(sections)
-    need(section['size'] == STOCK_SIZE, 'unexpected embedded firmware size')
+    stock_size, soc = HOSTS[bundle]
+    need(section['size'] == stock_size, 'unexpected embedded firmware size')
     dma = match_instructions(code, 'aa0003f4 f9404408 f9026668 b4000008/ff00001f '
                                    '52800008/ffe0001f f90003e8')
     dma_offset = 16
@@ -101,8 +108,8 @@ def _layout(read, sections):
     changes = []
     # These MOV immediates are independent of prelink relocation. The following
     # MOVK retains the common upper half of both firmware sizes (0x7).
-    for address, reg, before, after in [(dma[0] + dma_offset, 8, 0x7000, 0x8960),
-                                        (loader[0] + size_offset, 1, STOCK_SIZE & 0xffff, FIRMWARE_SIZE & 0xffff)]:
+    for address, reg, before, after in [(dma[0] + dma_offset, 8, soc, 0x8960),
+                                        (loader[0] + size_offset, 1, stock_size & 0xffff, FIRMWARE_SIZE & 0xffff)]:
         original = struct.unpack('<I', read(address, 4))[0]
         expected = 0x52800000 | (before << 5) | reg
         changes.append(dict(address=address,
@@ -116,19 +123,19 @@ def layout(data, kernel, images):
         offset = kernel.offset(address, size)
         return data[offset:offset + size]
 
-    image = images[BUNDLE]
-    section, changes = _layout(read, image.sections)
+    bundle = host_bundle(images)
+    section, changes = _layout(read, images[bundle].sections, bundle)
     for change in changes:
         change['offset'] = kernel.offset(change['address'], 4)
     return section, changes
 
 
-def _host(path: Path) -> dict:
+def _host(path: Path, bundle: str = BUNDLE) -> tuple[bytes, dict] | None:
     image = ProviderImage(path)
-    bundle = image.kexts.get(BUNDLE)
-    need(bundle is not None, f'{BUNDLE} is missing from the host provider')
-    _, sections = _segments(image, bundle['_PrelinkExecutableLoadAddr'])
-    section, changes = _layout(image.read, sections)
+    if bundle not in image.kexts:
+        return None
+    _, sections = _segments(image, image.kext_header(bundle))
+    section, changes = _layout(image.read, sections, bundle)
     need(all(image.read(c['address'], 4) == c['before'] for c in changes),
          'original host provider firmware instructions changed')
     stock = image.read(section['vm'], section['size'])
@@ -137,9 +144,10 @@ def _host(path: Path) -> dict:
 
 
 def _audit(data, kernel, images, host, *, required=False, packaged=None) -> dict:
-    if BUNDLE not in images:
+    if HOSTS.keys().isdisjoint(images):
         need(not required, 'native SmartIO provider is missing')
         return {'applied': False}
+    bundle = host_bundle(images)
     section, changes = layout(data, kernel, images)
     off = kernel.offset(section['vm'], section['size'])
     body = data[off:off + section['size']]
@@ -147,20 +155,20 @@ def _audit(data, kernel, images, host, *, required=False, packaged=None) -> dict
         if host:
             need(body == host[0],
                  'pristine firmware differs from the selected host provider')
-        need(not required, 'A8 firmware has not been replaced')
-        return dict(applied=False, firmware_soc='T7000', compatible_with_a7=False)
+        need(not required, 'host firmware has not been replaced')
+        return dict(applied=False, firmware_soc=bundle.removesuffix('SmartIO')[-5:], compatible_with_a7=False)
     firmware_data = body[:FIRMWARE_SIZE]
     expected, firmware = packaged if packaged is not None else load(COMPONENT)
     need(firmware_data == expected, 'embedded firmware differs from the platform payload')
-    need(not any(body[FIRMWARE_SIZE:]), 'old A8 firmware tail was not cleared')
+    need(not any(body[FIRMWARE_SIZE:]), 'old host firmware tail was not cleared')
     for c in changes:
         need(data[c['offset']:c['offset'] + 4] == c['after'],
              f"instruction mismatch at {c['address']:#x}")
-    result = dict(applied=True, bundle=BUNDLE, firmware_soc='S5L8960X',
+    result = dict(applied=True, bundle=bundle, firmware_soc='S5L8960X',
                   firmware_bytes=len(firmware_data),
                   firmware_sha256=firmware.get('sha256') or hashlib.sha256(firmware_data).hexdigest(),
                   firmware_address=hex(section['vm']), firmware=firmware,
-                  host_driver='AppleT7000SmartIO', hardware_verified=False,
+                  host_driver=bundle.rsplit('.', 1)[1], hardware_verified=False,
                   scope='embedded firmware bytes and loader layout; host/firmware protocol awaits runtime verification')
     if firmware.get('source', {}).get('kernelcache_sha256'):
         result['source_sha256'] = firmware['source']['kernelcache_sha256']
@@ -170,7 +178,7 @@ def _audit(data, kernel, images, host, *, required=False, packaged=None) -> dict
 
 
 def audit(data, kernel, images, source: Path | None = None, *, required=False) -> dict:
-    host = _host(source) if source and BUNDLE in images else None
+    host = _host(source, host_bundle(images)) if source and HOSTS.keys() & images.keys() else None
     return _audit(data, kernel, images, host, required=required)
 
 

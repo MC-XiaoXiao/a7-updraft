@@ -19,9 +19,10 @@ def controller_timing_contract(image, classes, hardware_io):
                                   'aa0103f3 aa0003f4 34000002/ff00001f 52800008/ffe0001f 8b080296',
                                   'd10103ff a90157f6 a9024ff4 a9037bfd 9100c3fd aa0103f3 aa0003f4 34000782')
     entry = classes['AppleMobileADBE0']['slots'][slot]
-    temporary = image.word(entry+144)==0xf90003ff
+    vector = image.darwin_version.startswith('Darwin Kernel Version 23.')
+    temporary = image.word(entry+(124 if vector else 144))==0xf90003ff
     indexed = image.word(entry)==0xd10103ff
-    count = 77 if indexed else 75 if temporary else 70
+    count = 77 if indexed else 75 if temporary and not vector else 70
     w = struct.unpack(f'<{count}I', canonical_moves(image.read(entry,count*4)))
     expected = [0xd10143ff,0xa9015ff8,0xa90257f6,0xa9034ff4,0xa9047bfd,0x910103fd,
         0xaa0103f3,0xaa0003f4,0x34000662,None,0x8b080296,0x52800037,0xaa1403e0,
@@ -41,6 +42,10 @@ def controller_timing_contract(image, classes, hardware_io):
         expected[36:52]=[0xf90003ff,0x52994015,0x72a77355,0x9b157c01,0xf9400288,None,
             0x910003e2,0xaa1403e0,0xd63f0100,0xf94003e8,0xf9000668,0xf9400a68,0x9b157d01,
             0xf9400288,None,0x910003e2,0xaa1403e0,0xd63f0100,0xf94003e8,0xa9027e7f,0xf9000e68]
+    if vector:
+        # H9P sums the horizontal and vertical timing words with two ADDVs.
+        expected[8] = 0x34000662
+        expected[16:26] = [0xad4006c0,0x4eb1b800,0x1e260008,0x4eb1b820,0x1e260009]
     if indexed:
         # Eight indexed LDRs from consecutive timing words replace four LDPs.
         base=w[13]>>5 & 65535
@@ -55,9 +60,11 @@ def controller_timing_contract(image, classes, hardware_io):
             *expected[26:33],0x9a9606c8,*expected[34:53],*restore,0xd65f03c0,
             None,None,None,0xaa1403e0,0xaa1303e1,*restore,0xd61f0060]
     timing, idle_call, clock, divide_call = (13,11,37,39) if indexed else (9,14,28,30)
-    fallback=67 if indexed else 64 if temporary else 59
-    conversion=w[50 if indexed else 41]
-    second=w[57 if indexed else 50 if temporary else 48]
+    if vector:
+        clock, divide_call = 23, 25
+    fallback=67 if indexed else 64 if temporary and not vector else 59
+    conversion=w[50 if indexed else 36 if vector else 41]
+    second=w[57 if indexed else 45 if vector else 50 if temporary else 48]
     if (any(value is not None and word != value for word,value in zip(w,expected))
         or conversion&0xffc003ff!=0xf9400108 or second!=conversion
         or w[timing]&0xffe0001f != 0x52800008
@@ -159,7 +166,8 @@ def refresh_contract(image,classes,idle):
 def legacy_refresh_contract(image,classes,idle,slot,entry):
     w=struct.unpack('<89I',image.read(entry,356))
     targets={}
-    for name,index in (('idle',16),('active',21),('mode',38),('ratio',42),('ioav',next(j for j in range(43,len(w)) if w[j]>>26==37))):
+    h9p = image.adbe_provider == 'com.apple.driver.AppleMobileDispH9P'
+    for name,index in (('idle',16),('active',20 if h9p else 21),('mode',38),('ratio',42),('ioav',next(j for j in range(43,len(w)) if w[j]>>26==37))):
         if w[index]>>26!=0b100101:
             raise ValueError('display ABI: mobile refresh helper call changed')
         targets[name]=resolve(image,branch_target(entry+4*index,w[index]))
@@ -171,18 +179,18 @@ def legacy_refresh_contract(image,classes,idle,slot,entry):
     # the mobile caller before it updates the timing backend.
     mode,ratio,active=(targets[key] for key in ('mode','ratio','active'))
     def loads(pc):
-        return [j for j in range(0,120,4) if image.word(pc+j)&0xffc003e0==0xb9400100]
+        return [j for j in range(0,144,4) if image.word(pc+j)&0xffc003e0==0xb9400100]
     request_load,ratio_reload,ratio_current=loads(ratio)[:3]
     mode_current=loads(mode)[-1]
     source_reg=image.word(ratio+request_load)&0xffc003ff
     fields={'idle_override':w[10]>>5 & 65535,
-            'request_tag':field(w[28],0xb9400028),
-            'request_mode':field(w[32],0xb9000028),
+            'request_tag':field(w[27 if h9p else 28],0xb9400028),
+            'request_mode':field(w[36 if h9p else 32],0xb9000028),
             'request_ratio':field(image.word(ratio+request_load),source_reg),
             'current_mode':field(w[43],0xb9400268),
             'current_ratio':field(w[46],0xb9400268)}
     if (targets['idle']!=idle or resolve(image,branch_target(active+20,image.word(active+20)))!=idle
-        or w[11:13]!=(0x8b080268,0x39400108) or w[29]!=0x71000d1f or w[31]!=0x52800048
+        or w[11:13]!=(0x8b080268,0x39400108) or w[28 if h9p else 29]!=0x71000d1f or w[30 if h9p else 31]!=0x52800048
         or w[w.index(0xf9409d08)-1:w.index(0xf9409d08)+3]!=(0xf9400008,0xf9409d08,0x910073e5,0xd63f0100)
         or field(image.word(mode+request_load),source_reg)!=fields['request_mode']
         or field(image.word(mode+mode_current),source_reg)!=fields['current_mode']

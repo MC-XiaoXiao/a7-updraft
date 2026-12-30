@@ -25,8 +25,16 @@ def legacy_current_frame(image,classes,completion,swap):
     loop=next(j for j in range(mask) if words[j]&0xffc00000==0x71000000)
     mark({3:'three_layer_loop',4:'four_layer_loop'}[offset(words[loop])],loop-1)
     mark('layer_mask',mask)
-    release=next(j for j,x in enumerate(words) if x&0xffc0001f==0x91000001)
-    block=offset(words[release])
+    wide = image.darwin_version.startswith('Darwin Kernel Version 23.')
+    if wide:
+        # Current state now starts beyond ADD's 12-bit immediate. The release
+        # call materializes the payload address in x9 before adding this.
+        release = next(j for j,x in enumerate(words) if x&0xffe0001f==0xd2800009
+                       and words[j+1:j+3]==(0xaa0003e8,0x8b090101))
+        block = words[release]>>5 & 65535
+    else:
+        release=next(j for j,x in enumerate(words) if x&0xffc0001f==0x91000001)
+        block=offset(words[release])
     mark('release_previous',release-1)
 
     # Each copy starts with a pending request load and an ADD of its
@@ -36,11 +44,11 @@ def legacy_current_frame(image,classes,completion,swap):
         j=max(j for j,x in enumerate(words) if x&0xffc00000==0x91000000
               and offset(x)==swap['fields'][name] and offset(words[j-1])*8==completion['pending_field'])
         if name=='clips':
-            dest=j-4
+            dest=j-6 if wide else j-4
             mark(name,dest)
         else:
             dest=next(k for k in range(j+1,len(words)) if words[k]&0xffc00000 in (0x91000000,0xd2800000))
-            mark(name,max(k for k in range(j) if words[k]&0xffc00000==0xb8400000) if name=='video_components' else j-1)
+            mark(name,max(k for k in range(j) if words[k]&0xffc00000==(0xb9400000 if wide else 0xb8400000)) if name=='video_components' else j-1)
         x=words[dest]
         fields[name]=x>>5 & 65535 if x>>23==0x1a5 else offset(x)
     if fields['source']-block!=swap['fields']['source']-classes['OSObject']['instance_size']:

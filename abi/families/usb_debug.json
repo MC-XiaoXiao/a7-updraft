@@ -34,7 +34,7 @@
       "kind": "vtable_trace_call",
       "parent": "IOService",
       "class": "AppleARMIODevice",
-      "platform": "AppleS5L8960XIO",
+      "platform": {"if": [{"darwin": 23}, "AppleT8010IO", {"if": [{"darwin": 22}, "AppleS8000IO", "AppleS5L8960XIO"]}]},
       "trace_id": "0x05070000"
     }
   },

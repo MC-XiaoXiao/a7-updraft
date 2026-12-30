@@ -137,7 +137,7 @@ def layout(data, kernel, images, profile_path=PROFILE):
     claims += [(s['vm'], s['vm'] + s['size']) for s in kernel.sections
                if s['segment'] not in packed and s['size']]
     clpc_reservation = None
-    if clpc.BUNDLE in images:
+    if not images.keys().isdisjoint(clpc.BUNDLES):
         address, size = clpc.adapter_reservation(kernel, images)
         claims.append((address, address + size))
         clpc_reservation = dict(address=hex(address), end=hex(address + size), bytes=size)
@@ -150,6 +150,10 @@ def layout(data, kernel, images, profile_path=PROFILE):
         patch = next(p for p in profile['patches'] if p['name'] == name)
         size = len(bytes.fromhex(patch['after']))
         cursor = lo
+        if 'cave_after' in patch:
+            # Independent recipes use the padding of their own provider.
+            owner = next(s for s in images[patch['cave_after']].segments if s['name'] == '__TEXT_EXEC')
+            cursor = owner['vm'] + owner['vmsize']
         for start, end in sorted(claims) + [(hi, hi)]:
             if end <= lo:
                 continue

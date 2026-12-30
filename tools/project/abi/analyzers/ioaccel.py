@@ -9,7 +9,7 @@ import struct
 
 from project import ROOT
 from project.abi.core import (
-    ProviderContext, branch_target, canonical_mov, canonical_moves, constructor, follow_stub,
+    ProviderContext, branch_target, canonical_mov, canonical_moves, constructor, darwin_major, follow_stub,
     instruction_pattern, match_instructions, page_operand, validate_inherited_overrides,
 )
 from project.abi.graph import BundleIndex
@@ -638,6 +638,283 @@ class GPUProvider:
         return record
 
 
+class IOGPUProvider(GPUProvider):
+    """Darwin 22 and 23 have one device connection and object-backed queues."""
+
+    @cached_property
+    def contract(self):
+        return self.recipes[f'darwin{darwin_major(self.image)}']
+
+    @cached_property
+    def reference_tables(self):
+        # inspect-abi recovers the registration but AGX strips the primary
+        # vtable symbols. Identify each surviving table by getMetaClass.
+        bundle = self.contract['reference']
+        base, size = self.image.section(bundle, b'__TEXT_EXEC', b'__text')
+        meta = {r['meta_object']: n for n, r in self.classes.items() if n.startswith('AGX')}
+        getters = {}
+        for pc in match_instructions([(base, self.image.read(base, size))],
+                                     '90000000/9f00001f 91000000/ffc003ff d65f03c0'):
+            obj = page_operand(self.image.word(pc), self.image.word(pc + 4), pc)
+            if obj in meta:
+                getters[pc] = meta[obj]
+        base, size = self.image.section(bundle, b'__DATA_CONST', b'__const')
+        data = struct.unpack(f'<{size // 8}Q', self.image.read(base, size))
+        tables = {}
+        for index, value in enumerate(data):
+            if value not in getters or index < 9 or data[index-9:index-7] != (0, 0):
+                continue
+            name = getters[value]
+            end = index + 1
+            while end < len(data) and data[end] >> 48 == 0xffff:
+                end += 1
+            if name in tables:
+                raise ValueError(f'{name}: ambiguous AGX primary vtable')
+            tables[name] = data[index-7:end]
+        return tables
+
+    def device_tables(self):
+        # externalMethod chooses between two IOExternalMethodDispatch arrays
+        # using the device byte. Private legacy methods use 48-byte IOMethods.
+        pc = self.classes['IOGPUDeviceUserClient']['slots'][168]
+        private = self.reference_tables['AGXDeviceUserClient'][182]
+        def operand(at):
+            return page_operand(self.image.word(at), self.image.word(at + 4), at)
+        def immediate(at):
+            return self.image.word(at) >> 10 & 4095
+        count = immediate(pc + 0x10) + 1
+        dispatch = {}
+        for offset in (0x34, 0x24):
+            table = operand(pc + offset)
+            dispatch[hex(table)] = list(struct.iter_unpack('<Q4I', self.image.read(table, count * 24)))
+        first = immediate(private + 4)
+        if 'device' not in self.contract:
+            table, size = operand(private + 0x10), immediate(private + 8) + 1
+            methods = list(struct.iter_unpack('<6Q', self.image.read(table, size * 48)))
+            return {'dispatch': dispatch, 'first_private': first,
+                    'private_methods': methods, 'private_table': hex(table)}
+
+        # 282.14 uses CCMP w8, #15 followed by B.LS. Two holes in the
+        # legacy table are handled by AGXDeviceUserClient::externalMethod.
+        table = operand(private + 0x28)
+        size = ((self.image.word(private + 0x10) >> 16) & 31) + 1
+        methods = list(struct.iter_unpack('<6Q', self.image.read(table, size * 48)))
+        external = self.reference_tables['AGXDeviceUserClient'][168]
+        direct = {str(immediate(external + select)): struct.unpack(
+            '<Q4I', self.image.read(operand(external + delta), 24))
+            for select, delta in ((8, 12), (28, 0))}
+        trap = self.classes['IOGPUDeviceUserClient']['slots'][185]
+        trap_count = immediate(trap) + 1
+        traps = {hex(operand(trap + delta)): list(struct.iter_unpack(
+            '<3Q', self.image.read(operand(trap + delta), trap_count * 24))) for delta in (32, 16)}
+        dispatch_20, = {rows[20][1:] for rows in dispatch.values()}
+        shape = dict(dispatch_20=list(dispatch_20), dispatch_count=count, private_selector=first, trap_count=trap_count,
+                     private_dispatch={k: list(row[1:]) for k, row in direct.items()},
+                     private_methods=[[fn // 8 if virt else ('direct' if fn else None), flags, ni, no]
+                                      for _, fn, virt, flags, ni, no in methods])
+        if shape != self.contract['device']:
+            raise ValueError('AGXDeviceUserClient selector contract differs')
+        return dict(dispatch=dispatch, first_private=first, private_methods=methods,
+                    private_table=hex(table), private_dispatch=direct, traps=traps)
+
+    def iogpu_export(self, directory):
+        spec = self.contract
+        for bundle, version in ((spec['family'], spec['version']), (spec['reference'], spec['reference_version'])):
+            if self.image.kexts[bundle]['CFBundleVersion'] != version:
+                raise ValueError(f'{bundle}: expected {version}')
+        pure = self.exports['___cxa_pure_virtual']
+        bindings, layouts, fields = {}, {}, {}
+        header = ['#pragma once', '#define AGX_IOGPU_FAMILY 1']
+        modern = darwin_major(self.image) == 23
+        if modern:
+            if self.image.kexts['com.apple.iokit.IOSurface']['CFBundleVersion'] != spec['surface_version']:
+                raise ValueError('IOSurface version differs')
+            header.append('#define AGX_IOGPU_DARWIN23 1')
+        regions, _ = self.image.regions(spec['family'])
+        for name, (base, size, count) in spec['layouts'].items():
+            row = self.classes[name]
+            prefix = f'{len(name)}{name}'
+            table = self.exports['__ZTV' + prefix]
+            slots = list(struct.unpack(f'<{count}Q', self.image.read(table + 16, 8 * count)))
+            if (row['super'], row['instance_size'], row['slots']) != (base, size, slots):
+                raise ValueError(f'{name}: IOGPU layout differs')
+            meta = self.metaclass_constructor(name)
+            parent = self.classes[base]['slots']
+            layouts[name] = dict(super=base, instance_size=size, virtual_count=count,
+                                 meta_object=hex(row['meta_object']), registration=hex(meta),
+                                 vtable=hex(table), slots=list(map(hex, slots)),
+                                 overrides=[i for i, pair in enumerate(zip(slots, parent)) if pair[0] != pair[1]],
+                                 pure=[i for i, p in enumerate(slots) if p == pure])
+            header.extend([f'#define AGX_{name}_BYTES {size}', f'#define AGX_{name}_SLOTS {count}'])
+            for suffix in ('10gMetaClassE', '9metaClassE', '10superClassE'):
+                key = '__ZN' + prefix + suffix
+                bindings[key] = self.exports[key]
+            bindings['__ZTV' + prefix] = table
+            bindings[f'__ZNK{prefix}12getMetaClassEv'] = slots[7]
+            for index, target in enumerate(slots):
+                if target != pure:
+                    bindings[f'_agx_{name}_{index}'] = target
+            if name in spec['subclass_bases']:
+                ctor, dtor = constructor(self.image, regions, table)
+                bindings[f'__ZN{prefix}C2EPK11OSMetaClass'] = ctor
+                bindings[f'__ZN{prefix}D2Ev'] = dtor
+
+        reference = {}
+        for name, (base, size) in spec['reference_classes'].items():
+            row = self.classes[name]
+            if (row['super'], row['instance_size']) != (base, size):
+                raise ValueError(f'{name}: AGX registration differs')
+            reference[name] = dict(super=base, instance_size=size, meta_object=hex(row['meta_object']))
+            if modern:
+                header.append(f'#define AGX_{name}_BYTES {size}')
+        if modern and {n: len(t) for n, t in self.reference_tables.items()} != spec['reference_slots']:
+            raise ValueError('AGXG9P primary vtable lengths differ')
+        for name, slots in sorted(self.reference_tables.items()):
+            if modern:
+                header.append(f'#define AGX_{name}_SLOTS {len(slots)}')
+            row = self.classes[name]
+            base = row['super']
+            while base.startswith('AGX') and base not in self.reference_tables:
+                base = self.classes[base]['super']
+            parent = self.reference_tables.get(base, self.classes[base]['slots'])
+            reference.setdefault(name, dict(super=row['super'], instance_size=row['instance_size'],
+                                            meta_object=hex(row['meta_object'])))
+            reference[name].update(slots=list(map(hex, slots)), virtual_count=len(slots),
+                                   compared_to=base, overrides=[i for i, (a, b) in enumerate(zip(slots, parent)) if a != b])
+        accelerator = self.reference_tables[spec.get('accelerator', 'AGXAcceleratorG5P_C0')]
+        for index, target in spec['factories'].items():
+            pc = accelerator[int(index)]
+            if page_operand(self.image.word(pc), self.image.word(pc + 4), pc) != self.classes[target]['meta_object']:
+                raise ValueError(f'AGX factory {index} does not allocate {target}')
+            header.append(f'#define AGX_FACTORY_{target} {index}')
+
+        for name, pattern in spec['helpers'].items():
+            bindings[name], = self.instruction_hits(dict(bundle=spec['family'], masked_instructions=pattern))
+        # IOGPU::start registrations 4–6 have no counterpart in 65.60.1's stop.
+        if not modern:
+            for name, delta in (('wired_limit', 0x84), ('rsrc_limit', 0x90), ('enable_pq', 0x9c)):
+                pc = self.classes['IOGPU']['slots'][86] + delta
+                bindings['_agx_gpu_oid_' + name] = page_operand(self.image.word(pc), self.image.word(pc + 4), pc)
+        # AGXWorkQueue[19] enters a gate block, which passes the restart
+        # action to the accelerator's second command gate.
+        pc = self.reference_tables['AGXWorkQueue'][19] + 0x28
+        block = page_operand(self.image.word(pc), self.image.word(pc + 4), pc)
+        pc = block + 0x1c
+        restart = page_operand(self.image.word(pc), self.image.word(pc + 4), pc)
+
+        def instruction(name, index, delta):
+            if name == 'restart':
+                return restart + delta
+            slots = self.reference_tables[name] if name.startswith('AGX') else self.classes[name]['slots']
+            return slots[index] + delta
+
+        for key, (name, index, delta, opcode) in spec['fields'].items():
+            pc = instruction(name, index, delta)
+            word = self.image.word(pc)
+            if word != int(opcode, 16):
+                raise ValueError(f'{name}[{index}]+{delta:#x}: {key} access differs')
+            if word >> 22 == 0x2a5:  # LDP Xt1, Xt2, [Xn, #imm7 * 8]
+                offset = ((word >> 15 & 127) + (key == 'SUBMISSION_END')) * 8
+                width = 8
+            else:
+                offset = (word >> 10 & 4095) << (word >> 30)
+                width = 1 << (word >> 30)
+            fields[key] = dict(address=hex(pc), offset=offset, width=width)
+            header.append(f'#define AGX_{key} {offset}')
+        # 21H16 reads the packet and resource records with a cursor.
+        # Each parser advances it by an immediate number of bytes.
+        record_sizes = {}
+        for key, (name, index, delta, step, opcode) in spec.get('record_sizes', {}).items():
+            pc = instruction(name, index, delta)
+            advance = branch_target(pc, self.image.word(pc)) + step
+            word = self.image.word(advance)
+            if word != int(opcode, 16):
+                raise ValueError(f'{key} record stride differs')
+            record_sizes[key] = word >> 10 & 4095
+            header.append(f'#define AGX_{key}_BYTES {record_sizes[key]}')
+
+        # Queue and resource initializers pass each embedded wait list to
+        # init_events. The submit path passes fence lists to merge_events.
+        lists = spec.get('event_lists', {
+            'QUEUE_WAITS': ['IOGPUCommandQueue', 27, 0x11c, '91126260'],
+            'QUEUE_DEPENDENCIES': ['IOGPUCommandQueue', 27, 0x124, '91136260'],
+            'FENCE_EVENTS': ['AGXCommandQueue', 20, 0x1ed8, '91006301'],
+            'FENCE_TA_EVENTS': ['AGXCommandQueue', 20, 0x1eec, '91016301'],
+        })
+        for key, (name, index, delta, opcode) in lists.items():
+            pc = instruction(name, index, delta)
+            word = self.image.word(pc)
+            if word != int(opcode, 16):
+                raise ValueError(f'{name}: {key} address differs')
+            offset = word >> 10 & 4095
+            fields[key] = dict(address=hex(pc), offset=offset, width=64)
+            header.append(f'#define AGX_{key} {offset}')
+        priority = self.reference_tables['AGXCommandQueue'][22] + 0x7c
+        table = page_operand(self.image.word(priority), self.image.word(priority + 4), priority)
+        priorities = struct.unpack('<6I', self.image.read(table, 24))
+        header.append('#define AGX_WORK_PRIORITIES {' + ', '.join(map(str, priorities)) + '}')
+        # AGX resolves these nonvirtual methods through stubs. Bind the
+        # actual family targets, never a function in the reference driver.
+        for key, (name, index, delta, pattern) in spec['reference_calls'].items():
+            pc = instruction(name, index, delta)
+            target = follow_stub(self.image, branch_target(pc, self.image.word(pc)))
+            if target not in self.instruction_hits(dict(bundle=spec['family'], masked_instructions=pattern)):
+                raise ValueError(f'{name}[{index}]+{delta:#x}: {key} differs')
+            bindings[key] = target
+        for key, (name, index, delta, _) in lists.items():
+            fence = key.startswith('FENCE_')
+            pc = instruction(name, index, delta) + (8 if fence else 4)
+            target = follow_stub(self.image, branch_target(pc, self.image.word(pc)))
+            if target != bindings['_agx_gpu_merge_events' if fence else '_agx_gpu_init_events']:
+                raise ValueError(f'{name}: {key} event helper differs')
+        for key, (name, sites, pattern) in spec['surface_calls'].items():
+            pcs = [instruction(name, i, delta) for i, delta in sites]
+            target, = {follow_stub(self.image, branch_target(pc, self.image.word(pc))) for pc in pcs}
+            if target not in self.instruction_hits(dict(bundle='com.apple.iokit.IOSurface', masked_instructions=pattern)):
+                raise ValueError(f'{key}: unexpected IOSurface target')
+            bindings[key] = target
+        if not modern:
+            pc = accelerator[191] + 0x170
+            bindings['_agx_gpu_create_surface_fence'] = follow_stub(self.image, branch_target(pc, self.image.word(pc)))
+        # Both the client-address getter and the PTE builder index the same
+        # 32-byte region records. Regions 11 and 12 have no old G3 index.
+        table, = {page_operand(self.image.word(pc), self.image.word(pc + 4), pc)
+                  for i, delta in ((20, 0x2c), (26, 0x34 if modern else 0x48))
+                  for pc in [self.reference_tables['AGXLegacyMemoryMap'][i] + delta]}
+        address_regions = list(struct.iter_unpack('<4Q', self.image.read(table, 13 * 32)))
+        for index in (11, 12):
+            start, length, flags, _ = address_regions[index]
+            header.append(f'#define AGX_GPU_REGION_{index} {{0x{start:x}ULL, 0x{length:x}ULL, 0x{flags:x}}}')
+        include = self.classes['IOGPUChannel']['slots'][19] + 0x14
+        bindings['_agxg3_native_event_include'] = branch_target(include, self.image.word(include))
+        bindings['_agx_gpu_map_complete'] = bindings['_agx_gpu_map_prepare'] + 8
+        # AGX advances the two stamp tables and calls the same two family
+        # routines as IOGPUEventMachine[23]. Check both call sites.
+        for key, native, agx in (('_agx_gpu_notify_stamp', 0x1c, 0x48), ('_agx_gpu_wake_scheduler', 0x2c, 0x58)):
+            calls = (self.classes['IOGPUEventMachine']['slots'][23] + native,
+                     self.reference_tables['AGXEventMachine'][23] + agx)
+            bindings[key], = {follow_stub(self.image, branch_target(pc, self.image.word(pc))) for pc in calls}
+        device = self.device_tables()
+        header.append(f'#define AGX_DEVICE_PRIVATE_SELECTOR {device["first_private"]}')
+        if modern:
+            for i, method in enumerate(device['private_methods']):
+                header.append(f'#define AGX_PRIVATE_{i}_INPUT_BYTES {method[4]}')
+                header.append(f'#define AGX_PRIVATE_{i}_OUTPUT_BYTES {method[5]}')
+        record = dict(darwin=self.image.darwin_version, provider_sha256=self.digest,
+                      family=spec['family'], version=spec['version'], classes=layouts, reference=reference,
+                      fields=fields, device=device, address_regions=address_regions,
+                      symbols={k: hex(v) for k, v in sorted(bindings.items())})
+        directory.mkdir(parents=True, exist_ok=True)
+        if modern:
+            record.update(reference_bundle=spec['reference'], reference_version=spec['reference_version'],
+                          surface_version=spec['surface_version'], factories=spec['factories'], record_sizes=record_sizes)
+        (directory / 'IOAccelFamilyABI.h').write_text('\n'.join(header) + '\n')
+        (directory / 'ioaccel-iogpu-bindings.json').write_text(json.dumps(record, indent=2) + '\n')
+        (directory / 'ioaccel-iogpu-symbols.txt').write_text(''.join(
+            f'{v:x},{k}\n' for k, v in sorted(bindings.items())))
+        return record
+
+
 def default_provider(ios=None):
     return mother_kernelcache(ios)
 
@@ -647,6 +924,10 @@ def profiles():
 
 
 def export_profiles(source, kernel, output, names=(), *, ctx=None):
+    ctx = ctx or ProviderContext.load(source, kernel, output)
+    if darwin_major(ctx.image) in (22, 23):
+        yield 'ioaccel-iogpu', IOGPUProvider(source, kernel, output, ctx).iogpu_export(output)
+        return
     provider = GPUProvider(source, kernel, output, ctx)
     selected = provider.recipes['profiles']
     for name in names or selected:
@@ -659,10 +940,11 @@ def export_set(source, kernel, output, names=()):
 
 
 def resolve(source, kernel, directory, ctx=None):
-    bindings = {}
+    bindings, classes = {}, {}
     for _, profile in export_profiles(source, kernel, directory, ctx=ctx):
+        classes.update(profile.get('classes', {}))
         bindings.update({name: int(value, 16) for name, value in profile['symbols'].items()})
-    return {'bindings': bindings}
+    return {'bindings': bindings, 'classes': classes} if classes else {'bindings': bindings}
 
 
 def main(argv=None):

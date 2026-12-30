@@ -2,9 +2,10 @@
   "family": "apple.embedded_audio",
   "require": {
     "arm64": true,
-    "darwin": [19, 20, 21]
+    "darwin": [19, 20, 21, 22, 23]
   },
   "export_provider": true,
+  "vars": {"mikey_provider": {"if": [{"darwin": 23}, "com.apple.driver.AppleCS46L10Audio", "com.apple.driver.AppleCS42L81Audio"]}},
   "native_symbol_prefix": "_abi_audio_native_",
   "meta_vtable_slots": {
     "symbol": "__ZTV11OSMetaClass",
@@ -33,7 +34,7 @@
       "provider": "com.apple.driver.AppleARMPlatform",
       "variants": [
         {
-          "darwin": 21,
+          "darwin": [21, 22, 23],
           "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0003f4 aa0103e0 94000000/fc000000 b4000180 aa0003f3 aa1403e0 aa1303e1 92800002 94000000/fc000000 aa0003f4 f9400268 f9401508 aa1303e0 d63f0100 aa1403e0 a9417bfd"
         },
         {
@@ -67,6 +68,10 @@
       "provider": "com.apple.driver.AppleCSEmbeddedAudio",
       "variants": [
         {
+          "darwin": [22, 23],
+          "fingerprint": "a9bd57f6 a9014ff4 a9027bfd 910083fd aa0003f3 f9400008 f9441d08 d63f0100 aa0003f4 f9400268 f9442108 aa1303e0 d63f0100 aa0003f5 f9400268 f943f508 aa1303e0 d63f0100"
+        },
+        {
           "darwin": 21,
           "fingerprint": "a9bd57f6 a9014ff4 a9027bfd 910083fd aa0003f3 f9400008 f9441508 d63f0100 aa0003f4 f9400268 f9441908 aa1303e0 d63f0100 aa0003f5 f9400268 f943ed08 aa1303e0 d63f0100"
         },
@@ -79,6 +84,10 @@
       "provider": "com.apple.driver.AppleCSEmbeddedAudio",
       "variants": [
         {
+          "darwin": [22, 23],
+          "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0103f3 aa0003f4 34000141 3946aa88 34000108 aa1403e0 94000000/fc000000 32170001 f9400288 f943cd08 aa1403e0 d63f0100 aa1403e0"
+        },
+        {
           "darwin": 21,
           "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0103f3 aa0003f4 34000141 3946aa88 34000108 aa1403e0 94000000/fc000000 32170001 f9400288 f943c508 aa1403e0 d63f0100 aa1403e0"
         },
@@ -90,14 +99,10 @@
     },
     "__abi_audio_h07": {
       "provider": "com.apple.driver.AppleCSEmbeddedAudio",
-      "query": {
-        "vslots": [
-          33,
-          237,
-          239
-        ],
-        "max_calls": 0
-      }
+      "variants": [
+        {"darwin": [22, 23], "query": {"vslots": [33, 239, 241], "max_calls": 0}},
+        {"query": {"vslots": [33, 237, 239], "max_calls": 0}}
+      ]
     },
     "__abi_audio_h08": {
       "provider": "com.apple.driver.AppleEmbeddedAudio",
@@ -114,18 +119,21 @@
     },
     "__abi_audio_h09": {
       "provider": "com.apple.driver.AppleEmbeddedAudio",
-      "fingerprint": "a9bf7bfd 910003fd f9407800 f9400008 f9409508 d63f0100 90000008/9f00001f f9400108/ffc003ff f9400101 94000000/fc000000 b4000060 a8c17bfd 14000000/fc000000 a8c17bfd d65f03c0"
+      "variants": [
+        {"darwin": [22, 23], "fingerprint": "a9bf7bfd 910003fd f9407400 f9400008 f9409508 d63f0100 90000008/9f00001f f9400108/ffc003ff f9400101 94000000/fc000000 b4000060 a8c17bfd 14000000/fc000000 a8c17bfd d65f03c0"},
+        {"fingerprint": "a9bf7bfd 910003fd f9407800 f9400008 f9409508 d63f0100 90000008/9f00001f f9400108/ffc003ff f9400101 94000000/fc000000 b4000060 a8c17bfd 14000000/fc000000 a8c17bfd d65f03c0"}
+      ]
     },
     "__abi_audio_h10": {
-      "provider": "com.apple.driver.AppleCS42L81Audio",
+      "provider": {"var": "mikey_provider"},
       "fingerprint": "f9425800 d65f03c0"
     },
     "__abi_audio_h11": {
-      "provider": "com.apple.driver.AppleCS42L81Audio",
+      "provider": {"var": "mikey_provider"},
       "fingerprint": "f9425808 b4000168 b944b808 52800049 7100091f 5280002a 1a88014a 7100051f 1a8a0129 7100003f 1a890100 d65f03c0"
     },
     "__abi_audio_h12": {
-      "provider": "com.apple.driver.AppleCS42L81Audio",
+      "provider": {"var": "mikey_provider"},
       "fingerprint": "f9400000/ffc003ff f9400008 f9400101/ffc003ff d61f0020"
     },
     "__abi_audio_h13": {
@@ -140,14 +148,15 @@
       }
     },
     "__abi_audio_h14": {
-      "provider": "com.apple.driver.AppleCS42L81Audio",
+      "provider": {"var": "mikey_provider"},
       "variants": [
+        {"darwin": 23, "fingerprint": "d100c3ff a9014ff4 a9027bfd 910083fd aa0103f4 aa0003f3 b9000bff 910023e1 aa0203e0 94000000/fc000000 90000008/9f00001f f9400108/ffc003ff b9400108 121c7908 340001e0 34000128 52980780 72a0a480 aa1303e1 52800022 d2800003 52800044 d2800005 94000000/fc000000 b9400be2 aa1303e0 aa1403e1 94000000/fc000000"},
         {
           "darwin": 20,
           "fingerprint": "d100c3ff a9014ff4 a9027bfd 910083fd aa0103f4 aa0003f3 b9000fff 910033e1 aa0203e0 94000000/fc000000 90000008/9f00001f f9400108/ffc003ff b9400108 121c7908 340001e0 34000128 52980780 72a0a480 aa1303e1 52800022 d2800003 52800044 d2800005 94000000/fc000000 b9400fe2 aa1303e0 aa1403e1 94000000/fc000000"
         },
         {
-          "darwin": 21,
+          "darwin": [21, 22, 23],
           "fingerprint": "d100c3ff a9014ff4 a9027bfd 910083fd aa0103f4 aa0003f3 b9000fff 910033e1 aa0203e0 94000000/fc000000 90000008/9f00001f f9400108/ffc003ff b9400108 121c7908 340001e0 34000128 52980780 72a0a480 aa1303e1 52800022 d2800003 52800044 d2800005 94000000/fc000000 b9400fe2 aa1303e0 aa1403e1 94000000/fc000000"
         },
         {
@@ -156,7 +165,7 @@
       ]
     },
     "__abi_audio_h15": {
-      "provider": "com.apple.driver.AppleCS42L81Audio",
+      "provider": {"var": "mikey_provider"},
       "fingerprint": "7100043f 540001c0 7100083f 540002e1 b9400008/ffc003ff 6b02011f 54000289 f9400008/ffc003ff 8b224009 39400121/ffc003ff f9400109 f9437123 aa0803e0 52800042 d61f0060",
       "alternate_fingerprint": "7100043f 540001c0 7100083f 540002e1 b9400008/ffc003ff 6b02011f 54000289 f9400008/ffc003ff 8b224009 39400121/ffc003ff f9400109 f9437123 52800042 aa0803e0 d61f0060"
     },
@@ -168,6 +177,10 @@
           "fingerprint": "d10103ff a90157f6 a9024ff4 a9037bfd 9100c3fd aa0403f3 aa0303f4 aa0203f5 f9407400 f9400008 f9409508 d63f0100 90000008/9f00001f 91000108/ffc003ff f9400101 94000000/fc000000 b9000fff b4000120 910033e3"
         },
         {
+          "darwin": [22, 23],
+          "fingerprint": "d10103ff a90157f6 a9024ff4 a9037bfd 9100c3fd aa0403f3 aa0303f4 aa0203f5 f9407000 f9400008 f9409508 d63f0100 90000008/9f00001f 91000108/ffc003ff f9400101 94000000/fc000000 b9000fff b4000120 910033e3"
+        },
+        {
           "darwin": 21,
           "fingerprint": "d10103ff a90157f6 a9024ff4 a9037bfd 9100c3fd aa0403f3 aa0303f4 aa0203f5 f9407400 f9400008 f9409508 d63f0100 90000008/9f00001f 91000108/ffc003ff f9400101 94000000/fc000000 b9000fff b4000120 910033e3"
         },
@@ -177,7 +190,7 @@
       ]
     },
     "__abi_audio_h17": {
-      "provider": "com.apple.driver.AppleCS42L81Audio",
+      "provider": {"var": "mikey_provider"},
       "fingerprint": "a9bd57f6 a9014ff4 a9027bfd 910083fd aa0203f3 aa0103f5 aa0003f4 90000008/9f00001f f9400108/ffc003ff b9400108 721c791f 54000120 3952aa84 3952a683 3952a282 52980680 72a0a480 aa1403e1"
     },
     "__abi_audio_h18": {
@@ -187,6 +200,10 @@
     "__abi_audio_h19": {
       "provider": "com.apple.driver.AppleCSEmbeddedAudio",
       "variants": [
+        {
+          "darwin": [22, 23],
+          "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0003f3 f9400008 f9440108 52801001 52800002 d63f0100 90000008/9f00001f f9400108/ffc003ff b9400108 721c791f 54000120 52960200 72a0a480 aa1303e1 d2800002"
+        },
         {
           "darwin": 21,
           "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0003f3 f9400008 f943f908 52801001 52800002 d63f0100 90000008/9f00001f f9400108/ffc003ff b9400108 721c791f 54000120 52960200 72a0a480 aa1303e1 d2800002"
@@ -249,24 +266,24 @@
       }
     },
     "__abi_ctor_AppleCSCodecLineOutMikeyBus": {
-      "provider": "com.apple.driver.AppleCS42L81Audio",
+      "provider": {"var": "mikey_provider"},
       "structor": {
         "class": "AppleCSCodecLineOutMikeyBus",
         "index": 0
       }
     },
     "__abi_dtor_AppleCSCodecLineOutMikeyBus": {
-      "provider": "com.apple.driver.AppleCS42L81Audio",
+      "provider": {"var": "mikey_provider"},
       "structor": {
         "class": "AppleCSCodecLineOutMikeyBus",
         "index": 1
       }
     },
     "__abi_audio_h24": {
-      "provider": "com.apple.driver.AppleCS42L81Audio",
+      "provider": {"var": "mikey_provider"},
       "variants": [
         {
-          "darwin": 21,
+          "darwin": [21, 22, 23],
           "fingerprint": "a9bb67fa a9015ff8 a90257f6 a9034ff4 a9047bfd 910103fd aa0203f7 aa0003f3 f9400008 f9433908 d2800002 d63f0100 aa0003f4 94000000/fc000000 b4000760 aa0003f5 d3507ef8"
         },
         {
@@ -310,7 +327,7 @@
           "if": [
             {"expr_eq": [{"class_slots": "AppleCSHTDCodecMikey"}, 283]},
             [245, 246],
-            []
+            {"if": [{"darwin": [22, 23]}, [205, 206, 247, 248], []]}
           ]
         }
       }
@@ -340,6 +357,7 @@
         "codec_setters": {
           "kind": "vtable_find_slots",
           "class": "AppleEmbeddedAudio",
+          "by_darwin": {"22": {"pattern": "39034401 d65f03c0"}, "23": {"pattern": "39034401 d65f03c0"}},
           "pattern": "39036401 d65f03c0"
         }
       },
@@ -363,6 +381,7 @@
           "kind": "vtable_find_slots",
           "class": "AppleEmbeddedAudio",
           "slot_range": [{"sub": [{"probe": "codec_first"}, 1]}, {"probe": "codec_first"}],
+          "by_darwin": {"22": {"pattern": "f9409400 b4000040", "slot_range": [179, 180]}, "23": {"pattern": "f9409400 b4000040", "slot_range": [179, 180]}},
           "pattern": "f9409800 b4000040"
         }
       }
@@ -375,7 +394,9 @@
             {
               "concat": [
                 {"probe": "codec_refresh"},
+                {"if": [{"darwin": [22, 23]}, [180, 181, 182], []]},
                 {"probe": "codec_first"},
+                {"if": [{"darwin": 23}, [230], []]},
                 {"probe": "codec_setters"},
                 {"probe": "codec_control"},
                 {"add": [{"probe": "codec_control"}, 2]}
@@ -391,7 +412,7 @@
         {
           "kind": "class",
           "name": "AppleCSSPIAudio",
-          "vtable_slots": {"add": [338, {"len": {"var": "all_insertions"}}]},
+          "vtable_slots": {"add": [{"if": [{"darwin": [22, 23]}, 336, 338]}, {"len": {"var": "all_insertions"}}]},
           "instance_size": {"add": [{"class_size": "AppleEmbeddedAudio"}, 16]}
         },
         {
@@ -419,7 +440,7 @@
         "AppleCSSPIAudio": {
           "piecewise_shift": {
             "count": 337,
-            "steps": [[12, 1]],
+            "steps": [[12, 1], [324, {"if": [{"darwin": [22, 23]}, -1, 1]}]],
             "insertions": {"var": "all_insertions"},
             "append": {"old_base": 337, "new_base": {"class_slots": "AppleCSSPIAudio"}, "count": 2}
           }

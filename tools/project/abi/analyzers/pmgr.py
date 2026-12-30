@@ -8,7 +8,7 @@ from pathlib import Path
 import struct
 
 from project.abi.core import (
-    ProviderContext, adrp_target, calls, canonical_mov, words,
+    ProviderContext, adrp_target, branch_target, calls, canonical_mov, resolve, words,
 )
 from project.abi.cxx import mangle_method
 
@@ -65,6 +65,9 @@ def structors(image, executable, vtable):
             if (low & 0xffe0001f == 0x52800008 and high & 0xffe0001f == 0x72a00008
                     and add == 0x8b080014):
                 begin -= 12
+            if (high & 0xffc003ff == 0x91400008 and add & 0xffc003ff == 0x91000114):
+                # Darwin 22 addresses the final state with two ADD immediates.
+                begin -= 8
             prologue = (0xa9be4ff4, 0xa9017bfd, 0x910043fd, 0xaa0003f3)
             epilogue = (0xa9417bfd, 0xa8c24ff4)
             # When x21 addresses the additional state block, the ctor saves
@@ -99,6 +102,8 @@ def pmgr(source: Path, kernel: Path, directory: Path, ctx: ProviderContext | Non
     inherited = len(parent["slots"])
     tail = base["slots"][inherited:]
     require(len(tail) >= 79 and tail[0] == tail[1], "incomplete native interface")
+    t8010 = "AppleT8010PMGR" in classes
+    indexed_tvm = t8010 or "AppleS8000PMGR" in classes
     prefix = PREFIX.copy()
     if io_pmgr:
         if shape(image, tail[10], tail[0]) == "body":
@@ -111,28 +116,58 @@ def pmgr(source: Path, kernel: Path, directory: Path, ctx: ProviderContext | Non
         prefix.insert(11, "ret")
         perf_hooks, = (i for i in range(len(prefix) - 2) if prefix[i:i + 3] == ["pure"] * 3)
         prefix = prefix[:perf_hooks + 3]
+    if indexed_tvm:
+        prefix[13:13] = ["body"] * 3
+        prefix[21] = "body"
+        prefix[38:38] = ["ret"]
+        prefix[42:42] = ["ret"]
+        prefix[44:44] = ["ret"]
+        prefix.insert(54, "zero")
+    if t8010:
+        prefix.insert(22, "body")
     require([shape(image, a, tail[0]) for a in tail[:len(prefix)]] == prefix,
             "native virtual prefix differs from the recovered contract")
-    sibling = classes["AppleT7000PMGR"]["slots"][inherited:]
+    sibling = classes["AppleT8010PMGR" if t8010 else "AppleS8000PMGR" if indexed_tvm else "AppleT7000PMGR"]["slots"][inherited:]
     # Recover two common mapping helpers from the native hardware subclass.
     mapping = calls(image, sibling[0])
     # The last helper is a tail branch, unlike its preceding BL.
-    require(len(mapping) == 2 and mapping[0][2].get(1) == 0 and mapping[0][2].get(2) == 0
+    require(len(mapping) == (10 if t8010 else 6 if indexed_tvm else 2) and mapping[0][2].get(1) == 0 and mapping[0][2].get(2) == 0
             and mapping[1][1] == mapping[0][1] and mapping[1][2].get(2) == 1,
             "register-map setter call does not match")
     map_helper = mapping[0][1]
-    cpu_map = mapping[1][2][1]
+    cpu_map = mapping[2 if indexed_tvm else 1][2][1]
     offsets = calls(image, sibling[1])
     require(offsets and all(c[1] == offsets[0][1] for c in offsets), "offset-map setter differs")
-    clock_map, = [args[1] for _, _, args in offsets if args.get(3) == 0x30000]
+    if indexed_tvm:
+        # S8000 maps groups 0, 1, 3, then the two consecutive map-0 misc/clock
+        # groups (8 and 9 in 20H392) before the CPU-bank offset group.
+        require(len(offsets) >= 5 and offsets[3][2].get(2) == 0 and offsets[4][2].get(2) == 0
+                and offsets[4][2][1] == offsets[3][2][1] + 1,
+                "S8000 offset-map clock pair differs")
+        clock_map = offsets[3][2][1]
+    else:
+        clock_map, = [args[1] for _, _, args in offsets if args.get(3) == 0x30000]
     # Native A8 and N51 both perform the two retention writes, base init,
     # and shared 64-bit CPU bank setup in this order.
     hardware = calls(image, sibling[8])
-    require(len(hardware) == 10, "hardware-init helper call graph differs")
-    order = [c[1] for c in hardware]
-    read32, write32, init_hw, read64, write64 = order[0], order[1], order[4], order[5], order[7]
-    require(order == [read32, write32, read32, write32, init_hw, read64, read64, write64, read64, write64],
-            "hardware-init helper ordering differs")
+    if t8010:
+        read32, write32, init_hw = (call[1] for call in hardware[:3])
+        # T8010 decodes the physical CPU-bank address in its own virtuals.
+        # Their final branches enter the indexed ApplePMGR 64-bit accessors.
+        def mapped_access(slot, offset):
+            pc = sibling[slot - inherited] + offset
+            return resolve(image, branch_target(pc, image.word(pc)))
+        read64 = mapped_access(345, 0x15c)
+        write64 = mapped_access(346, 0x164)
+    elif indexed_tvm:
+        read64, write64, init_hw = (call[1] for call in hardware[:3])
+        read32, write32 = (call[1] for call in calls(image, sibling[37])[:2])
+    else:
+        require(len(hardware) == 10, "hardware-init helper call graph differs")
+        order = [c[1] for c in hardware]
+        read32, write32, init_hw, read64, write64 = order[0], order[1], order[4], order[5], order[7]
+        require(order == [read32, write32, read32, write32, init_hw, read64, read64, write64, read64, write64],
+                "hardware-init helper ordering differs")
     require(init_hw == tail[8], "hardware init does not delegate to its native base")
     # The 32-bit default-map wrapper must dispatch to the selected base's
     # readReg32/writeReg32 virtuals. Recover their indices from its LDR.
@@ -156,7 +191,8 @@ def pmgr(source: Path, kernel: Path, directory: Path, ctx: ProviderContext | Non
         indexed = (following[1] & 0xffe0001f == 0x52800008 and canonical_mov(following[2]) == 0x52800029
                    and following[3] == 0x38286a69)
         if following[0] & 0x7f00001f == 0x34000000 and (direct or indexed) and registers.get(1) is not None:
-            features.append((target, registers[1]))
+            if not indexed_tvm or following[2] == (0x390022c8 if t8010 else 0x390006c8):
+                features.append((target, registers[1]))
     require(len(features) == 1, "voltage-transition feature is absent or ambiguous")
     get_feature, voltage_feature = features[0]
     # Recover the provider clock getter from the native initDriver's final
@@ -173,14 +209,31 @@ def pmgr(source: Path, kernel: Path, directory: Path, ctx: ProviderContext | Non
     # A8 and A7 share the CPU domain and CPU bank pending-bit convention.
     # An extra ApplePMGR method precedes the ISP clock hook on IOPMGR.
     clock_shift = int(io_pmgr) + int(extra_empty_hook)
-    pending_slot = 52 + clock_shift
-    pending = calls(image, sibling[pending_slot])
-    require(any(c[1] == read64 and c[2].get(1) == cpu_map and c[2].get(2) == 32 for c in pending),
-            "CPU pending-state register contract differs")
-    comparisons = [w >> 10 & 4095 for _, w in words(image, sibling[pending_slot]) if w & 0xffc003ff == 0x7100003f]
-    require(comparisons, "CPU domain comparison is missing")
-    cpu_domain = comparisons[0]
-    if extra_empty_hook:
+    if indexed_tvm:
+        clock_shift += 4 if t8010 else 3
+    pending_slot = 62 if t8010 else 61 if indexed_tvm else 52 + clock_shift
+    if t8010:
+        # The jump table is indexed by domain - 1. Its second case reads
+        # 0xf20020 through slot 345 and extracts bit 31.
+        entry = sibling[pending_slot]
+        table = adrp_target(entry + 36, image.word(entry + 36)) + (image.word(entry + 40) >> 10 & 4095)
+        cpu_domain = image.read(table, 4).index(0) + 1
+        require(image.read(entry + 64, 24) == struct.pack("<6I", 0xf9456508, 0xaa1303e0,
+                0x52800401, 0x72a01e41, 0xd63f0100, 0xd35f7c00), "CPU domain dispatch differs")
+    else:
+        pending = calls(image, sibling[pending_slot])
+        require(any(c[1] == read64 and c[2].get(1) == cpu_map and c[2].get(2) == 32 for c in pending),
+                "CPU pending-state register contract differs")
+        comparisons = [w >> 10 & 4095 for _, w in words(image, sibling[pending_slot]) if w & 0xffc003ff == 0x7100003f]
+        require(comparisons, "CPU domain comparison is missing")
+        cpu_domain = comparisons[0]
+    if t8010:
+        power, wait = 100, 108
+        require(image.read(sibling[wait] + 36, 24) == struct.pack("<6I", 0xf9456508, 0xaa1303e0,
+                0x52800401, 0x72a01e41, 0xd63f0100, 0x37ffff40), "CPU performance wait callback differs")
+    elif indexed_tvm:
+        power, wait = 94, 102
+    elif extra_empty_hook:
         # The T7000 estimate starts by converting x1 and computing the
         # voltage product. The wait loop reads the CPU bank and tests bit 31.
         estimate = bytes.fromhex("2200239e4008201e2208211e4108211e")
@@ -197,10 +250,11 @@ def pmgr(source: Path, kernel: Path, directory: Path, ctx: ProviderContext | Non
         power, wait = (logical[75], logical[83]) if io_pmgr else (logical[73], logical[76])
     require(shape(image, tail[power], tail[0]) == "zero" and shape(image, tail[wait], tail[0]) == "ret",
             "power/wait base hooks differ")
-    wait_calls = calls(image, sibling[wait])
-    require(len(wait_calls) == 1 and wait_calls[0][1] == read64
-            and wait_calls[0][2].get(1) == cpu_map and wait_calls[0][2].get(2) == 32,
-            "CPU performance wait callback differs")
+    if not t8010:
+        wait_calls = calls(image, sibling[wait])
+        require(len(wait_calls) == (6 if indexed_tvm else 1) and wait_calls[0][1] == read64
+                and wait_calls[0][2].get(1) == cpu_map and wait_calls[0][2].get(2) == 32,
+                "CPU performance wait callback differs")
     # Only methods reconstructed for N51 receive semantic declarations here.
     # Other declarations are opaque links to native functions, never stubs.
     declarations = {
@@ -211,10 +265,11 @@ def pmgr(source: Path, kernel: Path, directory: Path, ctx: ProviderContext | Non
         22 + clock_shift: ("UInt32 getISPRefClockFrequency(UInt32, UInt32, UInt32)", "getISPRefClockFrequency", "jjj"),
         30 + clock_shift: ("void enablePowerGating(bool)", "enablePowerGating", "b"),
         32 + clock_shift: ("void enableCPUVoltageManagement(bool)", "enableCPUVoltageManagement", "b"),
-        34 + clock_shift: ("void enableTVM(UInt32, bool, bool)", "enableTVM", "jbb"),
-        51 + clock_shift: ("void setPerfState(UInt32, UInt32, bool)", "setPerfState", "jjb"),
+        41 if t8010 else 40 if indexed_tvm else 34 + clock_shift: ("void enableTVM(UInt32, bool, bool, UInt32)" if indexed_tvm else
+                                            "void enableTVM(UInt32, bool, bool)", "enableTVM", "jbbj" if indexed_tvm else "jbb"),
+        pending_slot - 1: ("void setPerfState(UInt32, UInt32, bool)", "setPerfState", "jjb"),
         pending_slot: ("bool perfStateChangePending(UInt32)", "perfStateChangePending", "j"),
-        53 + clock_shift: ("UInt32 getPerfStateTableIndex(UInt32, UInt32)", "getPerfStateTableIndex", "jj"),
+        pending_slot + 1: ("UInt32 getPerfStateTableIndex(UInt32, UInt32)", "getPerfStateTableIndex", "jj"),
         power: ("UInt64 estimatePower(UInt64, float, float)", "estimatePower", "yff"),
         wait: ("void waitCPUPerfStateChange()", "waitCPUPerfStateChange", "v"),
     }
@@ -270,6 +325,7 @@ def pmgr(source: Path, kernel: Path, directory: Path, ctx: ProviderContext | Non
     preamble = f'''/* Generated native declarations. Opaque retained methods only link to stock code. */
 #pragma once
 #include <IOKit/{parent['name']}.h>
+#define NATIVE_PMGR_TVM_INDEX {int(indexed_tvm)}
 #define NATIVE_PMGR_INDEXED_IO {int(io_pmgr)}
 #define NATIVE_PMGR_CPU_MAP {cpu_map}
 #define NATIVE_PMGR_CLOCK_MAP {clock_map}

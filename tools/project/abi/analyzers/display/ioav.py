@@ -101,6 +101,8 @@ def stack_initializer_arm64_15(image, entry, initialize):
     fields = {'mode': field(state, 4), 'active': field(state + 8, 8),
               'provider': field(state + 16, 8)}
     store = 'f94003e8/ffc003ff f9000100/ffc003ff f9400108/ffc003ff b5000008/ff00001f'
+    if image.darwin_version.startswith(('Darwin Kernel Version 22.', 'Darwin Kernel Version 23.')):
+        store='f94003e8/ffc003ff f9000100/ffc003ff f9400108/ffc003ff f1000108 1a9f07e8 37000008/fff8001f'
     gate = state + 20
     loop = next(pc for pc in range(gate+4,gate+80,4) if image.word(pc)>>26==37)
     factory = match(entry, 'd2800000 94000000/fc000000 ' + store) + 4
@@ -110,7 +112,10 @@ def stack_initializer_arm64_15(image, entry, initialize):
                       'f94003e8/ffc003ff f9000128/ffc003ff 52800028')
     fields['callback'] = field(callbacks + 8, 8)
     fields['context'] = field(callbacks + 16, 8)
-    pc = match(entry, '9000000a/9f00001f 9100014a/ffc003ff f90003ea/ffc003ff f81f03a0')
+    notification_ref = ('90000009/9f00001f 91000129/ffc003ff f90003e9/ffc003ff f81f03a0'
+                        if image.darwin_version.startswith('Darwin Kernel Version 23.') else
+                        '9000000a/9f00001f 9100014a/ffc003ff f90003ea/ffc003ff f81f03a0')
+    pc = match(entry, notification_ref)
     notification = adrp_target(pc, image.word(pc)) + ((image.word(pc + 4) >> 10) & 4095)
     query = match(notification, 'f9400008 f9400108/ffc003ff d63f0100 '
                   'f94003e8/ffc003ff b9400108/ffc003ff 6b080008')
@@ -122,7 +127,7 @@ def stack_initializer_arm64_15(image, entry, initialize):
 def frequency_entry(image, gate_field):
     # The mobile timing backend writes the new frequency on the stack. The
     # controller passes it to IOAV only when it differs from its cached value.
-    regions = [(pc, image.read(pc, size)) for pc, size in image.regions('com.apple.driver.AppleH7ADBE0')[0]]
+    regions = [(pc, image.read(pc, size)) for pc, size in image.regions(image.adbe_provider)[0]]
     pattern = ('b94002a8/ffc003ff b9401fe1 6b01011f 54000000/ff00001f f94002a0 '
                '94000000/fc000000 34000000/ff00001f')
     indexed = ('b9400288 b85ec3a1 6b01011f 54000000/ff00001f 52800008/ffe0001f f8686a60 '

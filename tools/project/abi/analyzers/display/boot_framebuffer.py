@@ -9,8 +9,8 @@ from project.abi.core import (
 
 def boot_framebuffer_contract(image: ProviderImage,classes: dict,current: dict,surface: dict) -> dict:
     if classes['AppleDisplayPipe']['super']=='IOMobileFramebufferLegacy':
-        if image.darwin_version.startswith('Darwin Kernel Version 21.'):
-            return boot_framebuffer_21(image, classes, current, surface)
+        if image.darwin_version.startswith(('Darwin Kernel Version 21.', 'Darwin Kernel Version 22.', 'Darwin Kernel Version 23.')):
+            return boot_framebuffer_typed(image, classes, current, surface)
         return legacy_boot_framebuffer(image,classes,current,surface)
     entry=classes['IOMobileFramebuffer']['slots'][253]
     if entry!=classes['AppleDisplayPipe']['slots'][253]:
@@ -41,7 +41,7 @@ def boot_framebuffer_contract(image: ProviderImage,classes: dict,current: dict,s
     # and base stores. This reads H7 code only to verify common-parent fields;
     # none of its register addresses or hardware operations are imported.
     candidates=[]
-    for start,size in image.regions('com.apple.driver.AppleH7ADBE0')[0]:
+    for start,size in image.regions(image.adbe_provider)[0]:
         code=canonical_moves(image.read(start,size))
         address=f'{0x91000260 | base<<10:08x}'
         for prefix in (address+' 3900031f/ffc003ff','38286a7f '+address):
@@ -172,7 +172,7 @@ def legacy_boot_framebuffer(image,classes,current,surface):
     check(length,'f9400000/ffc003ff d65f03c0')
     if region['super']!='IOSurfaceMemoryRegion' or struct.pack('<I',0xb9000128|(field(allocate+48,4)//4<<10)) not in image.read(initialize,1216):
         raise ValueError('display ABI: Legacy boot region allocation size changed')
-    regions=[(pc,image.read(pc,n)) for pc,n in image.regions('com.apple.driver.AppleH7ADBE0')[0]]
+    regions=[(pc,image.read(pc,n)) for pc,n in image.regions(image.adbe_provider)[0]]
     pattern=(f'{0x91000260 | base<<10:08x} 3900031f/ffc003ff 52800001 52800002/ffe0001f '
              f'94000000/fc000000 {0x39400268 | iboot<<10:08x}')
     hits=match_instructions(regions,pattern)
@@ -210,7 +210,7 @@ def legacy_boot_framebuffer(image,classes,current,surface):
             'reserved_region':reserved,'evidence':{'native_clear':hex(producer),'shortcut_guard':hex(shortcut)},'private_aliases_added':0}
 
 
-def boot_framebuffer_21(image, classes, current, surface):
+def boot_framebuffer_typed(image, classes, current, surface):
     """Recover the Legacy boot surface setter ABI and the H7 native producer."""
     slots = classes['IOMobileFramebufferLegacy']['slots']
     def scan(regions, pattern):
@@ -232,25 +232,69 @@ def boot_framebuffer_21(image, classes, current, surface):
     def ldr(offset, opcode, scale=1): return f'{opcode | (offset//scale)<<10:08x}'
 
     frame = current['fields']['frame_size']
-    dimensions = (ldr(frame,0xb940010a,4)+' b81e43aa b90023e9 '+
-                  ldr(frame+4,0xb9400109,4)+' b90023e9')
-    entry = method(dimensions, 80)
-    guard = find(entry, 256, 'f9400fe8 d2800009/ffe0001f 8b090108 39400108 36000008/fff8001f')
-    iboot = immediate(guard+4)
-    factory = find(entry, 256, 'f81f03a0 f9400100/ffc003ff f85f03a2 d2800001 94000000/fc000000')
-    root, create = field(factory+4,8), target(factory+16)
-    setters = find(entry, 384, 'f90007e8 94000000/fc000000 aa0003e1 f94007e0 94000000/fc000000 '
-                   'f9400fe8 f85e83a0 b9400101/ffc003ff 94000000/fc000000 f85e83a0 d2800001 94000000/fc000000')
-    cache, base = target(setters+4), field(setters+28,4)
-    format_setter = target(setters+32)
+    h9p=image.darwin_version.startswith('Darwin Kernel Version 23.')
+    copied=h9p or image.darwin_version.startswith('Darwin Kernel Version 22.')
+    if h9p:
+        dimensions=ldr(frame,0xb940010a,4)+' b81543aa b81503a9 '+ldr(frame+4,0xb9400109,4)+' b81503a9'
+        entry=method(dimensions,80)
+        guard=find(entry,208,'f9402be8 d2800009/ffe0001f 8b090108 39400108 36000008/fff8001f')
+        iboot=immediate(guard+4)
+        factory=find(entry,384,'f9402be8 f9400100/ffc003ff f85603a2 d2800001 94000000/fc000000')
+        root,create=field(factory+4,8),target(factory+16)
+        setters=find(entry,536,'f9001be8 94000000/fc000000 aa0003e1 f9401be0 94000000/fc000000 '
+                     'f9402be8 f85583a0 d2800009/ffe0001f f9001fe9 b9400101/ffc003ff 94000000/fc000000')
+        cache,base=target(setters+4),field(setters+36,4)
+        format_setter=target(setters+40)
+    elif copied:
+        dimensions=ldr(frame,0xb940010a,4)+' b81d43aa b81d03a9 '+ldr(frame+4,0xb9400109,4)+' b81d03a9'
+        entry=method(dimensions,80)
+        guard=find(entry,176,'f9402be8 d2800009/ffe0001f 8b090108 39400108 36000008/fff8001f')
+        iboot=immediate(guard+4)
+        factory=find(entry,328,'f9402be8 f9400100/ffc003ff f85e03a2 d2800001 94000000/fc000000')
+        root,create=field(factory+4,8),target(factory+16)
+        setters=find(entry,448,'f90017e8 94000000/fc000000 aa0003e1 f94017e0 94000000/fc000000 '
+                     'f9402be8 f85d83a0 d2800009/ffe0001f f9001be9 b9400101/ffc003ff 94000000/fc000000')
+        cache,base=target(setters+4),field(setters+36,4)
+        format_setter=target(setters+40)
+    else:
+        dimensions = (ldr(frame,0xb940010a,4)+' b81e43aa b90023e9 '+
+                      ldr(frame+4,0xb9400109,4)+' b90023e9')
+        entry = method(dimensions, 80)
+        guard = find(entry, 256, 'f9400fe8 d2800009/ffe0001f 8b090108 39400108 36000008/fff8001f')
+        iboot = immediate(guard+4)
+        factory = find(entry, 256, 'f81f03a0 f9400100/ffc003ff f85f03a2 d2800001 94000000/fc000000')
+        root, create = field(factory+4,8), target(factory+16)
+        setters = find(entry, 384, 'f90007e8 94000000/fc000000 aa0003e1 f94007e0 94000000/fc000000 '
+                       'f9400fe8 f85e83a0 b9400101/ffc003ff 94000000/fc000000 f85e83a0 d2800001 94000000/fc000000')
+        cache, base = target(setters+4), field(setters+28,4)
+        format_setter = target(setters+32)
     find(format_setter, 8, ldr(surface['fields']['format']['offset'],0xb9000001,4)+' d65f03c0')
-    publish = find(entry, 464, 'f9400fe0 f85e83a1 b85e43a2 b94023e3 94000000/fc000000 '
-                   'f9400fe9 f85e83a8 f9000128/ffc003ff')
-    initialize, boot_surface = target(publish+16), field(publish+28,8)
-    find(publish, 128, ldr(boot_surface,0xf9400128,8)+' f9000128/ffc003ff')
-    cache_read = find(cache, 104, 'f94003e8 f9400100/ffc003ff a9417bfd 910083ff d65f03c0')
+    if h9p:
+        # The checked descriptor copy now uses a stack address directly for x3.
+        publish=find(entry,768,'f85583a0 b85543a1 b85503a2 910163e3 94000000/fc000000')
+        initialize=target(publish+16)
+        region_get=find(publish,84,'f85583a0 94000000/fc000000 f85583a0 94000000/fc000000 f1000008')
+        backing=target(region_get+4)
+        region_getter=target(region_get+12)
+        store=find(publish,88,'f9402be9 f85583a8 f9000128/ffc003ff')
+        boot_surface=field(store+8,8)
+    elif copied:
+        # Darwin 22 passes a copy of the descriptor as the fourth argument.
+        publish=find(entry,612,'f94023e3 f85d83a0 b85d43a1 b85d03a2 94000000/fc000000')
+        initialize=target(publish+16)
+        region_get=find(publish,84,'f85d83a0 94000000/fc000000 f85d83a0 94000000/fc000000 f1000008')
+        backing=target(region_get+4)
+        region_getter=target(region_get+12)
+        store=find(publish,88,'f9402be9 f85d83a8 f9000128/ffc003ff')
+        boot_surface=field(store+8,8)
+    else:
+        publish = find(entry, 464, 'f9400fe0 f85e83a1 b85e43a2 b94023e3 94000000/fc000000 '
+                       'f9400fe9 f85e83a8 f9000128/ffc003ff')
+        initialize, boot_surface = target(publish+16), field(publish+28,8)
+        find(publish, 128, ldr(boot_surface,0xf9400128,8)+' f9000128/ffc003ff')
+    cache_read = find(cache, 120, 'f94003e8 f9400100/ffc003ff a9417bfd 910083ff d65f03c0')
     region_field = field(cache_read+4,8)
-    lookup_call = find(cache, 104, ldr(root,0xf9400100,8)+' 90000008/9f00001f f9400101/ffc003ff '
+    lookup_call = find(cache, 120, ldr(root,0xf9400100,8)+' 90000008/9f00001f f9400101/ffc003ff '
                        '94000000/fc000000 f94003e8 '+ldr(region_field,0xf9000100,8))
     cell = adrp_target(lookup_call+4,image.word(lookup_call+4)) + field(lookup_call+8,8)
     label, = struct.unpack('<Q',image.read(cell,8))
@@ -260,28 +304,53 @@ def boot_framebuffer_21(image, classes, current, surface):
     counters = find(lookup, 96, 'f9400000/ffc003ff 94000000/fc000000 91000275/ffc003ff '
                     'b9400268/ffc003ff b9400269/ffc003ff 6b09011f')
     dictionary = find(lookup, 128, 'f9400260/ffc003ff b4000000/ff00001f f9400008 f9409d08 aa1403e1 d63f0100')
-    region_get = find(entry, 384, 'f85e83a0 94000000/fc000000 b4000000/ff00001f')
-    region_getter = target(region_get+4)
+    if copied:
+        find(initialize,84,'f9001500 b81dc3a1 b81d83a2 f9000d03')
+    else:
+        region_get = find(entry, 384, 'f85e83a0 94000000/fc000000 b4000000/ff00001f')
+        region_getter = target(region_get+4)
     find(region_getter,8,'f9400000/ffc003ff d65f03c0')
     descriptor_getter = int(surface['functions']['descriptor'],16)
     find(descriptor_getter,8,'f9400000/ffc003ff d65f03c0')
     region_table = classes['IOSurfaceDeviceMemoryRegion']['slots']
-    virtual_length = find(initialize, 1536, 'f85e03a0 94000000/fc000000 f9400008 f9400108/ffc003ff d63f0100 aa0003e8')
-    virtual_alloc = find(initialize, 1536, 'f85e03a0 b85d03a1 94000000/fc000000 f85e03a0 '
-                         '94000000/fc000000 f85e03a1 f9400008 f9400108/ffc003ff d63f0100')
-    length_slot, alloc_slot = field(virtual_length+12),field(virtual_alloc+28)
+    if copied:
+        virtual_length=find(initialize,112,'f9401500 94000000/fc000000 f9400008 f9400108/ffc003ff d63f0100')
+        virtual_alloc=find(backing,960,('f9400380' if h9p else 'f9400320')+' f9400008 f9400108/ffc003ff aa1303e1 d63f0100 35000000/ff00001f')
+        length_slot,alloc_slot=field(virtual_length+12),field(virtual_alloc+8)
+    else:
+        virtual_length = find(initialize, 1536, 'f85e03a0 94000000/fc000000 f9400008 f9400108/ffc003ff d63f0100 aa0003e8')
+        virtual_alloc = find(initialize, 1536, 'f85e03a0 b85d03a1 94000000/fc000000 f85e03a0 '
+                             '94000000/fc000000 f85e03a1 f9400008 f9400108/ffc003ff d63f0100')
+        length_slot, alloc_slot = field(virtual_length+12),field(virtual_alloc+28)
     allocate,length = region_table[alloc_slot],region_table[length_slot]
     find(length,8,'f9400000/ffc003ff d65f03c0')
-    alloc = find(allocate, 116,'f9400000/ffc003ff 94000000/fc000000 f9400260/ffc003ff b9400281/ffc003ff '
-                 'f9400008 f9405908 910023e2 d2800003 d63f0100 aa0003f5 34000000/ff00001f f94007e8 b9000288/ffc003ff')
-    size_field = field(alloc+12,4)
-    find(target(virtual_alloc+8), 8, ldr(size_field,0xb9000001,4)+' d65f03c0')
-    if target(virtual_alloc+16) != region_getter or target(virtual_length+4) != region_getter:
-        raise ValueError('display ABI: boot region getter disagrees across allocation and length')
-    h7 = [(pc,image.read(pc,n)) for pc,n in image.regions('com.apple.driver.AppleH7ADBE0')[0]]
+    if h9p:
+        # The 64-bit surface fields hold the requested size and zero-extended offset.
+        alloc = find(allocate,116,'f9400000/ffc003ff 94000000/fc000000 f9400260/ffc003ff f9400281/ffc003ff '
+                     'f9400008 f9405908 910023e2 d2800003 d63f0100 aa0003f5 34000000/ff00001f b9400be8 f9000288/ffc003ff')
+    else:
+        alloc = find(allocate, 116,'f9400000/ffc003ff 94000000/fc000000 f9400260/ffc003ff b9400281/ffc003ff '
+                     'f9400008 f9405908 910023e2 d2800003 d63f0100 aa0003f5 34000000/ff00001f f94007e8 b9000288/ffc003ff')
+    allocation_scale = 8 if h9p else 4
+    size_field = field(alloc+12,allocation_scale)
+    if copied:
+        if target(virtual_length+4)!=region_getter or immediate(setters+28)!=base:
+            raise ValueError('display ABI: boot descriptor or region getter disagrees')
+    else:
+        find(target(virtual_alloc+8), 8, ldr(size_field,0xb9000001,4)+' d65f03c0')
+        if target(virtual_alloc+16) != region_getter or target(virtual_length+4) != region_getter:
+            raise ValueError('display ABI: boot region getter disagrees across allocation and length')
+    h7 = [(pc,image.read(pc,n)) for pc,n in image.regions(image.adbe_provider)[0]]
     # Direct stores clear the descriptor backwards. Larger base offsets
     # use paired stores through a materialized pointer.
-    if base<4096:
+    if h9p:
+        producer=scan(h7,'4f00e400 '+' '.join(ldr(offset,0x3d800260,16)
+                      for offset in range(base,base+112,16))+' 39400328')
+        count=field(producer+28,16)-base+16
+    elif copied:
+        producer=scan(h7,f'{0x52800008 | base<<5:08x} 8b080260 52800001 52800002/ffe0001f 94000000/fc000000 39400328')
+        count=immediate(producer+12)
+    elif base<4096:
         producer=scan(h7,'4f00e400 '+' '.join(ldr(offset,0x3d800260,16)
                       for offset in range(base+96,base-1,-16))+' 39400328')
         count=field(producer+4,16)-base+16
@@ -294,7 +363,10 @@ def boot_framebuffer_21(image, classes, current, surface):
     transition = immediate(flag_mov)+field(flag_store+4)
     shortcut = method(f'{0xd2800009 | transition<<5:08x} 8b090108 39400108 37000008/fff8001f',128)
     format_call = find(producer,160,'aa1303e0 94000000/fc000000 '+ldr(base+4,0xb9400268,4))
-    find(target(format_call+4),256,'8b09016b b9400569 '+ldr(base,0xb9000269,4)+' '+ldr(base+4,0xb900026a,4))
+    if h9p:
+        find(target(format_call+4),256,'8b09014a b9400549 '+ldr(base,0xb9000269,4)+' '+ldr(base+4,0xb9000274,4))
+    else:
+        find(target(format_call+4),256,'8b09016b b9400569 '+ldr(base,0xb9000269,4)+' '+ldr(base+4,0xb900026a,4))
     strides = find(producer,192,'d280001a')+4
     addresses = find(producer,256,'2a1603e8 8b1a0f69 f8000128/ffe00fff')
     stride_offset = (field(strides) if image.word(strides)>>22==0x244 else immediate(strides))-base
@@ -302,12 +374,19 @@ def boot_framebuffer_21(image, classes, current, surface):
     address_offset = stride_offset + (disp if disp < 256 else disp-512)
     find(producer,300,'b83a7b77 9100075a '+ldr(base+4,0xb9400268,4))
     address=ldr(base,0x91000102) if base<4096 else f'{0xd2800009 | base<<5:08x} 8b090102'
-    find(initialize,1536,address+' d2800004 aa0403e3')
+    if h9p:
+        find(entry,620,f'{0xd2800002 | count<<5:08x} f90027e2 94000000/fc000000 f9402be9 f9401feb '
+             'f94023ea f94027e8 8b0b0129 f81c03aa f81b83a8 f81b03a9')
+    elif copied:
+        find(entry,536,f'{0xd2800002 | count<<5:08x} f9001fe2 94000000/fc000000 f94023e0 f9402be8 '
+             'f9401be9 f9401fe2 8b090101 94000000/fc000000')
+    else:
+        find(initialize,1536,address+' d2800004 aa0403e3')
     fields = dict(descriptor=base,frame_size=frame,iboot=iboot,transition=transition,surface=boot_surface)
     reserved = dict(root_field=root,cache_field=region_field,surface_create=hex(create),region_lookup=hex(lookup),
         region_label='PurpleGfxMem',region_lookup_base_class=classes['IOSurfaceDeviceMemoryRegion']['super'],
         surface_region_field=field(region_getter,8),surface_descriptor_field=field(descriptor_getter,8),
-        surface_allocation_size_field=size_field,surface_allocation_offset_field=field(alloc+48,4),
+        surface_allocation_size_field=size_field,surface_allocation_offset_field=field(alloc+48,allocation_scale),
         region_allocate_slot=alloc_slot,region_length_slot=length_slot,region_allocate=hex(allocate),
         root_lock_field=field(counters,8),root_pending_count_field=field(counters+12,4),
         root_ready_count_field=field(counters+16,4),root_dictionary_field=field(dictionary,8),

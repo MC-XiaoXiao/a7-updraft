@@ -203,7 +203,7 @@ def restore_support_contract(image: ProviderImage,classes: dict) -> dict:
         helpers.append(resolve(image,branch_target(entry+offset,word)))
     cache,idle=helpers
     i=struct.unpack('<19I',image.read(idle,76))
-    indirect_clear = pipe['super']=='IOMobileFramebufferLegacy' and image.darwin_version.startswith('Darwin Kernel Version 21.')
+    indirect_clear = pipe['super']=='IOMobileFramebufferLegacy' and image.darwin_version.startswith(('Darwin Kernel Version 21.', 'Darwin Kernel Version 22.', 'Darwin Kernel Version 23.'))
     c = struct.unpack('<21I' if indirect_clear else '<19I', image.read(cache, 84 if indirect_clear else 76))
     if indirect_clear:
         # Use a second base register for the byte fields beyond 4095.
@@ -227,14 +227,15 @@ def restore_support_contract(image: ProviderImage,classes: dict) -> dict:
         raise ValueError('display ABI: common memory cache invalidation changed')
     key=adrp_target(cache+4*(start+6),c[start+6])+((c[start+7]>>10)&4095)
     if image.read(key,14)!=b'MemCacheState\0':raise ValueError('display ABI: memory cache property changed')
+    idle_count = 6 if image.darwin_version.startswith('Darwin Kernel Version 23.') else 5
     if (i[:6]!=(0xa9bd57f6,0xa9014ff4,0xa9027bfd,0x910083fd,0xaa0003f3,0xd2800014)
         or i[6]&0xffe0001f!=0x52800015 or i[7:10]!=(0xb8356a7f,0x12001e81,0xaa1303e0)
         or i[10]&0xfc000000!=0x94000000
-        or i[11:]!=(0x91000694,0x910042b5,0xf100169f,0x54ffff21,0xa9427bfd,0xa9414ff4,0xa8c357f6,0xd65f03c0)):
+        or i[11:]!=(0x91000694,0x910042b5,0xf100029f | idle_count << 10,0x54ffff21,0xa9427bfd,0xa9414ff4,0xa8c357f6,0xd65f03c0)):
         raise ValueError('display ABI: common idle reset changed')
     fields=[base+((c[index]>>10)&4095) for index in (start,start+10,start+11)]
     counters=(i[6]>>5)&65535
-    if any(field<framebuffer['instance_size'] or field>=pipe['instance_size'] for field in fields+[counters,counters+68]):
+    if any(field<framebuffer['instance_size'] or field>=pipe['instance_size'] for field in fields+[counters,counters+16*(idle_count-1)+4]):
         raise ValueError('display ABI: restore support escapes common parent')
     forward=struct.pack('<4I',0xf9400008,0xf9400103|(len(framebuffer['slots'])<<10),0x52800022,0xd61f0060)
     notifications=[pc for pc in pipe['slots'] if canonical_moves(image.read(pc,16))==forward]
@@ -314,7 +315,7 @@ def legacy_notification_contract(image,classes):
     signal=pipe['slots'][slot]
     wrapper=('d100c3ff a9027bfd 910083fd f81f83a0 b81f43a1 f90007e2 f85f83a0 b85f43a1 '
              'f94007e2 d2800008 aa0803e3 94000000/fc000000 a9427bfd 9100c3ff d65f03c0')
-    direct_reload = image.darwin_version.startswith('Darwin Kernel Version 21.')
+    direct_reload = image.darwin_version.startswith(('Darwin Kernel Version 21.', 'Darwin Kernel Version 22.', 'Darwin Kernel Version 23.'))
     call = signal + 44
     if direct_reload:
         wrapper=('d100c3ff a9027bfd 910083fd f81f83a0 b81f43a1 f90007e2 f85f83a0 b85f43a1 '
@@ -329,8 +330,15 @@ def legacy_notification_contract(image,classes):
     calls = [j for j,w in enumerate(words) if w >> 26 == 0x25]
     copy = calls[0]
     size, = (w >> 5 & 65535 for w in words[:copy] if w & 0xffe0001f == 0xd2800002)
-    zero = next(j for j in calls[1:] if any(w & 0xffffffe0 == 0xd2800000 | size << 5
-                                           for w in words[j-3:j]))
+    if image.darwin_version.startswith('Darwin Kernel Version 23.'):
+        # The checked bzero stores the packet length twice, compares the
+        # reloaded bounds, then passes the second spill as x1.
+        zero, = (j for j in calls if words[j-13:j-8] == (
+            0xd2800008 | size << 5, 0xf81e03a8, 0xf81d83a8, 0xf85e03a8, 0xf85d83a9)
+            and words[j-2:j] == (0xf85e83a0, 0xf85d83a1))
+    else:
+        zero = next(j for j in calls[1:] if any(w & 0xffffffe0 == 0xd2800000 | size << 5
+                                               for w in words[j-3:j]))
     ready_load = next(j for j,w in enumerate(words) if w & 0xffc00000 == 0x39400000)
     ready = words[ready_load] >> 10 & 4095
     if words[ready_load-1] & 0xffe0fc00 == 0x8b000000:
@@ -430,7 +438,7 @@ def register_power_contract(image: ProviderImage,classes: dict) -> dict:
 def legacy_register_power(image,classes):
     pipe=classes['AppleDisplayPipe']
     parent=classes[pipe['super']]
-    direct_reload = image.darwin_version.startswith('Darwin Kernel Version 21.')
+    direct_reload = image.darwin_version.startswith(('Darwin Kernel Version 21.', 'Darwin Kernel Version 22.', 'Darwin Kernel Version 23.'))
     wrapper=('d10083ff a9017bfd 910043fd f90007e0 52800028 0a080028 39001fe8 f94007e9 39401fe8 '
              'f9400122/ffc003ff aa0903e0 12000101 94000000/fc000000 a9417bfd 910083ff d65f03c0')
     branch_offset = 48
@@ -719,7 +727,7 @@ def shutdown_contract(image: ProviderImage,classes: dict,framebuffer: dict,surfa
         raise ValueError('display ABI: pipe stop reporter changed')
     reporter=(word>>5)&65535
     if parent['name']=='IOMobileFramebufferLegacy':
-        if image.darwin_version.startswith('Darwin Kernel Version 21.'):
+        if image.darwin_version.startswith(('Darwin Kernel Version 21.', 'Darwin Kernel Version 22.', 'Darwin Kernel Version 23.')):
             return legacy_shutdown_21(image,classes,framebuffer,surface,pipe,base,reporter)
         return legacy_framebuffer_shutdown(image,classes,framebuffer,surface,pipe,base,reporter)
     def load(offset,mask):
@@ -774,19 +782,34 @@ def legacy_shutdown_21(image, classes, framebuffer, surface, pipe, base, reporte
     code = body(base)
     check = one(code, 'f9400fe0 94000000/fc000000 36000000/fff8001f')
     ready = target(check+4)
+    indexed=image.darwin_version.startswith(('Darwin Kernel Version 22.', 'Darwin Kernel Version 23.'))
+    if indexed:
+        # The initializer publishes the reserved surface separately from the
+        # active boot surface released by stop. Generic init clears both.
+        boot=field(one(body(ready),'f9400100/ffc003ff 94000000/fc000000 f1000008 1a9f07e8'),8)
+        one(body(classes['IOMobileFramebufferLegacy']['slots'][21]),
+            access(boot,0xf900011f)+' '+access(framebuffer['boot_framebuffer']['fields']['surface'],0xf900011f))
     condition = one(body(ready), access(boot,0xf9400100)+' 94000000/fc000000 f1000008 1a9f07e8')
     if target(condition+4) != descriptor:
         raise ValueError('display ABI: boot surface readiness getter changed')
-    releases = match_instructions(code,'91000108/ffc003ff b85ec3a9 f8697900 f9400008 f9401508 d63f0100 '
-                                  'f9400fe8 91000100/ffc003e0')
-    if (len(releases) != 2 or field(releases[0]) != current
-        or any(field(pc) != field(pc+28) for pc in releases)):
+    if indexed:
+        releases=match_instructions(code,'d2800009/ffe0001f 8b090108 b85ec3a9 f8697900 f9400008 f9401508 '
+                                     'd63f0100 f9400fe8 d2800009/ffe0001f 8b090109')
+        def offset(pc): return image.word(pc)>>5 & 65535
+        reload_delta=32
+    else:
+        releases=match_instructions(code,'91000108/ffc003ff b85ec3a9 f8697900 f9400008 f9401508 d63f0100 '
+                                     'f9400fe8 91000100/ffc003e0')
+        offset=field
+        reload_delta=28
+    if (len(releases)!=2 or offset(releases[0])!=current
+        or any(offset(pc)!=offset(pc+reload_delta) for pc in releases)):
         raise ValueError('display ABI: current surface and descriptor teardown changed')
     clear = one(code,access(boot,0xf900011f))
     stop = one([(clear,image.read(clear,24))],'f9400fe0 f9400008 f9400108/ffc003ff d63f0100')
     slot = field(stop+8)
-    for offset in (loop,gate,provider):
-        one(code,access(offset,0xf9400100)+' f9400008 f9401508 d63f0100 f9400fe8 '+access(offset,0xf900011f))
+    for member in (loop,gate,provider):
+        one(code,access(member,0xf9400100)+' f9400008 f9401508 d63f0100 f9400fe8 '+access(member,0xf900011f))
     skip_cleanup = (image.word(check+8) >> 5) & 0x3fff
     if skip_cleanup & 0x2000:
         skip_cleanup -= 0x4000
@@ -794,7 +817,7 @@ def legacy_shutdown_21(image, classes, framebuffer, surface, pipe, base, reporte
         or check+8+4*skip_cleanup != stop):
         raise ValueError('display ABI: native shutdown order or hardware stop dispatch changed')
     return dict(pipe_stop=hex(pipe),framebuffer_stop=hex(base),reporter_field=reporter,hardware_stop_slot=slot,
-        boot_surface_field=boot,current_surface_field=current,current_descriptor_field=field(releases[1]),
+        boot_surface_field=boot,current_surface_field=current,current_descriptor_field=offset(releases[1]),
         workloop_field=loop,command_gate_field=gate,retained_provider_field=provider,
         boot_surface_descriptor_field=field(descriptor,8),boot_surface_ready=hex(ready),
         current_released_before_hardware_stop=True,current_cleanup_requires_boot_surface_descriptor=True,
@@ -847,10 +870,10 @@ def power_contract(image: ProviderImage,classes: dict,completion: dict) -> dict:
     """
     slot=completion['entry_slot']+3
     entry=classes['AppleMobileADBE0']['slots'][slot]
-    regions,_=image.regions('com.apple.driver.AppleH7ADBE0')
+    regions,_=image.regions(image.adbe_provider)
     if not any(start<=entry<start+size for start,size in regions):
         raise ValueError('display ABI: native controller power method outside its provider')
-    if classes['AppleDisplayPipe']['super']=='IOMobileFramebufferLegacy' and image.darwin_version.startswith('Darwin Kernel Version 21.'):
+    if classes['AppleDisplayPipe']['super']=='IOMobileFramebufferLegacy' and image.darwin_version.startswith(('Darwin Kernel Version 21.', 'Darwin Kernel Version 22.', 'Darwin Kernel Version 23.')):
         return legacy_power_contract_21(image, classes, completion, slot, entry)
     code=canonical_moves(image.read(entry,2048));evidence={}
     def unique(label: str,pattern: list[tuple[int,int]]) -> list[int]:
@@ -928,8 +951,19 @@ def legacy_power_contract_21(image, classes, completion, slot, entry):
     def field(pc, scale):
         return (image.word(pc) >> 10 & 4095) * scale
 
-    ignore = locate('ignore', '52800008/ffe0001f 38686808 34000008/ff00001f 90000000/9f00001f 91000000/ffc003ff')
-    changing = locate('changing', 'aa0003f3 52800008/ffe0001f 8b080016 394002c8/ffc003ff 35000008/ff00001f')
+    if image.darwin_version.startswith('Darwin Kernel Version 23.'):
+        changing = locate('changing', '52800008/ffe0001f 8b080016 394002c8/ffc003ff 34000008/ff00001f '
+                          '90000000/9f00001f 91000000/ffc003ff 94000000/fc000000 14000000/fc000000 '
+                          '394002c8/ffc003ff 35000008/ff00001f')
+        base = image.word(changing) >> 5 & 65535
+        ignore_field = base + field(changing + 8, 1)
+        changing_field = base + field(changing + 32, 1)
+    else:
+        ignore = locate('ignore', '52800008/ffe0001f 38686808 34000008/ff00001f 90000000/9f00001f 91000000/ffc003ff')
+        changing = locate('changing', 'aa0003f3 52800008/ffe0001f 8b080016 394002c8/ffc003ff 35000008/ff00001f')
+        base = image.word(changing + 4) >> 5 & 65535
+        ignore_field = image.word(ignore) >> 5 & 65535
+        changing_field = base + field(changing + 12, 1)
     external = locate('external', '52800028 390002c8/ffc003ff 394002c8/ffc003ff 35000008/ff00001f f94002e8/ffc003ff')
     queue = locate('queue_mode_hard', 'f940027b/ffc003ff b9400269/ffc003ff b9400268/ffc003ff 7100053f')
     pending = locate('pending', 'f9400269/ffc003ff b4000009/ff00001f 52800034 14000000/fc000000')
@@ -940,8 +974,7 @@ def legacy_power_contract_21(image, classes, completion, slot, entry):
     current = locate('controller_display', 'b9400278/ffc003ff b940027a/ffc003ff 394002e8/ffc003ff 34000008/ff00001f f100037f')
     restoring = locate('restore_guard', 'b9000275/ffc003ff 5280003b aa1303e0 52800021 94000000/fc000000')
     guard = locate('restore_call', '390002db/ffc003ff f9400268 f9400108/ffc003ff aa1303e0 d63f0100 390002df/ffc003ff')
-    base = image.word(changing + 4) >> 5 & 65535
-    fields = {'ignore': image.word(ignore) >> 5 & 65535, 'changing': base + field(changing + 12, 1),
+    fields = {'ignore': ignore_field, 'changing': changing_field,
               'external': base + field(external + 8, 1), 'queued': field(queue, 8),
               'mode': field(queue + 4, 4), 'hard': field(queue + 8, 4), 'soft': field(soft, 4),
               'pending': field(pending, 8), 'controller': field(current, 4), 'display': field(current + 4, 4),
@@ -1030,7 +1063,7 @@ private:
 def legacy_auxiliary_methods(image,classes,symbols,power):
     pipe=classes['AppleDisplayPipe']['slots']
     mobile=classes['AppleMobileADBE0']['slots']
-    direct_reload = image.darwin_version.startswith('Darwin Kernel Version 21.')
+    direct_reload = image.darwin_version.startswith(('Darwin Kernel Version 21.', 'Darwin Kernel Version 22.', 'Darwin Kernel Version 23.'))
     def words(pc,n):
         return struct.unpack('<'+'I'*n,image.read(pc,4*n))
     def slot(load):
@@ -1064,10 +1097,11 @@ def legacy_auxiliary_methods(image,classes,symbols,power):
         if (sum(x & 0xfffffc1f == 0x710ffc1f for x in w) >= 3
                 or (0x6f07a781 in w and 0x6e618c00 in w)):
             components.append(index)
-        if (w[4]==0x52800020 and w[5]&0xfc000000==0x94000000 and w[9]==0xf9406508
+        key=9 if image.darwin_version.startswith(('Darwin Kernel Version 22.', 'Darwin Kernel Version 23.')) else 10
+        if (w[4]==0x52800020 and w[5]&0xfc000000==0x94000000 and w[key-1]==0xf9406508
             and resolve(image,branch_target(pc+20,w[5]))==symbols['__ZN9OSBoolean11withBooleanEb']
-            and w[10]&0x9f00001f==0x90000001 and w[11]&0xffc003ff==0x91000021
-            and image.read(adrp_target(pc+40,w[10])+slot(w[11]),19)==b'IOMFBSupportsYFlip\0'):
+            and w[key]&0x9f00001f==0x90000001 and w[key+1]&0xffc003ff==0x91000021
+            and image.read(adrp_target(pc+4*key,w[key])+slot(w[key+1]),19)==b'IOMFBSupportsYFlip\0'):
             capabilities.append(index)
     entry=int(power['entry'],16)
     region=[(entry,image.read(entry,0x500))]
@@ -1185,6 +1219,9 @@ def emit_framebuffer_facade(contract: dict,classes: dict,symbols: dict,directory
     for method in ('aap_initialize','dpb_initialize','dither_initialize','ioav_create','block_access',
                    'dither_depth','dpb_pwm','dpb_gamma_enabled','dpb_set_gamma','dither_set_depth',
                    'aap_configure','aap_enable'):
+        if 'source_backends' in objects and method in ('dither_initialize','dither_depth','dpb_pwm',
+                                                       'dpb_gamma_enabled','dpb_set_gamma','dither_set_depth'):
+            continue
         bindings['_n51_controller_'+method]=int(objects[method+'_entry'],16)
     bindings['_n51_controller_color_set_gamma']=int(contract['mobile_controller']['runtime']['color_set_gamma_entry'],16)
     bindings['_n51_controller_aap_strength']=int(contract['mobile_controller']['runtime']['contrast_strength']['aap_entry'],16)
@@ -1258,7 +1295,7 @@ def display_pipe_lifecycle(image, pipe, symbols, parent):
              '54ffff81 a8c17bfd d65f03c0')
     destroy = ('a9be4ff4 a9017bfd 910043fd aa0003f3 90000008/9f00001f '
                '91000108/ffc003ff f9000008 ')
-    regions, _ = image.regions('com.apple.driver.AppleH7ADBE0')
+    regions, _ = image.regions(image.adbe_provider)
     hits = match_instructions([(pc, image.read(pc, size)) for pc, size in regions], setup + clear + ' ' + destroy)
     vtable = symbols['__ZTV16AppleDisplayPipe'] + 16
 
@@ -1300,7 +1337,7 @@ def framebuffer_interrupts(image, classes, restore, symbols, swap):
         return interrupt_support_contract(image, classes, restore, symbols, swap)
     parent = classes[pipe['super']]['slots']
     slots = pipe['slots']
-    graph = BundleIndex(image, 'com.apple.driver.AppleH7ADBE0',
+    graph = BundleIndex(image, image.adbe_provider,
                         {'classes': classes.values(), 'symbols': symbols})
     functions = graph.functions
     # The interrupt handler publishes MemCacheState and traces both the
@@ -1429,7 +1466,7 @@ def framebuffer_controller(image, classes, symbols, result):
     family,size = image.section('com.apple.iokit.IOMobileGraphicsFamily', b'__TEXT_EXEC',b'__text')
     ioav, = {pc for pc in calls if family<=pc<family+size and image.word(pc)&0xffc003ff==0xd10003ff
              and 0xd2801408 in struct.unpack('<32I',image.read(pc,128))}
-    regions = [(a,image.read(a,n)) for a,n in image.regions('com.apple.driver.AppleH7ADBE0')[0]]
+    regions = [(a,image.read(a,n)) for a,n in image.regions(image.adbe_provider)[0]]
     counter = restore['idle_counter_field']
     idle, = [pc for pc in match_instructions(regions,f'8b215008 {0xb900011f | counter//4<<10:08x} 14000000/fc000000')
              if target(pc+8)==int(restore['idle_apply_entry'],16)]
@@ -1441,8 +1478,8 @@ def framebuffer_controller(image, classes, symbols, result):
                'update_idle_entry':irq['frame_update_entry'],'reset_idle_entry':hex(idle),
                'reset_accounting_entry':hex(reset),'idle_accounting_field':accounting,'idle_accounting_bytes':40,
                'idle_accounting_preserved_field':preserved,'ioav_shutdown_entry':hex(ioav),
-               'aap_stop_entry':hex(classes['AAPDriverPreH8']['slots'][aap]),
-               'dpb_stop_entry':hex(classes['DPBDriverV1']['slots'][dpb]),
+               'aap_stop_entry':hex(classes[image.aap_class]['slots'][aap]),
+               'dpb_stop_entry':hex(classes[image.dpb_class]['slots'][dpb]),
                'abort_swaps_slot':result['completion']['cancellation']['entry_slot'],'notify_power_slot':notify,
                'h7_hardware_or_tail_imported':False}
     startup = mobile.controller_startup_contract(image,classes,symbols)
@@ -1538,7 +1575,7 @@ def legacy_scalar_controls(image,classes,symbols):
     refs = {page_operand(w, words[j+1], client+4*j) for j,w in enumerate(words[:-1])
             if w & 0x9f000000 == 0x90000000 and words[j+1] & 0xffc00000 == 0x91000000}
     base, = (ref for ref in refs if struct.unpack('<4I',image.read(ref+24*30+8,16)) == (1,0,0,0))
-    direct_reload = image.darwin_version.startswith('Darwin Kernel Version 21.')
+    direct_reload = image.darwin_version.startswith(('Darwin Kernel Version 21.', 'Darwin Kernel Version 22.', 'Darwin Kernel Version 23.'))
     wrapper=('d100c3ff a9027bfd 910083fd f81f83a0 f9000be1 f90007e2 f85f83a0 f94007e8 '
              'f9401108 f9400108 aa0803e1 94000000/fc000000 a9427bfd 9100c3ff d65f03c0')
     dispatch=('d10083ff a9017bfd 910043fd f90007e0 b90007e1 f94007e8 f9400108/ffc003ff '

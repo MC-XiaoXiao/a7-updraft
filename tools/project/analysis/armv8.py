@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ahead-of-time Kext ISA lowering for SDM835 (ARMv8-A + CRC + AES/SHA2).
+"""Ahead-of-time Kext ISA lowering for ARMv8-A + CRC + AES/SHA2.
 
 Helpers are ordinary mapped kernel code reached with B, never an exception
 handler. Unsupported/undecodable executable words fail closed except exact,
@@ -16,6 +16,7 @@ import argparse
 import collections
 import ctypes as C
 import ctypes.util
+import hashlib
 import importlib.util
 import json
 import os
@@ -268,36 +269,48 @@ def generic_code_data(blob, address=0):
             start = blob.find(pattern, start + len(pattern))
     def word(off): return struct.unpack_from('<I', blob, off)[0]
     decoder = None
-    for i in range(0, len(blob) - 35, 4):
-        narrow, cmp, hi, page, offset, adr, load, add, jump = struct.unpack_from('<9I', blob, i)
-        # Native19 Multitouch: SUB Windex, Wn, #imm clears the high half,
-        # CMP/B.HI bounds that same index, then a signed32 ADR-relative table.
-        if (narrow & 0xff800000 != 0x51000000 or cmp & 0xffc0001f != 0x7100001f
-            or hi & 0xff00001f != 0x54000008 or page & 0x9f000000 != 0x90000000
-            or offset & 0xffc00000 != 0x91000000 or adr & 0x9f000000 != 0x10000000
-            or load & 0xffe0fc00 != 0xb8a07800 or add & 0xffe0fc00 != 0x8b000000): continue
-        index, base, anchor, value = narrow & 31, page & 31, adr & 31, load & 31
+    for i in range(0, len(blob) - 23, 4):
+        page, offset, adr, load, add, jump = struct.unpack_from('<6I', blob, i)
+        if (page & 0x9f000000 != 0x90000000 or offset & 0xffc00000 != 0x91000000
+            or adr & 0x9f000000 != 0x10000000 or load & 0xffe0fc00 != 0xb8a07800
+            or add & 0xffe0fc00 != 0x8b000000):
+            continue
+        base, anchor, value, index = page & 31, adr & 31, load & 31, (load >> 16) & 31
         if (31 in (index, base, anchor, value) or len({index, base, anchor}) != 3
-            or value == anchor or (cmp >> 5) & 31 != index or offset & 31 != base
-            or (offset >> 5) & 31 != base or (load >> 5) & 31 != base
-            or (load >> 16) & 31 != index or add & 31 != anchor
+            or value == anchor or offset & 31 != base or (offset >> 5) & 31 != base
+            or (load >> 5) & 31 != base or add & 31 != anchor
             or (add >> 5) & 31 != anchor or (add >> 16) & 31 != value
-            or jump != 0xd61f0000 | (anchor << 5)): continue
-        def signed(value, bits):
-            return value - (1 << bits) if value & (1 << (bits - 1)) else value
-        count = ((cmp >> 10) & 4095) + 1
+            or jump != 0xd61f0000 | (anchor << 5)):
+            continue
+        def signed(val, bits):
+            return val - (1 << bits) if val & (1 << (bits - 1)) else val
         pages = signed(((page >> 29) & 3) | ((page >> 5) & 0x7ffff) << 2, 21)
-        table = ((address + i + 12) & ~4095) + pages * 4096 + ((offset >> 10) & 4095) - address
-        origin = i + 20 + signed(((adr >> 29) & 3) | ((adr >> 5) & 0x7ffff) << 2, 21)
-        fallback = i + 8 + signed((hi >> 5) & 0x7ffff, 19) * 4
-        if table < 0 or table % 4 or table + count * 4 > len(blob): continue
-        targets = [origin + entry[0] for entry in struct.iter_unpack('<i', blob[table:table + count * 4])]
-        # Every entry and the guarded fallback must land on real, preceding
-        # instructions, never inside the table or an unbacked partial tail.
-        if not all(0 <= target < table and target % 4 == 0 for target in targets + [fallback]): continue
-        if decoder is None: decoder = Decoder()
-        if not all(decoder.decode(word(target)) is not None for target in set(targets + [fallback])): continue
-        result.append((table, count * 4, 'bounded-signed32-dispatch'))
+        table = ((address + i) & ~4095) + pages * 4096 + ((offset >> 10) & 4095) - address
+        origin = i + 8 + signed(((adr >> 29) & 3) | ((adr >> 5) & 0x7ffff) << 2, 21)
+        for gap in range(0, 5):
+            guard = i - 8 - gap * 4
+            if guard < 0:
+                break
+            cmp, hi = struct.unpack_from('<2I', blob, guard)
+            if cmp & 0xffc0001f != 0x7100001f or (cmp >> 5) & 31 != index:
+                continue
+            if hi & 0xff00001f != 0x54000008:
+                continue
+            count = ((cmp >> 10) & 4095) + 1
+            fallback = guard + 4 + signed((hi >> 5) & 0x7ffff, 19) * 4
+            if table < 0 or table % 4 or table + count * 4 > len(blob):
+                break
+            targets = [origin + entry[0] for entry in struct.iter_unpack('<i', blob[table:table + count * 4])]
+            # Every entry and the guarded fallback must land on real, preceding
+            # instructions, never inside the table or an unbacked partial tail.
+            if not all(0 <= target < table and target % 4 == 0 for target in targets + [fallback]):
+                break
+            if decoder is None:
+                decoder = Decoder()
+            if not all(decoder.decode(word(target)) is not None for target in set(targets + [fallback])):
+                break
+            result.append((table, count * 4, 'bounded-signed32-dispatch'))
+            break
     for i in range(0, len(blob) - 15, 4):
         bound, load, add, branch_word = struct.unpack_from('<4I', blob, i)
         if bound & 0xfffffc00 not in (0x92401c00, 0x12001c00): continue
@@ -373,9 +386,52 @@ def native_encoding_constraints(blob, bundle, ios_major):
     return sorted(result)
 
 
+def stock_padding(blob, bundle, build='20H392'):
+    """Bind every stock opaque word to its section offset and preceding branch."""
+    profile = json.loads(FAIRPLAY_DATA.read_text())[build][bundle]
+    if len(blob) != profile['text_size']:
+        return []
+    baseline = Decoder()
+    entries = direct_entries(blob)
+    gaps = [off for off in range(4, len(blob) - 4, 4)
+            if branch_gap(blob, off, baseline) and off not in entries
+            and not baseline.decode(struct.unpack_from('<I', blob, off)[0])]
+    digest = hashlib.sha256()
+    for off in gaps:
+        digest.update(struct.pack('<I', off))
+        digest.update(blob[off-4:off+4])
+    require(len(gaps) == profile['count'] and digest.hexdigest() == profile['sha256'],
+            f'{bundle}: {build} branch padding differs')
+    return [(off, 4, 'stock-branch-gap') for off in gaps]
+
+
 def known_data(blob, bundle, address=0, *, ios_major=None):
     """Exact complete constant vectors, never arbitrary undecodable-word skips."""
     generic = generic_code_data(blob, address)
+    if ios_major in (16, 17) and bundle in ('com.apple.driver.FairPlayIOKit', 'com.apple.driver.ASIOKit'):
+        build = '21H16' if ios_major == 17 else '20H392'
+        return sorted(generic + stock_padding(blob, bundle, build))
+    if ios_major in (16, 17):
+        # The Libm scalar LDR and three LD1s consume 8 + 32 + 32 + 16 bytes.
+        # IOAudioCodecs places its literal pools immediately after RET.
+        pools = {
+            'com.apple.kec.Libm': [('float-trig-coefficients',
+                '83c8c96d305fe43f3f71f8e43e3d2cc0130c549603bc20c05b3a9eb49af02ec0'
+                '378c6cde5a6f2dc02c34999489bc243fd521974e369c4d3f800d0fa321494440'
+                '11bc892721781d4093bd364e26976e40a08ff8c7b9c66240')],
+            'com.apple.kec.Compression': [('LZ4-encoder-constants', 'b179379e81808080')],
+            'com.apple.driver.IOAudioCodecs': [
+                ('audio-radix5', 'cdcccccccccccccc7a379e3e7178733fbd1b4fbf1879163f'),
+                ('audio-radix3', '000000bfd7b35d3fabaaaaaaaaaaaaaa'),
+                ('audio-inverse-sqrt2', 'f304353f'),
+                ('audio-shuffle', '0c0d0e0f08090a0b0405060700010203')],
+        }
+        for label, encoded in pools.get(bundle, ()):
+            pattern = bytes.fromhex(encoded)
+            for hit in re.finditer(re.escape(pattern), blob):
+                off = hit.start()
+                if off % 4 == 0 and (not label.startswith('audio-') or blob[off-4:off] == b'\xc0\x03\x5f\xd6'):
+                    generic.append((off, len(pattern), label))
     if bundle == 'com.apple.driver.AppleSEPKeyStore':
         # n56-patcher's iOS14 v0 RPC trace ends with RET, three tail-branch
         # table entries, then this complete printf format (4-byte padded).
@@ -503,15 +559,16 @@ def scan(data, images, source=None):
                            + native_encoding_constraints(blob, bundle, ios_major))
             for off, size, label in spans:
                 exclusions.append(dict(bundle=bundle, address=sec['vm']+off, size=size, kind=label))
+            excluded = {at for start_at, size, _ in spans for at in range(start_at, start_at + size, 4)}
             stock = None
             for off in range(0, len(blob), 4):
-                if any(a <= off < a+n for a, n, _ in spans):
+                if off in excluded:
                     continue
                 count += 1
                 word = struct.unpack_from('<I', blob, off)[0]
                 if baseline.decode(word):
                     continue
-                if source and branch_gap(blob, off, baseline):
+                if ios_major != 16 and source and branch_gap(blob, off, baseline):
                     if provider is None:
                         provider = ProviderImage(source)
                     if bundle in provider.kexts:
@@ -552,7 +609,7 @@ def lower(path, source=None):
     if not changes:
         return dict(profile=PROFILE, patched=0, scanned_words=scanned)
     require(b'MI6_ARMV8_AOT_V1\0' in data,
-            'native kernel lacks ARMv8 AOT segment mapping support; rebuild SDM835 kernel first')
+            'native kernel lacks MI6_ARMV8_AOT_V1 for __ARMV8_EXEC mapping')
     assembler = Assembler(); baseline = Decoder()
     fileoff = align(len(data)); vm = align(max(s['vm']+s['vmsize'] for s in kernel.segments))
     code = bytearray()
@@ -629,7 +686,7 @@ def audit(data, kernel, images, source=None):
                 counts=dict(collections.Counter(r['mnemonic'] for r in manifest['patches'])), exclusions=exclusions)
 
 
-def audit_source(data, kernel, images, original, source_meta, source_kexts):
+def audit_source(data, kernel, images, original, source_meta, source_kexts, local_ids=()):
     """Bind patches, data and preserved encoding constraints to stock firmware.
 
     A branch by itself proves no provenance. Reconstruct each source executable
@@ -657,7 +714,7 @@ def audit_source(data, kernel, images, original, source_meta, source_kexts):
     stock_ids = set()
     for kext in source_kexts:
         bundle = kext['CFBundleIdentifier']
-        if bundle not in images or kext.get('OSKernelResource'):
+        if bundle not in images or bundle in local_ids or kext.get('OSKernelResource'):
             continue
         stock_ids.add(bundle)
         start = source_offset(kext['_PrelinkExecutableLoadAddr'], 32)
@@ -686,14 +743,15 @@ def audit_source(data, kernel, images, original, source_meta, source_kexts):
                     constants += len(data_spans)
                     native_constraints += len(constraint_spans)
                     entries = None
+                    excluded = {at for start_at, size, _ in spans for at in range(start_at, start_at + size, 4)}
                     for relative in range(0, len(blob), 4):
-                        if any(a <= relative < a+n for a, n, _ in spans):
+                        if relative in excluded:
                             continue
                         word = struct.unpack_from('<I', blob, relative)[0]
                         if baseline.decode(word):
                             continue
                         site = (bundle, target['vm']+relative)
-                        if branch_gap(blob, relative, baseline):
+                        if ios_major != 16 and branch_gap(blob, relative, baseline):
                             if entries is None:
                                 entries = direct_entries(blob)
                             dest = images[bundle].offset(site[1]-4, 8)

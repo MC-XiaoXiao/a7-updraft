@@ -16,6 +16,8 @@ from project.abi.core import ProviderImage, adrp_target, branch_target, match_in
 
 PROFILE = ROOT / 'patches/platforms/apple/s5l8960x/clpc.json'
 BUNDLE = 'com.apple.driver.AppleT7000CLPC'
+S8000 = 'com.apple.driver.AppleS8000CLPC'
+BUNDLES = (BUNDLE, S8000)
 PERSONALITY = 'com.apple.driver.AppleS5L8960XCLPC'
 MARKER = b'N51_NATIVE_CLPC_V1\0'
 LAYOUT_TAG = b'CLPC'
@@ -45,10 +47,29 @@ def segment_address(segments: dict, record: dict, length: int = 1) -> int:
     return segment['vm'] + relative
 
 
-def profile_for_layout(sites):
+def native_bundle(images):
+    bundle, = images.keys() & BUNDLES
+    return bundle
+
+
+def provider_profile(bundle):
     profile = json.loads(PROFILE.read_text())
-    events, l2, counter, amc, gfx, skip, analysis = sites
-    for segment, start in (('__DATA', events), ('__TEXT_EXEC', l2), ('__TEXT', counter)):
+    s8000 = profile.pop('s8000')
+    if bundle == S8000:
+        profile['bundle'] = bundle
+        profile['match'].update(s8000['match'])
+        profile['event_scope'] = s8000['event_scope']
+        profile['preserved'] = s8000['preserved']
+        profile['events'] = s8000['events']
+        profile['patches'] = s8000['patches'] + [
+            record for record in profile['patches'] if record['segment'] == '__TEXT']
+    return profile
+
+
+def profile_for_layout(sites, bundle=BUNDLE):
+    profile = provider_profile(bundle)
+    events, initializers, counter, amc, gfx, skip, analysis = sites
+    for segment, start in (('__DATA', events), ('__TEXT_EXEC', initializers), ('__TEXT', counter)):
         group = [record for record in profile['patches'] if record['segment'] == segment]
         for record in group:
             record['relative'] = start + record['offset']
@@ -60,14 +81,17 @@ def profile_for_layout(sites):
     return profile
 
 
-def native_profile(source: Path) -> dict:
-    """Locate the native event records, L2 initializers and AMC call boundaries."""
+def native_profile(source: Path, *, optional=False) -> dict | None:
+    """Locate the native event records, dynamic initializers and AMC call boundaries."""
     image = ProviderImage(source)
-    need(BUNDLE in image.kexts and struct.unpack_from('<II', image.data, 4) == (0x0100000c, 0),
-         'expected a native arm64 AppleT7000CLPC provider')
+    if optional and image.kexts.keys().isdisjoint(BUNDLES):
+        return None
+    need(not image.kexts.keys().isdisjoint(BUNDLES) and struct.unpack_from('<II', image.data, 4) == (0x0100000c, 0),
+         'expected a native arm64 CLPC provider')
+    bundle = native_bundle(image.kexts)
     segments = {segment[2].rstrip(b'\0').decode(): {'vm': segment[3], 'size': segment[6]}
-                for segment, _ in image.kext_segments(BUNDLE)}
-    profile = json.loads(PROFILE.read_text())
+                for segment, _ in image.kext_segments(bundle)}
+    profile = provider_profile(bundle)
     match = profile['match']
     executable = segments['__TEXT_EXEC']
     code = image.read(executable['vm'], executable['size'])
@@ -99,18 +123,45 @@ def native_profile(source: Path) -> dict:
     need(0 <= config <= len(data) - 4 and data[config:config + 4] == b'\x04\0\0\0',
          'native AMC configuration differs')
     analysis = unique(instructions('analysis', amc, amc + 256), 'analysis-level stack load')
-    l2 = unique(instructions('l2'), 'L2 event stores')
+    if bundle == S8000:
+        # S8000 populates two instruction events in slots 6/7 at runtime.
+        # It has no T7000 L2 miss stores. The factory receives the bank
+        # header in x1, whose second field points at 32 24-byte records.
+        header = reference(unique(instructions('table'), 'event bank factory') + 4)
+        events, = struct.unpack('<Q', image.read(header + 8, 8))
+        initializers = unique(instructions('initializers'), 'analysis event stores')
+        need(reference(initializers) == events + 6 * 24, 'analysis bank differs')
+        for offset, name in ((16, 'inst-branch'), (44, 'inst-int-alu-shift')):
+            need(image.read(reference(initializers + offset), len(name) + 1) == name.encode() + b'\0',
+                 f'analysis event differs for {name}')
+        for index, event in enumerate(profile['events']):
+            value, pointer, flags = struct.unpack('<QQQ', image.read(events + index * 24, 24))
+            if event is None:
+                matches = (value, pointer, flags) == (0, 0, 0)
+            else:
+                selector, name = event
+                matches = (value == selector and flags == 0x101
+                           and image.read(pointer, len(name) + 1) == name.encode() + b'\0')
+            need(matches, f'native event record differs at slot {index}')
+        events -= data_segment['vm']
+        names, = struct.unpack_from('<Q', data, config + 8)
+        for pointer, name in zip(struct.unpack('<4Q', image.read(names, 32)),
+                                 (b'cpu-read', b'cpu-write', b'gfx-read', b'gfx-write')):
+            need(image.read(pointer, len(name) + 1) == name + b'\0', 'native AMC counters differ')
+    else:
+        initializers = unique(instructions('l2'), 'L2 event stores')
 
-    first = next(record for record in profile['patches'] if record['segment'] == '__DATA')
-    event_name = first['reason'].partition(': ')[2].encode() + b'\0'
-    name = text.find(event_name)
-    need(name >= 0, 'native event name is missing')
-    event_pointer = struct.pack('<Q', text_segment['vm'] + name) + b'\x01\x01'
-    hit = data.find(event_pointer)
-    need(hit >= 8 and hit % 8 == 0 and data.find(event_pointer, hit + 1) < 0,
-         'expected one native event table')
-    sites = (hit - 8, l2, counter, amc + 8, gfx, skip, struct.unpack_from('<I', code, analysis)[0])
-    profile = profile_for_layout(sites)
+        first = next(record for record in profile['patches'] if record['segment'] == '__DATA')
+        event_name = first['reason'].partition(': ')[2].encode() + b'\0'
+        name = text.find(event_name)
+        need(name >= 0, 'native event name is missing')
+        event_pointer = struct.pack('<Q', text_segment['vm'] + name) + b'\x01\x01'
+        hit = data.find(event_pointer)
+        need(hit >= 8 and hit % 8 == 0 and data.find(event_pointer, hit + 1) < 0,
+             'expected one native event table')
+        events = hit - 8
+    sites = (events, initializers, counter, amc + 8, gfx, skip, struct.unpack_from('<I', code, analysis)[0])
+    profile = profile_for_layout(sites, bundle)
     profile['evidence'] = {'config_relative': config}
 
     for record in profile['patches']:
@@ -129,18 +180,23 @@ def native_profile(source: Path) -> dict:
 
 
 def adapter_reservation(kernel, images):
-    code = next(s for s in images[BUNDLE].segments if s['name'] == '__TEXT_EXEC')
+    code = next(s for s in images[native_bundle(images)].segments if s['name'] == '__TEXT_EXEC')
     cave = armv8.align(code['vm'] + code['vmsize'], 16)
     envelope = next(s for s in kernel.segments if s['name'] == '__PLK_TEXT_EXEC')
     boundary = min([s['vm'] for im in images.values() for s in im.segments
                     if s['vmsize'] and s['vm'] >= cave]
                    + [envelope['vm'] + envelope['size']])
+    if S8000 in images and cave + ADAPTER_SIZE > boundary:
+        # The rebuilt executable includes page padding after its last stub.
+        boundary = code['vm'] + code['size']
+        cave = armv8.align(max(s['vm'] + s['size'] for s in images[S8000].sections
+                              if s['segment'] == '__TEXT_EXEC'), 16)
     need(cave + ADAPTER_SIZE <= boundary and kernel.executable(cave), 'no executable padding for adapters')
     return cave, ADAPTER_SIZE
 
 
 def layout(kernel, images: dict, profile: dict) -> tuple[list[dict], int, bytes]:
-    segments = {s['name']: s for s in images[BUNDLE].segments}
+    segments = {s['name']: s for s in images[profile['bundle']].segments}
 
     def address(record: dict) -> int:
         return segment_address(segments, record)
@@ -218,14 +274,14 @@ def audit(data: bytes, kernel, images: dict, source: Path | None = None, *, requ
     if MARKER not in data:
         need(not required, 'hardware adaptation is missing')
         return {'applied': False}
-    need(BUNDLE in images, 'native driver is missing')
+    need(not images.keys().isdisjoint(BUNDLES), 'native driver is missing')
     need(data.count(MARKER) == 1, 'duplicate adaptation marker')
     tag_at = data.index(MARKER) + len(MARKER)
     kind, *values = LAYOUT_FIELDS.unpack_from(data, tag_at)
     if profile is None and source is not None:
-        profile = native_profile(source)
+        profile = native_profile(source, optional=kind == LAYOUT_TAG)
     if profile is None and kind == LAYOUT_TAG:
-        profile = profile_for_layout(values)
+        profile = profile_for_layout(values, native_bundle(images))
     if profile is None:
         profile = previous_layout(data, kernel, images)
     changes, cave, body = layout(kernel, images, profile)
@@ -235,7 +291,10 @@ def audit(data: bytes, kernel, images: dict, source: Path | None = None, *, requ
     for change in changes:
         off, after = change['offset'], change['after']
         need(data[off:off + len(after)] == after, f"patch differs at {change['address']:#x}")
-    return dict(applied=True, bundle=BUNDLE, profile=str(PROFILE),
-                patch_count=len(changes), adapter_address=hex(cave),
-                adapter_bytes=len(body) - len(MARKER) - LAYOUT_FIELDS.size,
-                reference=profile['reference'], native_abi_retained=True, hardware_verified=False)
+    report = dict(applied=True, bundle=profile['bundle'], profile=str(PROFILE),
+                  patch_count=len(changes), adapter_address=hex(cave),
+                  adapter_bytes=len(body) - len(MARKER) - LAYOUT_FIELDS.size,
+                  reference=profile['reference'], native_abi_retained=True, hardware_verified=False)
+    if profile['bundle'] == S8000:
+        report['event_scope'] = profile['event_scope']
+    return report

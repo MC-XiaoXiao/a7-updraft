@@ -33,7 +33,11 @@ SPECS_DIR = ROOT / 'abi/families'
 def discover_families(specs_dir: Path = SPECS_DIR) -> dict[str, dict]:
     """Discover all ABI families declared under abi/families/*.json."""
     found: dict[str, dict] = {}
-    for path in sorted(specs_dir.glob('*.json')):
+    paths = sorted(specs_dir.glob('*.json'))
+    if specs_dir == SPECS_DIR:
+        # Carried A7 objects keep their S8000 provider contracts alongside the binary.
+        paths.extend(sorted((ROOT / 'drivers').glob('*/*/ABI.json')))
+    for path in paths:
         spec = json.loads(path.read_text())
         found[spec['family']] = {'path': path, 'resolver': spec.get('resolver')}
     return found
@@ -305,7 +309,10 @@ class SpecResolver:
                 return None
             default = probe['default']
             return {k: self.eval_val(v) for k, v in default.items()} if isinstance(default, dict) else self.eval_val(default)
+        probe = {**probe, **probe.get('by_darwin', {}).get(str(self.darwin), {})}
         kind = probe['kind']
+        probe = {k: self.eval_val(v) if k in ('provider', 'platform', 'from_bundle') else v
+                 for k, v in probe.items()}
 
         if kind == 'vtable_trace_call':
             service = self.classes[probe['parent']]
@@ -338,7 +345,7 @@ class SpecResolver:
             m1, v1 = int(probe['second_mask'], 16), int(probe['second_val'], 16)
             shift, bits = probe['shift'], probe['bits']
             val, = {(a >> shift) & bits for a, b in zip(code, code[1:]) if (a & m0) == v0 and (b & m1) == v1}
-            return val
+            return val * probe.get('scale', 1)
 
         if kind == 'pattern_match':
             bundle = probe['provider']
@@ -683,6 +690,8 @@ class SpecResolver:
             if any(k in rule for k in ('probe', 'vtable_slot', 'var')):
                 self.bindings[name] = self.eval_val(rule)
             else:
+                if 'provider' in rule:
+                    rule = dict(rule, provider=self.eval_val(rule['provider']))
                 rule_bindings[name] = rule
         if rule_bindings:
             self.solver._spec_bindings = {**self.solver._spec_bindings, **rule_bindings}
@@ -696,6 +705,7 @@ class SpecResolver:
             service = self.classes[spec['service']]
             validate = self.classes[self.eval_val(spec['validate_against'])] if 'validate_against' in spec else None
             pairs = [tuple(p) for p in spec['pairs']]
+            pairs.extend(map(tuple, spec.get('pairs_by_darwin', {}).get(str(self.darwin), [])))
             if spec.get('require_overridden'):
                 for original, _ in pairs:
                     slot = service['slots'].index(self.exports[original])
@@ -749,7 +759,7 @@ class SpecResolver:
                     delta = 0
                     for thresh, d in steps:
                         if i >= thresh:
-                            delta = d
+                            delta = self.eval_val(d)
                     target = i + delta
                     if i >= insert_min:
                         for added in insertions:

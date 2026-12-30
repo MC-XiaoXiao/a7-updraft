@@ -1,85 +1,172 @@
 {
   "family": "apple.baseband",
-  "probes": {
-    "structors": {
-      "kind": "structor_branches",
-      "provider": "com.apple.driver.AppleBasebandN61",
-      "class": "AppleBasebandN61",
-      "c2_offset": 8,
-      "d2_offset": 0
-    },
-    "hsic_init": {
-      "kind": "override_call_by_string",
-      "parent": "IOService",
-      "base": "AppleBasebandHSICDevice",
-      "subclass": "AppleBasebandN61",
-      "string": "function-hsic_ready"
-    },
-    "power_pin": {
-      "kind": "call_after_parent",
-      "provider": "com.apple.driver.AppleBasebandN61",
-      "base": "AppleBasebandHSICDevice",
-      "subclass": "AppleBasebandN61",
-      "slot": {"probe": ["hsic_init", "slot"]},
-      "arg_index": 1,
-      "arg_value": 1
-    },
-    "diagnostics": {
-      "kind": "selector_dispatch",
-      "class": "AppleBasebandUserClient",
-      "selectors": [16, 17]
-    }
-  },
-  "bindings": {
-    "__ZN23AppleBasebandHSICDeviceC2EPK11OSMetaClass": {"probe": ["structors", "c2"]},
-    "__ZN23AppleBasebandHSICDeviceD2Ev": {"probe": ["structors", "d2"]},
-    "_n51_baseband_function": {"probe": ["hsic_init", "target"]},
-    "_n51_baseband_set_power_pin": {"probe": "power_pin"}
-  },
-  "overrides": [
-    {
-      "class": "AppleBasebandHSICDevice",
-      "service": "IOService",
-      "validate_against": "IOService",
-      "pairs": [
-        ["__ZN9IOService4freeEv", "__ZN23AppleBasebandHSICDevice4freeEv"],
-        ["__ZNK15IORegistryEntry11getPropertyEPKc", "__ZNK23AppleBasebandHSICDevice11getPropertyEPKc"],
-        ["__ZN9IOService5startEPS_", "__ZN23AppleBasebandHSICDevice5startEP9IOService"],
-        ["__ZN9IOService4stopEPS_", "__ZN23AppleBasebandHSICDevice4stopEP9IOService"],
-        ["__ZNK9IOService11getWorkLoopEv", "__ZNK23AppleBasebandHSICDevice11getWorkLoopEv"]
-      ]
-    }
+  "vars": {"has_copy_property": {"cond": {"darwin": [22, 23]}}},
+  "checks": [
+    {"when": {"darwin": 23}, "kind": "class", "name": "AppleBaseband", "super": "IOService", "instance_size": 216, "vtable_slots": 216},
+    {"when": {"darwin": 23}, "kind": "class", "name": "AppleBasebandPlatform", "super": "AppleBaseband", "instance_size": 760, "vtable_slots": 258},
+    {"when": {"darwin": 23}, "kind": "class", "name": "AppleBasebandUserClient", "super": "IOUserClient", "instance_size": 296, "vtable_slots": 186}
   ],
-  "dynamic_tail": [
+  "sections": [
     {
-      "class": "AppleBasebandHSICDevice",
-      "parent": "IOService",
-      "prefix": "__ZN23AppleBasebandHSICDevice",
-      "emit_var": "baseband_slots",
-      "typed": [
-        {
-          "slot": {"probe": ["diagnostics", "16"]},
-          "decl": "IOReturn readDiag16(UInt64 *)",
-          "mangled": "10readDiag16EPy"
+      "when": {"darwin": [19, 20, 21, 22]},
+      "vars": {"hsic_size": {"class_size": "AppleBasebandHSICDevice"}},
+      "probes": {
+        "structors": {
+          "kind": "structor_branches",
+          "provider": "com.apple.driver.AppleBasebandN61",
+          "class": "AppleBasebandN61",
+          "c2_offset": 8,
+          "d2_offset": 0
         },
-        {
-          "slot": {"probe": ["diagnostics", "17"]},
-          "decl": "IOReturn readDiag17(UInt64 *)",
-          "mangled": "10readDiag17EPy"
+        "hsic_init": {
+          "kind": "override_call_by_string",
+          "parent": "IOService",
+          "base": "AppleBasebandHSICDevice",
+          "subclass": "AppleBasebandN61",
+          "string": "function-hsic_ready"
         },
-        {
+        "power_pin": {
+          "kind": "call_after_parent",
+          "provider": "com.apple.driver.AppleBasebandN61",
+          "base": "AppleBasebandHSICDevice",
+          "subclass": "AppleBasebandN61",
           "slot": {"probe": ["hsic_init", "slot"]},
-          "decl": "bool initialize(IOService *)",
-          "mangled": "10initializeEP9IOService"
+          "arg_index": 1,
+          "arg_value": 1
+        },
+        "diagnostics": {
+          "kind": "selector_dispatch",
+          "class": "AppleBasebandUserClient",
+          "selectors": [16, 17]
         }
-      ]
+      },
+      "bindings": {
+        "__ZN23AppleBasebandHSICDeviceC2EPK11OSMetaClass": {"probe": ["structors", "c2"]},
+        "__ZN23AppleBasebandHSICDeviceD2Ev": {"probe": ["structors", "d2"]},
+        "_n51_baseband_function": {"probe": ["hsic_init", "target"]},
+        "_n51_baseband_set_power_pin": {"probe": "power_pin"}
+      },
+      "overrides": [
+        {
+          "class": "AppleBasebandHSICDevice",
+          "service": "IOService",
+          "validate_against": "IOService",
+          "pairs_by_darwin": {
+            "22": [["__ZNK15IORegistryEntry12copyPropertyEPKc", "__ZNK23AppleBasebandHSICDevice12copyPropertyEPKc"]]
+          },
+          "pairs": [
+            ["__ZN9IOService4freeEv", "__ZN23AppleBasebandHSICDevice4freeEv"],
+            ["__ZNK15IORegistryEntry11getPropertyEPKc", "__ZNK23AppleBasebandHSICDevice11getPropertyEPKc"],
+            ["__ZN9IOService5startEPS_", "__ZN23AppleBasebandHSICDevice5startEP9IOService"],
+            ["__ZN9IOService4stopEPS_", "__ZN23AppleBasebandHSICDevice4stopEP9IOService"],
+            ["__ZNK9IOService11getWorkLoopEv", "__ZNK23AppleBasebandHSICDevice11getWorkLoopEv"]
+          ]
+        }
+      ],
+      "dynamic_tail": [
+        {
+          "class": "AppleBasebandHSICDevice",
+          "parent": "IOService",
+          "prefix": "__ZN23AppleBasebandHSICDevice",
+          "emit_var": "baseband_slots",
+          "typed": [
+            {
+              "slot": {"probe": ["diagnostics", "16"]},
+              "decl": "IOReturn readDiag16(UInt64 *)",
+              "mangled": "10readDiag16EPy"
+            },
+            {
+              "slot": {"probe": ["diagnostics", "17"]},
+              "decl": "IOReturn readDiag17(UInt64 *)",
+              "mangled": "10readDiag17EPy"
+            },
+            {
+              "slot": {"probe": ["hsic_init", "slot"]},
+              "decl": "bool initialize(IOService *)",
+              "mangled": "10initializeEP9IOService"
+            }
+          ]
+        }
+      ],
+      "classes": {
+        "IOService": {"virtual_count": true},
+        "AppleBasebandHSICDevice": {"virtual_count": true},
+        "AppleBasebandN41": {"virtual_count": {"add": [{"class_slots": "AppleBasebandHSICDevice"}, 2]}}
+      }
+    },
+    {
+      "when": {"darwin": 23},
+      "checks": [
+        {"kind": "class", "name": "OSMetaClass", "super": "", "instance_size": 40, "vtable_slots": 14},
+        {"kind": "class", "name": "OSObject", "super": "", "instance_size": 16, "vtable_slots": 15},
+        {"kind": "class", "name": "IORegistryEntry", "super": "OSObject", "instance_size": 40, "vtable_slots": 75},
+        {"kind": "class", "name": "IOService", "super": "IORegistryEntry", "instance_size": 136, "vtable_slots": 168},
+        {"kind": "class", "name": "IOUserClient", "super": "IOService", "instance_size": 216, "vtable_slots": 186},
+        {"kind": "class", "name": "IONetworkController", "super": "IOService", "instance_size": 272, "vtable_slots": 233},
+        {"kind": "class", "name": "IONetworkInterface", "super": "IOService", "instance_size": 272, "vtable_slots": 221},
+        {"kind": "class", "name": "AppleUSBHSICDevice", "super": "IOService", "instance_size": 168, "vtable_slots": 171},
+        {"kind": "class", "name": "IOUSBHostInterface", "super": "IOUSBInterface", "instance_size": 464, "vtable_slots": 196},
+        {"kind": "class", "name": "IOUSBHostDevice", "super": "IOUSBDevice", "instance_size": 336, "vtable_slots": 219},
+        {"kind": "class", "name": "IOUSBHostPipe", "super": "IOUSBHostIOSource", "instance_size": 184, "vtable_slots": 67},
+        {"kind": "class", "name": "AppleUSBNetworkingCommand", "super": "IOCommand", "instance_size": 56, "vtable_slots": 16},
+        {"kind": "class", "name": "AppleUSBNetworkingCommandPool", "super": "IOCommandPool", "instance_size": 80, "vtable_slots": 26},
+        {"kind": "class", "name": "AppleUSBNetworkingHostCommandPool", "super": "AppleUSBNetworkingCommandPool", "instance_size": 88, "vtable_slots": 27},
+        {"kind": "class", "name": "AppleIPAppender", "super": "IOService", "instance_size": 840, "vtable_slots": 177},
+        {"kind": "class", "name": "CoreAnalyticsHub", "super": "IOService", "instance_size": 304, "vtable_slots": 168},
+        {"kind": "class", "name": "AppleARMFunction", "super": "OSObject", "instance_size": 40, "vtable_slots": 17}
+      ],
+      "vars": {
+        "hsic_size": 744,
+        "baseband_slots": "#include \"AppleBasebandN61Slots.inc\""
+      },
+      "classes": {
+        "IOService": {"virtual_count": true},
+        "AppleBasebandHSICDevice": {"virtual_count": 252},
+        "AppleBasebandN41": {"virtual_count": 254}
+      },
+      "dynamic_tail": [
+        {"class": "IONetworkController", "parent": "IOService", "prefix": "__ZN19IONetworkController"},
+        {"class": "IONetworkInterface", "parent": "IOService", "prefix": "__ZN18IONetworkInterface"}
+      ],
+      "bindings": {
+        "__ZN19IONetworkController6slot21Ev": {"vtable_slot": ["IONetworkController", 21]},
+        "__ZN19IONetworkController6slot79Ev": {"vtable_slot": ["IONetworkController", 79]},
+        "__ZN19IONetworkController6slot91Ev": {"vtable_slot": ["IONetworkController", 91]},
+        "__ZN19IONetworkController6slot92Ev": {"vtable_slot": ["IONetworkController", 92]},
+        "__ZN19IONetworkController6slot93Ev": {"vtable_slot": ["IONetworkController", 93]},
+        "__ZN19IONetworkController7slot150Ev": {"vtable_slot": ["IONetworkController", 150]},
+        "__ZN18IONetworkInterface6slot14Ev": {"vtable_slot": ["IONetworkInterface", 14]},
+        "__ZN18IONetworkInterface6slot43Ev": {"vtable_slot": ["IONetworkInterface", 43]},
+        "__ZN18IONetworkInterface6slot75Ev": {"vtable_slot": ["IONetworkInterface", 75]},
+        "__ZN18IONetworkInterface6slot76Ev": {"vtable_slot": ["IONetworkInterface", 76]},
+        "__ZN18IONetworkInterface6slot91Ev": {"vtable_slot": ["IONetworkInterface", 91]},
+        "__ZN18IONetworkInterface6slot92Ev": {"vtable_slot": ["IONetworkInterface", 92]},
+        "__ZN18IONetworkInterface6slot93Ev": {"vtable_slot": ["IONetworkInterface", 93]},
+        "__ZN18IONetworkInterface7slot132Ev": {"vtable_slot": ["IONetworkInterface", 132]},
+        "__ZN18IONetworkInterface7slot141Ev": {"vtable_slot": ["IONetworkInterface", 141]},
+        "__ZN18IONetworkInterface7slot159Ev": {"vtable_slot": ["IONetworkInterface", 159]},
+        "__ZN18IONetworkInterface7slot160Ev": {"vtable_slot": ["IONetworkInterface", 160]},
+        "_n51_baseband_function": {"provider": "com.apple.driver.AppleARMPlatform", "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0003f4 aa0103e0"},
+        "_n61_coreanalytics_5638": {"provider": "com.apple.iokit.CoreAnalyticsFamily", "fingerprint": "a9bd57f6 a9014ff4 a9027bfd 910083fd aa0203f5"},
+        "_n61_armplatform_30d68": {"provider": "com.apple.driver.AppleARMPlatform", "fingerprint": "a9be4ff4 a9017bfd 910043fd 97ff47c6"},
+        "_hsic_usbnet_34": {"provider": "com.apple.driver.usb.networking", "fingerprint": "a9bc5ff8 a90157f6 a9024ff4 a9037bfd 9100c3fd aa0303f3"},
+        "_hsic_net_fef4": {"provider": "com.apple.iokit.IONetworkingFamily", "fingerprint": "d10103ff a9024ff4 a9037bfd 9100c3fd"},
+        "_hsic_net_feec": {"provider": "com.apple.iokit.IONetworkingFamily", "offset": -8, "fingerprint": "d10103ff a9024ff4 a9037bfd 9100c3fd"},
+        "_hsic_net_fdd8": {"provider": "com.apple.iokit.IONetworkingFamily", "fingerprint": "d10143ff a90257f6 a9034ff4 a9047bfd 910103fd aa0003f3"},
+        "_hsic_net_fd74": {"provider": "com.apple.iokit.IONetworkingFamily", "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0003f3 f9408408 9102b101"},
+        "__ZN18IONetworkInterfaceC2EPK11OSMetaClass": {"provider": "com.apple.iokit.IONetworkingFamily", "structor": {"index": 0, "class": "IONetworkInterface"}},
+        "__ZN18IONetworkInterfaceD2Ev": {"provider": "com.apple.iokit.IONetworkingFamily", "structor": {"index": 1, "class": "IONetworkInterface"}},
+        "__ZN19IONetworkControllerC2EPK11OSMetaClass": {"provider": "com.apple.iokit.IONetworkingFamily", "structor": {"index": 0, "class": "IONetworkController"}},
+        "__ZN19IONetworkControllerD2Ev": {"provider": "com.apple.iokit.IONetworkingFamily", "structor": {"index": 1, "class": "IONetworkController"}},
+        "_hsic_usbnet_1620": {"provider": "com.apple.driver.usb.networking", "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0103f3 aa0003f4 f9401800"},
+        "_hsic_usbnet_1524": {"provider": "com.apple.driver.usb.networking", "fingerprint": "f9401400 b4000080 f9400008 f940a501"},
+        "_hsic_usbnet_153c": {"provider": "com.apple.driver.usb.networking", "fingerprint": "a9bd57f6 a9014ff4 a9027bfd 910083fd aa0003f5 52805853"},
+        "_hsic_usbnet_10ec": {"provider": "com.apple.driver.usb.networking", "fingerprint": "a9bc5ff8 a90157f6 a9024ff4 a9037bfd 9100c3fd aa0203f4 aa0103f5 aa0003f6 f0006420"},
+        "_hsic_net_e3e8": {"provider": "com.apple.iokit.IONetworkingFamily", "fingerprint": "f9400008 f942f502 d61f0040 52800020"},
+        "_gIONetworkFilterGroup": {"provider": "com.apple.iokit.IONetworkingFamily", "data_address": 3, "fingerprint": "b0ffcbe0 9113a400 94003703 90010788"}
+      }
     }
   ],
-  "classes": {
-    "IOService": {"virtual_count": true},
-    "AppleBasebandHSICDevice": {"virtual_count": true},
-    "AppleBasebandN41": {"virtual_count": {"add": [{"class_slots": "AppleBasebandHSICDevice"}, 2]}}
-  },
   "headers": [
     {
       "file": "BasebandNativeSlots.inc",
@@ -87,7 +174,7 @@
     },
     {
       "file": "BasebandNativeLayout.h",
-      "template": "#pragma once\n#define BASEBAND_HSIC_PARENT_SIZE {AppleBasebandHSICDevice_size}\n"
+      "template": "#pragma once\n#define BASEBAND_HSIC_COPY_PROPERTY {has_copy_property}\n#define BASEBAND_HSIC_PARENT_SIZE {hsic_size}\n"
     }
   ]
 }
