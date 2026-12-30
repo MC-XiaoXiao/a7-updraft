@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>AppleS5L8940XDWI</string>
+	<key>CFBundleVersion</key>
+	<string>1.0.0d1</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleExecutable</key>
+	<string>AppleS5L8940XDWI</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.apple.driver.AppleS5L8940XDWI</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>AppleS5L8940XDWI</key>
+		<dict>
+			<key>IOClass</key>
+			<string>AppleS5L8940XDWI</string>
+			<key>IOProviderClass</key>
+			<string>AppleARMIODevice</string>
+			<key>IONameMatch</key>
+			<string>dwi,s5l8940x</string>
+			<key>IOPlatformActiveAction</key>
+			<integer>80000</integer>
+		</dict>
+	</dict>
+	<key>OSBundleLibraries</key>
+	<dict>
+		<key>com.apple.kpi.libkern</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.mach</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.unsupported</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.iokit</key>
+		<string>8.0</string>
+		<key>com.apple.driver.AppleARMPlatform</key>
+		<string>1.0.0</string>
+		<key>com.apple.kpi.bsd</key>
+		<string>8.0</string>
+	</dict>
+	<key>OSBundleRequired</key>
+	<string>Root</string>
+	<key>MinimumOSVersion</key>
+	<string>16.0</string>
+</dict>
+</plist>

@@ -1,4 +1,7 @@
 {
+  "native_library_replacements_by_ios": {
+    "16": {"com.apple.driver.AppleT7000CLPC": "com.apple.driver.AppleS8000CLPC"}
+  },
   "codeless": true,
   "native_libraries": [
     "com.apple.driver.AppleT7000CLPC"

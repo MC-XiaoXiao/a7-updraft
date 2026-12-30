@@ -14,14 +14,24 @@ public:
     UInt32 getISPRefClockFrequency(UInt32, UInt32, UInt32) override;
     void enablePowerGating(bool) override;
     void enableCPUVoltageManagement(bool) override;
+#if NATIVE_PMGR_TVM_INDEX
+    void enableTVM(UInt32, bool, bool, UInt32) override;
+#else
     void enableTVM(UInt32, bool, bool) override;
+#endif
     void setPerfState(UInt32, UInt32, bool) override;
     bool perfStateChangePending(UInt32) override;
     UInt32 getPerfStateTableIndex(UInt32, UInt32) override;
     UInt64 estimatePower(UInt64, float, float) override;
     void waitCPUPerfStateChange() override;
     void initializeNativeHardware() { ApplePMGR::initHardware(); }
-    void enableNativeTVM(UInt32 rail, bool enabled, bool sync) { ApplePMGR::enableTVM(rail, enabled, sync); }
+    void enableNativeTVM(UInt32 rail, bool enabled, bool sync) {
+#if NATIVE_PMGR_TVM_INDEX
+        ApplePMGR::enableTVM(rail, enabled, sync, 0);
+#else
+        ApplePMGR::enableTVM(rail, enabled, sync);
+#endif
+    }
 };
 
 OSDefineMetaClassAndStructors(AppleS5L8960XPMGR, ApplePMGR)
@@ -99,7 +109,11 @@ void AppleS5L8960XPMGR::enableCPUVoltageManagement(bool enabled)
     hardware.enableVoltageManagement(enabled, b);
 }
 
+#if NATIVE_PMGR_TVM_INDEX
+void AppleS5L8960XPMGR::enableTVM(UInt32 rail, bool enabled, bool synchronize, UInt32)
+#else
 void AppleS5L8960XPMGR::enableTVM(UInt32 rail, bool enabled, bool synchronize)
+#endif
 {
     Backend b {this};
     hardware.enableTVM(rail, enabled, synchronize, b);

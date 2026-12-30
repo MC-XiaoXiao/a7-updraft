@@ -1,4 +1,9 @@
 {
+  "cflags_by_ios": {"16": ["-isystem", "{headers}", "-isystem", "{private_headers}"], "17": ["-isystem", "{headers}", "-isystem", "{private_headers}"]},
+  "native_library_replacements_by_ios": {
+    "16": {"com.apple.driver.AppleT7000SOCTuner": "com.apple.driver.AppleS8000SOCTuner"},
+    "17": {"com.apple.driver.AppleT7000SOCTuner": "com.apple.driver.AppleT8010SOCTuner"}
+  },
   "abi_requires": ["apple.soc_tuner"],
   "vtable_checks": {
     "IOService": "IOService",

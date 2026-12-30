@@ -280,15 +280,15 @@ IOReturn AppleD2089PMU::newFunction(OSData *data, OSObject **output)
         if (length < 16) return kIOReturnBadArgument;
         function = new AppleD2089PMUSensorFunction;
         break;
-    case 0x626c7445:
+    case 0x626b6c45: // bklE
         if (length < 8) return kIOReturnBadArgument;
         function = new AppleD2089PMUBacklightEnableFunction;
         break;
-    case 0x626c7455:
+    case 0x626b6c55: // bklU
         if (length < 8) return kIOReturnBadArgument;
         function = new AppleD2089PMUBacklightUpdateFunction;
         break;
-    case 0x626c7452:
+    case 0x626b6c52: // bklR
         if (length < 8) return kIOReturnBadArgument;
         function = new AppleD2089PMUBacklightRampFunction;
         break;

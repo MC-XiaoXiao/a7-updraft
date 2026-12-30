@@ -1,10 +1,11 @@
 {
+  "cflags_by_ios": {"16": ["-isystem", "{headers}", "-isystem", "{private_headers}"], "17": ["-isystem", "{headers}", "-isystem", "{private_headers}"]},
   "abi_requires": ["apple.d2045_pmu", "apple.d2089_pmu"],
   "vtable_checks": {
     "IOService": "IOService",
     "IOInterruptController": "IOInterruptController",
     "AppleDialogPMU": "AppleDialogPMU",
-    "AppleD2089PMU": "AppleD2207PMU",
+    "AppleD2089PMU": "AppleDialogPMUDevice",
     "AppleARMFunction": "AppleARMFunction",
     "AppleARMFunctionCharger": "AppleARMFunctionCharger",
     "AppleD2089PMUPowerSource": "AppleARMFunctionCharger",
