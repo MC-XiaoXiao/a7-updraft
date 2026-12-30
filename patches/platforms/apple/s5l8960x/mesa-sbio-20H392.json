@@ -1,0 +1,853 @@
+{
+  "schema_version": 2,
+  "profile": "J85m 20H392 Mesa on 16H88 EP8",
+  "reference": {
+    "repository": "https://github.com/CelestialSayuki/refract",
+    "commit": "e46fb753728d8f5cda4504e82dae358ae079e765",
+    "attribution": "Protocol reference only: CelestialSayuki/refract mesa_bridge.py, mesa_transport.c and mesa_commands.h. Native layouts and packet conversions from j71sap 20H392 and j85map 16H88.",
+    "source": "patches/system/ios16/mesa/transport.c",
+    "entries": {
+      "mesa_drop": 8,
+      "mesa_pack": 20,
+      "mesa_send": 548,
+      "mesa_receive": 632
+    }
+  },
+  "required_providers": [
+    "com.apple.driver.AppleMesaSEPDriver",
+    "com.apple.iokit.AppleSEPGenericTransfer",
+    "com.apple.driver.AppleBiometricSensor",
+    "com.apple.iokit.IOBiometricFamily",
+    "com.apple.driver.AppleBiometricServices"
+  ],
+  "kernel_exports": [
+    {
+      "name": "_memcpy",
+      "aliases": []
+    },
+    {
+      "name": "_thread_set_allocation_name",
+      "aliases": []
+    },
+    {
+      "name": "_IOMallocZeroData",
+      "aliases": []
+    }
+  ],
+  "cave_allocation_order": [
+    "mesa-sbio"
+  ],
+  "recipe_headers": [
+    {
+      "patch": "mesa-sbio",
+      "offset": 1815,
+      "bytes": "4d4553412d3230483339322d313648383800"
+    }
+  ],
+  "object_references": [],
+  "anchors": [
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "52880003 52960004 72a00084 528d2de5 72ae6c45 94003768"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "b94002e8 52800053 7100091f 1a933109 b9009289 9000001b/9f00001f"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "f940ba60 d10093a2 52800e61 52800083 d2800004 d2800005 52800006 94000422"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "b9400313 a9057fff a9047fff a9037fff f8404308 b1003108"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "b40021f6 f9401fe8 f132611f 540023c1 794002c8 35000088 794006c8 7101591f 54001421"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "f94037e8 f132891f 54002a41 910be2a1 f94002a8 f9434508"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "71000eff 540001c0 71000aff 54000320 710006ff 54000401"
+    },
+    {
+      "bundle": "com.apple.iokit.AppleSEPGenericTransfer",
+      "segment": "__TEXT_EXEC",
+      "match": "910202a0 52800001 52800902 94000a4a 940009ef"
+    },
+    {
+      "bundle": "com.apple.iokit.AppleSEPGenericTransfer",
+      "segment": "__TEXT_EXEC",
+      "match": "f9005eb5 90000000/9f00001f"
+    },
+    {
+      "bundle": "com.apple.iokit.AppleSEPGenericTransfer",
+      "segment": "__TEXT_EXEC",
+      "match": "92407f28 a908227a b900a678 b900ae75 a9450a61 aa1b03e0"
+    },
+    {
+      "bundle": "com.apple.iokit.AppleSEPGenericTransfer",
+      "segment": "__TEXT_EXEC",
+      "match": "b940a668 6b18011f 540011a1 b940aa75 35001295 b5000077"
+    },
+    {
+      "bundle": "com.apple.iokit.AppleSEPGenericTransfer",
+      "segment": "__TEXT_EXEC",
+      "match": "f9400000 b40000c0 39404268 34000088 f9400661 94000dbe f900027f"
+    },
+    {
+      "bundle": "com.apple.driver.AppleBiometricSensor",
+      "segment": "__TEXT_EXEC",
+      "match": "f9413660 b4000320 f9400008 f9404108 d100d3a1 d2800002 d2800003 d63f0100"
+    },
+    {
+      "bundle": "com.apple.iokit.AppleSEPGenericTransfer",
+      "segment": "__TEXT_EXEC",
+      "match": "a9045ff8 a90557f6 a9064ff4 a9077bfd 9101c3fd b40008e2 aa0303f5 b40009c3 aa0003f4"
+    },
+    {
+      "bundle": "com.apple.iokit.AppleSEPGenericTransfer",
+      "segment": "__TEXT_EXEC",
+      "match": "a90457f6 a9054ff4 a9067bfd 910183fd aa0103f6 aa0003f4 f81d83a1"
+    },
+    {
+      "bundle": "com.apple.iokit.AppleSEPGenericTransfer",
+      "segment": "__TEXT_EXEC",
+      "match": "aa0003e1 f9400800 f9400008 f9408503 52800002 d61f0060"
+    },
+    {
+      "bundle": "com.apple.iokit.AppleSEPGenericTransfer",
+      "segment": "__TEXT_EXEC",
+      "match": "d10143ff a9034ff4 a9047bfd 910103fd b4000220 b4000321 f100705f 54000409 b9403008"
+    },
+    {
+      "bundle": "com.apple.iokit.AppleSEPGenericTransfer",
+      "segment": "__TEXT_EXEC",
+      "match": "d10143ff a9034ff4 a9047bfd 910103fd b4000240 b9402409 79404008 1100050a 7900400a"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "aa0103e3 f940b800 528004c1 52800002"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "aa0103e3 f940b800 52800e41 52800002"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "f940ba60 aa1b03e1 aa1a03e2 aa1903e3 aa1803e4 aa1703e5 aa1603e6 940003cf"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "f940ba80 aa1a03e1 aa1903e2 aa1803e3 aa1703e4 aa1603e5 aa1503e6 9400035f"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "f8404303 f9400288 f9435108 aa1403e0 52800941 d2800004 d2800005 52800026"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "f9400288 f9435108 9100c3e4 aa1403e0 52800961 d2800002 d2800003 52800026"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "910143e8 91002105 f9400288 f9435108 910143e4 aa1403e0 528009c1 52800026"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "f9400288 f9435108 910183e2 9100c3e4 aa1403e0 528009e1 52800503 52800026"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "91003302 f8404303 f9400288 f9435108 aa1403e0 d2800004 d2800005 52800026"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "91002105 f9400288 f9435108 910103e4 aa1403e0 d2800002 d2800003 52800026"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "f9400288 f9435108 9100c3e4 aa1403e0 52800a61 aa1703e2 52800163 52800026"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "f9400288 f9435108 9100c3e4 aa1403e0 52800921 d2800002 d2800003 52800026"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "f8404303 f9400288 f9435108 aa1403e0 52800981 d2800004 d2800005 52800026"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "91002105 f9400288 f9435108 9100c3e4 aa1403e0 528009a1 52800163 52800026"
+    },
+    {
+      "bundle": "com.apple.driver.AppleMesaSEPDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "52800fc1 52800083 52800026 52800007 d63f0100 35001ba0 f9401fe2 b4001be2 f94023e8"
+    }
+  ],
+  "patches": [
+    {
+      "namespace": "mesa",
+      "name": "mesa-sbio",
+      "cave": true,
+      "cave_after": "com.apple.driver.AppleMesaSEPDriver",
+      "before": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "after": "ff0302d100000014088185520141032a00000014fd7bbda9081c40f9e92d8d52f44f02a9496cae72f30300aaf40301aa081d40b9f65701a9fd0300911f01096b81040054682640b9755a40a9095101513f6d0071a80400541f81017189f59f522985891a1fb101712901080b692a00796100005496008052760600f92a00805248008052dfea3ff16a420079890a007949ff8152683200b9c8028052960200b9941a0091d632899a68460039760e00f9760000b4e00314aa75010094e0031f2af44f42a9f65741a9fd7bc3a8c0035fd6e00313aae10314aaf44f42a9f65741a9fd7bc3a800000014692e40b9e05880526a0080520000bc726a3200b90905f8370900009029010091296968386946003989fdff3409dd00518a0080528b0580523f090071090680524a31969a1f0d007129018a9a1f9500710a0180524a019f9a7601899a1f6d0071b5020a8b880000540906a1522925c81a690000371ff90171210100541f550071c90f8052aa0240790411497af6031faae9179f1a4901094b692600791f8d007104195a7a4102005429008052692600790f0000143f311d7269260079e1f8ff542901f037092901513f21007148030054aa3280524925c91ae902003689098052020000146909805269460039df0202eb6900005400500011b8ffff171f19007121f6ff54e00314aae10315aae209805200000094803e0191a19e0191c29e01d100000094e0031f2ac86200d1680e00f9aaffff17a9098052ecffff17e80300aa001c40f9ea2d8d524a6cae72091c40b93f010a6ba1010054092540790a454039cb008052081940b929bd70d35f5900716b019f1a29210aaa08010b0b28c108aa01017db200000014e00308aa00000014fd7bbba9081c40b9e92d8d52f44f04a9496cae72f30300aaf90b00f91f01096bf85f02a9fd030091f65703a961010054480040f9093d08533f390071000200543ff90071800100543f990071e1020054096080520b000014e00313aaf44f44a9f65743a9f90b40f9f85f42a9fd7bc5a846ffff17094080520200001409208052f44f44a908dd7092f65743a9210108aaf85f42a9e00303aa620840f9f90b40f9fd7bc5a840001fd660b240b9e015003417fd50d314fd70d3753640f91f0c0071410200546a464239ebfffd921f010beb4091497a21140054187d10531f5b0171ea179f1a9f0232f12009497ae8179f1aea138a1a580000348a01003688080036168c8152660000143f590071000600543f5d0071000100543f610071e1110054087d105308080034e13e0013600202918c0000141f0400710111005469424179290500113f41486b81100054694640f9684e40f90a008252290108cb3f0540f129318a9a9f0209eb810f005477420179f40000b4694240f9e10315aae20314aa2001088b00000094684e40f9694640f90801148b684e00f91f0109eb210f0054682a417969464179080111323f01086b410d005468aa40b9e95880520900bc721f2d00712101881ad9ffff171f080071410c00541f3d70f2010c005408fd73d3c80b00b4684e40f9694640f91f0109eb410b0054a10240b93f2c4171490800546002029181038052560000143f29007148918152800248faa1030054568e81521f0000141f08007181090054684640f9694e40f90b0082520a0109eb5f0540f154318b9a1f0109ebe0000054684240f9602a40f9e20314aa0101098b00000094684e40f9694241798a3e50d30801148b684e00f94a4109aa2805001109e1825268420179410109aa3f0000143f9d0071c88e8152800248fa16019f9adf0200f10803805260020291f903889a2103148b4000009480000034600202918101805228000014760000b4600248f852000094820216ebc0000054680248f8a102168b0801168b0001198b0000009478000034680248f81705007960020291e1031f2a180000143fe03f7108ff8152942200d12830881a9f0208eb010200547f42017960020291a80a407968460179a80ec07968aa00b91f00009400fcff3529008052e8031faa7f4e00f969b200b9b522009134f1ffb58effff1760020291c10280520e000094e0031f2af44f44a9f90b40f9f65743a9f85f42a9fd7bc5a8c0035fd601018352e00313aa00000094e0feff34e103002a66ffff17091c40f9e80300aa012900b9200940f91f3100b900000014fd7bbda9f44f02a9f30300aa002040f9f50b00f9fd030091f40301aa00000094f50300aae00314aa00000094600200f9e00315aa00000094680240f9740600f9f50b40f91f0100f18801805200019f1a2800805268420039f44f42a9fd7bc3a8c0035fd6e10315aae20316aa000000140002000405060708090a0b0c0d00000000000000191a1b1c1d1e1e1f0000242500272828292b002d2e000030313233003536373800003b3c3d3f400042434400004748494a0000004f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000204d4553412d3230483339322d313648383800",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 1688
+        },
+        {
+          "kind": "data",
+          "offset": 1688,
+          "size": 145
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "kind": "b",
+          "offset": 4,
+          "target": {
+            "anchor": 13,
+            "offset": 0
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 16,
+          "target": {
+            "anchor": 14,
+            "offset": -4
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 228,
+          "target": {
+            "anchor": 16,
+            "offset": 0
+          }
+        },
+        {
+          "kind": "adrp",
+          "offset": 256,
+          "target": {
+            "patch": "mesa-sbio",
+            "offset": 1688
+          },
+          "consumer_offset": 260
+        },
+        {
+          "kind": "bl",
+          "offset": 504,
+          "target": {
+            "symbol": "_memcpy"
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 520,
+          "target": {
+            "symbol": "_memcpy"
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 620,
+          "target": {
+            "anchor": 14,
+            "offset": -4
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 628,
+          "target": {
+            "anchor": 17,
+            "offset": 0
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 1020,
+          "target": {
+            "symbol": "_memcpy"
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 1236,
+          "target": {
+            "symbol": "_memcpy"
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 1376,
+          "target": {
+            "symbol": "_memcpy"
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 1536,
+          "target": {
+            "anchor": 14,
+            "offset": -4
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 1572,
+          "target": {
+            "anchor": 15,
+            "offset": 0
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 1604,
+          "target": {
+            "symbol": "_thread_set_allocation_name"
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 1616,
+          "target": {
+            "symbol": "_IOMallocZeroData"
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 1628,
+          "target": {
+            "symbol": "_thread_set_allocation_name"
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 1684,
+          "target": {
+            "symbol": "_memcpy"
+          }
+        }
+      ]
+    },
+    {
+      "namespace": "mesa",
+      "name": "pack",
+      "cave": false,
+      "location": {
+        "anchor": 9,
+        "offset": 24
+      },
+      "before": "cbf7ff97",
+      "after": "00000094",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "patch": "mesa-sbio",
+            "offset": 20
+          }
+        }
+      ]
+    },
+    {
+      "namespace": "mesa",
+      "name": "send",
+      "cave": false,
+      "location": {
+        "anchor": 9,
+        "offset": 40
+      },
+      "before": "93f7ff97",
+      "after": "00000094",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "patch": "mesa-sbio",
+            "offset": 548
+          }
+        }
+      ]
+    },
+    {
+      "namespace": "mesa",
+      "name": "receive",
+      "cave": false,
+      "location": {
+        "anchor": 13,
+        "offset": -4
+      },
+      "before": "ff0302d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "kind": "b",
+          "offset": 0,
+          "target": {
+            "patch": "mesa-sbio",
+            "offset": 632
+          }
+        }
+      ]
+    },
+    {
+      "namespace": "mesa",
+      "name": "drop-0",
+      "cave": false,
+      "location": {
+        "anchor": 18,
+        "offset": 16
+      },
+      "before": "eb2d0094",
+      "after": "00000094",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "patch": "mesa-sbio",
+            "offset": 8
+          }
+        }
+      ]
+    },
+    {
+      "namespace": "mesa",
+      "name": "drop-1",
+      "cave": false,
+      "location": {
+        "anchor": 19,
+        "offset": 16
+      },
+      "before": "ca2d0094",
+      "after": "00000094",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "patch": "mesa-sbio",
+            "offset": 8
+          }
+        }
+      ]
+    },
+    {
+      "namespace": "mesa",
+      "name": "legacy-endpoint-294",
+      "cave": false,
+      "location": {
+        "anchor": 20,
+        "offset": -16
+      },
+      "before": "88000035",
+      "after": "04000014",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "mesa",
+      "name": "legacy-endpoint-46c",
+      "cave": false,
+      "location": {
+        "anchor": 21,
+        "offset": -16
+      },
+      "before": "88000035",
+      "after": "04000014",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "mesa",
+      "name": "cookie-590",
+      "cave": false,
+      "location": {
+        "anchor": 22,
+        "offset": 32
+      },
+      "before": "07008052",
+      "after": "67020132",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "mesa",
+      "name": "cookie-5c4",
+      "cave": false,
+      "location": {
+        "anchor": 23,
+        "offset": 32
+      },
+      "before": "07008052",
+      "after": "67020132",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "mesa",
+      "name": "cookie-61c",
+      "cave": false,
+      "location": {
+        "anchor": 24,
+        "offset": 32
+      },
+      "before": "07008052",
+      "after": "67020132",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "mesa",
+      "name": "cookie-698",
+      "cave": false,
+      "location": {
+        "anchor": 25,
+        "offset": 32
+      },
+      "before": "07008052",
+      "after": "67020132",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "mesa",
+      "name": "cookie-6e0",
+      "cave": false,
+      "location": {
+        "anchor": 26,
+        "offset": 32
+      },
+      "before": "07008052",
+      "after": "67020132",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "mesa",
+      "name": "cookie-770",
+      "cave": false,
+      "location": {
+        "anchor": 27,
+        "offset": 32
+      },
+      "before": "07008052",
+      "after": "67060232",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "mesa",
+      "name": "cookie-820",
+      "cave": false,
+      "location": {
+        "anchor": 28,
+        "offset": 32
+      },
+      "before": "07008052",
+      "after": "67020132",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "mesa",
+      "name": "cookie-8ec",
+      "cave": false,
+      "location": {
+        "anchor": 29,
+        "offset": 32
+      },
+      "before": "07008052",
+      "after": "67020132",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "mesa",
+      "name": "cookie-934",
+      "cave": false,
+      "location": {
+        "anchor": 30,
+        "offset": 32
+      },
+      "before": "07008052",
+      "after": "67020132",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "mesa",
+      "name": "cookie-984",
+      "cave": false,
+      "location": {
+        "anchor": 31,
+        "offset": 32
+      },
+      "before": "07008052",
+      "after": "67020132",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "mesa",
+      "name": "navajo-size",
+      "cave": false,
+      "location": {
+        "anchor": 32,
+        "offset": 36
+      },
+      "before": "1f2901f1",
+      "after": "1f0901f1",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "mesa",
+      "name": "navajo-result",
+      "cave": false,
+      "location": {
+        "anchor": 32,
+        "offset": 48
+      },
+      "before": "64520891",
+      "after": "040080d2",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "mesa",
+      "name": "navajo-method",
+      "cave": false,
+      "location": {
+        "anchor": 32,
+        "offset": 56
+      },
+      "before": "082943f9",
+      "after": "08f542f9",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "mesa",
+      "name": "navajo-length",
+      "cave": false,
+      "location": {
+        "anchor": 32,
+        "offset": 64
+      },
+      "before": "43098052",
+      "after": "43088052",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "mesa",
+      "name": "navajo-capacity",
+      "cave": false,
+      "location": {
+        "anchor": 32,
+        "offset": 68
+      },
+      "before": "65018052",
+      "after": "050080d2",
+      "spans": [
+        {
+          "kind": "code",
+          "offset": 0,
+          "size": 4
+        }
+      ],
+      "before_references": [],
+      "references": []
+    }
+  ]
+}

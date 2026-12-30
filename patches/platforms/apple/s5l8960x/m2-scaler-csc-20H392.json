@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "profile": "J71s SOC1 CSC manager",
+  "reference": {
+    "repository": "Apple J71sAP restore kernelcache",
+    "commit": "20H392",
+    "attribution": "SOC1 loads four selectors with LDR Q0 and stores them at +0x1c. Select the native MSR2 constructor (3) instead of the base class (1) whose slots 23 and 33 return immediately. Keep the other three lanes."
+  },
+  "required_providers": [
+    "com.apple.driver.AppleM2ScalerCSCDriver"
+  ],
+  "kernel_exports": [],
+  "patches": [
+    {
+      "namespace": "s5l8960x",
+      "name": "m2-scaler-csc-manager",
+      "cave": false,
+      "before": "01000000",
+      "after": "03000000",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "data"
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 0,
+        "offset": -4
+      }
+    }
+  ],
+  "recipe_headers": [
+    {
+      "patch": "m2-scaler-csc-manager",
+      "offset": 0,
+      "bytes": "03000000"
+    }
+  ],
+  "cave_allocation_order": [],
+  "object_references": [],
+  "anchors": [
+    {
+      "bundle": "com.apple.driver.AppleM2ScalerCSCDriver",
+      "segment": "__TEXT",
+      "match": "00000002 00000000 00000000 00000002 00000000 00000004 00000000 0000000e 00000000 00000012"
+    },
+    {
+      "bundle": "com.apple.driver.AppleM2ScalerCSCDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "4f000440 3c80c260 90000008/9f00001f 3dc00100/ffc003ff 3c81c260 90000008/9f00001f 3dc00100/ffc003ff 3c82c260 90000008/9f00001f fd400100/ffc003ff fc03c260 b900467f"
+    },
+    {
+      "bundle": "com.apple.driver.AppleM2ScalerCSCDriver",
+      "segment": "__TEXT_EXEC",
+      "match": "b9401e68 51000508 7100411f 54000008/ff00001f 90000009/9f00001f 91000129/ffc003ff 1000000a/9f00001f 3868692b 8b0b094a d61f0140"
+    }
+  ]
+}

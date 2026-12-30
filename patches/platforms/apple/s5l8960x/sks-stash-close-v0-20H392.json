@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "profile": "J71s 20H392 AppleSEPKeyStore stash load and client close for J85m 16H88 SEP",
+  "reference": {
+    "repository": "Apple J71sAP and J85mAP restore kernelcaches",
+    "commit": "20H392 / 16H88",
+    "attribution": "The J85m encoders for RPC 0x14 and 0x1b send v0. J71s retains both v0 codecs. Select v0 at the request version store and keep the native transport and return path."
+  },
+  "required_providers": ["com.apple.driver.AppleSEPKeyStore"],
+  "kernel_exports": [],
+  "cave_allocation_order": [],
+  "object_references": [],
+  "anchors": [
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "b9469100 910003e8 94004b78 52800028 b90053e0/ffffffe0 f9002ffa b90063f9 f90037f8 290e5bf7 f9003fff b4000193 f9400268"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "b9469100 910003e8 940048d9 52800028 b90053e0/ffffffe0 a906ffff a905fff8 b4000075 f94002a8 f90033e8 b4000074 f9400288"
+    }
+  ],
+  "patches": [
+    {
+      "namespace": "s5l8960x",
+      "name": "rpc-14-stash-load-v0",
+      "location": {"anchor": 0, "offset": 16},
+      "cave": false,
+      "before": "e85300b9",
+      "after": "ff5300b9",
+      "spans": [{"offset": 0, "size": 4, "kind": "code"}],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "s5l8960x",
+      "name": "rpc-1b-client-close-v0",
+      "location": {"anchor": 1, "offset": 16},
+      "cave": false,
+      "before": "e85300b9",
+      "after": "ff5300b9",
+      "spans": [{"offset": 0, "size": 4, "kind": "code"}],
+      "before_references": [],
+      "references": []
+    }
+  ],
+  "recipe_headers": [
+    {"patch": "rpc-14-stash-load-v0", "offset": 0, "bytes": "ff5300b9"},
+    {"patch": "rpc-1b-client-close-v0", "offset": 0, "bytes": "ff5300b9"}
+  ]
+}

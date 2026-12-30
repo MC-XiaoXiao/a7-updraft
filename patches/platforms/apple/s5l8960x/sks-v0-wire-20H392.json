@@ -1,0 +1,1941 @@
+{
+  "schema_version": 2,
+  "profile": "J71s A7 iOS 12 SEP SKS v0 wire adapters, APFS v0 media keys, and locker capability",
+  "reference": {
+    "repository": "https://github.com/CelestialSayuki/refract",
+    "commit": "e46fb753728d8f5cda4504e82dae358ae079e765",
+    "attribution": "CelestialSayuki/refract and CelestialSayuki/n56-patcher contributors, GPL-3.0-only. SKS v0 wrapper assembly and APFS v0 media-key controls adapted to J71s 20H392, with 19H422 v0 encoders relocated to J71s AppleSEPKeyStore anchors and AppleSEPCredentialManager isLockerAvailable disabled for A7 iOS 12 SEP.",
+    "source_inventory": [
+      {
+        "path": "patches/shared/kc/sks_requests.S"
+      },
+      {
+        "path": "patches/system/ios16/kc/sks_rpc.S"
+      },
+      {
+        "path": "patches/system/ios16/kc/sks_rpc.py"
+      },
+      {
+        "path": "patches/system/ios16/kc/sks_data.py"
+      }
+    ]
+  },
+  "required_providers": [
+    "com.apple.driver.AppleSEPKeyStore",
+    "com.apple.filesystems.apfs",
+    "com.apple.driver.AppleSEPCredentialManager"
+  ],
+  "kernel_exports": [],
+  "cave_allocation_order": [
+    "sks-v0-wire"
+  ],
+  "recipe_headers": [
+    {
+      "patch": "sks-v0-wire",
+      "offset": 2824,
+      "bytes": "4137534b532d56302d32304833393200"
+    }
+  ],
+  "object_references": [],
+  "anchors": [
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "36000000/fff8001f d65f03c0 a9bf7bfd 910003fd aa0203e0 94000000/fc000000 d10443ff a90b6ffc"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a9be4ff4 a9017bfd 910043fd aa0003f4 aa0803f3 4f00e400 ad018100 ad008100"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "90000010/9f00001f f9446210 d61f0200 90000010/9f00001f"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "90000010/9f00001f f945ae10 d61f0200 90000010/9f00001f"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "90000010/9f00001f f9468210 d61f0200 90000010/9f00001f"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a9116ffc a91267fa a9135ff8 a91457f6 a9154ff4 a9167bfd 910583fd f9000be7"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a9126ffc a91367fa a9145ff8 a91557f6 a9164ff4 a9177bfd 9105c3fd f9000fe7"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a9176ffc a91867fa a9195ff8 a91a57f6 a91b4ff4 a91c7bfd 910703fd b90057e7"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a9146ffc a91567fa a9165ff8 a91757f6 a9184ff4 a9197bfd 910643fd b90023e7"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a90d6ffc a90e67fa a90f5ff8 a91057f6 a9114ff4 a9127bfd 910483fd f90007e7 29001be5 aa0403f8"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a90a6ffc a90b67fa a90c5ff8 a90d57f6 a90e4ff4 a90f7bfd 9103c3fd aa0703f3 aa0603f4 aa0503f6"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a90b6ffc a90c67fa a90d5ff8 a90e57f6 a90f4ff4 a9107bfd 910403fd aa0703f3 aa0603f6 aa0503f7 aa0403f8 aa0303f9 aa0203fa aa0103f4 aa0003f5 f9400bbb 90000008/9f00001f f945b108 f9400108 f81a03a8 f100001f 1a9f07e0 90000002/9f00001f 910f6442 52852ca1 94000000/fc000000"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "a90967fa a90a5ff8 a90b57f6 a90c4ff4 a90d7bfd 910343fd aa0703f3 aa0603f4 aa0503f7 aa0403f8 aa0303f9 aa0203fa aa0103f5 aa0003f6 90000008/9f00001f f945b108 f9400108 f81b83a8 f100001f 1a9f07e0 90000002/9f00001f 910f6442 528625e1 94000000/fc000000"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "d104c3ff a90d6ffc a90e67fa a90f5ff8 a91057f6 a9114ff4 a9127bfd 910483fd f90007e7 aa0603f6"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "d10403ff a90a6ffc a90b67fa a90c5ff8 a90d57f6 a90e4ff4 a90f7bfd 9103c3fd aa0703f3 aa0603f4 aa0503f5 aa0403f6"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "d103c3ff a90a67fa a90b5ff8 a90c57f6 a90d4ff4 a90e7bfd 910383fd aa0703f3"
+    },
+    {
+      "bundle": "com.apple.filesystems.apfs",
+      "segment": "__TEXT_EXEC",
+      "match": "d10183ff a9044ff4 a9057bfd 910143fd aa0103f4 aa0003f3 90000008/9f00001f f941a508"
+    },
+    {
+      "bundle": "com.apple.filesystems.apfs",
+      "segment": "__TEXT_EXEC",
+      "match": "7100001f 528000e8 1a9f0516 91004281 910003e0 94000000/fc000000 790023f6 f10002bf"
+    },
+    {
+      "bundle": "com.apple.filesystems.apfs",
+      "segment": "__TEXT_EXEC",
+      "match": "34000000/ff00001f f94016a8 b4000008/ff00001f 79402269 528002c0 7100353f 54000008/ff00001f 5280002a"
+    },
+    {
+      "bundle": "com.apple.filesystems.apfs",
+      "segment": "__TEXT_EXEC",
+      "match": "d2800000 52800001 94000000/fc000000 7100001f 52800188 1a880519 910103e0 aa1803e1"
+    },
+    {
+      "bundle": "com.apple.filesystems.apfs",
+      "segment": "__TEXT_EXEC",
+      "match": "a90567fa a9065ff8 a90757f6 a9084ff4 a9097bfd 910243fd aa0003f3 f9406c00"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPKeyStore",
+      "segment": "__TEXT_EXEC",
+      "match": "b4000019/ff00001f f9004fff b90097ff f94057e4 b940a7e5 90000000/9f00001f 91334000 910263e6"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPCredentialManager",
+      "segment": "__TEXT_EXEC",
+      "match": "a9027bfd 910083fd 90000013/9f00001f 3955c668 7100051f 54000001/ff00001f 90000008/9f00001f 3955c108"
+    }
+  ],
+  "patches": [
+    {
+      "namespace": "sks",
+      "name": "sks-v0-wire",
+      "cave": true,
+      "cave_after": "com.apple.filesystems.apfs",
+      "before": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "after": "7f040031a116005484160035ff8300d1fd7b01a9fd430091e30305aae40306aae50307aae61f42a9e82743a9e82700a900000094fd7b41a9ff830091c0035fd6bf040031a114005486140035ff8300d1fd7b01a9fd430091e50307aae61f42a9e82743a9e82700a900000094fd7b41a9ff830091c0035fd665000034841200b496000014ff0301d1fd7b03a9fdc30091e403062ae50307aae61f4829e8a744a9eaaf45a9ec3740f9e82700a9ea2f01a9ec1300f900000094fd7b43a9ff030191c0035fd665000034241000b483000014e80740f9e91340b969000034880f00b47e000014e80f40f9e92340b969000034e80e00b479000014ff0301d1fd7b03a9fdc30091e403062ae50307aae64340b9e76740b9e8a746a9eaaf47a9ec4740f9e82700a9ea2f01a9ec1300f900000094fd7b43a9ff030191c0035fd664000034630c00b46500001466000034050c00b462000014e80b40f9e91b40b969000034680b00b45d000014e81340f9e92b40b969000034c80a00b458000014e82340f9c80a00b5ff0301d1fd7b03a9fdc30091e303072ae44340b9e54740b9e64b40b9e73b40f9e87b40b9e97f40b9ea4b40f9eb9b40b96b791b12ec374aa9ee5b40f9e8270029ea0700f9eb1300b9ecb701a9ee1700f900000094fd7b43a9ff030191c0035fd665000034240700b43b000014e80b40f9e91b40b969000034880600b436000014ea0b40b95f71007161060054ff4301d1fd7b04a9fd030191e403062ae503072ae62b40f987018052e82747a9ea2f48a9ec374aa9ee3f4ca9e82700a9ea2f01a9ec3702a9ee3f03a900000094e0000035e84f40f9480000b41f0100b9e85f40f9480000b41f0100b9fd7b44a9ff430191c0035fd6040300b5e5020035e40306aae50307aa00000014ffc300d1fd7b02a9fd830091e403062ae50307aae63340b9c6781b12e71f40f9e84340b9e9ab44a9e80300f9e9ab00a900000094fd7b42a9ffc30091c0035fd6405880520000bc72c0035fd6e05880520000bc72c0035fd6ff8305d1fc6f10a9fa6711a9f85f12a9f65713a9f44f14a9fd7b15a9fd430591e61f0129f70305aaf80304aaf90303aafa0302aaf40301aaf30300aaf6430091bc6f41a9c848009008d140f9080140f9a88319f81f0000f1e0079f1a228dff904224239121fa805205fcff97ff7300f900e4004fe00306ade00305ade00304ade00303ade00302ade00301ade007803d740000b4801240b96000003588a200b000c142b9b51340f9e843009146530094ff6300b900e4004fe083883cc082883cc082893cc0828a3cc0828b3cc0828c3cfa3700f9f9630e29f73f00f9e90b40b9e80f40b9e92310297c0000b4880340f9e84700f9b61740f97b0000b4680340b9e89300b9b71b40f9750000b4a80240f9e84f00f9760000b4c80240b9e8a300b9770000b4e80240b9e8a700b9e2430091e00314aa2101805260023fd6f30300aac00400359c0000b4e84740f9880300f90b000014f49340b934010034e04740f9e10314aa02008052e30314aa82650094e04740f9e10314aa206400947b0000b4e89340b9680300b9950000b4e84f40f9a80200f90b000014f4a340b934010034e04f40f9e10314aa02008052e30314aa71650094e04f40f9e10314aa0f640094760000b4e8a340b9c80200b9770000b4e8a740b9e80200b9e0430091011b805202008052031b805263650094a88359f8c948009029d140f9290140f93f0108eb41010054e00313aafd7b55a9f44f54a9f65753a9f85f52a9fa6751a9fc6f50a9ff830591c0035fd6c3640094ff8305d1fc6f10a9fa6711a9f85f12a9f65713a9f44f14a9fd7b15a9fd430591e70f00f9e51b0229e40f00b9f90303aafa0302aaf30301aaf40300aabcef42a9a82340b9e80b00b9b70f40f9b6634229a84800f008d140f9080140f9a8031af81f0000f1e0079f1a028dfff04224239161948152e2f8ff9700e4004fe08306ade08305ade08304ade08303ade08302ade08301ade00b803d730000b4601240b96000003588a2009000c142b9b51f40f9e883009124500094ff7300b9fa3f00f9e80f40b9f9231029e91340b9e81740b9e9231129e80f40f9e84b00f9f6631329f75300f9e80b40b9e8ab00b9ff7f0ba97c0000b4880340f9e85b00f97b0000b4680340b9e8bb00b9750000b4a80240b9e8bf00b9e2830091e00313aae101805280023fd6f30300aaa00200359c0000b4e85b40f9880300f90b000014f4bb40b934010034e05b40f9e10314aa02008052e30314aa68620094e05b40f9e10314aa066100947b0000b4e8bb40b9680300b9750000b4e8bf40b9a80200b9e0830091011a805202008052031a80525a620094a8035af8a94800f029d140f9290140f93f0108eb41010054e00313aafd7b55a9f44f54a9f65753a9f85f52a9fa6751a9fc6f50a9ff830591c0035fd6ba610094ff4303d1f85f09a9f6570aa9f44f0ba9fd7b0ca9fd030391f30305aaf40304aaf70303aaf80302aaf50301aaf60300aa884800d008d140f9080140f9a8831cf81f0000f1e0079f1ae28cffd04224239141ee85520ae3ff97ff4300f900e4004fe00303ade00302ade00301ade00300ad750000b4a01240b96000003548a200f000c142b9e80300914f3a0094ff5300b900e4004fe00303adff4300f9f82f00f9f76300b9740000b4880240f9e83700f9730000b4680240b9e87300b9e2030091e00315aaa1078052c0023fd6f50300aa40020035940000b4e83740f9880200f90b000014f47340b934010034e03740f9e10314aa02008052e30314aa9e4c0094e03740f9e10314aa3c4b0094730000b4e87340b9680200b9e0030091011180520200805203118052934c0094a8835cf8894800d029d140f9290140f93f0108eb01010054e00315aafd7b4ca9f44f4ba9f6574aa9f85f49a9ff430391c0035fd6f54b0094ff0306d1fc6f12a9fa6713a9f85f14a9f65715a9f44f16a9fd7b17a9fdc30591e70700b9f60306aaf70305aaf80304aaf90303aafa0302aaf40301aaf5430091bc6f41a9a84800f008d140f9080140f9a88319f8e00700f91f0000f1e0079f1a028dfff04224239161c7815269f7ff97ff8300f900e4004fe00307ade00306ade00305ade00304ade00303ade00302ade00301ade007803d740000b4801240b96000003588a2009000c142b9b31340f9e8430091a94e0094ff6300b900e4004fe083873ce083883ca082883ca082893ca0828a3ca0828b3ca0828c3ca0828d3ca0828e3cfa3700f9f9630e29f77b00b9f64300f9e80740b9e88b00b97c0000b4880340f9e84b00f9b91740f97b0000b4680340b9e89b00b9ba1b40f9730000b4680240f9e85300f9b51f40f9790000b4280340b9e8ab00b9b62340f97a0000b4480340f9e85b00f9b72740f9750000b4a80240b9e8bb00b9760000b4c80240b9e8bf00b9770000b4e80240b9e8c300b9e2430091e00314aa01028052e80740f900013fd6f80300aa400700359c0000b4e84b40f9880300f90b000014f49b40b934010034e04b40f9e10314aa02008052e30314aad5600094e04b40f9e10314aa735f00947b0000b4e89b40b9680300b9930000b4e85340f9680200f90b000014f4ab40b934010034e05340f9e10314aa02008052e30314aac4600094e05340f9e10314aa625f0094790000b4e8ab40b9280300b99a0000b4e85b40f9480300f90b000014f4bb40b934010034e05b40f9e10314aa02008052e30314aab3600094e05b40f9e10314aa515f0094750000b4e8bb40b9a80200b9760000b4e8bf40b9c80200b9770000b4e8c340b9e80200b9e0430091011f805202008052031f8052a2600094a88359f8a94800f029d140f9290140f93f0108eb41010054e00318aafd7b57a9f44f56a9f65755a9f85f54a9fa6753a9fc6f52a9ff030691c0035fd6026000944137534b532d56302d32304833393200",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 2824,
+          "kind": "code"
+        },
+        {
+          "offset": 2824,
+          "size": 16,
+          "kind": "data"
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "kind": "b.ne",
+          "offset": 4,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 728
+          }
+        },
+        {
+          "kind": "cbnz",
+          "offset": 8,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 728
+          }
+        },
+        {
+          "kind": "b.ne",
+          "offset": 68,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 728
+          }
+        },
+        {
+          "kind": "cbnz",
+          "offset": 72,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 728
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 120,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 132
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 124,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 716
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 128,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 728
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 196,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 208
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 200,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 716
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 204,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 728
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 216,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 228
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 220,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 716
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 224,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 728
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 236,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 248
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 240,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 716
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 244,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 728
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 316,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 328
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 320,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 716
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 324,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 728
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 328,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 340
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 332,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 716
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 336,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 728
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 348,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 360
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 352,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 716
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 356,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 728
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 368,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 380
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 372,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 716
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 376,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 728
+          }
+        },
+        {
+          "kind": "cbnz",
+          "offset": 384,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 728
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 484,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 496
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 488,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 716
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 492,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 728
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 504,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 516
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 508,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 716
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 512,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 728
+          }
+        },
+        {
+          "kind": "b.ne",
+          "offset": 524,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 728
+          }
+        },
+        {
+          "kind": "cbnz",
+          "offset": 592,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 620
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 600,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 608
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 612,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 620
+          }
+        },
+        {
+          "kind": "cbnz",
+          "offset": 632,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 728
+          }
+        },
+        {
+          "kind": "cbnz",
+          "offset": 636,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 728
+          }
+        },
+        {
+          "kind": "adrp",
+          "offset": 808,
+          "consumer_offset": 812,
+          "target": {
+            "adrp": {
+              "anchor": 5,
+              "offset": 64
+            },
+            "consumer_offset": 4,
+            "consumer": "0xf9400108",
+            "scale": 8
+          },
+          "consumer_scale": 8
+        },
+        {
+          "kind": "adrp",
+          "offset": 832,
+          "consumer_offset": 836,
+          "target": {
+            "adrp": {
+              "anchor": 5,
+              "offset": 92
+            },
+            "consumer_offset": 4,
+            "consumer": "0x91000042",
+            "scale": 1
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 844,
+          "target": {
+            "anchor": 0
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 884,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 896
+          }
+        },
+        {
+          "kind": "cbnz",
+          "offset": 892,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 904
+          }
+        },
+        {
+          "kind": "adrp",
+          "offset": 896,
+          "consumer_offset": 900,
+          "target": {
+            "adrp": {
+              "anchor": 5,
+              "offset": 156
+            },
+            "consumer_offset": 4,
+            "consumer": "0xb9400100",
+            "scale": 4
+          },
+          "consumer_scale": 4
+        },
+        {
+          "kind": "bl",
+          "offset": 912,
+          "target": {
+            "anchor": 1
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 972,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 984
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 988,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1000
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1004,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1016
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1016,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1028
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1028,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1040
+          }
+        },
+        {
+          "kind": "cbnz",
+          "offset": 1060,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1212
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1064,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1080
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 1076,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1120
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1084,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1120
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 1104,
+          "target": {
+            "anchor": 4
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 1116,
+          "target": {
+            "anchor": 2
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1120,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1132
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1132,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1148
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 1144,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1188
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1152,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1188
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 1172,
+          "target": {
+            "anchor": 4
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 1184,
+          "target": {
+            "anchor": 2
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1188,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1200
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1200,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1212
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 1228,
+          "target": {
+            "anchor": 4
+          }
+        },
+        {
+          "kind": "adrp",
+          "offset": 1236,
+          "consumer_offset": 1240,
+          "target": {
+            "adrp": {
+              "anchor": 5,
+              "offset": 64
+            },
+            "consumer_offset": 4,
+            "consumer": "0xf9400108",
+            "scale": 8
+          },
+          "consumer_scale": 8
+        },
+        {
+          "kind": "b.ne",
+          "offset": 1252,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1292
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 1292,
+          "target": {
+            "anchor": 3
+          }
+        },
+        {
+          "kind": "adrp",
+          "offset": 1376,
+          "consumer_offset": 1380,
+          "target": {
+            "adrp": {
+              "anchor": 5,
+              "offset": 64
+            },
+            "consumer_offset": 4,
+            "consumer": "0xf9400108",
+            "scale": 8
+          },
+          "consumer_scale": 8
+        },
+        {
+          "kind": "adrp",
+          "offset": 1400,
+          "consumer_offset": 1404,
+          "target": {
+            "adrp": {
+              "anchor": 5,
+              "offset": 92
+            },
+            "consumer_offset": 4,
+            "consumer": "0x91000042",
+            "scale": 1
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 1412,
+          "target": {
+            "anchor": 0
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1448,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1460
+          }
+        },
+        {
+          "kind": "cbnz",
+          "offset": 1456,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1468
+          }
+        },
+        {
+          "kind": "adrp",
+          "offset": 1460,
+          "consumer_offset": 1464,
+          "target": {
+            "adrp": {
+              "anchor": 5,
+              "offset": 156
+            },
+            "consumer_offset": 4,
+            "consumer": "0xb9400100",
+            "scale": 4
+          },
+          "consumer_scale": 4
+        },
+        {
+          "kind": "bl",
+          "offset": 1476,
+          "target": {
+            "anchor": 1
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1536,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1548
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1548,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1560
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1560,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1572
+          }
+        },
+        {
+          "kind": "cbnz",
+          "offset": 1592,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1676
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1596,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1612
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 1608,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1652
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1616,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1652
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 1636,
+          "target": {
+            "anchor": 4
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 1648,
+          "target": {
+            "anchor": 2
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1652,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1664
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1664,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1676
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 1692,
+          "target": {
+            "anchor": 4
+          }
+        },
+        {
+          "kind": "adrp",
+          "offset": 1700,
+          "consumer_offset": 1704,
+          "target": {
+            "adrp": {
+              "anchor": 5,
+              "offset": 64
+            },
+            "consumer_offset": 4,
+            "consumer": "0xf9400108",
+            "scale": 8
+          },
+          "consumer_scale": 8
+        },
+        {
+          "kind": "b.ne",
+          "offset": 1716,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1756
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 1756,
+          "target": {
+            "anchor": 3
+          }
+        },
+        {
+          "kind": "adrp",
+          "offset": 1808,
+          "consumer_offset": 1812,
+          "target": {
+            "adrp": {
+              "anchor": 5,
+              "offset": 64
+            },
+            "consumer_offset": 4,
+            "consumer": "0xf9400108",
+            "scale": 8
+          },
+          "consumer_scale": 8
+        },
+        {
+          "kind": "adrp",
+          "offset": 1832,
+          "consumer_offset": 1836,
+          "target": {
+            "adrp": {
+              "anchor": 5,
+              "offset": 92
+            },
+            "consumer_offset": 4,
+            "consumer": "0x91000042",
+            "scale": 1
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 1844,
+          "target": {
+            "anchor": 0
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1872,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1884
+          }
+        },
+        {
+          "kind": "cbnz",
+          "offset": 1880,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1892
+          }
+        },
+        {
+          "kind": "adrp",
+          "offset": 1884,
+          "consumer_offset": 1888,
+          "target": {
+            "adrp": {
+              "anchor": 5,
+              "offset": 156
+            },
+            "consumer_offset": 4,
+            "consumer": "0xb9400100",
+            "scale": 4
+          },
+          "consumer_scale": 4
+        },
+        {
+          "kind": "bl",
+          "offset": 1896,
+          "target": {
+            "anchor": 1
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1924,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1936
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1936,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1948
+          }
+        },
+        {
+          "kind": "cbnz",
+          "offset": 1968,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2040
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1972,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1988
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 1984,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2028
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 1992,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2028
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 2012,
+          "target": {
+            "anchor": 4
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 2024,
+          "target": {
+            "anchor": 2
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2028,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2040
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 2056,
+          "target": {
+            "anchor": 4
+          }
+        },
+        {
+          "kind": "adrp",
+          "offset": 2064,
+          "consumer_offset": 2068,
+          "target": {
+            "adrp": {
+              "anchor": 5,
+              "offset": 64
+            },
+            "consumer_offset": 4,
+            "consumer": "0xf9400108",
+            "scale": 8
+          },
+          "consumer_scale": 8
+        },
+        {
+          "kind": "b.ne",
+          "offset": 2080,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2112
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 2112,
+          "target": {
+            "anchor": 3
+          }
+        },
+        {
+          "kind": "adrp",
+          "offset": 2184,
+          "consumer_offset": 2188,
+          "target": {
+            "adrp": {
+              "anchor": 5,
+              "offset": 64
+            },
+            "consumer_offset": 4,
+            "consumer": "0xf9400108",
+            "scale": 8
+          },
+          "consumer_scale": 8
+        },
+        {
+          "kind": "adrp",
+          "offset": 2212,
+          "consumer_offset": 2216,
+          "target": {
+            "adrp": {
+              "anchor": 5,
+              "offset": 92
+            },
+            "consumer_offset": 4,
+            "consumer": "0x91000042",
+            "scale": 1
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 2224,
+          "target": {
+            "anchor": 0
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2268,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2280
+          }
+        },
+        {
+          "kind": "cbnz",
+          "offset": 2276,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2288
+          }
+        },
+        {
+          "kind": "adrp",
+          "offset": 2280,
+          "consumer_offset": 2284,
+          "target": {
+            "adrp": {
+              "anchor": 5,
+              "offset": 156
+            },
+            "consumer_offset": 4,
+            "consumer": "0xb9400100",
+            "scale": 4
+          },
+          "consumer_scale": 4
+        },
+        {
+          "kind": "bl",
+          "offset": 2296,
+          "target": {
+            "anchor": 1
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2368,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2380
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2384,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2396
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2400,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2412
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2416,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2428
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2432,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2444
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2448,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2460
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2460,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2472
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2472,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2484
+          }
+        },
+        {
+          "kind": "cbnz",
+          "offset": 2508,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2740
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2512,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2528
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 2524,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2568
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2532,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2568
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 2552,
+          "target": {
+            "anchor": 4
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 2564,
+          "target": {
+            "anchor": 2
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2568,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2580
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2580,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2596
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 2592,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2636
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2600,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2636
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 2620,
+          "target": {
+            "anchor": 4
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 2632,
+          "target": {
+            "anchor": 2
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2636,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2648
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2648,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2664
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 2660,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2704
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2668,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2704
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 2688,
+          "target": {
+            "anchor": 4
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 2700,
+          "target": {
+            "anchor": 2
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2704,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2716
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2716,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2728
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 2728,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2740
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 2756,
+          "target": {
+            "anchor": 4
+          }
+        },
+        {
+          "kind": "adrp",
+          "offset": 2764,
+          "consumer_offset": 2768,
+          "target": {
+            "adrp": {
+              "anchor": 5,
+              "offset": 64
+            },
+            "consumer_offset": 4,
+            "consumer": "0xf9400108",
+            "scale": 8
+          },
+          "consumer_scale": 8
+        },
+        {
+          "kind": "b.ne",
+          "offset": 2780,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2820
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 2820,
+          "target": {
+            "anchor": 3
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 180,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 740
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 300,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 740
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 468,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1296
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 588,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 2116
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 700,
+          "target": {
+            "anchor": 13
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 48,
+          "target": {
+            "anchor": 14
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 104,
+          "target": {
+            "anchor": 15
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 648,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 1760
+          }
+        }
+      ]
+    },
+    {
+      "namespace": "sks",
+      "name": "entry-file_op_v1",
+      "cave": false,
+      "location": {
+        "anchor": 5,
+        "offset": -4
+      },
+      "before": "ffc305d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "kind": "b",
+          "offset": 0,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 120
+          }
+        }
+      ]
+    },
+    {
+      "namespace": "sks",
+      "name": "entry-file_op_v2",
+      "cave": false,
+      "location": {
+        "anchor": 6,
+        "offset": -4
+      },
+      "before": "ff0306d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "kind": "b",
+          "offset": 0,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 196
+          }
+        }
+      ]
+    },
+    {
+      "namespace": "sks",
+      "name": "entry-file_wrap_v3",
+      "cave": false,
+      "location": {
+        "anchor": 7,
+        "offset": -4
+      },
+      "before": "ff4307d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "kind": "b",
+          "offset": 0,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 316
+          }
+        }
+      ]
+    },
+    {
+      "namespace": "sks",
+      "name": "entry-file_unwrap_v2",
+      "cave": false,
+      "location": {
+        "anchor": 8,
+        "offset": -4
+      },
+      "before": "ff8306d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "kind": "b",
+          "offset": 0,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 484
+          }
+        }
+      ]
+    },
+    {
+      "namespace": "sks",
+      "name": "entry-backup_rewrap_v1",
+      "cave": false,
+      "location": {
+        "anchor": 9,
+        "offset": -4
+      },
+      "before": "ffc304d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "kind": "b",
+          "offset": 0,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 652
+          }
+        }
+      ]
+    },
+    {
+      "namespace": "sks",
+      "name": "entry-media_create_v1",
+      "cave": false,
+      "location": {
+        "anchor": 10,
+        "offset": -4
+      },
+      "before": "ff0304d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "kind": "b",
+          "offset": 0,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 0
+          }
+        }
+      ]
+    },
+    {
+      "namespace": "sks",
+      "name": "entry-media_unwrap_v1",
+      "cave": false,
+      "location": {
+        "anchor": 11,
+        "offset": -4
+      },
+      "before": "ff4304d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "kind": "b",
+          "offset": 0,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 64
+          }
+        }
+      ]
+    },
+    {
+      "namespace": "sks",
+      "name": "entry-sks61_v1",
+      "cave": false,
+      "location": {
+        "anchor": 12,
+        "offset": -4
+      },
+      "before": "ff8303d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "kind": "b",
+          "offset": 0,
+          "target": {
+            "patch": "sks-v0-wire",
+            "offset": 632
+          }
+        }
+      ]
+    },
+    {
+      "namespace": "apfs",
+      "name": "apfs-media-tag1",
+      "cave": false,
+      "location": {
+        "anchor": 17,
+        "offset": -4
+      },
+      "before": "00000094",
+      "after": "20008052",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "anchor": 16
+          }
+        }
+      ],
+      "references": []
+    },
+    {
+      "namespace": "apfs",
+      "name": "apfs-media-cb28",
+      "cave": false,
+      "location": {
+        "anchor": 18,
+        "offset": -4
+      },
+      "before": "00000094",
+      "after": "20008052",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "anchor": 16
+          }
+        }
+      ],
+      "references": []
+    },
+    {
+      "namespace": "apfs",
+      "name": "apfs-media-tag2",
+      "cave": false,
+      "location": {
+        "anchor": 19,
+        "offset": -24
+      },
+      "before": "00000094",
+      "after": "20008052",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "anchor": 16
+          }
+        }
+      ],
+      "references": []
+    },
+    {
+      "namespace": "apfs",
+      "name": "apfs-media-tag2-skip",
+      "cave": false,
+      "location": {
+        "anchor": 19,
+        "offset": -4
+      },
+      "before": "f4000034",
+      "after": "07000014",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "apfs",
+      "name": "apfs-skip-class-m-migration",
+      "cave": false,
+      "location": {
+        "anchor": 20,
+        "offset": -8
+      },
+      "before": "ff8302d1fc6f04a9",
+      "after": "00008052c0035fd6",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 8,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "sks",
+      "name": "sks-skip-volume-cookie",
+      "cave": false,
+      "location": {
+        "anchor": 21,
+        "offset": -4
+      },
+      "before": "a0080054",
+      "after": "45000014",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": []
+    },
+    {
+      "namespace": "scrd",
+      "name": "scrd-no-locker",
+      "cave": false,
+      "location": {
+        "anchor": 22,
+        "offset": -8
+      },
+      "before": "ffc300d1f44f01a9",
+      "after": "00008052c0035fd6",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 8,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": []
+    }
+  ]
+}

@@ -7,6 +7,16 @@
     "sep-art-ready.json",
     "m2-scaler-csc-18H17.json",
     "m2-scaler-csc-19H422.json",
-    "webkit-adattribution-19H422.json"
+    "webkit-adattribution-19H422.json",
+    "ans-legacy-transport-20H392.json",
+    "ans-a7-legacy-start-20H392.json",
+    "sep-art-ready-20H392.json",
+    "pmu-empty-sample-20H392.json",
+    "m2-scaler-csc-20H392.json",
+    "sep-ans-generic-transfer-20H392.json",
+    "mesa-sbio-20H392.json",
+    "sks-v0-wire-20H392.json",
+    "sks-stash-close-v0-20H392.json",
+    "iogpu-client-buffer-4k-20H392.json"
   ]
 }

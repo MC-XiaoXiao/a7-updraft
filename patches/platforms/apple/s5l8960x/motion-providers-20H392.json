@@ -1,0 +1,8 @@
+{
+  "description": "A7 CLPlatformInfo HID providers and capability tables on 20H392",
+  "page_shift": 12,
+  "patches": [
+    {"type": "motion-providers", "image": "/System/Library/Frameworks/CoreMotion.framework/CoreMotion"},
+    {"type": "motion-providers", "image": "/System/Library/Frameworks/CoreLocation.framework/CoreLocation"}
+  ]
+}

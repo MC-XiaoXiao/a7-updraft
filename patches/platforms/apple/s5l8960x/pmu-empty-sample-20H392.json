@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "profile": "J71s empty sample array",
+  "reference": {
+    "repository": "Apple J71sAP restore kernelcache",
+    "commit": "20H392",
+    "attribution": "The second getObject(0) lacks the earlier count check. Skip retain on NULL, release the array once, then join the existing X24 test and shared append or empty-result path."
+  },
+  "required_providers": [
+    "com.apple.driver.AppleARMPMU"
+  ],
+  "kernel_exports": [],
+  "patches": [
+    {
+      "namespace": "s5l8960x",
+      "name": "empty-sample",
+      "cave": false,
+      "before": "080040f9081140f900013fd6e80240f9081540f9e00317aa00013fd6680240f9087540f9",
+      "after": "000000b4080040f9081140f900013fd6e80240f9081540f9e00317aa00013fd600000014",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 36,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "kind": "cbz",
+          "offset": 0,
+          "target": {
+            "anchor": 0,
+            "offset": 56
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 32,
+          "target": {
+            "anchor": 1
+          }
+        }
+      ],
+      "location": {
+        "anchor": 0,
+        "offset": 40
+      }
+    }
+  ],
+  "recipe_headers": [
+    {
+      "patch": "empty-sample",
+      "offset": 4,
+      "bytes": "080040f9081140f9"
+    }
+  ],
+  "cave_allocation_order": [],
+  "object_references": [],
+  "anchors": [
+    {
+      "bundle": "com.apple.driver.AppleARMPMU",
+      "segment": "__TEXT_EXEC",
+      "match": "aa1803e0 aa1603e1 940020f7 b4000320 aa0003f7 f9400008 f9408d08 52800001 d63f0100 aa0003f8"
+    },
+    {
+      "bundle": "com.apple.driver.AppleARMPMU",
+      "segment": "__TEXT_EXEC",
+      "match": "b4000018/ff00001f f9400268 f9407508 aa1303e0 aa1803e1 d63f0100 f9400308 f9401508 aa1803e0 d63f0100"
+    }
+  ]
+}

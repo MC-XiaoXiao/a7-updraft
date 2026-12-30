@@ -1,0 +1,54 @@
+{
+  "build": "20H392",
+  "purpose": "Use matching 8-bit layer and render attachment formats for A7 Astronomy posters",
+  "patches": [
+    {
+      "image": "/System/Library/PrivateFrameworks/ClockKitUI.framework/ClockKitUI",
+      "section": "__TEXT/__text",
+      "before": "684580d228692af80d000014",
+      "after": "280a80d228692af80d000014"
+    },
+    {
+      "image": "/System/Library/PrivateFrameworks/ClockKitUI.framework/ClockKitUI",
+      "section": "__TEXT/__text",
+      "before": "284580d228692af807000014",
+      "after": "280a80d228692af807000014"
+    },
+    {
+      "image": "/System/Library/PrivateFrameworks/ClockKitUI.framework/ClockKitUI",
+      "section": "__TEXT/__text",
+      "before": "084580d228692af801000014",
+      "after": "080a80d228692af801000014"
+    },
+    {
+      "image": "/System/Library/PrivateFrameworks/NanoUniverse.framework/NanoUniverse",
+      "section": "__TEXT/__text",
+      "before": "040080d245008052660080526745805296f40094",
+      "after": "040080d24500805266008052270a805296f40094"
+    },
+    {
+      "image": "/System/Library/PrivateFrameworks/NanoUniverse.framework/NanoUniverse",
+      "section": "__TEXT/__text",
+      "before": "040080d2050080d2860080526745805278f40094",
+      "after": "040080d2050080d286008052270a805278f40094"
+    },
+    {
+      "image": "/System/Library/PrivateFrameworks/NanoUniverse.framework/NanoUniverse",
+      "section": "__TEXT/__text",
+      "before": "040080d22500805286008052674580525af40094",
+      "after": "040080d22500805286008052270a80525af40094"
+    },
+    {
+      "image": "/System/Library/PrivateFrameworks/NanoUniverse.framework/NanoUniverse",
+      "section": "__TEXT/__text",
+      "before": "040080d22500805286008052674580521ff40094",
+      "after": "040080d22500805286008052270a80521ff40094"
+    },
+    {
+      "image": "/System/Library/PrivateFrameworks/NanoUniverse.framework/NanoUniverse",
+      "section": "__TEXT/__text",
+      "before": "e40314aa250080522600805267458052eef30094",
+      "after": "e40314aa2500805226008052270a8052eef30094"
+    }
+  ]
+}

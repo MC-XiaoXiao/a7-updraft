@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "profile": "J71s A7 ANS start",
+  "reference": {
+    "repository": "Apple J71sAP restore kernelcache",
+    "commit": "20H392",
+    "attribution": "State 3 still sends the native resume message. Pass zero options to AppleA7IOP so startCPUWithOptions programs the firmware window and enables late power."
+  },
+  "required_providers": [
+    "com.apple.driver.RTBuddy",
+    "com.apple.driver.AppleA7IOP"
+  ],
+  "kernel_exports": [],
+  "patches": [
+    {
+      "namespace": "s5l8960x",
+      "name": "ans-legacy-start",
+      "cave": false,
+      "before": "e2179f1a",
+      "after": "02008052",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 0,
+        "offset": -4
+      }
+    }
+  ],
+  "recipe_headers": [
+    {
+      "patch": "ans-legacy-start",
+      "offset": 0,
+      "bytes": "02008052"
+    }
+  ],
+  "cave_allocation_order": [],
+  "object_references": [],
+  "anchors": [
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "f9405e60 f950f261 f9400008 f942a508 d63f0100 35000000/ff00001f aa1303e0 52800081 94000000/fc000000"
+    },
+    {
+      "bundle": "com.apple.driver.AppleA7IOP",
+      "segment": "__TEXT_EXEC",
+      "match": "37000015/fff8001f f9400268 f9431108 aa1303e0 d63f0100 35000000/ff00001f f9400268 f9436508 52800037 aa1303e0 52800021 d63f0100 b4000016/ff00001f 37000015/fff8001f f94002c8 f942a108"
+    }
+  ]
+}

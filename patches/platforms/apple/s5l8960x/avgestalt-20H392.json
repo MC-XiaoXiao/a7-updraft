@@ -1,0 +1,13 @@
+{
+  "description": "Register A7 camera models in AVFCapture using the 20H392 J71s feature layout",
+  "page_shift": 12,
+  "patches": [{
+    "type": "avgestalt",
+    "image": "/System/Library/PrivateFrameworks/AVFCapture.framework/AVFCapture",
+    "template": "J71s-J72s-J71t-J72t",
+    "rows": [
+      {"from": "J71s-J72s-J71t-J72t", "models": "J71-J85-J85m-J72", "flash": false},
+      {"from": "J71b-J72b", "models": "N51-N53", "flash": true}
+    ]
+  }]
+}

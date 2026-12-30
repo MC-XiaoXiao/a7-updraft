@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "profile": "S5L8960X IOGPUFamily 4KB client buffer rounding",
+  "reference": {
+    "repository": "Apple J71sAP restore kernelcache",
+    "commit": "20H392",
+    "attribution": "IOGPUResource::newResourceWithClientBuffer rounds client buffer address and length using vm_map_page_size (16384 for arm64 user maps), extending 4KB-backed mmap files such as 65568-byte .isdata icons to 81920 bytes past EOF and triggering apfs_pagein EINVAL and nopped command buffers on 4KB hardware. Return hardware page size (4096) matching _page_size and IOGPUSysMemory::withClientBuffer."
+  },
+  "required_providers": [
+    "com.apple.iokit.IOGPUFamily"
+  ],
+  "kernel_exports": [],
+  "patches": [
+    {
+      "namespace": "s5l8960x",
+      "name": "iogpu-client-buffer-4k",
+      "cave": false,
+      "before": "0a6d0094",
+      "after": "00008252",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 0,
+        "offset": -4
+      }
+    }
+  ],
+  "recipe_headers": [
+    {
+      "patch": "iogpu-client-buffer-4k",
+      "offset": 0,
+      "bytes": "00008252"
+    }
+  ],
+  "cave_allocation_order": [],
+  "object_references": [],
+  "anchors": [
+    {
+      "bundle": "com.apple.iokit.IOGPUFamily",
+      "segment": "__TEXT_EXEC",
+      "match": "93407c1c 90000008/9f00001f f9400108/ffc003ff f9400116 51000788 cb1c03e9 0a080308 8b1c036a"
+    }
+  ]
+}

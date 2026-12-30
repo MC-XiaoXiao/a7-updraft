@@ -190,6 +190,60 @@
     "N51 two-register-banks-per-core mapping and event record ABI identical to native initializer",
     "AMC count=2 for normal mode, count=4 for analysis; extra AMC metrics only in analysis mode"
   ],
+  "s8000": {
+    "event_scope": "20H392 uses four banks of eight records and no T7000 L2 miss initializers. Only inst-branch has a confirmed programmable event mapping in the 16H88 N51 table. Other S8000 selectors retain their original IDs.",
+    "preserved": [
+      "S8000 native event table, dynamic slot assignment and analysis bank selection",
+      "Native CLPC factories, policy, timer, actuator and PM lifecycle"
+    ],
+    "match": {
+      "table": "b9541662 90000001/9f00001f 91000021/ffc003ff aa1303e0 52800003 94000000/fc000000 aa0003f4",
+      "initializers": "90000009/9f00001f 91000129/ffc003ff 528011aa b900012a 9000000a/9f00001f 9100014a/ffc003ff f900052a 5280202a 7900212a 528012eb b900192b 9000000b/9f00001f 9100016b/ffc003ff f900112b 7900512a 7100051f"
+    },
+    "events": [
+      [0, "core-cycle"],
+      [0, "inst"],
+      [237, "clpc-lsu-uop-ret"],
+      [238, "clpc-nex-uop-ret"],
+      [239, "clpc-alu-uop-ret"],
+      [234, "clpc-core-stall"],
+      null,
+      null,
+      [0, "core-cycle"],
+      [0, "inst"],
+      [116, "mdr-rob-stall"],
+      [4, "tlb-miss-i"],
+      [10, "mmu-tlb-miss-i"],
+      [213, "fed-nfp-misp"],
+      [205, "fed-br-dir-misp"],
+      [206, "fed-br-btp-misp"],
+      [0, "core-cycle"],
+      [0, "inst"],
+      [239, "clpc-alu-uop-ret-no-br"],
+      [89, "rs-occupancy-alu"],
+      [238, "clpc-nex-uop-ret"],
+      [91, "rs-occupancy-nex"],
+      [234, "clpc-core-stall"],
+      [175, "lsu-normal-ldst"],
+      [0, "core-cycle"],
+      [0, "inst"],
+      [237, "clpc-lsu-uop-ret"],
+      [90, "rs-occupancy-lsu"],
+      [165, "lsu-ldq-full"],
+      [164, "lsu-ldq-full"],
+      [160, "lsu-dtlb-lookup"],
+      [161, "lsu-dtlb-miss"]
+    ],
+    "patches": [
+      {
+        "segment": "__TEXT_EXEC",
+        "before": "aa118052",
+        "after": "6a0f8052",
+        "reason": "Cyclone inst-branch in analysis slot 6",
+        "offset": 8
+      }
+    ]
+  },
   "alternate_match": {
     "gfx": ["90000001/9f00001f 91000021/ffc003ff aa1303e0 d2800002 94000000/fc000000 aa0003f5 52800002 32001fe3 aa1303e0 aa1503e1"],
     "amc": ["90000001/9f00001f 91000021/ffc003ff aa1303e0 94000000/fc000000 aa0003f4 52800002 32001fe3 aa1303e0 aa1403e1"],

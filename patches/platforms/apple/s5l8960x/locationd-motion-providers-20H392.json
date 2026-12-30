@@ -1,0 +1,18 @@
+{
+  "description": "A7 HID providers, M7 factory and optional gesture service on 20H392",
+  "path": "/usr/libexec/locationd",
+  "strategy": "motion-providers",
+  "append_dylib": "/usr/lib/libA7Oscar.dylib",
+  "entitlements": {
+    "append": {
+      "com.apple.security.iokit-user-client-class": ["AppleOscarCMAUserClient"]
+    }
+  },
+  "helper": {
+    "source": "drivers/motion/userspace/A7Oscar.cpp",
+    "install_path": "/usr/lib/libA7Oscar.dylib",
+    "section": "__mod_init_func",
+    "cflags": ["-std=c++17", "-fblocks", "-fno-exceptions", "-fno-rtti", "-fvisibility=hidden", "-Os"],
+    "ldflags": ["-dynamiclib", "-Wl,-no_fixup_chains", "-lc++", "-framework", "CoreFoundation", "-framework", "IOKit"]
+  }
+}

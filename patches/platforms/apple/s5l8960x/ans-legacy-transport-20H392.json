@@ -1,0 +1,518 @@
+{
+  "schema_version": 2,
+  "profile": "J71s A7 ANS protocol 10",
+  "reference": {
+    "repository": "Apple J71sAP restore kernelcache",
+    "commit": "20H392",
+    "attribution": "CelestialSayuki and n56-patcher contributors, GPL-3.0-only. Adapt the 52-bit roll-call and endpoint dispatch to J71s RTBuddy. State is at +0x140, roll-call complete at +0x109, pending power state at +0x10c. Retain native state transitions and failure reporting.",
+    "upstream": "https://github.com/CelestialSayuki/n56-patcher",
+    "upstream_commit": "26cf67d8283ebac0e9254e7d17df7c10d5040169"
+  },
+  "required_providers": [
+    "com.apple.driver.RTBuddy"
+  ],
+  "kernel_exports": [],
+  "patches": [
+    {
+      "namespace": "s5l8960x",
+      "name": "analytics-endpoint",
+      "cave": false,
+      "before": "e4008052",
+      "after": "04048052",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 9,
+        "offset": -8
+      }
+    },
+    {
+      "namespace": "s5l8960x",
+      "name": "endpoint-dispatch",
+      "cave": false,
+      "before": "3f2c0071",
+      "after": "00000014",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "kind": "b",
+          "offset": 0,
+          "target": {
+            "patch": "bridge",
+            "offset": 352
+          }
+        }
+      ],
+      "location": {
+        "anchor": 5,
+        "offset": -4
+      }
+    },
+    {
+      "namespace": "s5l8960x",
+      "name": "aux-endpoint",
+      "cave": false,
+      "before": "c1008052",
+      "after": "e1038052",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 10,
+        "offset": -4
+      }
+    },
+    {
+      "namespace": "s5l8960x",
+      "name": "user-endpoint-base",
+      "cave": false,
+      "before": "337c0051",
+      "after": "33140051",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 11,
+        "offset": -4
+      }
+    },
+    {
+      "namespace": "s5l8960x",
+      "name": "hello-min",
+      "cave": false,
+      "before": "3f310071",
+      "after": "3f290071",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 12,
+        "offset": 16
+      }
+    },
+    {
+      "namespace": "s5l8960x",
+      "name": "hello-max",
+      "cave": false,
+      "before": "3f310071",
+      "after": "3f290071",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 12,
+        "offset": 32
+      }
+    },
+    {
+      "namespace": "s5l8960x",
+      "name": "hello-ack",
+      "cave": false,
+      "before": "890180d28901a0f2",
+      "after": "690080d24901a0f2",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 8,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 13,
+        "offset": -8
+      }
+    },
+    {
+      "namespace": "s5l8960x",
+      "name": "hello-error-protocol",
+      "cave": false,
+      "before": "8a018052",
+      "after": "4a018052",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [],
+      "location": {
+        "anchor": 14,
+        "offset": -4
+      }
+    },
+    {
+      "namespace": "s5l8960x",
+      "name": "endpoint-map",
+      "cave": false,
+      "before": "ff4301d1",
+      "after": "00000014",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "kind": "b",
+          "offset": 0,
+          "target": {
+            "patch": "bridge"
+          }
+        }
+      ],
+      "location": {
+        "anchor": 15,
+        "offset": -4
+      }
+    },
+    {
+      "namespace": "s5l8960x",
+      "name": "bridge",
+      "cave": true,
+      "before": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "after": "ff4301d1f85f01a9f65702a9f44f03a9fd7b04a9fd030191f30300aaf80301aa003840f9084041b91f1500710100005468264439080000350100003635cc4092a812c0da090880522101084b00000094b5fe41d334008052150000b415000036603a40f9e10314aa0000009494060011b5fe41d3150000b52800805268260439350080d200000014e00313aa0100805200000094f503002ae00313aa0104805200000094154c60b3b50240b218003036b5027ab218003036480080d2c800c0f2080ae0f2e80700f9680240f9087540f9e00313aae1230091020080d22300805200013fd6a80249b2e80700f9680240f9087540f9e00313aae1230091020080d22300805200013fd600000035603a40f9c1008052080040f908e142f900013fd6680e41b9080000341f050071e1179f1ae00313aa000000940000001400008052fd7b44a9f44f43a9f65742a9f85f41a9ff430191c0035fd6e00313aa00000094df7e007100000054df82007100000054df120071080000543f2c007100000014000000140000001400000014",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 396,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "kind": "b.ne",
+          "offset": 44,
+          "target": {
+            "patch": "bridge",
+            "offset": 344
+          }
+        },
+        {
+          "kind": "cbnz",
+          "offset": 52,
+          "target": {
+            "patch": "bridge",
+            "offset": 136
+          }
+        },
+        {
+          "kind": "tbz",
+          "offset": 56,
+          "target": {
+            "patch": "bridge",
+            "offset": 344
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 76,
+          "target": {
+            "anchor": 0
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 88,
+          "target": {
+            "patch": "bridge",
+            "offset": 120
+          }
+        },
+        {
+          "kind": "tbz",
+          "offset": 92,
+          "target": {
+            "patch": "bridge",
+            "offset": 108
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 104,
+          "target": {
+            "anchor": 1,
+            "offset": -4
+          }
+        },
+        {
+          "kind": "cbnz",
+          "offset": 116,
+          "target": {
+            "patch": "bridge",
+            "offset": 92
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 132,
+          "target": {
+            "patch": "bridge",
+            "offset": 180
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 144,
+          "target": {
+            "anchor": 2
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 160,
+          "target": {
+            "anchor": 2
+          }
+        },
+        {
+          "kind": "tbz",
+          "offset": 172,
+          "target": {
+            "patch": "bridge",
+            "offset": 180
+          }
+        },
+        {
+          "kind": "tbz",
+          "offset": 180,
+          "target": {
+            "patch": "bridge",
+            "offset": 228
+          }
+        },
+        {
+          "kind": "cbnz",
+          "offset": 264,
+          "target": {
+            "patch": "bridge",
+            "offset": 320
+          }
+        },
+        {
+          "kind": "cbz",
+          "offset": 292,
+          "target": {
+            "patch": "bridge",
+            "offset": 316
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 308,
+          "target": {
+            "anchor": 3
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 312,
+          "target": {
+            "patch": "bridge",
+            "offset": 320
+          }
+        },
+        {
+          "kind": "bl",
+          "offset": 348,
+          "target": {
+            "anchor": 4,
+            "offset": -16
+          }
+        },
+        {
+          "kind": "b.eq",
+          "offset": 356,
+          "target": {
+            "patch": "bridge",
+            "offset": 384
+          }
+        },
+        {
+          "kind": "b.eq",
+          "offset": 364,
+          "target": {
+            "patch": "bridge",
+            "offset": 388
+          }
+        },
+        {
+          "kind": "b.hi",
+          "offset": 372,
+          "target": {
+            "patch": "bridge",
+            "offset": 392
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 380,
+          "target": {
+            "anchor": 5
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 384,
+          "target": {
+            "anchor": 6,
+            "offset": 4
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 388,
+          "target": {
+            "anchor": 7
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 392,
+          "target": {
+            "anchor": 8
+          }
+        }
+      ],
+      "cave_after": "com.apple.driver.RTBuddy"
+    }
+  ],
+  "recipe_headers": [
+    {
+      "patch": "bridge",
+      "offset": 0,
+      "bytes": "ff4301d1f85f01a9f65702a9"
+    }
+  ],
+  "cave_allocation_order": [
+    "bridge"
+  ],
+  "object_references": [],
+  "anchors": [
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "d10183ff a90167fa a9025ff8 a90357f6 a9044ff4 a9057bfd 910143fd f90007ff b9620808 6b01011f"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "a90157f6 a9024ff4 a9037bfd 9100c3fd aa0003f3 2a0103f6"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "a9bc5ff8 a90157f6 a9024ff4 a9037bfd 9100c3fd aa0103f3 aa0003f5 52800016 52800014 52800037"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "d100c3ff a9014ff4 a9027bfd 910083fd aa0003f3 f9403808 b9414108 7100191f 5400000b/ff00001f"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "b5000000/ff00001f 90000000/9f00001f 91000000/ffc003ff 14000000/fc000000 94000000/fc000000 90000008/9f00001f 91000108/ffc003ff f9000100 528046c8 90000009/9f00001f"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "54000008/ff00001f 90000008/9f00001f 91000108/ffc003ff 10000009/9f00001f b8b6790a 8b0a0129 d61f0120"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "14000000/fc000000 f950da62 b4000002/ff00001f aa1303e0"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "aa1303e0 94000000/fc000000 b4000000/ff00001f aa0003f5 f9404c14"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "aa1303e0 94000000/fc000000 b4000000/ff00001f aa0003f5 52800017 f9404414"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "f900569f 3902e29f f9400288 f941b108 aa1403e0 aa1303e1 d63f0100 aa1403e0 a9417bfd a8c24ff4 d65f03c0"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "94000000/fc000000 b4000000/ff00001f aa0003f5 f9404c14 f910d660 f94002a8"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "f9400008 f9408d08 90000001/9f00001f 91000021/ffc003ff d63f0100 90000008/9f00001f f9400108/ffc003ff f9400101 94000000/fc000000 f9400008 f9405508 d63f0100"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "b900ee61 12003c29 f9400008 f942e108"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "f2e00409 b3602109 f81d83a9 f9400268 f9407508 d100a3a1 aa1303e0 d2800002 52800023 d63f0100"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "a902d7ea a901a7e8 90000009/9f00001f 91000129/ffc003ff a90083e9 90000000/9f00001f 91000000/ffc003ff f90003f4"
+    },
+    {
+      "bundle": "com.apple.driver.RTBuddy",
+      "segment": "__TEXT_EXEC",
+      "match": "a9015ff8 a90257f6 a9034ff4 a9047bfd 910103fd aa0003f3 f9403800 b9414008 7100151f 54000001/ff00001f aa0103f4"
+    }
+  ]
+}

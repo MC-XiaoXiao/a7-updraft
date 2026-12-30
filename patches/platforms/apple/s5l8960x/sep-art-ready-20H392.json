@@ -1,0 +1,151 @@
+{
+  "schema_version": 2,
+  "profile": "J71s ART storage boot ordering",
+  "reference": {
+    "repository": "Apple J71sAP restore kernelcache",
+    "commit": "20H392",
+    "attribution": "Run the native device-service wait for SEP boot before sepARTStorage obtains ARTR. Preserve the 15000 ms endpoint wait, failure paths, and both factory and service checks."
+  },
+  "required_providers": [
+    "com.apple.driver.AppleSEPManager"
+  ],
+  "kernel_exports": [],
+  "patches": [
+    {
+      "namespace": "s5l8960x",
+      "name": "art-ready-call",
+      "cave": false,
+      "before": "00000094",
+      "after": "00000094",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "anchor": 2
+          }
+        }
+      ],
+      "references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "patch": "art-ready-wrapper"
+          }
+        }
+      ],
+      "location": {
+        "anchor": 0,
+        "offset": -8
+      }
+    },
+    {
+      "namespace": "s5l8960x",
+      "name": "art-ready-moved-wait",
+      "cave": false,
+      "before": "00000094",
+      "after": "1f2003d5",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 4,
+          "kind": "code"
+        }
+      ],
+      "before_references": [
+        {
+          "kind": "bl",
+          "offset": 0,
+          "target": {
+            "anchor": 1,
+            "offset": 20
+          }
+        }
+      ],
+      "references": [],
+      "location": {
+        "anchor": 3,
+        "offset": -4
+      }
+    },
+    {
+      "namespace": "s5l8960x",
+      "name": "art-ready-wrapper",
+      "cave": true,
+      "before": "000000000000000000000000000000000000000000000000",
+      "after": "fd7bbfa9fd03009100000094e00316aafd7bc1a800000014",
+      "spans": [
+        {
+          "offset": 0,
+          "size": 24,
+          "kind": "code"
+        }
+      ],
+      "before_references": [],
+      "references": [
+        {
+          "kind": "bl",
+          "offset": 8,
+          "target": {
+            "anchor": 1,
+            "offset": 20
+          }
+        },
+        {
+          "kind": "b",
+          "offset": 20,
+          "target": {
+            "anchor": 2
+          }
+        }
+      ],
+      "cave_after": "com.apple.driver.AppleSEPManager"
+    }
+  ],
+  "recipe_headers": [
+    {
+      "patch": "art-ready-wrapper",
+      "offset": 0,
+      "bytes": "fd7bbfa9fd030091"
+    }
+  ],
+  "cave_allocation_order": [
+    "art-ready-wrapper"
+  ],
+  "object_references": [],
+  "anchors": [
+    {
+      "bundle": "com.apple.driver.AppleSEPManager",
+      "segment": "__TEXT_EXEC",
+      "match": "aa0003f5 f9004660 aa1603e0 97ff80a9 aa0003f7 aa1603e0"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPManager",
+      "segment": "__TEXT_EXEC",
+      "match": "f9404408 b9400100 d65f03c0 f9404800 14000000/fc000000 f9404800 14000000/fc000000 14000000/fc000000 a9bf7bfd 910003fd"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPManager",
+      "segment": "__TEXT_EXEC",
+      "match": "a9bd57f6 a9014ff4 a9027bfd 910083fd aa0003f4 90000000/9f00001f 91000000/ffc003ff 52801f01 94000000/fc000000 aa0003f3"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPManager",
+      "segment": "__TEXT_EXEC",
+      "match": "f9404660 f9400008 f9405908 d63f0100 f9405ea8 b5000008/ff00001f aa1503e0 94000000/fc000000 f9400268"
+    },
+    {
+      "bundle": "com.apple.driver.AppleSEPManager",
+      "segment": "__TEXT_EXEC",
+      "match": "f900767f 39450008 34000008/ff00001f 52875301 94000000/fc000000 f9007660 b5000000/ff00001f"
+    }
+  ]
+}
