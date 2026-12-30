@@ -1,0 +1,57 @@
+{
+  "author": "Apple Inc.",
+  "build": "20H392",
+  "reference": "j71sap",
+  "system": "d20ap",
+  "reference_uuid": "9bec380a3e2839a383f7d8c838a356f9",
+  "system_uuid": "32035564853b388ba1ef2ea354c196e1",
+  "donor": {
+    "board": "j96ap",
+    "build": "19H422",
+    "cache_uuid": "867914564d9737bdbbea4b43f8e4724f"
+  },
+  "images": {
+    "/System/Library/MediaCapture/H6ISP.mediacapture": {
+      "sha256": "98ad8d1a5bb90a0f92003b5c848e649ee6c06076b235dc1f8123bdae44f71855",
+      "bindings": 1136,
+      "rebases": 424,
+      "exports": 643,
+      "bytes": 1441460
+    },
+    "/System/Library/PrivateFrameworks/H6ISPServices.framework/H6ISPServices": {
+      "sha256": "f2deb88a0ff50595393bc8b1d4720fe987d6c3b3bc93ad1341850f5d58fcbccb",
+      "bindings": 109,
+      "rebases": 8,
+      "exports": 39,
+      "bytes": 82892
+    },
+    "/System/Library/VideoProcessors/HDR.videoprocessor": {
+      "sha256": "9376f48ecb594d147ffd390d5c01ebf3099ec5d032df4d4ea9508bab3a19b629",
+      "bindings": 230,
+      "rebases": 90,
+      "exports": 1,
+      "bytes": 207844
+    },
+    "/System/Library/VideoProcessors/SIS.videoprocessor": {
+      "sha256": "64a9999bc2bbd77d8f1972a91a5eabd1b84723410932114b5150d94418022768",
+      "bindings": 326,
+      "rebases": 271,
+      "exports": 1,
+      "bytes": 218228
+    },
+    "/System/Library/VideoDecoders/H264H6.videodecoder": {
+      "sha256": "e5305f9892c9d7558dd7f8102a2d53661697a8584a6def74c9cf91729739c1a5",
+      "bindings": 249,
+      "rebases": 38,
+      "exports": 1,
+      "bytes": 125028
+    },
+    "/System/Library/VideoDecoders/MP4VH6.videodecoder": {
+      "sha256": "e18eeaac0ce8c0e6632a77d6630e0d43a72ab90997c2bce2ed934d63b180eefa",
+      "bindings": 199,
+      "rebases": 36,
+      "exports": 1,
+      "bytes": 102804
+    }
+  }
+}
