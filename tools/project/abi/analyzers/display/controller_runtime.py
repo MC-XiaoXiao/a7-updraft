@@ -144,6 +144,8 @@ def switch_property_names(image,name):
     limit,=(x>>10 & 4095 for x in words if x&0xffc00000==0xf1000000)
     cases=struct.unpack(f'<{limit+1}i',image.read(table,4*(limit+1)))
     base=table_site+8 if image.word(table_site+8)==0x10000008 else table
+    if words[11:13]==(0xf94007eb,0x10000009):  # Darwin 20 reloads the index before ADR x9, #0.
+        base=getter+48
     default=next(getter+4*(j+(x>>5 & (0x3fff if x>>24==0x37 else 0x7ffff)))
                  for j,x in enumerate(words) if x>>24 in (0x54,0x37))
     pointers=[]

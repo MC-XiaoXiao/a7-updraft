@@ -14,7 +14,7 @@ def swap_validation_contract(image, classes, completion_slot=None):
         completion_slot=legacy_completion(image,classes)['entry_slot'] if packed else 249
     slot=completion_slot+1
     parent=pipe['slots'][slot]
-    call=parent+(60 if packed and image.darwin_version.startswith('Darwin Kernel Version 21.') else 68);word=image.word(call)
+    call=parent+(60 if packed and image.darwin_version.startswith(('Darwin Kernel Version 20.', 'Darwin Kernel Version 21.')) else 68);word=image.word(call)
     if word&0xfc000000!=0x94000000:
         raise ValueError('display ABI: common swap active-layer call changed')
     active=resolve(image,branch_target(call,word))
