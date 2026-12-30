@@ -1,0 +1,38 @@
+{
+  "family": "apple.s8000.LSKDIOKit",
+  "require": {
+    "arm64": true,
+    "darwin": [
+      22,
+      23
+    ]
+  },
+  "export_provider": true,
+  "checks": [
+    {
+      "kind": "class",
+      "name": "IOService",
+      "instance_size": 136,
+      "vtable_slots": 168
+    },
+    {
+      "kind": "class",
+      "name": "IOUserClient",
+      "instance_size": 216,
+      "vtable_slots": 186
+    }
+  ],
+  "bindings": {},
+  "slot_maps": {
+    "IOService": {
+      "identity": {
+        "class": "IOService"
+      }
+    },
+    "IOUserClient": {
+      "identity": {
+        "class": "IOUserClient"
+      }
+    }
+  }
+}

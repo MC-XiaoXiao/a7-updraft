@@ -1,0 +1,14 @@
+{
+  "supported_ios": [
+    16,
+    17
+  ],
+  "abi_requires": [
+    "apple.s8000.AppleVXD393"
+  ],
+  "source_units": [
+    {
+      "binary": "AppleVXD393"
+    }
+  ]
+}

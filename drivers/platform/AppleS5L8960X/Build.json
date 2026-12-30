@@ -1,0 +1,14 @@
+{
+  "supported_ios": [
+    16,
+    17
+  ],
+  "abi_requires": [
+    "apple.s8000.AppleS5L8960X"
+  ],
+  "source_units": [
+    {
+      "binary": "AppleS5L8960X"
+    }
+  ]
+}

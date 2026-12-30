@@ -1,0 +1,14 @@
+{
+  "supported_ios": [
+    16,
+    17
+  ],
+  "abi_requires": [
+    "apple.s8000.AppleT7000SmartIO"
+  ],
+  "source_units": [
+    {
+      "binary": "AppleT7000SmartIO"
+    }
+  ]
+}

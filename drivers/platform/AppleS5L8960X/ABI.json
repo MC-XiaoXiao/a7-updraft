@@ -1,0 +1,146 @@
+{
+  "family": "apple.s8000.AppleS5L8960X",
+  "require": {
+    "arm64": true,
+    "darwin": [
+      22,
+      23
+    ]
+  },
+  "export_provider": true,
+  "checks": [
+    {
+      "kind": "class",
+      "name": "IOService",
+      "instance_size": 136,
+      "vtable_slots": 168
+    },
+    {
+      "kind": "class",
+      "name": "AppleARMFunction",
+      "instance_size": 40,
+      "vtable_slots": 17
+    },
+    {
+      "kind": "class",
+      "name": "AppleARMPerformanceController",
+      "instance_size": 1968,
+      "vtable_slots": 241
+    },
+    {
+      "kind": "class",
+      "name": "AppleARMIO",
+      "instance_size": 216,
+      "vtable_slots": 186
+    }
+  ],
+  "bindings": {
+    "__abi_ctor_AppleARMIO": {
+      "provider": "com.apple.driver.AppleARMPlatform",
+      "structor": {
+        "class": "AppleARMIO",
+        "index": 0
+      }
+    },
+    "__abi_dtor_AppleARMIO": {
+      "provider": "com.apple.driver.AppleARMPlatform",
+      "structor": {
+        "class": "AppleARMIO",
+        "index": 1
+      }
+    },
+    "_a7_AppleARMPlatform_5b12608": {
+      "provider": "com.apple.driver.AppleARMPlatform",
+      "raw": true,
+      "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0003f4 aa0103e0 94000000/fc000000 b4000000/ff00001f aa0003f3 aa1403e0 aa1303e1"
+    },
+    "_a7_AppleARMPlatform_5b124d0": {
+      "provider": "com.apple.driver.AppleARMPlatform",
+      "raw": true,
+      "fingerprint": "a9bd57f6 a9014ff4 a9027bfd 910083fd 52805788 72bc0008 11001908 b4000000/ff00001f aa0103f3 b4000001/ff00001f"
+    },
+    "__abi_ctor_AppleARMFunction": {
+      "provider": "com.apple.driver.AppleARMPlatform",
+      "structor": {
+        "class": "AppleARMFunction",
+        "index": 0
+      }
+    },
+    "__abi_dtor_AppleARMFunction": {
+      "provider": "com.apple.driver.AppleARMPlatform",
+      "structor": {
+        "class": "AppleARMFunction",
+        "index": 1
+      }
+    },
+    "__abi_ctor_AppleARMPerformanceController": {
+      "provider": "com.apple.driver.AppleARMPlatform",
+      "structor": {
+        "class": "AppleARMPerformanceController",
+        "index": 0
+      }
+    },
+    "__abi_dtor_AppleARMPerformanceController": {
+      "provider": "com.apple.driver.AppleARMPlatform",
+      "structor": {
+        "class": "AppleARMPerformanceController",
+        "index": 1
+      }
+    },
+    "__ZN16AppleARMFunction10gMetaClassE": {
+      "symbol": "__ZN16AppleARMFunction10gMetaClassE"
+    }
+  },
+  "slot_maps": {
+    "IOService": {
+      "identity": {
+        "class": "IOService"
+      }
+    },
+    "AppleARMFunction": {
+      "identity": {
+        "class": "AppleARMFunction"
+      }
+    },
+    "AppleARMPerformanceController": {
+      "identity": {
+        "class": "AppleARMPerformanceController"
+      }
+    },
+    "AppleARMIO": {
+      "identity": {
+        "class": "AppleARMIO"
+      }
+    }
+  },
+  "sections": [
+    {
+      "bindings": {
+        "_a7_arm_function_key_1": {
+          "var": "_a7_arm_function_key_1"
+        },
+        "_a7_arm_function_key_0": {
+          "var": "_a7_arm_function_key_0"
+        }
+      },
+      "vars": {
+        "_a7_arm_function_key_1": {
+          "sub": [
+            {
+              "binding": "__ZN16AppleARMFunction10gMetaClassE"
+            },
+            8
+          ]
+        },
+        "_a7_arm_function_key_0": {
+          "sub": [
+            {
+              "binding": "__ZN16AppleARMFunction10gMetaClassE"
+            },
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

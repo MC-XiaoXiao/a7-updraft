@@ -1,0 +1,161 @@
+{
+  "family": "apple.s8000.AppleVXD393",
+  "require": {
+    "arm64": true,
+    "darwin": [
+      22,
+      23
+    ]
+  },
+  "export_provider": true,
+  "checks": [
+    {
+      "kind": "class",
+      "name": "IOService",
+      "instance_size": 136,
+      "vtable_slots": 168
+    },
+    {
+      "kind": "class",
+      "name": "IOUserClient",
+      "instance_size": 216,
+      "vtable_slots": 186
+    }
+  ],
+  "bindings": {
+    "__mh_execute_header": {
+      "symbol": "__mh_execute_header"
+    },
+    "_a7_IOSurface_5f011a4": {
+      "provider": "com.apple.iokit.IOSurface",
+      "raw": true,
+      "fingerprint": "a9bd57f6 a9014ff4 a9027bfd 910083fd aa0203f5 aa0103f6 aa0003f4 aa0203e1 94000000/fc000000 aa0003f3"
+    },
+    "_a7_IOSurface_5f07d78": {
+      "provider": "com.apple.iokit.IOSurface",
+      "raw": true,
+      "variants": [
+        {"darwin": 22, "fingerprint": "a9bf7bfd 910003fd aa0003e8 f9400800 b4000000/ff00001f b9004901 aa0803e1 94000000/fc000000 52800000 14000000/fc000000"},
+        {"darwin": 23, "fingerprint": "a9bf7bfd 910003fd aa0003e8 f9400800 b40000c0 b9004901 aa0803e1 94000000/fc000000 52800000 14000000/fc000000 52805780 72bc0000 a8c17bfd d65f03c0 a9bf7bfd 910003fd aa0003e8"}
+      ]
+    },
+    "_a7_IOSurface_5efb3d8": {
+      "provider": "com.apple.iokit.IOSurface",
+      "raw": true,
+      "fingerprint": "d100c3ff a9014ff4 a9027bfd 910083fd aa0603e8 aa0503e6 aa0403e5 aa0303e4 aa0203e3 aa0103f3"
+    },
+    "_a7_IOSurface_5ef7e24": {
+      "provider": "com.apple.iokit.IOSurface",
+      "raw": true,
+      "variants": [
+        {"darwin": 22, "fingerprint": "d10103ff a90157f6 a9024ff4 a9037bfd 9100c3fd aa0203f5 aa0103f4 aa0003f3 f9404000 94000000/fc000000 36080014/fff8001f f9402268 b4000008/ff00001f f9404260 94000000/fc000000 52805980"},
+        {"darwin": 23, "fingerprint": "d10103ff a90157f6 a9024ff4 a9037bfd 9100c3fd aa0203f5 aa0103f4 aa0003f3 f9402800 94000000/fc000000 36080114 f9401e68 b40000c8 f9402a60 94000000/fc000000"}
+      ]
+    },
+    "_a7_IOSurface_5ef82a8": {
+      "provider": "com.apple.iokit.IOSurface",
+      "raw": true,
+      "variants": [
+        {"darwin": 22, "fingerprint": "d10103ff a90157f6 a9024ff4 a9037bfd 9100c3fd aa0203f5 aa0103f4 aa0003f3 f9404000 94000000/fc000000 37000014/fff8001f b9408e68 34000008/ff00001f 51000508 b9008e68 f9406268"},
+        {"darwin": 23, "fingerprint": "d10103ff a90157f6 a9024ff4 a9037bfd 9100c3fd aa0203f5 aa0103f4 aa0003f3 f9402800 94000000/fc000000 370003f4 b9421e68 340006c8 51000508 b9021e68"}
+      ]
+    },
+    "_a7_IOSurface_5efa3b0": {
+      "provider": "com.apple.iokit.IOSurface",
+      "raw": true,
+      "variants": [
+        {"darwin": 22, "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0003f3 f9404000 94000000/fc000000 39409268 34000008/ff00001f aa1303e0 94000000/fc000000"},
+        {"darwin": 23, "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0003f3 f9402800 94000000/fc000000 394ec268 36280128 aa1303e0 94000000/fc000000 b943b268"}
+      ]
+    },
+    "_a7_IOSurface_5efa40c": {
+      "provider": "com.apple.iokit.IOSurface",
+      "raw": true,
+      "variants": [
+        {"darwin": 22, "fingerprint": "37000001/fff8001f a9be4ff4 a9017bfd 910043fd aa0003f3 52800021 52800022 94000000/fc000000 f9406268 b9401109"},
+        {"darwin": 23, "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0103f4 aa0003f3 f9402800 94000000/fc000000 37000174 f940be68 b9400d09 11000529 b9000d09"}
+      ]
+    },
+    "_a7_IOSurface_5ef8dbc": {
+      "provider": "com.apple.iokit.IOSurface",
+      "raw": true,
+      "variants": [
+        {"darwin": 22, "fingerprint": "f9401c00 d65f03c0 f9401c00 d65f03c0 a9bf7bfd 910003fd f9406408 b940d009 52800a0a 9b0a2129"},
+        {"darwin": 23, "fingerprint": "f9401800 d65f03c0 f9401800 d65f03c0 a9bf7bfd 910003fd f940c008 b9418809 5280070a 9b0a2129"}
+      ]
+    },
+    "_a7_IOSurface_5ef8f04": {
+      "provider": "com.apple.iokit.IOSurface",
+      "raw": true,
+      "variants": [
+        {"darwin": 22, "fingerprint": "a9bf7bfd 910003fd f9406408 b4000008/ff00001f b940b009 6b01013f 54000009/ff00001f b940d009 52800a0a 9b0a2129 eb080129 54000003/ff00001f d360fd2a b500000a/ff00001f 52800a0b 9bab282a eb2ac15f 54000001/ff00001f 1101414b 6b09017f 54000008/ff00001f ab0a0108 1a9f37ea 93400149 ca0a012a b500000a/ff00001f b7f80009/fff8001f 91005108 14000000/fc000000 34000001/ff00001f 52800000 14000000/fc000000"},
+        {"darwin": 23, "fingerprint": "b7f80269 9100a108 14000000/fc000000 34000061 d2800000 14000000/fc000000 91024008 f9400100 a8c17bfd d65f03c0", "offset": -124}
+      ]
+    },
+    "_a7_IOSurface_5ef8f40": {
+      "provider": "com.apple.iokit.IOSurface",
+      "raw": true,
+      "variants": [
+        {"darwin": 22, "fingerprint": "a9bf7bfd 910003fd f9406408 b4000008/ff00001f b940b009 6b01013f 54000009/ff00001f b940d009 52800a0a 9b0a2129 eb080129 54000003/ff00001f d360fd2a b500000a/ff00001f 52800a0b 9bab282a eb2ac15f 54000001/ff00001f 1101414b 6b09017f 54000008/ff00001f ab0a0108 1a9f37ea 93400149 ca0a012a b500000a/ff00001f b6f80009/fff8001f 90000000/9f00001f 91000000/ffc003ff 94000000/fc000000 34000001/ff00001f 52800000"},
+        {"darwin": 23, "fingerprint": "b6f80109 90000000/9f00001f 91353000 94000000/fc000000 34000061 d2800000 14000000/fc000000 91016008 f9400100 a8c17bfd d65f03c0", "offset": -124}
+      ]
+    },
+    "_a7_IOSurface_5ef8e00": {
+      "provider": "com.apple.iokit.IOSurface",
+      "raw": true,
+      "variants": [
+        {"darwin": 22, "fingerprint": "b940a400 d65f03c0 b9400c00 d65f03c0 b9409000 d65f03c0 b9409400 d65f03c0 b940a000 d65f03c0"},
+        {"darwin": 23, "fingerprint": "b9408000 d65f03c0 b9401000 d65f03c0 f9402c00 d65f03c0 f9403000 d65f03c0 f9403c00 d65f03c0"}
+      ]
+    },
+    "_a7_IOSurface_5ef8f78": {
+      "provider": "com.apple.iokit.IOSurface",
+      "raw": true,
+      "variants": [
+        {"darwin": 22, "fingerprint": "a9bf7bfd 910003fd f9406408 b4000008/ff00001f b940b009 6b01013f 54000009/ff00001f b940d009 52800a0a 9b0a2129 eb080129 54000003/ff00001f d360fd2a b500000a/ff00001f 52800a0b 9bab282a eb2ac15f 54000001/ff00001f 1101414b 6b09017f 54000008/ff00001f ab0a0108 1a9f37ea 93400149 ca0a012a b500000a/ff00001f b7f80009/fff8001f 91001108 14000000/fc000000 34000001/ff00001f 52800000 14000000/fc000000"},
+        {"darwin": 23, "fingerprint": "b7f80269 91002108 14000000/fc000000 34000061 d2800000 14000000/fc000000 91018008 f9400100 a8c17bfd d65f03c0", "offset": -124}
+      ]
+    },
+    "_a7_IOSurface_5ef8ecc": {
+      "provider": "com.apple.iokit.IOSurface",
+      "raw": true,
+      "variants": [
+        {"darwin": 22, "fingerprint": "a9bf7bfd 910003fd f9406408 b4000008/ff00001f b940b009 6b01013f 54000009/ff00001f b940d009 52800a0a 9b0a2129 eb080129 54000003/ff00001f d360fd2a b500000a/ff00001f 52800a0b 9bab282a eb2ac15f 54000001/ff00001f 1101414b 6b09017f 54000008/ff00001f ab0a0108 1a9f37ea 93400149 ca0a012a b500000a/ff00001f b7f80009/fff8001f b9400d00 14000000/fc000000 34000001/ff00001f 52800000 14000000/fc000000"},
+        {"darwin": 23, "fingerprint": "b7f80269 91006108 14000000/fc000000 34000061 d2800000 14000000/fc000000 9101e008 f9400100 a8c17bfd d65f03c0", "offset": -124}
+      ]
+    },
+    "_a7_IOSurface_5ef8dc4": {
+      "provider": "com.apple.iokit.IOSurface",
+      "raw": true,
+      "variants": [
+        {"darwin": 22, "fingerprint": "f9401c00 d65f03c0 a9bf7bfd 910003fd f9406408 b940d009 52800a0a 9b0a2129 eb080129 54000003/ff00001f"},
+        {"darwin": 23, "fingerprint": "f9401800 d65f03c0 a9bf7bfd 910003fd f940c008 b9418809 5280070a 9b0a2129"}
+      ]
+    },
+    "_a7_IOSurface_5ef902c": {
+      "provider": "com.apple.iokit.IOSurface",
+      "raw": true,
+      "variants": [
+        {"darwin": 22, "fingerprint": "a9bf7bfd 910003fd f9406408 b4000008/ff00001f b940b009 6b01013f 54000009/ff00001f b940d009 52800a0a 9b0a2129 eb080129 54000003/ff00001f d360fd2a b500000a/ff00001f 52800a0b 9bab282a eb2ac15f 54000001/ff00001f 1101414b 6b09017f 54000008/ff00001f ab0a0108 1a9f37ea 93400149 ca0a012a b500000a/ff00001f b7f80009/fff8001f 91004108 14000000/fc000000 34000001/ff00001f 52800000 14000000/fc000000"},
+        {"darwin": 23, "fingerprint": "b7f80269 91008108 14000000/fc000000 34000061 d2800000 14000000/fc000000 9101a008 f9400100 a8c17bfd d65f03c0", "offset": -124}
+      ]
+    },
+    "_a7_IOSurface_5efadd8": {
+      "provider": "com.apple.iokit.IOSurface",
+      "raw": true,
+      "fingerprint": "ea28003f 1a9f17e0 d65f03c0 d10143ff a9015ff8 a90257f6 a9034ff4 a9047bfd 910103fd aa0103f3"
+    }
+  },
+  "slot_maps": {
+    "IOService": {
+      "identity": {
+        "class": "IOService"
+      }
+    },
+    "IOUserClient": {
+      "identity": {
+        "class": "IOUserClient"
+      }
+    }
+  }
+}

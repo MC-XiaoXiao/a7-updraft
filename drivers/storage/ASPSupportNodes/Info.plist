@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>ASPSupportNodes</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright © 2012 Apple Inc. All rights reserved.</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>OSBundleCompatibleVersion</key>
+	<string>1.0.0</string>
+	<key>CFBundleExecutable</key>
+	<string>ASPSupportNodes</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.apple.driver.ASPSupportNodes</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>ASPBlockStorage</key>
+		<dict>
+			<key>IOClass</key>
+			<string>ASPBlockStorage</string>
+			<key>IOMatchCategory</key>
+			<string>ASPBlockStorage</string>
+			<key>IOProviderClass</key>
+			<string>ASPStorage</string>
+			<key>Protocol Characteristics</key>
+			<dict>
+				<key>Physical Interconnect Location</key>
+				<string>Internal</string>
+			</dict>
+		</dict>
+		<key>ASPEffaceable</key>
+		<dict>
+			<key>IOClass</key>
+			<string>ASPEffaceable</string>
+			<key>IOMatchCategory</key>
+			<string>ASPEffaceable</string>
+			<key>IOProviderClass</key>
+			<string>ASPStorage</string>
+			<key>Protocol Characteristics</key>
+			<dict>
+				<key>Physical Interconnect Location</key>
+				<string>Internal</string>
+			</dict>
+		</dict>
+		<key>ASPNVRAM</key>
+		<dict>
+			<key>IOClass</key>
+			<string>ASPNVRAM</string>
+			<key>IOProviderClass</key>
+			<string>ASPStorage</string>
+			<key>IOMatchCategory</key>
+			<string>ASPNVRAM</string>
+		</dict>
+		<key>ASPDiagnostic</key>
+		<dict>
+			<key>IOClass</key>
+			<string>ASPDiagnostic</string>
+			<key>IOProviderClass</key>
+			<string>ASPStorage</string>
+			<key>IOMatchCategory</key>
+			<string>ASPDiagnostic</string>
+		</dict>
+		<key>ASPFirmware</key>
+		<dict>
+			<key>IOClass</key>
+			<string>ASPFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>ASPFirmware</string>
+			<key>IOProviderClass</key>
+			<string>ASPStorage</string>
+			<key>Protocol Characteristics</key>
+			<dict>
+				<key>Physical Interconnect Location</key>
+				<string>Internal</string>
+			</dict>
+		</dict>
+		<key>ASPSEPNotifier</key>
+		<dict>
+			<key>IOClass</key>
+			<string>ASPSEPNotifier</string>
+			<key>IOProviderClass</key>
+			<string>AppleSEPManager</string>
+			<key>IOMatchCategory</key>
+			<string>ASPSEPNotifier</string>
+		</dict>
+		<key>ASPStorage</key>
+		<dict>
+			<key>IOClass</key>
+			<string>ASPStorage</string>
+			<key>IOProviderClass</key>
+			<string>RTBuddyEndpointService</string>
+			<key>AppleNANDStatus</key>
+			<string>Initializing</string>
+			<key>IONameMatch</key>
+			<string>ANSEndpoint1</string>
+			<key>Physical Interconnect Location</key>
+			<string>Internal</string>
+		</dict>
+		<key>ASPPanicLog</key>
+		<dict>
+			<key>IOClass</key>
+			<string>ASPPanicLog</string>
+			<key>IOMatchCategory</key>
+			<string>ASPPanicLog</string>
+			<key>IOProviderClass</key>
+			<string>ASPStorage</string>
+			<key>Protocol Characteristics</key>
+			<dict>
+				<key>Physical Interconnect Location</key>
+				<string>Internal</string>
+			</dict>
+		</dict>
+		<key>ASPLLBFirmware</key>
+		<dict>
+			<key>IOClass</key>
+			<string>ASPLLBFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>ASPLLBFirmware</string>
+			<key>IOProviderClass</key>
+			<string>ASPStorage</string>
+			<key>Protocol Characteristics</key>
+			<dict>
+				<key>Physical Interconnect Location</key>
+				<string>Internal</string>
+			</dict>
+		</dict>
+	</dict>
+	<key>OSBundleLibraries</key>
+	<dict>
+		<key>com.apple.kpi.bsd</key>
+		<string>8.0</string>
+		<key>com.apple.driver.AppleARMPlatform</key>
+		<string>1.0.0</string>
+		<key>com.apple.driver.IOSlaveProcessor</key>
+		<string>1.0</string>
+		<key>com.apple.driver.AppleNANDConfigAccess</key>
+		<string>1.0.0</string>
+		<key>com.apple.driver.RTBuddy</key>
+		<string>1.0</string>
+		<key>com.apple.kpi.libkern</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.unsupported</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.iokit</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.mach</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.private</key>
+		<string>8.0</string>
+		<key>com.apple.iokit.EncryptedBlockStorage</key>
+		<string>1.0.0</string>
+		<key>com.apple.iokit.IOCryptoAcceleratorFamily</key>
+		<string>1.0.0</string>
+		<key>com.apple.iokit.IOHIDFamily</key>
+		<string>1.0</string>
+		<key>com.apple.iokit.IOStorageFamily</key>
+		<string>1.5</string>
+	</dict>
+	<key>MinimumOSVersion</key>
+	<string>16.0</string>
+</dict>
+</plist>
