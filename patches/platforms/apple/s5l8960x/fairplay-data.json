@@ -2,20 +2,6 @@
   "bundle": "com.apple.driver.FairPlayIOKit",
   "section": "__TEXT_EXEC/__text",
   "kind": "FairPlay-opaque-branch-padding",
-  "20H392": {
-    "source": "J71sAP 20H392 __TEXT_EXEC,__text",
-    "evidence": "SHA256 over ordered little-endian triples of section offset, unconditional B/BR and opaque word. No direct branch enters a gap. Each following instruction decodes on ARMv8-A.",
-    "com.apple.driver.FairPlayIOKit": {
-      "text_size": 1377296,
-      "count": 1230,
-      "sha256": "4c6b5cbe6a1e2c4935e46f94b398f9fb8d12579f9e2cfd3837341d0dc4bef850"
-    },
-    "com.apple.driver.ASIOKit": {
-      "text_size": 207988,
-      "count": 126,
-      "sha256": "1c768c3681976f48d09c93a09745ec0842bbdf7334ab892e3004c6415507a7f7"
-    }
-  },
   "layouts": [
     {
       "source": "J96 17H35 ARM64 native kernelcache",

@@ -16,7 +16,6 @@ import argparse
 import collections
 import ctypes as C
 import ctypes.util
-import hashlib
 import importlib.util
 import json
 import os
@@ -386,31 +385,9 @@ def native_encoding_constraints(blob, bundle, ios_major):
     return sorted(result)
 
 
-def stock_padding(blob, bundle, build='20H392'):
-    """Bind every stock opaque word to its section offset and preceding branch."""
-    profile = json.loads(FAIRPLAY_DATA.read_text())[build][bundle]
-    if len(blob) != profile['text_size']:
-        return []
-    baseline = Decoder()
-    entries = direct_entries(blob)
-    gaps = [off for off in range(4, len(blob) - 4, 4)
-            if branch_gap(blob, off, baseline) and off not in entries
-            and not baseline.decode(struct.unpack_from('<I', blob, off)[0])]
-    digest = hashlib.sha256()
-    for off in gaps:
-        digest.update(struct.pack('<I', off))
-        digest.update(blob[off-4:off+4])
-    require(len(gaps) == profile['count'] and digest.hexdigest() == profile['sha256'],
-            f'{bundle}: {build} branch padding differs')
-    return [(off, 4, 'stock-branch-gap') for off in gaps]
-
-
 def known_data(blob, bundle, address=0, *, ios_major=None):
     """Exact complete constant vectors, never arbitrary undecodable-word skips."""
     generic = generic_code_data(blob, address)
-    if ios_major in (16, 17) and bundle in ('com.apple.driver.FairPlayIOKit', 'com.apple.driver.ASIOKit'):
-        build = '21H16' if ios_major == 17 else '20H392'
-        return sorted(generic + stock_padding(blob, bundle, build))
     if ios_major in (16, 17):
         # The Libm scalar LDR and three LD1s consume 8 + 32 + 32 + 16 bytes.
         # IOAudioCodecs places its literal pools immediately after RET.
@@ -568,7 +545,7 @@ def scan(data, images, source=None):
                 word = struct.unpack_from('<I', blob, off)[0]
                 if baseline.decode(word):
                     continue
-                if ios_major != 16 and source and branch_gap(blob, off, baseline):
+                if source and branch_gap(blob, off, baseline):
                     if provider is None:
                         provider = ProviderImage(source)
                     if bundle in provider.kexts:
@@ -751,7 +728,7 @@ def audit_source(data, kernel, images, original, source_meta, source_kexts, loca
                         if baseline.decode(word):
                             continue
                         site = (bundle, target['vm']+relative)
-                        if ios_major != 16 and branch_gap(blob, relative, baseline):
+                        if branch_gap(blob, relative, baseline):
                             if entries is None:
                                 entries = direct_entries(blob)
                             dest = images[bundle].offset(site[1]-4, 8)
