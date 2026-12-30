@@ -1,0 +1,6 @@
+{
+  "supported_ios": [16, 17],
+  "cflags_by_ios": {"16": ["-isystem", "{headers}", "-isystem", "{private_headers}"], "17": ["-isystem", "{headers}", "-isystem", "{private_headers}"]},
+  "abi_requires": ["apple.io80211"],
+  "source_units": [{"binary": "IO80211Family"}, "IO80211InterfaceProperties.cpp", "Apple80211IOCtl22.cpp"]
+}
