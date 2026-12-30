@@ -1,8 +1,16 @@
 {
+  "cflags_by_ios": {"16": ["-isystem", "{headers}", "-isystem", "{private_headers}"], "17": ["-isystem", "{headers}", "-isystem", "{private_headers}"]},
+  "native_libraries": ["com.apple.driver.AppleH7ADBE0"],
+  "native_library_replacements_by_ios": {
+    "16": {"com.apple.driver.AppleH7ADBE0": "com.apple.driver.AppleH8ADBE0"},
+    "17": {"com.apple.driver.AppleH7ADBE0": "com.apple.driver.AppleMobileDispH9P"}
+  },
   "abi_requires": ["apple.display_transport", "apple.mobile_graphics"],
   "additional_native_libraries_by_ios": {
     "14": ["com.apple.iokit.IOSurface"],
-    "15": ["com.apple.iokit.IOSurface"]
+    "15": ["com.apple.iokit.IOSurface"],
+    "16": ["com.apple.iokit.IOSurface"],
+    "17": ["com.apple.iokit.IOSurface"]
   },
   "vtable_checks": {
     "IOService": "IOService",

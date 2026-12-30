@@ -22,6 +22,9 @@ private:
 public:
     void free() override;
     OSObject *getProperty(const char *) const override;
+#if BASEBAND_HSIC_COPY_PROPERTY
+    OSObject *copyProperty(const char *) const override;
+#endif
     bool start(IOService *) override;
     void stop(IOService *) override;
     IOWorkLoop *getWorkLoop() const override;

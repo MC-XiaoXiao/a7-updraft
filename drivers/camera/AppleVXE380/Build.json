@@ -1,12 +1,13 @@
 {
+  "cflags_by_ios": {"16": ["-isystem", "{headers}", "-isystem", "{private_headers}"], "17": ["-isystem", "{headers}", "-isystem", "{private_headers}"]},
   "abi_requires": [
     "apple.iosurface"
   ],
   "vtable_checks": {
     "IOService": "IOService",
     "IOUserClient": "IOUserClient",
-    "AppleVXE380Driver": "AppleAVEDriver",
-    "AppleVXE380UserClient": "AppleAVEUserClient"
+    "AppleVXE380Driver": "AppleVXE380Driver",
+    "AppleVXE380UserClient": "AppleVXE380UserClient"
   },
   "source_units": [
     "Bitstream.cpp",

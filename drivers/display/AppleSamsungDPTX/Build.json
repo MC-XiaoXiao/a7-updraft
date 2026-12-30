@@ -1,4 +1,5 @@
 {
+  "cflags_by_ios": {"16": ["-isystem", "{headers}", "-isystem", "{private_headers}"], "17": ["-isystem", "{headers}", "-isystem", "{private_headers}"]},
   "abi_requires": ["apple.dptx"],
   "native_libraries": [
     "com.apple.driver.AppleANXDPTX"

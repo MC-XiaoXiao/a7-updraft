@@ -1,0 +1,12 @@
+{
+  "source_dir": ".",
+  "programs": {
+    "A7CaptureKeys.dylib": {
+      "sources": ["A7CaptureKeys.m"],
+      "ldflags": [
+        "-dynamiclib", "-Wl,-platform_version,ios,{ios},{sdk},-adhoc_codesign",
+        "-Wl,-install_name,/usr/lib/A7CaptureKeys.dylib", "-framework", "Foundation"
+      ]
+    }
+  }
+}

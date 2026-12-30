@@ -1,5 +1,5 @@
 /* Reconstructed from Apple Inc., N51/16H88 SoC profile routing.
- * Native helper backends come exclusively from the selected iOS 13 image.
+ * H9P supplies the generic parents for the source H6 and V1 factories.
  */
 #include "A7Profile.h"
 #include "H6Driver.h"
@@ -61,3 +61,8 @@ uint32_t N51A7Profile::blockIndex(uint32_t type) {
     return type<sizeof(regions)/sizeof(regions[0]) ? regions[type] : UINT32_MAX;
 }
 uint32_t N51A7Profile::clockIndex(uint32_t type) { return type==11 ? 1 : UINT32_MAX; }
+
+#ifdef N51_SOURCE_H4_BACKENDS
+#include "DitherDriverH6.h"
+#include "DPBDriverV1.h"
+#endif

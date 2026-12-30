@@ -6,6 +6,9 @@
 #include "VXESurfaceLayout.h"
 class IOSurface : public OSObject {
 public:
+#ifdef VXE_SURFACE_ID_OFFSET
+    UInt32 reserved12;
+#endif
     UInt32 nativeSurfaceID;
     UInt32 getID() const { return nativeSurfaceID; }
     using FenceCallback = void (*)(void *, UInt64, IOSurface *, IOReturn);
@@ -13,8 +16,13 @@ public:
     void releaseSurface() { release(); }
     IOReturn lockSurface(UInt32, UInt32 *) asm("_n51_vxe_surface_lock");
     IOReturn unlockSurface(UInt32, UInt32 *) asm("_n51_vxe_surface_unlock");
-    UInt32 getPlaneOffset(UInt32) asm("_n51_vxe_surface_plane_offset");
-    UInt32 getPlaneBytesPerRow(UInt32) asm("_n51_vxe_surface_bytes_per_row");
+#ifdef VXE_SURFACE_ID_OFFSET
+    using PlaneValue = UInt64;
+#else
+    using PlaneValue = UInt32;
+#endif
+    PlaneValue getPlaneOffset(UInt32) asm("_n51_vxe_surface_plane_offset");
+    PlaneValue getPlaneBytesPerRow(UInt32) asm("_n51_vxe_surface_bytes_per_row");
     IOReturn deviceLockSurface(UInt32) asm("_n51_vxe_surface_device_lock");
     IOReturn deviceUnlockSurface(UInt32) asm("_n51_vxe_surface_device_unlock");
     UInt32 createWriteFence(OSObject **, UInt32, UInt32, FenceCallback, void *, UInt64, UInt8)
@@ -123,7 +131,11 @@ static_assert(sizeof(IOSurface) == 984, "17H35 borrowed surface");
 #endif
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
+#ifdef VXE_SURFACE_ID_OFFSET
+static_assert(__builtin_offsetof(IOSurface, nativeSurfaceID) == VXE_SURFACE_ID_OFFSET, "AVE surface ID");
+#else
 static_assert(__builtin_offsetof(IOSurface, nativeSurfaceID) == 12, "AVE surface ID");
+#endif
 #pragma clang diagnostic pop
 class AppleARMIODevice : public IOService {
     OSDeclareDefaultStructors(AppleARMIODevice)

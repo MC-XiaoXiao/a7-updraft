@@ -756,8 +756,8 @@ ep_out_recv(struct endpoint_state *ep) {
     // Set the registers.
     reg_write(rDOEPDMA(ep->n), ep->xfer_dma_phys + dma_offset);
     reg_write(rDOEPTSIZ(ep->n), (packet_count << 19) | hw_xfer_size);
-    // Only cnak if we're receiving data.
-    reg_or(rDOEPCTL(ep->n), (ep->in_flight == RECV_DATA ? 0x84000000 : 0x80000000));
+    // Clear NAK only when receiving OUT data; otherwise set NAK so only SETUP packets are accepted.
+    reg_or(rDOEPCTL(ep->n), (ep->in_flight == RECV_DATA ? 0x84000000 : 0x88000000));
 }
 
 // When a SETUP packet is received on EP 0 OUT, call this routine to receive a pointer to it. The
@@ -1150,37 +1150,6 @@ usb_set_address(uint8_t address) {
     dcfg = (dcfg & ~0x7f0) | (((uint32_t) address << 4) & 0x7f0);
     reg_write(rDCFG, dcfg);
 }
-static void
-usb_reset(void) {
-    USB_DEBUG(USB_DEBUG_FUNC, "Reset");
-    usb_configuration = 0;
-    ep_abort(&ep0_in);
-    //ep_abort(&ep0_out);
-    ep_abort(&ep1_in);
-    //ep_abort(&ep2_out);
-    usb_set_address(0);
-    reg_write(rDOEPMSK, 0);
-    reg_write(rDIEPMSK, 0);
-    reg_write(rDAINTMSK, 0);
-    reg_write(rDIEPINT(0), 0x1f);
-    reg_write(rDOEPINT(0), 0xf);
-    reg_write(rGRXFSIZ,    0x0000021b);
-    reg_write(rGNPTXFSIZ,  0x0010021b);    //   64 bytes
-    reg_write(rDTXFSIZ(1), 0x0040022b);    //  256 bytes
-    reg_write(rDTXFSIZ(2), 0x0100026b);    // 1024 bytes
-    reg_write(rDTXFSIZ(3), 0x0100036b);    // 1024 bytes
-    reg_write(rDTXFSIZ(4), 0x0100046b);    // 1024 bytes
-    reg_write(rDOEPCTL(0), 0);
-    reg_write(rDIEPCTL(0), 0);
-    reg_or(rGINTMSK, 0xc0000);
-    reg_write(rDOEPMSK, 0xd);
-    reg_write(rDIEPMSK, 0xd);
-    reg_write(rDAINTMSK, 0);
-    ep_out_activate(&ep0_out, /*0,*/ 0, EP0_MAX_PACKET_SIZE);
-    ep_in_activate(&ep0_in, /*0,*/ 0, EP0_MAX_PACKET_SIZE, 0);
-    ep_out_recv(&ep0_out);
-}
-
 // ---- USB transfer API --------------------------------------------------------------------------
 
 // This holds state for a pair of IN/OUT Control endpoints to manage a control transfer.
@@ -1208,6 +1177,48 @@ static struct control_transfer_state ep0;
 // State for other endpoints.
 struct transfer_state ep1;
 struct transfer_state ep2;
+
+static void
+usb_reset(void) {
+    USB_DEBUG(USB_DEBUG_FUNC, "Reset");
+    usb_configuration = 0;
+    ep_abort(&ep0_in);
+    //ep_abort(&ep0_out);
+    ep0_out.transfer_size = 0;
+    ep0_out.transferred = 0;
+    ep0_out.in_flight = 0;
+    ep0.setup_packet_pending = false;
+    ep0.data_out_stage_callback = NULL;
+    ep0.status_out_stage_callback = NULL;
+    ep_abort(&ep1_in);
+    //ep_abort(&ep2_out);
+    ep2_out.transfer_size = 0;
+    ep2_out.transferred = 0;
+    ep2_out.in_flight = 0;
+    ep1.in_transfer_done = NULL;
+    ep2.out_transfer_done = NULL;
+    usb_set_address(0);
+    reg_write(rDOEPMSK, 0);
+    reg_write(rDIEPMSK, 0);
+    reg_write(rDAINTMSK, 0);
+    reg_write(rDIEPINT(0), reg_read(rDIEPINT(0)));
+    reg_write(rDOEPINT(0), reg_read(rDOEPINT(0)));
+    reg_write(rGRXFSIZ,    0x0000021b);
+    reg_write(rGNPTXFSIZ,  0x0010021b);    //   64 bytes
+    reg_write(rDTXFSIZ(1), 0x0040022b);    //  256 bytes
+    reg_write(rDTXFSIZ(2), 0x0100026b);    // 1024 bytes
+    reg_write(rDTXFSIZ(3), 0x0100036b);    // 1024 bytes
+    reg_write(rDTXFSIZ(4), 0x0100046b);    // 1024 bytes
+    reg_write(rDOEPCTL(0), 0);
+    reg_write(rDIEPCTL(0), 0);
+    reg_or(rGINTMSK, 0xc0000);
+    reg_write(rDOEPMSK, 0xd);
+    reg_write(rDIEPMSK, 0xd);
+    reg_write(rDAINTMSK, 0);
+    ep_out_activate(&ep0_out, /*0,*/ 0, EP0_MAX_PACKET_SIZE);
+    ep_in_activate(&ep0_in, /*0,*/ 0, EP0_MAX_PACKET_SIZE, 0);
+    ep_out_recv(&ep0_out);
+}
 
 // You may try to send more data than was requested, but the request will be truncated to the size
 // requested by the host.
@@ -1529,6 +1540,11 @@ ep0_out_interrupt(void) {
             // After an OUT control transfer with data completes, we get a zero-length OUT DATA
             // with DOEPINT 0x21 (stsphsercvd | xfercompl). This is expected, don't stall.
             USB_DEBUG(USB_DEBUG_STAGE, "STATUS IN done");
+        } else if (ep0_out.in_flight != RECV_DATA) {
+            // DWC2 v2.72a polled DMA can assert DOEPINT0.xfercompl before SetUp latches
+            // or after stsphsercvd was cleared on an earlier poll. Do not parse it as
+            // DATA/STATUS OUT; ep_out_recv() below re-arms EP0 OUT with SNAK.
+            USB_DEBUG(USB_DEBUG_STAGE, "EP0 OUT xfercompl while idle");
         } else {
             // This packet is part of the DATA OUT stage or STATUS OUT stage.
             bool done = ep_out_recv_data_done(&ep0_out);
@@ -1664,14 +1680,17 @@ usb_ep_interrupt(void) {
     if (daint != 0) {
         USB_DEBUG(USB_DEBUG_INTR, "[%u] DAINT %x", USB_DEBUG_ITERATION, daint);
     }
+    if (daint & (1 << (16 + 0))) {
+        ep0_out_interrupt();
+        if (usb_failed) return;
+    }
     if (daint & (1 << (0))) {
         ep0_in_interrupt();
+        if (usb_failed) return;
     }
     if (daint & (1 << (1))) {
         ep1_in_interrupt();
-    }
-    if (daint & (1 << (16 + 0))) {
-        ep0_out_interrupt();
+        if (usb_failed) return;
     }
     if (daint & (1 << (16 + 2))) {
         ep2_out_interrupt();
