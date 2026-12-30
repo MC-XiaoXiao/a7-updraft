@@ -1,9 +1,13 @@
 #include "AGXG3RenderTargetMemory.h"
+#if AGX_IOGPU_FAMILY
+#include "AGXG3IOGPU.h"
+#else
 #include "AGXG3Accelerator.h"
 #include "AGXG3Resource.h"
-#include "AGXG3WorkBindings.h"
 #include "IOAccel13Shared.h"
 #include "IOAccel13EventMachine.h"
+#endif
+#include "AGXG3WorkBindings.h"
 #include <IOKit/IOLib.h>
 
 OSDefineMetaClassAndStructors(AGXG3RenderTargetMemory, OSObject)
@@ -61,7 +65,7 @@ AGXG3ContextWaitList *AGXG3RenderTargetMemory::acquireFrame(
         while (capacity < 16 * required)
             capacity *= 2;
         main_capacity = capacity;
-        main_resource = AGXG3Resource::newKernelResource(accelerator, shared,
+        main_resource = AGXG3WorkResource::newKernelResource(accelerator, shared,
             capacity, 0x200003, 0, accelerator->commandBufferCacheMode());
         if (!main_resource) {
             main_capacity = 0;
@@ -108,7 +112,7 @@ UInt64 AGXG3RenderTargetMemory::auxiliaryBuffer(UInt32 index)
         buffer.resource = nullptr;
         buffer.capacity = buffer.cpu = 0;
     }
-    buffer.resource = AGXG3Resource::newKernelResource(accelerator, shared,
+    buffer.resource = AGXG3WorkResource::newKernelResource(accelerator, shared,
         auxiliary_bytes, 3, 0, accelerator->commandBufferCacheMode());
     if (!buffer.resource)
         return 0;

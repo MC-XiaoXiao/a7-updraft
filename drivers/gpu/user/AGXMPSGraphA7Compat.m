@@ -77,6 +77,13 @@ static void compileFunction(id compiler, SEL selector, id function, id framework
 
 static BOOL supportsMPSFamily(id device, SEL selector, MTLGPUFamily family)
 {
+#if AGX_TARGET_IOGPU
+    // 20H392 CoreImage uses supportsFamily: exclusively. Share the hook so
+    // the MPS caller address remains the actual return PC.
+    extern void agx_a7_install_coreimage_compatibility(void);
+    if (family == MTLGPUFamilyApple1 || family == MTLGPUFamilyApple2)
+        agx_a7_install_coreimage_compatibility();
+#endif
     if (family == MTLGPUFamilyApple2) {
         uintptr_t caller = (uintptr_t)__builtin_return_address(0);
         // Metal's own capability queries cannot be the MPSCore factory gate.
@@ -91,7 +98,13 @@ static BOOL supportsMPSFamily(id device, SEL selector, MTLGPUFamily family)
                     "_ZN9MPSDevice12GetMPSDeviceEPU19objcproto9MTLDevice11objc_object");
                 dlclose(core);
                 // The lowest family query selects the native A8 implementation.
-#if AGX_TARGET_HAS_METAL24
+#if AGX_TARGET_IOS17
+                // 21H16 GetMPSDevice +0xb44 loads Apple2 before supportsFamily:.
+                const uintptr_t apple2Return = 0xb4c;
+#elif AGX_TARGET_IOGPU
+                // 20H392 GetMPSDevice + 0x3c0 loads Apple2, then calls supportsFamily:.
+                const uintptr_t apple2Return = 0x3c8;
+#elif AGX_TARGET_HAS_METAL24
                 const uintptr_t apple2Return = 0x518;
 #else
                 const uintptr_t apple2Return = 0x3e0;

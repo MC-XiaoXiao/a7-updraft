@@ -34,10 +34,22 @@ class Cache:
         self._files=[self.file]
         self._data=[self.data]
         self._maps=[]
-        paths = [path]
-        paths += sorted(path.parent.glob(path.name + '.[0-9]*'),
-                        key=lambda item: int(item.name.rsplit('.', 1)[1]))
-        for item in paths[1:]:
+        mapping_offset, = struct.unpack_from('<I', self.data, 16)
+        offset, count = struct.unpack_from('<II', self.data, 0x188) if mapping_offset >= 0x190 else (0, 0)
+        if count:
+            # Headers through iOS 15 end before cacheSubType. Their 24-byte
+            # entries contain only a UUID and VM offset, with implicit names.
+            if mapping_offset <= 0x1c8:
+                suffixes = [f'.{i + 1}' for i in range(count)]
+            else:
+                suffixes = [suffix.rstrip(b'\0').decode() for suffix, in
+                            struct.iter_unpack('<24x32s', self.data[offset:offset + count * 56])]
+            paths = [path.with_name(path.name + suffix) for suffix in suffixes]
+        else:
+            paths = sorted((item for item in path.parent.glob(path.name + '.[0-9]*')
+                            if item.name[len(path.name) + 1:].isdigit()),
+                           key=lambda item: int(item.suffix[1:]))
+        for item in paths:
             stream=open(item,'rb')
             self._files.append(stream)
             self._data.append(mmap.mmap(stream.fileno(),0,access=mmap.ACCESS_COPY))
@@ -271,6 +283,19 @@ class CacheImage(MachO):
         visit(0,'')
         return exports
 
+    def method_lists(self, methods):
+        if methods & 1:
+            # 21H16 class_ro_t can point to a relative list of lists. Each
+            # signed displacement is relative to its own image-index entry.
+            base = methods - 1
+            stride, count = struct.unpack('<II', self.read(base, 8))
+            for index in range(count):
+                entry = base + 8 + index * stride
+                relative, = struct.unpack('<q', self.read(entry, 8))
+                yield entry + (relative >> 16)
+        elif methods:
+            yield methods
+
     def class_info(self,pointer):
         isa,parent,cache,vtable,bits=struct.unpack('<5Q',self.read(pointer,40))
         ro=bits&~7
@@ -278,10 +303,10 @@ class CacheImage(MachO):
         layout,name,methods,protocols,ivars,weak,properties=struct.unpack('<7Q',self.read(ro+16,56))
         result={'name':self.string(name),'instance_start':start,'instance_size':size,
                 'address':hex(pointer),'super_address':hex(parent),'isa_address':hex(isa),'methods':[],'ivars':[]}
-        if methods:
-            entsize,count=struct.unpack('<II',self.read(methods,8))
+        for method_list in self.method_lists(methods):
+            entsize,count=struct.unpack('<II',self.read(method_list,8))
             for i in range(count):
-                address=methods+8+i*(entsize&0xfffc)
+                address=method_list+8+i*(entsize&0xfffc)
                 if entsize&0x80000000:
                     n,t,imp=struct.unpack('<3i',self.read(address,12))
                     if entsize & 0x40000000:

@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 import plistlib
+import shutil
 import struct
 import sys
 import tarfile
@@ -203,7 +204,7 @@ def rewrite_compiler_connection(image: MachO, data: bytearray, old: str, new: st
 def build_gl_components(driver: Path, support: Path, output: Path, *,
                         cache_path: Path | None = None, baseline: Path | None = None,
                         compiler_service: Path | None = None,
-                        target_root: Path | None = None) -> dict:
+                        target_root: Path | None = None, reference_root: Path | None = None) -> dict:
     """Stage the A7 GL driver, its support library and the target's XPC service."""
     output.mkdir(parents=True, exist_ok=True)
     branches = compiler_branches(cache_path)
@@ -219,11 +220,13 @@ def build_gl_components(driver: Path, support: Path, output: Path, *,
     target_build = None
     descriptor_size = DONOR_RESOURCE_SIZE
     if target_root is not None:
-        native_driver = native_gl_driver(target_root)
+        native_driver = native_gl_driver(target_root if (target_root / PLUGIN).exists() else reference_root)
         descriptor_size = native_resource_descriptor_size(native_driver)
         connection = compiler_connection(native_driver)
-        service_path = native_gl_service(target_root, connection)
-        compiler_service = target_root / service_path
+        framework = Path(connection).relative_to('/').parent
+        service_root = target_root if (target_root / framework / 'XPCServices').exists() else reference_root
+        service_path = native_gl_service(service_root, connection)
+        compiler_service = service_root / service_path
         system = target_root / 'System/Library/CoreServices/SystemVersion.plist'
         if system.is_file():
             target_build = plistlib.loads(system.read_bytes())['ProductBuildVersion']
@@ -262,7 +265,11 @@ def build_gl_components(driver: Path, support: Path, output: Path, *,
         raise ValueError('The GL plugin still loads the incompatible system GPUSupport ABI')
     service = root / service_path
     service_record = gl_compiler_service(compiler_service, service)
-    images = (target, helper, service)
+    images = [target, helper, service]
+    if target_root is not None and service_root != target_root:
+        for relative in (framework / 'Info.plist', framework / 'update_mapping.ds', service_path.parent / 'Info.plist'):
+            shutil.copyfile(service_root / relative, root / relative)
+            images.append(root / relative)
     files = {str(path.relative_to(root)): {
         'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'size': path.stat().st_size}
         for path in images}
@@ -287,10 +294,29 @@ def build_gl_components(driver: Path, support: Path, output: Path, *,
 
 def package(driver: Path, support: Path, cache_path: Path | None, baseline: Path | None,
             output: Path, boot_manifest: Path, *, compiler_service: Path | None = None,
-            target_root: Path | None = None) -> dict:
+            target_root: Path | None = None, reference_root: Path | None = None) -> dict:
     record = build_gl_components(driver, support, output, cache_path=cache_path,
-        baseline=baseline, compiler_service=compiler_service, target_root=target_root)
+        baseline=baseline, compiler_service=compiler_service, target_root=target_root,
+        reference_root=reference_root)
     root = output / 'root'
+    boot = json.loads(boot_manifest.read_text())
+    connection = Path(record['compiler_connection'].lstrip('/'))
+    needs_connection = str(connection.parent / 'update_mapping.ds') in record['files']
+    if needs_connection:
+        from project.build.context import board_profile
+        from project.build.releases import ios_profile, resolve_source
+        from project.gpu.cache_plugins import resource_dir
+
+        release = ios_profile(boot['ios'])
+        profile = board_profile(boot['board'], boot['ios'])
+        resources = resource_dir(release, resolve_source(release, 'gpu_reference', profile=profile),
+                                 resolve_source(release, 'system', profile=profile))
+        source = json.loads((resources / 'Source.json').read_text())
+        image = root / connection
+        shutil.copy2(resources / connection.name, image)
+        record['files'][str(connection)] = dict(sha256=hashlib.sha256(image.read_bytes()).hexdigest(),
+                                                size=image.stat().st_size)
+        record['SystemLibraryTreeState'] = source['SystemLibraryTreeState']
     archive = output / 'overlay.tar'
     with tarfile.open(archive, 'w') as packed:
         for relative in record['files']:
@@ -298,14 +324,14 @@ def package(driver: Path, support: Path, cache_path: Path | None, baseline: Path
             info = packed.gettarinfo(str(path), arcname=relative)
             info.uid = info.gid = 0
             info.uname, info.gname = 'root', 'wheel'
-            info.mode, info.mtime = 0o755, 1598313600
+            info.mode = 0o644 if path.suffix in ('.plist', '.ds') else 0o755
+            info.mtime = 1598313600
             with path.open('rb') as stream:
                 packed.addfile(info, stream)
     module, hashes = overlay_trustcache(archive)
-    if len(hashes) != 3:
-        raise ValueError('All three GL images need distinct valid code signatures')
+    if len(hashes) != 3 + needs_connection:
+        raise ValueError('All GL images need valid code signatures')
     (output / 'overlay.trustcache').write_bytes(module)
-    boot = json.loads(boot_manifest.read_text())
     modules = unpack_trust_container(Path(boot['trustcache']).read_bytes())
     if module not in modules:
         modules.append(module)
@@ -337,16 +363,17 @@ def main() -> None:
     native.add_argument('--target-root', type=Path,
                         help='Extracted target AGXGLDriver and compiler XPC service files')
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--reference-root', type=Path, help='Native GL reference for a target without AGXGLDriver')
     parser.add_argument('--boot-manifest', type=Path)
     args = parser.parse_args()
     if args.boot_manifest is not None:
         record = package(args.driver, args.support, args.cache, args.baseline,
             args.output, args.boot_manifest, compiler_service=args.compiler_service,
-            target_root=args.target_root)
+            target_root=args.target_root, reference_root=args.reference_root)
     else:
         record = build_gl_components(args.driver, args.support, args.output,
             cache_path=args.cache, baseline=args.baseline, compiler_service=args.compiler_service,
-            target_root=args.target_root)
+            target_root=args.target_root, reference_root=args.reference_root)
         (args.output / 'manifest.json').write_text(json.dumps(record, indent=2) + '\n')
     print(json.dumps({key: record[key] for key in ('files', 'compiler_connection', 'gpum_imports')}, indent=2))
 

@@ -73,7 +73,63 @@ extern void LLVMDisposeMemoryBuffer(LLVMRef);
 extern void LLVMDisposeModule(LLVMRef);
 typedef struct { uint32_t major, minor, patch; } AIRVersion;
 extern int MTLDowngradeAIRModule(LLVMRef, AIRVersion);
+#if AGX_TARGET_IOGPU
+extern LLVMRef MTLWriteAIRBitcodeToMemoryBuffer(LLVMRef, unsigned);
+extern LLVMRef LLVMGetFirstFunction(LLVMRef);
+extern LLVMRef LLVMGetNextFunction(LLVMRef);
+extern LLVMRef LLVMGetNamedFunction(LLVMRef, const char *);
+extern unsigned LLVMCountParams(LLVMRef);
+extern LLVMRef LLVMGetFirstUse(LLVMRef);
+extern LLVMRef LLVMGetNextUse(LLVMRef);
+extern LLVMRef LLVMGetUser(LLVMRef);
+extern unsigned LLVMGetNumArgOperands(LLVMRef);
+extern LLVMRef LLVMGetOperand(LLVMRef, unsigned);
+extern void LLVMSetOperand(LLVMRef, unsigned, LLVMRef);
+extern LLVMRef LLVMInstructionClone(LLVMRef);
+extern LLVMRef LLVMCreateBuilderInContext(LLVMRef);
+extern void LLVMPositionBuilderBefore(LLVMRef, LLVMRef);
+extern void LLVMInsertIntoBuilder(LLVMRef, LLVMRef);
+extern void LLVMDisposeBuilder(LLVMRef);
+extern void LLVMReplaceAllUsesWith(LLVMRef, LLVMRef);
+extern void LLVMInstructionEraseFromParent(LLVMRef);
+
+// 20H392 converts one sample per declaration to AIR 2.1. The other calls
+// retain the extra float and cast the final i32 to void. Reuse the native
+// eight-argument call with each site's coordinates, LOD and original i32.
+static void lowerTextureSamples(LLVMRef context, LLVMRef module)
+{
+    LLVMRef half2D = LLVMGetNamedFunction(module, "air.sample_texture_2d.v4f16");
+    LLVMRef float2D = LLVMGetNamedFunction(module, "air.sample_texture_2d.v4f32");
+    LLVMRef half3D = LLVMGetNamedFunction(module, "air.sample_texture_3d.v4f16");
+    LLVMRef float3D = LLVMGetNamedFunction(module, "air.sample_texture_3d.v4f32");
+    for (LLVMRef fn = LLVMGetFirstFunction(module); fn; fn = LLVMGetNextFunction(fn)) {
+        if (fn != half2D && fn != float2D && fn != half3D && fn != float3D) continue;
+        if (LLVMCountParams(fn) != 8) continue;
+        LLVMRef builder = LLVMCreateBuilderInContext(context);
+        LLVMRef model = LLVMGetFirstUse(fn);
+        while (model && LLVMGetNumArgOperands(LLVMGetUser(model)) != 8)
+            model = LLVMGetNextUse(model);
+        for (LLVMRef use = LLVMGetFirstUse(fn); use;) {
+            LLVMRef call = LLVMGetUser(use);
+            use = LLVMGetNextUse(use);
+            if (LLVMGetNumArgOperands(call) != 9) continue;
+            LLVMRef lodCast = LLVMGetOperand(call, 7), offsetCast = LLVMGetOperand(call, 8);
+            LLVMRef sample = LLVMInstructionClone(LLVMGetUser(model));
+            for (unsigned i = 0; i < 7; ++i) LLVMSetOperand(sample, i, LLVMGetOperand(call, i));
+            LLVMSetOperand(sample, 7, LLVMGetOperand(offsetCast, 0));
+            LLVMPositionBuilderBefore(builder, call);
+            LLVMInsertIntoBuilder(builder, sample);
+            LLVMReplaceAllUsesWith(call, sample);
+            LLVMInstructionEraseFromParent(call);
+            LLVMInstructionEraseFromParent(lodCast);
+            LLVMInstructionEraseFromParent(offsetCast);
+        }
+        LLVMDisposeBuilder(builder);
+    }
+}
+#else
 extern LLVMRef MTLWriteAIRBitcodeToMemoryBuffer(LLVMRef);
+#endif
 
 const char *AGXLowerFunctionAIR(const unsigned char *request, size_t size,
                                size_t rangeField, unsigned char **replacement,
@@ -104,15 +160,26 @@ const char *AGXLowerFunctionAIR(const unsigned char *request, size_t size,
     unsigned major = (unsigned)LLVMConstIntGetZExtValue(parts[0]);
     unsigned minor = (unsigned)LLVMConstIntGetZExtValue(parts[1]);
     if (major < 2 || (major == 2 && minor <= 1)) goto done;
+#if AGX_TARGET_IOS17
+    // 21H16 _MTLGetMaxAIRAndLanguageVersions returns AIR 2.6 and MSL 3.1.
+    if (major != 2 || minor > 6) { error = "Unsupported AIR version for A7"; goto done; }
+#else
     size_t i = 0;
     while (i < AGXMetalVersionCount &&
            (AGXMetalVersions[i].major != major || AGXMetalVersions[i].minor != minor)) ++i;
     if (i == AGXMetalVersionCount) { error = "Unsupported AIR version for A7"; goto done; }
+#endif
     if (!MTLDowngradeAIRModule(module, (AIRVersion){2, 1, 0})) {
         error = "Metal function cannot be represented in A7 AIR 2.1";
         goto done;
     }
+#if AGX_TARGET_IOGPU
+    lowerTextureSamples(context, module);
+    // MTLCompiler +0x72254 passes zero for automatic bitcode version selection.
+    output = MTLWriteAIRBitcodeToMemoryBuffer(module, 0);
+#else
     output = MTLWriteAIRBitcodeToMemoryBuffer(module);
+#endif
     size_t length = LLVMGetBufferSize(output);
     size_t offset = (size + 3) & ~(size_t)3;
     if (offset > UINT32_MAX || length > UINT32_MAX - offset) {

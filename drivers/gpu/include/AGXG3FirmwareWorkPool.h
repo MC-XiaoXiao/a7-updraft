@@ -1,8 +1,11 @@
 #ifndef A7_GPU_FIRMWARE_WORK_POOL_H
 #define A7_GPU_FIRMWARE_WORK_POOL_H
+#include "AGXG3WorkTypes.h"
+#if !AGX_IOGPU_FAMILY
 #include "IOAccel13EventMachine.h"
 #include "IOAccel13MemoryMap.h"
 class AGXG3Accelerator;
+#endif
 class AGXG3Allocation;
 
 /* Serialized by the firmware owner. The GPU/event consumer must be stopped

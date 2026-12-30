@@ -1,7 +1,10 @@
 #ifndef A7_GPU_AGXG3_WORK_BINDINGS_H
 #define A7_GPU_AGXG3_WORK_BINDINGS_H
+#include "AGXG3WorkTypes.h"
 #include "AGXG3Work.h"
+#if !AGX_IOGPU_FAMILY
 #include "IOAccel13MemoryMap.h"
+#endif
 
 struct AGXG3ShaderWorkVariant {
     IOAccelMemoryMap *mapping;

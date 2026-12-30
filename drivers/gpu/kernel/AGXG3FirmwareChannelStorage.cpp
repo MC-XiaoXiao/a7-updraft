@@ -1,6 +1,10 @@
 #include "AGXG3FirmwareChannelStorage.h"
+#if AGX_IOGPU_FAMILY
+#include "AGXG3IOGPU.h"
+#else
 #include "AGXG3Accelerator.h"
 #include "AGXG3Allocation.h"
+#endif
 #include <IOKit/IOLib.h>
 #include <kern/task.h>
 #include <mach/vm_param.h>
@@ -80,7 +84,7 @@ bool AGXG3FirmwareChannelStorage::grow()
         IOFree(block, sizeof(Block));
         return false;
     }
-    block->mapping = block->allocation->getMemoryMap(owner->globalTask(), (region<<16)|7);
+    block->mapping = block->allocation->getMemoryMap(owner->globalTask(), agxg3_work_map_options(region));
     if (!block->mapping) {
         block->allocation->release();
         IOFree(block, sizeof(Block));

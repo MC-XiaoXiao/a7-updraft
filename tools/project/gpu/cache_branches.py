@@ -16,20 +16,34 @@ class CacheBranches:
         self.private_libraries = set(private_libraries)
         self.private_exports = {}
 
-    def resolve(self, address):
-        if address in self.resolved:
-            return self.resolved[address]
-        original = address
+    def destination(self, address, exports=()):
+        """Stop at a known import before following its own tail call."""
         visited = set()
-        while address not in visited:
+        while address not in exports and address not in visited:
             visited.add(address)
             word, = struct.unpack('<I', self.cache.read(address, 4))
+            if word & 0x9f000000 == 0x90000000:
+                add, branch = struct.unpack('<II', self.cache.read(address + 4, 8))
+                reg = word & 31
+                if (add & 0xffc003ff == 0x91000000 | reg << 5 | reg
+                        and branch == 0xd61f0000 | reg << 5):
+                    pages = (word >> 5 & 0x7ffff) << 2 | (word >> 29 & 3)
+                    pages = (pages ^ 0x100000) - 0x100000
+                    address = (address & ~0xfff) + (pages << 12) + (add >> 10 & 0xfff)
+                    continue
             if word & 0xfc000000 != 0x14000000:
                 break
             immediate = word & 0x3ffffff
             if immediate & 0x2000000:
                 immediate -= 0x4000000
             address += immediate * 4
+        return address
+
+    def resolve(self, address):
+        if address in self.resolved:
+            return self.resolved[address]
+        original = address
+        address = self.destination(address)
         index = bisect.bisect_right(self.addresses, address) - 1
         _, library = self.images[index]
         if library not in self.exports:

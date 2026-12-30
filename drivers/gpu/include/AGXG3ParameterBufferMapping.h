@@ -1,10 +1,13 @@
 #ifndef A7_GPU_PARAMETER_BUFFER_MAPPING_H
 #define A7_GPU_PARAMETER_BUFFER_MAPPING_H
+#include "AGXG3WorkTypes.h"
 #include <IOKit/IOTypes.h>
 
+#if !AGX_IOGPU_FAMILY
 class IOGraphicsAccelerator2;
 class IOAccelTask;
 class IOAccelMemoryMap;
+#endif
 class IOMemoryDescriptor;
 
 /* Owned aggregate map inside the parameter manager. Its caller resolves the

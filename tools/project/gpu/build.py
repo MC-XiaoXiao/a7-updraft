@@ -9,7 +9,7 @@ from project.build.drivers import compile_kexts
 from project.build.ipsw import mother_kernelcache
 from project.build.programs import build_programs
 from project.gpu.metal_link import native_link_stubs, uses_flat_stubs
-from project.gpu.target_root import CACHE, target_root
+from project.gpu.target_root import CACHE, output_directory, target_root
 
 GPU = ROOT / 'drivers/gpu'
 MANIFEST = GPU / 'Build.json'
@@ -30,17 +30,30 @@ def main(argv=None):
         board = board_profile(args.board)
     except ValueError as error:
         parser.error(str(error))
-    output = (args.output or BUILD / 'gpu').resolve()
+    output = (args.output or output_directory(BUILD / 'gpu', args.board, RELEASE['version']) / 'products').resolve()
     config = json.loads(MANIFEST.read_text())
     source = None
     if not args.userspace_only:
-        source = args.source or mother_kernelcache()
+        source = args.source or mother_kernelcache(None, args.board)
         compile_kexts(source, args.kernel_symbols, output, config['kexts'], jobs=args.jobs)
     linker_flags = []
-    if uses_flat_stubs(SDK_SOURCE):
-        system = args.system_root or target_root(RELEASE)
-        linker_flags, _ = native_link_stubs(system / CACHE, output / 'generated/link')
-    build_programs(MANIFEST, output, capabilities=RELEASE.get('gpu', {}), extra_ldflags=linker_flags)
+    manifest = MANIFEST
+    if RELEASE['major'] >= 16:
+        # Keep the private framework dependency local to the compatibility dylib.
+        compat = config['programs']['AGXMetalA7Compat.dylib']
+        compat['sources'].append('AGXIOGPU.m')
+        flags = compat['ldflags']
+        flags[flags.index('IOAccelerator')] = 'IOGPU'
+        flags.extend(('-framework', 'IOKit'))
+        manifest = output / 'generated/Build.json'
+        manifest.parent.mkdir(parents=True, exist_ok=True)
+        manifest.write_text(json.dumps(dict(config, source_dir=str(GPU / 'user'))))
+    flat = uses_flat_stubs(SDK_SOURCE)
+    if flat or RELEASE['major'] >= 17:
+        system = args.system_root or target_root(RELEASE, profile=board)
+        linker_flags, _ = native_link_stubs(system / CACHE, output / 'generated/link',
+                                             iogpu=RELEASE['major'] >= 17, flat=flat)
+    build_programs(manifest, output, capabilities=RELEASE.get('gpu', {}), extra_ldflags=linker_flags)
     record = {
         'ios': RELEASE['version'],
         'build': RELEASE['build'],

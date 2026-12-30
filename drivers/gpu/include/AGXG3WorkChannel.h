@@ -13,7 +13,11 @@ class AGXG3TAChannel : public AGXG3Channel {
 public:
     bool initWorkChannel(AGXG3Accelerator *, const AGXG3ChannelOptions *,
                          const AGXG3TAChannelConfiguration *, AGXG3ChannelSubmissionState *);
+#if AGX_IOGPU_FAMILY
+    void submitHardwareWork(IOGPUCommandDescriptor *) override;
+#else
     void submitHardwareWork(IOAccelCommandDescriptor13 *) override;
+#endif
 };
 
 class AGXG3RenderChannel : public AGXG3Channel {
@@ -25,9 +29,17 @@ public:
     AGXG3ContextWaitList *taDependencies() { return &ta_dependencies; }
     bool initWorkChannel(AGXG3Accelerator *, const AGXG3ChannelOptions *,
                          const AGXG3RenderChannelConfiguration *, AGXG3ChannelSubmissionState *);
+#if AGX_IOGPU_FAMILY
+    void submitHardwareWork(IOGPUCommandDescriptor *) override;
+#else
     void submitHardwareWork(IOAccelCommandDescriptor13 *) override;
+#endif
 };
 static_assert(sizeof(AGXG3ChannelSubmissionState) == 24, "shared submission counters and contexts");
+#if !AGX_IOGPU_FAMILY
 static_assert(sizeof(AGXG3TAChannel) == 400, "source TA on retained13 FIFO");
+#endif
+#if !AGX_IOGPU_FAMILY
 static_assert(sizeof(AGXG3RenderChannel) == 464, "source render FIFO and persistent TA dependencies");
+#endif
 #endif

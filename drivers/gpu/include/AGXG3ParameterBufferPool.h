@@ -1,9 +1,12 @@
 #ifndef A7_GPU_PARAMETER_BUFFER_POOL_H
 #define A7_GPU_PARAMETER_BUFFER_POOL_H
+#include "AGXG3WorkTypes.h"
 #include "AGXG3NativeEvents.h"
 #include <IOKit/IOTypes.h>
 
+#if !AGX_IOGPU_FAMILY
 class IOAccelEventMachine2;
+#endif
 class IOMemoryDescriptor;
 class AGXG3ParameterBufferBlockPhysical;
 

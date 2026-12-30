@@ -1,6 +1,10 @@
 #include "AGXG3FirmwareCommandStream.h"
+#if AGX_IOGPU_FAMILY
+#include "AGXG3IOGPU.h"
+#else
 #include "AGXG3Accelerator.h"
 #include "AGXG3Allocation.h"
+#endif
 #include "AGXG3FirmwareImage.h"
 #include <IOKit/IOLib.h>
 #include <kern/task.h>
@@ -24,7 +28,7 @@ bool AGXG3FirmwareCommandStream::allocate(UInt32 unitBytes, UInt32 slots)
         accelerator->commandBufferCacheMode() | 0x22, bytes, false);
     if (!allocation)
         return false;
-    mapping = allocation->getMemoryMap(accelerator->globalTask(), 0x70007);
+    mapping = allocation->getMemoryMap(accelerator->globalTask(), agxg3_work_map_options(7));
     if (!mapping) {
         allocation->release();
         allocation = nullptr;

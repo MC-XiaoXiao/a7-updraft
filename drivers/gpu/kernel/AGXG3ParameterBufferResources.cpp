@@ -1,9 +1,13 @@
 #include "AGXG3ParameterBufferResources.h"
-#include "AGXG3ParameterBufferBlock.h"
+#if AGX_IOGPU_FAMILY
+#include "AGXG3IOGPU.h"
+#else
 #include "AGXG3Resource.h"
+#include "IOAccel13MemoryMap.h"
+#endif
+#include "AGXG3ParameterBufferBlock.h"
 #include "AGXG3FirmwareImage.h"
 #include "AGXG3VirtualAddressAllocator.h"
-#include "IOAccel13MemoryMap.h"
 #include <IOKit/IOLib.h>
 
 void agxg3_parameter_initialize_frames(AGXG3ParameterFrame *frames, UInt32 count,
@@ -116,18 +120,18 @@ bool AGXG3ParameterBufferResources::initStorage(IOGraphicsAccelerator2 *accelera
     cache_mode = config->cache_mode;
     force_address_bit31 = config->force_address_bit31;
     stride = 4*(0x20000/AGXG3ParameterBufferBlockPhysical::unitSize())+4;
-    resources[Lookup] = AGXG3Resource::newKernelResource(owner, shared,
+    resources[Lookup] = AGXG3WorkResource::newKernelResource(owner, shared,
         4ULL*capacity*32, 0x400003, 0, cache_mode);
     if (!resources[Lookup]) {
         return false;
     }
     resources[Lookup]->retain();
-    resources[FrameState] = AGXG3Resource::newKernelResource(owner, nullptr,
+    resources[FrameState] = AGXG3WorkResource::newKernelResource(owner, nullptr,
         UInt32(192*frame_count+128), 3, AGXG3VirtualAddressAllocator::BootParameters, cache_mode);
     if (!resources[FrameState]) {
         return false;
     }
-    resources[PageLists] = AGXG3Resource::newKernelResource(owner, nullptr,
+    resources[PageLists] = AGXG3WorkResource::newKernelResource(owner, nullptr,
         UInt32(capacity*stride+68), 3, AGXG3VirtualAddressAllocator::SharedData, cache_mode);
     if (!resources[PageLists]) {
         return false;
@@ -141,7 +145,7 @@ bool AGXG3ParameterBufferResources::initStorage(IOGraphicsAccelerator2 *accelera
 
 bool AGXG3ParameterBufferResources::initFrameBacking()
 {
-    resources[FrameBacking] = AGXG3Resource::newKernelResource(owner, shared,
+    resources[FrameBacking] = AGXG3WorkResource::newKernelResource(owner, shared,
         128ULL*frame_count + 65536ULL*frame_count + 1536, 0x400003, 0, cache_mode);
     if (!resources[FrameBacking]) {
         return false;

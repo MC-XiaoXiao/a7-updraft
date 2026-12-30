@@ -25,18 +25,29 @@ class AGXG3VirtualAddressAllocator {
 public:
     static constexpr uint32_t DefaultMappingAlignment = 0x4000;
     enum Context : unsigned {
+#if AGX_IOGPU_FAMILY
+        Default, User1, User2, User3, SharedHeap, User0, FirmwareImage,
+#else
         User0, User1, User2, User3, SharedHeap, FirmwareImage,
-        SharedData, BootParameters, Registers, Auxiliary
+#endif
+        SharedData, BootParameters, Registers, Auxiliary,
+#if AGX_IOGPU_FAMILY
+        Region11, Region12,
+#endif
+        RegionCount
     };
 
     bool init(uint8_t gpuPageShift);
     void free();
     bool allocate(unsigned context, uint64_t bytes, AGXG3MapAlignment alignmentBytes, AGXG3VirtualRange *range);
+#if AGX_IOGPU_FAMILY
+    bool allocateAt(unsigned, uint64_t, uint64_t, uint32_t, AGXG3VirtualRange *);
+#endif
     void deallocate(const AGXG3VirtualRange *range);
     static const AGXG3VirtualAddressRegion *regions();
 
 private:
-    IORangeAllocator *allocator[10];
+    IORangeAllocator *allocator[RegionCount];
     uint8_t page_shift;
 };
 

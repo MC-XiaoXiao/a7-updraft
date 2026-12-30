@@ -1,8 +1,13 @@
 {
   "profile": "gpu",
+  "ldflags": ["-Z"],
   "source_dir": "../kernel",
   "info_plist": "AGXFirmwareKextG3.Info.plist",
   "firmware_component": "AGXFirmwareKextG3",
+  "cflags_by_ios": {
+    "16": ["-isystem", "{headers}", "-Xclang", "-fdump-vtable-layouts", "-Xclang", "-fdump-record-layouts"],
+    "17": ["-isystem", "{headers}", "-Xclang", "-fdump-vtable-layouts", "-Xclang", "-fdump-record-layouts"]
+  },
   "source_units": [
     {"source": "AGXFirmwareKextG3.cpp", "options": ["no_atexit"], "include_dirs": ["{generated}"]}
   ]

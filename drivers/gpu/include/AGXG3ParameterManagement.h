@@ -1,5 +1,6 @@
 #ifndef A7_GPU_PARAMETER_MANAGEMENT_H
 #define A7_GPU_PARAMETER_MANAGEMENT_H
+#include "AGXG3WorkTypes.h"
 #include "AGXG3ParameterBufferResources.h"
 #include "AGXG3ParameterBufferPool.h"
 #include "AGXG3ParameterBufferMapping.h"
@@ -9,9 +10,11 @@
 #include <IOKit/IOLocks.h>
 #include <sys/queue.h>
 
+#if !AGX_IOGPU_FAMILY
 class IOAccelTask;
 class IOAccelEventMachine2;
 class IOAccelChannel2;
+#endif
 
 struct AGXG3ParameterStatistics {
     IOLock *lock;
@@ -96,7 +99,9 @@ public:
     void endChannelUse(IOAccelChannel2 *);
     void bindTAWork(AGXG3TAWork *) const;
     void bindRenderWork(AGXG3RenderWork *) const;
+#if !AGX_IOGPU_FAMILY
     void reportMemory(void *report, UInt32 processID);
+#endif
     void recordFrameEvents(IOAccelChannel2 *);
     void releaseRetiredIndices() { releaseRetired(); }
     UInt32 currentFrameIndex() const { return frame_index; }
@@ -113,7 +118,7 @@ public:
     void completeMapping() { mapping.complete(); }
     void completeSubmission();
     void buildLookup() { resources.buildLookup(first, active_bytes); }
-    AGXG3Resource *resource(AGXG3ParameterBufferResources::Kind kind) const { return resources.resource(kind); }
+    AGXG3WorkResource *resource(AGXG3ParameterBufferResources::Kind kind) const { return resources.resource(kind); }
     AGXG3ParameterFrame *frame(UInt32 index) const { return resources.frame(index); }
     UInt64 frameGPU(UInt32 index) const { return resources.frameGPU(index); }
     AGXG3ParameterBufferBlock *firstBlock() const { return first; }

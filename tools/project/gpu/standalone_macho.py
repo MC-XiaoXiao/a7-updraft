@@ -138,7 +138,7 @@ def _section_commands(image):
 
 
 def standalone(image: MachO, data: bytearray, *, additions=(), extra_rebases=(), extra_bindings=(),
-               dependencies=(), binding_overrides=None):
+               dependencies=(), binding_overrides=None, retarget_symbols=False, move_imageinfo=False):
     """Build from modified extraction bytes and optional source-owned segments.
 
     An addition contains name/vmaddr/vmsize/prot/blob and section byte records.
@@ -148,8 +148,14 @@ def standalone(image: MachO, data: bytearray, *, additions=(), extra_rebases=(),
     base = image.segments[0]['vmaddr']
     linkedit = next(s for s in image.segments if s['name']=='__LINKEDIT')
     section_commands = _section_commands(image)
-    dyld = next(p for c,p,_ in image.commands if c in (0x22,0x80000022))
-    fields = struct.unpack_from('<10I',data,dyld+8)
+    dyld = next((p for c,p,_ in image.commands if c in (0x22,0x80000022)), None)
+    if dyld is None:
+        # Split caches retain only the export trie. The caller supplies the
+        # exact slide-chain sites instead of inferring rebases from data words.
+        trie = next(p for c,p,_ in image.commands if c==0x80000033)
+        fields = (0,)*8 + struct.unpack_from('<2I',data,trie+8)
+    else:
+        fields = struct.unpack_from('<10I',data,dyld+8)
     normal,_ = bindings(data[fields[2]:fields[2]+fields[3]],image.segments)
     normal += list(extra_bindings)
     weak,definitions = bindings(data[fields[4]:fields[4]+fields[5]],image.segments,weak=True)
@@ -165,7 +171,7 @@ def standalone(image: MachO, data: bytearray, *, additions=(), extra_rebases=(),
     if fields[1]: raise ValueError('Expected an extraction without an existing rebase stream')
     imported = {b.address for b in normal+weak+lazy}
     rebases = set(extra_rebases)
-    for segment in image.segments:
+    for segment in (image.segments if dyld is not None else ()):
         if segment['prot']&4 or segment['name']=='__LINKEDIT': continue
         for address in range(align(segment['vmaddr'],8),segment['vmaddr']+segment['filesize']-7,8):
             if address in imported: continue
@@ -190,6 +196,33 @@ def standalone(image: MachO, data: bytearray, *, additions=(), extra_rebases=(),
         member['end'] = base+align(member['vmaddr']-base+member['vmsize'])
         member['sections'] = [(None,bytearray(s)) for s in member.get('sections',[])]
         members.append(member)
+    if move_imageinfo:
+        # 20H392 dyld reads imageinfo by VM offset in the flat file mapping.
+        # The selector page follows __TEXT in both layouts, unlike cached __DATA_CONST.
+        const = next(m for m in members if m['name'] == '__DATA_CONST')
+        entry = next(s for s in const['sections'] if s[1][:16] == b'__objc_imageinfo')
+        const['sections'].remove(entry)
+        _, section = entry
+        size, offset = struct.unpack_from('<QI', section, 40)
+        payload = data[offset:offset + size]
+        dirty = min((m for m in members if m['name'] == '__DATA_DIRTY'),
+                    key=lambda m: m['vmaddr'], default=None)
+        if dirty is not None:
+            struct.pack_into('<Q', section, 32, dirty['vmaddr'] + len(dirty['blob']))
+            dirty['blob'] += payload
+            dirty['sections'].append(entry)
+        else:
+            text = next(m for m in members if m['name'] == '__TEXT')
+            end = max(struct.unpack_from('<Q', s, 32)[0] - text['vmaddr'] + struct.unpack_from('<Q', s, 40)[0]
+                      for _, s in text['sections'])
+            pos = align(end, 8)
+            if pos + size > len(text['blob']) or any(text['blob'][pos:pos + size]):
+                raise ValueError('No zero padding in __TEXT for __objc_imageinfo')
+            blob = bytearray(text['blob'])
+            blob[pos:pos + size] = payload
+            text['blob'] = blob
+            struct.pack_into('<Q', section, 32, text['vmaddr'] + pos)
+            text['sections'].append(entry)
     clusters = []
     for member in sorted(members,key=lambda s:s['start']):
         if clusters and member['start']<clusters[-1]['end']:
@@ -240,11 +273,41 @@ def standalone(image: MachO, data: bytearray, *, additions=(), extra_rebases=(),
                     data[fields[8]:fields[8]+fields[9]]]:
         offset = align(len(link['blob']),8);link['blob'] += bytes(offset-len(link['blob']))+content
         streams += [link['fileoff']+offset if content else 0,len(content)]
+    if retarget_symbols:
+        # Keep LC_SYMTAB and the indirect symbol table consistent with dyld's
+        # rewritten two-level imports, including the new provider ordinals.
+        symtab = next(p for cmd, p, _ in image.commands if cmd == 2)
+        symbols, count, strings, size = struct.unpack_from('<4I', data, symtab + 8)
+        names = bytearray(data[strings:strings + size])
+        for index in range(count):
+            entry = symbols + 16 * index
+            name, kind, _, desc = struct.unpack_from('<IBBH', data, entry)
+            if kind != 1:
+                continue
+            symbol = names[name:names.index(0, name)].decode()
+            replacement = binding_overrides.get((desc >> 8, symbol))
+            if replacement:
+                ordinal, new = replacement
+                offset = relocated_file_offset(entry) - link['fileoff']
+                struct.pack_into('<I', link['blob'], offset, len(names))
+                link['blob'][offset + 7] = ordinal
+                names.extend(new.encode() + b'\0')
+        new_strings = link['fileoff'] + len(link['blob'])
+        link['blob'] += names
     link['vmsize'] = align(len(link['blob']))
     old_to_new_section = {};next_section = 0
     segment_commands = []
     for group in groups:
         sections = bytearray()
+        if dyld is None and group['prot'] & 2 and group['sections']:
+            # The first cache section can start mid-page. Give the leading
+            # bytes a section so LLVM's section-based dyld reader shares
+            # dyld's segment-relative origin. No payload addresses move.
+            first, = struct.unpack_from('<Q', group['sections'][0][1], 32)
+            if first > group['vmaddr']:
+                padding = struct.pack('<16s16sQQ8I', b'__padding', group['name'].encode(),
+                    group['vmaddr'], first - group['vmaddr'], group['fileoff'], 3, 0, 0, 0, 0, 0, 0)
+                group['sections'].insert(0, (None, padding))
         for old_ordinal,original in group['sections']:
             section = bytearray(original);next_section += 1
             if old_ordinal: old_to_new_section[old_ordinal] = next_section
@@ -264,10 +327,14 @@ def standalone(image: MachO, data: bytearray, *, additions=(), extra_rebases=(),
     for cmd,position,size in image.commands:
         if cmd==0x19: continue
         command = bytearray(data[position:position+size])
-        if cmd in (0x22,0x80000022):
+        if cmd==0x80000033 and dyld is None:
+            command = struct.pack('<12I',0x80000022,48,*streams[:6],0,0,*streams[6:])
+        elif cmd in (0x22,0x80000022):
             struct.pack_into('<10I',command,8,*streams[:6],0,0,*streams[6:])
         elif cmd==2:
             for offset in (8,16): struct.pack_into('<I',command,offset,relocated_file_offset(struct.unpack_from('<I',command,offset)[0]))
+            if retarget_symbols:
+                struct.pack_into('<II', command, 16, new_strings, len(names))
             symbol_table = struct.unpack_from('<II',command,8)
         elif cmd==0xb:
             for offset in (32,40,48,56,64,72):

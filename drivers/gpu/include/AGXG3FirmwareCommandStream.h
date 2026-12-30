@@ -1,9 +1,12 @@
 #ifndef A7_GPU_FIRMWARE_COMMAND_STREAM_H
 #define A7_GPU_FIRMWARE_COMMAND_STREAM_H
+#include "AGXG3WorkTypes.h"
 #include "AGXG3Packets.h"
+#if !AGX_IOGPU_FAMILY
 #include "IOAccel13EventMachine.h"
 #include "IOAccel13MemoryMap.h"
 class AGXG3Accelerator;
+#endif
 class AGXG3Allocation;
 
 /* Shared by one engine's channels; TA and render use independent instances.

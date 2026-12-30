@@ -17,7 +17,7 @@ from standalone_macho import standalone, align
 from standalone_objc import selectors
 from cache_branches import CacheBranches, ExtractedBranches
 from dyld_abi import Cache
-from project.build.debug_shell import sign_cache
+from project.build.signing import sign_cache
 from project.build.binary_patch import der_entitlements, sign
 from private_llvm_symbols import isolate_private_llvm
 from standalone_abi import StandaloneImage
@@ -125,7 +125,8 @@ def copy_legacy_resources(source, framework):
 
 
 def private_pipeline_library(source, destination, cache_branches, aliases, *,
-                             gl_target_build=None, adapt_gl=None, gl_target_ios_major=None):
+                             gl_target_build=None, adapt_gl=None, gl_target_ios_major=None,
+                             move_imageinfo=False):
     """Keep LLVM-bearing GPUCompiler helpers in the same donor object ABI."""
     image = MachO(source)
     if any(s['name'] == '__objc_classlist' and s['size'] for s in image.sections):
@@ -174,7 +175,7 @@ def private_pipeline_library(source, destination, cache_branches, aliases, *,
     if adapt_gl is None:
         from project.build.releases import build_ios_major
         target_major = gl_target_ios_major or build_ios_major(gl_target_build)
-        should_adapt_gl = target_major in (14, 15)
+        should_adapt_gl = target_major in (14, 15, 16, 17)
     else:
         should_adapt_gl = adapt_gl
     if should_adapt_gl:
@@ -183,7 +184,7 @@ def private_pipeline_library(source, destination, cache_branches, aliases, *,
                                         target_build=gl_target_build,
                                         target_ios_major=gl_target_ios_major)
     packed, record = standalone(image, data, additions=additions,
-        extra_bindings=imports, dependencies=dependencies)
+        extra_bindings=imports, dependencies=dependencies, move_imageinfo=move_imageinfo)
     destination.write_bytes(packed)
     sign_image(destination, 'org.n51.16H88.' + destination.name)
     record.update(cache_branches=branches, redirected_resource_paths=redirected,
@@ -241,7 +242,8 @@ def rename_dependency(source: Path, destination: Path, old: str, new: str) -> No
 
 def private_frontend(source: Path, destination: Path, cache: Path | None,
                      diagnose_loader=False, frontend_build='17H35',
-                     dependency_aliases=None, reflection_cache=None) -> dict:
+                     dependency_aliases=None, reflection_cache=None,
+                     move_imageinfo=False) -> dict:
     """Retain a matching frontend and redirect its backend dlopen operand.
 
     Backend requests contain llvm::Module*, so a donor12 backend must receive
@@ -317,7 +319,7 @@ def private_frontend(source: Path, destination: Path, cache: Path | None,
         struct.pack_into('<I', data, image.offset(call), branch(call, wrapper, True))
     packed, record = standalone(image, data, additions=additions,
         extra_rebases=rebases, extra_bindings=imports + branch_imports,
-        dependencies=dependencies)
+        dependencies=dependencies, move_imageinfo=move_imageinfo)
     destination.write_bytes(packed)
     sign_image(destination, 'org.n51.MTLCompiler.' + frontend_build)
     record.update(selector_record)
@@ -445,7 +447,7 @@ def redirect_service(source: Path, destination: Path, diagnose_loader=False,
     if jumbo:
         signature = compiler_jumbo_signature(signature)
     data = data[:signature_offset]
-    size = len(sign_cache(data, signature))
+    size = len(sign_cache(data, signature, page_shift=12))
     struct.pack_into('<I', data, command + 12, size)
     for c, p, _ in image.commands:
         if c == 0x19 and data[p + 8:p + 24].rstrip(b'\0') == b'__LINKEDIT':
@@ -453,11 +455,11 @@ def redirect_service(source: Path, destination: Path, diagnose_loader=False,
             length = signature_offset + size - file_offset
             struct.pack_into('<Q', data, p + 32, align(length))
             struct.pack_into('<Q', data, p + 48, length)
-    destination.write_bytes(data + sign_cache(data, signature))
+    destination.write_bytes(data + sign_cache(data, signature, page_shift=12))
     destination.chmod(0o755)
 
 
-def build_backend(output, framework, branches, core_source, llvm_source):
+def build_backend(output, framework, branches, core_source, llvm_source, *, move_imageinfo=False, iogpu=False):
     """Build the private G3 backend and its matching LLVM image."""
     core = output / 'core-private'
     llvm = output / 'llvm-private'
@@ -465,9 +467,14 @@ def build_backend(output, framework, branches, core_source, llvm_source):
     rename_dependency(llvm_source, llvm, '/usr/lib/libLLVM.dylib', '@rpath/A7LLVM')
     core_record = sign_plugin(core, framework / 'A7Core', 'org.n51.A7CompilerCore',
         compatibility_dependency='/System/Library/Extensions/AGXMetalA7.bundle/AGXMetalA7Compat.dylib',
-        cache_branches=branches, library_aliases={'/usr/lib/libLLVM.dylib': '@loader_path/A7LLVM'})
+        cache_branches=branches, library_aliases={'/usr/lib/libLLVM.dylib': '@loader_path/A7LLVM'},
+        move_imageinfo=move_imageinfo)
     image = MachO(llvm)
     data = bytearray(image.data)
+    if iogpu:
+        # 16H88 cfg-nest computes unsigned min(0, predecessor depths) at
+        # +0x4646e4. Take its existing zero return without the read-only scans.
+        struct.pack_into('<I', data, 0x464628, branch(0x464628, 0x464668))
     additions, imports, dependencies, branch_record = branches.repair(image, data)
     packed, llvm_record = standalone(image, data, additions=additions,
         extra_bindings=imports, dependencies=dependencies)

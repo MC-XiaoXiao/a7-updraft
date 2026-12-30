@@ -43,7 +43,8 @@ def metal_parent_bindings(image, target_exports, helper_ordinal):
 
 def sign_plugin(source: Path, destination: Path, identifier: str, *, metal=False,
                 compatibility_dependency=None, cache_branches=None, library_aliases=None,
-                target_metal=None, target_resource_size=112) -> dict:
+                target_metal=None, target_resource_size=112, pipeline_reference=None, iogpu=False,
+                move_imageinfo=None) -> dict:
     """Rebuild standalone load information, then append a SHA256 CodeDirectory.
 
     Preferred code/data addresses remain fixed while segment/file boundaries,
@@ -63,9 +64,9 @@ def sign_plugin(source: Path, destination: Path, identifier: str, *, metal=False
     if any(cmd == 0x1d for cmd, _, _ in image.commands):
         raise ValueError(f'{source}: expected the unsigned extraction candidate')
     target_cache = target_metal.cache if target_metal is not None else None
-    resource_record = metal_resource_layout(image, data, target_cache) if metal else None
-    resource_bridge = False
-    if metal and target_metal is not None:
+    resource_record = metal_resource_layout(image, data, target_cache, iogpu=iogpu) if metal else None
+    resource_bridge = iogpu
+    if metal and target_metal is not None and not iogpu:
         resource = target_metal.classes()['MTLIOAccelResource']
         init = next(method for method in resource['methods']
             if method['selector'] == 'initWithDevice:options:args:argsSize:')
@@ -75,18 +76,25 @@ def sign_plugin(source: Path, destination: Path, identifier: str, *, metal=False
     dependency = compatibility_dependency or ('@loader_path/AGXMetalA7Compat.dylib' if metal else '@loader_path/../AGXMetalA7.bundle/AGXMetalA7Compat.dylib')
     dependencies = [dependency]
     overrides = metal_parent_bindings(image, target_metal.exports(), imports[0].ordinal) if (
-        metal and target_metal is not None) else None
+        metal and target_metal is not None and not iogpu) else None
+    if iogpu:
+        from project.gpu.iogpu import bindings, pipeline_reference as native_pipeline, resource_loads, threaded_segments
+        resource_record['metal_resource_loads'] = resource_loads(image, data)
+        resource_record['threaded_segments'] = threaded_segments(image, data)
+        overrides = bindings(image, data, imports[0].ordinal)
+        pipeline_reference = native_pipeline(target_cache)
     branch_record = None
     if cache_branches:
         additions, branch_imports, dependencies, branch_record = cache_branches.repair(
             image, data, additions, dependencies, library_aliases)
         imports += branch_imports
-    if metal and target_resource_size != 112:
+    if metal and not iogpu and target_resource_size != 112:
         from resource_abi import metal_resource_create_adapter
         additions, resource_record['create_adapter'] = metal_resource_create_adapter(
             image, data, additions, target_resource_size)
     data, record = standalone(image, data, additions=additions, extra_rebases=rebases,
-        extra_bindings=imports, dependencies=dependencies, binding_overrides=overrides)
+        extra_bindings=imports, dependencies=dependencies, binding_overrides=overrides,
+        retarget_symbols=iogpu, move_imageinfo=iogpu if move_imageinfo is None else move_imageinfo)
     record.update(selector_record)
     if overrides:
         record['metal_parents'] = {symbol: new for (_, symbol), (_, new) in overrides.items()}
@@ -99,7 +107,7 @@ def sign_plugin(source: Path, destination: Path, identifier: str, *, metal=False
         record['metal_versions'] = patch_metal_versions(destination)
         packed_image = MachO(destination)
         packed_data = bytearray(packed_image.data)
-        pipeline = metal_render_pipeline_layout(packed_image, packed_data, target_cache)
+        pipeline = metal_render_pipeline_layout(packed_image, packed_data, target_cache, pipeline_reference)
         if pipeline:
             destination.write_bytes(packed_data)
             record['resource_abi']['render_pipeline'] = pipeline

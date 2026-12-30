@@ -1,7 +1,8 @@
-/* AppleEmbeddedGPUDrivers158.9.8 parameter ID allocation.
- */
+/* AppleEmbeddedGPUDrivers158.9.8 parameter ID allocation. */
 #include "AGXG3ParameterIDManager.h"
+#if !AGX_IOGPU_FAMILY
 #include "IOAccel13EventMachine.h"
+#endif
 #include <IOKit/IOLib.h>
 
 bool AGXG3ParameterIDManager::init(IOAccelEventMachine2 *machine)

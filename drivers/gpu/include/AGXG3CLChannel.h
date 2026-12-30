@@ -23,8 +23,14 @@ class AGXG3CLChannel : public AGXG3Channel {
 public:
     bool initWorkChannel(AGXG3Accelerator *, const AGXG3ChannelOptions *,
         const AGXG3CLChannelConfiguration *, AGXG3ChannelSubmissionState *);
+#if AGX_IOGPU_FAMILY
+    void submitHardwareWork(IOGPUCommandDescriptor *) override;
+#else
     void submitHardwareWork(IOAccelCommandDescriptor13 *) override;
+#endif
 };
 static_assert(sizeof(AGXG3CLChannelConfiguration)==48,"source compute channel inputs");
+#if !AGX_IOGPU_FAMILY
 static_assert(sizeof(AGXG3CLChannel)==400,"source compute channel on retained13 FIFO");
+#endif
 #endif

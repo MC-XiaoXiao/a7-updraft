@@ -12,10 +12,18 @@ static int verifyDescriptors(id<MTLDevice> device, BOOL explicitVersion)
         (unsigned long long)mach_absolute_time()];
     NSString *source = [NSString stringWithFormat:
         @"#include <metal_stdlib>\nusing namespace metal;\n"
+#if AGX_TARGET_IOGPU
+         "#if __METAL_VERSION__ != %d\n#error Unexpected Metal language version\n#endif\n"
+#else
          "#if __METAL_VERSION__ != 230\n#error Expected Metal 2.3\n#endif\n"
+#endif
          "constant uint mask [[function_constant(0)]];\n"
          "kernel void %@(device uint *data [[buffer(0)]], uint i [[thread_position_in_grid]])"
-         " { data[i] = mask ^ i; }", entry];
+         " { data[i] = mask ^ i; }",
+#if AGX_TARGET_IOGPU
+         explicitVersion ? 230 : (AGX_TARGET_IOS17 ? 310 : 300),
+#endif
+         entry];
     MTLCompileOptions *options = explicitVersion ? [MTLCompileOptions new] : nil;
     if (options) options.languageVersion = MTLLanguageVersion2_3;
     NSError *error = nil;

@@ -1,7 +1,8 @@
 #ifndef A7_GPU_G3_STATISTICS_RUNTIME_H
 #define A7_GPU_G3_STATISTICS_RUNTIME_H
 #include "AGXG3Statistics.h"
-#include "AGXG3CommandQueue.h"
+#include "AGXG3QueueStatistics.h"
+class OSData;
 #include <IOKit/IOReportTypes.h>
 class IOService;
 class IOReporter;

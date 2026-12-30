@@ -1,12 +1,31 @@
 #ifndef A7_GPU_AGXG3_CHANNEL_H
 #define A7_GPU_AGXG3_CHANNEL_H
+#if AGX_IOGPU_FAMILY
+#include "AGXG3WorkTypes.h"
+class AGXG3Task;
+struct AGXG3WorkImage {
+    const void *dispatch;
+    AGXG3Task *task;
+    IOGPUCommandQueue *context;
+    UInt64 reserved[3];
+    UInt32 wordCount, reserved52;
+    OSObject *submission;
+    UInt64 traceIdentifier, reserved72;
+};
+static_assert(sizeof(AGXG3WorkImage) == 80);
+#else
 #include "IOAccel13Channel.h"
+#endif
 #include "AGXG3FirmwareChannelRing.h"
 #include "AGXG3TAFirmwareWork.h"
 #include "AGXG3RenderFirmwareWork.h"
+#if !AGX_IOGPU_FAMILY
 #include "AGXG3Fence.h"
+#endif
 #include "AGXG3FirmwareWorkQueues.h"
+#if !AGX_IOGPU_FAMILY
 class AGXG3Accelerator;
+#endif
 
 struct AGXG3ChannelOptions {
     UInt32 process_id;
@@ -52,7 +71,11 @@ struct AGXG3ChannelSubmissionState {
  * quiesces hardware users before release. AGXG3WorkChannel supplies concrete
  * TA/3D FIFO33; the enclosing service supplies its live dispatch/power policy.
  */
+#if AGX_IOGPU_FAMILY
+class AGXG3Channel : public IOGPUChannel {
+#else
 class AGXG3Channel : public IOAccelFIFOChannel2 {
+#endif
     OSDeclareAbstractStructors(AGXG3Channel)
     AGXG3Accelerator *owner;
     UInt32 metadata_id = 0xffffffff;
@@ -71,7 +94,12 @@ class AGXG3Channel : public IOAccelFIFOChannel2 {
     UInt32 usage_counter = 0;
     UInt32 first_barrier_write = 0;
     UInt32 preferred_dependency_channel = 0;
+#if AGX_IOGPU_FAMILY
+    UInt8 lane;
+    bool posted;
+#else
     AGXG3FenceChannel fence_state;
+#endif
     void initializeFirmwareData();
     void accountFirmwareUsage();
 protected:
@@ -80,10 +108,18 @@ protected:
     SInt32 channelType() const { return type; }
     bool &firstSubmission() { return first_submit; }
     bool forceAddressBit31() const { return force_address_bit31; }
+#if AGX_IOGPU_FAMILY
+    bool beginHardwareWork(AGXG3WorkImage *, AGXG3ChannelSubmissionState *, AGXG3ContextWaitList *);
+    void finishHardwareWork(AGXG3WorkImage *, AGXG3ChannelSubmissionState *);
+#else
     bool beginHardwareWork(IOAccelCommandDescriptor13 *, AGXG3ChannelSubmissionState *,
                            AGXG3ContextWaitList *);
     void finishHardwareWork(IOAccelCommandDescriptor13 *, AGXG3ChannelSubmissionState *);
+#endif
 public:
+#if AGX_IOGPU_FAMILY
+    using IOGPUChannel::initChannel;
+#endif
     bool initChannel(AGXG3Accelerator *, const AGXG3ChannelOptions *);
     /* Encode a prepared A7 TA image into owned pools/stream/ring. Caller has
      * resolved task/context/dependencies, owns the wait snapshot, and serializes
@@ -95,9 +131,18 @@ public:
                             const AGXG3ContextWaitList *, const UInt32 *channelContexts, UInt64 *polls);
     void preferRenderDependency(UInt32 channel) { preferred_dependency_channel = channel; }
     UInt32 firstRenderBarrierWrite() const { return first_barrier_write; }
+#if !AGX_IOGPU_FAMILY
     void reportMemory(void *report, UInt32 processID);
     void acquireLogicalChannel();
+#endif
     void setPriority(UInt32 priority, UInt64 reserved0, UInt64 reserved1);
+#if AGX_IOGPU_FAMILY
+    void free() override;
+    void resetForFirmwareRestart();
+    UInt32 firmwareWrite() const { return indices->write; }
+    void publishWrite(UInt32);
+    void setSurfaceFence(bool value) { first_submit = value; }
+#else
     OSObject *fenceOperation(void *, UInt32 operation) override;
     /* Records are already encoded. Enter the real native gate, resolve the
      * current fence batch, then call the configured dispatch endpoint. Power
@@ -118,6 +163,7 @@ public:
     void restart() override;
     void resetHardwareAndReplay() override;
     const char *hardwareDiagnosis(UInt32 *) override;
+#endif
     void *firmwareMetadata() const { return metadata_cpu; }
     UInt64 firmwareMetadataGPU() const { return metadata_gpu; }
     AGXG3FirmwareChannelIndices *firmwareIndices() const { return indices; }
@@ -126,5 +172,7 @@ public:
 static_assert(sizeof(AGXG3ChannelOptions) == 32, "source G3 channel configuration");
 static_assert(sizeof(AGXG3TAChannelConfiguration) == 32, "source TA hardware inputs");
 static_assert(sizeof(AGXG3RenderChannelConfiguration) == 32, "source render hardware inputs");
+#if !AGX_IOGPU_FAMILY
 static_assert(sizeof(AGXG3Channel) == 384, "native13 FIFO with source firmware and fence ownership");
+#endif
 #endif

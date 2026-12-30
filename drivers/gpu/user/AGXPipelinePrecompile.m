@@ -278,7 +278,7 @@ int main(int argc,const char **argv) {
             if(renderDescriptor.vertexFunction.patchType!=MTLPatchTypeNone && ![device supportsFamily:MTLGPUFamilyApple3]) {
                 unsupported++;printf("UNSUPPORTED %s tessellation\n",name.UTF8String);continue;
             }
-            BOOL supported=[device supportsTextureSampleCount:renderDescriptor.sampleCount];
+            BOOL supported=[device supportsTextureSampleCount:renderDescriptor.rasterSampleCount];
 #if __ENVIRONMENT_IPHONE_OS_VERSION_MIN_REQUIRED__ >= 140000
             PixelFormatInfo renderInfo[8];MTLPixelFormat renderFormats[8];NSUInteger renderCount=0;
 #endif
@@ -294,7 +294,7 @@ int main(int argc,const char **argv) {
             }
             if(!supported){unsupported++;printf("UNSUPPORTED %s\n",name.UTF8String);continue;}
 #if __ENVIRONMENT_IPHONE_OS_VERSION_MIN_REQUIRED__ >= 140000
-            NSUInteger storage=MTLPixelFormatComputeTotalSizeUsed(renderInfo,renderFormats,renderCount,renderDescriptor.sampleCount>1);
+            NSUInteger storage=MTLPixelFormatComputeTotalSizeUsed(renderInfo,renderFormats,renderCount,renderDescriptor.rasterSampleCount>1);
             if(![(id)device isLargeMRTSupported] && storage*8>[(id)device maxFramebufferStorageBits]) {
                 unsupported++;printf("UNSUPPORTED %s framebuffer_storage=%lu\n",name.UTF8String,(unsigned long)storage);continue;
             }

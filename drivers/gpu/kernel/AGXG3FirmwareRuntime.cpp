@@ -1,6 +1,10 @@
 #include "AGXG3FirmwareRuntime.h"
 #include "AGXG3FirmwareResources.h"
+#if AGX_IOGPU_FAMILY
+#include "AGXG3IOGPU.h"
+#else
 #include "AGXG3B0Accelerator.h"
+#endif
 #include <kern/debug.h>
 #include <machine/machine_routines.h>
 #include <IOKit/IOLib.h>
@@ -229,7 +233,11 @@ IOReturn AGXG3FirmwareRuntime::submitAction(OSObject *owner, void *runtime, void
 {
     auto *self = static_cast<AGXG3FirmwareRuntime *>(runtime);
     const auto *submit = static_cast<const SubmitArguments *>(arguments);
+#if AGX_IOGPU_FAMILY
+    static_cast<AGXAcceleratorG3_B0 *>(owner)->prepareDeviceControl();
+#else
     static_cast<AGXG3B0Accelerator *>(owner)->prepareDeviceControl();
+#endif
     if (self->firmware_events.aliveState()->alive != 1 &&
         !self->firmware_events.waitUntilAlive(submit->interval_seconds))
         panic("AGXG3: Firmware not alive. Failed to submit to device control ring");

@@ -14,7 +14,11 @@ extern id AGXWithNativeResourceArgs(void *, uint32_t, id (^)(void *, uint32_t));
 #endif
 extern const CFStringRef kIOSurfaceCreationProperties;
 extern void MTLResourceListAddResource(void *list, id resource);
+#if AGX_TARGET_IOGPU
+extern int IOGPUResourceListAddResource(void *list, void *resource, unsigned flags);
+#else
 extern int IOAccelResourceListAddResource(void *list, void *resource, unsigned flags);
+#endif
 
 @interface NSObject (AGXMetal22Private)
 - (id)initWithDevice:(id)device descriptor:(id)desc isHeapOrBufferBacked:(BOOL)backed;
@@ -176,7 +180,8 @@ static unsigned resourceFlags(MTLResourceUsage usage, MTLRenderStages stages)
 {
     BOOL vertex = (stages & MTLRenderStageVertex) != 0;
     BOOL fragment = (stages & MTLRenderStageFragment) != 0;
-    BOOL access = (usage & (MTLResourceUsageRead | MTLResourceUsageWrite | MTLResourceUsageSample)) != 0;
+    // Preserve bit 2 (sample) from encoders linked against pre-16 SDKs.
+    BOOL access = (usage & (MTLResourceUsageRead | MTLResourceUsageWrite | (1u << 2))) != 0;
     BOOL write = (usage & MTLResourceUsageWrite) != 0;
     return (vertex && access) | ((vertex && !fragment && write) << 1) |
         ((fragment && access) << 2) | ((fragment && write) << 3);
@@ -188,6 +193,9 @@ static void reference(id encoder, id object, id resource, unsigned flags)
     void *retained = *(void **)(impl + 0x268);
     if (retained) MTLResourceListAddResource(retained, object);
     void *list = *(void **)(impl + 0x278);
+#if AGX_TARGET_IOGPU
+    IOGPUResourceListAddResource(list, (uint8_t *)resource + resourceIvar + 0x20, flags);
+#else
     int slot = IOAccelResourceListAddResource(list, (uint8_t *)resource + resourceIvar + 0x20, flags);
     if (slot < 0) return;
     /* IOAccel merges declarations by resource ID, including heap aliases.
@@ -198,6 +206,7 @@ static void reference(id encoder, id object, id resource, unsigned flags)
     uint8_t *groups = *(uint8_t **)((uint8_t *)list + 0x200);
     uint16_t *access = (uint16_t *)(groups + 88 * (unsigned)(slot >> 3) + 72) + (slot & 7);
     if ((*access & 10) == 10) *access &= ~2u;
+#endif
 }
 
 static void useResource(id encoder, SEL cmd, id resource, MTLResourceUsage usage, MTLRenderStages stages)
@@ -257,7 +266,7 @@ void AGXInstallMetal22(void)
     Class heap = objc_getClass("AGXA7Heap");
     Class render = objc_getClass("AGXA7RenderContext");
     Class texture = objc_getClass("AGXA7Texture");
-    resourceIvar = ivar_getOffset(class_getInstanceVariable(objc_getClass("MTLIOAccelResource"), "_res"));
+    resourceIvar = ivar_getOffset(class_getInstanceVariable(objc_getClass(AGX_METAL_BASE(Resource)), "_res"));
     heapResourceIvar = ivar_getOffset(class_getInstanceVariable(heap, "_resource"));
     renderImplIvar = ivar_getOffset(class_getInstanceVariable(render, "_impl"));
     Class indirect = objc_getClass("AGXA7IndirectArgumentBufferLayout");
@@ -267,7 +276,7 @@ void AGXInstallMetal22(void)
     class_addMethod(device, @selector(copyIOSurfaceSharedTextureProperties:), (IMP)copySharedProperties, "@24@0:8@16");
     iosurfaceFactory = method_setImplementation(class_getInstanceMethod(device,
         @selector(newTextureWithDescriptor:iosurface:plane:)), (IMP)newSurfaceTexture);
-    textureBaseInit = class_getMethodImplementation(objc_getClass("MTLIOAccelTexture"),
+    textureBaseInit = class_getMethodImplementation(objc_getClass(AGX_METAL_BASE(Texture)),
         @selector(initWithDevice:descriptor:iosurface:plane:field:args:argsSize:));
     class_addMethod(texture, @selector(firstMipmapInTail), (IMP)textureTail, "Q16@0:8");
     class_addMethod(texture, @selector(tailSizeInBytes), (IMP)textureTail, "Q16@0:8");

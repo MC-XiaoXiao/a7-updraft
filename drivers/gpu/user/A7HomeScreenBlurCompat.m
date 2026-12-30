@@ -5,14 +5,19 @@
 #include <stdint.h>
 #include <string.h>
 #include <sys/sysctl.h>
+#include "AGXMetalAvailability.h"
 
+#if !AGX_TARGET_IOS17
 typedef NSArray<NSString *> *(*DeviceList)(id, SEL);
 static DeviceList nativeHomeScreenLowDevices;
+#if !AGX_TARGET_IOGPU
 static DeviceList nativeHomeScreenMediumDevices;
+#endif
 static DeviceList nativeAnimatedBlurMediumDevices;
 static DeviceList nativeFeatherBlurLowDevices;
 static DeviceList nativeFeatherBlurMediumDevices;
 static NSString *a7IPadMachine;
+#endif
 
 static BOOL readA7Machine(char *machine, size_t size, BOOL *isIPad)
 {
@@ -35,6 +40,15 @@ static BOOL readA7Machine(char *machine, size_t size, BOOL *isIPad)
     return NO;
 }
 
+#if AGX_TARGET_IOS17
+// 21H16 SpringBoardFoundation uses a single cached tier instead of model lists.
+// The low tier selects 10 at 0x19007df40 and 40 at 0x190056fdc/0x19005346c.
+static NSInteger blurGraphicsQuality(id device, SEL selector)
+{
+    (void)device;
+    return selector == sel_registerName("sbf_homescreenBlurGraphicsQuality") ? 10 : 40;
+}
+#else
 static NSArray<NSString *> *devicesWithCurrentIPad(NSArray<NSString *> *devices)
 {
     if ([devices containsObject:a7IPadMachine])
@@ -47,10 +61,12 @@ static NSArray<NSString *> *homeScreenLowDevices(id device, SEL selector)
     return devicesWithCurrentIPad(nativeHomeScreenLowDevices(device, selector));
 }
 
+#if !AGX_TARGET_IOGPU
 static NSArray<NSString *> *homeScreenMediumDevices(id device, SEL selector)
 {
     return devicesWithCurrentIPad(nativeHomeScreenMediumDevices(device, selector));
 }
+#endif
 
 static NSArray<NSString *> *animatedBlurMediumDevices(id device, SEL selector)
 {
@@ -66,6 +82,7 @@ static NSArray<NSString *> *featherBlurMediumDevices(id device, SEL selector)
 {
     return devicesWithCurrentIPad(nativeFeatherBlurMediumDevices(device, selector));
 }
+#endif
 
 // SpringBoardFoundation checks its inline iPad5,1/iPad5,2 list and returns -100.
 static NSInteger homeGrabberGraphicsQuality(id device, SEL selector)
@@ -154,6 +171,14 @@ static void installA7GraphicsTiers(void)
     if (!device)
         return;
 
+#if AGX_TARGET_IOS17
+    const char *tiers[] = {"sbf_homescreenBlurGraphicsQuality", "sbf_animatedBlurRadiusGraphicsQuality",
+                           "sbf_featherBlurGraphicsQuality"};
+    for (size_t i = 0; i < sizeof(tiers) / sizeof(tiers[0]); ++i) {
+        Method method = class_getInstanceMethod(device, sel_registerName(tiers[i]));
+        if (method) method_setImplementation(method, (IMP)blurGraphicsQuality);
+    }
+#else
     const struct {
         const char *selector;
         DeviceList *native;
@@ -161,8 +186,10 @@ static void installA7GraphicsTiers(void)
     } lists[] = {
         {"_lowQualityDevicesForHomeScreenBlur", &nativeHomeScreenLowDevices,
          (IMP)homeScreenLowDevices},
+#if !AGX_TARGET_IOGPU
         {"_mediumQualityDevicesForHomeScreenBlur", &nativeHomeScreenMediumDevices,
          (IMP)homeScreenMediumDevices},
+#endif
         {"_mediumQualityDevicesForAnimatedHomeScreenBlur", &nativeAnimatedBlurMediumDevices,
          (IMP)animatedBlurMediumDevices},
         {"_mediumQualityDevicesForFeatherBlur", &nativeFeatherBlurMediumDevices,
@@ -189,6 +216,7 @@ static void installA7GraphicsTiers(void)
         }
     }
 
+#endif
     Method homeGrabber = class_getInstanceMethod(device,
         sel_registerName("sbf_homeGrabberGraphicsQuality"));
     if (homeGrabber)

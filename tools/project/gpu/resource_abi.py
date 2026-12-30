@@ -18,15 +18,8 @@ PIPELINE_PROFILE = ROOT / 'patches/platforms/apple/s5l8960x/agx-metal-render-pip
 RESOURCE_PROFILE = ROOT / 'patches/platforms/apple/s5l8960x/metal-resource-native.json'
 
 
-def metal_render_pipeline_layout(image, data, target_cache):
-    if target_cache is None:
-        return None
-    metal = target_cache.image('/System/Library/Frameworks/Metal.framework/Metal')
-    descriptor = metal.classes()['MTLRenderPipelineDescriptorInternal']
-    if any(m['selector'] == 'isVertexEnabled' for m in descriptor['methods']):
-        return None
-    profile = json.loads(PIPELINE_PROFILE.read_text())
-    for rule in profile['layouts']:
+def native_pipeline_reference(target_cache, layouts):
+    for rule in layouts:
         reference, vertex = rule['reference'], rule['vertex_stage_reference']
         native = target_cache.image(reference['image'])
         matches = match_text(native, bytes.fromhex(reference['bytes']))
@@ -36,9 +29,20 @@ def metal_render_pipeline_layout(image, data, target_cache):
             address = vertex_matches[0]
             vertex.update(address=hex(address), function_start=hex(address + vertex['function_start_offset']),
                           vertex_stage_entry=hex(address + vertex['vertex_stage_entry_offset']))
-            break
-    else:
-        raise ValueError('Unsupported native Metal render-pipeline ABI')
+            return rule
+    raise ValueError('Unsupported native Metal render-pipeline ABI')
+
+
+def metal_render_pipeline_layout(image, data, target_cache, pipeline_reference=None):
+    if target_cache is None:
+        return None
+    if not pipeline_reference:
+        metal = target_cache.image('/System/Library/Frameworks/Metal.framework/Metal')
+        descriptor = metal.classes()['MTLRenderPipelineDescriptorInternal']
+        if any(m['selector'] == 'isVertexEnabled' for m in descriptor['methods']):
+            return None
+    profile = json.loads(PIPELINE_PROFILE.read_text())
+    rule = pipeline_reference or native_pipeline_reference(target_cache, profile['layouts'])
     for patch in profile['patches']:
         before, after = (bytes.fromhex(patch[key]) for key in ('before', 'after'))
         matches = match_text(image, before)
@@ -50,7 +54,7 @@ def metal_render_pipeline_layout(image, data, target_cache):
             raise ValueError('Unsupported A7 Metal render-pipeline descriptor call')
         data[offset:offset + len(before)] = after
     return dict(profile=str(PIPELINE_PROFILE), target_build=rule['target_build'],
-        reference=reference, vertex_stage_reference=vertex,
+        reference=rule['reference'], vertex_stage_reference=rule['vertex_stage_reference'],
         patches=profile['patches'], framework_methods_changed=False)
 
 
@@ -85,6 +89,21 @@ def native_resource_descriptor_size(path):
     size, = sizes
     if size not in (DONOR_RESOURCE_SIZE, EXTENDED_RESOURCE_SIZE):
         raise ValueError(f'Unsupported native GPU resource descriptor size {size}')
+    return size
+
+
+def iogpu_resource_descriptor_size(cache):
+    """Read argsSize from the A10 primary and suballocated buffer initializers."""
+    driver = '/System/Library/Extensions/AGXMetalA10.bundle/AGXMetalA10'
+    if driver not in cache.images:
+        return 104  # 20H392 A9/A11
+    image = cache.image(driver)
+    sizes = set()
+    for prefix in ('480340f9ff0f00f9', 'e45bc079e51340f9'):
+        site, = match_text(image, bytes.fromhex(prefix))
+        mov, = struct.unpack('<I', image.read(site + 8, 4))
+        sizes.add((mov >> 5) & 0xffff)
+    size, = sizes
     return size
 
 
@@ -174,12 +193,19 @@ def metal_resource_create_adapter(image, data, additions, descriptor_size):
         initialize_backing=False)
 
 
-def metal_resource_layout(image, data, target_cache=None):
+def metal_resource_layout(image, data, target_cache=None, *, iogpu=False):
     # The installed 17H35 delta uses the recorded getter. For a target
     # root, read the field returned in x0 by its own IOAccelerator image.
     client_shared = 0x48
     evidence = {'native_build': '17H35'}
-    if target_cache is not None:
+    if iogpu:
+        from project.gpu.iogpu import IOGPU
+        # -[IOGPUMetalResource initWithDevice:options:args:argsSize:] copies
+        # the 32-bit IOGPUResource handle directly into _res.info.resourceID.
+        framework = target_cache.image(IOGPU)
+        handle, = match_text(framework, bytes.fromhex('083040b9083300b9'))
+        evidence = dict(native_handle_load=hex(handle), native_cache_uuid=target_cache.data[88:104].hex())
+    elif target_cache is not None:
         provider = next(path for path in target_cache.images if path.endswith('/IOAccelerator'))
         framework = target_cache.image(provider)
         getter = framework.exports()['_IOAccelResourceGetClientShared']
@@ -193,15 +219,20 @@ def metal_resource_layout(image, data, target_cache=None):
         client_shared, = offsets
         evidence = dict(native_getter=hex(getter), native_cache_uuid=target_cache.data[88:104].hex())
     # This site receives the actual IOAccelResourceCreate result through the
-    # dispatch block's byref cell. Its following +0x28 load is DataSize.
+    # dispatch block's byref cell. The following +0x28 load is unchanged
+    # (IOGPUResourceGetResidentDataSize on 20H392).
     rules = json.loads(RESOURCE_PROFILE.read_text())
     address = resolve_site(image, rules['suballocator'])
     original = bytes.fromhex('092140f9290141b9891200b9081540f9')
     offset = image.offset(address)
     if data[offset:offset+len(original)] != original:
         raise ValueError('Unsupported AGXMetalA7 resource suballocator instructions')
-    word, = struct.unpack_from('<I', data, offset)
-    struct.pack_into('<I', data, offset, (word & ~(0xfff << 10)) | ((client_shared // 8) << 10))
+    if iogpu:
+        replacement = bytes.fromhex('093140b91f2003d5')  # ldr w9, [x8, #0x30]; nop
+    else:
+        word, = struct.unpack_from('<I', data, offset)
+        replacement = struct.pack('<I', (word & ~(0xfff << 10)) | ((client_shared // 8) << 10))
+    data[offset:offset + len(replacement)] = replacement
     # The 16H88 texture constructor uses IOSurfaceAllocSize alignment as its
     # GPU tile unit. On 17H35 that property is CPU-aligned to 16 KiB, while
     # normal A7 GPU mappings still use 4 KiB pages. Restore that GPU unit at
@@ -216,9 +247,9 @@ def metal_resource_layout(image, data, target_cache=None):
         raise ValueError('Unsupported AGXMetalA7 texture page-unit instructions')
     data[tile_offset:tile_offset + 4] = tile_replacement
     record = dict(build='16H88', **evidence, sites=[dict(
-        address=hex(address), field='IOAccelResource.clientShared',
-        old_offset=0x40, native_offset=client_shared,
-        original=original[:4].hex(), replacement=bytes(data[offset:offset+4]).hex()), dict(
+        address=hex(address), field='IOGPUResource.handle' if iogpu else 'IOAccelResource.clientShared',
+        old_offset=0x40, native_offset=0x30 if iogpu else client_shared,
+        original=original[:len(replacement)].hex(), replacement=replacement.hex()), dict(
         address=hex(tile_address), field='AGX::Texture GPU tile page unit',
         gpu_page_bytes=4096, original=tile_original.hex(),
         replacement=tile_replacement.hex())])

@@ -239,7 +239,7 @@ static void setLegacySwizzle(id object, SEL command, uint64_t key)
 static void installCompatibility(void)
 {
     Class texture = objc_getClass("AGXTexture");
-    Class base = objc_getClass("MTLIOAccelTexture");
+    Class base = objc_getClass(AGX_METAL_BASE(Texture));
     Class descriptor = objc_getClass("MTLTextureDescriptorInternal");
     if (!texture || !base || !descriptor) {
         fprintf(stderr,"AGXMetalA7Compat: required texture classes are unavailable\n");

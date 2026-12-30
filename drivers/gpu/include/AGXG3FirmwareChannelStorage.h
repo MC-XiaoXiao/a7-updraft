@@ -1,9 +1,14 @@
 #ifndef A7_GPU_FIRMWARE_CHANNEL_STORAGE_H
 #define A7_GPU_FIRMWARE_CHANNEL_STORAGE_H
+#include "AGXG3WorkTypes.h"
+#if !AGX_IOGPU_FAMILY
 #include "IOAccel13MemoryMap.h"
 class AGXG3Accelerator;
+#endif
 class AGXG3Allocation;
+#if !AGX_IOGPU_FAMILY
 class IOAccelEventMachine2;
+#endif
 
 /* Native13 resource-manager policy with A7 element sizes/address regions.
  * Each borrowed element owns one map prepare reference. The channel stops

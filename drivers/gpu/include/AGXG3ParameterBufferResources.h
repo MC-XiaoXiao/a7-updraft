@@ -1,10 +1,12 @@
 #ifndef A7_GPU_PARAMETER_BUFFER_RESOURCES_H
 #define A7_GPU_PARAMETER_BUFFER_RESOURCES_H
+#include "AGXG3WorkTypes.h"
 #include <IOKit/IOTypes.h>
 
+#if !AGX_IOGPU_FAMILY
 class IOGraphicsAccelerator2;
 class IOAccelShared2;
-class AGXG3Resource;
+#endif
 class AGXG3ParameterBufferBlock;
 
 struct AGXG3ParameterFrame {
@@ -67,7 +69,7 @@ static_assert(sizeof(AGXG3ParameterBufferResourceConfiguration) == 16, "resolved
 class AGXG3ParameterBufferResources {
     IOGraphicsAccelerator2 *owner;
     IOAccelShared2 *shared;
-    AGXG3Resource *resources[4] = {};
+    AGXG3WorkResource *resources[4] = {};
     UInt8 *frame_cpu;
     UInt8 *state_cpu;
     UInt64 frame_gpu, state_gpu;
@@ -87,7 +89,7 @@ public:
     void free();
     void resetRecords(UInt32 maximumBlocks, UInt32 neverMemlessBlocks);
     void buildLookup(AGXG3ParameterBufferBlock *first, UInt32 activeBytes);
-    AGXG3Resource *resource(Kind kind) const { return resources[kind]; }
+    AGXG3WorkResource *resource(Kind kind) const { return resources[kind]; }
     AGXG3ParameterFrame *frame(UInt32 index) const {
         return reinterpret_cast<AGXG3ParameterFrame *>(frame_cpu + 128 + 192ULL*index);
     }

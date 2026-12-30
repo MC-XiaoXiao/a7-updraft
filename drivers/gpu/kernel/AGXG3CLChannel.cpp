@@ -1,6 +1,10 @@
 #include "AGXG3CLChannel.h"
+#if AGX_IOGPU_FAMILY
+#include "AGXG3IOGPU.h"
+#else
 #include "AGXG3Accelerator.h"
 #include "AGXG3Task.h"
+#endif
 #include <IOKit/IOLib.h>
 #include <pexpert/pexpert.h>
 
@@ -14,8 +18,14 @@ bool AGXG3CLChannel::initWorkChannel(AGXG3Accelerator *owner, const AGXG3Channel
     return initChannel(owner, options);
 }
 
+#if AGX_IOGPU_FAMILY
+void AGXG3CLChannel::submitHardwareWork(IOGPUCommandDescriptor *command)
+{
+    auto descriptor = reinterpret_cast<AGXG3WorkImage *>(&static_cast<AGXG3CommandDescriptor *>(command)->compute);
+#else
 void AGXG3CLChannel::submitHardwareWork(IOAccelCommandDescriptor13 *descriptor)
 {
+#endif
     AGXG3ContextWaitList waits;
     if (!beginHardwareWork(descriptor, submission_state, &waits))
         return;

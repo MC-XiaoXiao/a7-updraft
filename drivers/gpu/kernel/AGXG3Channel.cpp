@@ -1,6 +1,13 @@
 /* AppleEmbeddedGPUDrivers133.6 G3 channel data/lifetime.
  */
 #include "AGXG3Channel.h"
+#if AGX_IOGPU_FAMILY
+#include "AGXG3IOGPU.h"
+#include "AGXG3FirmwareImage.h"
+#include <IOKit/IOLib.h>
+#include <kern/energy_perf.h>
+OSDefineMetaClassAndAbstractStructors(AGXG3Channel, IOGPUChannel)
+#else
 #include "AGXG3Service.h"
 #include "AGXG3FirmwareImage.h"
 #include "AGXG3Task.h"
@@ -66,6 +73,8 @@ void AGXG3Channel::acquireLogicalChannel()
     setChannelIndex(index);
 }
 
+#endif
+
 void AGXG3Channel::setPriority(UInt32 priority, UInt64, UInt64)
 {
     auto metadata = static_cast<UInt32 *>(metadata_cpu);
@@ -88,18 +97,26 @@ void AGXG3Channel::setPriority(UInt32 priority, UInt64, UInt64)
     __asm__ volatile("dmb ish" ::: "memory");
 }
 
+#if !AGX_IOGPU_FAMILY
 void AGXG3Channel::reportMemory(void *, UInt32)
 {
     // The original13 TA/3D slot47 bodies are bare returns.
 }
 
+#endif
+
 bool AGXG3Channel::initChannel(AGXG3Accelerator *accelerator, const AGXG3ChannelOptions *options)
 {
     owner = accelerator;
+#if AGX_IOGPU_FAMILY
+    if (!IOGPUChannel::initChannel(owner, 128)) return false;
+    lane = options->firmware_lane;
+#else
     if (!IOAccelFIFOChannel2::initFIFO(owner, 127, options->depth,
                                       options->entry_bytes, options->total_bytes))
         return false;
     fence_state.init(this, options->firmware_lane);
+#endif
     process_id = options->process_id;
     type = options->type;
     auxiliary_gpu = options->auxiliary_gpu;
@@ -232,6 +249,40 @@ UInt32 AGXG3Channel::encodeRenderWork(AGXG3RenderWork *work,
     return indices->write;
 }
 
+#if AGX_IOGPU_FAMILY
+void AGXG3Channel::resetForFirmwareRestart()
+{
+    initializeFirmwareData();
+    posted = false;
+}
+
+bool AGXG3Channel::beginHardwareWork(AGXG3WorkImage *image, AGXG3ChannelSubmissionState *state,
+    AGXG3ContextWaitList *waits)
+{
+    // Scheduling may already have advanced this channel. Pin the pool slot
+    // to the stamp saved in this work image, not the latest queue stamp.
+    state->allocation_polls = 0;
+    owner->eventMachine()->initializeEvents(waits);
+    auto stamp = reinterpret_cast<const UInt32 *>(image + 1);
+    waits->entries[0] = 1 | (UInt64(stamp[0] | stamp[1]) << 32);
+    return image->wordCount != 0;
+}
+
+void AGXG3Channel::finishHardwareWork(AGXG3WorkImage *image, AGXG3ChannelSubmissionState *state)
+{
+    accountFirmwareUsage();
+    state->last_trace_identifier = image->traceIdentifier;
+}
+
+void AGXG3Channel::publishWrite(UInt32 write)
+{
+    AGXG3FirmwareChannelSubmission submission = {
+        metadata_gpu, write, lane, !posted, force_address_bit31
+    };
+    owner->firmware.submitWorkChannel(&owner->kick, &submission, owner->eventWaitSeconds());
+    posted = true;
+}
+#else
 OSObject *AGXG3Channel::fenceOperation(void *surface, UInt32 operation)
 {
     OSObject *result;
@@ -276,12 +327,19 @@ AGXG3FirmwareChannelSubmission AGXG3Channel::firmwareSubmission(UInt32 write) co
     return {metadata_gpu, write, fence_state.lane, !fence_state.has_been_posted, force_address_bit31};
 }
 
+#endif
+
 void AGXG3Channel::free()
 {
     // Original A7 free drains before returning firmware elements. The retained
     // FIFO free drains again while releasing the host queue, as in the donor.
+#if AGX_IOGPU_FAMILY
+    if (indices) while (indices->read != indices->write) {}
+    accountFirmwareUsage();
+#else
     drain();
     completeFirmware();
+#endif
     if (metadata_id != 0xffffffff) {
         owner->firmwareChannelStateStorage()->put(metadata_id);
         metadata_cpu = nullptr;
@@ -294,15 +352,22 @@ void AGXG3Channel::free()
         indices_gpu = 0;
         ring_id = 0xffffffff;
     }
+#if AGX_IOGPU_FAMILY
+    IOGPUChannel::free();
+#else
     IOAccelFIFOChannel2::free();
+#endif
 }
 
+#if !AGX_IOGPU_FAMILY
 void AGXG3Channel::completeFirmware()
 {
     if (indices)
         while (indices->read != indices->write) {}
     accountFirmwareUsage();
 }
+
+#endif
 
 void AGXG3Channel::accountFirmwareUsage()
 {
@@ -316,6 +381,7 @@ void AGXG3Channel::accountFirmwareUsage()
     }
 }
 
+#if !AGX_IOGPU_FAMILY
 void AGXG3Channel::restart()
 {
     // The native FIFO walk retires completed entries and positions its cursor
@@ -373,3 +439,4 @@ void AGXG3Channel::pruneForFirmwareRestart(bool guilty, UInt32 reason)
         entry = nextFIFOEntry(entry);
     } while (entry != endFIFOEntry());
 }
+#endif

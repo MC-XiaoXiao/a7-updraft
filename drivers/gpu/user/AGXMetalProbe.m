@@ -1,4 +1,4 @@
-/* iOS 13 native Metal verification for the retained AGXMetalA7 plugin.
+/* Native Metal verification for the retained AGXMetalA7 plugin.
  * Exercises framework loading, compiler connection, a compute dispatch and
  * an offscreen render. Success requires AGXA7Device and actual GPU results.
  */
@@ -63,7 +63,12 @@ static void reportMetal22Features(id<MTLDevice> device)
 
 static int loadPlugins(NSString *directory)
 {
-    for (NSString *name in @[@"AGXMetalA7", @"AGXGLDriver"]) {
+#if AGX_TARGET_IOGPU
+    NSArray *plugins = @[@"AGXMetalA7", @"AppleMetalGLRenderer"];
+#else
+    NSArray *plugins = @[@"AGXMetalA7", @"AGXGLDriver"];
+#endif
+    for (NSString *name in plugins) {
         NSString *bundle = [directory stringByAppendingPathComponent:
             [name stringByAppendingString:@".bundle"]];
         NSString *path = [bundle stringByAppendingPathComponent:name];
@@ -97,7 +102,9 @@ static int openService(void)
     uint64_t entry = 0;
     IORegistryEntryGetRegistryEntryID(service, &entry);
     int failed = 0;
-    for (uint32_t type = 1; type <= 2; ++type) {
+    const uint32_t types[] = {1, AGX_TARGET_IOGPU ? 0x21 : 2};
+    for (unsigned i = 0; i < sizeof(types) / sizeof(types[0]); ++i) {
+        uint32_t type = types[i];
         io_connect_t connection = MACH_PORT_NULL;
         kern_return_t opened = IOServiceOpen(service, mach_task_self(), type, &connection);
         kern_return_t closed = opened == KERN_SUCCESS ? IOServiceClose(connection) : opened;
@@ -261,7 +268,11 @@ static int verifyDepth16(id<MTLDevice> device, unsigned width, unsigned height,
     pd.vertexFunction = [library newFunctionWithName:@"depth_vertex"];
     pd.fragmentFunction = [library newFunctionWithName:multisample ? @"depth_by_sample" : @"depth_fragment"];
     pd.depthAttachmentPixelFormat = MTLPixelFormatDepth16Unorm;
+#if AGX_TARGET_IOGPU
+    pd.rasterSampleCount = depth.sampleCount;
+#else
     pd.sampleCount = depth.sampleCount;
+#endif
     pd.colorAttachments[0].pixelFormat = MTLPixelFormatBGRA8Unorm;
     id<MTLRenderPipelineState> pipeline = [device newRenderPipelineStateWithDescriptor:pd error:&error];
     if (!pipeline) return report(@"depth16-pipeline", error.localizedDescription);

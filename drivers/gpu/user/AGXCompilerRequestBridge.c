@@ -55,11 +55,28 @@ static int bitcode_range(const unsigned char *p, size_t size, size_t field, size
  * the first payload. The extended header also selects the aligned reply. */
 static int extended_function_header(const unsigned char *p, size_t size)
 {
+#if AGX_TARGET_IOS17
+    // 21H16 Metal 0x187ab430c stores 0x100 at +8, 0x187ab4458 advances to the payload.
+    if (p && size >= 256 && word(p + 8) == 256) return 1;
+#endif
+#if AGX_TARGET_IOGPU
+    // 20H392 MTLCompilerFunctionRequest::serializedRequest stores 0xd8
+    // at +8 and copies the first payload to header + 0xd8.
+    if (p && size >= 216 && word(p + 8) == 216) return 1;
+#endif
 #if AGX_TARGET_HAS_METAL24
     if (p && size >= 160 && word(p + 8) == 160) return 1;
 #endif
     return p && size >= 152 && word(p + 8) == 152;
 }
+
+#if AGX_TARGET_HAS_METAL24
+static int keyed_function_header(const unsigned char *p)
+{
+    return word(p + 8) == 160 || (AGX_TARGET_IOGPU && word(p + 8) == 216) ||
+           (AGX_TARGET_IOS17 && word(p + 8) == 256);
+}
+#endif
 
 /* 17H35 0x1945e6a84 and 18H17 0x195853a08 store a uint16_t
  * bitcodeType immediately before the IR range. GLVM streams have no LLVM
@@ -89,11 +106,11 @@ int N51TranslateFunctionHeader(unsigned char *p, size_t size)
      * Keep the original short-header translation for its callers. */
     int extended = extended_function_header(p, size);
     if (extended) {
-        /* Native14 prefixes one word; Native15 prefixes two words.
+        /* Native14 prefixes one word. Native15 through Native17 prefix two.
          * Present the donor's descriptor view without moving any payload. */
         uint32_t prefix = sizeof(uint32_t);
 #if AGX_TARGET_HAS_METAL24
-        if (word(p + 8) == 160) prefix = 2 * sizeof(uint32_t);
+        if (keyed_function_header(p)) prefix = 2 * sizeof(uint32_t);
 #endif
         uint32_t descriptor = word(p + 24) + prefix;
         uint32_t descriptor_size = word(p + 28) - prefix;
@@ -152,7 +169,11 @@ uint64_t MTLCodeGenServiceSetPluginPath(void *service, const char *path, const v
 extern void *LLVMContextCreate(void);
 extern void LLVMContextDispose(void *);
 extern void LLVMDisposeModule(void *);
+#if AGX_TARGET_IOGPU
+extern void *MTLWriteAIRBitcodeToMemoryBuffer(void *, unsigned);
+#else
 extern void *MTLWriteAIRBitcodeToMemoryBuffer(void *);
+#endif
 extern const char *LLVMGetBufferStart(void *);
 extern size_t LLVMGetBufferSize(void *);
 extern void LLVMDisposeMemoryBuffer(void *);
@@ -169,7 +190,11 @@ static void *serialize_arb(const unsigned char *p)
     void *module = generate(context, p + word(p + 96), word(p + 100));
     void *buffer = NULL;
     if (module) {
+#if AGX_TARGET_IOGPU
+        buffer = MTLWriteAIRBitcodeToMemoryBuffer(module, 0);
+#else
         buffer = MTLWriteAIRBitcodeToMemoryBuffer(module);
+#endif
         LLVMDisposeModule(module);
     }
     LLVMContextDispose(context);
@@ -192,6 +217,18 @@ uintptr_t MTLCodeGenServiceBuildRequest(void *service, unsigned plugin, unsigned
     int gl = function && native_header && (word(p + 92) >> 16) == 1;
     if ((type == 3 || type == 13) && data)
         version = AGXSourceVersion(data, size);
+#if AGX_TARGET_IOS17
+    // 21H16 MTLCompiler dispatch table at 0x1c3ebbf5c. Both requests
+    // consume serialized data without indexing the GPU plugin table.
+    else if (type == 16 || type == 17) // generateMachO, generateBinaryArchiveID
+        version = &AGXMetalVersions[AGXMetalVersionCount - 1];
+#endif
+#if AGX_TARGET_IOGPU
+    // 20H392 Metal +0x1ab5c emits MTLStitchFunctionDagToArchive (14).
+    // MTLCompiler +0x2510 dispatches it to stitchFunctionDag.
+    else if (type == 14)
+        version = &AGXMetalVersions[AGXMetalVersionCount - 1];
+#endif
 #if AGX_TARGET_HAS_METAL23
     /* Native14 lowers a serialized DAG to an AIR library. The retained
      * compiler's request table ends at type 8; function compilation still
@@ -267,7 +304,7 @@ uintptr_t MTLCodeGenServiceBuildRequest(void *service, unsigned plugin, unsigned
      * extended wire headers select the native aligned function reply. */
     int aligned_reply = type == 1 && extended;
 #if AGX_TARGET_HAS_METAL24
-    int keyed_reply = aligned_reply && word(p + 8) == 160 &&
+    int keyed_reply = aligned_reply && keyed_function_header(p) &&
         (word(p + 4) || word(p + 144) != 1);
 #endif
     unsigned char *copy = NULL;

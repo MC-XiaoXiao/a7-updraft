@@ -15,7 +15,7 @@ def _is_ios15(target_build, target_ios_major):
     if not target_build:
         return False
     from project.build.releases import build_ios_major
-    return build_ios_major(target_build) == 15
+    return build_ios_major(target_build) in (15, 16, 17)
 
 
 def adapt_gl_protocol(image, data, additions, imports, *, target_build='18H17', target_ios_major=None):

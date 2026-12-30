@@ -1,13 +1,15 @@
 #ifndef A7_GPU_RENDER_TARGET_MEMORY_H
 #define A7_GPU_RENDER_TARGET_MEMORY_H
+#include "AGXG3WorkTypes.h"
 #include "AGXG3NativeEvents.h"
 #include "AGXG3Work.h"
 #include <IOKit/IOTypes.h>
 #include <libkern/c++/OSObject.h>
 
+#if !AGX_IOGPU_FAMILY
 class AGXG3Accelerator;
 class IOAccelShared2;
-class AGXG3Resource;
+#endif
 
 struct AGXG3RenderTargetParameters {
     UInt32 width, height, samples;
@@ -40,10 +42,10 @@ class AGXG3RenderTargetMemory : public OSObject {
     UInt32 reserved236;
     AGXG3Accelerator *accelerator;
     IOAccelShared2 *shared;
-    AGXG3Resource *main_resource;
+    AGXG3WorkResource *main_resource;
     UInt64 auxiliary_bytes;
     struct Auxiliary {
-        AGXG3Resource *resource;
+        AGXG3WorkResource *resource;
         UInt64 capacity;
         UInt64 cpu;
     } auxiliary[4];
@@ -68,8 +70,8 @@ public:
     virtual UInt32 update();
     void cleanup();
     void clearAuxiliaryForFirmwareRestart();
-    AGXG3Resource *mainResource() const { return main_resource; }
-    AGXG3Resource *auxiliaryResource(UInt32 index) const { return auxiliary[index].resource; }
+    AGXG3WorkResource *mainResource() const { return main_resource; }
+    AGXG3WorkResource *auxiliaryResource(UInt32 index) const { return auxiliary[index].resource; }
     void bindTAWork(AGXG3TAWork *, UInt32 auxiliaryIndex) const;
     void bindRenderWork(AGXG3RenderWork *) const;
 };

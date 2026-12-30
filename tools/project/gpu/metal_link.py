@@ -28,7 +28,7 @@ def uses_flat_stubs(sdk: Path) -> bool:
                for line in metal.read_text().splitlines())
 
 
-def native_link_stubs(cache_path: Path, output: Path) -> tuple[list[str], list[Path]]:
+def native_link_stubs(cache_path: Path, output: Path, *, iogpu=False, flat=True) -> tuple[list[str], list[Path]]:
     target = Cache(cache_path, rebase=False)
 
     @cache
@@ -47,8 +47,13 @@ def native_link_stubs(cache_path: Path, output: Path) -> tuple[list[str], list[P
         return next(name for name in ('/' + path, '/' + path.replace('.framework/', '.framework/Versions/A/'))
                     if name in target.images)
 
-    frameworks = [(path, framework_install_name(path)) for path in FRAMEWORKS]
-    libraries = [('usr/lib/' + name, path) for name, path in LIBRARIES]
+    paths = FRAMEWORKS if flat else ()
+    if iogpu:
+        # The 17.5 SDK supplies two-level public stubs but omits IOGPU.
+        from project.gpu.iogpu import IOGPU
+        paths = (*paths, IOGPU.lstrip('/'))
+    frameworks = [(path, framework_install_name(path)) for path in paths]
+    libraries = [('usr/lib/' + name, path) for name, path in LIBRARIES] if flat else []
     stubs = []
     for filename, install_name in frameworks + libraries:
         image = target.image(install_name)
@@ -72,7 +77,8 @@ def native_link_stubs(cache_path: Path, output: Path) -> tuple[list[str], list[P
         stubs.append(file)
     # Only ld64 searches these frameworks. Clang keeps the SDK's headers.
     flags = []
-    for framework_dir in ('System/Library/Frameworks', 'System/Library/PrivateFrameworks'):
+    for framework_dir in dict.fromkeys(str(Path(path).parent.parent) for path in paths):
         flags.extend(('-Xlinker', '-F' + str(output / framework_dir)))
-    flags.append('-L' + str(output / 'usr/lib'))
+    if libraries:
+        flags.append('-L' + str(output / 'usr/lib'))
     return flags, stubs

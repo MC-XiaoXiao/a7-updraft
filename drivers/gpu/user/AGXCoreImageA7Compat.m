@@ -9,17 +9,22 @@
 #import <objc/message.h>
 #import <objc/runtime.h>
 #include <stdatomic.h>
+#include "AGXMetalAvailability.h"
 #include <stdlib.h>
 #include <string.h>
 
 static IMP originalSchedulerInit;
+#if !AGX_TARGET_IOGPU
 static IMP originalFeatureSet;
+#endif
 static IMP originalGLFactory;
 static IMP nativeMetalFactory;
 static SEL metalFactorySelector;
 static Ivar schedulerObject;
 static atomic_int schedulerInstalled;
+#if !AGX_TARGET_IOGPU
 static atomic_bool featureHookInstalled;
+#endif
 static atomic_int contextFactoryInstalled;
 
 static void *defaultContextFactory(id self, SEL command, NSDictionary *options)
@@ -110,6 +115,7 @@ static void installScheduler(void)
     atomic_store(&schedulerInstalled,1);
 }
 
+#if !AGX_TARGET_IOGPU
 static BOOL supportsFeatureSet(id self, SEL command, MTLFeatureSet feature)
 {
     BOOL supported = ((BOOL (*)(id,SEL,MTLFeatureSet))originalFeatureSet)(self,command,feature);
@@ -124,8 +130,11 @@ static BOOL supportsFeatureSet(id self, SEL command, MTLFeatureSet feature)
     return supported;
 }
 
+#endif
+
 void agx_a7_install_coreimage_compatibility(void)
 {
+#if !AGX_TARGET_IOGPU
     Class device = objc_getClass("AGXA7Device");
     Method method = class_getInstanceMethod(device,sel_registerName("supportsFeatureSet:"));
     if (!method) return;
@@ -135,6 +144,7 @@ void agx_a7_install_coreimage_compatibility(void)
         class_replaceMethod(device,sel_registerName("supportsFeatureSet:"),
                             (IMP)supportsFeatureSet,method_getTypeEncoding(method));
     }
+#endif
     installContextFactory();
     installScheduler();
 }

@@ -1,10 +1,14 @@
 #include "AGXG3ParameterManagement.h"
-#include "AGXG3ParameterBufferBlock.h"
+#if AGX_IOGPU_FAMILY
+#include "AGXG3IOGPU.h"
+#else
 #include "AGXG3Accelerator.h"
 #include "AGXG3Resource.h"
 #include "IOAccel13EventMachine.h"
 #include "IOAccel13Channel.h"
 #include "IOAccel13MemoryMap.h"
+#endif
+#include "AGXG3ParameterBufferBlock.h"
 #include <IOKit/IOLib.h>
 #include <mach/mach_time.h>
 #include <kern/clock.h>
@@ -177,7 +181,9 @@ void AGXG3ParameterManagement::recordFrameEvents(IOAccelChannel2 *channel)
 {
     channel->includeEvent(&frame_waits[frame_index]);
     channel->includeEvent(&pending);
+#if !AGX_IOGPU_FAMILY
     channel->includeEvent(mapping.memoryMap()->eventWaits());
+#endif
 }
 
 void AGXG3ParameterManagement::beginChannelUse(IOAccelChannel2 *channel, bool write)
@@ -219,6 +225,7 @@ void AGXG3ParameterManagement::bindRenderWork(AGXG3RenderWork *work) const
     memcpy(bytes+1104, &counters, sizeof(counters));
 }
 
+#if !AGX_IOGPU_FAMILY
 void AGXG3ParameterManagement::reportMemory(void *report, UInt32 processID)
 {
     IOLockLock(mutex);
@@ -227,14 +234,18 @@ void AGXG3ParameterManagement::reportMemory(void *report, UInt32 processID)
     IOLockUnlock(mutex);
 }
 
+#endif
+
 void AGXG3ParameterManagement::resetParameterState()
 {
-    if (deferred_reset || IOLockTryLock(mutex)) {
+    bool locked = !deferred_reset && IOLockTryLock(mutex);
+    if (deferred_reset || locked) {
         if (growing_first)
             panic("AGXG3ParameterManagement::resetParameterState: TAILQ_EMPTY(&fPageListGrow)");
         resources.resetRecords(maximum_blocks, never_memless_blocks);
         dirty = 1;
-        IOLockUnlock(mutex);
+        if (locked)
+            IOLockUnlock(mutex);
     } else {
         deferred_reset = true;
     }

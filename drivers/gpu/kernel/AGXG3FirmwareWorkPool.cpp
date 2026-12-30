@@ -1,6 +1,10 @@
 #include "AGXG3FirmwareWorkPool.h"
+#if AGX_IOGPU_FAMILY
+#include "AGXG3IOGPU.h"
+#else
 #include "AGXG3Accelerator.h"
 #include "AGXG3Allocation.h"
+#endif
 #include <IOKit/IOLib.h>
 #include <kern/task.h>
 #include <mach/vm_param.h>
@@ -14,7 +18,7 @@ bool AGXG3FirmwareWorkPool::init(AGXG3Accelerator *owner, UInt64 unitBytes, UInt
         owner->commandBufferCacheMode() | 0x22, capacity, false);
     if (!allocation)
         return false;
-    mapping = allocation->getMemoryMap(owner->globalTask(), 0x70007);
+    mapping = allocation->getMemoryMap(owner->globalTask(), agxg3_work_map_options(7));
     if (!mapping) {
         free();
         return false;

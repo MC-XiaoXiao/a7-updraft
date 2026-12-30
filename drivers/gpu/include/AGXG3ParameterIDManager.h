@@ -1,8 +1,11 @@
 #ifndef A7_GPU_PARAMETER_ID_MANAGER_H
 #define A7_GPU_PARAMETER_ID_MANAGER_H
+#include "AGXG3WorkTypes.h"
 #include "AGXG3NativeEvents.h"
 #include <IOKit/IOTypes.h>
+#if !AGX_IOGPU_FAMILY
 class IOAccelEventMachine2;
+#endif
 
 struct AGXG3ParameterIDBinding { UInt32 id = 127; };
 

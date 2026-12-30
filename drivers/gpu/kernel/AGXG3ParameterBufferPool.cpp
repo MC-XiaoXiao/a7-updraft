@@ -1,7 +1,11 @@
 #include "AGXG3ParameterBufferPool.h"
+#if AGX_IOGPU_FAMILY
+#include "AGXG3IOGPU.h"
+#else
+#include "IOAccel13EventMachine.h"
+#endif
 #include "AGXG3ParameterBufferBlock.h"
 #include "AGXG3FirmwareImage.h"
-#include "IOAccel13EventMachine.h"
 #include <IOKit/IOBufferMemoryDescriptor.h>
 #include <IOKit/IOLib.h>
 

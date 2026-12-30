@@ -178,7 +178,7 @@ def pack_archive(files: dict[Path, bytes], output: Path) -> dict:
 
 
 def stock_pipelinelibs(ipsw: Path, board: str) -> dict[Path, set[str]]:
-    """Return all .pipelinelib directories containing pipelines.desc in the mother IPSW."""
+    """Return all .pipelinelib directories containing pipelines.desc in the system IPSW."""
     with ZipFile(ipsw) as zf:
         bm = plistlib.loads(zf.read('BuildManifest.plist'))
         dmg = next(i['Manifest']['OS']['Info']['Path'] for i in bm['BuildIdentities'] if i['Info']['DeviceClass'] == board)
@@ -197,7 +197,7 @@ def stock_pipelinelibs(ipsw: Path, board: str) -> dict[Path, set[str]]:
     return {lib: names for lib, names in sorted(libs.items()) if 'pipelines.desc' in names}
 
 
-def collect_from_device(ios: str, *, tool: str = '/usr/local/n51/bin/agx-pipeline-precompile',
+def collect_from_device(ios: str, *, board=None, tool: str = '/usr/local/n51/bin/agx-pipeline-precompile',
                         merge: bool = True, only: list[str] | None = None,
                         output: Path | None = None, timeout: float = 600.0) -> dict:
     """Precompile and strict-verify missing/selected .pipelinelib caches on a booted A7 device via USB console."""
@@ -209,8 +209,7 @@ def collect_from_device(ios: str, *, tool: str = '/usr/local/n51/bin/agx-pipelin
     from runtime_trust import upload
 
     release = releases.ios_profile(ios)
-    ipsw = Path(release['ipsw'])
-    mother = release['mother_board']
+    system = releases.resolve_source(release, 'system', board=board or release['default_board'])
     target_archive = output or repo_cache_path(release)
     if target_archive is None:
         raise ValueError(f"Release {release['version']} has no pinned build identifier")
@@ -221,7 +220,7 @@ def collect_from_device(ios: str, *, tool: str = '/usr/local/n51/bin/agx-pipelin
         libs_list, files = read_cache_entries(target_archive)
         existing_libs = set(libs_list)
 
-    all_libs = stock_pipelinelibs(ipsw, mother)
+    all_libs = stock_pipelinelibs(system['ipsw'], system['board'])
     targets = [
         lib for lib in all_libs
         if (only and any(token in lib.as_posix() for token in only))
@@ -346,10 +345,12 @@ def main(argv: list[str] | None = None) -> int:
 
     p_verify = sub.add_parser('verify', help='validate an archive or directory against the target IPSW')
     p_verify.add_argument('--ios', required=True)
+    p_verify.add_argument('--board')
     p_verify.add_argument('--input', type=Path)
 
     p_collect = sub.add_parser('collect', help='precompile and verify missing libraries on a live A7 device')
     p_collect.add_argument('--ios', required=True)
+    p_collect.add_argument('--board')
     p_collect.add_argument('--tool', default='/usr/local/n51/bin/agx-pipeline-precompile')
     p_collect.add_argument('--only', action='append', default=[])
     p_collect.add_argument('--no-merge', action='store_true')
@@ -368,8 +369,8 @@ def main(argv: list[str] | None = None) -> int:
         libs, files = read_cache_entries(src)
         if not libs:
             raise ValueError(f'No valid A7 shader caches in {src}')
-        ipsw = Path(release['ipsw'])
-        stock = stock_pipelinelibs(ipsw, release['mother_board'])
+        system = releases.resolve_source(release, 'system', board=args.board or release['default_board'])
+        stock = stock_pipelinelibs(system['ipsw'], system['board'])
         missing = [lib.as_posix() for lib in libs if lib not in stock]
         if missing:
             raise ValueError(f'Cache libraries absent from target IPSW: {missing}')
@@ -385,7 +386,7 @@ def main(argv: list[str] | None = None) -> int:
         }, indent=2))
         return 0
     result = collect_from_device(
-        args.ios, tool=args.tool, merge=not args.no_merge,
+        args.ios, board=args.board, tool=args.tool, merge=not args.no_merge,
         only=args.only or None, output=args.output, timeout=args.timeout,
     )
     print(json.dumps(result, indent=2))

@@ -1,6 +1,7 @@
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
 #include <simd/simd.h>
+#include "AGXMetalAvailability.h"
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
@@ -19,7 +20,11 @@ _Static_assert(sizeof(DashedLineUniforms) == 176 && offsetof(DashedLineUniforms,
 int AGXProbeMeasureLibrary(id<MTLDevice> device, NSString *path)
 {
     NSError *error = nil;
+#if AGX_TARGET_IOGPU
+    id<MTLLibrary> library = [device newLibraryWithURL:[NSURL fileURLWithPath:path] error:&error];
+#else
     id<MTLLibrary> library = [device newLibraryWithFile:path error:&error];
+#endif
     if (!library) { fprintf(stderr, "Measure library: %s\n", error.localizedDescription.UTF8String); return 1; }
     id<MTLComputePipelineState> compute = [device newComputePipelineStateWithFunction:
         [library newFunctionWithName:@"dotsUpdate"] error:&error];
