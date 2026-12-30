@@ -3,6 +3,9 @@
     "apple.embedded_audio"
   ],
   "vtable_checks": {},
+  "native_library_replacements_by_ios": {
+    "17": {"com.apple.driver.AppleCS42L81Audio": "com.apple.driver.AppleCS46L10Audio"}
+  },
   "native_libraries": [
     "com.apple.driver.AppleCS42L81Audio"
   ],

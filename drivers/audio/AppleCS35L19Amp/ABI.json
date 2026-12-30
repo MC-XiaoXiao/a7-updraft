@@ -1,0 +1,178 @@
+{
+  "family": "apple.s8000.AppleCS35L19Amp",
+  "require": {
+    "arm64": true,
+    "darwin": [
+      22,
+      23
+    ]
+  },
+  "export_provider": true,
+  "checks": [
+    {
+      "kind": "class",
+      "name": "AppleCSI2CMultipleAudio",
+      "instance_size": 480,
+      "vtable_slots": {"if": [{"darwin": 23}, 361, 360]}
+    }
+  ],
+  "bindings": {
+    "__mh_execute_header": {
+      "symbol": "__mh_execute_header"
+    },
+    "_a7_AppleARMPlatform_5b12608": {
+      "provider": "com.apple.driver.AppleARMPlatform",
+      "raw": true,
+      "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0003f4 aa0103e0 94000000/fc000000 b4000000/ff00001f aa0003f3 aa1403e0 aa1303e1"
+    },
+    "_a7_AppleEmbeddedAudio_5cb21d8": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "raw": true,
+      "fingerprint": "d101c3ff a90457f6 a9054ff4 a9067bfd 910183fd aa0103f3 aa0003f4 90000008/9f00001f f9400108/ffc003ff f9400108"
+    },
+    "_a7_AppleEmbeddedAudio_5cb2474": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "raw": true,
+      "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0203f3 f9407000 f9400008 f9409508 d63f0100 90000008/9f00001f 91000108/ffc003ff f9400101 94000000/fc000000 b4000000/ff00001f aa1303e1 a9417bfd a8c24ff4 14000000/fc000000 a9417bfd a8c24ff4 d65f03c0 a9be4ff4 a9017bfd 910043fd aa0303f3"
+    },
+    "_a7_AppleEmbeddedAudio_5cb1424": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "raw": true,
+      "fingerprint": "53103c08 93603c09 b203e7ea f28cccea 9b4a7d29 9342fd2a 8b49fd49 314c811f d2dfff6a f2ffffea"
+    },
+    "_a7_AppleEmbeddedAudio_5cb23ac": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "raw": true,
+      "fingerprint": "a9bf7bfd 910003fd f9407000 f9400008 f9409508 d63f0100 90000008/9f00001f 91000108/ffc003ff f9400101 94000000/fc000000 b4000000/ff00001f a8c17bfd 14000000/fc000000 a8c17bfd d65f03c0 a9be4ff4 a9017bfd 910043fd aa0203f3 f9407000 f9400008 f9409508 d63f0100 90000008/9f00001f"
+    },
+    "_a7_AppleEmbeddedAudio_5cb251c": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "raw": true,
+      "fingerprint": "d10103ff a90157f6 a9024ff4 a9037bfd 9100c3fd aa0403f3 aa0303f4 aa0203f5 f9407000 f9400008"
+    },
+    "_a7_AppleARMIISAudio_5ca3258": {
+      "provider": "com.apple.iokit.AppleARMIISAudio",
+      "raw": true,
+      "fingerprint": "52813868 9b087c08 52813889 9b097c29 eb09011f 528666c8 72ac6628 1a9f0108 eb01001f 528a6da9"
+    },
+    "__abi_ctor_AppleCSI2CMultipleAudio": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "structor": {
+        "class": "AppleCSI2CMultipleAudio",
+        "index": 0
+      }
+    },
+    "__abi_dtor_AppleCSI2CMultipleAudio": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "structor": {
+        "class": "AppleCSI2CMultipleAudio",
+        "index": 1
+      }
+    },
+    "_a7_AppleEmbeddedAudio_5cc0c68": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "raw": true,
+      "fingerprint": "a9bf7bfd 910003fd aa0003e8 52805840 72bc0000 37f80002/fff8001f f9400509 b4000009/ff00001f 0b02006a b9400108"
+    },
+    "_a7_AppleEmbeddedAudio_5cc0c60": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "raw": true,
+      "fingerprint": "b9400000 d65f03c0 a9bf7bfd 910003fd aa0003e8 52805840 72bc0000 37f80002/fff8001f f9400509 b4000009/ff00001f"
+    },
+    "_a7_AppleEmbeddedAudio_5cc0b20": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "raw": true,
+      "fingerprint": "a9bd57f6 a9014ff4 a9027bfd 910083fd b900001f f900041f b4000001/ff00001f aa0103f4 aa0003f3 f9400028"
+    },
+    "_a7_AppleEmbeddedAudio_5cc0cbc": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "raw": true,
+      "fingerprint": "f9400408 f100011f 1a9f07e0 d65f03c0 a9ba6ffc a90167fa a9025ff8 a90357f6 a9044ff4 a9057bfd"
+    },
+    "_a7_AppleEmbeddedAudio_5cbff10": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "raw": true,
+      "fingerprint": "a9ba6ffc a90167fa a9025ff8 a90357f6 a9044ff4 a9057bfd 910143fd aa0103f5 aa0003f3 aa0103e0"
+    },
+    "_a7_AppleIISController_5c875c8": {
+      "provider": "com.apple.driver.AppleIISController",
+      "raw": true,
+      "variants": [
+        {"darwin": 22, "fingerprint": "a9be4ff4 a9017bfd 910043fd 94000000/fc000000 aa0003f3 90000001/9f00001f 91000021/ffc003ff 94000000/fc000000 aa0003f4 f100001f fa400a64 54000000/ff00001f f9400268 f9401508 aa1303e0 d63f0100 aa1403e0 a9417bfd a8c24ff4 d65f03c0 a9be4ff4 a9017bfd 910043fd 94000000/fc000000 aa0003f3 90000001/9f00001f 91000021/ffc003ff 94000000/fc000000 aa0003f4 f100001f fa400a64 54000000/ff00001f f9400268 f9401508 aa1303e0 d63f0100 aa1403e0 a9417bfd a8c24ff4 d65f03c0 a9bd57f6 a9014ff4 a9027bfd 910083fd aa0203f4 aa0103f5 aa0003f3 90000008/9f00001f f9400108/ffc003ff f9404508 d63f0100 34000000/ff00001f 90000001/9f00001f 91000021/ffc003ff aa1503e0 94000000/fc000000 f9001660 b4000000/ff00001f f9400288 f9407108 aa1403e0 52800101 52800082 d63f0100"},
+        {"darwin": 23, "fingerprint": "a9be4ff4 a9017bfd 910043fd 94000000/fc000000 aa0003f3 90000001/9f00001f 91000021/ffc003ff 94000000/fc000000 aa0003f4 b40000d3 b50000b4 f9400268 f9401508 aa1303e0 d63f0100 aa1403e0 a9417bfd a8c24ff4 d65f03c0 a9be4ff4 a9017bfd 910043fd 94000000/fc000000 aa0003f3 90000001/9f00001f 91000021/ffc003ff 94000000/fc000000 aa0003f4 b40000d3 b50000b4 f9400268 f9401508 aa1303e0 d63f0100 aa1403e0 a9417bfd a8c24ff4 d65f03c0 a9bd57f6 a9014ff4 a9027bfd 910083fd aa0203f4 aa0103f5 aa0003f3 90000008/9f00001f f9400108/ffc003ff f9404508 d63f0100 34000000/ff00001f 90000001/9f00001f 91000021/ffc003ff aa1503e0 94000000/fc000000 f9001660 b4000000/ff00001f f9400288 f9407108 aa1403e0 52800101 52800082 d63f0100"}
+      ]
+    },
+    "_a7_AppleIISController_5c877bc": {
+      "provider": "com.apple.driver.AppleIISController",
+      "raw": true,
+      "fingerprint": "a9048c02 f9002001 d65f03c0 a9be4ff4 a9017bfd 910043fd 52900008 72bc7fe8 6b08005f 54000001/ff00001f"
+    },
+    "_a7_IOAudio2Family_5c935b8": {
+      "provider": "com.apple.iokit.IOAudio2Family",
+      "raw": true,
+      "fingerprint": "a9bc5ff8 a90157f6 a9024ff4 a9037bfd 9100c3fd aa0303f3 aa0203f5 aa0103f6 aa0003f7 52800080"
+    },
+    "_a7_AppleEmbeddedAudio_5cadfb4": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "raw": true,
+      "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0203f3 aa0103f4 f9400008 f941b908 d63f0100 f9400008 f9408d08 aa1403e1 d63f0100 90000008/9f00001f f9400108/ffc003ff f9400101 94000000/fc000000 b4000000/ff00001f f9400008 f9407108 52800001 52800082 d63f0100 b4000000/ff00001f b4000013/ff00001f"
+    },
+    "_a7_AppleEmbeddedAudio_5cb3c34": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "raw": true,
+      "fingerprint": "a9bd57f6 a9014ff4 a9027bfd 910083fd aa0303f4 aa0203f3 aa0103f5 f9400008 f941b908 d63f0100"
+    },
+    "_a7_AppleEmbeddedAudio_5cb1e1c": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "raw": true,
+      "fingerprint": "a9bf7bfd 910003fd f9407000 f9400008 f9409508 d63f0100 90000008/9f00001f 91000108/ffc003ff f9400101 94000000/fc000000 b4000000/ff00001f a8c17bfd 14000000/fc000000 a8c17bfd d65f03c0 a9be4ff4 a9017bfd 910043fd d29ef9e8 f2bc6a68 f2d374a8 f2e41888 9b487c28 9369fd09"
+    },
+    "_a7_AppleEmbeddedAudio_5cb1a44": {
+      "provider": "com.apple.driver.AppleEmbeddedAudio",
+      "raw": true,
+      "fingerprint": "a9be4ff4 a9017bfd 910043fd aa0203f3 aa0103f4 f9400008 f941b908 d63f0100 f9400008 f9408d08 90000001/9f00001f 91000021/ffc003ff d63f0100 90000008/9f00001f f9400108/ffc003ff f9400101"
+    },
+    "_a7_AppleIISController_5c877b4": {
+      "provider": "com.apple.driver.AppleIISController",
+      "raw": true,
+      "fingerprint": "b9405800 d65f03c0 a9048c02 f9002001 d65f03c0 a9be4ff4 a9017bfd 910043fd 52900008 72bc7fe8"
+    }
+  },
+  "slot_maps": {
+    "AppleCSI2CMultipleAudio": {
+      "piecewise_shift": {
+        "count": 361,
+        "insertions": {"if": [{"darwin": 23}, [230], []]},
+        "steps": [
+          [
+            180,
+            3
+          ],
+          [
+            331,
+            -151
+          ],
+          [
+            333,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "constants": {
+    "amp_tail": {
+      "class_size": "AppleCSI2CMultipleAudio"
+    },
+    "amp_size": {
+      "add": [
+        {
+          "class_size": "AppleCSI2CMultipleAudio"
+        },
+        160
+      ]
+    },
+    "amp_initial_pair_8": 2837324808,
+    "amp_initial_pair_9": 2837325833
+  }
+}

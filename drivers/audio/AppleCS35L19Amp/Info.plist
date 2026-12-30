@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>AppleCS35L19Amp</string>
+	<key>CFBundleVersion</key>
+	<string>550.3</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleExecutable</key>
+	<string>AppleCS35L19Amp</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.apple.driver.AppleCS35L19Amp</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>AppleCS35L19Audio</key>
+		<dict>
+			<key>CodecRegisterStartIndex</key>
+			<integer>1</integer>
+			<key>IOClass</key>
+			<string>AppleCS35L19Amp</string>
+			<key>IONameMatch</key>
+			<array>
+				<string>audio-control,cs35l19</string>
+			</array>
+			<key>IOProviderClass</key>
+			<string>AppleARMIICDevice</string>
+			<key>CodecRegisterDisplayBase</key>
+			<integer>16</integer>
+		</dict>
+	</dict>
+	<key>OSBundleLibraries</key>
+	<dict>
+		<key>com.apple.kpi.bsd</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.libkern</key>
+		<string>8.0</string>
+		<key>com.apple.driver.AppleIISController</key>
+		<string>1.0</string>
+		<key>com.apple.iokit.IOHIDFamily</key>
+		<string>1.5</string>
+		<key>com.apple.kpi.iokit</key>
+		<string>8.0</string>
+		<key>com.apple.kpi.mach</key>
+		<string>8.0</string>
+		<key>com.apple.driver.AppleARMPlatform</key>
+		<string>1.0</string>
+		<key>com.apple.iokit.AppleARMIISAudio</key>
+		<string>1.0</string>
+		<key>com.apple.driver.AppleEmbeddedAudio</key>
+		<string>1.1.0</string>
+		<key>com.apple.iokit.IOAudio2Family</key>
+		<string>1.0</string>
+	</dict>
+	<key>MinimumOSVersion</key>
+	<string>16.0</string>
+</dict>
+</plist>
