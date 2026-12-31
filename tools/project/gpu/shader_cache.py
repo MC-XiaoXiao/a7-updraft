@@ -197,6 +197,30 @@ def stock_pipelinelibs(ipsw: Path, board: str) -> dict[Path, set[str]]:
     return {lib: names for lib, names in sorted(libs.items()) if 'pipelines.desc' in names}
 
 
+def _open_device_console(expected_build: str):
+    import usb.core
+    from console import Console
+    from runtime_system import execute_args
+
+    errors = []
+    for dev in usb.core.find(find_all=True, idVendor=0x05ac, idProduct=0x4142):
+        console = None
+        try:
+            console = Console(device=dev)
+            sysver = plistlib.loads(execute_args(console, 30, 'cat', '/System/Library/CoreServices/SystemVersion.plist'))
+            live_build = sysver.get('ProductBuildVersion')
+            if live_build == expected_build:
+                return console
+            errors.append(f'bus {dev.bus} addr {dev.address}: build {live_build} != {expected_build}')
+            console.close()
+        except Exception as exc:
+            errors.append(f'bus {dev.bus} addr {dev.address}: {exc}')
+            if console is not None:
+                console.close()
+    detail = '; '.join(errors) if errors else 'no A7DebugUSB device connected'
+    raise RuntimeError(f'No live A7 device matching build {expected_build}: {detail}')
+
+
 def collect_from_device(ios: str, *, board=None, tool: str = '/usr/local/n51/bin/agx-pipeline-precompile',
                         merge: bool = True, only: list[str] | None = None,
                         output: Path | None = None, timeout: float = 600.0) -> dict:
@@ -204,7 +228,6 @@ def collect_from_device(ios: str, *, board=None, tool: str = '/usr/local/n51/bin
     boot_dir = ROOT / 'tools/a7-boot'
     if str(boot_dir) not in sys.path:
         sys.path.insert(0, str(boot_dir))
-    from console import Console
     from runtime_system import execute_args
     from runtime_trust import upload
 
@@ -229,13 +252,8 @@ def collect_from_device(ios: str, *, board=None, tool: str = '/usr/local/n51/bin
     if not targets:
         return pack_archive(files, target_archive)
 
-    console = Console()
+    console = _open_device_console(release['build'])
     try:
-        sysver = plistlib.loads(execute_args(console, 30, 'cat', '/System/Library/CoreServices/SystemVersion.plist'))
-        live_build = sysver.get('ProductBuildVersion')
-        if live_build != release['build']:
-            raise RuntimeError(f"Connected device build {live_build} does not match target {release['build']}")
-
         work_root = f"/private/var/tmp/a7-precompile-{release['build']}"
         execute_args(console, 30, 'rm', '-rf', work_root)
         execute_args(console, 30, 'mkdir', '-p', work_root)
