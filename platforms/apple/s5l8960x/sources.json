@@ -32,13 +32,6 @@
     "kernel_version": "xnu-8020.241.44~1/RELEASE_ARM64_T7000",
     "kernel_build_time": "2026-03-06T21:01:38-08:00"
   },
-  "boot_progress_reference": {
-    "repository": "https://github.com/UniXNU/UniXNU.git",
-    "commit": "6b24c06ce487e8c48105b7b4635d0d97f7ec6cdd",
-    "path": "patches/xnu/zzz-boot-progress.patch",
-    "adaptation": "Independent A7/XNU 6153 implementation of early framebuffer checkpoints and console rebind; uses the existing XNU iso_font",
-    "local_source": "../../../kernel/xnu-6153.141.1/osfmk/kern/boot_progress.c"
-  },
   "clutch": {
     "thread_groups": {
       "repository": "https://github.com/apple-oss-distributions/xnu",

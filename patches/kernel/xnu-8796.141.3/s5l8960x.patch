@@ -4542,15 +4542,15 @@ index 0000000..aa9df66
 +#endif
 diff --git a/osfmk/kern/boot_progress.c b/osfmk/kern/boot_progress.c
 new file mode 100644
-index 0000000..c42380c
+index 0000000..9c66113
 --- /dev/null
 +++ b/osfmk/kern/boot_progress.c
 @@ -0,0 +1,447 @@
 +/*
-+ * A7 boot checkpoints. New implementation using UniXNU's early framebuffer /
-+ * video-console rebind design; no UEFI/GOP addresses or board drivers assumed.
-+ * Reference: https://github.com/UniXNU/UniXNU/blob/
-+ * 6b24c06ce487e8c48105b7b4635d0d97f7ec6cdd/patches/xnu/zzz-boot-progress.patch
++ * A7 boot checkpoints start on the framebuffer from boot_args.Video.
++ * Drop its mapping before the page table switch. Once the VM is ready,
++ * use the physical map until video_console supplies its own mapping.
++ *
 + * SPDX-License-Identifier: MIT
 + */
 +#include <kern/boot_progress.h>
@@ -4995,13 +4995,13 @@ index 0000000..c42380c
 +#endif /* A7_BOOT_PROGRESS */
 diff --git a/osfmk/kern/boot_progress.h b/osfmk/kern/boot_progress.h
 new file mode 100644
-index 0000000..8ded81b
+index 0000000..6a0b28d
 --- /dev/null
 +++ b/osfmk/kern/boot_progress.h
 @@ -0,0 +1,43 @@
-+/* A7 screen checkpoints, following UniXNU's early framebuffer/rebind design.
-+ * Reference: UniXNU/UniXNU@6b24c06ce487e8c48105b7b4635d0d97f7ec6cdd
-+ * patches/xnu/zzz-boot-progress.patch (MIT header), adapted for XNU 7195, reused for XNU 8020 and 8796.
++/*
++ * A7 boot checkpoints for DEVELOPMENT and DEBUG kernels.
++ *
 + * SPDX-License-Identifier: MIT
 + */
 +#ifndef A7_BOOT_PROGRESS_H
