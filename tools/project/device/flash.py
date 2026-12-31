@@ -1439,14 +1439,16 @@ def prepare(args) -> dict:
     module, hashes = signing.overlay_trustcache(overlay, extra_entries=extra_trust,
                                                 version=2 if major >= 16 else 1)
     (out / 'userland.trustcache').write_bytes(module)
-    (out / 'boot.trustcache').write_bytes(ios13.boot_trustcache(out, module, major))
+    boot_cache = out / 'boot.trustcache'
+    previous_cache = boot_cache.read_bytes() if boot_cache.is_file() else None
+    boot_cache.write_bytes(ios13.boot_trustcache(out, module, major))
     _progress(tr('[7/7] Verifying offline firmware package and signatures...', '[7/7] 校验离线固件包与签名...'))
     _verify_package(out, cache, jobs, fairplay_target, extra_entries=extra_trust, major=major)
 
     paths.update(
         ipsw=ipsw,
         overlay=overlay,
-        trustcache=out / 'boot.trustcache',
+        trustcache=boot_cache,
         **{n: out / n for n in ('system-files.json', 'userland.trustcache', cache_name, cache_name + '.sig')},
     )
     if bt_donor is not None:
@@ -1493,11 +1495,50 @@ def prepare(args) -> dict:
         record['rootfs_stats'] = {k: sum(v[k] for v in stats.values()) for k in stats['OS']}
     _save(ws / 'prepared-manifest.json', record)
     state_mod.record_prepared(ws, record)
-    _refresh_install_manifests(ws, record)
+    _refresh_install_manifests(ws, record, previous_cache)
     return record
 
 
-def _refresh_install_manifests(ws, record):
+def _installed_pair(ws: Path, live: dict, mode: str, system: str | None) -> dict | None:
+    """An explicit volume takes precedence over the default installation mode."""
+    pattern = 'latest-install-*.json' if system else f'latest-install-{mode}.json'
+    for directory in (_device_dir(ws, live['ecid']), ws):
+        for path in directory.glob(pattern):
+            rec = _load(path)
+            if (rec.get('board') == live['board'] and ecid(rec['ecid']) == live['ecid']
+                    and (not system or Path(rec['system_device']).name == Path(system).name)):
+                return {'mode': path.stem.removeprefix('latest-install-'), **rec}
+    return state_mod.find_device_install(
+        live['ecid'], system_device=system, mode=None if system else mode, workspace=None if system else ws,
+    )
+
+
+def _same_install(boot: dict, installed: dict) -> bool:
+    return (ecid(boot['ecid']) == ecid(installed['ecid']) and boot['ios'] == installed['ios']
+            and all(Path(boot[k]).name == Path(installed[k]).name for k in ('system_device', 'data_device')))
+
+
+def _installed_boot_records(ws: Path, installed: dict) -> dict:
+    """Resolve the actual pair, since a mode alias can point at another installation."""
+    mode = installed['mode']
+    slot = state_mod.slot_dir_name(mode, installed.get('system_name'))
+    root = _device_dir(ws, installed['ecid']) / 'boot'
+    records = {}
+    for kind in ('native', 'debug'):
+        for folder in dict.fromkeys((root / slot, root / mode, ws / 'boot' / mode)):
+            path = folder / f'boot-manifest-{kind}.json'
+            if not path.is_file():
+                continue
+            boot = _load(path)
+            if _same_install(boot, installed):
+                for asset in boot['assets'].values():
+                    asset['path'] = str((folder / asset['path']).resolve())
+                records[kind] = boot
+                break
+    return records
+
+
+def _refresh_install_manifests(ws, record, previous_cache: bytes | None = None):
     board = record['board']
     install_records: list[tuple[str, dict]] = []
     seen_refresh: set[tuple[str, str, str]] = set()
@@ -1528,12 +1569,26 @@ def _refresh_install_manifests(ws, record):
                 install_records.append((mode, installed))
     for mode, installed in install_records:
         if (installed.get('board') == board and installed.get('ios') == record['ios']
-                and state_mod.system_board(installed) == record['system_board']):
+                and state_mod.system_board(installed) == state_mod.system_board(record)):
+            # Preparing new files does not install a different keybagd on this System.
+            boot = _installed_boot_records(ws, installed).get('native')
+            trust = boot['assets']['trustcache'] if boot else None
+            if trust and _checked(trust) == _checked(record['assets']['trustcache']):
+                # Legacy manifests shared the package path that prepare just replaced.
+                if (previous_cache and trust['sha256'] != record['assets']['trustcache']['sha256']
+                        and hashlib.sha256(previous_cache).hexdigest() == trust['sha256']):
+                    slot = state_mod.slot_dir_name(mode, installed.get('system_name'))
+                    pinned = _device_dir(ws, installed['ecid']) / 'boot' / slot / 'boot.trustcache'
+                    _put(pinned, previous_cache)
+                    trust = _asset(pinned)
+                else:
+                    trust = None
             write_boot_manifests(
                 ws, record, installed, mode,
                 installed['system_device'], installed['data_device'], installed['session'],
                 system_name=installed.get('system_name'), data_name=installed.get('data_name'),
-                refresh_state=True,
+                refresh_state=True, trustcache_override=trust,
+                bag_key=installed.get('bag_key') or (boot and boot.get('bag_key')),
             )
 
 
@@ -2033,7 +2088,8 @@ def write_boot_manifests(ws: Path, prepared: dict, live: dict, mode: str,
                          deleted_devices: list[str] | None = None,
                          refresh_state: bool = False,
                          trustcache_override: dict | None = None,
-                         bag_key: str | None = None) -> dict:
+                         bag_key: str | None = None,
+                         installed_boot: dict | None = None) -> dict:
     assets = prepared['assets']
     major = int(prepared.get('major') or str(prepared['ios']).split('.')[0])
     chip = ecid(live['ecid'])
@@ -2059,13 +2115,29 @@ def write_boot_manifests(ws: Path, prepared: dict, live: dict, mode: str,
 
     runtime_system = _runtime_apfs_device(system, major)
     runtime_data = _runtime_apfs_device(data, major)
+    retained = installed_boot or {}
+    if refresh_state and installed_boot is None and 'debug' not in assets:
+        retained = {'debug': _installed_boot_records(ws, install).get('debug')}
 
     def write_dir(out: Path) -> dict[str, Path]:
-        dt = _fragment(out / f'ios{major}-dt-fragment.bin', assets['DeviceTree.raw'], runtime_system, runtime_data)
+        dt = None if installed_boot else _fragment(
+            out / f'ios{major}-dt-fragment.bin', assets['DeviceTree.raw'], runtime_system, runtime_data)
         written: dict[str, Path] = {}
         for kind in ('native', 'debug'):
             path = out / f'boot-manifest-{kind}.json'
-            if kind not in assets:
+            # Migration keeps the deployed boot chain. A native-only refresh also
+            # keeps an installed debug kernel and its matching loader/arguments.
+            prior = retained.get(kind)
+            if prior:
+                files = {**prior['assets'], 'trustcache': trustcache_asset}
+                boot = {**prior, **install, 'trustcache': trustcache_asset['path'], 'assets': files}
+                if dt is not None:
+                    files['dt_fragment'] = dt
+                    boot.update(device_tree=dt['path'], raw_tree=assets['DeviceTree.raw'])
+                _save(path, boot)
+                written[kind] = path
+                continue
+            if installed_boot or kind not in assets:
                 path.unlink(missing_ok=True)
                 continue
             files = {key: assets[key] for key in ('pongo', 'loader')}
@@ -2090,8 +2162,6 @@ def write_boot_manifests(ws: Path, prepared: dict, live: dict, mode: str,
     dev_dir = _device_dir(ws, chip)
     slot_dir = state_mod.slot_dir_name(mode, sys_name)
     canonical_manifests = write_dir(dev_dir / 'boot' / slot_dir)
-    if slot_dir != mode:
-        write_dir(dev_dir / 'boot' / mode)
     _save(dev_dir / f'latest-install-{mode}.json', install)
 
     write_dir(ws / 'boot' / mode)
@@ -2255,9 +2325,10 @@ def _stream_base(stage: str, *, ipsw: Path, os_dmg: str, device_id: int,
 
 def _stream_archives(device_id: int, archives: list[Path], target_mount: str) -> None:
     ssh = ssh_command(device_id)
+    # Only Data provisioning or an explicit migration installs the paired daemon.
     remote = (
         'export PATH=/usr/bin:/bin:/usr/sbin:/sbin\nset -e\nset -o pipefail\n'
-        f'tar --numeric-owner -xpf - -C {shlex.quote(target_mount)}'
+        f'tar --numeric-owner --exclude={bagkey_mod.KEYBAGD_REMOTE_REL} -xpf - -C {shlex.quote(target_mount)}'
     )
     total = sum(path.stat().st_size for path in archives)
     bar = _ProgressBar(total_bytes=total)
@@ -2299,7 +2370,7 @@ def _verify_files(device_id: int, archives: list[Path], session: Path) -> None:
     for path in archives:
         with tarfile.open(path) as tar:
             for member in tar:
-                if member.isfile():
+                if member.isfile() and member.name.removeprefix('./') != bagkey_mod.KEYBAGD_REMOTE_REL:
                     wanted[member.name] = hashlib.file_digest(tar.extractfile(member), 'sha256').hexdigest()
     _progress(tr('  Verifying overlay files readback...', '  回读校验覆盖层文件...'))
     ssh = ssh_command(device_id)
@@ -2779,11 +2850,16 @@ def flash(args) -> dict:
         done.add('compressed')
         save_ckpt()
 
+    slot_dir_rel = state_mod.slot_dir_name(mode, names[0])
+    slot_boot_dir = _device_dir(ws, live['ecid']) / 'boot' / slot_dir_rel
     archives = [files['overlay'], native_tar]
     if 'overlay' in done:
         _progress(tr('[4/7] Already completed, skipping board overlay and device personalization', '[4/7] 已完成，跳过机型覆盖层与本机个性化配置'))
     else:
         _progress(tr('[4/7] Writing board overlay and device personalization...', '[4/7] 写入机型覆盖层与本机个性化配置...'))
+        # A changed overlay invalidates only that stage, not a completed Data setup.
+        seeded = ckpt.get('slot_trustcache') if 'data_seeded' in done else None
+        entries = bagkey_mod.installed_keybagd_entries(sh, _checked(seeded)) if seeded else []
         _stream_archives(live['device_id'], archives, '/mnt6')
         if not args.skip_readback_verify:
             _verify_files(live['device_id'], archives, session)
@@ -2791,6 +2867,9 @@ def flash(args) -> dict:
             _sync_preboot_firmware(sh, ws, live['ecid'], session)
         if 'dyld_cache_patch_meta' in files or 'dyld_cache_patch' in files:
             _apply_dyld_cache_patch(sh, files, session, major=major)
+        if entries:
+            ckpt['slot_trustcache'] = bagkey_mod.build_slot_trustcache(
+                files['trustcache'], entries, slot_boot_dir / 'boot.trustcache', major)
         ckpt['overlay_sha256'] = prepared['assets']['overlay']['sha256']
         ckpt['native_sha256'] = _sha(native_tar)
         ckpt['dyld_cache_patch_sha256'] = prepared['assets'].get('dyld_cache_patch', {}).get('sha256')
@@ -2798,8 +2877,6 @@ def flash(args) -> dict:
         done.add('overlay')
         save_ckpt()
 
-    slot_dir_rel = state_mod.slot_dir_name(mode, names[0])
-    slot_boot_dir = _device_dir(ws, live['ecid']) / 'boot' / slot_dir_rel
     bag_key = ckpt.get('bag_key') if resume else None
     slot_trustcache = ckpt.get('slot_trustcache') if resume else None
     if 'data_seeded' in done:
@@ -2971,20 +3048,9 @@ def update_system(args) -> dict:
 
     mode = args.mode
     system_dev_arg = getattr(args, 'system_device', None)
-    installed = None
-    for candidate in (_device_dir(ws, live['ecid']) / f'latest-install-{mode}.json', ws / f'latest-install-{mode}.json'):
-        if candidate.is_file():
-            rec = _load(candidate)
-            if (rec.get('board') == live['board'] and ecid(rec.get('ecid', '')) == live['ecid']
-                    and (not system_dev_arg or Path(rec['system_device']).name == Path(system_dev_arg).name)):
-                installed = rec
-                break
-    if installed is None:
-        installed = state_mod.find_device_install(
-            live['ecid'], system_device=system_dev_arg, mode=None if system_dev_arg else mode,
-            workspace=None if system_dev_arg else ws,
-        )
+    installed = _installed_pair(ws, live, mode, system_dev_arg)
     if installed is not None:
+        mode = installed.get('mode', mode)
         if installed.get('ios') and installed['ios'] != prepared['ios']:
             raise ValueError(tr(
                 f"Installed system is iOS {installed['ios']}, prepared firmware is iOS {prepared['ios']}. Reinstall the system.",
@@ -3039,6 +3105,9 @@ def update_system(args) -> dict:
     built_helpers = helpers_mod.build_helpers()
     session = _session_dir(ws, 'update-system')
     native_tar = native_resources(ws, live['ecid'], volumes, sh, major=release['major'], cellular=cellular)
+    boot = _installed_boot_records(ws, installed).get('native') if installed else None
+    bag_key = (installed and installed.get('bag_key')) or (boot and boot.get('bag_key'))
+    slot_trustcache = None
 
     _progress(tr(
         f'[1/4] Mounting target system volume {target_vol["name"]} ({system_dev})...',
@@ -3046,6 +3115,8 @@ def update_system(args) -> dict:
     ))
     sh(f'mkdir -p /mnt6\nmount_apfs {system_dev} /mnt6\nmkdir -p {TOOLS_MOUNT}')
     try:
+        prior_cache = _checked(boot['assets']['trustcache']) if boot else None
+        entries = bagkey_mod.installed_keybagd_entries(sh, prior_cache) if installed else []
         for name in ('fscheck', 'a7-cache-patch'):
             sh(f'cat > {TOOLS_MOUNT}/{name}\nchmod 755 {TOOLS_MOUNT}/{name}', built_helpers[name].read_bytes())
 
@@ -3074,23 +3145,12 @@ def update_system(args) -> dict:
         if 'dyld_cache_patch_meta' in files or 'dyld_cache_patch' in files:
             cache_result = _apply_dyld_cache_patch(sh, files, session, major=release['major'])
 
-        bag_key = None
-        slot_trustcache = None
-        if installed is not None and installed.get('data_device'):
-            data_slice = int(re.search(r's(\d+)$', installed['data_device']).group(1))
-            if data_slice >= 3:
-                slot_dir_rel = state_mod.slot_dir_name(mode, installed.get('system_name'))
-                slot_boot_dir = _device_dir(ws, live['ecid']) / 'boot' / slot_dir_rel
-                bag_key = bagkey_mod.tag(data_slice)
-                stock_keybagd = _stock(
-                    files['ipsw'], state_mod.system_board(prepared), ['/usr/libexec/keybagd'],
-                )['/usr/libexec/keybagd']
-                keybagd_info = bagkey_mod.install_keybagd(
-                    sh, stock_keybagd, data_slice, slot_boot_dir / f'keybagd-{bag_key}', mount='/mnt6',
-                )
-                slot_trustcache = bagkey_mod.build_slot_trustcache(
-                    files['trustcache'], keybagd_info['entries'], slot_boot_dir / 'boot.trustcache', release['major'],
-                )
+        if entries:
+            slot = state_mod.slot_dir_name(mode, installed.get('system_name'))
+            slot_trustcache = bagkey_mod.build_slot_trustcache(
+                files['trustcache'], entries, _device_dir(ws, live['ecid']) / 'boot' / slot / 'boot.trustcache',
+                release['major'],
+            )
 
         _progress(tr('[4/4] Syncing disk and unmounting volume...', '[4/4] 同步磁盘并卸载分区...'))
         mounts = sh(f'rm -rf {TOOLS_MOUNT}\nsync\numount /mnt6\nmount', timeout=180)
@@ -3127,8 +3187,12 @@ def update_system(args) -> dict:
 def _boot_manifest(args, ws: Path, live: dict, session: Path) -> dict:
     path = args.manifest
     if path is None:
-        per_dev = _device_dir(ws, live['ecid']) / 'boot' / args.mode / f'boot-manifest-{args.usb_mode}.json'
-        path = per_dev if per_dev.is_file() else ws / 'boot' / args.mode / f'boot-manifest-{args.usb_mode}.json'
+        # Named installs share a mode, but each System/Data pair owns its boot files.
+        installed = _installed_pair(ws, live, args.mode, args.system_device)
+        mode = installed['mode'] if installed else args.mode
+        slot = state_mod.slot_dir_name(mode, installed and installed.get('system_name'))
+        per_dev = _device_dir(ws, live['ecid']) / 'boot' / slot / f'boot-manifest-{args.usb_mode}.json'
+        path = per_dev if per_dev.is_file() else ws / 'boot' / mode / f'boot-manifest-{args.usb_mode}.json'
     if not path.is_file():
         if args.usb_mode == 'debug' and args.manifest is None:
             raise ValueError(tr(
@@ -3147,10 +3211,11 @@ def _boot_manifest(args, ws: Path, live: dict, session: Path) -> dict:
         ))
     for entry in record['assets'].values():
         entry['path'] = str((path.parent / entry['path']).resolve())
-    if not args.manifest and (record['mode'], record['usb_mode']) != (args.mode, args.usb_mode):
+    if not args.manifest and ((record['mode'], record['usb_mode']) != (mode, args.usb_mode)
+                              or (installed and not _same_install(record, installed))):
         raise ValueError(tr(
-            'Boot manifest mode or USB mode mismatch',
-            '引导清单的模式或 USB 类型不匹配',
+            'Boot manifest does not match the selected installation or USB mode',
+            '引导清单与所选安装或 USB 类型不匹配',
         ))
     major = int(record.get('major') or str(record.get('ios', context.RELEASE['version'])).split('.')[0])
     if args.system_device or args.data_device:
@@ -3315,13 +3380,17 @@ def migrate_keybag(args) -> dict:
         'Keybag migration requires the device to be in SSHRD',
         '钥匙包迁移需要设备运行在 SSHRD 环境中',
     ))
-    mode = args.mode
-    installed = state_mod.find_device_install(
-        live['ecid'], system_device=getattr(args, 'system_device', None), mode=mode, workspace=ws,
-    )
+    requested = getattr(args, 'system_device', None)
+    installed = _installed_pair(ws, live, args.mode, requested)
     if installed is None:
-        rec_path = _device_dir(ws, live['ecid']) / f'latest-install-{mode}.json'
-        installed = _load(rec_path)
+        raise ValueError(tr(f'No installed system matches {requested or args.mode}',
+                            f'未找到匹配的已安装系统 {requested or args.mode}'))
+    mode = installed['mode']
+    installed_boot = _installed_boot_records(ws, installed)
+    if (installed['build'] != prepared['build'] or state_mod.system_board(installed) != state_mod.system_board(prepared)
+            or 'native' not in installed_boot):
+        raise ValueError(tr('Keybag migration requires matching installed firmware and boot manifest',
+                            '钥匙包迁移需要匹配已安装系统的固件和引导清单'))
     system_dev = '/dev/' + installed['system_device'].removeprefix('/dev/')
     data_dev = '/dev/' + installed['data_device'].removeprefix('/dev/')
     data_slice = int(re.search(r's(\d+)$', data_dev).group(1))
@@ -3351,7 +3420,8 @@ def migrate_keybag(args) -> dict:
             sh, stock_keybagd, data_slice, slot_boot_dir / f"keybagd-{adopt_info['tag']}", mount='/mnt6',
         )
         slot_trustcache = bagkey_mod.build_slot_trustcache(
-            files['trustcache'], keybagd_info['entries'], slot_boot_dir / 'boot.trustcache', release['major'],
+            _checked(installed_boot['native']['assets']['trustcache']), keybagd_info['entries'],
+            slot_boot_dir / 'boot.trustcache', release['major'],
         )
         mounts = sh(f'rm -rf {TOOLS_MOUNT}\nsync\numount /mnt7\numount /mnt6\nmount', timeout=180)
         if b'/dev/disk0s1s' in mounts:
@@ -3365,7 +3435,7 @@ def migrate_keybag(args) -> dict:
         Path(system_dev).name, Path(data_dev).name, session,
         system_name=installed.get('system_name'), data_name=installed.get('data_name'),
         refresh_state=True,
-        trustcache_override=slot_trustcache, bag_key=adopt_info['tag'],
+        trustcache_override=slot_trustcache, bag_key=adopt_info['tag'], installed_boot=installed_boot,
     )
     result = {
         **live,

@@ -82,15 +82,40 @@ def _unpack_trust_container(data: bytes) -> list[bytes]:
     ]
 
 
+def _trust_entries(modules: list[bytes]) -> dict[bytes, bytes]:
+    entries = {}
+    for module in modules:
+        _, width = ios13._trust_format(module)
+        for at in range(24, len(module), width):
+            entries[module[at:at + 20]] = module[at:at + width]
+    return entries
+
+
+def installed_keybagd_entries(sh, trustcache: Path | None) -> list[bytes]:
+    """Carry forward only the installed daemon's already trusted records, including v2 constraints."""
+    if trustcache:
+        trusted = _trust_entries(_unpack_trust_container(trustcache.read_bytes()))
+        daemon = sh(f'/bin/cat /mnt6/{KEYBAGD_REMOTE_REL}', timeout=60)
+        entries = [trusted[e[:20]] for e in signing.code_directory_hashes(daemon) if e[:20] in trusted]
+        if entries:
+            return entries
+    raise ValueError(tr('No matching keybagd signature in the installed boot trust cache',
+                        '已安装系统的引导信任缓存中没有匹配的 keybagd 签名'))
+
+
 def build_slot_trustcache(base_trustcache: Path, entries: list[bytes], output: Path, major: int) -> dict:
-    """Append keybagd CodeDirectory entries into a per-slot boot.trustcache."""
+    """Append missing keybagd records once, including when replaying a migration."""
     modules = _unpack_trust_container(base_trustcache.read_bytes())
-    packed = b''.join(sorted(set(entries)))
-    extra = struct.pack('<I16sI', 1, hashlib.sha256(packed).digest()[:16], len(set(entries))) + packed
-    if major >= 16:
-        combined = ios13.trust_container([ios13.merge_trustcache_v2([*modules, extra])])
-    else:
-        combined = ios13.trust_container([*modules, extra])
+    present = _trust_entries(modules)
+    missing = sorted({e for e in entries if e[:20] not in present})
+    if missing:
+        version = 2 if major >= 16 else 1
+        packed = b''.join(e.ljust(20 + 2 * version, b'\0') for e in missing)
+        extra = struct.pack('<I16sI', version, hashlib.sha256(packed).digest()[:16], len(missing)) + packed
+        modules.append(extra)
+        if major >= 16:
+            modules = [ios13.merge_trustcache_v2(modules)]
+    combined = ios13.trust_container(modules)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_bytes(combined)
     return {'path': str(output.resolve()), 'sha256': hashlib.sha256(combined).hexdigest()}
