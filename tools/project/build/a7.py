@@ -139,7 +139,7 @@ def prepare(jobs):
                 header.unlink()
         stamp.write_text(signature)
     if not state.SDK.exists():
-        native.run(['cp', '-a', '--reflink=auto', sdk, state.SDK])
+        native.run(['cp', '-a', '--reflink=auto', sdk.resolve(), state.SDK])
     include = state.SDK / 'usr/local/include'
     include.mkdir(parents=True, exist_ok=True)
     shutil.copytree(sdk / 'usr/include/os', include / 'os', dirs_exist_ok=True)
