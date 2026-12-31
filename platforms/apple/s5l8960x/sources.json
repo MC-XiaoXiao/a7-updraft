@@ -7,7 +7,6 @@
   "iig": {
     "repository": "https://github.com/Nyktis/iig-port.git",
     "commit": "ea6d147d668ca15d490da638012243fcd705f30d",
-    "linux_patch_source": "https://github.com/UniXNU/UniXNU/blob/main/scripts/linux/iig-port-darwin-target.patch",
     "local_abi": "DriverKit 19: four-field IORPC, inline Mach message content, generic OSAction::Create factory",
     "local_abi_7195": "DriverKit 20 uses four-field IORPC messages with inline content and typed OSAction factories"
   },

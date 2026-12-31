@@ -31,9 +31,10 @@ def bootstrap(jobs):
     native.bootstrap(jobs)
     platform = state.PLATFORM_DIR
     sources = json.loads((platform / 'sources.json').read_text())
+    iig = state.DEPS / f"iig-port-{sources['iig']['commit'][:12]}"
     for name, source, destination in (
         ('sdk', state.RELEASE['sdk_source'], state.DEPS / 'ios-sdks'),
-        ('iig', sources['iig'], state.DEPS / 'iig-port'),
+        ('iig', sources['iig'], iig),
     ):
         if name == 'sdk' and state.SDK_SOURCE.is_dir():
             _strip_tbd_undefineds(state.SDK_SOURCE)
@@ -49,15 +50,11 @@ def bootstrap(jobs):
             sdk.parent.mkdir(parents=True, exist_ok=True)
             native.run(['cp', '-a', '--reflink=auto', destination / source['directory'], sdk])
             _strip_tbd_undefineds(sdk)
-    source = state.DEPS / 'iig-port'
-    if 'UNIXNU_CLANG_RESOURCE_DIR' not in (source / 'iig.cpp').read_text():
-        native.run(['patch', '-d', source, '-p1', '--batch', '--forward',
-                    '-i', state.ROOT / 'patches/host/iig-port-darwin-target.patch'])
     iig_bin = state.PREFIX / 'libexec/iig-6153'
-    if not iig_bin.is_file() or iig_bin.stat().st_mtime < (source / 'iig.cpp').stat().st_mtime:
+    if not iig_bin.is_file() or iig_bin.stat().st_mtime < (iig / 'iig.cpp').stat().st_mtime:
         flags = shlex.split(subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags'], text=True))
-        native.run([native.host('clang++'), *flags, '-std=c++17', '-O2', source / 'iig.cpp',
-                    '-lclang', '-ldl', '-o', iig_bin])
+        native.run([native.host('clang++'), *flags, '-std=c++17', '-O2', iig / 'iig.cpp',
+                    '-lclang', '-o', iig_bin])
     cache.build_patcher(jobs, state.BUILD / 'logs/bootstrap.log')
     kernel.ensure_source()
 
@@ -68,6 +65,14 @@ def generate_iig(args):
     while '-arch' in args:
         index = args.index('-arch')
         del args[index:index + 2]
+    if '--' not in args:
+        args.append('--')
+    start = args.index('--') + 1
+    clang_args = args[start:]
+    if not any(arg.startswith('--target=') for arg in clang_args):
+        args.append('--target=arm64-apple-darwin')
+    if not any(arg == '-resource-dir' or arg.startswith('-resource-dir=') for arg in clang_args):
+        args.extend(native.compiler_resource())
     outputs = [Path(args[args.index(key) + 1]) for key in ('--header', '--impl') if key in args]
     for path in outputs:
         path.parent.mkdir(parents=True, exist_ok=True)

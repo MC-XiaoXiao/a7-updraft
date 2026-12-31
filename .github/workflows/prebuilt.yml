@@ -126,7 +126,7 @@ jobs:
             build/deps/compiler-rt
             build/deps/sshrd
             build/deps/sshtars
-            build/deps/iig-port
+            build/deps/iig-port-*
           key: ${{ needs.plan.outputs.host_tools_key }}
 
       - name: Install build dependencies and LLVM
@@ -265,7 +265,7 @@ jobs:
             build/deps/compiler-rt
             build/deps/sshrd
             build/deps/sshtars
-            build/deps/iig-port
+            build/deps/iig-port-*
           key: ${{ needs.plan.outputs.host_tools_key }}
 
       - name: Cache per-iOS SDK and source downloads
