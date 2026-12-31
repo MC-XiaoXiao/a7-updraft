@@ -64,7 +64,7 @@ Useful `flash` subcommands: `ipsw {status,download,import}`, `install --resume`,
 ## Credits
 
 - Apple for [XNU](https://github.com/apple-oss-distributions/xnu) and the [LLVM project](https://llvm.org/) for the compiler toolchain.
-- [cctools-port](https://github.com/tpoechtrager/cctools-port), [iig-port](https://github.com/Nyktis/iig-port), and [UniXNU](https://github.com/UniXNU/UniXNU) for Linux build tooling and porting work.
+- [cctools-port](https://github.com/tpoechtrager/cctools-port) and [iig-port](https://github.com/Nyktis/iig-port) for Linux build tools.
 - The checkra1n and palera1n teams for PongoOS and USB support.
 - [CelestialSayuki/n56-patcher](https://github.com/CelestialSayuki/n56-patcher) for APFS/decmpfs/systembag tooling, legacy SEP/XPC patches, and dyld shared cache work.
 - [deploymenttheory/go-apfs-v2](https://github.com/deploymenttheory/go-apfs-v2) (vendored in `tools/rootfs/third_party/go-apfs`) for DMG/APFS reading.
