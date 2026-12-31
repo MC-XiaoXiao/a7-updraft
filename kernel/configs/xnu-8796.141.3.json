@@ -1,7 +1,7 @@
 {
   "libdispatch": "libdispatch-1415.140.2",
   "libplatform": "libplatform-292.120.1.0.1",
-  "target_clang": "unixnu-clang-tc-24.04-b6dbb345d9f6236d",
+  "xnu_type_builtins": true,
   "firehose_prepend_includes": [
     "libkern",
     "osfmk"

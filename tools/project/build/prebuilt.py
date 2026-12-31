@@ -68,6 +68,7 @@ def archive_name(version: str) -> str:
 def _kernel_paths(release: dict) -> set[Path]:
     return {
         ROOT / 'patches/kernel' / f"xnu-{release['xnu']}",
+        ROOT / 'patches/host/clang-xnu-types.patch',
         ROOT / 'kernel/configs', ROOT / release['platform_dir'] / 'kernel',
         ROOT / release['config'],
         ROOT / release['platform_dir'] / 'ios' / f"{release['version'].split('.')[0]}.json",

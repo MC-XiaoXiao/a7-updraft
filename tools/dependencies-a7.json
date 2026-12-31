@@ -78,15 +78,10 @@
     "url": "https://codeload.github.com/apple-oss-distributions/libplatform/tar.gz/refs/tags/libplatform-292.120.1.0.1",
     "archive": "libplatform-292.120.1.0.1.tar.gz"
   },
-  "unixnu-clang-tc-24.04-b6dbb345d9f6236d": {
-    "ref": "refs/tags/tc-24.04-b6dbb345d9f6236d",
-    "url": "https://github.com/ilylty/unixnu-toolchain/releases/download/tc-24.04-b6dbb345d9f6236d/unixnu-linux-toolchain-tc-24.04-b6dbb345d9f6236d.tar.zst",
-    "archive": "unixnu-linux-toolchain-tc-24.04-b6dbb345d9f6236d.tar.zst",
-    "unpack_members": [
-      "unixnu-linux/llvm/bin/clang",
-      "unixnu-linux/llvm/bin/clang-24",
-      "unixnu-linux/llvm/lib/clang/24"
-    ]
+  "llvm-project": {
+    "ref": "llvmorg-{version}",
+    "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-{version}/llvm-project-{version}.src.tar.xz",
+    "archive": "llvm-project-{version}.src.tar.xz"
   },
   "sshrd": {
     "ref": "d99ec4a19172b87d80fd9dea25eabf39291425a0",

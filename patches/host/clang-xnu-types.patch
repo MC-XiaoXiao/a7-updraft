@@ -1,0 +1,56 @@
+--- a/include/clang/Basic/TokenKinds.def
++++ b/include/clang/Basic/TokenKinds.def
+@@ -484,4 +484,7 @@
+ // type trait.
+ TYPE_TRAIT_2(__builtin_types_compatible_p, TypeCompatible, KEYNOCXX)
++TYPE_TRAIT_1(__builtin_xnu_type_signature, XNUTypeSignature, KEYALL)
++TYPE_TRAIT_1(__builtin_xnu_type_summary, XNUTypeSummary, KEYALL)
++TYPE_TRAIT_2(__builtin_xnu_types_compatible, XNUTypesCompatible, KEYALL)
+ KEYWORD(__builtin_va_arg            , KEYALL)
+ KEYWORD(__extension__               , KEYALL)
+--- a/include/clang/Basic/Attr.td
++++ b/include/clang/Basic/Attr.td
+@@ -854,4 +854,11 @@
+ //
+
++def XNUUsageSemantics : InheritableAttr {
++  let Spellings = [GNU<"xnu_usage_semantics">];
++  let Subjects = SubjectList<[TypedefName, Field]>;
++  let Args = [StringArgument<"Usage">, StringArgument<"Other", 1>];
++  let Documentation = [Undocumented];
++}
++
+ def AbiTag : Attr {
+   let Spellings = [GCC<"abi_tag", /*AllowInC*/0>];
+--- a/lib/Sema/SemaDeclAttr.cpp
++++ b/lib/Sema/SemaDeclAttr.cpp
+@@ -8277,4 +8277,11 @@
+     break;
+
++  case ParsedAttr::AT_XNUUsageSemantics: {
++    StringRef Usage, Other;
++    if (S.checkStringLiteralArgumentAttr(AL, 0, Usage) &&
++        (AL.getNumArgs() == 1 || S.checkStringLiteralArgumentAttr(AL, 1, Other)))
++      D->addAttr(::new (S.Context) XNUUsageSemanticsAttr(S.Context, AL, Usage, Other));
++    break;
++  }
+   case ParsedAttr::AT_AbiTag:
+     handleAbiTagAttr(S, D, AL);
+--- a/lib/Sema/SemaTypeTraits.cpp
++++ b/lib/Sema/SemaTypeTraits.cpp
+@@ -1475,4 +1475,6 @@
+ }
+
++#include "XNUTypeTraits.inc"
++
+ ExprResult Sema::BuildTypeTrait(TypeTrait Kind, SourceLocation KWLoc,
+                                 ArrayRef<TypeSourceInfo *> Args,
+@@ -1480,4 +1482,8 @@
+   if (!CheckTypeTraitArity(getTypeTraitArity(Kind), KWLoc, Args.size()))
+     return ExprError();
++
++  if (Kind == UTT_XNUTypeSignature || Kind == UTT_XNUTypeSummary ||
++      Kind == BTT_XNUTypesCompatible)
++    return buildXNUTypeTrait(*this, Kind, KWLoc, Args, RParenLoc);
+
+   if (Kind <= UTT_Last && !CheckUnaryTypeTraitTypeCompleteness(

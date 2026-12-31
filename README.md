@@ -34,6 +34,8 @@ Other A7 boards (iPad Air, iPad mini 2, and cellular iPad mini 3) have board def
 
 Requires a Linux host with Python 3.11+, C/C++/LLVM build tools (`clang`, `ld64.lld`), `usbmuxd`, and USB access to DFU / SSHRD devices.
 
+For iOS 15 and later, the first `bootstrap` builds Clang from the LLVM release matching `llvm-config --version` with support for XNU's typed allocations. This requires the matching LLVM development files, CMake, Ninja, LLD, and xz. The compiler is cached across iOS versions.
+
 Base firmware uses the matching **iPad mini 4 Wi-Fi (`iPad5,1`)** restore IPSW (`13.7`, `14.8`, or `15.8.8`), downloaded by the tool or placed in `firmware/` (or via `A7_IPSW`). iPhone 5s donor files are fetched on demand.
 
 **Interactive menu (recommended):**

@@ -20,6 +20,7 @@ TOOLS = ROOT / 'tools'
 DEPS = ROOT / 'build/deps'
 PREFIX = TOOLS / 'prefix'
 BIN = PREFIX / 'bin'
+XNU_CLANG = ROOT / 'build/host/clang-xnu/bin/clang'
 SELF = TOOLS / 'project/build/toolchain.py'
 LOCK = TOOLS / 'dependencies-a7.json'
 JOBS = max(1, min(4, os.cpu_count() or 1))

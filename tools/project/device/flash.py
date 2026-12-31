@@ -495,6 +495,7 @@ def _menu_info_lines(ios: str | None, board: str, *, query_sshrd: bool = True,
     host_ready = int(all((
         (context.BIN / 'arm-apple-darwin11-ld').exists(),
         (context.PREFIX / 'libexec/iig-6153').is_file(),
+        not context.XNU_CONFIG.get('xnu_type_builtins') or context.XNU_CLANG.is_file(),
         ctx.sdk_source.is_dir(),
         (context.DEPS / 'sshrd/Linux/img4').is_file(),
         (context.DEPS / 'sshtars/ssh.tar.gz').is_file(),

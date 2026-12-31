@@ -78,6 +78,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       versions: ${{ steps.select.outputs.versions }}
+      host_ios: ${{ steps.select.outputs.host_ios }}
       keystone_key: ${{ steps.select.outputs.keystone_key }}
       host_tools_key: ${{ steps.select.outputs.host_tools_key }}
     steps:
@@ -92,13 +93,18 @@ jobs:
             echo 'versions=["13.7","14.8","15.8.8","16.7.16"]' >> "$GITHUB_OUTPUT"
           fi
           echo "keystone_key=keystone-0.9.2-u2404-aarch64-v1" >> "$GITHUB_OUTPUT"
-          host_hash="${{ hashFiles('tools/dependencies-a7.json', 'platforms/apple/s5l8960x/sources.json', 'patches/host/**', 'tools/kernelcache_patcher/**', 'tools/project/build/native.py', 'tools/project/build/a7.py') }}"
-          echo "host_tools_key=host-tools-v2-u2404-llvm${LLVM_VER}-${host_hash}" >> "$GITHUB_OUTPUT"
+          case "${{ inputs.ios }}" in
+            13.7|14.8) host_ios=13.7 ;;
+            *) host_ios=15.8.8 ;;
+          esac
+          echo "host_ios=$host_ios" >> "$GITHUB_OUTPUT"
+          host_hash="${{ hashFiles('tools/dependencies-a7.json', 'platforms/apple/s5l8960x/sources.json', 'patches/host/**', 'tools/compat/clang/**', 'tools/kernelcache_patcher/**', 'tools/project/build/native.py', 'tools/project/build/a7.py') }}"
+          echo "host_tools_key=host-tools-v3-u2404-llvm${LLVM_VER}-${host_ios}-${host_hash}" >> "$GITHUB_OUTPUT"
 
   host-tools:
     needs: plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 180
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -116,6 +122,7 @@ jobs:
         with:
           path: |
             tools/prefix
+            build/host/clang-xnu
             build/host/kernelcache_patcher
             build/deps/cctools-port
             build/deps/host-dispatch
@@ -136,7 +143,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             ca-certificates curl git patch make cmake ninja-build \
             autoconf automake libtool pkg-config \
-            bison flex m4 perl zstd \
+            bison flex m4 perl xz-utils zstd \
             python3 \
             libbsd-dev uuid-dev zlib1g-dev libssl-dev libxml2-dev \
             libedit-dev libffi-dev libzstd-dev libncurses-dev \
@@ -171,7 +178,7 @@ jobs:
         run: |
           sudo cp -a "$HOME/.local/keystone/." /usr/local/
           sudo ldconfig
-          ./project.sh --ios 13.7 bootstrap -j "$(nproc)"
+          ./project.sh --ios "${{ needs.plan.outputs.host_ios }}" bootstrap -j "$(nproc)"
 
   build:
     needs: [plan, host-tools]
@@ -229,7 +236,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             ca-certificates curl git patch make cmake ninja-build \
-            bison flex m4 perl zstd python3 \
+            bison flex m4 perl xz-utils zstd python3 \
             libbsd-dev uuid-dev zlib1g-dev libssl-dev libxml2-dev \
             libedit-dev libffi-dev libzstd-dev libncurses-dev \
             libtinyxml2-dev libcapstone-dev \
@@ -255,6 +262,7 @@ jobs:
         with:
           path: |
             tools/prefix
+            build/host/clang-xnu
             build/host/kernelcache_patcher
             build/deps/cctools-port
             build/deps/host-dispatch
@@ -276,10 +284,9 @@ jobs:
             tools/cache
             build/deps/libdispatch-*
             build/deps/libplatform-*
-            build/deps/unixnu-clang-*
-          key: ios-deps-v2-ios${{ matrix.ios }}-${{ hashFiles('tools/dependencies-a7.json', 'ios/Versions.json', 'ios/*.json', 'kernel/configs/*.json') }}
+          key: ios-deps-v3-ios${{ matrix.ios }}-${{ hashFiles('tools/dependencies-a7.json', 'ios/Versions.json', 'ios/*.json', 'kernel/configs/*.json') }}
           restore-keys: |
-            ios-deps-v2-ios${{ matrix.ios }}-
+            ios-deps-v3-ios${{ matrix.ios }}-
 
       - name: Cache compiled XNU kernel and headers
         id: cache-kernel

@@ -128,20 +128,66 @@ def fetch(name, spec):
     return cache
 
 
-def unpack(archive, destination, selected=()):
+def unpack(archive, destination):
     if (destination / '.unpacked').exists():
         return
     destination.mkdir(parents=True, exist_ok=True)
-    if archive.suffix == '.zst':
-        run(['tar', '--zstd', '--extract', '--file', archive, '--directory', destination,
-             '--strip-components=1', *selected])
-    else:
-        with tarfile.open(archive) as f:
-            members = f.getmembers()
-            for m in members:
-                m.name = m.name.split('/', 1)[-1] if '/' in m.name else ''
-            f.extractall(destination, members=[m for m in members if m.name], filter='data')
+    with tarfile.open(archive) as f:
+        members = f.getmembers()
+        for m in members:
+            m.name = m.name.split('/', 1)[-1] if '/' in m.name else ''
+        f.extractall(destination, members=[m for m in members if m.name], filter='data')
     (destination / '.unpacked').touch()
+
+
+def build_xnu_clang(spec, jobs, log):
+    """Build the XNU type traits into Clang against the host LLVM libraries."""
+    llvm_config = host('llvm-config')
+    version = subprocess.check_output([llvm_config, '--version'], text=True).strip()
+    patch = build_state.ROOT / 'patches/host/clang-xnu-types.patch'
+    traits = build_state.TOOLS / 'compat/clang/XNUTypeTraits.inc'
+    output = build_state.XNU_CLANG
+    stamp = output.with_suffix('.version')
+    patch_id = digest(patch)
+    signature = f'{version} {patch_id} {digest(traits)}\n'
+    if output.is_file() and stamp.is_file() and stamp.read_text() == signature:
+        return
+
+    print(f'Build Clang {version} with XNU type builtins', flush=True)
+    source = build_state.DEPS / f'llvm-project-{version}'
+    work = build_state.ROOT / 'build/host' / f'clang-{version}'
+    clang = source / 'clang'
+    sema = clang / 'lib/Sema'
+    patched = source / '.patched'
+    if not patched.exists() or patched.read_text() != patch_id:
+        archive = fetch('LLVM ' + version, {k: v.format(version=version) for k, v in spec.items()})
+        source.mkdir(parents=True, exist_ok=True)
+        root = f'llvm-project-{version}.src'
+        run(['tar', '-xJf', archive, '-C', source, '--strip-components=1',
+             '--exclude=*/test', '--exclude=*/unittests', '--exclude=*/docs',
+             f'{root}/clang', f'{root}/cmake'], log=log)
+        changes = patch.read_text()
+        if not (sema / 'SemaTypeTraits.cpp').exists():
+            changes = changes.replace('SemaTypeTraits.cpp', 'SemaExprCXX.cpp')
+        subprocess.run(['patch', '-p1', '--batch', '--no-backup-if-mismatch'], cwd=clang,
+                       input=changes, text=True, check=True)
+        patched.write_text(patch_id)
+    shutil.copy2(traits, sema / traits.name)
+    llvm_dir = subprocess.check_output([llvm_config, '--cmakedir'], text=True).strip()
+    # Keep Clang's version string independent of the enclosing project's Git remote.
+    env = dict(os.environ, GIT_CEILING_DIRECTORIES=str(source))
+    run(['cmake', '-S', clang, '-B', work, '-G', 'Ninja', f'-DLLVM_DIR={llvm_dir}',
+         f'-DCMAKE_C_COMPILER={host("clang")}', f'-DCMAKE_CXX_COMPILER={host("clang++")}',
+         '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_CXX_FLAGS_RELEASE=-O1 -DNDEBUG',
+         '-DLLVM_INCLUDE_TESTS=OFF', '-DLLVM_INCLUDE_EXAMPLES=OFF', '-DLLVM_INCLUDE_DOCS=OFF',
+         '-DCLANG_ENABLE_STATIC_ANALYZER=OFF', '-DCLANG_ENABLE_ARCMT=OFF',
+         '-DLLVM_LINK_LLVM_DYLIB=ON', '-DCLANG_LINK_CLANG_DYLIB=OFF', '-DLLVM_USE_LINKER=lld'],
+        env=env, log=log)
+    run(['cmake', '--build', work, '--target', 'clang', '-j', jobs], env=env, log=log)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(work / 'bin/clang', output)
+    shutil.copytree(work / 'lib/clang', output.parent.parent / 'lib/clang', dirs_exist_ok=True)
+    stamp.write_text(signature)
 
 
 def aliases():
@@ -174,10 +220,10 @@ def bootstrap_python_dependencies(manifest):
 
 def bootstrap(jobs):
     manifest = json.loads(build_state.LOCK.read_text())
-    release_dependencies = (build_state.LIBDISPATCH.name, build_state.LIBPLATFORM.name,
-                            build_state.XNU_CONFIG.get('target_clang'))
+    llvm = manifest.pop('llvm-project')
+    release_dependencies = (build_state.LIBDISPATCH.name, build_state.LIBPLATFORM.name)
     manifest = {name: spec for name, spec in manifest.items()
-                if not name.startswith(('libdispatch-', 'libplatform-', 'unixnu-clang-'))
+                if not name.startswith(('libdispatch-', 'libplatform-'))
                 or name in release_dependencies}
     def download(item):
         name, spec = item
@@ -185,7 +231,7 @@ def bootstrap(jobs):
     archives = ((name, spec) for name, spec in manifest.items() if 'archive' in spec)
     results = dict(concurrent.futures.ThreadPoolExecutor(4).map(download, archives))
     for name, archive in results.items():
-        unpack(archive, build_state.DEPS / name, manifest[name].get('unpack_members', ()))
+        unpack(archive, build_state.DEPS / name)
     bootstrap_python_dependencies(manifest)
     aliases()
     env = dict(os.environ, CC=host('clang'), CXX=host('clang++'))
@@ -260,6 +306,8 @@ def bootstrap(jobs):
     relocate_elf()
     if not (build_state.PREFIX / 'libexec/ld.so').exists():
         bundle_host_runtime()
+    if build_state.XNU_CONFIG.get('xnu_type_builtins'):
+        build_xnu_clang(llvm, jobs, log)
     print('Toolchain ready', flush=True)
 
 
@@ -312,15 +360,19 @@ def shim(name, args):
                 new.append(str(build_state.SDK / 'usr/local/lib/kernel' / build_state.TARGET.lower() / ('lib' + arg[2:] + '.a')))
             else:
                 new.append(arg)
-        os.environ['LD_LIBRARY_PATH'] = str(build_state.PREFIX / 'lib') + os.pathsep + os.environ.get('LD_LIBRARY_PATH', '')
         modes = ['--driver-mode=g++'] if '++' in name else []
-        target_clang = build_state.XNU_CONFIG.get('target_clang')
-        if target_clang and '-emit-llvm' not in new:
-            clang = build_state.DEPS / target_clang / 'llvm/bin/clang'
-            resource = []  # Use the resource directory in the extracted LLVM tree.
+        libraries = os.environ.get('LD_LIBRARY_PATH', '').split(os.pathsep)
+        bundled = str(build_state.PREFIX / 'lib')
+        if build_state.XNU_CONFIG.get('xnu_type_builtins'):
+            # The host LLVM used to link this Clang can be newer than stage 0.
+            clang = build_state.XNU_CLANG
+            resource = []
+            libraries = [path for path in libraries if path and path != bundled]
         else:
             clang = compiler('++' in name)
             resource = compiler_resource()
+            libraries.insert(0, bundled)
+        os.environ['LD_LIBRARY_PATH'] = os.pathsep.join(libraries)
         exec_tool(clang,
                   [*modes, '-no-canonical-prefixes', f"--target=arm64-apple-ios{build_state.RELEASE['version']}",
                    f'-fuse-ld={build_state.BIN}/arm-apple-darwin11-ld',

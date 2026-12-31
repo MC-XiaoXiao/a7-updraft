@@ -135,6 +135,16 @@ def prepare(jobs):
         raise RuntimeError(f'Missing {sdk}. Run project.sh bootstrap for the selected iOS version.')
     native.aliases()
     state.SDK.parent.mkdir(parents=True, exist_ok=True)
+    if state.XNU_CONFIG.get('xnu_type_builtins'):
+        # XNU tracks the wrapper command in its flags files, not the compiler
+        # behind it. Invalidate objects when the compiler changes in place.
+        version = state.XNU_CLANG.with_suffix('.version').read_text()
+        stamp = state.BUILD / '.clang-version'
+        if not stamp.exists() or stamp.read_text() != version:
+            for flags in state.CONFIG.rglob('.*FLAGS'):
+                if flags.name in {'.CFLAGS', '.CXXFLAGS', '.SFLAGS'}:
+                    flags.touch()
+            stamp.write_text(version)
     signature = (hashlib.sha256(inspect.getsource(generate_iig).encode()).hexdigest()
                  + native.digest(state.PREFIX / 'libexec/iig-6153'))
     stamp = state.BUILD / '.iig-signature'
