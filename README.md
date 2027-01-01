@@ -1,6 +1,6 @@
 # a7-updraft
 
-Experimental port of iOS / iPadOS 13–15 to Apple A7 (`s5l8960x`) devices, combining A7 XNU support, rebuilt hardware drivers, stock OS components, and a tethered flashing/boot toolchain.
+Experimental port of iOS / iPadOS 13–16 to Apple A7 (`s5l8960x`) devices, combining A7 XNU support, rebuilt hardware drivers, stock OS components, and a tethered flashing/boot toolchain.
 
 > **Work in progress:** Experimental and **not ready for general use**. Every reboot requires tethered booting from DFU via checkra1n and PongoOS. Back up important data before modifying APFS volumes; native System A (`disk0s1s1` / `disk0s1s2`) is left untouched by default.
 
@@ -8,12 +8,14 @@ Experimental port of iOS / iPadOS 13–15 to Apple A7 (`s5l8960x`) devices, comb
 
 | Device | Tested releases |
 | --- | --- |
-| iPhone 5s (`n51ap` / `n53ap`) | iOS 13.7, iOS 14.8 |
-| iPad mini 3 (`j85map`) | iPadOS 13.7, iPadOS 14.8, iPadOS 15.8.8 |
+| iPhone 5s (`n51ap` / `n53ap`) | iOS 13.7, iOS 14.8, iOS 15.8.8 |
+| iPad mini 3 (`j85map`) | iPadOS 13.7, iPadOS 14.8, iPadOS 15.8.8, iPadOS 16.7.16 |
 
 Other A7 boards (iPad Air, iPad mini 2, and cellular iPad mini 3) have board definitions and resources in the repository, but have not been tested on hardware.
 
 ## Current status
+
+The feature list below covers iOS / iPadOS 13–15. iPadOS 16.7.16 (`20H392`) has been tested on the iPad mini 3, but individual features are not listed for that release.
 
 **Working on tested devices:**
 
@@ -36,7 +38,14 @@ Requires a Linux host with Python 3.11+, C/C++/LLVM build tools (`clang`, `ld64.
 
 For iOS 15 and later, the first `bootstrap` builds Clang from the LLVM release matching `llvm-config --version` with support for XNU's typed allocations. This requires the matching LLVM development files, CMake, Ninja, LLD, and xz. The compiler is cached across iOS versions.
 
-Base firmware uses the matching **iPad mini 4 Wi-Fi (`iPad5,1`)** restore IPSW (`13.7`, `14.8`, or `15.8.8`), downloaded by the tool or placed in `firmware/` (or via `A7_IPSW`). iPhone 5s donor files are fetched on demand.
+Choose the restore IPSW that matches the target release and device family.
+
+| Target release | iPad system IPSW | iPhone 5s system IPSW |
+| --- | --- | --- |
+| `13.7`, `14.8`, `15.8.8` | iPad mini 4 Wi-Fi (`iPad5,1`) | iPhone SE (`iPhone8,4`) |
+| `16.7.16` | iPad (5th generation) Wi-Fi (`iPad6,11`) | iPhone 8 (`iPhone10,1`, untested on iPhone 5s) |
+
+Download it with the tool, place it in `firmware/`, or set `A7_IPSW`. The tool fetches additional donor files on demand.
 
 **Interactive menu (recommended):**
 
@@ -57,9 +66,9 @@ Launches a bilingual (English / Simplified Chinese; override with `A7_LANG=en|zh
 ./project.sh --ios 13.7 flash boot --board n51ap
 ```
 
-Useful `flash` subcommands: `ipsw {status,download,import}`, `install --resume`, `update-system`, `volumes {list,unmount,delete}`, and `status`. For standalone kernel/driver builds, use `build {kernel,drivers,kernelcache,system}` and `verify kernelcache` with `--ios` (`13.7`, `14.8`, `15.8.8`) and `--board`.
+Useful `flash` subcommands: `ipsw {status,download,import}`, `install --resume`, `update-system`, `volumes {list,unmount,delete}`, and `status`. For standalone kernel/driver builds, use `build {kernel,drivers,kernelcache,system}` and `verify kernelcache` with `--ios` and `--board`. For iPadOS 16.7.16 on iPad mini 3, substitute `--ios 16.7.16` and `--board j85map` in the workflow above.
 
-`flash prepare` automatically fetches the latest CI-built XNU kernel and rebuilt kexts from GitHub Releases (`prebuilt-latest`) by default, skipping local kernel/driver compilation and linking `kernelcache.<board>` locally against your IPSW. Pass `--no-prebuilt` (or `--rebuild` / `A7_NO_PREBUILT=1`) to build locally, or run `./project.sh --ios 13.7 prebuilt {status,fetch}` directly.
+`flash prepare` defaults to GitHub Actions prebuilts (`prebuilt-latest`) and links the kernelcache locally. Kernel edits or local kernels select a local build, while driver edits keep an eligible CI kernel. Use `--no-prebuilt`, `--rebuild` or `A7_NO_PREBUILT=1` for local builds. Restore CI outputs with `prebuilt fetch --board <board>` (add `--debug` for both modes), or use `flash prepare --force-prebuilt` to override source edits for that run.
 
 ## Credits
 
